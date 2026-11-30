@@ -68,15 +68,16 @@ other key, and never holds a root `server` or `runtime`. A released part keeps i
 without `revision`, the revision of the statenet it was released in.
 
 ```sh
-statenet seed export <owner> <dir> [--data-dir ./data] [--allow-empty]
+statenet seed export <owner> <dir> [--data-dir ./data] [--streams-dir ./streams] [--allow-empty]
 ```
 
 `seed export` writes an owner's part namespaces from a statenet's data folder (`--data-dir`, or `STATENET_DATA_DIR`)
 into `<dir>`, replacing it: it writes `<dir>.tmp` and renames it into place, and refuses the data folder, the working
 folder, a drive's root and any folder holding them. It reads what the running statenet saved and takes no lock, waiting
 up to 2 seconds while a batch journal is there. An owner that holds nothing is refused unless `--allow-empty`. Skipped
-keys are reported; a `@version` loses its `revision`. A seed is changed in a statenet and
-exported, never edited by hand.
+keys are reported; a `@version` loses its `revision`. The bytes of the seed's stream records are read from the owner's
+file stream store (`--streams-dir`, or `STATENET_STREAMS_DIR`) into `<dir>/streams`; a seed that holds stream records
+is refused without it. A seed is changed in a statenet and exported, never edited by hand.
 
 From code, `installSeed(seed, target)` installs a seed (`readSeed(dir)`) for an owner that holds nothing, as one batch
 under a write token over its addresses, and answers `present` without writing anything when the owner holds a
@@ -85,6 +86,28 @@ A released part lands with `@version.revision` set to the revision its namespace
 the installed body, and the next release diffs against it.
 `exportSeed(storage, owner, dir)` exports over any storage with `addresses(prefix)`, Postgres included (one
 `REPEATABLE READ` snapshot).
+
+A seed may carry the bytes of its stream records in `streams/<hash>`, each named by the SHA-256 of its bytes:
+`writeSeed(dir, seed, { streams })` writes them, `readSeedStreams(dir)` reads and checks them and
+`installSeedStreams(store, owner, streams)` puts them in an owner's stream store. `seed/3` carries the showcase's two
+files. `exportSeed(storage, owner, dir, { streamStore })` exports the bytes of the records it holds from a stream store.
+
+## Streams
+
+Stored media (pictures, audio, video, PDF, Word, Excel, GLB) are streams (docs/design/statenet-media.md). State holds
+the record, `{ type, size, source: 'sha256:<hex>', name?, duration?, width?, height? }` (`isStreamRecord`); the bytes
+are in the owner's `StreamStore`, keyed by owner and hash and never shared across owners. `createFileStreamStore(dir)`
+keeps them as files, `<dir>/<owner>/<hash[0..2]>/<hash>`; statenet-pg's `PgStreamStore` keeps them in Postgres. A
+stream is at most 100 MiB and an owner's at most 1 GiB.
+
+- `detectStreamType` checks a type by magic number, never by the claimed type or the name; HTML, XML, SVG and
+  executables are refused. Text (`.txt`, `.md`, `.csv`, `.json`, at most 1 MiB) is imported as state by `importText`
+  (CSV as `{ columns, records: { r1… } }`, Markdown and text as `{ paragraphs }`, JSON as it is) and keeps no stream.
+- `streamReferencesIn(state)` counts the records that hold each hash. `collectStreams` derives the owner's index,
+  `<owner>/system/streams`, and names the streams no record has held for the grace (`STREAM_GRACE_MS`, 24 hours),
+  which only the owner's node removes.
+- A stream is read by the path of the record that holds it, under that path's grants; a hash alone reads nothing. The
+  edge that serves and uploads them is stateui-mcp's `StreamEdge`.
 
 ## How it works
 

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -11,7 +12,8 @@ import type { FileEpochStorage } from './FileEpochStorage.js';
 import { createLocalNode, createLocalOwnershipStore } from './mesh/LocalNode.js';
 import type { LocalNode } from './mesh/LocalNode.js';
 import { BATCH_FILE } from './FileEpochStorage.js';
-import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
+import { createFileStreamStore } from './streams/FileStreamStore.js';
+import { exportSeed, fileSeedSource, holdsUnder, installSeed, installSeedStreams, readSeed, readSeedStreams, seedStreamsOf, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
 import type { Seed, SeedTarget } from './seed.js';
 import { parseSeedOptions, runSeed } from './seedCli.js';
 
@@ -472,5 +474,64 @@ describe('seed checks', () => {
         expect(stdout).toBe(`Exported 3 namespaces of 2 to ${out}\n`);
         expect(await readSeed(out)).toEqual(SEED);
         await expect(empty).rejects.toMatchObject({ code: 1, stderr: expect.stringContaining('holds nothing to export') });
+    });
+});
+
+describe('seed streams', () => {
+    it('should write, read and install the streams a seed carries', async () => {
+        // Arrange
+        const dir = join(await folder(), 'seed');
+        const data = new TextEncoder().encode('glb bytes');
+        const hash = createHash('sha256').update(data).digest('hex');
+        const seed: Seed = [{ path: 'data/media', state: { records: { r1: { clip: { type: 'audio/mpeg', size: data.length, source: `sha256:${hash}` } } } } }];
+        const store = createFileStreamStore(await folder());
+
+        // Act
+        await writeSeed(dir, seed, { streams: [{ hash, bytes: data }] });
+        const read = await readSeed(dir);
+        const streams = await readSeedStreams(dir);
+        const created = await installSeedStreams(store, '3', streams);
+
+        // Assert
+        expect(read).toEqual(seed);
+        expect(streams).toEqual([{ hash, bytes: data }]);
+        expect(created).toBe(1);
+        expect(await seedStreamsOf(seed, store, '3')).toEqual([{ hash, bytes: data }]);
+    });
+
+    it("should export the bytes of the seed's stream records from the stream store named, and refuse such a seed without one", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const data = new TextEncoder().encode('glb bytes');
+        const hash = createHash('sha256').update(data).digest('hex');
+        const streamsDir = await folder();
+        await installSeedStreams(createFileStreamStore(streamsDir), '5', [{ hash, bytes: data }]);
+        await installSeed([{ path: 'data/media', state: { records: { r1: { clip: { type: 'audio/mpeg', size: data.length, source: `sha256:${hash}` } } } } }], node.target('5'));
+        await stored(node.storage, '5/data/media');
+        const out = join(await folder(), 'seed');
+        const errors: string[] = [];
+
+        // Act
+        const refused = await runSeed(['export', '5', join(await folder(), 'none'), '--data-dir', node.dir], {}, () => undefined, (text) => errors.push(text));
+        const code = await runSeed(['export', '5', out, '--data-dir', node.dir, '--streams-dir', streamsDir], {}, () => undefined, () => undefined);
+
+        // Assert
+        expect(refused).toBe(1);
+        expect(errors.join('')).toContain('holds stream records');
+        expect(code).toBe(0);
+        expect(await readSeedStreams(out)).toEqual([{ hash, bytes: data }]);
+    });
+
+    it('should refuse a seed stream whose bytes are not its hash', async () => {
+        // Arrange
+        const dir = await folder();
+        await mkdir(join(dir, 'streams'), { recursive: true });
+        await writeFile(join(dir, 'streams', 'a'.repeat(64)), 'other');
+
+        // Act
+        const reading = readSeedStreams(dir);
+
+        // Assert
+        await expect(reading).rejects.toThrow(/does not hold the bytes of its hash/);
     });
 });

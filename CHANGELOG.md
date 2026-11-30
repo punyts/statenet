@@ -1,6 +1,37 @@
 # Changelog
 
 ## Unreleased
+- **A stream store's removal and puts hold under contention.** `StreamPut` answers `storedAt`; `remove(owner, hash,
+  storedAtMost?)` removes only when the stream was not stored again after `storedAtMost`; `cleanUp(owner, before)` removes
+  the bytes of puts cut short; the optional `exclusive(owner, work)` runs one collection at a time across servers
+  (`STREAM_PARTIAL_MS`, 1 hour). Fix: the file store places a stream with a hard link, so two puts of the same bytes
+  at once make one created, retries `EPERM`, `EBUSY` and `EACCES` on Windows, and removes stale temporary files.
+  Breaking for implementers. Tests: `src/streams/streams.test.ts` ("file stream store under contention").
+- **`importedJsonProblem(value)`** answers why imported JSON may not become state: a key `__proto__`, `constructor` or
+  `prototype`, an integer-like key, a stream source (`source: 'sha256:…'`) or more than `MAX_IMPORTED_DEPTH` (64)
+  levels. Test: `src/streams/streams.test.ts`.
+- **`statenet seed export` exports streams.** `--streams-dir` (or `STATENET_STREAMS_DIR`) names the owner's file stream
+  store, and the bytes of the seed's records go to `<dir>/streams`; a seed that holds records is refused without it.
+  Test: `src/seed.test.ts`.
+- **Stored media are streams** (docs/design/statenet-media.md, stage 2). A stream record
+  `{ type, size, source: 'sha256:<hex>', name?, duration?, width?, height? }` (`isStreamRecord`, `sourceOf`,
+  `hashOfSource`) names bytes in the owner's stream store. `StreamStore` (put while hashing, with a byte limit; stat;
+  open a range, both ends included; remove; list) keys streams by owner and hash, never across owners; the same bytes
+  are kept once. `createFileStreamStore(dir)` is the file adapter (`<dir>/<owner>/<hash[0..2]>/<hash>`, written under `tmp/`
+  and renamed into place). Limits: `MAX_STREAM_BYTES` 100 MiB, `MAX_OWNER_STREAM_BYTES` 1 GiB, grace `STREAM_GRACE_MS`
+  24 hours. `detectStreamType` checks types by magic number and never by the claimed type or name: PNG, JPEG, GIF,
+  WebP, PDF, Word and Excel (ZIP with `[Content_Types].xml`), GLB 2 (header length must be the size), MP3, M4A, MP4,
+  WebM, Ogg and WAV; HTML, XML, SVG and executables are refused. `streamReferencesIn` counts the records that hold each
+  hash anywhere in a state, and `collectStreams` derives the owner's index (`<owner>/system/streams`, key `streams`,
+  entries `s<hash>`) and which unreferenced streams the grace has let go. Text uploads are imported as state instead
+  (`importText`): CSV as `{ columns, records: { r1… } }` (at most `MAX_IMPORTED_ROWS`, 10,000), Markdown and text as
+  `{ paragraphs }`, JSON as it is, at most 1 MiB (`MAX_IMPORTED_TEXT_BYTES`). Tests: `src/streams/streams.test.ts`,
+  `src/streams/detect.test.ts`.
+- **Seeds carry streams.** `writeSeed(dir, seed, { streams })` writes each stream's bytes to `streams/<hash>` (the name
+  must be the SHA-256 of the bytes); `readSeedStreams(dir)` reads and checks them, `installSeedStreams(store, owner,
+  streams)` puts them in an owner's store, and `readSeed` skips the folder. `seed/3` (the showcase) carries the two
+  shipped files, `landscape.png` and `box.glb`, as stream records and their bytes. `statenet seed export` does not
+  export streams yet. Test: `src/seed.test.ts`.
 - **Seeds keep releases; the library seed owner 4** (docs/design/statenet-seed.md, "The library seed"). Breaking. A
   seed keeps a part's `@version` (version, hash, base) and leaves out only its `revision`, which names a revision of the
   statenet it was released in: `seed export` strips the revision, and a seed holding one (or a `@version` that is not
