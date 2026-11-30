@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "5fae8d5c-5bfa-500a-ad02-ccacd89b8527",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The header of the showcase: its title and the switches of the theme preset and of light or dark",
+  "category": "layout",
+  "purposes": [
+    "header of every showcase screen",
+    "switch the theme preset and the mode"
+  ],
+  "tree": {
+    "component": "toolbar",
+    "align": "between",
+    "children": {
+      "title": {
+        "component": "text",
+        "textRole": "title",
+        "_text": "Component showcase"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "theme": {
+            "component": "segmented",
+            "size": "sm",
+            "_label": "Theme preset",
+            "options": {
+              "showcase-clean": {
+                "_label": "Clean"
+              },
+              "showcase-professional": {
+                "_label": "Professional"
+              },
+              "showcase-playful": {
+                "_label": "Playful"
+              },
+              "showcase-moody": {
+                "_label": "Moody"
+              }
+            },
+            "<-value": "$.data.preferences.current.theme",
+            "on": {
+              "change": [
+                {
+                  "command": "set",
+                  "target": "$.theme.active.theme",
+                  "from": ".value"
+                }
+              ]
+            }
+          },
+          "mode": {
+            "component": "segmented",
+            "size": "sm",
+            "iconOnly": true,
+            "_label": "Light or dark",
+            "options": {
+              "light": {
+                "_label": "Light",
+                "icon": "sun"
+              },
+              "dark": {
+                "_label": "Dark",
+                "icon": "moon"
+              }
+            },
+            "<-value": "$.data.preferences.current.mode",
+            "on": {
+              "change": [
+                {
+                  "command": "set",
+                  "target": "$.theme.active.mode",
+                  "from": ".value"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.title._text",
+      "description": "The title at the start of the header"
+    }
+  ]
+}

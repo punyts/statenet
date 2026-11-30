@@ -1,0 +1,1768 @@
+{
+  "@part": {
+    "id": "ef1a62a6-f06d-596f-b8c7-fa00e2612fb2",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Tide & Timber",
+  "uses": {
+    "themes": [
+      "tide"
+    ],
+    "data": {
+      "products": {
+        "dataset": "tide-products"
+      },
+      "categories": {
+        "dataset": "tide-categories"
+      },
+      "orders": {
+        "dataset": "tide-orders"
+      },
+      "bag": {
+        "model": "tide-bag-line",
+        "scope": "person"
+      },
+      "totals": {
+        "model": "tide-totals",
+        "scope": "person"
+      },
+      "session": {
+        "model": "tide-session",
+        "scope": "person"
+      },
+      "checkout": {
+        "model": "tide-checkout",
+        "scope": "person"
+      },
+      "account": {
+        "model": "tide-account",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Tide & Timber",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "tide-header",
+            "children": {
+              "bag": {
+                "children": {
+                  "count": {
+                    "<-count": "$.data.totals.items"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "lg",
+            "placement": {
+              "grow": 1
+            },
+            "layout": {
+              "type": "column"
+            },
+            "children": {
+              "hero": {
+                "component": "panel",
+                "elevation": "raised",
+                "padding": "lg",
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "collapseBelow": "md"
+                },
+                "children": {
+                  "words": {
+                    "component": "panel",
+                    "padding": "none",
+                    "children": {
+                      "title": {
+                        "component": "text",
+                        "element": "h1",
+                        "textRole": "display",
+                        "_text": "Small-batch goods for a calmer home"
+                      },
+                      "story": {
+                        "component": "text",
+                        "element": "p",
+                        "_text": "We work with a handful of studios along the coast: potters, weavers and woodworkers who make things slowly and well. Every piece is made in small runs, so what you buy was shaped by a person, not a line."
+                      },
+                      "go": {
+                        "component": "button",
+                        "size": "lg",
+                        "_title": "Shop the collection",
+                        "on": {
+                          "press": [
+                            {
+                              "command": "set",
+                              "target": "$.data.session.category",
+                              "value": "all"
+                            },
+                            {
+                              "command": "navigate",
+                              "target": "shop"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "picture": {
+                    "component": "image",
+                    "ratio": "4:3",
+                    "radius": "lg",
+                    "<-src": "$.data.products.wool-throw.image",
+                    "_alt": "A folded lambswool throw"
+                  }
+                }
+              },
+              "categories": {
+                "component": "panel",
+                "padding": "none",
+                "_title": "Shop by room",
+                "layout": {
+                  "type": "column"
+                },
+                "children": {
+                  "grid": {
+                    "component": "recordGrid",
+                    "placement": {
+                      "height": "270px"
+                    },
+                    "<-records": "$.data.categories",
+                    "theme": {
+                      "recordgrid": {
+                        "itemmin": "200px",
+                        "itemheight": "250px"
+                      }
+                    },
+                    "row": {
+                      "component": "card",
+                      "interactive": true,
+                      "padding": "sm",
+                      "<-_title": "$row.title",
+                      "<-_subtitle": "$row.blurb",
+                      "media": {
+                        "component": "image",
+                        "<-src": "$row.image",
+                        "<-_alt": "$row.title",
+                        "ratio": "4:3"
+                      },
+                      "on": {
+                        "press": [
+                          {
+                            "command": "set",
+                            "target": "$.data.session.category",
+                            "value": "$row.id"
+                          },
+                          {
+                            "command": "navigate",
+                            "target": "shop"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "featured": {
+                "component": "panel",
+                "padding": "none",
+                "_title": "Made this season",
+                "_description": "A few pieces the studios are proud of right now",
+                "layout": {
+                  "type": "column"
+                },
+                "children": {
+                  "grid": {
+                    "component": "recordGrid",
+                    "placement": {
+                      "height": "350px"
+                    },
+                    "<-records": "$.data.session.featured.records",
+                    "theme": {
+                      "recordgrid": {
+                        "itemmin": "230px",
+                        "itemheight": "330px"
+                      }
+                    },
+                    "row": {
+                      "component": "card",
+                      "interactive": true,
+                      "padding": "sm",
+                      "<-_title": "$row.title",
+                      "<-_subtitle": "$row.categoryTitle",
+                      "media": {
+                        "component": "image",
+                        "<-src": "$row.image",
+                        "<-_alt": "$row.title",
+                        "ratio": "4:3"
+                      },
+                      "children": {
+                        "price": {
+                          "component": "stat",
+                          "size": "sm",
+                          "format": "currency",
+                          "currency": "USD",
+                          "fractionDigits": 0,
+                          "_label": "Price",
+                          "<-value": "$row.price"
+                        }
+                      },
+                      "on": {
+                        "press": [
+                          {
+                            "command": "set",
+                            "target": "$.data.session.product",
+                            "value": "$row"
+                          },
+                          {
+                            "command": "navigate",
+                            "target": "product"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "footer": {
+            "component": "tide-footer"
+          }
+        }
+      }
+    },
+    "shop": {
+      "title": "Shop",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "tide-header",
+            "children": {
+              "bag": {
+                "children": {
+                  "count": {
+                    "<-count": "$.data.totals.items"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "lg",
+            "placement": {
+              "grow": 1
+            },
+            "layout": {
+              "type": "column"
+            },
+            "children": {
+              "top": {
+                "component": "panel",
+                "padding": "none",
+                "_title": "The collection",
+                "layout": {
+                  "type": "row",
+                  "align": "center",
+                  "wrap": true
+                },
+                "children": {
+                  "category": {
+                    "component": "segmented",
+                    "_label": "Room",
+                    "placement": {
+                      "grow": 1
+                    },
+                    "<-value": "$.data.session.category",
+                    "options": {
+                      "all": {
+                        "_label": "Everything"
+                      },
+                      "lighting": {
+                        "_label": "Lighting"
+                      },
+                      "ceramics": {
+                        "_label": "Ceramics"
+                      },
+                      "textiles": {
+                        "_label": "Textiles"
+                      },
+                      "kitchen": {
+                        "_label": "Kitchen"
+                      }
+                    }
+                  },
+                  "search": {
+                    "component": "searchBox",
+                    "_label": "Search the collection",
+                    "_placeholder": "Search",
+                    "<-value": "$.data.session.search"
+                  }
+                }
+              },
+              "count": {
+                "component": "text",
+                "textRole": "caption",
+                "<-_text": "$.data.session.notice"
+              },
+              "grid": {
+                "component": "recordGrid",
+                "placement": {
+                  "height": "calc(100vh - 230px)"
+                },
+                "<-records": "$.data.session.results.records",
+                "theme": {
+                  "recordgrid": {
+                    "itemmin": "230px",
+                    "itemheight": "330px"
+                  }
+                },
+                "row": {
+                  "component": "card",
+                  "interactive": true,
+                  "padding": "sm",
+                  "<-_title": "$row.title",
+                  "<-_subtitle": "$row.categoryTitle",
+                  "media": {
+                    "component": "image",
+                    "<-src": "$row.image",
+                    "<-_alt": "$row.title",
+                    "ratio": "4:3"
+                  },
+                  "children": {
+                    "price": {
+                      "component": "stat",
+                      "size": "sm",
+                      "format": "currency",
+                      "currency": "USD",
+                      "fractionDigits": 0,
+                      "_label": "Price",
+                      "<-value": "$row.price"
+                    }
+                  },
+                  "on": {
+                    "press": [
+                      {
+                        "command": "set",
+                        "target": "$.data.session.product",
+                        "value": "$row"
+                      },
+                      {
+                        "command": "navigate",
+                        "target": "product"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "footer": {
+            "component": "tide-footer"
+          }
+        }
+      }
+    },
+    "product": {
+      "title": "Product",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "tide-header",
+            "children": {
+              "bag": {
+                "children": {
+                  "count": {
+                    "<-count": "$.data.totals.items"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "lg",
+            "placement": {
+              "grow": 1
+            },
+            "layout": {
+              "type": "column"
+            },
+            "children": {
+              "back": {
+                "component": "link",
+                "_text": "← Back to the collection",
+                "screen": "shop"
+              },
+              "detail": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "gap": "lg",
+                  "collapseBelow": "md"
+                },
+                "children": {
+                  "picture": {
+                    "component": "image",
+                    "ratio": "4:3",
+                    "radius": "lg",
+                    "placement": {
+                      "rowSpan": 3
+                    },
+                    "<-src": "$.data.session.product.image",
+                    "<-_alt": "$.data.session.product.title"
+                  },
+                  "words": {
+                    "component": "panel",
+                    "padding": "none",
+                    "children": {
+                      "room": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "tone": "accent",
+                        "<-_text": "$.data.session.product.categoryTitle"
+                      },
+                      "title": {
+                        "component": "text",
+                        "element": "h1",
+                        "textRole": "display",
+                        "<-_text": "$.data.session.product.title"
+                      },
+                      "price": {
+                        "component": "stat",
+                        "format": "currency",
+                        "currency": "USD",
+                        "fractionDigits": 0,
+                        "_label": "Price",
+                        "<-value": "$.data.session.product.price"
+                      },
+                      "description": {
+                        "component": "text",
+                        "element": "p",
+                        "<-_text": "$.data.session.product.description"
+                      },
+                      "details": {
+                        "component": "text",
+                        "element": "p",
+                        "textRole": "caption",
+                        "<-_text": "$.data.session.product.details"
+                      },
+                      "stock": {
+                        "component": "badge",
+                        "variant": "soft",
+                        "<-_text": "$.data.session.stockNote",
+                        "<-tone": "$.data.session.stockTone"
+                      }
+                    }
+                  },
+                  "buy": {
+                    "component": "panel",
+                    "bordered": true,
+                    "layout": {
+                      "type": "row",
+                      "align": "end",
+                      "wrap": true
+                    },
+                    "children": {
+                      "qty": {
+                        "component": "numberField",
+                        "_label": "Quantity",
+                        "stepper": true,
+                        "min": 1,
+                        "max": 20,
+                        "step": 1,
+                        "placement": {
+                          "grow": 1
+                        },
+                        "<-value": "$.data.session.qty"
+                      },
+                      "add": {
+                        "component": "button",
+                        "size": "lg",
+                        "icon": "shopping-bag-plus",
+                        "_title": "Add to bag",
+                        "<-disabled": "$.data.session.soldOut"
+                      }
+                    }
+                  },
+                  "added": {
+                    "component": "alert",
+                    "tone": "success",
+                    "variant": "soft",
+                    "_title": "Added to your bag",
+                    "_text": "It will wait there while you look around.",
+                    "<-open": "$.data.session.addedOpen",
+                    "actions": {
+                      "component": "button",
+                      "variant": "outline",
+                      "size": "sm",
+                      "_title": "See the bag",
+                      "on": {
+                        "press": {
+                          "command": "navigate",
+                          "target": "bag"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "footer": {
+            "component": "tide-footer"
+          }
+        }
+      }
+    },
+    "bag": {
+      "title": "Bag",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "tide-header",
+            "children": {
+              "bag": {
+                "children": {
+                  "count": {
+                    "<-count": "$.data.totals.items"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "lg",
+            "placement": {
+              "grow": 1
+            },
+            "layout": {
+              "type": "column"
+            },
+            "children": {
+              "lines": {
+                "component": "panel",
+                "padding": "none",
+                "_title": "Your bag",
+                "layout": {
+                  "type": "grid",
+                  "cols": 3,
+                  "gap": "lg",
+                  "collapseBelow": "md"
+                },
+                "children": {
+                  "table": {
+                    "component": "table",
+                    "placement": {
+                      "span": 2,
+                      "height": "420px"
+                    },
+                    "_empty": "Your bag is empty. The collection is one click away.",
+                    "<-items": "$.data.bag",
+                    "columns": {
+                      "item": {
+                        "_title": "Piece",
+                        "field": "title",
+                        "width": "2fr"
+                      },
+                      "price": {
+                        "_title": "Price",
+                        "field": "price",
+                        "format": "currency",
+                        "currency": "USD",
+                        "align": "end"
+                      },
+                      "qty": {
+                        "_title": "Quantity",
+                        "width": "170px",
+                        "cell": {
+                          "component": "numberField",
+                          "_label": "Quantity",
+                          "titlePosition": "hidden",
+                          "size": "sm",
+                          "stepper": true,
+                          "min": 1,
+                          "max": 20,
+                          "step": 1,
+                          "<-value": "$row.qty"
+                        }
+                      },
+                      "lineTotal": {
+                        "_title": "Total",
+                        "field": "lineTotal",
+                        "format": "currency",
+                        "currency": "USD",
+                        "align": "end"
+                      },
+                      "remove": {
+                        "_title": "Remove",
+                        "width": "90px",
+                        "align": "end",
+                        "cell": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "tone": "danger",
+                          "size": "sm",
+                          "icon": "trash",
+                          "iconPosition": "only",
+                          "_title": "Remove from the bag",
+                          "on": {
+                            "press": {
+                              "command": "delete",
+                              "target": "$row"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "summary": {
+                    "component": "panel",
+                    "bordered": true,
+                    "_title": "Summary",
+                    "children": {
+                      "totals": {
+                        "component": "descriptionList",
+                        "<-record": "$.data.totals",
+                        "items": {
+                          "subtotal": {
+                            "_term": "Subtotal",
+                            "field": "subtotal",
+                            "format": "currency",
+                            "currency": "USD"
+                          },
+                          "shipping": {
+                            "_term": "Delivery",
+                            "field": "shipping",
+                            "format": "currency",
+                            "currency": "USD"
+                          },
+                          "tax": {
+                            "_term": "Tax",
+                            "field": "tax",
+                            "format": "currency",
+                            "currency": "USD"
+                          },
+                          "total": {
+                            "_term": "Total",
+                            "field": "total",
+                            "format": "currency",
+                            "currency": "USD"
+                          }
+                        }
+                      },
+                      "note": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "_text": "Delivery is free over $75."
+                      },
+                      "checkout": {
+                        "component": "button",
+                        "size": "lg",
+                        "fill": true,
+                        "_title": "Check out",
+                        "<-disabled": "$.data.totals.empty",
+                        "on": {
+                          "press": {
+                            "command": "navigate",
+                            "target": "checkout"
+                          }
+                        }
+                      },
+                      "more": {
+                        "component": "link",
+                        "_text": "Keep shopping",
+                        "screen": "shop"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "footer": {
+            "component": "tide-footer"
+          }
+        }
+      }
+    },
+    "checkout": {
+      "title": "Checkout",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "tide-header",
+            "children": {
+              "bag": {
+                "children": {
+                  "count": {
+                    "<-count": "$.data.totals.items"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "lg",
+            "placement": {
+              "grow": 1
+            },
+            "layout": {
+              "type": "column"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "element": "h1",
+                "textRole": "title",
+                "_text": "Checkout"
+              },
+              "problem": {
+                "component": "alert",
+                "tone": "danger",
+                "variant": "soft",
+                "_title": "The payment did not go through",
+                "<-_text": "$.data.checkout.error",
+                "<-open": "$.data.checkout.failed"
+              },
+              "form": {
+                "component": "form",
+                "validateOn": "submit",
+                "layout": {
+                  "type": "grid",
+                  "cols": 3,
+                  "gap": "lg",
+                  "collapseBelow": "md"
+                },
+                "children": {
+                  "details": {
+                    "component": "panel",
+                    "bordered": true,
+                    "placement": {
+                      "span": 2
+                    },
+                    "_title": "Where should it go?",
+                    "children": {
+                      "name": {
+                        "component": "textField",
+                        "_label": "Full name",
+                        "required": true,
+                        "<-value": "$.data.checkout.name"
+                      },
+                      "email": {
+                        "component": "textField",
+                        "_label": "Email address",
+                        "required": true,
+                        "<-value": "$.data.checkout.email",
+                        "inputType": "email",
+                        "pattern": "email"
+                      },
+                      "address": {
+                        "component": "textField",
+                        "_label": "Street address",
+                        "required": true,
+                        "<-value": "$.data.checkout.address"
+                      },
+                      "place": {
+                        "component": "panel",
+                        "padding": "none",
+                        "layout": {
+                          "type": "grid",
+                          "cols": 3,
+                          "collapseBelow": "sm"
+                        },
+                        "children": {
+                          "city": {
+                            "component": "textField",
+                            "_label": "City",
+                            "required": true,
+                            "<-value": "$.data.checkout.city"
+                          },
+                          "postcode": {
+                            "component": "textField",
+                            "_label": "Postcode",
+                            "required": true,
+                            "<-value": "$.data.checkout.postcode"
+                          },
+                          "country": {
+                            "component": "selectField",
+                            "_label": "Country",
+                            "required": true,
+                            "<-value": "$.data.checkout.country",
+                            "options": {
+                              "US": {
+                                "_label": "United States"
+                              },
+                              "CA": {
+                                "_label": "Canada"
+                              },
+                              "GB": {
+                                "_label": "United Kingdom"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "payment": {
+                        "component": "divider",
+                        "_label": "Payment"
+                      },
+                      "cardName": {
+                        "component": "textField",
+                        "_label": "Name on card",
+                        "required": true,
+                        "<-value": "$.data.checkout.cardName",
+                        "_help": "This demo checkout asks for no card number: the payment goes to a mock that charges nothing."
+                      }
+                    }
+                  },
+                  "summary": {
+                    "component": "panel",
+                    "bordered": true,
+                    "_title": "Your order",
+                    "children": {
+                      "totals": {
+                        "component": "descriptionList",
+                        "<-record": "$.data.totals",
+                        "items": {
+                          "subtotal": {
+                            "_term": "Subtotal",
+                            "field": "subtotal",
+                            "format": "currency",
+                            "currency": "USD"
+                          },
+                          "shipping": {
+                            "_term": "Delivery",
+                            "field": "shipping",
+                            "format": "currency",
+                            "currency": "USD"
+                          },
+                          "tax": {
+                            "_term": "Tax",
+                            "field": "tax",
+                            "format": "currency",
+                            "currency": "USD"
+                          },
+                          "total": {
+                            "_term": "Total",
+                            "field": "total",
+                            "format": "currency",
+                            "currency": "USD"
+                          }
+                        }
+                      },
+                      "place": {
+                        "component": "button",
+                        "size": "lg",
+                        "fill": true,
+                        "_title": "Place order",
+                        "<-busy": "$.data.checkout.busy",
+                        "<-disabled": "$.data.totals.empty",
+                        "on": {
+                          "press": {
+                            "command": "submit",
+                            "target": "$parent"
+                          }
+                        }
+                      },
+                      "back": {
+                        "component": "link",
+                        "_text": "Back to the bag",
+                        "screen": "bag"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "footer": {
+            "component": "tide-footer"
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "title": "Thank you",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "tide-header",
+            "children": {
+              "bag": {
+                "children": {
+                  "count": {
+                    "<-count": "$.data.totals.items"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "lg",
+            "placement": {
+              "grow": 1
+            },
+            "layout": {
+              "type": "column"
+            },
+            "children": {
+              "thanks": {
+                "component": "panel",
+                "elevation": "raised",
+                "padding": "lg",
+                "children": {
+                  "title": {
+                    "component": "text",
+                    "element": "h1",
+                    "textRole": "display",
+                    "_text": "Thank you. It’s on its way to being packed."
+                  },
+                  "line": {
+                    "component": "text",
+                    "element": "p",
+                    "_text": "We have your order and a studio has been told. You can follow it under Account."
+                  },
+                  "facts": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.checkout",
+                    "items": {
+                      "orderNumber": {
+                        "_term": "Order",
+                        "field": "orderNumber"
+                      },
+                      "orderTotal": {
+                        "_term": "Paid",
+                        "field": "orderTotal",
+                        "format": "currency",
+                        "currency": "USD"
+                      },
+                      "paymentRef": {
+                        "_term": "Payment reference",
+                        "field": "paymentRef"
+                      },
+                      "paymentMode": {
+                        "_term": "Paid through",
+                        "field": "paymentMode"
+                      }
+                    }
+                  },
+                  "next": {
+                    "component": "toolbar",
+                    "children": {
+                      "orders": {
+                        "component": "button",
+                        "_title": "See my orders",
+                        "on": {
+                          "press": {
+                            "command": "navigate",
+                            "target": "account"
+                          }
+                        }
+                      },
+                      "shop": {
+                        "component": "button",
+                        "variant": "outline",
+                        "_title": "Keep shopping",
+                        "on": {
+                          "press": {
+                            "command": "navigate",
+                            "target": "shop"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "footer": {
+            "component": "tide-footer"
+          }
+        }
+      }
+    },
+    "account": {
+      "title": "Account",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "tide-header",
+            "children": {
+              "bag": {
+                "children": {
+                  "count": {
+                    "<-count": "$.data.totals.items"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "lg",
+            "placement": {
+              "grow": 1
+            },
+            "layout": {
+              "type": "column"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "element": "h1",
+                "textRole": "title",
+                "_text": "Your account"
+              },
+              "profile": {
+                "component": "form",
+                "validateOn": "submit",
+                "children": {
+                  "box": {
+                    "component": "panel",
+                    "bordered": true,
+                    "_title": "Your details",
+                    "_description": "Used to fill in the checkout and to find your orders",
+                    "children": {
+                      "name": {
+                        "component": "textField",
+                        "_label": "Full name",
+                        "required": true,
+                        "<-value": "$.data.account.name"
+                      },
+                      "email": {
+                        "component": "textField",
+                        "_label": "Email address",
+                        "required": true,
+                        "<-value": "$.data.account.email",
+                        "inputType": "email",
+                        "pattern": "email"
+                      },
+                      "address": {
+                        "component": "textField",
+                        "_label": "Street address",
+                        "required": true,
+                        "<-value": "$.data.account.address"
+                      },
+                      "place": {
+                        "component": "panel",
+                        "padding": "none",
+                        "layout": {
+                          "type": "grid",
+                          "cols": 3,
+                          "collapseBelow": "sm"
+                        },
+                        "children": {
+                          "city": {
+                            "component": "textField",
+                            "_label": "City",
+                            "required": true,
+                            "<-value": "$.data.account.city"
+                          },
+                          "postcode": {
+                            "component": "textField",
+                            "_label": "Postcode",
+                            "required": true,
+                            "<-value": "$.data.account.postcode"
+                          },
+                          "country": {
+                            "component": "selectField",
+                            "_label": "Country",
+                            "required": true,
+                            "<-value": "$.data.account.country",
+                            "options": {
+                              "US": {
+                                "_label": "United States"
+                              },
+                              "CA": {
+                                "_label": "Canada"
+                              },
+                              "GB": {
+                                "_label": "United Kingdom"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "children": {
+                    "save": {
+                      "component": "button",
+                      "_title": "Save details",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    },
+                    "saved": {
+                      "component": "badge",
+                      "tone": "success",
+                      "variant": "soft",
+                      "icon": "check",
+                      "_text": "Saved",
+                      "<-hidden": "$.data.account.unsaved"
+                    }
+                  }
+                }
+              },
+              "orders": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Your orders",
+                "_description": "Orders placed with the email address above",
+                "layout": {
+                  "type": "column"
+                },
+                "children": {
+                  "table": {
+                    "component": "table",
+                    "placement": {
+                      "height": "320px"
+                    },
+                    "_empty": "No orders yet for this email address.",
+                    "<-items": "$.data.session.orders.records",
+                    "columns": {
+                      "number": {
+                        "_title": "Order",
+                        "field": "number"
+                      },
+                      "placedOn": {
+                        "_title": "Placed",
+                        "field": "placedOn"
+                      },
+                      "summary": {
+                        "_title": "Contents",
+                        "field": "summary"
+                      },
+                      "status": {
+                        "_title": "Status",
+                        "cell": {
+                          "component": "badge",
+                          "variant": "soft",
+                          "tone": "accent",
+                          "<-_text": "$row.status"
+                        }
+                      },
+                      "total": {
+                        "_title": "Total",
+                        "field": "total",
+                        "format": "currency",
+                        "currency": "USD",
+                        "align": "end"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "footer": {
+            "component": "tide-footer"
+          }
+        }
+      }
+    }
+  },
+  "logic": {
+    "rules": {
+      "featured": {
+        "when": {
+          "path": "$.data.products"
+        },
+        "do": [
+          {
+            "command": "query",
+            "from": "$.data.products",
+            "filter": "$record.featured == true",
+            "sort": "title",
+            "into": "$.data.session.featured"
+          }
+        ]
+      },
+      "results-products": {
+        "when": {
+          "path": "$.data.products"
+        },
+        "do": [
+          {
+            "command": "query",
+            "from": "$.data.products",
+            "filter": "($.data.session.category == 'all' || $record.category == $.data.session.category) && (empty($.data.session.search) || includes(lower($record.title), lower($.data.session.search)))",
+            "sort": "title",
+            "into": "$.data.session.results"
+          }
+        ]
+      },
+      "results-category": {
+        "when": {
+          "path": "$.data.session.category"
+        },
+        "do": [
+          {
+            "command": "query",
+            "from": "$.data.products",
+            "filter": "($.data.session.category == 'all' || $record.category == $.data.session.category) && (empty($.data.session.search) || includes(lower($record.title), lower($.data.session.search)))",
+            "sort": "title",
+            "into": "$.data.session.results"
+          }
+        ]
+      },
+      "results-search": {
+        "when": {
+          "path": "$.data.session.search",
+          "debounce": 250
+        },
+        "do": [
+          {
+            "command": "query",
+            "from": "$.data.products",
+            "filter": "($.data.session.category == 'all' || $record.category == $.data.session.category) && (empty($.data.session.search) || includes(lower($record.title), lower($.data.session.search)))",
+            "sort": "title",
+            "into": "$.data.session.results"
+          }
+        ]
+      },
+      "result-count": {
+        "when": {
+          "path": "$.data.session.results.total"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.session.notice",
+            "value": "{{ $.data.session.results.total == 1 ? '1 piece' : join([string($.data.session.results.total), 'pieces'], ' ') }}"
+          }
+        ]
+      },
+      "opened": {
+        "when": {
+          "path": "$.data.session.product.id"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.session.qty",
+            "value": 1
+          },
+          {
+            "command": "set",
+            "target": "$.data.session.addedOpen",
+            "value": false
+          }
+        ]
+      },
+      "add": {
+        "when": {
+          "path": "$.raised.screens.product.children.content.children.detail.children.buy.children.add.press",
+          "if": "!empty($.data.session.product.id) && $.data.session.product.stock > 0"
+        },
+        "do": [
+          {
+            "command": "merge",
+            "target": "$.data.bag.{{ $.data.session.product.id }}",
+            "value": {
+              "id": "{{ $.data.session.product.id }}",
+              "title": "{{ $.data.session.product.title }}",
+              "price": "{{ $.data.session.product.price }}",
+              "image": "{{ $.data.session.product.image }}"
+            }
+          },
+          {
+            "command": "increment",
+            "target": "$.data.bag.{{ $.data.session.product.id }}.qty",
+            "value": "{{ $.data.session.qty }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.session.addedOpen",
+            "value": true
+          }
+        ]
+      },
+      "line-total": {
+        "when": {
+          "path": "$.data.bag.{id}"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.bag.{id}.lineTotal",
+            "value": "{{ $trigger.qty * $trigger.price }}"
+          }
+        ]
+      },
+      "totals": {
+        "when": {
+          "path": "$.data.bag"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.totals.items",
+            "value": "{{ sum($.data.bag, 'qty') }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.totals.empty",
+            "value": "{{ sum($.data.bag, 'qty') == 0 }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.totals.subtotal",
+            "value": "{{ sum($.data.bag, 'lineTotal') }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.totals.shipping",
+            "value": "{{ (sum($.data.bag, 'lineTotal') == 0 ? 0 : sum($.data.bag, 'lineTotal') >= 75 ? 0 : 6.5) }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.totals.tax",
+            "value": "{{ round(sum($.data.bag, 'lineTotal') * 0.08, 2) }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.totals.total",
+            "value": "{{ round(sum($.data.bag, 'lineTotal') + (sum($.data.bag, 'lineTotal') == 0 ? 0 : sum($.data.bag, 'lineTotal') >= 75 ? 0 : 6.5) + round(sum($.data.bag, 'lineTotal') * 0.08, 2), 2) }}"
+          }
+        ]
+      },
+      "prefill": {
+        "when": {
+          "path": "$.route.screen",
+          "is": "checkout",
+          "if": "$.data.account.saved == true && empty($.data.checkout.name)"
+        },
+        "do": [
+          {
+            "command": "copy",
+            "from": "$.data.account.name",
+            "target": "$.data.checkout.name"
+          },
+          {
+            "command": "copy",
+            "from": "$.data.account.email",
+            "target": "$.data.checkout.email"
+          },
+          {
+            "command": "copy",
+            "from": "$.data.account.address",
+            "target": "$.data.checkout.address"
+          },
+          {
+            "command": "copy",
+            "from": "$.data.account.city",
+            "target": "$.data.checkout.city"
+          },
+          {
+            "command": "copy",
+            "from": "$.data.account.postcode",
+            "target": "$.data.checkout.postcode"
+          },
+          {
+            "command": "copy",
+            "from": "$.data.account.country",
+            "target": "$.data.checkout.country"
+          }
+        ]
+      },
+      "profile-saved": {
+        "when": {
+          "path": "$.raised.screens.account.children.content.children.profile.submitted"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.account.saved",
+            "value": true
+          },
+          {
+            "command": "set",
+            "target": "$.data.account.unsaved",
+            "value": false
+          },
+          {
+            "command": "query",
+            "from": "$.data.orders",
+            "filter": "!empty($.data.account.email) && lower($record.email) == lower($.data.account.email)",
+            "sort": "-placedAt",
+            "into": "$.data.session.orders"
+          }
+        ]
+      },
+      "my-orders": {
+        "when": {
+          "path": "$.data.orders"
+        },
+        "do": [
+          {
+            "command": "query",
+            "from": "$.data.orders",
+            "filter": "!empty($.data.account.email) && lower($record.email) == lower($.data.account.email)",
+            "sort": "-placedAt",
+            "into": "$.data.session.orders"
+          }
+        ]
+      },
+      "my-orders-email": {
+        "when": {
+          "path": "$.data.account.email",
+          "debounce": 400
+        },
+        "do": [
+          {
+            "command": "query",
+            "from": "$.data.orders",
+            "filter": "!empty($.data.account.email) && lower($record.email) == lower($.data.account.email)",
+            "sort": "-placedAt",
+            "into": "$.data.session.orders"
+          }
+        ]
+      }
+    },
+    "tables": {
+      "stock": {
+        "inputs": {
+          "stock": {
+            "path": "$.data.session.product.stock",
+            "breaks": [
+              1,
+              6
+            ]
+          }
+        },
+        "outputs": {
+          "note": "$.data.session.stockNote",
+          "tone": "$.data.session.stockTone",
+          "soldOut": "$.data.session.soldOut"
+        },
+        "rows": [
+          {
+            "stock": "<1",
+            "note": "Sold out",
+            "tone": "danger",
+            "soldOut": true
+          },
+          {
+            "stock": "<6",
+            "note": "Only a few left",
+            "tone": "warning",
+            "soldOut": false
+          },
+          {
+            "note": "In stock",
+            "tone": "success",
+            "soldOut": false
+          }
+        ]
+      }
+    },
+    "machines": {
+      "checkout": {
+        "state": "$.data.checkout.phase",
+        "initial": "idle",
+        "transitions": [
+          {
+            "from": "idle",
+            "when": {
+              "path": "$.raised.screens.checkout.children.content.children.form.submitted",
+              "if": "$.data.totals.items > 0"
+            },
+            "to": "paying",
+            "do": [
+              {
+                "command": "set",
+                "target": "$.data.checkout.failed",
+                "value": false
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.busy",
+                "value": true
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.orderNumber",
+                "value": "{{ join(['TT', join([slice(now(), 2, 4), slice(now(), 5, 7), slice(now(), 8, 10)], ''), join([slice(now(), 11, 13), slice(now(), 14, 16), slice(now(), 17, 19)], '')], '-') }}"
+              },
+              {
+                "command": "call",
+                "target": "payment.charge",
+                "as": "pay",
+                "value": {
+                  "amount": "{{ $.data.totals.total }}",
+                  "currency": "USD",
+                  "orderNumber": "{{ join(['TT', join([slice(now(), 2, 4), slice(now(), 5, 7), slice(now(), 8, 10)], ''), join([slice(now(), 11, 13), slice(now(), 14, 16), slice(now(), 17, 19)], '')], '-') }}"
+                }
+              }
+            ]
+          },
+          {
+            "from": "paying",
+            "when": {
+              "result": "pay",
+              "is": "accepted"
+            },
+            "to": "saving",
+            "do": [
+              {
+                "command": "set",
+                "target": "$.data.checkout.paymentRef",
+                "value": "{{ $result.value.ref }}"
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.paymentMode",
+                "value": "{{ $result.value.mode }}"
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.orderTotal",
+                "value": "{{ $.data.totals.total }}"
+              },
+              {
+                "command": "save-data",
+                "into": "$.data.orders",
+                "key": "{{ lower($.data.checkout.orderNumber) }}",
+                "as": "saved",
+                "value": {
+                  "number": "{{ $.data.checkout.orderNumber }}",
+                  "placedAt": "{{ now() }}",
+                  "placedOn": "{{ today() }}",
+                  "status": "paid",
+                  "name": "{{ $.data.checkout.name }}",
+                  "email": "{{ $.data.checkout.email }}",
+                  "address": "{{ $.data.checkout.address }}",
+                  "city": "{{ $.data.checkout.city }}",
+                  "postcode": "{{ $.data.checkout.postcode }}",
+                  "country": "{{ $.data.checkout.country }}",
+                  "lines": "{{ $.data.bag }}",
+                  "summary": "{{ $.data.totals.items == 1 ? '1 piece' : join([string($.data.totals.items), 'pieces'], ' ') }}",
+                  "items": "{{ $.data.totals.items }}",
+                  "subtotal": "{{ $.data.totals.subtotal }}",
+                  "shipping": "{{ $.data.totals.shipping }}",
+                  "tax": "{{ $.data.totals.tax }}",
+                  "total": "{{ $.data.totals.total }}",
+                  "paymentRef": "{{ $result.value.ref }}",
+                  "paymentMode": "{{ $result.value.mode }}"
+                }
+              }
+            ]
+          },
+          {
+            "from": "paying",
+            "when": {
+              "result": "pay",
+              "is": "rejected"
+            },
+            "to": "idle",
+            "do": [
+              {
+                "command": "set",
+                "target": "$.data.checkout.error",
+                "value": "{{ $result.reason }}"
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.failed",
+                "value": true
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.busy",
+                "value": false
+              }
+            ]
+          },
+          {
+            "from": "paying",
+            "when": {
+              "after": 20000
+            },
+            "to": "idle",
+            "do": [
+              {
+                "command": "set",
+                "target": "$.data.checkout.error",
+                "value": "The payment did not answer in time. Nothing was charged; please try again."
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.failed",
+                "value": true
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.busy",
+                "value": false
+              }
+            ]
+          },
+          {
+            "from": "saving",
+            "when": {
+              "result": "saved",
+              "is": "accepted"
+            },
+            "to": "idle",
+            "do": [
+              {
+                "command": "set",
+                "target": "$.data.bag",
+                "value": {}
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.busy",
+                "value": false
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.cardName",
+                "value": ""
+              },
+              {
+                "command": "copy",
+                "from": "$.data.checkout.name",
+                "target": "$.data.account.name"
+              },
+              {
+                "command": "copy",
+                "from": "$.data.checkout.email",
+                "target": "$.data.account.email"
+              },
+              {
+                "command": "copy",
+                "from": "$.data.checkout.address",
+                "target": "$.data.account.address"
+              },
+              {
+                "command": "copy",
+                "from": "$.data.checkout.city",
+                "target": "$.data.account.city"
+              },
+              {
+                "command": "copy",
+                "from": "$.data.checkout.postcode",
+                "target": "$.data.account.postcode"
+              },
+              {
+                "command": "copy",
+                "from": "$.data.checkout.country",
+                "target": "$.data.account.country"
+              },
+              {
+                "command": "set",
+                "target": "$.data.account.saved",
+                "value": true
+              },
+              {
+                "command": "set",
+                "target": "$.data.account.unsaved",
+                "value": false
+              },
+              {
+                "command": "navigate",
+                "target": "confirmation"
+              }
+            ]
+          },
+          {
+            "from": "saving",
+            "when": {
+              "result": "saved",
+              "is": "rejected"
+            },
+            "to": "idle",
+            "do": [
+              {
+                "command": "set",
+                "target": "$.data.checkout.error",
+                "value": "Your payment went through but the order could not be saved. Write to us and we will put it right."
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.failed",
+                "value": true
+              },
+              {
+                "command": "set",
+                "target": "$.data.checkout.busy",
+                "value": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

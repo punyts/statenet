@@ -13,6 +13,7 @@ export interface CliOptions {
 export const HELP_TEXT = `statenet: persists @punyts/state-sync namespaces and speaks the sync protocol at ws://<host>:<port>/sync
 
 Usage: statenet [options]
+       statenet seed export <owner> <dir>   (statenet seed --help)
 
 Options:
   --data-dir <dir>       Where the namespaces are stored, one folder each

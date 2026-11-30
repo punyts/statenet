@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "3bc996f2-dbda-5d8a-9a66-436cadb7e175",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "padding": "sm",
+    "layout": {
+      "type": "row",
+      "align": "center",
+      "gap": "md"
+    },
+    "children": {
+      "brand": {
+        "component": "link",
+        "_text": "Tide & Timber",
+        "screen": "home",
+        "tone": "neutral"
+      },
+      "menu": {
+        "component": "nav",
+        "orientation": "horizontal",
+        "placement": {
+          "grow": 1
+        },
+        "_label": "Store",
+        "children": {
+          "home": {
+            "component": "menuItem",
+            "_label": "Home",
+            "screen": "home"
+          },
+          "shop": {
+            "component": "menuItem",
+            "_label": "Shop",
+            "screen": "shop"
+          },
+          "account": {
+            "component": "menuItem",
+            "_label": "Account",
+            "screen": "account"
+          }
+        }
+      },
+      "bag": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "count": {
+            "component": "badge",
+            "tone": "accent",
+            "variant": "solid",
+            "count": 0
+          },
+          "open": {
+            "component": "button",
+            "variant": "soft",
+            "icon": "shopping-bag",
+            "_title": "Bag",
+            "on": {
+              "press": {
+                "command": "navigate",
+                "target": "bag"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.bag.children.count.count",
+      "description": "The number of items in the bag: link it to the totals"
+    }
+  ],
+  "summary": "The Tide & Timber header: the name, the menu and the bag",
+  "category": "navigation",
+  "purposes": [
+    "show the store header on every screen",
+    "open the bag from any screen",
+    "move between the store screens"
+  ]
+}

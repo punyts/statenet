@@ -1,0 +1,416 @@
+import { execFile } from 'node:child_process';
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join, relative, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+import type { BatchSave } from '@punyts/state-sync/authority';
+import { afterEach, describe, expect, it } from 'vitest';
+import { createFileEpochStorage } from './FileEpochStorage.js';
+import type { FileEpochStorage } from './FileEpochStorage.js';
+import { createLocalNode, createLocalOwnershipStore } from './mesh/LocalNode.js';
+import type { LocalNode } from './mesh/LocalNode.js';
+import { BATCH_FILE } from './FileEpochStorage.js';
+import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, writeSeed } from './seed.js';
+import type { Seed, SeedTarget } from './seed.js';
+import { parseSeedOptions, runSeed } from './seedCli.js';
+
+const closers: Array<() => Promise<void> | void> = [];
+
+afterEach(async () => {
+    for (const close of closers.splice(0).reverse()) await close();
+});
+
+const folder = async (): Promise<string> => {
+    const dir = await mkdtemp(join(tmpdir(), 'seed-'));
+    closers.push(() => rm(dir, { recursive: true, force: true }));
+    return dir;
+};
+
+/** Every file under a folder, by its path with forward slashes */
+const filesUnder = async (dir: string): Promise<Map<string, Buffer>> => {
+    const files = new Map<string, Buffer>();
+    for (const entry of await readdir(dir, { recursive: true, withFileTypes: true })) {
+        if (entry.isFile()) files.set(relative(dir, join(entry.parentPath, entry.name)).split(sep).join('/'), await readFile(join(entry.parentPath, entry.name)));
+    }
+    return files;
+};
+
+const SEED: Seed = [
+    { path: 'component/shop', state: { '@part': { id: 'a1', kind: 'apps', createdAt: '2026-11-29T00:00:00.000Z' }, title: 'Shop', screens: { home: { root: { component: 'panel' } } } } },
+    { path: 'data/products', state: { '@part': { id: 'd1', kind: 'data', createdAt: '2026-11-29T00:00:00.000Z' }, model: 'product', data: { records: { oak: { name: 'Oak', price: 12 }, ash: { name: 'Ash', price: 9 } } } } },
+    { path: 'theme/tide', state: { '@part': { id: 't1', kind: 'themes', createdAt: '2026-11-29T00:00:00.000Z' }, color: { accent: { base: '#1f5d5b' } } } }
+];
+
+interface Node {
+    readonly storage: FileEpochStorage;
+    readonly local: LocalNode;
+    readonly batches: BatchSave[][];
+    readonly dir: string;
+    target(owner: string): SeedTarget;
+}
+
+/** An owner node over a data folder, recording the batches it saves */
+const nodeOver = async (dir?: string): Promise<Node> => {
+    const dataDir = dir ?? (await folder());
+    const files = createFileEpochStorage({ dataDir });
+    const batches: BatchSave[][] = [];
+    const storage: FileEpochStorage = {
+        ...files,
+        saveBatch: (saves) => {
+            batches.push([...saves]);
+            return files.saveBatch(saves);
+        }
+    };
+    const local = createLocalNode({ storage, ownership: createLocalOwnershipStore((address) => storage.epochOf(address)) });
+    closers.push(() => local.stop());
+    return {
+        storage,
+        local,
+        batches,
+        dir: dataDir,
+        target: (owner) => ({ owner, take: async (scope) => (await local.device(owner)).take({ scope }), holdsAnything: () => holdsUnder((prefix) => storage.addresses(prefix), owner) })
+    };
+};
+
+/** Waits until a stored namespace holds state */
+const stored = async (storage: FileEpochStorage, address: string): Promise<unknown> => {
+    await expect.poll(async () => (await storage.load(address))?.state, { timeout: 5000 }).toBeDefined();
+    return (await storage.load(address))?.state;
+};
+
+describe('installSeed', () => {
+    it('should install a seed for an owner with nothing as one batch, each namespace at revision 1', async () => {
+        // Arrange
+        const node = await nodeOver();
+
+        // Act
+        const installed = await installSeed(SEED, node.target('2'));
+        await stored(node.storage, '2/theme/tide');
+
+        // Assert
+        expect(installed).toEqual({ result: 'installed', namespaces: 3 });
+        expect(node.batches.map((batch) => batch.map((save) => save.address).sort())).toEqual([['2/component/shop', '2/data/products', '2/theme/tide']]);
+        for (const namespace of SEED) {
+            const saved = await node.storage.load(`2/${namespace.path}`);
+            expect(saved?.state, namespace.path).toEqual(namespace.state);
+            expect(saved?.revision, namespace.path).toBe(1);
+        }
+    });
+
+    it('should never overwrite: a second install, or one over an owner that holds anything, leaves it alone', async () => {
+        // Arrange
+        const node = await nodeOver();
+        await installSeed(SEED, node.target('2'));
+        await stored(node.storage, '2/theme/tide');
+        await node.local.node.write('3/model/note', { id: 'w1', path: '$', op: 'replace', value: { fields: {} }, base: 0 }, undefined, { subject: '3' });
+        await (await node.local.node.authorityOf('3/model/note'))?.whenDurable();
+
+        // Act
+        const again = await installSeed(SEED, node.target('2'));
+        const other = await installSeed(SEED, node.target('3'));
+
+        // Assert
+        expect(again).toEqual({ result: 'present' });
+        expect(other).toEqual({ result: 'present' });
+        expect(node.batches).toHaveLength(1);
+        expect(await node.storage.load('3/component/shop')).toBeUndefined();
+    });
+
+    it("should leave a seed alone when one of its namespaces was written before, though emptied since", async () => {
+        // Arrange
+        const node = await nodeOver();
+        await node.local.node.write('2/theme/tide', { id: 'w1', path: '$', op: 'replace', value: { a: 1 }, base: 0 }, undefined, { subject: '2' });
+        await node.local.node.write('2/theme/tide', { id: 'w2', path: '$', op: 'replace', value: {}, base: 1 }, undefined, { subject: '2' });
+        const target: SeedTarget = { owner: '2', take: async (scope) => (await node.local.device('2')).take({ scope }) };
+
+        // Act
+        const installed = await installSeed(SEED, target);
+
+        // Assert
+        expect(installed).toEqual({ result: 'present' });
+        expect(await node.storage.load('2/component/shop')).toBeUndefined();
+    });
+
+    it('should refuse a seed that holds what the node derives or what people did', async () => {
+        // Arrange
+        const node = await nodeOver();
+
+        // Act
+        const derived = installSeed([{ path: 'system/parts', state: {} }], node.target('2'));
+        const instance = installSeed([{ path: 'instance/app', state: {} }], node.target('2'));
+
+        // Assert
+        await expect(derived).rejects.toThrow('system/parts is under system, which a seed leaves out');
+        await expect(instance).rejects.toThrow('instance/app is under instance, which a seed leaves out');
+    });
+});
+
+describe('seed folders', () => {
+    it('should export what was installed byte for byte as the seed it came from', async () => {
+        // Arrange
+        const seedDir = await folder();
+        const exportDir = await folder();
+        await writeSeed(seedDir, SEED);
+        const node = await nodeOver();
+        await installSeed(await readSeed(seedDir), node.target('2'));
+        await stored(node.storage, '2/theme/tide');
+
+        // Act
+        const count = await exportSeed(node.storage, '2', exportDir);
+
+        // Assert
+        expect(count).toBe(3);
+        expect(await filesUnder(exportDir)).toEqual(await filesUnder(seedDir));
+        expect([...(await filesUnder(seedDir)).keys()].sort()).toEqual(['component/shop.json', 'data/products.json', 'theme/tide.json']);
+    });
+
+    it('should keep the key order of the state, integer-like keys aside, with two spaces and a closing newline', async () => {
+        // Arrange
+        const dir = await folder();
+
+        // Act
+        await writeSeed(dir, [{ path: 'model/z', state: { zeta: 1, alpha: { b: 2, a: 1 } } }]);
+        const text = await readFile(join(dir, 'model', 'z.json'), 'utf8');
+
+        // Assert
+        expect(text).toBe('{\n  "zeta": 1,\n  "alpha": {\n    "b": 2,\n    "a": 1\n  }\n}\n');
+        expect(await readSeed(dir)).toEqual([{ path: 'model/z', state: { zeta: 1, alpha: { b: 2, a: 1 } } }]);
+    });
+
+    it("should leave out the part index, people's instances and emptied namespaces from an export", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const write = async (address: string, value: object): Promise<void> => {
+            await node.local.node.write(address, { id: `w-${address}`, path: '$', op: 'replace', value: value as never, base: 0 }, undefined, { subject: '2' });
+            await (await node.local.node.authorityOf(address))?.whenDurable();
+        };
+        await write('2/system/parts', { p1: { kind: 'apps' } });
+        await write('2/instance/app', { route: {} });
+        await write('2/model/gone', {});
+        await write('2/model/task', { fields: {} });
+        await write('20/model/other', { fields: {} });
+
+        // Act
+        const seed = await seedOf(node.storage, '2');
+
+        // Assert
+        expect(seed).toEqual([{ path: 'model/task', state: { fields: {} } }]);
+    });
+
+    it('should read a seed folder that is not there as an empty seed, and refuse a file outside its paths', async () => {
+        // Arrange
+        const dir = await folder();
+        await writeFile(join(dir, 'loose.json'), '{}');
+
+        // Act
+        const missing = await readSeed(join(dir, 'nothing'));
+        const loose = readSeed(dir);
+
+        // Assert
+        expect(missing).toEqual([]);
+        await expect(loose).rejects.toThrow('loose is not a path a seed can hold');
+    });
+
+    it('should ship the seed owners in the reserved range, each folder under seed/', () => {
+        // Assert
+        expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3' });
+        expect(seedDirOf('2')).toBe(join(SEED_DIR, '2'));
+    });
+});
+
+describe('statenet seed export', () => {
+    it('should read the owner, the folder and the data folder, a flag winning over the environment', () => {
+        // Act
+        const parsed = parseSeedOptions(['export', '2', 'out', '--data-dir', 'state'], { STATENET_DATA_DIR: 'elsewhere' });
+        const fromEnv = parseSeedOptions(['export', '2', 'out'], { STATENET_DATA_DIR: 'elsewhere' });
+
+        // Assert
+        expect(parsed).toMatchObject({ command: 'export', owner: '2', dir: join(process.cwd(), 'out'), dataDir: join(process.cwd(), 'state') });
+        expect(fromEnv).toMatchObject({ dataDir: join(process.cwd(), 'elsewhere') });
+        expect(parseSeedOptions(['--help'], {})).toEqual({ command: 'help' });
+    });
+
+    it('should refuse a command it does not know, a missing folder and an owner with a slash or a dot', () => {
+        // Assert
+        expect(() => parseSeedOptions(['import', '2', 'out'], {})).toThrow('Unknown seed command: import');
+        expect(() => parseSeedOptions(['export', '2'], {})).toThrow('seed export takes an owner and a folder');
+        expect(() => parseSeedOptions(['export', '2/x', 'out'], {})).toThrow('Invalid owner: 2/x');
+        expect(() => parseSeedOptions(['export', '2.x', 'out'], {})).toThrow('Invalid owner: 2.x');
+    });
+
+    it("should export an owner from a running statenet's data folder", async () => {
+        // Arrange
+        const node = await nodeOver();
+        await installSeed(SEED, node.target('2'));
+        await stored(node.storage, '2/theme/tide');
+        const out = join(await folder(), 'seed');
+        const written: string[] = [];
+
+        // Act
+        const code = await runSeed(['export', '2', out, '--data-dir', node.dir], {}, (text) => written.push(text), (text) => written.push(text));
+
+        // Assert
+        expect(code).toBe(0);
+        expect(written).toEqual([`Exported 3 namespaces of 2 to ${out}\n`]);
+        expect(await readSeed(out)).toEqual(SEED);
+        expect(await seedOf(fileSeedSource(node.dir), '2')).toEqual(SEED);
+    });
+
+    it('should answer a usage error with the help and exit code 2', async () => {
+        // Arrange
+        const errors: string[] = [];
+
+        // Act
+        const code = await runSeed(['export'], {}, () => undefined, (text) => errors.push(text));
+
+        // Assert
+        expect(code).toBe(2);
+        expect(errors.join('')).toContain('Usage: statenet seed export <owner> <dir>');
+    });
+});
+
+
+describe('seed checks', () => {
+    it('should discard the token when an order throws half way, so nothing of the seed lands', async () => {
+        // Arrange
+        const node = await nodeOver();
+        let ordered = 0;
+        const target: SeedTarget = {
+            owner: '2',
+            take: async (scope) => {
+                const held = await (await node.local.device('2')).take({ scope });
+                return new Proxy(held, {
+                    get: (token, key) => {
+                        if (key === 'order') {
+                            return (address: string, change: never) => {
+                                if (++ordered === 2) throw new Error('the token ended');
+                                return token.order(address, change);
+                            };
+                        }
+                        const value: unknown = Reflect.get(token, key);
+                        return typeof value === 'function' ? value.bind(token) : value;
+                    }
+                });
+            }
+        };
+
+        // Act
+        const installed = installSeed(SEED, target);
+
+        // Assert
+        await expect(installed).rejects.toThrow(SeedNotInstalledError);
+        await new Promise((done) => setTimeout(done, 100));
+        expect(node.batches).toEqual([]);
+        expect(await node.storage.load('2/component/shop')).toBeUndefined();
+    });
+
+    it("should leave keys other than the parts' out of an export, strip the release stamp, and refuse a root server or runtime key", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const write = async (address: string, value: object): Promise<void> => {
+            await node.local.node.write(address, { id: `w-${address}`, path: '$', op: 'replace', value: value as never, base: 0 }, undefined, { subject: address.split('/')[0] as string });
+            await (await node.local.node.authorityOf(address))?.whenDurable();
+        };
+        await write('2/model/task', { '@part': { id: 'm1', kind: 'models', createdAt: 'x' }, '@version': '1.2.0', fields: {} });
+        await write('2/notes/loose', { a: 1 });
+
+        // Act
+        const seed = await seedOf(node.storage, '2');
+        const refused = seedOf({ addresses: async () => ['3/model/secret'], load: async () => ({ state: { server: { key: 'k' } } }) }, '3');
+
+        // Assert
+        expect(seed).toEqual([{ path: 'model/task', state: { '@part': { id: 'm1', kind: 'models', createdAt: 'x' }, fields: {} } }]);
+        await expect(refused).rejects.toThrow('model/secret holds the root key server, which a seed never holds');
+    });
+
+    it("should refuse to install or read a namespace with a root runtime key, a release stamp, a dotted name or a key that is not a part's", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const dir = await folder();
+        await mkdir(join(dir, 'model'), { recursive: true });
+        await writeFile(join(dir, 'model', 'task.json'), '{ "@version": "1.0.0" }');
+
+        // Act
+        const runtime = installSeed([{ path: 'component/app', state: { runtime: {} } }], node.target('2'));
+        const dotted = installSeed([{ path: 'component/a.b', state: {} }], node.target('2'));
+        const loose = installSeed([{ path: 'notes/a', state: {} }], node.target('2'));
+        const stamped = readSeed(dir);
+
+        // Assert
+        await expect(runtime).rejects.toThrow('component/app holds the root key runtime');
+        await expect(dotted).rejects.toThrow('component/a.b is not a path a seed can hold');
+        await expect(loose).rejects.toThrow('notes/a is under notes, which is not a key a seed holds');
+        await expect(stamped).rejects.toThrow('model/task holds @version');
+    });
+
+    it('should refuse to export an owner that holds nothing unless an empty seed is allowed', async () => {
+        // Arrange
+        const node = await nodeOver();
+        const out = join(await folder(), 'seed');
+
+        // Act
+        const refused = exportSeed(node.storage, '9', out);
+        await expect(refused).rejects.toThrow('The owner 9 holds nothing to export');
+        const allowed = await exportSeed(node.storage, '9', out, { allowEmpty: true });
+
+        // Assert
+        expect(allowed).toBe(0);
+        expect(await readdir(out)).toEqual([]);
+    });
+
+    it('should refuse a seed folder that is or holds the working folder or a protected one, and leave no temporary folder', async () => {
+        // Arrange
+        const parent = await folder();
+        const dataDir = join(parent, 'data');
+        const out = join(parent, 'out');
+        await writeSeed(out, SEED);
+
+        // Act
+        const outcomes = await Promise.allSettled([writeSeed(parent, SEED, { protect: [dataDir] }), writeSeed(dataDir, SEED, { protect: [dataDir] }), writeSeed(resolve(process.cwd(), '..'), SEED)]);
+        await writeSeed(out, SEED.slice(0, 1));
+
+        // Assert
+        expect(outcomes.map((outcome) => (outcome.status === 'rejected' ? String(outcome.reason) : 'written'))).toEqual(outcomes.map(() => expect.stringContaining('is or holds')));
+        expect((await readSeed(out)).map((namespace) => namespace.path)).toEqual(['component/shop']);
+        expect((await readdir(parent)).sort()).toEqual(['out']);
+    });
+
+    it('should read a data folder once a batch being written there is done, and refuse while one stays', async () => {
+        // Arrange
+        const node = await nodeOver();
+        await installSeed(SEED, node.target('2'));
+        await stored(node.storage, '2/theme/tide');
+        const batch = join(node.dir, BATCH_FILE);
+        await writeFile(batch, '[]');
+        setTimeout(() => void rm(batch, { force: true }), 200);
+
+        // Act
+        const after = await seedOf(fileSeedSource(node.dir), '2');
+        await writeFile(batch, '[]');
+        const refused = seedOf(fileSeedSource(node.dir), '2');
+
+        // Assert
+        expect(after).toEqual(SEED);
+        await expect(refused).rejects.toThrow('is writing a batch');
+    });
+
+    it('should export through the built statenet command', async () => {
+        // Arrange
+        const node = await nodeOver();
+        await installSeed(SEED, node.target('2'));
+        await stored(node.storage, '2/theme/tide');
+        const out = join(await folder(), 'seed');
+        const cli = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist', 'cli.js');
+        const run = promisify(execFile);
+
+        // Act
+        const { stdout } = await run(process.execPath, [cli, 'seed', 'export', '2', out, '--data-dir', node.dir]);
+        const empty = run(process.execPath, [cli, 'seed', 'export', '9', out, '--data-dir', node.dir]);
+
+        // Assert
+        expect(stdout).toBe(`Exported 3 namespaces of 2 to ${out}\n`);
+        expect(await readSeed(out)).toEqual(SEED);
+        await expect(empty).rejects.toMatchObject({ code: 1, stderr: expect.stringContaining('holds nothing to export') });
+    });
+});

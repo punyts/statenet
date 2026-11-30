@@ -58,6 +58,31 @@ await statenet.close();
 `@punyts/state-sync/authority`, instead of the files), `logLength` and `allowedOrigins`. It returns `{ url, port,
 namespaces, close }`; `close` closes the connections, waits for the pending saves and stops listening.
 
+## Seeds
+
+A seed is one owner's state as files: `seed/<owner>/<key>/<name>.json`, one per namespace at its address relative to
+the owner, the state as two-space JSON with a closing newline. The package ships the seed owners' seeds: `seed/2` (the
+demo apps) and `seed/3` (the component showcase); seed owners are numbered 1 to 99. A seed holds only part namespaces
+(`SEED_KEYS`): it leaves out `system/` (the part index, which the node derives), `instance/` (what people did) and any
+other key, and never holds a root `server`, `runtime` or `@version`.
+
+```sh
+statenet seed export <owner> <dir> [--data-dir ./data] [--allow-empty]
+```
+
+`seed export` writes an owner's part namespaces from a statenet's data folder (`--data-dir`, or `STATENET_DATA_DIR`)
+into `<dir>`, replacing it: it writes `<dir>.tmp` and renames it into place, and refuses the data folder, the working
+folder, a drive's root and any folder holding them. It reads what the running statenet saved and takes no lock, waiting
+up to 2 seconds while a batch journal is there. An owner that holds nothing is refused unless `--allow-empty`. Skipped
+keys are reported; `@version` is stripped. A seed is changed in a statenet and
+exported, never edited by hand.
+
+From code, `installSeed(seed, target)` installs a seed (`readSeed(dir)`) for an owner that holds nothing, as one batch
+under a write token over its addresses, and answers `present` without writing anything when the owner holds a
+namespace or one of the seed's was ever written; a namespace export would refuse is refused (`seedNamespaceProblem`).
+`exportSeed(storage, owner, dir)` exports over any storage with `addresses(prefix)`, Postgres included (one
+`REPEATABLE READ` snapshot).
+
 ## How it works
 
 - **Namespaces.** A connection names its namespace with its first message, the protocol's `hello`; any other first

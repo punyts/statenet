@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "f76e7861-c89e-5c7a-b96f-e990f093c56a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "fields": {
+    "id": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "sku": {
+      "type": "string",
+      "default": ""
+    },
+    "category": {
+      "type": "string",
+      "default": ""
+    },
+    "price": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      }
+    },
+    "stock": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      }
+    },
+    "reorderAt": {
+      "type": "integer",
+      "default": 20
+    },
+    "stockLabel": {
+      "type": "string",
+      "default": "in stock"
+    },
+    "stockTone": {
+      "type": "string",
+      "default": "success"
+    }
+  }
+}

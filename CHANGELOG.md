@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- **Seeds: install and `statenet seed export`** (docs/design/statenet-seed.md, stage 2). A seed is one owner's
+  namespaces as files, `seed/<owner>/<key>/<name>.json`, relative to the owner. `installSeed` installs one for an owner
+  that holds nothing, as one batch under a prefix write token, and never overwrites (a namespace written before, even
+  emptied, counts); an order that throws discards the token with what it ordered. `statenet seed export <owner> <dir>
+  [--data-dir] [--allow-empty]` writes an owner from a statenet's data folder: only part keys (`SEED_KEYS`; every other
+  key is skipped and reported), `@version` stripped, a root `server` or `runtime` refused, an empty owner refused
+  unless `--allow-empty`, a snapshot taken while no batch journal is there (it waits up to 2 seconds), written to
+  `<dir>.tmp` and renamed into place, and the working, data or root folder refused. Install refuses what export
+  refuses. A path step is letters, digits, `_` and `-`. The seed owners are system 1, demo 2 and showcase 3, within 1
+  to 99 kept for seeds; `seed/2` (the demo apps) and `seed/3` (the component showcase) ship in the package. Covered by
+  `src/seed.test.ts` (the built CLI spawned).
 - **A local node and the file storage's journal and lock** (docs/design/statenet-seed.md, stage 1).
   `createLocalNode` orders an owner's namespaces in one process with no links; `inProcessDevices` holds write
   tokens for the process's own devices; the local ownership store lets a node take a record in its own name.
