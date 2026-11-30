@@ -9,7 +9,8 @@ Usage: statenet seed export <owner> <dir> [--data-dir <dir>] [--allow-empty]
   export <owner> <dir>   Writes every namespace of <owner> that holds state to <dir>, one JSON file each
                          (<key>/<name>.json), replacing what <dir> held. Only the parts' keys are
                          written: the part index (system/), people's instances (instance/) and
-                         any other key are left out, and each part's release stamp (@version).
+                         any other key are left out. A release stamp (@version) keeps its version
+                         and hash, without the revision of this statenet it names.
                          <dir> may not be or hold the working folder or the data folder
   --data-dir <dir>       The statenet's data folder to read, which may be in use: what it saved is read
                          (env STATENET_DATA_DIR, default ./data)

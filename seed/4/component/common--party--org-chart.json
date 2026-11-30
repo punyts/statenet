@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "f4409fa3-f303-56cb-8131-5165ddf79153",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The organizations and people of a party as a chart from the top down",
+  "purposes": [
+    "organization chart of a company",
+    "who belongs to which unit",
+    "structure of an organization"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Organization",
+    "children": {
+      "chart": {
+        "component": "treeDiagram",
+        "_label": "Organization chart",
+        "<-nodes": "$.data.parties",
+        "parentField": "parent",
+        "edgeStyle": "bus",
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.displayName",
+          "<-_subtitle": "$row.jobTitle"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Organization",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "parties": {
+      "type": "path",
+      "default": "$.data.parties",
+      "paths": [
+        "children.chart.<-nodes"
+      ],
+      "description": "The parties, each naming the one it is part of"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:baa77b2d659dc904aa6955a9f15e5eea83a7681412aa2c6b4473d766f2ac4307"
+  }
+}

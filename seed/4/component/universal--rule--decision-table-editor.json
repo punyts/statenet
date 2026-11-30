@@ -1,0 +1,100 @@
+{
+  "@part": {
+    "id": "929a825a-4c05-598f-84b1-42ba1bc3e805",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Edit the rows of a decision table in place: conditions and outcomes",
+  "purposes": [
+    "edit a decision table",
+    "change approval limits",
+    "rules as a table"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Approval limits",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add row"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.decisionRows",
+        "columns": {
+          "minAmount": {
+            "_title": "From amount",
+            "field": "minAmount",
+            "sortable": true,
+            "edit": "number",
+            "align": "end",
+            "format": "number"
+          },
+          "maxAmount": {
+            "_title": "To amount",
+            "field": "maxAmount",
+            "sortable": true,
+            "edit": "number",
+            "align": "end",
+            "format": "number"
+          },
+          "level": {
+            "_title": "Approver",
+            "field": "level",
+            "sortable": true,
+            "edit": "select",
+            "options": {
+              "team": {
+                "_label": "Team lead"
+              },
+              "manager": {
+                "_label": "Manager"
+              },
+              "director": {
+                "_label": "Director"
+              }
+            }
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Approval limits",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.decisionRows",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0c2c13315394c143e028f22f7a6bb41c8febb53730a7ca419b5d1f25f24010f4"
+  }
+}

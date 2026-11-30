@@ -1,0 +1,92 @@
+{
+  "@part": {
+    "id": "4a724dbe-e0de-5efc-8005-4e57569a85d5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A document’s sections as a tree beside the section picked",
+  "purposes": [
+    "outline of a document",
+    "navigate the chapters",
+    "reorder sections"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Outline",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "tree",
+        "placement": {
+          "span": 1
+        },
+        "<-records": "$.data.sections",
+        "parentField": "parent",
+        "labelField": "title",
+        "selectable": "single",
+        "expanded": [
+          "s2",
+          "s5"
+        ],
+        "row": {
+          "component": "text",
+          "truncate": 1,
+          "<-_text": "$row.title"
+        }
+      },
+      "body": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Section",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.sections.s3",
+            "items": {
+              "title": {
+                "_term": "Title",
+                "field": "title"
+              },
+              "text": {
+                "_term": "Text",
+                "field": "text"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Outline",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sections": {
+      "type": "path",
+      "default": "$.data.sections",
+      "paths": [
+        "children.tree.<-records"
+      ],
+      "description": "The sections"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7300128ed86ae8e160d030b2862237213fb0f1b0b0434f67d75495f94bec4fa3"
+  }
+}

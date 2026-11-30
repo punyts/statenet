@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "f108c483-ac96-5633-bfd9-e9cd0a1d8bf3",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The roles a player holds, open and ended, on its detail screen",
+  "purposes": [
+    "list the roles of a person",
+    "roles panel on a detail screen",
+    "who is responsible for what"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Roles",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "rolesPanelSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add role"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.roles",
+        "columns": {
+          "roleType": {
+            "_title": "Role",
+            "field": "roleType",
+            "sortable": true
+          },
+          "player": {
+            "_title": "Player",
+            "field": "player",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Thru",
+            "field": "thruDate",
+            "sortable": true
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "sortable": true
+          }
+        },
+        "<-filter": "#rolesPanelSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Roles",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.roles",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2c40030964e0bd39547dac4fb99313de7b4605e6f6b95725c0a1b08d12de01ab"
+  }
+}

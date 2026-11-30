@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "d6e62628-5652-52a1-bebb-d2f72e0e323d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Write a message: to whom, the channel, the subject and the text",
+  "purposes": [
+    "write an email",
+    "compose a message",
+    "reply to a customer"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "New message",
+    "children": {
+      "form": {
+        "component": "form",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "to": {
+            "component": "textField",
+            "_label": "To",
+            "required": true
+          },
+          "channel": {
+            "component": "selectField",
+            "_label": "Channel",
+            "value": "email",
+            "options": {
+              "email": {
+                "_label": "Email"
+              },
+              "sms": {
+                "_label": "Text message"
+              },
+              "letter": {
+                "_label": "Letter"
+              }
+            }
+          },
+          "subject": {
+            "component": "textField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Subject"
+          },
+          "body": {
+            "component": "textareaField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Message",
+            "rows": 6
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Send",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "New message",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8c2d4839116cd704065fb108d1bcb2dcbd67ba410ba93c8298ee3749c7f6b9c8"
+  }
+}

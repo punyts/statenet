@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- **Seeds keep releases; the library seed owner 4** (docs/design/statenet-seed.md, "The library seed"). Breaking. A
+  seed keeps a part's `@version` (version, hash, base) and leaves out only its `revision`, which names a revision of the
+  statenet it was released in: `seed export` strips the revision, and a seed holding one (or a `@version` that is not
+  an object) is refused by `readSeed`, `installSeed` and `writeSeed`. `installSeed` stamps each released part with the
+  revision its namespace lands at (1, written as that literal), so the release names the installed body. A seed that
+  holds a release installs only with a `checkRelease` option, the check of the edge that knows the part kinds
+  (stateui-mcp's `seedReleaseProblem`); a problem throws `SeedReleaseError` before the token is taken. With `update`, a
+  seed owner that holds its seed gets every namespace that differs from the seed replaced in one batch, each release
+  stamped at the revision it lands at (`{ result: 'updated', namespaces }`); namespaces the seed dropped stay.
+  `SEED_OWNERS.library` is 4, and `seed/4` holds the pattern library's universal and common bundles (311 parts, each
+  released), built by stateui-mcp's `npm run library:build`, with `seed/4.digest.json` beside it. `SEED_REVISION_KEY`,
+  `SeedReleaseError` and `InstallSeedOptions` are exported. Tests: `src/seed.test.ts` ("should install a released
+  part with the revision its namespace lands at in its release stamp", "should refuse a seed with a release unless a
+  checkRelease passes it, installing nothing", "should update a seed owner's changed namespaces in one batch…", the
+  export and refusal tests).
 - **Seeds: install and `statenet seed export`** (docs/design/statenet-seed.md, stage 2). A seed is one owner's
   namespaces as files, `seed/<owner>/<key>/<name>.json`, relative to the owner. `installSeed` installs one for an owner
   that holds nothing, as one batch under a prefix write token, and never overwrites (a namespace written before, even

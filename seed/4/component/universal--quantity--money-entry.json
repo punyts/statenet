@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "08b1da5a-914b-5772-84ec-d77ac7827f4e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Enter amounts of money with their currency, and see the total",
+  "purposes": [
+    "enter a price in a currency",
+    "money amounts with currency",
+    "total of amounts"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Amounts",
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "price": {
+            "component": "universal--quantity--money-field"
+          }
+        }
+      },
+      "total": {
+        "component": "stat",
+        "_label": "Total",
+        "format": "currency",
+        "currency": "USD",
+        "value": 120
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Amounts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:10cd1e3b0ad0e895389b0e3c40020275ec716378d66aec4cee4eb079cf1561d9"
+  }
+}

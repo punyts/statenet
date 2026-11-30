@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "1c75ec6d-6633-515a-abfe-07eb9a84bb49",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "padding": "none",
+    "children": {
+      "type": {
+        "component": "segmented",
+        "_label": "Period",
+        "value": "quarter",
+        "options": {
+          "month": {
+            "_label": "Month"
+          },
+          "quarter": {
+            "_label": "Quarter"
+          },
+          "fiscalYear": {
+            "_label": "Year"
+          }
+        }
+      },
+      "range": {
+        "component": "dateRangeField",
+        "_label": "Dates"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.type.value",
+      "description": "The period type"
+    },
+    {
+      "path": "children.range.value",
+      "description": "The start and end dates"
+    }
+  ],
+  "summary": "Pick a period: its type and its dates",
+  "category": "forms",
+  "purposes": [
+    "pick a reporting period",
+    "choose a month or quarter",
+    "date range by period type"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a0eedabd6c1f5c96b7bce96ce128e8f98248a7cf5cccaa80a9226d67ad900fe9"
+  }
+}

@@ -11,7 +11,7 @@ import type { FileEpochStorage } from './FileEpochStorage.js';
 import { createLocalNode, createLocalOwnershipStore } from './mesh/LocalNode.js';
 import type { LocalNode } from './mesh/LocalNode.js';
 import { BATCH_FILE } from './FileEpochStorage.js';
-import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, writeSeed } from './seed.js';
+import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
 import type { Seed, SeedTarget } from './seed.js';
 import { parseSeedOptions, runSeed } from './seedCli.js';
 
@@ -96,6 +96,65 @@ describe('installSeed', () => {
             expect(saved?.state, namespace.path).toEqual(namespace.state);
             expect(saved?.revision, namespace.path).toBe(1);
         }
+    });
+
+    it('should install a released part with the revision its namespace lands at in its release stamp', async () => {
+        // Arrange
+        const node = await nodeOver();
+        const released = { path: 'model/task', state: { '@part': { id: 'm1', kind: 'models', createdAt: '2026-11-29T00:00:00.000Z' }, '@version': { version: '1.0.0', hash: 'sha256:aa' }, fields: {} } };
+
+        // Act
+        await installSeed([released], node.target('4'), { checkRelease: () => undefined });
+        const state = await stored(node.storage, '4/model/task');
+        const exported = await seedOf(node.storage, '4');
+
+        // Assert
+        expect(state).toEqual({ ...released.state, '@version': { version: '1.0.0', hash: 'sha256:aa', revision: 1 } });
+        expect((await node.storage.load('4/model/task'))?.revision).toBe(1);
+        expect(exported).toEqual([released]);
+    });
+
+    it('should refuse a seed with a release unless a checkRelease passes it, installing nothing', async () => {
+        // Arrange
+        const node = await nodeOver();
+        const released = { path: 'model/task', state: { '@part': { id: 'm1', kind: 'models', createdAt: '2026-11-29T00:00:00.000Z' }, '@version': { version: '1.0.0', hash: 'sha256:aa' }, fields: {} } };
+
+        // Act
+        const unchecked = installSeed([released], node.target('4'));
+        const refused = installSeed([released], node.target('4'), { checkRelease: (namespace) => (namespace.path === 'model/task' ? 'has a release whose hash is not that of its content' : undefined) });
+
+        // Assert
+        await expect(unchecked).rejects.toThrow('installing it needs a checkRelease');
+        await expect(refused).rejects.toThrow(SeedReleaseError);
+        await expect(refused).rejects.toThrow('The seed part model/task has a release whose hash is not that of its content');
+        expect(node.batches).toEqual([]);
+    });
+
+    it("should update a seed owner's changed namespaces in one batch, each release at the revision it lands at, and leave an unchanged seed alone", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const header = { id: 'm1', kind: 'models', createdAt: '2026-11-29T00:00:00.000Z' };
+        const first = { path: 'model/task', state: { '@part': header, fields: {}, '@version': { version: '1.0.0', hash: 'sha256:aa' } } };
+        const kept = SEED[2] as Seed[number];
+        const options = { checkRelease: () => undefined, update: true };
+        await installSeed([first, kept], node.target('4'), options);
+        await stored(node.storage, '4/theme/tide');
+        const changed = { path: 'model/task', state: { '@part': header, fields: { title: { type: 'text' } }, '@version': { version: '1.1.0', hash: 'sha256:bb' } } };
+
+        // Act
+        const updated = await installSeed([changed, kept], node.target('4'), options);
+        await expect.poll(async () => (await node.storage.load('4/model/task'))?.revision, { timeout: 5000 }).toBe(2);
+        const again = await installSeed([changed, kept], node.target('4'), options);
+        const person = await installSeed([changed, kept], node.target('4'), { checkRelease: () => undefined });
+
+        // Assert
+        expect(updated).toEqual({ result: 'updated', namespaces: 1 });
+        expect(again).toEqual({ result: 'present' });
+        expect(person).toEqual({ result: 'present' });
+        // one namespace changed, so the update is that one replace (a batch of one is saved on its own)
+        expect(node.batches.map((batch) => batch.map((save) => save.address).sort())).toEqual([['4/model/task', '4/theme/tide']]);
+        expect((await node.storage.load('4/model/task'))?.state).toEqual({ ...changed.state, '@version': { version: '1.1.0', hash: 'sha256:bb', revision: 2 } });
+        expect((await node.storage.load('4/theme/tide'))?.revision).toBe(1);
     });
 
     it('should never overwrite: a second install, or one over an owner that holds anything, leaves it alone', async () => {
@@ -214,7 +273,7 @@ describe('seed folders', () => {
 
     it('should ship the seed owners in the reserved range, each folder under seed/', () => {
         // Assert
-        expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3' });
+        expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3', library: '4' });
         expect(seedDirOf('2')).toBe(join(SEED_DIR, '2'));
     });
 });
@@ -305,14 +364,14 @@ describe('seed checks', () => {
         expect(await node.storage.load('2/component/shop')).toBeUndefined();
     });
 
-    it("should leave keys other than the parts' out of an export, strip the release stamp, and refuse a root server or runtime key", async () => {
+    it("should leave keys other than the parts' out of an export, strip the release stamp's revision, and refuse a root server or runtime key", async () => {
         // Arrange
         const node = await nodeOver();
         const write = async (address: string, value: object): Promise<void> => {
             await node.local.node.write(address, { id: `w-${address}`, path: '$', op: 'replace', value: value as never, base: 0 }, undefined, { subject: address.split('/')[0] as string });
             await (await node.local.node.authorityOf(address))?.whenDurable();
         };
-        await write('2/model/task', { '@part': { id: 'm1', kind: 'models', createdAt: 'x' }, '@version': '1.2.0', fields: {} });
+        await write('2/model/task', { '@part': { id: 'm1', kind: 'models', createdAt: 'x' }, '@version': { version: '1.2.0', hash: 'sha256:aa', revision: 7 }, fields: {} });
         await write('2/notes/loose', { a: 1 });
 
         // Act
@@ -320,16 +379,16 @@ describe('seed checks', () => {
         const refused = seedOf({ addresses: async () => ['3/model/secret'], load: async () => ({ state: { server: { key: 'k' } } }) }, '3');
 
         // Assert
-        expect(seed).toEqual([{ path: 'model/task', state: { '@part': { id: 'm1', kind: 'models', createdAt: 'x' }, fields: {} } }]);
+        expect(seed).toEqual([{ path: 'model/task', state: { '@part': { id: 'm1', kind: 'models', createdAt: 'x' }, '@version': { version: '1.2.0', hash: 'sha256:aa' }, fields: {} } }]);
         await expect(refused).rejects.toThrow('model/secret holds the root key server, which a seed never holds');
     });
 
-    it("should refuse to install or read a namespace with a root runtime key, a release stamp, a dotted name or a key that is not a part's", async () => {
+    it("should refuse to install or read a namespace with a root runtime key, a release stamp's revision, a dotted name or a key that is not a part's", async () => {
         // Arrange
         const node = await nodeOver();
         const dir = await folder();
         await mkdir(join(dir, 'model'), { recursive: true });
-        await writeFile(join(dir, 'model', 'task.json'), '{ "@version": "1.0.0" }');
+        await writeFile(join(dir, 'model', 'task.json'), '{ "@version": { "version": "1.0.0", "hash": "sha256:aa", "revision": 3 } }');
 
         // Act
         const runtime = installSeed([{ path: 'component/app', state: { runtime: {} } }], node.target('2'));
@@ -341,7 +400,8 @@ describe('seed checks', () => {
         await expect(runtime).rejects.toThrow('component/app holds the root key runtime');
         await expect(dotted).rejects.toThrow('component/a.b is not a path a seed can hold');
         await expect(loose).rejects.toThrow('notes/a is under notes, which is not a key a seed holds');
-        await expect(stamped).rejects.toThrow('model/task holds @version');
+        await expect(stamped).rejects.toThrow('model/task holds @version.revision, a revision of the statenet it came from');
+        await expect(installSeed([{ path: 'model/task', state: { '@version': '1.0.0' } }], node.target('2'))).rejects.toThrow("model/task holds a @version that is not a release's");
     });
 
     it('should refuse to export an owner that holds nothing unless an empty seed is allowed', async () => {

@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "1cf54518-1a56-50b8-8cdd-c38fe01429d6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "What others have shared with a person, and what it allows",
+  "purposes": [
+    "shared with me",
+    "records others gave me access to",
+    "what can I see"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Shared with me",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "sharedWithMeSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.grants",
+        "columns": {
+          "subjectName": {
+            "_title": "What",
+            "field": "subjectName",
+            "sortable": true
+          },
+          "permission": {
+            "_title": "Allows",
+            "field": "permission",
+            "sortable": true
+          },
+          "grantedBy": {
+            "_title": "Shared by",
+            "field": "grantedBy",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "Since",
+            "field": "fromDate",
+            "sortable": true
+          }
+        },
+        "<-filter": "#sharedWithMeSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Shared with me",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.grants",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fe7c90da3abae029090ca5e3c6214d998636083db127036e4e6e555a53b6afa8"
+  }
+}

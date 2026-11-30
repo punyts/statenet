@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "fc19767c-785d-58e1-a59e-830390d75fa4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A message sent or received on a channel, in a thread",
+  "purposes": [
+    "emails and calls with a customer",
+    "inbox of messages",
+    "log of communication",
+    "write a message"
+  ],
+  "fields": {
+    "thread": {
+      "type": "reference",
+      "label": "Thread",
+      "model": "common--communication--thread"
+    },
+    "channel": {
+      "type": "code",
+      "default": "email",
+      "label": "Channel",
+      "reference": "common--communication--channel"
+    },
+    "direction": {
+      "type": "code",
+      "default": "inbound",
+      "label": "Direction",
+      "reference": "common--communication--direction"
+    },
+    "from": {
+      "type": "string",
+      "required": true,
+      "label": "From"
+    },
+    "to": {
+      "type": "string",
+      "label": "To"
+    },
+    "subject": {
+      "type": "string",
+      "label": "Subject"
+    },
+    "body": {
+      "type": "string",
+      "label": "Body"
+    },
+    "sentAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Sent"
+    },
+    "read": {
+      "type": "boolean",
+      "default": false,
+      "label": "Read"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fc2ad165c3ab97f3c412ae4731a03e0bf09f2e6cdd9e283289fc5b60b5de1bb4"
+  }
+}

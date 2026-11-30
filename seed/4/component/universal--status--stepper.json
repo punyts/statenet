@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "c02305cb-c96f-5e2d-8433-84b34d58f296",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Where a record is in its lifecycle, as steps from first to last",
+  "purposes": [
+    "show progress through states",
+    "lifecycle steps of a record",
+    "where an order is now"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Progress",
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "active": "doing",
+        "completed": [
+          "todo"
+        ],
+        "steps": {
+          "todo": {
+            "_label": "To do"
+          },
+          "doing": {
+            "_label": "Doing"
+          },
+          "done": {
+            "_label": "Done"
+          }
+        }
+      },
+      "badge": {
+        "component": "universal--status--status-badge",
+        "_text": "Doing"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Progress",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:058261223edab13c9874067452a5df737868a1f66af5390dea14a6906b1f0428"
+  }
+}

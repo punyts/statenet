@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "79238f85-9a4d-5892-bcb4-1cdcb98ac928",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A work cited: its authors, title, year, venue and DOI",
+  "purposes": [
+    "keep a bibliography",
+    "cite a paper",
+    "references of a report",
+    "import a work by DOI"
+  ],
+  "fields": {
+    "kind": {
+      "type": "code",
+      "default": "article",
+      "label": "Kind",
+      "reference": "common--citation--citation-kind"
+    },
+    "authors": {
+      "type": "string",
+      "required": true,
+      "label": "Authors"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "year": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 1000,
+          "max": 2200
+        }
+      },
+      "label": "Year"
+    },
+    "venue": {
+      "type": "string",
+      "label": "Journal or publisher"
+    },
+    "volume": {
+      "type": "string",
+      "label": "Volume"
+    },
+    "pages": {
+      "type": "string",
+      "label": "Pages"
+    },
+    "doi": {
+      "type": "string",
+      "validators": {
+        "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+      },
+      "label": "DOI"
+    },
+    "url": {
+      "type": "url",
+      "label": "URL"
+    },
+    "formatted": {
+      "type": "string",
+      "label": "Formatted",
+      "description": "The citation as printed, kept by the logic"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:65611d5583ae49bd224d1cfbc74908056a88917f30fe2bcdf1bde0204b119b70"
+  }
+}

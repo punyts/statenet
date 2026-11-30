@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "c0daac1e-e131-5f6f-9f8c-e523f6d8f265",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Pick one record of a collection by typing part of its name",
+  "purposes": [
+    "pick a record from a long list",
+    "choose the record a field refers to",
+    "search and select one record"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Pick a record",
+    "children": {
+      "picker": {
+        "component": "comboboxField",
+        "_label": "Record",
+        "_placeholder": "Type to search",
+        "optionValue": "id",
+        "optionLabel": "title",
+        "<-options": "$.data.records"
+      },
+      "picked": {
+        "component": "descriptionList",
+        "<-record": "#picker.value",
+        "items": {
+          "title": {
+            "_term": "Picked",
+            "field": "title"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Pick a record",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.picker.<-options"
+      ],
+      "description": "The records to pick from"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:901981b25e8bafea3c080eb66ad1d7200570f3a9139656dfeefd61a1a93bd817"
+  }
+}

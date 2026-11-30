@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "e4e56b0b-22b9-52db-94cd-7456ba195bd7",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person as an identity account: the display name kept, the rest of the person dropped",
+  "from": "common--party--party",
+  "to": "common--identity--account",
+  "operations": {
+    "keepName": {
+      "op": "rename",
+      "field": "displayName",
+      "to": "displayName"
+    },
+    "dropGiven": {
+      "op": "remove",
+      "field": "givenName"
+    },
+    "dropFamily": {
+      "op": "remove",
+      "field": "familyName"
+    },
+    "dropJob": {
+      "op": "remove",
+      "field": "jobTitle"
+    },
+    "dropBirth": {
+      "op": "remove",
+      "field": "birthDate"
+    },
+    "dropParent": {
+      "op": "remove",
+      "field": "parent"
+    },
+    "dropNote": {
+      "op": "remove",
+      "field": "note"
+    },
+    "dropSubtype": {
+      "op": "remove",
+      "field": "subtype"
+    },
+    "active": {
+      "op": "add",
+      "field": "status",
+      "default": "active"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:47f4023040afa430888f76363b14930fea32d094c8340542ca6b84bfe5d1f344"
+  }
+}

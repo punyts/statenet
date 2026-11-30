@@ -62,9 +62,10 @@ namespaces, close }`; `close` closes the connections, waits for the pending save
 
 A seed is one owner's state as files: `seed/<owner>/<key>/<name>.json`, one per namespace at its address relative to
 the owner, the state as two-space JSON with a closing newline. The package ships the seed owners' seeds: `seed/2` (the
-demo apps) and `seed/3` (the component showcase); seed owners are numbered 1 to 99. A seed holds only part namespaces
+demo apps), `seed/3` (the component showcase) and `seed/4` (the pattern library); seed owners are numbered 1 to 99. A seed holds only part namespaces
 (`SEED_KEYS`): it leaves out `system/` (the part index, which the node derives), `instance/` (what people did) and any
-other key, and never holds a root `server`, `runtime` or `@version`.
+other key, and never holds a root `server` or `runtime`. A released part keeps its `@version` (version, hash, base)
+without `revision`, the revision of the statenet it was released in.
 
 ```sh
 statenet seed export <owner> <dir> [--data-dir ./data] [--allow-empty]
@@ -74,12 +75,14 @@ statenet seed export <owner> <dir> [--data-dir ./data] [--allow-empty]
 into `<dir>`, replacing it: it writes `<dir>.tmp` and renames it into place, and refuses the data folder, the working
 folder, a drive's root and any folder holding them. It reads what the running statenet saved and takes no lock, waiting
 up to 2 seconds while a batch journal is there. An owner that holds nothing is refused unless `--allow-empty`. Skipped
-keys are reported; `@version` is stripped. A seed is changed in a statenet and
+keys are reported; a `@version` loses its `revision`. A seed is changed in a statenet and
 exported, never edited by hand.
 
 From code, `installSeed(seed, target)` installs a seed (`readSeed(dir)`) for an owner that holds nothing, as one batch
 under a write token over its addresses, and answers `present` without writing anything when the owner holds a
 namespace or one of the seed's was ever written; a namespace export would refuse is refused (`seedNamespaceProblem`).
+A released part lands with `@version.revision` set to the revision its namespace lands at (1), so the release names
+the installed body, and the next release diffs against it.
 `exportSeed(storage, owner, dir)` exports over any storage with `addresses(prefix)`, Postgres included (one
 `REPEATABLE READ` snapshot).
 

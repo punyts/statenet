@@ -13,7 +13,7 @@ const CATEGORY = "statenet.seed";
  * The seed owners (docs/design/statenet-seed.md, "Seeds"): numbers 1 to 99 of the reserved range below
  * `RESERVED_OWNERS`, which no person or org is given. An edge keeps its own owners from 100 up (Magnetic's pages are 100)
  */
-export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3" });
+export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3", library: "4" });
 
 /** Owners below this number are the statenet's own: seed owners and those an edge keeps for itself */
 export const RESERVED_OWNERS = 1_000_000_000;
@@ -30,8 +30,15 @@ export const SEED_KEYS: readonly string[] = Object.freeze(["component", "model",
 /** Root keys a seed's namespace never holds: what stays on the authority (`server`) and what never syncs (`runtime`) */
 const REFUSED_ROOT_KEYS: readonly string[] = Object.freeze(["server", "runtime"]);
 
-/** The key a release stamps on a part (stateui-app's `VERSION_KEY`): a revision of the statenet it was cut in, which an export strips */
+/**
+ * The key a release stamps on a part (stateui-app's `VERSION_KEY`): `{ version, hash, base?, revision }`. A seed keeps a
+ * release's version, hash and base, never its `revision` (a revision of the statenet it was cut in): an export strips
+ * it, and an install stamps the revision the namespace lands at, so the installed body is the released one
+ */
 export const SEED_VERSION_KEY = "@version";
+
+/** The key of a release stamp that names a revision of the statenet it was cut in, which a seed never holds */
+export const SEED_REVISION_KEY = "revision";
 
 /** A namespace's file in a seed folder: `<key>/<name>.json` */
 const FILE_SUFFIX = ".json";
@@ -71,7 +78,11 @@ const seedPathProblem = (path: string): string | undefined => {
 const seedStateProblem = (path: string, state: JsonObject): string | undefined => {
     const refused = REFUSED_ROOT_KEYS.find((key) => Object.hasOwn(state, key));
     if (refused !== undefined) return `${path} holds the root key ${refused}, which a seed never holds`;
-    if (Object.hasOwn(state, SEED_VERSION_KEY)) return `${path} holds ${SEED_VERSION_KEY}, a release of the statenet it came from`;
+    if (Object.hasOwn(state, SEED_VERSION_KEY)) {
+        const stamp = state[SEED_VERSION_KEY];
+        if (!isObject(stamp)) return `${path} holds a ${SEED_VERSION_KEY} that is not a release's`;
+        if (Object.hasOwn(stamp, SEED_REVISION_KEY)) return `${path} holds ${SEED_VERSION_KEY}.${SEED_REVISION_KEY}, a revision of the statenet it came from`;
+    }
     return undefined;
 };
 
@@ -160,6 +171,20 @@ export interface SeedSource {
     snapshot?<T>(prefix: string, read: (source: SeedSource) => Promise<T>): Promise<T>;
 }
 
+/** A namespace's state with its release stamp's revision left out */
+const withoutRevision = (state: JsonObject): JsonObject => {
+    const stamp = state[SEED_VERSION_KEY];
+    if (!isObject(stamp) || !Object.hasOwn(stamp, SEED_REVISION_KEY)) return state;
+    const { [SEED_REVISION_KEY]: _revision, ...kept } = stamp;
+    return { ...state, [SEED_VERSION_KEY]: kept };
+};
+
+/** A namespace's state with its release stamp at the revision it lands at, when it has a release */
+const atRevision = (state: JsonObject, revision: number): JsonObject => {
+    const stamp = state[SEED_VERSION_KEY];
+    return isObject(stamp) ? { ...state, [SEED_VERSION_KEY]: { ...stamp, [SEED_REVISION_KEY]: revision } } : state;
+};
+
 const seedFrom = async (source: SeedSource, owner: string): Promise<Seed> => {
     const prefix = `${owner}/`;
     const seed: SeedNamespace[] = [];
@@ -176,9 +201,8 @@ const seedFrom = async (source: SeedSource, owner: string): Promise<Seed> => {
         const stored = await source.load(address);
         // a deleted part leaves its namespace empty: nothing of it is the owner's state
         if (stored === undefined || Object.keys(stored.state).length === 0) continue;
-        // a release's stamp is a revision of this statenet's history, which a seed does not carry
-        const { [SEED_VERSION_KEY]: _version, ...state } = stored.state;
-        const namespace = { path, state };
+        // a release's revision is one of this statenet's history, which a seed does not carry; its version and hash stay
+        const namespace = { path, state: withoutRevision(stored.state) };
         const problem = seedNamespaceProblem(namespace);
         if (problem !== undefined) throw new Error(problem);
         seed.push(namespace);
@@ -189,7 +213,7 @@ const seedFrom = async (source: SeedSource, owner: string): Promise<Seed> => {
 
 /**
  * An owner's seed from a source: every namespace under `<owner>/` with state under the keys a seed holds
- * (`SEED_KEYS`), each without its release stamp (`@version`), read from one snapshot when the source has one.
+ * (`SEED_KEYS`), a release stamp (`@version`) without its revision, read from one snapshot when the source has one.
  * Throws for a namespace with a root `server` or `runtime` key
  */
 export const seedOf = async (source: SeedSource, owner: string): Promise<Seed> =>
@@ -282,7 +306,10 @@ export interface SeedTarget {
     holdsAnything?(): Promise<boolean>;
 }
 
-export type SeedInstall = { readonly result: "installed"; readonly namespaces: number } | { readonly result: "present" };
+export type SeedInstall =
+    | { readonly result: "installed"; readonly namespaces: number }
+    | { readonly result: "updated"; readonly namespaces: number }
+    | { readonly result: "present" };
 
 /** Thrown when an install's batch did not land: nothing of the seed is there */
 export class SeedNotInstalledError extends Error {
@@ -292,21 +319,61 @@ export class SeedNotInstalledError extends Error {
     }
 }
 
+/** Thrown when a seed's release stamp is refused by the install's `checkRelease`: nothing of the seed is installed */
+export class SeedReleaseError extends Error {
+    constructor(path: string, why: string) {
+        super(`The seed part ${path} ${why}`);
+        this.name = "SeedReleaseError";
+    }
+}
+
+export interface InstallSeedOptions {
+    /**
+     * Checks a released namespace (one with `@version`, without its revision) before anything is installed: the
+     * problem that refuses it (`SeedReleaseError`), or undefined. statenet cannot hash a part (the hash is the edge's,
+     * stateui-app's `partHash`), so the edge that installs a seed with releases passes it; installing a seed that holds a
+     * release without one is refused, since an edited seed would carry a release of other content
+     */
+    readonly checkRelease?: (namespace: SeedNamespace) => string | undefined;
+    /**
+     * The target is the seed's own owner (a seed owner, 1 to 99, never a person's or an org's): an owner that holds
+     * parts already gets every namespace whose state differs from the seed's replaced, in one batch (`updated`), so a
+     * changed seed reaches it. A namespace the seed no longer holds is left as it is
+     */
+    readonly update?: boolean;
+}
+
+/** The revision a namespace that was never written lands at with its first change */
+const FIRST_REVISION = 1;
+
+/** Whether a stored namespace holds the seed's state: the same JSON, its release stamp's revision aside */
+const holdsSeedState = (stored: JsonObject | undefined, seeded: JsonObject): boolean =>
+    stored !== undefined && JSON.stringify(withoutRevision(stored)) === JSON.stringify(seeded);
+
 /**
  * Installs a seed for an owner with nothing (docs/design/statenet-seed.md, "Seeds"), through the owner's authority:
  * one write token over `<owner>/` holding each of the seed's namespaces, each checked never written (revision 0, no
  * state), a replace of each ordered under it, and the token given back, so the seed lands as one batch or not at all.
  * It never overwrites: an owner that holds anything (`holdsAnything`), or any of whose seed namespaces was ever written
- * (a part deleted since included), is left alone and answered `present`. What the node derives (the part index) is
- * derived by its node from what lands; the seed holds none of it
+ * (a part deleted since included), is left alone and answered `present`, unless `update` says the owner is the seed's
+ * own. What the node derives (the part index) is derived by its node from what lands; the seed holds none of it. A part
+ * released in the seed (`@version` without a revision) is checked by `checkRelease` and lands with the revision of its
+ * namespace's replace in its stamp, so the release names the installed body
  */
-export const installSeed = async (seed: Seed, target: SeedTarget): Promise<SeedInstall> => {
+export const installSeed = async (seed: Seed, target: SeedTarget, options: InstallSeedOptions = {}): Promise<SeedInstall> => {
     if (seed.length === 0) return { result: "present" };
     for (const namespace of seed) {
         const problem = seedNamespaceProblem(namespace);
         if (problem !== undefined) throw new Error(problem);
+        if (!Object.hasOwn(namespace.state, SEED_VERSION_KEY)) continue;
+        if (options.checkRelease === undefined) {
+            throw new Error(`The seed of ${target.owner} holds a release (${namespace.path}); installing it needs a checkRelease`);
+        }
+        const releaseProblem = options.checkRelease(namespace);
+        if (releaseProblem !== undefined) throw new SeedReleaseError(namespace.path, releaseProblem);
     }
-    if ((await target.holdsAnything?.()) === true) return { result: "present" };
+    const update = options.update === true;
+    if (!update && (await target.holdsAnything?.()) === true) return { result: "present" };
     const addresses = seed.map((namespace) => `${target.owner}/${namespace.path}`);
     const held = await target.take([{ prefix: `${target.owner}/`, pattern: "$", addresses }]);
     const giveBack = async (): Promise<void> => {
@@ -314,19 +381,38 @@ export const installSeed = async (seed: Seed, target: SeedTarget): Promise<SeedI
         if (end.result !== "returned") throw new SeedNotInstalledError(target.owner, `the token ended ${end.result}`);
     };
     const written = addresses.find((address) => (held.revision(address) ?? 0) !== 0 || Object.keys(held.state(address) ?? {}).length > 0);
-    if (written !== undefined) {
+    if (written !== undefined && !update) {
         await giveBack();
         report(CATEGORY, "Left the seed of %s alone: %s was written before", [target.owner, written]);
         return { result: "present" };
     }
+    let ordered = 0;
     try {
         // ordered in one task: a throw half way is discarded before anything ordered is streamed to the node
-        for (const [index, namespace] of seed.entries()) held.order(addresses[index] as string, { id: randomUUID(), path: "$", op: "replace", value: namespace.state });
+        for (const [index, namespace] of seed.entries()) {
+            const address = addresses[index] as string;
+            if (written === undefined) {
+                // nothing of the seed was written, so each replace lands at the first revision, the one its release names
+                held.order(address, { id: randomUUID(), path: "$", op: "replace", value: atRevision(namespace.state, FIRST_REVISION) });
+                ordered++;
+                continue;
+            }
+            const stored = held.state(address) as JsonObject | undefined;
+            if (holdsSeedState(stored, namespace.state)) continue;
+            // a replace over the held revision lands at the next one, which its release names
+            held.order(address, { id: randomUUID(), path: "$", op: "replace", value: atRevision(namespace.state, (held.revision(address) ?? 0) + 1) });
+            ordered++;
+        }
     } catch (error) {
         await held.discard();
         throw new SeedNotInstalledError(target.owner, error instanceof Error ? error.message : String(error));
     }
     await giveBack();
+    if (written !== undefined) {
+        if (ordered === 0) return { result: "present" };
+        report(CATEGORY, "Updated the seed of %s: %s of %s namespaces replaced", [target.owner, ordered, seed.length]);
+        return { result: "updated", namespaces: ordered };
+    }
     report(CATEGORY, "Installed the seed of %s: %s namespaces", [target.owner, seed.length]);
     return { result: "installed", namespaces: seed.length };
 };

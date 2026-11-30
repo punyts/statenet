@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "3765f172-c2d9-53c1-96ff-50f054330c01",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Read a document: its title, status and text in a narrow column",
+  "purposes": [
+    "read a published document",
+    "policy reader",
+    "view a report"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Travel policy",
+    "children": {
+      "meta": {
+        "component": "toolbar",
+        "children": {
+          "status": {
+            "component": "badge",
+            "variant": "soft",
+            "tone": "success",
+            "_text": "Published"
+          },
+          "version": {
+            "component": "badge",
+            "variant": "outline",
+            "_text": "Version 3"
+          }
+        }
+      },
+      "text": {
+        "component": "text",
+        "<-_text": "$.data.documents.d1.summary"
+      }
+    }
+  },
+  "slots": {
+    "body": {
+      "path": "children",
+      "description": "The body of the document"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Travel policy",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eb4ae13812767d2ce2ec13c8e85b0d5d4f7e6ae8ce26f165853b4c12494f058f"
+  }
+}

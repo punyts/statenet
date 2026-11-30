@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "67194a04-71df-5bd2-8baa-b59a5e9c6151",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The messages of one conversation as cards, oldest first",
+  "purposes": [
+    "read a conversation",
+    "email thread",
+    "history with a customer"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Renewal terms",
+    "children": {
+      "messages": {
+        "component": "recordGrid",
+        "<-records": "$.data.messages",
+        "row": {
+          "component": "card",
+          "<-_title": "$row.from",
+          "<-_subtitle": "$row.channel",
+          "children": {
+            "body": {
+              "component": "text",
+              "<-_text": "$row.body"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Renewal terms",
+      "paths": [
+        "_title"
+      ],
+      "description": "The subject"
+    },
+    "messages": {
+      "type": "path",
+      "default": "$.data.messages",
+      "paths": [
+        "children.messages.<-records"
+      ],
+      "description": "The messages of the thread"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b31881e329c0b87343222625fc42bdcad56f85a3aae23b56304611bfd72792f"
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "de3fe48b-e2ed-56e4-abd5-b6139d7b3720",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The statuses a record has been in, with when each began and ended",
+  "purposes": [
+    "history of a record’s status",
+    "when a state changed and by whom",
+    "status audit trail"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Status history",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "statusHistorySearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.statusChanges",
+        "columns": {
+          "code": {
+            "_title": "Status",
+            "field": "code",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Thru",
+            "field": "thruDate",
+            "sortable": true
+          },
+          "by": {
+            "_title": "By",
+            "field": "by",
+            "sortable": true
+          },
+          "reason": {
+            "_title": "Reason",
+            "field": "reason",
+            "sortable": true
+          }
+        },
+        "<-filter": "#statusHistorySearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Status history",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.statusChanges",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1bdc974650d3012d68745e05870ac35bff7cdcf3071c09e446b3eddbde088042"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "@part": {
+    "id": "4b5e6f25-297a-5121-a72a-ae357fa0f393",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Membership of a household: the member’s part in it takes the place of the membership type",
+  "purposes": [
+    "members of a household",
+    "family members"
+  ],
+  "extends": "common--membership--membership",
+  "fields": {
+    "membershipType": {
+      "type": "code",
+      "default": "relative",
+      "label": "Part in the household",
+      "reference": "common--membership--household-role"
+    },
+    "dependant": {
+      "type": "boolean",
+      "default": false,
+      "label": "Dependant"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:77f4d160df54da5f8304b7f26172924b134bea63ebbbabd9521becdf23c82135"
+  }
+}

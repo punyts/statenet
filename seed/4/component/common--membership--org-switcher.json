@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "e1514b95-addd-5243-835c-9a5aaa5fb193",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The organizations a person belongs to, to switch between",
+  "purposes": [
+    "switch organization",
+    "pick a workspace",
+    "organizations I belong to"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Your organizations",
+    "children": {
+      "orgs": {
+        "component": "recordGrid",
+        "<-records": "$.data.organizations",
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.domain",
+          "children": {
+            "open": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "go": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "soft",
+                  "_title": "Switch"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Your organizations",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "organizations": {
+      "type": "path",
+      "default": "$.data.organizations",
+      "paths": [
+        "children.orgs.<-records"
+      ],
+      "description": "The organizations"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f8947b356b957873390d61c6caec5b8b1edad7a6c4c09d1e71f67e12fe984089"
+  }
+}

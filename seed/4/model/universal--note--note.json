@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "5b1497f5-fdaa-5c68-a624-c18d0de9f784",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A note about a {about} record: who wrote it, when, and who may see it",
+  "purposes": [
+    "comments on a record",
+    "call notes on a customer",
+    "decisions written down"
+  ],
+  "fields": {
+    "about": {
+      "type": "reference",
+      "required": true,
+      "label": "About",
+      "model": "{about}"
+    },
+    "author": {
+      "type": "reference",
+      "label": "Author",
+      "model": "common--party--party"
+    },
+    "authorName": {
+      "type": "string",
+      "label": "Author name"
+    },
+    "text": {
+      "type": "string",
+      "required": true,
+      "label": "Text"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "noteType": {
+      "type": "code",
+      "default": "comment",
+      "label": "Kind",
+      "reference": "universal--note--note-type"
+    },
+    "visibility": {
+      "type": "code",
+      "default": "shared",
+      "label": "Visibility",
+      "reference": "universal--note--visibility"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ccdf6bdd23540e76a9f944d5ddc867142a32307deebe6bfa5bd5150d468261c0"
+  }
+}

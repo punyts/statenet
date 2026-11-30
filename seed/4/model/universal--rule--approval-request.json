@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "70a6c4e9-3879-5fd4-9aff-0b19c681c2a5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something that needs approving, its amount and where it is in the approval machine",
+  "purposes": [
+    "approve expenses by amount",
+    "approval workflow",
+    "inbox of things to approve"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "amount": {
+      "type": "number",
+      "default": 0,
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "requestedBy": {
+      "type": "string",
+      "label": "Requested by"
+    },
+    "decidedBy": {
+      "type": "string",
+      "label": "Decided by"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "universal--rule--approval-status"
+    },
+    "level": {
+      "type": "code",
+      "label": "Approval level",
+      "reference": "universal--rule--approval-level"
+    },
+    "overLimit": {
+      "type": "boolean",
+      "default": false,
+      "label": "Over the alert threshold"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68c51e768404e0736bc4cf44e296e42bd9a119dfeeb64d42f94867d43451ea83"
+  }
+}

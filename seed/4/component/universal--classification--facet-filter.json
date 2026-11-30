@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "39bcde04-e31a-5998-9e42-39c889d84b68",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Narrow a list by codes, each with the number of records it holds",
+  "purposes": [
+    "filter records by category",
+    "facets with counts",
+    "narrow a list by codes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Filter",
+    "layout": {
+      "type": "grid",
+      "cols": 4,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "facets": {
+        "component": "panel",
+        "bordered": true,
+        "placement": {
+          "span": 1
+        },
+        "_title": "Category",
+        "children": {
+          "codes": {
+            "component": "list",
+            "selectable": "multi",
+            "<-items": "$.data.codes",
+            "row": {
+              "component": "chip",
+              "<-_text": "$row.label",
+              "<-count": "$row.count",
+              "variant": "ghost"
+            }
+          }
+        }
+      },
+      "results": {
+        "component": "table",
+        "placement": {
+          "span": 3
+        },
+        "<-items": "$.data.classifications",
+        "columns": {
+          "subject": {
+            "_title": "Record",
+            "field": "subject",
+            "sortable": true
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Filter",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "codes": {
+      "type": "path",
+      "default": "$.data.codes",
+      "paths": [
+        "children.facets.children.codes.<-items"
+      ],
+      "description": "The codes with counts"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.classifications",
+      "paths": [
+        "children.results.<-items"
+      ],
+      "description": "The records filtered"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:baf4ba0fd1539ac2ce290a6de648c06f886209ddcf99777e7b83db574f8a538a"
+  }
+}

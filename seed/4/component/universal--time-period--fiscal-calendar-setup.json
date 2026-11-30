@@ -1,0 +1,117 @@
+{
+  "@part": {
+    "id": "eb137680-870a-57e5-80b4-842fd8505ea8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Set up the fiscal year: its start, how it splits, and the periods it makes",
+  "purposes": [
+    "set up fiscal periods",
+    "fiscal year start and quarters",
+    "4-4-5 calendar setup"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Fiscal calendar",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "settings": {
+        "component": "panel",
+        "bordered": true,
+        "placement": {
+          "span": 1
+        },
+        "_title": "Year",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "start": {
+                "component": "dateField",
+                "_label": "Year starts",
+                "value": "2026-01-01"
+              },
+              "pattern": {
+                "component": "selectField",
+                "_label": "Split into",
+                "value": "calendarMonths",
+                "options": {
+                  "calendarMonths": {
+                    "_label": "Calendar months"
+                  },
+                  "fourFourFive": {
+                    "_label": "4-4-5 weeks"
+                  },
+                  "fourFiveFour": {
+                    "_label": "4-5-4 weeks"
+                  }
+                }
+              },
+              "picker": {
+                "component": "universal--time-period--period-picker"
+              }
+            }
+          }
+        }
+      },
+      "periods": {
+        "component": "table",
+        "placement": {
+          "span": 2
+        },
+        "<-items": "$.data.periods",
+        "columns": {
+          "name": {
+            "_title": "Period",
+            "field": "name",
+            "sortable": true
+          },
+          "periodType": {
+            "_title": "Type",
+            "field": "periodType",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Thru",
+            "field": "thruDate",
+            "sortable": true
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Fiscal calendar",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "periods": {
+      "type": "path",
+      "default": "$.data.periods",
+      "paths": [
+        "children.periods.<-items"
+      ],
+      "description": "The periods"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68d9b1009fde050857d4a147a20340ccd7eab16071106ebac56e60fe56b9bb3e"
+  }
+}

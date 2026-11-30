@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "c8a218c8-5fa2-5382-9366-103939fe7712",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Relationships grouped by the record they start from, each with its dates",
+  "purposes": [
+    "see the relationships of each record",
+    "relationship history",
+    "partners and suppliers of a company"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Relationships by record",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "relationshipsByRecordSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.relationships",
+        "columns": {
+          "relationshipType": {
+            "_title": "Relationship",
+            "field": "relationshipType",
+            "sortable": true
+          },
+          "to": {
+            "_title": "With",
+            "field": "to",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Thru",
+            "field": "thruDate",
+            "sortable": true
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true
+          }
+        },
+        "<-filter": "#relationshipsByRecordSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "from"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Relationships by record",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.relationships",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eee7fa2358dacdc62b7d5196e2720b39a127e01a1b6b0a6050dc6fbab03922ef"
+  }
+}

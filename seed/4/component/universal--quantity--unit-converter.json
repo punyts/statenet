@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "07910afa-a94c-55db-92c9-61660ae7dd51",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Convert a value from one unit to another of the same dimension",
+  "purposes": [
+    "convert units of length or mass",
+    "unit converter",
+    "show a value in another unit"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Unit converter",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "input": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "From",
+        "children": {
+          "q": {
+            "component": "universal--quantity--quantity-field"
+          }
+        }
+      },
+      "output": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "To",
+        "children": {
+          "unit": {
+            "component": "selectField",
+            "_label": "Unit",
+            "value": "centimetre",
+            "options": {
+              "metre": {
+                "_label": "metre"
+              },
+              "centimetre": {
+                "_label": "centimetre"
+              },
+              "inch": {
+                "_label": "inch"
+              },
+              "foot": {
+                "_label": "foot"
+              }
+            }
+          },
+          "result": {
+            "component": "stat",
+            "_label": "Result",
+            "value": 250,
+            "_unit": "cm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Unit converter",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dc61b65b4f69ee30dbd659443cdcc54b1a72f72a300e2d7dccc016d76f160173"
+  }
+}

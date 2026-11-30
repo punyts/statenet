@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "e16bd387-b549-5345-9539-6bced6f21520",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Add a reference by its DOI and check what was found",
+  "purposes": [
+    "import a paper by DOI",
+    "look up a reference",
+    "add a citation quickly"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Add by DOI",
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "doi": {
+            "component": "textField",
+            "_label": "DOI",
+            "_placeholder": "10.1000/xyz123",
+            "<-value": "$.data.citations.c3.doi"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "find": {
+              "component": "button",
+              "icon": "search",
+              "_title": "Look up"
+            }
+          }
+        }
+      },
+      "found": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Found",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.citations.c3",
+            "items": {
+              "authors": {
+                "_term": "Authors",
+                "field": "authors"
+              },
+              "title": {
+                "_term": "Title",
+                "field": "title"
+              },
+              "year": {
+                "_term": "Year",
+                "field": "year"
+              },
+              "venue": {
+                "_term": "Publisher",
+                "field": "venue"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Add by DOI",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "found": {
+      "type": "path",
+      "default": "$.data.citations.c3",
+      "paths": [
+        "children.found.children.terms.<-record"
+      ],
+      "description": "The reference found"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a1e1145d791352a3117f74c1c258ff3c7593fbca0da3c0eaef4d781db666aef"
+  }
+}

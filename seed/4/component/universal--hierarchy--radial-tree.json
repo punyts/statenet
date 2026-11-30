@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "6f076e9f-112b-5c73-9972-e085e77aa27b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A tree drawn both ways from its root, for wide hierarchies",
+  "purposes": [
+    "draw a wide tree around its root",
+    "radial view of a hierarchy",
+    "mind map of records"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Radial tree",
+    "children": {
+      "chart": {
+        "component": "treeDiagram",
+        "_label": "Radial tree",
+        "twoSided": true,
+        "<-nodes": "$.data.nodes",
+        "parentField": "parent",
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.label"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Radial tree",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "nodes": {
+      "type": "path",
+      "default": "$.data.nodes",
+      "paths": [
+        "children.chart.<-nodes"
+      ],
+      "description": "The nodes, each with a parent"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e6e9842f614b14e876847105e00e21846b84c641a78705322e38ead9eb87833"
+  }
+}

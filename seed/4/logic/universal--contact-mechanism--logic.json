@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "69e729fb-b4b5-5420-819e-128769d3bd5a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "contactMechanisms": {
+      "model": "universal--contact-mechanism--contact-mechanism"
+    },
+    "contactUses": {
+      "model": "universal--contact-mechanism--contact-use"
+    }
+  },
+  "params": {},
+  "rules": {
+    "openPurposeOnFrom": {
+      "when": {
+        "path": "$.data.contactUses.{id}.from"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.contactUses.{id}.openPurpose",
+          "value": "{{ $.data.contactUses.{id}.thruDate ? '' : $.data.contactUses.{id}.from + '>' + $.data.contactUses.{id}.purpose }}"
+        }
+      ]
+    },
+    "openPurposeOnPurpose": {
+      "when": {
+        "path": "$.data.contactUses.{id}.purpose"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.contactUses.{id}.openPurpose",
+          "value": "{{ $.data.contactUses.{id}.thruDate ? '' : $.data.contactUses.{id}.from + '>' + $.data.contactUses.{id}.purpose }}"
+        }
+      ]
+    },
+    "openPurposeOnThruDate": {
+      "when": {
+        "path": "$.data.contactUses.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.contactUses.{id}.openPurpose",
+          "value": "{{ $.data.contactUses.{id}.thruDate ? '' : $.data.contactUses.{id}.from + '>' + $.data.contactUses.{id}.purpose }}"
+        }
+      ]
+    },
+    "openPurposeUnique": {
+      "when": {
+        "path": "$.data.contactUses.{id}.openPurpose",
+        "if": "$trigger && count($.data.contactUses, 'openPurpose', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "contactUses: one open detail per owner and purpose"
+        }
+      ]
+    },
+    "formatAddress": {
+      "when": {
+        "path": "$.data.contactMechanisms.{id}.lines"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.contactMechanisms.{id}.formatted",
+          "value": "{{ $.data.contactMechanisms.{id}.country === 'us' ? $trigger + ', ' + $.data.contactMechanisms.{id}.locality + ' ' + $.data.contactMechanisms.{id}.region + ' ' + $.data.contactMechanisms.{id}.postalCode : $trigger + ', ' + $.data.contactMechanisms.{id}.postalCode + ' ' + $.data.contactMechanisms.{id}.locality }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ef6d1feda534cc74b149e7219e6bdc897c9e3c25282ff65b6259afd1be97d006"
+  }
+}

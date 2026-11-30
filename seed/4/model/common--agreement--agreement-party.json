@@ -1,0 +1,36 @@
+{
+  "@part": {
+    "id": "0b90d7ad-51bb-5f38-bde7-f3267e2f0832",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party to an agreement, in a role, and when they signed",
+  "purposes": [
+    "who signed a contract",
+    "signatures still missing"
+  ],
+  "relates": {
+    "from": "common--agreement--agreement",
+    "to": "common--party--party"
+  },
+  "fields": {
+    "role": {
+      "type": "code",
+      "default": "signatory",
+      "label": "Role",
+      "reference": "common--agreement--signatory-role"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "signedOn": {
+      "type": "date",
+      "label": "Signed on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1ac17449eb2a57ccb5c913f790e745a1a8eaf6d030a0d1a7229735e0ade3de1b"
+  }
+}

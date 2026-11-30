@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "047816c2-8ee0-5b34-a39a-25d0450ef9d7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The ways an account signs in, with a way to add another",
+  "purposes": [
+    "passkeys and providers",
+    "add a passkey",
+    "connect a Google account"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Ways to sign in",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add a way"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.signInMethods",
+        "columns": {
+          "label": {
+            "_title": "Name",
+            "field": "label",
+            "sortable": true
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true
+          },
+          "addedOn": {
+            "_title": "Added",
+            "field": "addedOn",
+            "sortable": true
+          },
+          "lastUsed": {
+            "_title": "Last used",
+            "field": "lastUsed",
+            "sortable": true
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Ways to sign in",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.signInMethods",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:598a5b2ef203e0eaf94cff14326e87e4f9368971e4b07b3538fa4f773147173f"
+  }
+}

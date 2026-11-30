@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "c38621b8-12cc-595e-b8b9-4b24a4f3cdaf",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every dataset with its license, access and size",
+  "purposes": [
+    "browse a data catalog",
+    "find a dataset",
+    "datasets of a lab"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Datasets",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "datasetCatalogSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add dataset"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.datasets",
+        "columns": {
+          "title": {
+            "_title": "Title",
+            "field": "title",
+            "sortable": true
+          },
+          "license": {
+            "_title": "License",
+            "field": "license",
+            "sortable": true
+          },
+          "accessLevel": {
+            "_title": "Access",
+            "field": "accessLevel",
+            "sortable": true
+          },
+          "records": {
+            "_title": "Records",
+            "field": "records",
+            "sortable": true,
+            "align": "end",
+            "format": "number"
+          },
+          "modified": {
+            "_title": "Modified",
+            "field": "modified",
+            "sortable": true
+          }
+        },
+        "<-filter": "#datasetCatalogSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Datasets",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.datasets",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4bbf347db2bf334edee09a7e4880aaef9e453f7329aac3c8611ad06ccfd6b658"
+  }
+}

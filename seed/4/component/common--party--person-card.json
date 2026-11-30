@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "cf161169-15a4-5d87-91f5-5a9e2f629633",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "avatar": {
+            "component": "avatar",
+            "_name": "Ana Ruiz",
+            "size": "lg"
+          },
+          "who": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "span": 3
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Ana Ruiz"
+              },
+              "job": {
+                "component": "text",
+                "muted": true,
+                "_text": "Head of sales, Acme Sales"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.avatar._name",
+      "description": "The name the avatar draws initials from"
+    },
+    {
+      "path": "children.head.children.who.children.name._text",
+      "description": "The name"
+    },
+    {
+      "path": "children.head.children.who.children.job._text",
+      "description": "The job title and organization"
+    }
+  ],
+  "summary": "A card with a person’s avatar, name, job title and organization",
+  "category": "content",
+  "purposes": [
+    "show a person on a card",
+    "profile card of a contact",
+    "who someone is at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a1b7191e118dd4d2431df14d324a558c5b68a69dc5af18a2960d28af0f516be6"
+  }
+}

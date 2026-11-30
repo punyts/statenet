@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "b238cd8a-95eb-5aa4-9b44-40f07665aa89",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Import records from a CSV or JSON file and export them again",
+  "purposes": [
+    "import records from a CSV file",
+    "export a collection as CSV or JSON",
+    "upload a spreadsheet of records"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Import and export",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "import": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Import",
+        "children": {
+          "file": {
+            "component": "fileField",
+            "_label": "CSV or JSON file",
+            "accept": [
+              ".csv",
+              ".json",
+              "text/csv",
+              "application/json"
+            ],
+            "maxFiles": 1
+          },
+          "note": {
+            "component": "text",
+            "muted": true,
+            "_text": "The first row of a CSV file names the fields. Records that do not fit the model are listed before anything is written."
+          }
+        }
+      },
+      "export": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Export",
+        "children": {
+          "format": {
+            "component": "segmented",
+            "_label": "Format",
+            "value": "csv",
+            "options": {
+              "csv": {
+                "_label": "CSV"
+              },
+              "json": {
+                "_label": "JSON"
+              }
+            }
+          },
+          "go": {
+            "component": "toolbar",
+            "children": {
+              "download": {
+                "component": "button",
+                "icon": "download",
+                "_title": "Export records"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Import and export",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c33c12962d012f59696bd28b994559f7cf23fa84a4939ad5b86185537aaa92fb"
+  }
+}

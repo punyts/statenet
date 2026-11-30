@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "2051da7c-1cef-5b0a-ad08-2b42ac9d61a5",
+    "kind": "data",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "model": "universal--provenance--activity",
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c202f3ac4ae9f73c989c05fff72660a3e1fe53f85524e71edba59165cfab3580"
+  },
+  "data": {
+    "records": {
+      "survey": {
+        "name": "Field survey",
+        "label": "Field survey",
+        "kind": "import",
+        "startedAt": "2026-06-01T08:00:00Z",
+        "endedAt": "2026-06-03T17:00:00Z"
+      },
+      "clean": {
+        "name": "Cleaning",
+        "label": "Cleaning",
+        "kind": "edit",
+        "startedAt": "2026-06-04T09:00:00Z",
+        "endedAt": "2026-06-04T12:00:00Z",
+        "parent": "survey"
+      },
+      "model": {
+        "name": "Model fit",
+        "label": "Model fit",
+        "kind": "analysis",
+        "startedAt": "2026-06-05T10:00:00Z",
+        "endedAt": "2026-06-05T10:20:00Z",
+        "parent": "clean"
+      },
+      "report": {
+        "name": "Report",
+        "label": "Report figures",
+        "kind": "export",
+        "startedAt": "2026-06-06T15:00:00Z",
+        "parent": "model"
+      },
+      "archive": {
+        "name": "Archive copy",
+        "label": "Archive copy",
+        "kind": "export",
+        "startedAt": "2026-06-06T16:00:00Z",
+        "parent": "clean"
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "@part": {
+    "id": "ba982043-3728-5cbb-8b5c-2b094452a13e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Invite people to an event: its title, time, place and guests",
+  "purposes": [
+    "invite people to a meeting",
+    "plan an event",
+    "send an invitation"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Invite",
+    "children": {
+      "form": {
+        "component": "form",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "title": {
+            "component": "textField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Title",
+            "required": true,
+            "<-value": "$.data.events.e3.title"
+          },
+          "start": {
+            "component": "textField",
+            "_label": "Starts",
+            "<-value": "$.data.events.e3.start"
+          },
+          "end": {
+            "component": "textField",
+            "_label": "Ends",
+            "<-value": "$.data.events.e3.end"
+          },
+          "room": {
+            "component": "textField",
+            "_label": "Where",
+            "<-value": "$.data.events.e3.room"
+          },
+          "guests": {
+            "component": "multiSelectField",
+            "_label": "Guests",
+            "allowCustom": true,
+            "options": {
+              "ana": {
+                "_label": "Ana Ruiz"
+              },
+              "ben": {
+                "_label": "Ben Okafor"
+              },
+              "chen": {
+                "_label": "Chen Li"
+              }
+            }
+          },
+          "description": {
+            "component": "textareaField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Description",
+            "rows": 3
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Send invitations",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Invite",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:efa27c8a5e941a67a3731f33d9e836025a1f5fac4a2febe294fcb5c0943e801a"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "@part": {
+    "id": "9b88a5e9-b6cf-5412-bd08-0a415a36495a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A way to reach someone: a postal address, a phone number, an email or web address, or a social handle",
+  "purposes": [
+    "postal addresses",
+    "phone numbers and emails",
+    "contact details of a party",
+    "shipping and billing addresses"
+  ],
+  "fields": {
+    "label": {
+      "type": "string",
+      "label": "Label"
+    },
+    "formatted": {
+      "type": "string",
+      "label": "Formatted",
+      "description": "The detail as printed, kept by the logic"
+    },
+    "lat": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -180,
+          "max": 180
+        }
+      },
+      "label": "Longitude"
+    }
+  },
+  "subtypes": {
+    "postalAddress": {
+      "summary": "An address mail reaches",
+      "fields": {
+        "lines": {
+          "type": "string",
+          "required": true,
+          "label": "Street and number"
+        },
+        "locality": {
+          "type": "string",
+          "label": "City"
+        },
+        "region": {
+          "type": "string",
+          "label": "Region"
+        },
+        "postalCode": {
+          "type": "string",
+          "label": "Postal code"
+        },
+        "country": {
+          "type": "code",
+          "required": true,
+          "label": "Country",
+          "reference": "universal--contact-mechanism--country"
+        }
+      }
+    },
+    "telecomNumber": {
+      "summary": "A phone or fax number",
+      "fields": {
+        "countryCode": {
+          "type": "string",
+          "label": "Country code"
+        },
+        "areaCode": {
+          "type": "string",
+          "label": "Area code"
+        },
+        "number": {
+          "type": "string",
+          "required": true,
+          "label": "Number"
+        },
+        "extension": {
+          "type": "string",
+          "label": "Extension"
+        }
+      }
+    },
+    "emailAddress": {
+      "summary": "An email address",
+      "fields": {
+        "address": {
+          "type": "string",
+          "required": true,
+          "validators": {
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+          },
+          "label": "Email"
+        }
+      }
+    },
+    "webAddress": {
+      "summary": "A web page",
+      "fields": {
+        "url": {
+          "type": "url",
+          "required": true,
+          "label": "URL"
+        }
+      }
+    },
+    "socialHandle": {
+      "summary": "A handle on a social network",
+      "fields": {
+        "network": {
+          "type": "code",
+          "required": true,
+          "label": "Network",
+          "reference": "universal--contact-mechanism--social-network"
+        },
+        "handle": {
+          "type": "string",
+          "required": true,
+          "label": "Handle"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aa60a4c8e0cfc7a8213218bff7c2df3667e401f444c8b8cc4130c4112d58d9df"
+  }
+}

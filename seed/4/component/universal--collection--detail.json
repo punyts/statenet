@@ -1,0 +1,100 @@
+{
+  "@part": {
+    "id": "b8b94564-dd50-550a-9d2b-e06c9b17f000",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One record read as terms and values, picked from a list beside it",
+  "purposes": [
+    "see the details of one record",
+    "read a record before editing it",
+    "detail view of a record"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Details",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "list": {
+        "component": "list",
+        "placement": {
+          "span": 1
+        },
+        "selectable": "single",
+        "divided": true,
+        "<-items": "$.data.records",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.title"
+        }
+      },
+      "view": {
+        "component": "panel",
+        "bordered": true,
+        "placement": {
+          "span": 2
+        },
+        "_title": "Record",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "#list.current",
+            "items": {
+              "title": {
+                "_term": "Title",
+                "field": "title"
+              },
+              "description": {
+                "_term": "Description",
+                "field": "description"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status"
+              },
+              "amount": {
+                "_term": "Amount",
+                "field": "amount",
+                "format": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "terms": {
+      "path": "children.view.children",
+      "description": "The views of the picked record, linked to #list.current"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Details",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.list.<-items"
+      ],
+      "description": "The records to pick from"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:52f17955c08fed94a10f39980d22a51b7cd841acfb17519bfc3ff26afc1e722a"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "3f25b83d-9bba-5854-87e0-e7379c0ae8e4",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "grants": {
+      "model": "common--access--grant"
+    },
+    "accessRequests": {
+      "model": "common--access--access-request"
+    }
+  },
+  "params": {},
+  "rules": {
+    "requestFlow": {
+      "when": {
+        "path": "$.data.accessRequests.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['pending>approved', 'pending>denied', 'pending>withdrawn']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "accessRequests.status: not a transition of its machine"
+        }
+      ]
+    },
+    "grantsThruAfterFrom": {
+      "when": {
+        "path": "$.data.grants.{id}.thruDate",
+        "if": "$trigger && $.data.grants.{id}.fromDate && $trigger < $.data.grants.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "grants: thruDate before fromDate"
+        }
+      ]
+    },
+    "grantsFromBeforeThru": {
+      "when": {
+        "path": "$.data.grants.{id}.fromDate",
+        "if": "$trigger && $.data.grants.{id}.thruDate && $trigger > $.data.grants.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "grants: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0abe9eed494028a08a489a443aeb34bd7331ab343816b911eb83066f8966c05f"
+  }
+}

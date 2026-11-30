@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "4a89030c-8035-5422-92ee-a871a4128613",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "roles": {
+      "model": "universal--role--role"
+    }
+  },
+  "params": {},
+  "rules": {
+    "rolesThruAfterFrom": {
+      "when": {
+        "path": "$.data.roles.{id}.thruDate",
+        "if": "$trigger && $.data.roles.{id}.fromDate && $trigger < $.data.roles.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "roles: thruDate before fromDate"
+        }
+      ]
+    },
+    "rolesFromBeforeThru": {
+      "when": {
+        "path": "$.data.roles.{id}.fromDate",
+        "if": "$trigger && $.data.roles.{id}.thruDate && $trigger > $.data.roles.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "roles: fromDate after thruDate"
+        }
+      ]
+    },
+    "openSlotOnPlayer": {
+      "when": {
+        "path": "$.data.roles.{id}.player"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.roles.{id}.openSlot",
+          "value": "{{ $.data.roles.{id}.thruDate ? '' : $.data.roles.{id}.player + '>' + $.data.roles.{id}.roleType }}"
+        }
+      ]
+    },
+    "openSlotOnRoleType": {
+      "when": {
+        "path": "$.data.roles.{id}.roleType"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.roles.{id}.openSlot",
+          "value": "{{ $.data.roles.{id}.thruDate ? '' : $.data.roles.{id}.player + '>' + $.data.roles.{id}.roleType }}"
+        }
+      ]
+    },
+    "openSlotOnThruDate": {
+      "when": {
+        "path": "$.data.roles.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.roles.{id}.openSlot",
+          "value": "{{ $.data.roles.{id}.thruDate ? '' : $.data.roles.{id}.player + '>' + $.data.roles.{id}.roleType }}"
+        }
+      ]
+    },
+    "openSlotUnique": {
+      "when": {
+        "path": "$.data.roles.{id}.openSlot",
+        "if": "$trigger && count($.data.roles, 'openSlot', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "roles: one open role of a type per player"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec302aa526cb2173f5a1e70a08c5ad93e85a34c3015238fe8afcf097b19dd038"
+  }
+}

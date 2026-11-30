@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "6489ca2d-c236-5c13-8015-e48e0e8d263a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A series that numbers documents: its prefix, the next number, padding and when it restarts",
+  "purposes": [
+    "number invoices and orders",
+    "gapless invoice numbers",
+    "case and sample numbers"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "prefix": {
+      "type": "string",
+      "default": "",
+      "label": "Prefix"
+    },
+    "next": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Next number"
+    },
+    "padding": {
+      "type": "integer",
+      "default": 5,
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 12
+        }
+      },
+      "label": "Digits"
+    },
+    "resetsOn": {
+      "type": "code",
+      "label": "Restarts each",
+      "reference": "universal--time-period--period-type"
+    },
+    "gapless": {
+      "type": "boolean",
+      "default": false,
+      "label": "Gapless"
+    },
+    "preview": {
+      "type": "string",
+      "label": "Next",
+      "description": "The next number as it will be printed"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3d60cd4d0006b26c1c3fb8d69e5167c787e47857c0cbed7b3e770da5fc9ef090"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "5a4a6902-28ea-5c92-baa5-fdd9093a2ed0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "One term of an agreement: its kind and value",
+  "purposes": [
+    "terms of a contract",
+    "price and payment terms"
+  ],
+  "fields": {
+    "agreement": {
+      "type": "reference",
+      "required": true,
+      "label": "Agreement",
+      "model": "common--agreement--agreement"
+    },
+    "termType": {
+      "type": "code",
+      "required": true,
+      "label": "Term",
+      "reference": "common--agreement--term-type"
+    },
+    "value": {
+      "type": "string",
+      "required": true,
+      "label": "Value"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e76c67cd5fed336541fba60f651fda3bf8d3214b4c8910904ffd456407de16df"
+  }
+}

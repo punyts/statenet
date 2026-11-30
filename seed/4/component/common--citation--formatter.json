@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "caff56fa-959f-5beb-b08e-1c6bb7df27b6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A citation’s fields beside it as printed",
+  "purposes": [
+    "format a citation",
+    "see a reference as printed",
+    "copy a citation"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Citation",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "fields": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Fields",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "authors": {
+                "component": "textField",
+                "_label": "Authors",
+                "<-value": "$.data.citations.c1.authors"
+              },
+              "title": {
+                "component": "textField",
+                "_label": "Title",
+                "<-value": "$.data.citations.c1.title"
+              },
+              "year": {
+                "component": "numberField",
+                "_label": "Year",
+                "<-value": "$.data.citations.c1.year"
+              },
+              "venue": {
+                "component": "textField",
+                "_label": "Journal or publisher",
+                "<-value": "$.data.citations.c1.venue"
+              }
+            }
+          }
+        }
+      },
+      "printed": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "As printed",
+        "children": {
+          "text": {
+            "component": "text",
+            "<-_text": "$.data.citations.c1.formatted"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Citation",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ebad9359268963de01be6f189a6682a56f7c284e9325e51483ee5a2c64a850b6"
+  }
+}

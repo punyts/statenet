@@ -1,0 +1,86 @@
+{
+  "@part": {
+    "id": "fe8611a0-a4de-57aa-ade3-a65a9173a26b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Records narrowed by tags picked as chips above the list",
+  "purposes": [
+    "filter a list by tags",
+    "show only records with a tag",
+    "tag chips over a list"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "By tag",
+    "children": {
+      "tags": {
+        "component": "segmented",
+        "_label": "Tags",
+        "multiple": true,
+        "options": {
+          "urgent": {
+            "_label": "Urgent"
+          },
+          "review": {
+            "_label": "Review"
+          },
+          "idea": {
+            "_label": "Idea"
+          },
+          "done": {
+            "_label": "Done"
+          }
+        }
+      },
+      "field": {
+        "component": "universal--tag--tag-chips-field"
+      },
+      "list": {
+        "component": "table",
+        "<-items": "$.data.taggings",
+        "columns": {
+          "subject": {
+            "_title": "Record",
+            "field": "subject",
+            "sortable": true
+          },
+          "code": {
+            "_title": "Tag",
+            "field": "code",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "Tagged",
+            "field": "fromDate",
+            "sortable": true
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "By tag",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.taggings",
+      "paths": [
+        "children.list.<-items"
+      ],
+      "description": "The tagged records"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4d9b8a8af20582efc701e0a851caea18c54f4cd545ad274530266bb8f2c6c327"
+  }
+}
