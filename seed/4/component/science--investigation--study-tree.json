@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "cac4131f-2a7c-5cc9-9f88-6529f4114db6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The studies of an investigation as a tree, beside the one picked",
+  "purposes": [
+    "work packages as a tree",
+    "studies inside studies",
+    "structure of a project"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Studies",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "tree",
+        "placement": {
+          "span": 1
+        },
+        "<-records": "$.data.studies",
+        "parentField": "parent",
+        "labelField": "title",
+        "selectable": "single",
+        "expanded": [
+          "field"
+        ],
+        "row": {
+          "component": "text",
+          "truncate": 1,
+          "<-_text": "$row.title"
+        }
+      },
+      "detail": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Study",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.studies.counts",
+            "items": {
+              "title": {
+                "_term": "Title",
+                "field": "title"
+              },
+              "lead": {
+                "_term": "Lead",
+                "field": "lead"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Studies",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "studies": {
+      "type": "path",
+      "default": "$.data.studies",
+      "paths": [
+        "children.tree.<-records"
+      ],
+      "description": "The studies"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2ff8181cc5ec810f1a29959ff32d90d7d1125877ec47328ad7ae873f1e98c370"
+  }
+}

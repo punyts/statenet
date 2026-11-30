@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "370ccb4b-2551-5060-9d74-46705ee1910f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The rate of a tax in a jurisdiction for a tax category, for a time",
+  "purposes": [
+    "sales tax rates",
+    "VAT rates by category",
+    "rate in force on a date"
+  ],
+  "fields": {
+    "jurisdiction": {
+      "type": "code",
+      "required": true,
+      "label": "Jurisdiction",
+      "reference": "business--tax--tax-jurisdiction"
+    },
+    "taxType": {
+      "type": "code",
+      "required": true,
+      "label": "Tax",
+      "reference": "business--tax--tax-type"
+    },
+    "taxCategory": {
+      "type": "code",
+      "default": "standard",
+      "label": "Category",
+      "reference": "business--tax--tax-category"
+    },
+    "rate": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Rate (%)"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6fd68f0e48a36b856029ebdf747d13c39ac9a8cd17af47e442ad8a2e51f8886b"
+  }
+}

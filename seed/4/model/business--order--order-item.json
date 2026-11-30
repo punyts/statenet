@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "4cd9957b-9695-5236-9db8-e2bcc8483762",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of an order: a product, how many and at what price",
+  "purposes": [
+    "lines of an order",
+    "what was ordered",
+    "bag contents"
+  ],
+  "fields": {
+    "order": {
+      "type": "reference",
+      "required": true,
+      "label": "Order",
+      "model": "business--order--order"
+    },
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business--product--product"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Quantity"
+    },
+    "unitPrice": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Unit price"
+    },
+    "lineTotal": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Line total"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46de8872c56cad1a54f798ce127475b79e1ed33b7d438fe6d911a3c20f0c7c45"
+  }
+}

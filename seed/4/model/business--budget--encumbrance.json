@@ -1,0 +1,37 @@
+{
+  "@part": {
+    "id": "b74ce454-b23a-5974-8151-95f9cdb33457",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Money set aside against an appropriation for an order not yet paid",
+  "purposes": [
+    "encumbrances",
+    "committed but unspent money"
+  ],
+  "fields": {
+    "appropriation": {
+      "type": "reference",
+      "required": true,
+      "label": "Appropriation",
+      "model": "business--budget--appropriation"
+    },
+    "vendor": {
+      "type": "string",
+      "label": "Vendor"
+    },
+    "amount": {
+      "type": "number",
+      "default": 0,
+      "label": "Amount"
+    },
+    "date": {
+      "type": "date",
+      "label": "Date"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:94313fa0415db108813aa74c9d9a4fa2474d68ce060e33c3434905830609e4a4"
+  }
+}

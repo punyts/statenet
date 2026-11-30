@@ -1,0 +1,134 @@
+{
+  "@part": {
+    "id": "7839d6de-d16e-5d3b-95a2-6b4f166956e9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The submissions of a manuscript and their decisions",
+  "purposes": [
+    "submission history",
+    "where a paper was sent",
+    "decisions of journals"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "eDNA tracks trout through a warm summer",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "submissions": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Submissions",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.submissions",
+            "columns": {
+              "venue": {
+                "_title": "Venue",
+                "field": "venue",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "submittedAt": {
+                "_title": "Submitted",
+                "field": "submittedAt",
+                "sortable": true
+              },
+              "decision": {
+                "_title": "Decision",
+                "field": "decision",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "accept": {
+                    "_label": "Accept"
+                  },
+                  "minorRevision": {
+                    "_label": "Minor revision"
+                  },
+                  "majorRevision": {
+                    "_label": "Major revision"
+                  },
+                  "reject": {
+                    "_label": "Reject"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "reviews": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Reviews",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.peerReviews",
+            "columns": {
+              "reviewer": {
+                "_title": "Reviewer",
+                "field": "reviewer",
+                "sortable": true,
+                "minWidth": 100
+              },
+              "recommendation": {
+                "_title": "Recommends",
+                "field": "recommendation",
+                "sortable": true,
+                "options": {
+                  "accept": {
+                    "_label": "Accept"
+                  },
+                  "minorRevision": {
+                    "_label": "Minor revision"
+                  },
+                  "majorRevision": {
+                    "_label": "Major revision"
+                  },
+                  "reject": {
+                    "_label": "Reject"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "eDNA tracks trout through a warm summer",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "submissions": {
+      "type": "path",
+      "default": "$.data.submissions",
+      "paths": [
+        "children.submissions.children.table.<-items"
+      ],
+      "description": "The submissions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7922f3fe593cfa167104554fee0cfa7b85263dff438a3c559497b43b8cf7bef2"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "c1b1ee4c-9859-5e2a-a4f9-6c28d9bf00d5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Tasks in a column per status, moved by drag",
+  "purposes": [
+    "kanban board of tasks",
+    "move tasks between statuses",
+    "what is blocked"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Tasks",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.workEfforts",
+        "columnField": "status",
+        "labelField": "name",
+        "movable": true,
+        "columns": {
+          "notStarted": {
+            "_title": "Not started"
+          },
+          "inProgress": {
+            "_title": "In progress"
+          },
+          "blocked": {
+            "_title": "Blocked"
+          },
+          "done": {
+            "_title": "Done"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.assigneeName"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Tasks",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "tasks": {
+      "type": "path",
+      "default": "$.data.workEfforts",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The work shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3afab756a68b6d9a2d9f50ff541a75d97be7cf652e99d0c4362e141acd10315d"
+  }
+}

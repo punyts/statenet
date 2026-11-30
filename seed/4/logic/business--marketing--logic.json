@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "53b06d20-fe4c-52bc-84b0-5877144d6ec1",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "marketingCampaigns": {
+      "model": "business--marketing--campaign"
+    }
+  },
+  "params": {},
+  "rules": {
+    "campaignFlow": {
+      "when": {
+        "path": "$.data.marketingCampaigns.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>running', 'running>ended', 'planned>ended']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "marketingCampaigns.status: not a transition of its machine"
+        }
+      ]
+    },
+    "marketingCampaignsThruAfterFrom": {
+      "when": {
+        "path": "$.data.marketingCampaigns.{id}.thruDate",
+        "if": "$trigger && $.data.marketingCampaigns.{id}.fromDate && $trigger < $.data.marketingCampaigns.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "marketingCampaigns: thruDate before fromDate"
+        }
+      ]
+    },
+    "marketingCampaignsFromBeforeThru": {
+      "when": {
+        "path": "$.data.marketingCampaigns.{id}.fromDate",
+        "if": "$trigger && $.data.marketingCampaigns.{id}.thruDate && $trigger > $.data.marketingCampaigns.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "marketingCampaigns: fromDate after thruDate"
+        }
+      ]
+    },
+    "rateFromResponses": {
+      "when": {
+        "path": "$.data.marketingCampaigns.{id}.responses"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.marketingCampaigns.{id}.responseRate",
+          "value": "{{ $.data.marketingCampaigns.{id}.reached > 0 ? round($trigger / $.data.marketingCampaigns.{id}.reached * 100, 1) : 0 }}"
+        }
+      ]
+    },
+    "rateFromReached": {
+      "when": {
+        "path": "$.data.marketingCampaigns.{id}.reached"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.marketingCampaigns.{id}.responseRate",
+          "value": "{{ $trigger > 0 ? round(coalesce($.data.marketingCampaigns.{id}.responses, 0) / $trigger * 100, 1) : 0 }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3cc55d87edf74a928be8e42dc2686aabaa66ab7261eac383a6c5da7213a254e7"
+  }
+}

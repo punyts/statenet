@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "bb844490-43c6-5831-96fc-014a9257dc7e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of a cash book: money in or out, on a date, for a category, with its receipt",
+  "purposes": [
+    "simple bookkeeping",
+    "cash book of a sole proprietor",
+    "income and expenses",
+    "household accounts"
+  ],
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "direction": {
+      "type": "code",
+      "required": true,
+      "label": "In or out",
+      "reference": "business--accounting--cash-direction"
+    },
+    "category": {
+      "type": "code",
+      "required": true,
+      "label": "Category",
+      "reference": "business--accounting--cash-category"
+    },
+    "account": {
+      "type": "code",
+      "default": "bank",
+      "label": "Account",
+      "reference": "business--accounting--cash-account"
+    },
+    "memo": {
+      "type": "string",
+      "label": "Memo"
+    },
+    "receipt": {
+      "type": "object",
+      "label": "Receipt",
+      "description": "The stream record of the receipt"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b2444a0228e134562c027aa3a6d7834a96237ab72ec734fec6ec858a7a80df65"
+  }
+}

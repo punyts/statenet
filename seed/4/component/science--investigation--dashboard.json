@@ -1,0 +1,191 @@
+{
+  "@part": {
+    "id": "26e03b79-0ced-5e52-92cf-7bb96df2e409",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An investigation at a glance: its aims and dates, its studies and its team",
+  "purposes": [
+    "project dashboard",
+    "overview of a research project",
+    "studies and team of a project"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.investigations.lune.title",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "About",
+        "children": {
+          "aims": {
+            "component": "text",
+            "<-_text": "$.data.investigations.lune.aims"
+          },
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.investigations.lune",
+            "items": {
+              "lead": {
+                "_term": "Lead",
+                "field": "lead"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "proposed": {
+                    "_label": "Proposed"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "analysis": {
+                    "_label": "Analysis"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "published": {
+                    "_label": "Published"
+                  },
+                  "withdrawn": {
+                    "_label": "Withdrawn"
+                  }
+                }
+              },
+              "fromDate": {
+                "_term": "From",
+                "field": "fromDate"
+              },
+              "thruDate": {
+                "_term": "Thru",
+                "field": "thruDate"
+              },
+              "budget": {
+                "_term": "Budget",
+                "field": "budget",
+                "format": "number"
+              }
+            }
+          }
+        }
+      },
+      "studies": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Studies",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.studies",
+            "columns": {
+              "title": {
+                "_title": "Study",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "lead": {
+                "_title": "Lead",
+                "field": "lead",
+                "sortable": true
+              }
+            }
+          }
+        }
+      },
+      "team": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Team",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.investigators",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 120
+              },
+              "role": {
+                "_title": "Role",
+                "field": "role",
+                "sortable": true,
+                "options": {
+                  "principal": {
+                    "_label": "Principal investigator"
+                  },
+                  "coInvestigator": {
+                    "_label": "Co-investigator"
+                  },
+                  "postdoc": {
+                    "_label": "Postdoctoral researcher"
+                  },
+                  "student": {
+                    "_label": "Student"
+                  },
+                  "technician": {
+                    "_label": "Technician"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "ethics": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Ethics",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.ethicsApprovals",
+            "columns": {
+              "reference": {
+                "_title": "Reference",
+                "field": "reference",
+                "sortable": true,
+                "minWidth": 120
+              },
+              "expires": {
+                "_title": "Expires",
+                "field": "expires",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "investigation": {
+      "type": "path",
+      "default": "$.data.investigations.lune",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The investigation"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:362cf52812264c4bd53d6699a54250cc900c32272eaec021465777ccdc564ccf"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "ae4314c4-09bb-575b-a393-7bdd19173197",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A cash book entry as a draft journal entry of the general ledger, when a business outgrows its cash book",
+  "from": "business--accounting--cash-entry",
+  "to": "business--accounting--journal-entry",
+  "operations": {
+    "memo": {
+      "op": "compute",
+      "field": "memo",
+      "expression": "$.memo ? $.memo : $.category"
+    },
+    "debits": {
+      "op": "compute",
+      "field": "debits",
+      "expression": "$.amount"
+    },
+    "credits": {
+      "op": "compute",
+      "field": "credits",
+      "expression": "$.amount"
+    },
+    "dropAmount": {
+      "op": "remove",
+      "field": "amount"
+    },
+    "dropCurrency": {
+      "op": "remove",
+      "field": "currency"
+    },
+    "dropDirection": {
+      "op": "remove",
+      "field": "direction"
+    },
+    "dropCategory": {
+      "op": "remove",
+      "field": "category"
+    },
+    "dropAccount": {
+      "op": "remove",
+      "field": "account"
+    },
+    "dropReceipt": {
+      "op": "remove",
+      "field": "receipt"
+    },
+    "draft": {
+      "op": "add",
+      "field": "status",
+      "default": "draft"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dcd6785c955d040fea5d79e6c6275256e633b61bf4528cca395475981086ba1b"
+  }
+}

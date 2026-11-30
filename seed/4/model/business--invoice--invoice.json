@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "5ffea383-fae2-5f58-aa7c-d8870adc5f1d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A bill sent or received: its number, dates, party, total and what is left to pay",
+  "purposes": [
+    "bill a customer",
+    "bills from suppliers",
+    "what customers still owe",
+    "credit notes"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "issuedOn": {
+      "type": "date",
+      "label": "Issued on"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due on"
+    },
+    "billTo": {
+      "type": "reference",
+      "label": "Bill to",
+      "model": "common--party--party"
+    },
+    "billToName": {
+      "type": "string",
+      "label": "Bill to name"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "total": {
+      "type": "number",
+      "default": 0,
+      "label": "Total"
+    },
+    "paid": {
+      "type": "number",
+      "default": 0,
+      "label": "Paid"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "label": "Balance",
+      "description": "Total less paid, kept by the logic"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "business--invoice--invoice-status"
+    },
+    "agingBucket": {
+      "type": "code",
+      "default": "current",
+      "label": "Aging",
+      "reference": "business--invoice--aging-bucket"
+    }
+  },
+  "subtypes": {
+    "salesInvoice": {
+      "summary": "An invoice to a customer",
+      "fields": {
+        "order": {
+          "type": "string",
+          "label": "Order"
+        }
+      }
+    },
+    "bill": {
+      "summary": "An invoice from a supplier, to pay",
+      "fields": {
+        "supplierNumber": {
+          "type": "string",
+          "label": "Their number"
+        }
+      }
+    },
+    "creditNote": {
+      "summary": "An invoice that gives money back against another",
+      "fields": {
+        "credits": {
+          "type": "reference",
+          "label": "Credits invoice",
+          "model": "business--invoice--invoice"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:99c99734cc1cf4a757145ec816116cea6eb36ca298e5388862305c8dcbd6d1b4"
+  }
+}

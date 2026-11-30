@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "03d98ca1-0b5a-5610-8d3e-db981dbec110",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A customer on a plan: its status, current period, use so far and any overage",
+  "purposes": [
+    "customers and their plans",
+    "billing overview of a customer",
+    "usage this period",
+    "past due subscriptions"
+  ],
+  "fields": {
+    "customer": {
+      "type": "reference",
+      "label": "Customer",
+      "model": "business--customer-relationship--customer"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer name"
+    },
+    "plan": {
+      "type": "reference",
+      "required": true,
+      "label": "Plan",
+      "model": "business--subscription--plan"
+    },
+    "planName": {
+      "type": "string",
+      "label": "Plan name"
+    },
+    "status": {
+      "type": "code",
+      "default": "trialing",
+      "label": "Status",
+      "reference": "business--subscription--subscription-status"
+    },
+    "periodStart": {
+      "type": "date",
+      "label": "Period starts"
+    },
+    "periodEnd": {
+      "type": "date",
+      "label": "Period ends"
+    },
+    "allowance": {
+      "type": "number",
+      "default": 0,
+      "label": "Allowance"
+    },
+    "used": {
+      "type": "number",
+      "default": 0,
+      "label": "Used this period"
+    },
+    "overage": {
+      "type": "number",
+      "default": 0,
+      "label": "Overage",
+      "description": "Use beyond the allowance, kept by the logic"
+    },
+    "stopped": {
+      "type": "boolean",
+      "default": false,
+      "label": "Stopped at the cap"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5e8003a584ec1acbda6bed7dfcf3883cec670070875ca77ca775651d6b1df007"
+  }
+}

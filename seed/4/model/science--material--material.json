@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "e403345a-dc8e-537b-965e-63a79c50570d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A chemical or reagent: its hazards, storage group and safety data sheet",
+  "purposes": [
+    "chemicals of a lab",
+    "hazards of a reagent",
+    "safety data sheets"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "casNumber": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-9]{2,7}-[0-9]{2}-[0-9]$"
+      },
+      "label": "CAS number"
+    },
+    "hazards": {
+      "type": "array",
+      "label": "Hazards",
+      "description": "Hazard class codes"
+    },
+    "storageGroup": {
+      "type": "string",
+      "label": "Storage group"
+    },
+    "safetySheet": {
+      "type": "reference",
+      "label": "Safety data sheet",
+      "model": "common--document--document"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:57f44d398511a5f2058d4185faedc24cede41b747f53236422123f66f5dfaaf9"
+  }
+}

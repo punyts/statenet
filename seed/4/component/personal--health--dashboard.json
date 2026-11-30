@@ -1,0 +1,132 @@
+{
+  "@part": {
+    "id": "69717a5c-5785-5700-a3eb-efa15b736409",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Latest vitals, medications due and active conditions on one page",
+  "purposes": [
+    "my health at a glance",
+    "health dashboard",
+    "latest weight and blood pressure"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Health",
+    "children": {
+      "stats": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "weight": {
+            "component": "stat",
+            "_label": "Weight",
+            "<-value": "$.data.vitals.v4.value",
+            "_unit": "kg"
+          },
+          "pressure": {
+            "component": "stat",
+            "_label": "Blood pressure",
+            "<-value": "$.data.vitals.v5.value",
+            "_unit": "/ 79 mmHg"
+          },
+          "pulse": {
+            "component": "stat",
+            "_label": "Resting heart rate",
+            "<-value": "$.data.vitals.v6.value",
+            "_unit": "bpm"
+          }
+        }
+      },
+      "lists": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "meds": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Medications",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.medications",
+                "columns": {
+                  "name": {
+                    "_title": "Medication",
+                    "field": "name",
+                    "minWidth": 140
+                  },
+                  "schedule": {
+                    "_title": "When",
+                    "field": "schedule"
+                  }
+                }
+              }
+            }
+          },
+          "conditions": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Conditions",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.conditions",
+                "columns": {
+                  "name": {
+                    "_title": "Condition",
+                    "field": "name",
+                    "minWidth": 140
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "remission": {
+                        "_label": "In remission"
+                      },
+                      "resolved": {
+                        "_label": "Resolved"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Health",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:11e382084b2a5e63a2bb5d4661efe1625c8adfdf02d57baeb90d8e0ea6bd02c0"
+  }
+}

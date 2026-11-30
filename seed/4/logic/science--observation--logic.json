@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "65114540-a7a0-5f2b-b444-2bb38349d65d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "observations": {
+      "model": "science--observation--observation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "observationFlow": {
+      "when": {
+        "path": "$.data.observations.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['preliminary>final', 'final>amended', 'preliminary>cancelled', 'final>cancelled', 'amended>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "observations.status: not a transition of its machine"
+        }
+      ]
+    },
+    "badNotFinal": {
+      "when": {
+        "path": "$.data.observations.{id}.status",
+        "is": "final",
+        "if": "$.data.observations.{id}.quality === 'bad'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "observations: a result of bad quality is not made final"
+        }
+      ]
+    },
+    "unitMatchesProperty": {
+      "when": {
+        "path": "$.data.observations.{id}.unit",
+        "if": "$trigger && $.data.observations.{id}.property && (($.data.observations.{id}.property isin ['temperature', 'waterTemperature', 'airTemperature', 'bodyTemperature'] && $.data.observations.{id}.unit !isin ['celsius', 'kelvin', 'fahrenheit']) || ($.data.observations.{id}.property isin ['concentration', 'dissolvedOxygen', 'nitrate', 'bloodGlucose'] && $.data.observations.{id}.unit !isin ['milligramPerLitre', 'microgramPerLitre', 'millimolePerLitre', 'nanomolePerLitre', 'milligramPerDecilitre']) || ($.data.observations.{id}.property isin ['dimensionless', 'ph'] && $.data.observations.{id}.unit !isin ['ph', 'percent', 'unitless']) || ($.data.observations.{id}.property isin ['length', 'depth', 'bodyHeight'] && $.data.observations.{id}.unit !isin ['metre', 'centimetre', 'millimetre']) || ($.data.observations.{id}.property isin ['mass', 'bodyMass'] && $.data.observations.{id}.unit !isin ['kilogram', 'gram', 'milligram', 'pound']) || ($.data.observations.{id}.property isin ['pressure', 'bloodPressure'] && $.data.observations.{id}.unit !isin ['millimetreOfMercury', 'kilopascal']) || ($.data.observations.{id}.property isin ['rate', 'heartRate', 'respiratoryRate'] && $.data.observations.{id}.unit !isin ['beatsPerMinute', 'perMinute']))"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "observations: the unit is not one of the property's dimension"
+        }
+      ]
+    },
+    "propertyMatchesUnit": {
+      "when": {
+        "path": "$.data.observations.{id}.property",
+        "if": "$trigger && $.data.observations.{id}.unit && (($.data.observations.{id}.property isin ['temperature', 'waterTemperature', 'airTemperature', 'bodyTemperature'] && $.data.observations.{id}.unit !isin ['celsius', 'kelvin', 'fahrenheit']) || ($.data.observations.{id}.property isin ['concentration', 'dissolvedOxygen', 'nitrate', 'bloodGlucose'] && $.data.observations.{id}.unit !isin ['milligramPerLitre', 'microgramPerLitre', 'millimolePerLitre', 'nanomolePerLitre', 'milligramPerDecilitre']) || ($.data.observations.{id}.property isin ['dimensionless', 'ph'] && $.data.observations.{id}.unit !isin ['ph', 'percent', 'unitless']) || ($.data.observations.{id}.property isin ['length', 'depth', 'bodyHeight'] && $.data.observations.{id}.unit !isin ['metre', 'centimetre', 'millimetre']) || ($.data.observations.{id}.property isin ['mass', 'bodyMass'] && $.data.observations.{id}.unit !isin ['kilogram', 'gram', 'milligram', 'pound']) || ($.data.observations.{id}.property isin ['pressure', 'bloodPressure'] && $.data.observations.{id}.unit !isin ['millimetreOfMercury', 'kilopascal']) || ($.data.observations.{id}.property isin ['rate', 'heartRate', 'respiratoryRate'] && $.data.observations.{id}.unit !isin ['beatsPerMinute', 'perMinute']))"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "observations: the unit is not one of the property's dimension"
+        }
+      ]
+    },
+    "resultAfterObserved": {
+      "when": {
+        "path": "$.data.observations.{id}.resultTime",
+        "if": "$trigger && $trigger < $.data.observations.{id}.phenomenonTime"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "observations: the result comes after the observation"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7af44b1d06e4abe038260190abeb7dcf7e037955da819e02fd412779271f6ca6"
+  }
+}

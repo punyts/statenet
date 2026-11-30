@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "4f40daf3-a64b-5293-aa4d-31da7003f1f0",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An approved requisition as a draft purchase order",
+  "from": "business--procurement--requisition",
+  "to": "business--order--order",
+  "operations": {
+    "total": {
+      "op": "rename",
+      "field": "amount",
+      "to": "subtotal"
+    },
+    "dropTitle": {
+      "op": "remove",
+      "field": "title"
+    },
+    "dropRequestedBy": {
+      "op": "remove",
+      "field": "requestedBy"
+    },
+    "dropNeededBy": {
+      "op": "remove",
+      "field": "neededBy"
+    },
+    "dropApprover": {
+      "op": "remove",
+      "field": "approver"
+    },
+    "draft": {
+      "op": "compute",
+      "field": "status",
+      "expression": "'draft'"
+    },
+    "purchase": {
+      "op": "add",
+      "field": "subtype",
+      "default": "purchaseOrder"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fac2d1cf5f4e1989cde05efcc2bc869d76205f3387319a0220e23e3f10998fea"
+  }
+}

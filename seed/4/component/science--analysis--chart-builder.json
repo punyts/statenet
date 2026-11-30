@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "b7ba053d-65e5-5bc9-9c91-417e5ef5f2ae",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Pick a chart type and fields and see the chart",
+  "purposes": [
+    "build a chart from results",
+    "plot a statistic by group",
+    "chart builder"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Chart",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "settings": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Settings",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "type": {
+                "component": "selectField",
+                "_label": "Type",
+                "value": "bar",
+                "options": {
+                  "bar": {
+                    "_label": "Bar"
+                  },
+                  "line": {
+                    "_label": "Line"
+                  },
+                  "scatter": {
+                    "_label": "Scatter"
+                  }
+                }
+              },
+              "x": {
+                "component": "selectField",
+                "_label": "Across",
+                "value": "group",
+                "options": {
+                  "group": {
+                    "_label": "Group"
+                  },
+                  "statistic": {
+                    "_label": "Statistic"
+                  }
+                }
+              },
+              "y": {
+                "component": "selectField",
+                "_label": "Value",
+                "value": "value",
+                "options": {
+                  "value": {
+                    "_label": "Value"
+                  },
+                  "lower": {
+                    "_label": "Lower"
+                  },
+                  "upper": {
+                    "_label": "Upper"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Growth by group",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "x": "group",
+            "legend": "bottom",
+            "fractionDigits": 1,
+            "<-records": "$.data.results",
+            "series": {
+              "lower": {
+                "field": "lower",
+                "_label": "Lower"
+              },
+              "value": {
+                "field": "value",
+                "_label": "Value"
+              },
+              "upper": {
+                "field": "upper",
+                "_label": "Upper"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Chart",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.results",
+      "paths": [
+        "children.chart.children.chart.<-records"
+      ],
+      "description": "The records drawn"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e71857f6be4510a5de2fe14ca539d4461860e4fb434b49ec9774334e070389cf"
+  }
+}

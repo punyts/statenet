@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "3b2ced5e-9544-5de2-b25f-1adc0c3788c0",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "requisitions": {
+      "model": "business--procurement--requisition"
+    },
+    "quotes": {
+      "model": "business--procurement--quote"
+    }
+  },
+  "params": {},
+  "tables": {
+    "requisitionApprover": {
+      "inputs": {
+        "amount": {
+          "path": "$.data.requisitions.{id}.amount",
+          "breaks": [
+            1000,
+            10000
+          ]
+        }
+      },
+      "outputs": {
+        "approver": "$.data.requisitions.{id}.approver"
+      },
+      "rows": [
+        {
+          "amount": "<1000",
+          "approver": "team"
+        },
+        {
+          "amount": "<10000",
+          "approver": "manager"
+        },
+        {
+          "approver": "director"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "requisitionFlow": {
+      "when": {
+        "path": "$.data.requisitions.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>approved', 'approved>ordered', 'submitted>rejected', 'rejected>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "requisitions.status: not a transition of its machine"
+        }
+      ]
+    },
+    "bestQuote": {
+      "when": {
+        "path": "$.data.quotes.{id}.amount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.quotes.{id}.best",
+          "value": "{{ $trigger <= min($.data.quotes, 'amount') }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5016aacb4dddd150554cca97e39c84256aebd1a3bbbdb8a74059e824bb1292f7"
+  }
+}

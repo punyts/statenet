@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "200c7e37-e94c-5e94-9f07-fad3bd1853c7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The variants of a product by size and color, edited in place",
+  "purposes": [
+    "edit sizes and colors",
+    "variant matrix editor",
+    "price and stock per variant"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Variants",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add variant"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.productVariants",
+        "columns": {
+          "sku": {
+            "_title": "SKU",
+            "field": "sku",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size",
+            "sortable": true,
+            "edit": "text"
+          },
+          "color": {
+            "_title": "Color",
+            "field": "color",
+            "sortable": true,
+            "hideBelow": "sm",
+            "edit": "text"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "sortable": true,
+            "hideBelow": "sm",
+            "edit": "number",
+            "align": "end",
+            "format": "number"
+          },
+          "onHand": {
+            "_title": "On hand",
+            "field": "onHand",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Variants",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.productVariants",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:865289257c7d6d4fa6a335402a89224967f21ce09f0f9594ff9252ae2843f09d"
+  }
+}

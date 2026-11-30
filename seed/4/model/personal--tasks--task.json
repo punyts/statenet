@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "4e43d6ee-bae8-509b-b09d-ac49901546f4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something to do: a title, a due date, a priority and a list",
+  "purposes": [
+    "my to-do list",
+    "what to do today",
+    "tasks by priority",
+    "repeating chores"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "due": {
+      "type": "date",
+      "label": "Due"
+    },
+    "priority": {
+      "type": "code",
+      "default": "normal",
+      "label": "Priority",
+      "reference": "personal--tasks--priority"
+    },
+    "list": {
+      "type": "reference",
+      "label": "List",
+      "model": "personal--tasks--task-list"
+    },
+    "listName": {
+      "type": "string",
+      "label": "List name"
+    },
+    "recurrence": {
+      "type": "code",
+      "label": "Repeats",
+      "reference": "universal--time-period--frequency"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "personal--tasks--task-status"
+    },
+    "done": {
+      "type": "boolean",
+      "default": false,
+      "label": "Done"
+    },
+    "doneOn": {
+      "type": "date",
+      "label": "Done on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:63d92a20f5a875ff8272aa7014ef7d1eaa26ad8d6924dc92a1c3c3ad42336823"
+  }
+}

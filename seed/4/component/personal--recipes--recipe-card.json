@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "218f58a8-8c45-5b8d-be73-889f49073f34",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A recipe: its ingredients beside its steps",
+  "purposes": [
+    "read a recipe",
+    "ingredients and method",
+    "recipe page"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.recipes.soup.title",
+    "children": {
+      "meta": {
+        "component": "toolbar",
+        "wrap": true,
+        "children": {
+          "time": {
+            "component": "badge",
+            "variant": "soft",
+            "_text": "35 minutes"
+          },
+          "serves": {
+            "component": "badge",
+            "variant": "outline",
+            "_text": "Serves 4"
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "ingredients": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Ingredients",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.recipes.soup.ingredients",
+                "columns": {
+                  "food": {
+                    "_title": "Food",
+                    "field": "food",
+                    "minWidth": 120
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end"
+                  },
+                  "unit": {
+                    "_title": "Unit",
+                    "field": "unit"
+                  }
+                }
+              }
+            }
+          },
+          "steps": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Method",
+            "children": {
+              "steps": {
+                "component": "timeline",
+                "appearance": "compact",
+                "<-entries": "$.data.recipes.soup.steps"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "recipe": {
+      "type": "path",
+      "default": "$.data.recipes.soup.ingredients",
+      "paths": [
+        "children.body.children.ingredients.children.table.<-items"
+      ],
+      "description": "The ingredients of the recipe"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d60f2a654e1f1c7bfeb93c6e5519f6f37362281d6fbaca3846d2684dc64bbe9"
+  }
+}

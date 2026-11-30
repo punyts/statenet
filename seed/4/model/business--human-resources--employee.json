@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "db76a142-22ec-5a72-a28e-aa68b2c87478",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party employed by an organization: number, kind of employment, job and manager",
+  "purposes": [
+    "staff directory",
+    "employees of a company",
+    "who reports to whom",
+    "contractors and volunteers"
+  ],
+  "roleOf": "common--party--party",
+  "fields": {
+    "employeeNumber": {
+      "type": "string",
+      "label": "Employee number"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "employmentType": {
+      "type": "code",
+      "default": "fullTime",
+      "label": "Employment",
+      "reference": "business--human-resources--employment-type"
+    },
+    "jobTitle": {
+      "type": "string",
+      "label": "Job title"
+    },
+    "department": {
+      "type": "string",
+      "label": "Department"
+    },
+    "reportsTo": {
+      "type": "reference",
+      "label": "Reports to",
+      "model": "business--human-resources--employee"
+    },
+    "leaveBalance": {
+      "type": "number",
+      "default": 25,
+      "label": "Leave days left"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6b21e1ea654035912db12dadbea8579a391d8b5d76f62be95eda7eb0263ba3d9"
+  }
+}

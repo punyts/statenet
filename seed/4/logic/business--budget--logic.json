@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "07763f7e-253a-504a-927c-726198fe418a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "budgets": {
+      "model": "business--budget--budget"
+    },
+    "budgetLines": {
+      "model": "business--budget--budget-line"
+    }
+  },
+  "params": {},
+  "rules": {
+    "budgetFlow": {
+      "when": {
+        "path": "$.data.budgets.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>approved', 'approved>active', 'active>closed', 'submitted>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "budgets.status: not a transition of its machine"
+        }
+      ]
+    },
+    "varianceFromAmount": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.amount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgetLines.{id}.variance",
+          "value": "{{ round(coalesce($trigger, 0) - coalesce($.data.budgetLines.{id}.actual, 0), 2) }}"
+        }
+      ]
+    },
+    "varianceFromActual": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.actual"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgetLines.{id}.variance",
+          "value": "{{ round(coalesce($.data.budgetLines.{id}.amount, 0) - coalesce($trigger, 0), 2) }}"
+        }
+      ]
+    },
+    "amountFromQ1": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.q1"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgetLines.{id}.amount",
+          "value": "{{ coalesce($.data.budgetLines.{id}.q1, 0) + coalesce($.data.budgetLines.{id}.q2, 0) + coalesce($.data.budgetLines.{id}.q3, 0) + coalesce($.data.budgetLines.{id}.q4, 0) }}"
+        }
+      ]
+    },
+    "amountFromQ2": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.q2"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgetLines.{id}.amount",
+          "value": "{{ coalesce($.data.budgetLines.{id}.q1, 0) + coalesce($.data.budgetLines.{id}.q2, 0) + coalesce($.data.budgetLines.{id}.q3, 0) + coalesce($.data.budgetLines.{id}.q4, 0) }}"
+        }
+      ]
+    },
+    "amountFromQ3": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.q3"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgetLines.{id}.amount",
+          "value": "{{ coalesce($.data.budgetLines.{id}.q1, 0) + coalesce($.data.budgetLines.{id}.q2, 0) + coalesce($.data.budgetLines.{id}.q3, 0) + coalesce($.data.budgetLines.{id}.q4, 0) }}"
+        }
+      ]
+    },
+    "amountFromQ4": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.q4"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgetLines.{id}.amount",
+          "value": "{{ coalesce($.data.budgetLines.{id}.q1, 0) + coalesce($.data.budgetLines.{id}.q2, 0) + coalesce($.data.budgetLines.{id}.q3, 0) + coalesce($.data.budgetLines.{id}.q4, 0) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:18f03ad87fb4981b0f531b5838db1ef3037ef5e29e5754848c01d8d789f228c7"
+  }
+}

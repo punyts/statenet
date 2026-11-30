@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "5af52203-7b77-58e3-be46-98d3a94a8a7d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An order for goods or services: a sales order from a customer or a purchase order to a supplier",
+  "purposes": [
+    "customer orders",
+    "purchase orders",
+    "orders by status",
+    "order totals"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "placedAt": {
+      "type": "dateTime",
+      "label": "Placed"
+    },
+    "partyName": {
+      "type": "string",
+      "label": "Customer or supplier"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "business--order--order-status"
+    },
+    "itemCount": {
+      "type": "integer",
+      "default": 0,
+      "label": "Items"
+    },
+    "subtotal": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Subtotal"
+    },
+    "adjustments": {
+      "type": "number",
+      "label": "Adjustments"
+    },
+    "total": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    }
+  },
+  "subtypes": {
+    "salesOrder": {
+      "summary": "An order a customer places",
+      "fields": {
+        "shipTo": {
+          "type": "string",
+          "label": "Ship to"
+        }
+      }
+    },
+    "purchaseOrder": {
+      "summary": "An order placed with a supplier",
+      "fields": {
+        "supplier": {
+          "type": "reference",
+          "label": "Supplier",
+          "model": "business--procurement--supplier"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1cab934cafc28ee24360ca708c3631dde163434a31848d7c56da3dcf2bf0e5a5"
+  }
+}

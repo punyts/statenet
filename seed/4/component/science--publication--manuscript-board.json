@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "9cd31b5b-918d-5519-91f6-c8a906b84f65",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Manuscripts in a column per stage, moved along by drag",
+  "purposes": [
+    "track papers by stage",
+    "publication pipeline",
+    "manuscripts board"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Manuscripts",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.manuscripts",
+        "columnField": "status",
+        "labelField": "title",
+        "movable": true,
+        "theme": {
+          "board": {
+            "card": "calc({size.control.md} * 3)"
+          }
+        },
+        "columns": {
+          "drafting": {
+            "_title": "Drafting"
+          },
+          "underReview": {
+            "_title": "Under review"
+          },
+          "revising": {
+            "_title": "Revising"
+          },
+          "published": {
+            "_title": "Published"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.targetVenue"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Manuscripts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "manuscripts": {
+      "type": "path",
+      "default": "$.data.manuscripts",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The manuscripts"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:04bb0c6bd92bf09a0926da4bb8b3f9b3d417a7964446e0a39ae6182d9efd8560"
+  }
+}

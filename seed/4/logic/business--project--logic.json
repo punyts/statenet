@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "e0400e92-0255-5f99-9ca6-b30d769006d1",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "projects": {
+      "model": "business--project--project"
+    },
+    "risks": {
+      "model": "business--project--risk"
+    }
+  },
+  "params": {},
+  "rules": {
+    "projectFlow": {
+      "when": {
+        "path": "$.data.projects.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['proposed>approved', 'approved>active', 'active>closed', 'active>onHold', 'onHold>active', 'onHold>closed', 'proposed>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "projects.status: not a transition of its machine"
+        }
+      ]
+    },
+    "projectsThruAfterFrom": {
+      "when": {
+        "path": "$.data.projects.{id}.thruDate",
+        "if": "$trigger && $.data.projects.{id}.fromDate && $trigger < $.data.projects.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "projects: thruDate before fromDate"
+        }
+      ]
+    },
+    "projectsFromBeforeThru": {
+      "when": {
+        "path": "$.data.projects.{id}.fromDate",
+        "if": "$trigger && $.data.projects.{id}.thruDate && $trigger > $.data.projects.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "projects: fromDate after thruDate"
+        }
+      ]
+    },
+    "scoreFromLikelihood": {
+      "when": {
+        "path": "$.data.risks.{id}.likelihood"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.risks.{id}.score",
+          "value": "{{ $trigger * coalesce($.data.risks.{id}.impact, 1) }}"
+        }
+      ]
+    },
+    "scoreFromImpact": {
+      "when": {
+        "path": "$.data.risks.{id}.impact"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.risks.{id}.score",
+          "value": "{{ coalesce($.data.risks.{id}.likelihood, 1) * $trigger }}"
+        }
+      ]
+    },
+    "overBudget": {
+      "when": {
+        "path": "$.data.projects.{id}.spent",
+        "if": "$trigger > $.data.projects.{id}.budgetAmount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{id}.health",
+          "value": "offTrack"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e87dff277720a506a1607259d45e55e6f71e43cb8476472513caabc34de35d22"
+  }
+}

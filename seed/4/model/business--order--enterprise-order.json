@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "3a37dbbb-074f-597f-94f8-40f94137db9e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An order of an enterprise: approval, back orders and a cost center",
+  "purposes": [
+    "orders needing approval",
+    "back orders",
+    "orders by cost center"
+  ],
+  "extends": "business--order--order",
+  "fields": {
+    "approvalRequired": {
+      "type": "boolean",
+      "default": false,
+      "label": "Needs approval"
+    },
+    "approver": {
+      "type": "string",
+      "label": "Approver"
+    },
+    "backOrdered": {
+      "type": "boolean",
+      "default": false,
+      "label": "Back ordered"
+    },
+    "costCenter": {
+      "type": "string",
+      "label": "Cost center"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f97769b5b0e815a309e1487a246c3314fe28b81354780b2d5e00d58f431ecff0"
+  }
+}

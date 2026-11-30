@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "3896bc90-fa29-529e-88de-36809e04956c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Money to save by a date, and how much is saved so far",
+  "purposes": [
+    "save for a holiday",
+    "savings goals",
+    "progress toward a target"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "target": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Target"
+    },
+    "saved": {
+      "type": "number",
+      "default": 0,
+      "label": "Saved"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "by": {
+      "type": "date",
+      "label": "By"
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progress",
+      "description": "Saved as a share of the target, kept by the logic"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f7cd421a550f5d48af77d3e554c90a542b15b3b6a8de94be38fc93e97db95386"
+  }
+}

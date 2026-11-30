@@ -1,0 +1,62 @@
+{
+  "@part": {
+    "id": "ecb03372-0470-57f6-8306-00906bc8c534",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A price worked out for a product, a class of customer and a quantity",
+  "purposes": [
+    "simulate a price",
+    "what a customer pays for a quantity"
+  ],
+  "fields": {
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business--product--product"
+    },
+    "customerClass": {
+      "type": "code",
+      "default": "retail",
+      "label": "Customer class",
+      "reference": "business--pricing--customer-class"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1,
+      "label": "Quantity"
+    },
+    "unitPrice": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Unit price"
+    },
+    "discountPercent": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Discount"
+    },
+    "total": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:77e8c47394f4ed29e1f4183c06320ba115af1634d7d53fa11459abe6d70d299c"
+  }
+}

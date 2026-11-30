@@ -1,0 +1,32 @@
+{
+  "@part": {
+    "id": "ab38844c-eff7-5123-b606-16f7f73612a8",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An order line as a shipment line: what ships and how many",
+  "from": "business--order--order-item",
+  "to": "business--shipment--shipment-item",
+  "operations": {
+    "dropOrder": {
+      "op": "remove",
+      "field": "order"
+    },
+    "dropProduct": {
+      "op": "remove",
+      "field": "product"
+    },
+    "dropUnitPrice": {
+      "op": "remove",
+      "field": "unitPrice"
+    },
+    "dropLineTotal": {
+      "op": "remove",
+      "field": "lineTotal"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:61fa73ce8c01165e7061726ee601f1a2c9e72945f0c40561023b15d98610c4ad"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "51183a32-aa08-5f89-9c73-7c9beb795064",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A written procedure: its purpose and ordered steps with durations, inputs and parameters",
+  "purposes": [
+    "lab protocols",
+    "standard operating procedures",
+    "steps of a method",
+    "approved methods"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "purpose": {
+      "type": "string",
+      "label": "Purpose"
+    },
+    "version": {
+      "type": "integer",
+      "default": 1,
+      "label": "Version"
+    },
+    "steps": {
+      "type": "object",
+      "label": "Steps",
+      "description": "An ordered map of { text, minutes, inputs, parameters }, keyed by step name"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "science--protocol--protocol-status"
+    },
+    "author": {
+      "type": "string",
+      "label": "Author"
+    },
+    "approvedBy": {
+      "type": "string",
+      "label": "Approved by"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:94f2a2236d903e941607d433f964b8386cacb8af54f639105a48282a23807af9"
+  }
+}

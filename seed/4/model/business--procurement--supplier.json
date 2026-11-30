@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "d1364de0-42ba-5e24-8a9a-aa388fb7debd",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party in the role of supplier: its rating and usual lead time",
+  "purposes": [
+    "suppliers and vendors",
+    "supplier ratings",
+    "who we buy from"
+  ],
+  "roleOf": "common--party--party",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "rating": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      "label": "Rating"
+    },
+    "onTime": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "On time (%)"
+    },
+    "leadTimeDays": {
+      "type": "integer",
+      "label": "Lead time (days)"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d5265d879c032cb0e1ed172255efeea5c39cd53883e582cdafffe256389959bc"
+  }
+}

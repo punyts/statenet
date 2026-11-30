@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "8d82dd5a-3769-576c-996f-a267e87f269a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A plan customers subscribe to: its price, billing interval and allowance",
+  "purposes": [
+    "pricing plans",
+    "compare plans",
+    "what a plan includes"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "price": {
+      "type": "number",
+      "default": 0,
+      "label": "Price"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "interval": {
+      "type": "code",
+      "default": "month",
+      "label": "Billed every",
+      "reference": "universal--time-period--period-type"
+    },
+    "allowance": {
+      "type": "number",
+      "label": "Allowance",
+      "description": "Units of the meter included each period"
+    },
+    "meter": {
+      "type": "string",
+      "label": "Meter",
+      "description": "What the allowance counts, such as API calls or seats"
+    },
+    "features": {
+      "type": "array",
+      "label": "Features"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:671d53a3fcd6ba8a24a87a467cec871be35448e418809d848d5d1ee7b7a2cf6f"
+  }
+}

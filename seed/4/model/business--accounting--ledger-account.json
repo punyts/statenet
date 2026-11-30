@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "f2103c14-57ba-5bfb-96e1-fe40f3ab9621",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An account of the chart of accounts: its code, name, type, parent and balance",
+  "purposes": [
+    "chart of accounts",
+    "ledger accounts",
+    "account balances"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "accountType": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "business--accounting--account-type"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Under",
+      "model": "business--accounting--ledger-account"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "label": "Balance"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f3a5d1ef099508b73ef8025794ba5a2e77b55a0b580b7002d6754ac33acd5761"
+  }
+}

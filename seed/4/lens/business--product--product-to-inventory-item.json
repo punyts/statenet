@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "fe9e61f0-4f8d-5756-829f-2f697e98a16a",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product as an inventory item: its name and SKU, nothing on hand yet",
+  "from": "business--product--product",
+  "to": "business--inventory--inventory-item",
+  "operations": {
+    "dropDescription": {
+      "op": "remove",
+      "field": "description"
+    },
+    "dropCategory": {
+      "op": "remove",
+      "field": "category"
+    },
+    "dropUnit": {
+      "op": "remove",
+      "field": "unit"
+    },
+    "dropPrice": {
+      "op": "remove",
+      "field": "price"
+    },
+    "dropCurrency": {
+      "op": "remove",
+      "field": "currency"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropIntroduced": {
+      "op": "remove",
+      "field": "introducedOn"
+    },
+    "dropDiscontinued": {
+      "op": "remove",
+      "field": "discontinuedOn"
+    },
+    "dropMedia": {
+      "op": "remove",
+      "field": "media"
+    },
+    "dropSubtype": {
+      "op": "remove",
+      "field": "subtype"
+    },
+    "nothingOnHand": {
+      "op": "add",
+      "field": "onHand",
+      "default": 0
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f26551bdea3c261749159a8198c09823dd91bc874e8d386dd9f39e705cc19d77"
+  }
+}

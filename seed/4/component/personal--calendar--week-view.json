@@ -1,0 +1,52 @@
+{
+  "@part": {
+    "id": "024e8ca9-1f4d-5681-adcc-07e9efb74ca0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Appointments on a week calendar, hour by hour",
+  "purposes": [
+    "my week at a glance",
+    "appointments this week",
+    "week view of a calendar"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "This week",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "week",
+        "date": "2026-12-02",
+        "startField": "start",
+        "endField": "end",
+        "titleField": "title",
+        "<-records": "$.data.appointments"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "This week",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "appointments": {
+      "type": "path",
+      "default": "$.data.appointments",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The appointments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9f43db499e605543b11cdf486b8033ef9495a6f1d9520041152cd3339607da80"
+  }
+}

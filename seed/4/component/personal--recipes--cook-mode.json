@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "39b2fbbc-2d1f-596b-9239-4277ff242c5f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Cook one step at a time, large and clear",
+  "purposes": [
+    "cook mode",
+    "step by step cooking",
+    "follow a recipe in the kitchen"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Tomato soup",
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "active": "simmer",
+        "completed": [
+          "soften"
+        ],
+        "steps": {
+          "soften": {
+            "_label": "Soften"
+          },
+          "simmer": {
+            "_label": "Simmer"
+          },
+          "blend": {
+            "_label": "Blend"
+          }
+        }
+      },
+      "step": {
+        "component": "card",
+        "_title": "Step 2 of 3",
+        "_subtitle": "20 minutes",
+        "children": {
+          "text": {
+            "component": "text",
+            "textRole": "title",
+            "<-_text": "$.data.recipes.soup.steps.simmer.text"
+          }
+        }
+      },
+      "nav": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "back": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Back"
+          },
+          "next": {
+            "component": "button",
+            "_title": "Next step"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Tomato soup",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2929f54ad0982ae37e9e7f5f49ee239783a51c1a65f3024604ec56fa5f82fdfe"
+  }
+}

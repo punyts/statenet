@@ -1,0 +1,111 @@
+{
+  "@part": {
+    "id": "d000b09d-4599-5d5d-97ba-79fa04063602",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Return items of an order: which, how many and why",
+  "purposes": [
+    "return an item",
+    "request a refund",
+    "send something back"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Return items",
+    "children": {
+      "form": {
+        "component": "form",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "item": {
+            "component": "selectField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Item",
+            "value": "i3",
+            "options": {
+              "i3": {
+                "_label": "Oak chair (6)"
+              }
+            }
+          },
+          "quantity": {
+            "component": "numberField",
+            "_label": "How many",
+            "min": 1,
+            "max": 6,
+            "<-value": "$.data.returnRequests.r1.quantity"
+          },
+          "reason": {
+            "component": "selectField",
+            "_label": "Why",
+            "value": "damaged",
+            "options": {
+              "damaged": {
+                "_label": "Arrived damaged"
+              },
+              "wrong": {
+                "_label": "Wrong item"
+              },
+              "unwanted": {
+                "_label": "No longer wanted"
+              }
+            }
+          },
+          "note": {
+            "component": "textareaField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Anything else?",
+            "rows": 3
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Request return",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Return items",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c095ceb30f91d4fb11cfbd7c7e57e6282cf81c721efc2a026c5df8899a0cf705"
+  }
+}

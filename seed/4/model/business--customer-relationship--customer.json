@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "8f6ac930-e6f8-5382-962f-72c659ed6029",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party in the role of customer: its tier, credit limit and account manager",
+  "purposes": [
+    "customers and their tiers",
+    "credit limit of a customer",
+    "who manages an account"
+  ],
+  "roleOf": "common--party--party",
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "tier": {
+      "type": "code",
+      "default": "standard",
+      "label": "Tier",
+      "reference": "business--customer-relationship--customer-tier"
+    },
+    "creditLimit": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Credit limit"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "accountManager": {
+      "type": "string",
+      "label": "Account manager"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:649986c3a73f6b2cbad146c73dc7236f2971df52fac8f5dec56d822340ed7938"
+  }
+}

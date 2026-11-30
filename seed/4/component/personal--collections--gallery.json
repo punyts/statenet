@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "72a0db24-c575-5a37-97a1-acbc2449546e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A collection’s items as a grid of cards with their condition",
+  "purposes": [
+    "browse my collection",
+    "gallery of records",
+    "books on my shelf"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Collection",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.collectionItems",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.creator",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "condition": {
+                  "_term": "Condition",
+                  "field": "condition",
+                  "options": {
+                    "mint": {
+                      "_label": "Mint"
+                    },
+                    "fine": {
+                      "_label": "Fine"
+                    },
+                    "good": {
+                      "_label": "Good"
+                    },
+                    "fair": {
+                      "_label": "Fair"
+                    },
+                    "poor": {
+                      "_label": "Poor"
+                    }
+                  }
+                },
+                "acquiredOn": {
+                  "_term": "Got on",
+                  "field": "acquiredOn"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Collection",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "items": {
+      "type": "path",
+      "default": "$.data.collectionItems",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The items"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8bbf7ccef866e71ec2e1f499704c68de7b3acd29bcea4822f7268ea173fc0228"
+  }
+}

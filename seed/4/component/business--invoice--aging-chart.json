@@ -1,0 +1,100 @@
+{
+  "@part": {
+    "id": "35619c14-4ac0-5fa0-93cf-b7ea799cdf31",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "What customers owe by how long it is overdue, as bars and a table",
+  "purposes": [
+    "aging of receivables",
+    "how overdue our invoices are",
+    "collections report"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Aging",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "x": "bucket",
+            "legend": "none",
+            "format": "currency",
+            "currency": "USD",
+            "<-records": "$.data.aging",
+            "series": {
+              "amount": {
+                "field": "amount",
+                "_label": "Owed"
+              }
+            },
+            "_title": "Owed by age"
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "table": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "By age",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.aging",
+            "columns": {
+              "bucket": {
+                "_title": "Age",
+                "field": "bucket"
+              },
+              "amount": {
+                "_title": "Owed",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD",
+                "total": "sum"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Aging",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "aging": {
+      "type": "path",
+      "default": "$.data.aging",
+      "paths": [
+        "children.chart.children.chart.<-records",
+        "children.table.children.table.<-items"
+      ],
+      "description": "What is owed per aging bucket"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2cc961b28707b4b5b51fb3db44861e72f95404cdc1aa34a1132770efed86c261"
+  }
+}

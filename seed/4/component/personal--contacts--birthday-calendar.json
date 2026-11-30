@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "0868807d-f4e5-5708-bca0-b4747252b38c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Contacts’ birthdays on a month calendar",
+  "purposes": [
+    "birthdays this month",
+    "never forget a birthday",
+    "calendar of birthdays"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Birthdays",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "nextBirthday",
+        "titleField": "name",
+        "<-records": "$.data.contacts"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Birthdays",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "contacts": {
+      "type": "path",
+      "default": "$.data.contacts",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The contacts"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5db83a2f8c9cec9deb41dac3d6f84b1969f67735a10d478768c1176528b73452"
+  }
+}

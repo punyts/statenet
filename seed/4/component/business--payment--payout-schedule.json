@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "e853f428-8b17-5bc6-8141-1a77af197a1c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Payouts from the processor by date, as a chart and a list",
+  "purposes": [
+    "payout schedule",
+    "when money arrives",
+    "upcoming payouts"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Payouts",
+    "children": {
+      "next": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "next": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Next payout",
+                "value": 1890.25,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "month": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "This month",
+                "value": 7170.5,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "_title": "Payouts by date",
+        "x": "date",
+        "legend": "none",
+        "format": "currency",
+        "currency": "USD",
+        "<-records": "$.data.payouts",
+        "series": {
+          "amount": {
+            "field": "amount",
+            "_label": "Amount"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.payouts",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "minWidth": 110
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "align": "end",
+            "format": "number"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "hideBelow": "sm",
+            "options": {
+              "pending": {
+                "_label": "Pending"
+              },
+              "authorized": {
+                "_label": "Authorized"
+              },
+              "captured": {
+                "_label": "Captured"
+              },
+              "settled": {
+                "_label": "Settled"
+              },
+              "failed": {
+                "_label": "Failed"
+              },
+              "refunded": {
+                "_label": "Refunded"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Payouts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "payouts": {
+      "type": "path",
+      "default": "$.data.payouts",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The payouts"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:47577c374756396a72e3f6cf8b4334ca6eb676763dec5d5501a0b570e5afb7b0"
+  }
+}

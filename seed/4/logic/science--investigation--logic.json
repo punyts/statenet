@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "c7d7ef75-37a7-5bf2-b885-ff67077df7a4",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "investigations": {
+      "model": "science--investigation--investigation"
+    },
+    "ethicsApprovals": {
+      "model": "science--investigation--ethics-approval"
+    }
+  },
+  "params": {},
+  "rules": {
+    "investigationFlow": {
+      "when": {
+        "path": "$.data.investigations.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['proposed>approved', 'approved>active', 'active>analysis', 'analysis>completed', 'completed>published', 'proposed>withdrawn']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "investigations.status: not a transition of its machine"
+        }
+      ]
+    },
+    "investigationsThruAfterFrom": {
+      "when": {
+        "path": "$.data.investigations.{id}.thruDate",
+        "if": "$trigger && $.data.investigations.{id}.fromDate && $trigger < $.data.investigations.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "investigations: thruDate before fromDate"
+        }
+      ]
+    },
+    "investigationsFromBeforeThru": {
+      "when": {
+        "path": "$.data.investigations.{id}.fromDate",
+        "if": "$trigger && $.data.investigations.{id}.thruDate && $trigger > $.data.investigations.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "investigations: fromDate after thruDate"
+        }
+      ]
+    },
+    "approvalBeforeExpiry": {
+      "when": {
+        "path": "$.data.ethicsApprovals.{id}.expires",
+        "if": "$trigger && $.data.ethicsApprovals.{id}.approvedOn && $trigger < $.data.ethicsApprovals.{id}.approvedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "ethicsApprovals: an approval expires after it was given"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6f6d6d811dddfa2e04d848968d7ffbd98302d093b0f0b5f5f5621108f4df51e4"
+  }
+}

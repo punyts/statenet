@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "b2333428-633f-53e2-9e3d-a49e121a0042",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Billable time as an invoice line: its hours as the quantity",
+  "from": "business--work-effort--time-entry",
+  "to": "business--invoice--invoice-item",
+  "operations": {
+    "quantity": {
+      "op": "rename",
+      "field": "hours",
+      "to": "quantity"
+    },
+    "describe": {
+      "op": "compute",
+      "field": "description",
+      "expression": "'Time on ' + $.date"
+    },
+    "source": {
+      "op": "add",
+      "field": "source",
+      "default": "timeEntry"
+    },
+    "dropParty": {
+      "op": "remove",
+      "field": "party"
+    },
+    "dropName": {
+      "op": "remove",
+      "field": "partyName"
+    },
+    "dropWork": {
+      "op": "remove",
+      "field": "workEffort"
+    },
+    "dropWorkName": {
+      "op": "remove",
+      "field": "workName"
+    },
+    "dropDate": {
+      "op": "remove",
+      "field": "date"
+    },
+    "dropBillable": {
+      "op": "remove",
+      "field": "billable"
+    },
+    "dropNote": {
+      "op": "remove",
+      "field": "note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:906d29522c4505f808965f572a584e8bbe50c04e79ec2976681b6085d9695ded"
+  }
+}

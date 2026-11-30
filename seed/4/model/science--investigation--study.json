@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "531f27b3-378e-5025-9a75-bb11e4ffbf71",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A study of an investigation, inside another study or not",
+  "purposes": [
+    "studies of a project",
+    "work packages"
+  ],
+  "fields": {
+    "investigation": {
+      "type": "reference",
+      "required": true,
+      "label": "Investigation",
+      "model": "science--investigation--investigation"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Part of",
+      "model": "science--investigation--study"
+    },
+    "lead": {
+      "type": "string",
+      "label": "Lead"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e5f764acaa8f643d67ae77dcfa5dbf317360801203b1ac1f8335bbc7a2fe4d57"
+  }
+}

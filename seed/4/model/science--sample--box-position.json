@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "1a639f8e-895c-5cf9-9d55-19a096a6433f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A position in a storage box and the sample that fills it",
+  "purposes": [
+    "freezer box layout",
+    "free places in a box"
+  ],
+  "fields": {
+    "box": {
+      "type": "string",
+      "required": true,
+      "label": "Box"
+    },
+    "position": {
+      "type": "string",
+      "required": true,
+      "label": "Position"
+    },
+    "label": {
+      "type": "string",
+      "label": "Label",
+      "description": "The sample ID, or empty for a free place"
+    },
+    "sample": {
+      "type": "reference",
+      "label": "Sample",
+      "model": "science--sample--sample"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d72e70b1608b3cebcfede723b7dcb817aab86b22a2368ef31c7899f489f52f3"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "@part": {
+    "id": "b1b96558-a90f-57d8-8469-c707d2c9573c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A personal appointment: a common event with a kind and a contact",
+  "purposes": [
+    "my appointments",
+    "doctor visits and dinners",
+    "when I meet someone"
+  ],
+  "extends": "common--event--event",
+  "fields": {
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "personal--calendar--appointment-kind"
+    },
+    "with": {
+      "type": "reference",
+      "label": "With",
+      "model": "personal--contacts--contact"
+    },
+    "remindMinutes": {
+      "type": "integer",
+      "default": 30,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Remind minutes before"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e179c05db41622913c102e83dcb70b76cd6d54dd509ccdcc307c454cd0b4381"
+  }
+}

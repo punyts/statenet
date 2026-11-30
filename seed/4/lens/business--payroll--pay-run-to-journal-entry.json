@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "aa375139-3044-5dcc-b3bb-3fa13148271d",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A pay run as a draft journal entry dated on its pay date",
+  "from": "business--payroll--pay-run",
+  "to": "business--accounting--journal-entry",
+  "operations": {
+    "date": {
+      "op": "rename",
+      "field": "payDate",
+      "to": "date"
+    },
+    "memo": {
+      "op": "compute",
+      "field": "memo",
+      "expression": "'Payroll ' + $.name"
+    },
+    "debits": {
+      "op": "rename",
+      "field": "gross",
+      "to": "debits"
+    },
+    "credits": {
+      "op": "compute",
+      "field": "credits",
+      "expression": "$.debits"
+    },
+    "dropName": {
+      "op": "remove",
+      "field": "name"
+    },
+    "dropPeriod": {
+      "op": "remove",
+      "field": "period"
+    },
+    "dropNet": {
+      "op": "remove",
+      "field": "net"
+    },
+    "dropCurrency": {
+      "op": "remove",
+      "field": "currency"
+    },
+    "dropPayslips": {
+      "op": "remove",
+      "field": "payslips"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "draft": {
+      "op": "add",
+      "field": "status",
+      "default": "draft"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4da69c4aa16d68acfe59ee8fc0198b66a1963003456f24a6b770004ef5ab33b1"
+  }
+}

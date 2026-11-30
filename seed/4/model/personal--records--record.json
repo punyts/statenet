@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "024bd148-1245-51c1-8e54-08d44829adc5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A kept paper: an identity document, warranty, tax paper, certificate or policy, with its expiry",
+  "purposes": [
+    "where my important papers are",
+    "when my passport expires",
+    "documents vault",
+    "warranties and tax papers"
+  ],
+  "extends": "common--document--document",
+  "fields": {
+    "issuer": {
+      "type": "string",
+      "label": "Issued by"
+    },
+    "issuedOn": {
+      "type": "date",
+      "label": "Issued on"
+    },
+    "expires": {
+      "type": "date",
+      "label": "Expires"
+    },
+    "holder": {
+      "type": "string",
+      "label": "Holder"
+    },
+    "kept": {
+      "type": "string",
+      "label": "Kept at"
+    },
+    "group": {
+      "type": "string",
+      "label": "Group"
+    },
+    "number": {
+      "type": "string",
+      "label": "Number",
+      "description": "Identifying numbers stay on the authority",
+      "sensitive": true
+    },
+    "expiringSoon": {
+      "type": "boolean",
+      "default": false,
+      "label": "Expiring soon"
+    }
+  },
+  "subtypes": {
+    "identityDocument": {
+      "summary": "A passport, ID card or licence",
+      "fields": {}
+    },
+    "warranty": {
+      "summary": "A warranty of a thing bought",
+      "fields": {}
+    },
+    "taxPaper": {
+      "summary": "A tax return or statement",
+      "fields": {}
+    },
+    "certificate": {
+      "summary": "A birth, marriage or course certificate",
+      "fields": {}
+    },
+    "policy": {
+      "summary": "An insurance policy",
+      "fields": {}
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:162d227e95a0a6a593c5c60c68fb5df7344c17306bc527ec25e16b798bb4b5e2"
+  }
+}

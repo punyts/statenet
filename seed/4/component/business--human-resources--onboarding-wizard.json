@@ -1,0 +1,131 @@
+{
+  "@part": {
+    "id": "735fbc1f-ccc5-525e-88a9-0592ae864115",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Bring a new person on board: the steps, where they are and what is set up",
+  "purposes": [
+    "onboarding wizard",
+    "new hire checklist",
+    "set up a new employee"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Onboarding: Dana Park",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Steps",
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "<-active": "$.data.onboardings.danaOnboarding.step",
+            "completed": [
+              "offer",
+              "paperwork"
+            ],
+            "steps": {
+              "offer": {
+                "_label": "Offer signed"
+              },
+              "paperwork": {
+                "_label": "Paperwork"
+              },
+              "equipment": {
+                "_label": "Equipment"
+              },
+              "training": {
+                "_label": "Training"
+              },
+              "done": {
+                "_label": "Done"
+              }
+            }
+          }
+        }
+      },
+      "details": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Equipment",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "start": {
+                "component": "dateField",
+                "_label": "Starts",
+                "<-value": "$.data.onboardings.danaOnboarding.startDate"
+              },
+              "buddy": {
+                "component": "textField",
+                "_label": "Buddy",
+                "<-value": "$.data.onboardings.danaOnboarding.buddy"
+              },
+              "laptop": {
+                "component": "textField",
+                "_label": "Laptop asset tag",
+                "<-value": "$.data.onboardings.danaOnboarding.laptop"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Next step",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Onboarding: Dana Park",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:950b6a3648454006582df10b3953740e7de9a877e43f7e16a20ae775348d3151"
+  }
+}

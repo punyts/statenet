@@ -1,0 +1,121 @@
+{
+  "@part": {
+    "id": "e2121d17-47ce-539d-a418-6db9aa1b47da",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every subscription with its plan, status and use",
+  "purposes": [
+    "list of subscribers",
+    "past due subscriptions",
+    "who is on which plan"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Subscriptions",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "subscriptionsListSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New subscription"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.subscriptions",
+        "columns": {
+          "customerName": {
+            "_title": "Customer",
+            "field": "customerName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "trialing": {
+                "_label": "Trial"
+              },
+              "active": {
+                "_label": "Active"
+              },
+              "pastDue": {
+                "_label": "Past due"
+              },
+              "canceled": {
+                "_label": "Canceled"
+              }
+            }
+          },
+          "planName": {
+            "_title": "Plan",
+            "field": "planName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "used": {
+            "_title": "Used",
+            "field": "used",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "number"
+          },
+          "overage": {
+            "_title": "Overage",
+            "field": "overage",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "number"
+          }
+        },
+        "<-filter": "#subscriptionsListSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Subscriptions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.subscriptions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3d3c05f2488fad9c46bb56e7cb0408939b1a2ef73800e58e0361304cd298c560"
+  }
+}

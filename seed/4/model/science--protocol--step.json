@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "d1896ae9-d9cf-5c6f-a7d0-023aa96bd7ad",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A step of a protocol, as a record for checklists and editing",
+  "purposes": [
+    "edit protocol steps",
+    "run checklist",
+    "how long a step takes"
+  ],
+  "fields": {
+    "protocol": {
+      "type": "reference",
+      "required": true,
+      "label": "Protocol",
+      "model": "science--protocol--protocol"
+    },
+    "text": {
+      "type": "string",
+      "required": true,
+      "label": "Step"
+    },
+    "duration": {
+      "type": "quantity",
+      "label": "Duration",
+      "units": "universal--quantity--time-unit"
+    },
+    "minutes": {
+      "type": "integer",
+      "label": "Minutes"
+    },
+    "inputs": {
+      "type": "string",
+      "label": "Inputs"
+    },
+    "done": {
+      "type": "boolean",
+      "default": false,
+      "label": "Done"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:58fd2d66d764c53e1cb455677b905b0120c348cbcf15397e81b66ba973a779d0"
+  }
+}

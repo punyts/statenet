@@ -1,0 +1,29 @@
+{
+  "@part": {
+    "id": "f3e30328-d9c9-505f-9639-fddce339e689",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A budget line of a non-profit, by fund and grant",
+  "purposes": [
+    "budget by fund",
+    "grant budgets"
+  ],
+  "extends": "business--budget--budget-line",
+  "fields": {
+    "fund": {
+      "type": "reference",
+      "label": "Fund",
+      "model": "business--accounting--fund"
+    },
+    "grant": {
+      "type": "reference",
+      "label": "Grant",
+      "model": "common--agreement--agreement"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:71c0ff57bcdc65a519e152a8005f537e5152164abeb446e1682932b9004b7fee"
+  }
+}

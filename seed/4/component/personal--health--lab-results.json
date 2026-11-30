@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "e0bc423b-91de-5bff-91d3-d367b607543a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Lab results with their reference range",
+  "purposes": [
+    "blood test results",
+    "lab history",
+    "results out of range"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Lab results",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "labsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add result"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.labResults",
+        "columns": {
+          "test": {
+            "_title": "Test",
+            "field": "test",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "sortable": true,
+            "align": "end"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "date": {
+            "_title": "On",
+            "field": "date",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "low": {
+            "_title": "Low",
+            "field": "low",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "high": {
+            "_title": "High",
+            "field": "high",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#labsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Lab results",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.labResults",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:531765299d23d02d857092b88b44adbb773cf6d9c1ca485f56791061a88597b6"
+  }
+}

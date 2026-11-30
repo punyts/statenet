@@ -1,0 +1,125 @@
+{
+  "@part": {
+    "id": "767e9c81-0831-5531-9526-ee82c9680766",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Where a shipment is: its steps so far beside its details",
+  "purposes": [
+    "track a parcel",
+    "delivery status",
+    "where is my order"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.shipments.sh1.number",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Tracking",
+        "children": {
+          "timeline": {
+            "component": "timeline",
+            "_label": "Tracking",
+            "entries": {
+              "picked": {
+                "title": "Picked",
+                "time": "Nov 25, 10:10",
+                "icon": "check"
+              },
+              "shipped": {
+                "title": "Shipped",
+                "time": "Nov 26, 08:45",
+                "text": "Left the Newark warehouse.",
+                "icon": "check"
+              },
+              "hub": {
+                "title": "At the hub",
+                "time": "Nov 27, 22:13",
+                "text": "Secaucus, NJ"
+              },
+              "out": {
+                "title": "Out for delivery",
+                "time": "Expected Dec 1",
+                "tone": "accent"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "details": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Shipment",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.shipments.sh1",
+            "items": {
+              "carrier": {
+                "_term": "Carrier",
+                "field": "carrier"
+              },
+              "tracking": {
+                "_term": "Tracking",
+                "field": "tracking"
+              },
+              "method": {
+                "_term": "Method",
+                "field": "method",
+                "options": {
+                  "ground": {
+                    "_label": "Ground"
+                  },
+                  "express": {
+                    "_label": "Express"
+                  },
+                  "freight": {
+                    "_label": "Freight"
+                  },
+                  "pickup": {
+                    "_label": "Pickup"
+                  }
+                }
+              },
+              "eta": {
+                "_term": "Expected",
+                "field": "eta"
+              },
+              "destination": {
+                "_term": "Ship to",
+                "field": "destination"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "shipment": {
+      "type": "path",
+      "default": "$.data.shipments.sh1",
+      "paths": [
+        "children.details.children.terms.<-record"
+      ],
+      "description": "The shipment tracked"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5e01cfc1e8471ca3c72380d8af3378014cb7b0009b95a143bfa96b1ae607dea4"
+  }
+}

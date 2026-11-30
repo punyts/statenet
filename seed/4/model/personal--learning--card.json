@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "a5a582b8-960b-52a9-85ae-4eda8bfe9648",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A flash card with its front, back and the next review date",
+  "purposes": [
+    "flash cards to review",
+    "spaced repetition",
+    "learn vocabulary"
+  ],
+  "fields": {
+    "deck": {
+      "type": "reference",
+      "required": true,
+      "label": "Deck",
+      "model": "personal--learning--deck"
+    },
+    "front": {
+      "type": "string",
+      "required": true,
+      "label": "Front"
+    },
+    "back": {
+      "type": "string",
+      "required": true,
+      "label": "Back"
+    },
+    "interval": {
+      "type": "integer",
+      "default": 1,
+      "label": "Interval in days"
+    },
+    "ease": {
+      "type": "number",
+      "default": 2.5,
+      "label": "Ease"
+    },
+    "due": {
+      "type": "date",
+      "label": "Due"
+    },
+    "grade": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      "label": "Last grade"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:437187487d3084dbc6c1c2323ff0e5c418eb75feb4cafa5be15b9d120d752989"
+  }
+}

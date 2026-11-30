@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "25d378e1-f0ee-5daa-a32d-4343e2bc3eff",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The transactions of every account: date, payee, category and amount",
+  "purposes": [
+    "transaction register",
+    "search my spending",
+    "categorize transactions"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Transactions",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "registerSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add transaction"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.transactions",
+        "columns": {
+          "payee": {
+            "_title": "Payee",
+            "field": "payee",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "sortable": true,
+            "align": "end",
+            "format": "number"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "category": {
+            "_title": "Category",
+            "field": "category",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "rent": {
+                "_label": "Rent"
+              },
+              "utilities": {
+                "_label": "Utilities"
+              },
+              "groceries": {
+                "_label": "Groceries"
+              },
+              "eatingOut": {
+                "_label": "Eating out"
+              },
+              "transport": {
+                "_label": "Transport"
+              },
+              "health": {
+                "_label": "Health"
+              },
+              "leisure": {
+                "_label": "Leisure"
+              },
+              "income": {
+                "_label": "Income"
+              }
+            }
+          },
+          "account": {
+            "_title": "Account",
+            "field": "account",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "everyday": {
+                "_label": "Everyday"
+              },
+              "rainy": {
+                "_label": "Rainy day"
+              },
+              "visa": {
+                "_label": "Visa"
+              }
+            }
+          }
+        },
+        "<-filter": "#registerSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Transactions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.transactions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dbadb6626e5c89cb6d677e0fa13cefff56679dc16e0b404e0fbb85e7db7fa3c0"
+  }
+}

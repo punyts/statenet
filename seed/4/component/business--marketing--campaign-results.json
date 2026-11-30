@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "ca2e782f-c9ab-5102-89f8-df37bd47d06a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Each campaign’s reach and responses as bars, with the response rates",
+  "purposes": [
+    "campaign results",
+    "response rate by campaign",
+    "which campaign worked"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Results",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "x": "name",
+            "<-records": "$.data.marketingCampaigns",
+            "series": {
+              "reached": {
+                "field": "reached",
+                "_label": "Reached"
+              },
+              "responses": {
+                "field": "responses",
+                "_label": "Responses"
+              }
+            },
+            "_title": "Reach and responses"
+          }
+        }
+      },
+      "rates": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Response rate",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.marketingCampaigns",
+            "columns": {
+              "name": {
+                "_title": "Campaign",
+                "field": "name"
+              },
+              "responseRate": {
+                "_title": "Rate (%)",
+                "field": "responseRate",
+                "align": "end",
+                "format": "number",
+                "fractionDigits": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Results",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "campaigns": {
+      "type": "path",
+      "default": "$.data.marketingCampaigns",
+      "paths": [
+        "children.chart.children.chart.<-records",
+        "children.rates.children.table.<-items"
+      ],
+      "description": "The campaigns"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3abb8c3d298c75e421c2f3f041c35fd9567a3112a59caf420ee771d430f42b36"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "3d72001d-fbe7-55a5-bf8e-037a57b6bc97",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Journal entries newest first, each with its date and mood",
+  "purposes": [
+    "read my journal",
+    "diary timeline",
+    "entries by date"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Journal",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.journalEntries",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.date",
+          "children": {
+            "text": {
+              "component": "text",
+              "<-_text": "$row.text"
+            },
+            "mood": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "mood": {
+                  "_term": "Mood",
+                  "field": "mood",
+                  "options": {
+                    "great": {
+                      "_label": "Great"
+                    },
+                    "good": {
+                      "_label": "Good"
+                    },
+                    "okay": {
+                      "_label": "Okay"
+                    },
+                    "low": {
+                      "_label": "Low"
+                    },
+                    "bad": {
+                      "_label": "Bad"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Journal",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "entries": {
+      "type": "path",
+      "default": "$.data.journalEntries",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The entries"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ef7371599422f0c315a9aceeb6b4a8146e31a943fd50708839f45ede7f255017"
+  }
+}

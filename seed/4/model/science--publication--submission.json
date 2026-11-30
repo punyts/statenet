@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "b8a33d1c-d3d2-5ec1-b06c-f698b4c9a5b0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A manuscript sent to a venue, and the decision",
+  "purposes": [
+    "submissions of a paper",
+    "decisions of journals"
+  ],
+  "fields": {
+    "manuscript": {
+      "type": "reference",
+      "required": true,
+      "label": "Manuscript",
+      "model": "science--publication--manuscript"
+    },
+    "venue": {
+      "type": "string",
+      "required": true,
+      "label": "Venue"
+    },
+    "submittedAt": {
+      "type": "date",
+      "label": "Submitted"
+    },
+    "decidedAt": {
+      "type": "date",
+      "label": "Decided"
+    },
+    "decision": {
+      "type": "code",
+      "label": "Decision",
+      "reference": "science--publication--decision"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:715d4d3265a6fef6a70cb3405a3a415f2083701ad61be5082e18004c64aa0f9c"
+  }
+}

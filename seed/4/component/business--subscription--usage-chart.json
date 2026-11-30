@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "aa0442cf-f049-583f-81d3-08a434b0397e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Use of a subscription over the period, as a line",
+  "purposes": [
+    "usage over time",
+    "API calls per week",
+    "trend of metered use"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Usage",
+    "children": {
+      "chart": {
+        "component": "chart",
+        "type": "area",
+        "x": "at",
+        "legend": "none",
+        "_title": "API calls per week",
+        "<-records": "$.data.usageRecords",
+        "series": {
+          "quantity": {
+            "field": "quantity",
+            "_label": "Calls"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Usage",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "usage": {
+      "type": "path",
+      "default": "$.data.usageRecords",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The usage records"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0151f54634e5f2adee3164cb41a30a3c50683ed053e9be5917b2fce851f28ef8"
+  }
+}

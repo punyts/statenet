@@ -1,0 +1,110 @@
+{
+  "@part": {
+    "id": "04aa666a-dc6f-5ebd-835a-91a7852b38cf",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Everything in a home as cards with value and warranty, for insurance",
+  "purposes": [
+    "home inventory with photos",
+    "list of valuables for insurance",
+    "warranties of my things"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Inventory",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.homeAssets",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.tag",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "subtype": {
+                  "_term": "Kind",
+                  "field": "subtype",
+                  "options": {
+                    "appliance": {
+                      "_label": "Appliance"
+                    },
+                    "vehicle": {
+                      "_label": "Vehicle"
+                    },
+                    "furniture": {
+                      "_label": "Furniture"
+                    },
+                    "electronics": {
+                      "_label": "Electronics"
+                    }
+                  }
+                },
+                "room": {
+                  "_term": "Room",
+                  "field": "room",
+                  "options": {
+                    "kitchen": {
+                      "_label": "Kitchen"
+                    },
+                    "living": {
+                      "_label": "Living room"
+                    },
+                    "bedroom": {
+                      "_label": "Bedroom"
+                    },
+                    "hall": {
+                      "_label": "Hall"
+                    }
+                  }
+                },
+                "amount": {
+                  "_term": "Value",
+                  "field": "amount",
+                  "format": "number"
+                },
+                "warrantyUntil": {
+                  "_term": "Warranty until",
+                  "field": "warrantyUntil"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Inventory",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "things": {
+      "type": "path",
+      "default": "$.data.homeAssets",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The things"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:627898a442b05c989bacffdd9388a2a9684c36a621f5e702d9cc98c8db18b41e"
+  }
+}

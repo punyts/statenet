@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "d310fbf8-b20c-57a9-99ba-9dfee406678b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An act of observing a property of a feature: the result, when, by what procedure and how good it is",
+  "purposes": [
+    "record measurements in the field",
+    "readings of a property over time",
+    "quality-checked observations",
+    "counts and categories observed"
+  ],
+  "fields": {
+    "featureOfInterest": {
+      "type": "string",
+      "required": true,
+      "label": "Feature of interest"
+    },
+    "property": {
+      "type": "code",
+      "required": true,
+      "label": "Property",
+      "reference": "science--observation--observable-property"
+    },
+    "phenomenonTime": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Observed at"
+    },
+    "resultTime": {
+      "type": "dateTime",
+      "label": "Result at"
+    },
+    "procedure": {
+      "type": "reference",
+      "label": "Procedure",
+      "model": "science--protocol--protocol"
+    },
+    "observer": {
+      "type": "string",
+      "label": "Observer"
+    },
+    "quality": {
+      "type": "code",
+      "default": "unchecked",
+      "label": "Quality",
+      "reference": "science--observation--result-quality"
+    },
+    "status": {
+      "type": "code",
+      "default": "preliminary",
+      "label": "Status",
+      "reference": "science--observation--observation-status"
+    },
+    "collection": {
+      "type": "reference",
+      "label": "Collection",
+      "model": "science--observation--observation-collection"
+    }
+  },
+  "subtypes": {
+    "measurement": {
+      "summary": "A result that is a number in a unit",
+      "fields": {
+        "value": {
+          "type": "number",
+          "required": true,
+          "label": "Value"
+        },
+        "secondValue": {
+          "type": "number",
+          "label": "Second value",
+          "description": "The second number of a pair: the diastolic of a blood pressure"
+        },
+        "unit": {
+          "type": "code",
+          "required": true,
+          "label": "Unit",
+          "reference": "science--observation--measurement-unit"
+        },
+        "uncertainty": {
+          "type": "number",
+          "validators": {
+            "range": {
+              "min": 0
+            }
+          },
+          "label": "Uncertainty"
+        }
+      }
+    },
+    "category": {
+      "summary": "A result that is a code of a set",
+      "fields": {
+        "resultCode": {
+          "type": "string",
+          "required": true,
+          "label": "Result"
+        }
+      }
+    },
+    "count": {
+      "summary": "A result that is a count",
+      "fields": {
+        "resultCount": {
+          "type": "integer",
+          "required": true,
+          "validators": {
+            "range": {
+              "min": 0
+            }
+          },
+          "label": "Count"
+        }
+      }
+    },
+    "text": {
+      "summary": "A result in words",
+      "fields": {
+        "resultText": {
+          "type": "string",
+          "required": true,
+          "label": "Result"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:75be9421ef86df553c6b75798ac69010cc19f536b3368f5768a7a78fe853ddae"
+  }
+}

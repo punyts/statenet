@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "6e0ea46c-46aa-5746-9b52-7d3ac3d178b4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A flight, stay, transfer or activity of a trip",
+  "purposes": [
+    "trip itinerary",
+    "flights and hotels of a trip",
+    "what we do each day"
+  ],
+  "fields": {
+    "trip": {
+      "type": "reference",
+      "required": true,
+      "label": "Trip",
+      "model": "personal--travel--trip"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "start": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Starts"
+    },
+    "end": {
+      "type": "dateTime",
+      "label": "Ends"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Where",
+      "model": "common--place--place"
+    },
+    "where": {
+      "type": "string",
+      "label": "Where"
+    },
+    "booking": {
+      "type": "reference",
+      "label": "Booking",
+      "model": "personal--travel--booking"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    }
+  },
+  "subtypes": {
+    "flight": {
+      "summary": "A flight",
+      "fields": {
+        "flightNumber": {
+          "type": "string",
+          "label": "Flight"
+        }
+      }
+    },
+    "lodging": {
+      "summary": "A hotel or flat",
+      "fields": {}
+    },
+    "transfer": {
+      "summary": "A train, bus or car",
+      "fields": {}
+    },
+    "activity": {
+      "summary": "Something to do",
+      "fields": {}
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:94bd77a0f272d98763875922a7e0a55fecff4acf25bf7d8df24569ed1d868a0e"
+  }
+}

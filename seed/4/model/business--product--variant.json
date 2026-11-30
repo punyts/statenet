@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "acd000b3-b10f-5ab1-b676-3e6a8a48ba50",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product that is a variant of another, by the features that differ",
+  "purposes": [
+    "sizes and colors of a product",
+    "variant matrix",
+    "stock keeping units of a product"
+  ],
+  "relates": {
+    "from": "business--product--product",
+    "to": "business--product--product"
+  },
+  "fields": {
+    "sku": {
+      "type": "string",
+      "label": "SKU"
+    },
+    "size": {
+      "type": "string",
+      "label": "Size"
+    },
+    "color": {
+      "type": "string",
+      "label": "Color"
+    },
+    "price": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Price"
+    },
+    "onHand": {
+      "type": "integer",
+      "label": "On hand"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:afd84310a1542ae77b05d5b49258f554660b498e487786a9afe3904a6a8b9e03"
+  }
+}

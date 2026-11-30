@@ -1,0 +1,26 @@
+{
+  "@part": {
+    "id": "f183417a-963a-570d-b6b0-81537022e865",
+    "kind": "data",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "model": "business--marketing--segment",
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2733cffbffd6b7582645cced71ee6b700aa48008bcba3b6d5c92b0928920eb2b"
+  },
+  "data": {
+    "records": {
+      "gold": {
+        "name": "Gold customers",
+        "rule": "$.tier === 'gold'",
+        "size": 140
+      },
+      "lapsed": {
+        "name": "No order this year",
+        "rule": "$.lastOrder < '2026-01-01'",
+        "size": 820
+      }
+    }
+  }
+}

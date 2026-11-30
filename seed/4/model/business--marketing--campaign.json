@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "019f73ba-bf8f-564b-8b17-2ea436658082",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A marketing campaign: channel, budget, dates, status and how many responded",
+  "purposes": [
+    "marketing campaigns",
+    "campaign calendar",
+    "response rate of a campaign"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "channel": {
+      "type": "code",
+      "default": "email",
+      "label": "Channel",
+      "reference": "common--communication--channel"
+    },
+    "segment": {
+      "type": "reference",
+      "label": "Segment",
+      "model": "business--marketing--segment"
+    },
+    "budget": {
+      "type": "reference",
+      "label": "Budget",
+      "model": "business--budget--budget"
+    },
+    "budgetAmount": {
+      "type": "number",
+      "default": 0,
+      "label": "Budget"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "business--marketing--campaign-status"
+    },
+    "reached": {
+      "type": "integer",
+      "default": 0,
+      "label": "Reached"
+    },
+    "responses": {
+      "type": "integer",
+      "default": 0,
+      "label": "Responses"
+    },
+    "responseRate": {
+      "type": "number",
+      "default": 0,
+      "label": "Response rate (%)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5e8ad91a3fb022c4f9cd8e51ded21174bbeb5e28328e50501283e97584ea95fe"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "79d63de7-1c0d-570c-84bd-2ff176a1db60",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The milestones of a project in order, reached or not",
+  "purposes": [
+    "milestone timeline",
+    "what is due next",
+    "project roadmap"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Milestones",
+    "children": {
+      "timeline": {
+        "component": "timeline",
+        "<-entries": "$.data.milestones"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Milestones",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "milestones": {
+      "type": "path",
+      "default": "$.data.milestones",
+      "paths": [
+        "children.timeline.<-entries"
+      ],
+      "description": "The milestones"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34dd5e12f3fd40beb8cce542c18c377ed2cfe3a388dade75601fedfb1e1b8767"
+  }
+}

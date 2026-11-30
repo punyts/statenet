@@ -1,0 +1,134 @@
+{
+  "@part": {
+    "id": "e13f9759-ed4c-57aa-90f2-735b7f194409",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An item in a collection: when it was got, what it cost, its condition, place and estimate",
+  "purposes": [
+    "catalog my books and records",
+    "value of my collection",
+    "where an item is kept"
+  ],
+  "fields": {
+    "collection": {
+      "type": "reference",
+      "required": true,
+      "label": "Collection",
+      "model": "personal--collections--collection"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "creator": {
+      "type": "string",
+      "label": "By"
+    },
+    "acquiredOn": {
+      "type": "date",
+      "label": "Got on"
+    },
+    "cost": {
+      "type": "number",
+      "label": "Cost"
+    },
+    "estimate": {
+      "type": "number",
+      "label": "Estimate"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    },
+    "condition": {
+      "type": "code",
+      "label": "Condition",
+      "reference": "personal--collections--condition"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Kept at",
+      "model": "common--place--place"
+    },
+    "photo": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Photo",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    },
+    "onLoan": {
+      "type": "boolean",
+      "default": false,
+      "label": "On loan"
+    }
+  },
+  "subtypes": {
+    "book": {
+      "summary": "A book",
+      "fields": {
+        "isbn": {
+          "type": "string",
+          "label": "ISBN"
+        }
+      }
+    },
+    "recording": {
+      "summary": "A record or CD",
+      "fields": {
+        "format": {
+          "type": "string",
+          "label": "Format"
+        }
+      }
+    },
+    "artwork": {
+      "summary": "A work of art",
+      "fields": {
+        "medium": {
+          "type": "string",
+          "label": "Medium"
+        }
+      }
+    },
+    "bottle": {
+      "summary": "A bottle of wine or spirits",
+      "fields": {
+        "vintage": {
+          "type": "integer",
+          "label": "Vintage"
+        }
+      }
+    },
+    "game": {
+      "summary": "A board or video game",
+      "fields": {}
+    },
+    "coin": {
+      "summary": "A coin or note",
+      "fields": {}
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d7c8f3070efabfa78dbce5d894b5b55886a891b09ad0e95d07524f1cfddaf7e"
+  }
+}

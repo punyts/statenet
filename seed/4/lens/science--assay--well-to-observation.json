@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "fbd0a108-afbd-570c-bbb3-035c8f53efb0",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A well’s result as a measurement observation of its sample",
+  "from": "science--assay--well",
+  "to": "science--observation--observation",
+  "operations": {
+    "feature": {
+      "op": "rename",
+      "field": "label",
+      "to": "featureOfInterest"
+    },
+    "value": {
+      "op": "rename",
+      "field": "result",
+      "to": "value"
+    },
+    "dropAssay": {
+      "op": "remove",
+      "field": "assay"
+    },
+    "dropPosition": {
+      "op": "remove",
+      "field": "position"
+    },
+    "dropSample": {
+      "op": "remove",
+      "field": "sample"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "asMeasurement": {
+      "op": "add",
+      "field": "subtype",
+      "default": "measurement"
+    },
+    "property": {
+      "op": "add",
+      "field": "property",
+      "default": "nitrate"
+    },
+    "time": {
+      "op": "add",
+      "field": "phenomenonTime",
+      "default": "2026-11-14T10:00:00Z"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:79fa621ff5d0299bdbb7b2395922f709c85531f2822b08f3c6b4d5cbe064bcd1"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "@part": {
+    "id": "4dab184e-c548-5799-a38d-be03a9247eca",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product of an enterprise: its GTIN, lead time and product manager",
+  "purposes": [
+    "GTIN of a product",
+    "lead time of a product",
+    "who manages a product line"
+  ],
+  "extends": "business--product--product",
+  "fields": {
+    "gtin": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-9]{8,14}$"
+      },
+      "label": "GTIN"
+    },
+    "leadTimeDays": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Lead time (days)"
+    },
+    "productManager": {
+      "type": "string",
+      "label": "Product manager"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a1d844ff236b14953996480bac8493c878881ace1c9bcffbe94c0ecdb3b149e2"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "bb5a1e2f-16fa-5f48-a3b0-4ce522af2b3f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Goods on their way from a place to an address, with a carrier and tracking",
+  "purposes": [
+    "track deliveries",
+    "shipments by status",
+    "where a parcel is",
+    "dispatch deliveries"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "order": {
+      "type": "reference",
+      "label": "Order",
+      "model": "business--order--order"
+    },
+    "from": {
+      "type": "reference",
+      "label": "From",
+      "model": "common--place--place"
+    },
+    "destination": {
+      "type": "string",
+      "required": true,
+      "label": "Ship to"
+    },
+    "carrier": {
+      "type": "string",
+      "label": "Carrier"
+    },
+    "tracking": {
+      "type": "string",
+      "label": "Tracking number"
+    },
+    "method": {
+      "type": "code",
+      "default": "ground",
+      "label": "Method",
+      "reference": "business--shipment--shipment-method"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "business--shipment--shipment-status"
+    },
+    "shippedAt": {
+      "type": "date",
+      "label": "Shipped"
+    },
+    "eta": {
+      "type": "date",
+      "label": "Expected"
+    },
+    "deliveredAt": {
+      "type": "date",
+      "label": "Delivered"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7a2d56dea2bde5e58038a0478cbcaeb07264c14cbbee9698616f89422e3655aa"
+  }
+}

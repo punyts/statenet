@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "604142e3-a02b-5da8-b165-3f3097156232",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A care event of a pet: a vaccination, medication or vet visit",
+  "purposes": [
+    "pet vaccinations",
+    "vet appointments",
+    "when is the next booster"
+  ],
+  "fields": {
+    "pet": {
+      "type": "reference",
+      "required": true,
+      "label": "Pet",
+      "model": "personal--pets--pet"
+    },
+    "petName": {
+      "type": "string",
+      "label": "Pet name"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "personal--pets--care-kind"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "What"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "On"
+    },
+    "nextDue": {
+      "type": "date",
+      "label": "Next due"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6d9a6899a444805ac6c499f7a003ade615d4451e504b30dbc50d77c76e6d1d4b"
+  }
+}

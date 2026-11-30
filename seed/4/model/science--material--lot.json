@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "a94aa03e-b7a9-5491-883e-20a0eb13da6c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A lot of a material received: supplier, volume or mass, where it is kept and when it expires",
+  "purposes": [
+    "stock of chemicals by location",
+    "what expires soon",
+    "lots received from suppliers"
+  ],
+  "fields": {
+    "material": {
+      "type": "reference",
+      "required": true,
+      "label": "Material",
+      "model": "science--material--material"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "lotNumber": {
+      "type": "string",
+      "label": "Lot number"
+    },
+    "supplier": {
+      "type": "string",
+      "label": "Supplier"
+    },
+    "received": {
+      "type": "date",
+      "label": "Received"
+    },
+    "expires": {
+      "type": "date",
+      "label": "Expires"
+    },
+    "amount": {
+      "type": "quantity",
+      "label": "Volume",
+      "description": "The amount of a liquid",
+      "units": "universal--quantity--volume-unit"
+    },
+    "mass": {
+      "type": "quantity",
+      "label": "Mass",
+      "description": "The amount of a solid",
+      "units": "universal--quantity--mass-unit"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common--place--place"
+    },
+    "location": {
+      "type": "string",
+      "label": "Location"
+    },
+    "expired": {
+      "type": "boolean",
+      "default": false,
+      "label": "Expired"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7130119774b68f84610763670c1798f7ecc8ab69c01b0ac12ecef320352ed18e"
+  }
+}

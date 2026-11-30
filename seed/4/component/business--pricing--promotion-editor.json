@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "1644835e-f081-57ea-8333-8092f326d483",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Edit a promotion: its code, discount and dates",
+  "purposes": [
+    "create a discount code",
+    "edit a promotion",
+    "set a sale period"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Promotion",
+    "children": {
+      "form": {
+        "component": "form",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "code": {
+            "component": "textField",
+            "_label": "Code",
+            "required": true,
+            "<-value": "$.data.promotions.winter.code"
+          },
+          "percent": {
+            "component": "numberField",
+            "_label": "Percent off",
+            "min": 0,
+            "max": 100,
+            "<-value": "$.data.promotions.winter.percent"
+          },
+          "from": {
+            "component": "dateField",
+            "_label": "From",
+            "<-value": "$.data.promotions.winter.fromDate"
+          },
+          "thru": {
+            "component": "dateField",
+            "_label": "Thru",
+            "<-value": "$.data.promotions.winter.thruDate"
+          },
+          "description": {
+            "component": "textareaField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Description",
+            "rows": 2,
+            "<-value": "$.data.promotions.winter.description"
+          },
+          "active": {
+            "component": "switchField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Active",
+            "<-checked": "$.data.promotions.winter.active"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Save",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Promotion",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fec13b53b9e0c012aff2d16de19470c63f2eb851f979ac29cb529525e62b48e4"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "@part": {
+    "id": "85de1b93-5c1a-5178-ad1a-9b8238f04959",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The order is placed: its number, total and what happens next",
+  "purposes": [
+    "order confirmation",
+    "thank you page",
+    "order placed"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Thank you",
+    "children": {
+      "done": {
+        "component": "alert",
+        "tone": "success",
+        "_text": "Your order is placed. We will email you when it ships."
+      },
+      "order": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Order",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.orders.so1043",
+            "items": {
+              "number": {
+                "_term": "Number",
+                "field": "number"
+              },
+              "itemCount": {
+                "_term": "Items",
+                "field": "itemCount"
+              },
+              "total": {
+                "_term": "Total",
+                "field": "total",
+                "format": "number"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "placed": {
+                    "_label": "Placed"
+                  },
+                  "paid": {
+                    "_label": "Paid"
+                  },
+                  "packed": {
+                    "_label": "Packed"
+                  },
+                  "shipped": {
+                    "_label": "Shipped"
+                  },
+                  "delivered": {
+                    "_label": "Delivered"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  },
+                  "returned": {
+                    "_label": "Returned"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "sent": {
+                    "_label": "Sent"
+                  },
+                  "received": {
+                    "_label": "Received"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "next": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "shop": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Keep shopping"
+          },
+          "orders": {
+            "component": "button",
+            "_title": "See my orders"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Thank you",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "order": {
+      "type": "path",
+      "default": "$.data.orders.so1043",
+      "paths": [
+        "children.order.children.terms.<-record"
+      ],
+      "description": "The order placed"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1e1240ed3c7f05e32bc95d391bc8adc405dfc65634ebbfc7b83392bed8490296"
+  }
+}

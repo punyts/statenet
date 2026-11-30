@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "1c069a2c-1e32-5b93-a724-226b74723548",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An employee’s pay for a run: gross, deductions and net, with its lines",
+  "purposes": [
+    "payslip of an employee",
+    "net pay",
+    "deductions from pay"
+  ],
+  "fields": {
+    "payRun": {
+      "type": "reference",
+      "required": true,
+      "label": "Pay run",
+      "model": "business--payroll--pay-run"
+    },
+    "employee": {
+      "type": "reference",
+      "required": true,
+      "label": "Employee",
+      "model": "business--human-resources--employee"
+    },
+    "employeeName": {
+      "type": "string",
+      "label": "Name"
+    },
+    "gross": {
+      "type": "number",
+      "default": 0,
+      "label": "Gross"
+    },
+    "deductions": {
+      "type": "number",
+      "default": 0,
+      "label": "Deductions"
+    },
+    "net": {
+      "type": "number",
+      "default": 0,
+      "label": "Net",
+      "description": "Gross less deductions, kept by the logic"
+    },
+    "lines": {
+      "type": "object",
+      "label": "Lines",
+      "description": "An ordered map of { label, kind, amount }"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3fb70289a0caaf85cb689edf3df9f6636e1eb701b9845f9cb876f4baf11ef3ba"
+  }
+}

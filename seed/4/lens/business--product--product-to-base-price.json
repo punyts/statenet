@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "552a9223-9b74-56f5-a580-5e0478151e82",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product’s price as a base price component",
+  "from": "business--product--product",
+  "to": "business--pricing--price-component",
+  "operations": {
+    "amount": {
+      "op": "rename",
+      "field": "price",
+      "to": "amount"
+    },
+    "label": {
+      "op": "rename",
+      "field": "name",
+      "to": "label"
+    },
+    "dropSku": {
+      "op": "remove",
+      "field": "sku"
+    },
+    "dropDescription": {
+      "op": "remove",
+      "field": "description"
+    },
+    "dropCategory": {
+      "op": "remove",
+      "field": "category"
+    },
+    "dropUnit": {
+      "op": "remove",
+      "field": "unit"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropIntroduced": {
+      "op": "remove",
+      "field": "introducedOn"
+    },
+    "dropDiscontinued": {
+      "op": "remove",
+      "field": "discontinuedOn"
+    },
+    "dropMedia": {
+      "op": "remove",
+      "field": "media"
+    },
+    "base": {
+      "op": "compute",
+      "field": "subtype",
+      "expression": "'basePrice'"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:81f1828a5ef3ba7decf5a5987a702e75fbf1d7586dc31aabee3f187743a02926"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "6d526a02-a810-5595-8159-6a93a0bf6593",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Items lent out, to whom and when they are due back",
+  "purposes": [
+    "who borrowed my things",
+    "overdue loans",
+    "lent items"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Loans",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "loansSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Lend an item"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.loans",
+        "columns": {
+          "title": {
+            "_title": "Item",
+            "field": "title",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "due": {
+            "_title": "Due back",
+            "field": "due",
+            "sortable": true
+          },
+          "borrower": {
+            "_title": "Borrower",
+            "field": "borrower",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "fromDate": {
+            "_title": "Lent on",
+            "field": "fromDate",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#loansSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Loans",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.loans",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a41e828ccab5cc10080e19faae94997577a48dc2f1351e242e78701ab2b4d9ae"
+  }
+}

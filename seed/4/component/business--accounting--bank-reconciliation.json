@@ -1,0 +1,115 @@
+{
+  "@part": {
+    "id": "880a68f7-122c-54db-a8f6-bf7e006e54cf",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Bank statement lines beside the ledger, each matched or waiting to be matched",
+  "purposes": [
+    "reconcile the bank",
+    "match bank lines",
+    "unreconciled transactions"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Bank reconciliation",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "bank": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Bank statement",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.bankLines",
+            "columns": {
+              "description": {
+                "_title": "Description",
+                "field": "description"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "number"
+              },
+              "reconciled": {
+                "_title": "Matched",
+                "field": "reconciled",
+                "edit": "check",
+                "align": "center"
+              }
+            }
+          }
+        }
+      },
+      "ledger": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Ledger",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.journalLines",
+            "columns": {
+              "memo": {
+                "_title": "Memo",
+                "field": "memo"
+              },
+              "debit": {
+                "_title": "Debit",
+                "field": "debit",
+                "align": "end",
+                "format": "number"
+              },
+              "credit": {
+                "_title": "Credit",
+                "field": "credit",
+                "align": "end",
+                "format": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Bank reconciliation",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "bank": {
+      "type": "path",
+      "default": "$.data.bankLines",
+      "paths": [
+        "children.bank.children.table.<-items"
+      ],
+      "description": "The bank statement lines"
+    },
+    "ledger": {
+      "type": "path",
+      "default": "$.data.journalLines",
+      "paths": [
+        "children.ledger.children.table.<-items"
+      ],
+      "description": "The ledger lines"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a7bf48e8f752f2041157d9c949a253f73e6a8faff0ac6613ca8c0b4dbf8864e7"
+  }
+}

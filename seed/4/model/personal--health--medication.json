@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "eef29984-172a-50b7-bb93-f00cb2477c53",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A medication taken: its dose, route and schedule",
+  "purposes": [
+    "my medications",
+    "when to take my pills",
+    "dose and schedule"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "dose": {
+      "type": "quantity",
+      "label": "Dose",
+      "units": "universal--quantity--mass-unit"
+    },
+    "route": {
+      "type": "code",
+      "default": "oral",
+      "label": "Route",
+      "reference": "personal--health--medication-route"
+    },
+    "schedule": {
+      "type": "string",
+      "label": "Schedule",
+      "description": "Times of day, such as 08:00 and 20:00"
+    },
+    "nextDose": {
+      "type": "dateTime",
+      "label": "Next dose",
+      "description": "In UTC (ending Z), as the logic compares it with now()"
+    },
+    "dueNow": {
+      "type": "boolean",
+      "default": false,
+      "label": "Due now"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "label": "Taking it"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bdd4f5ce507a85755af8d76df14b209a9e9c5000e7dbc6304b0afcaf9b8d256d"
+  }
+}

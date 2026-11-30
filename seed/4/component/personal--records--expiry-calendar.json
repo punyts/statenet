@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "fd948c15-9f19-5233-a06c-2be8fdc833bc",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Papers on a month calendar by the day they expire",
+  "purposes": [
+    "when documents expire",
+    "renew my passport",
+    "expiry dates"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Expiry dates",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "placement": {
+          "span": 2
+        },
+        "view": "month",
+        "date": "2027-01-01",
+        "startField": "expires",
+        "titleField": "title",
+        "<-records": "$.data.records"
+      },
+      "soon": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Expires",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.records",
+            "sortBy": "expires",
+            "columns": {
+              "title": {
+                "_title": "Record",
+                "field": "title",
+                "minWidth": 120
+              },
+              "expires": {
+                "_title": "Expires",
+                "field": "expires"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Expiry dates",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.records",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The records"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2259ffad837c108489d7b95472266605a23b92c5a91cbc61d31dbe452e185b40"
+  }
+}

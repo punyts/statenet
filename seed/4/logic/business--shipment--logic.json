@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "2c04d62f-a2d6-52f8-aaf1-d03974c83d59",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "shipments": {
+      "model": "business--shipment--shipment"
+    }
+  },
+  "params": {},
+  "rules": {
+    "shipmentFlow": {
+      "when": {
+        "path": "$.data.shipments.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>picked', 'picked>packed', 'packed>shipped', 'shipped>inTransit', 'inTransit>delivered', 'inTransit>exception', 'exception>inTransit', 'exception>returned', 'delivered>returned']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "shipments.status: not a transition of its machine"
+        }
+      ]
+    },
+    "shipmentsThruAfterFrom": {
+      "when": {
+        "path": "$.data.shipments.{id}.deliveredAt",
+        "if": "$trigger && $.data.shipments.{id}.shippedAt && $trigger < $.data.shipments.{id}.shippedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "shipments: deliveredAt before shippedAt"
+        }
+      ]
+    },
+    "shipmentsFromBeforeThru": {
+      "when": {
+        "path": "$.data.shipments.{id}.shippedAt",
+        "if": "$trigger && $.data.shipments.{id}.deliveredAt && $trigger > $.data.shipments.{id}.deliveredAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "shipments: shippedAt after deliveredAt"
+        }
+      ]
+    },
+    "deliveredOn": {
+      "when": {
+        "path": "$.data.shipments.{id}.status",
+        "is": "delivered",
+        "if": "!$.data.shipments.{id}.deliveredAt"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.shipments.{id}.deliveredAt",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c767b53a35bc1ae7e2d544c2b37ef23b3878a217015a1abe3507f8820eb500f2"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "e92f88c7-c675-52a3-a8bd-45ba482cb68a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One order: what happened to it, in order, beside its totals",
+  "purposes": [
+    "order history",
+    "track an order",
+    "what happened to my order"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.orders.so1041.number",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "history": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "History",
+        "children": {
+          "timeline": {
+            "component": "timeline",
+            "_label": "Order history",
+            "entries": {
+              "placed": {
+                "title": "Placed",
+                "time": "Nov 24, 15:02",
+                "text": "Six oak chairs.",
+                "icon": "check"
+              },
+              "paid": {
+                "title": "Paid",
+                "time": "Nov 24, 15:03",
+                "text": "By card.",
+                "icon": "check"
+              },
+              "packed": {
+                "title": "Packed",
+                "time": "Nov 25, 11:20",
+                "icon": "check"
+              },
+              "shipped": {
+                "title": "Shipped",
+                "time": "Nov 26, 08:45",
+                "text": "Tracking 1Z 999 AA1 0123 4567",
+                "tone": "accent"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Totals",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.orders.so1041",
+            "items": {
+              "partyName": {
+                "_term": "Customer",
+                "field": "partyName"
+              },
+              "subtotal": {
+                "_term": "Subtotal",
+                "field": "subtotal",
+                "format": "number"
+              },
+              "adjustments": {
+                "_term": "Tax",
+                "field": "adjustments",
+                "format": "number"
+              },
+              "total": {
+                "_term": "Total",
+                "field": "total",
+                "format": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "order": {
+      "type": "path",
+      "default": "$.data.orders.so1041",
+      "paths": [
+        "children.totals.children.terms.<-record"
+      ],
+      "description": "The order"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:053400ecf074c11c76c49132e199eeff2e1f48e3ba0229a32bfa496e236bf428"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "edf1035c-ed08-56a0-9b31-cb450ea3c690",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Taxable sales and the tax due for a period and tax",
+  "purposes": [
+    "tax due by quarter",
+    "tax summary for a return"
+  ],
+  "fields": {
+    "period": {
+      "type": "string",
+      "required": true,
+      "label": "Period"
+    },
+    "taxType": {
+      "type": "code",
+      "label": "Tax",
+      "reference": "business--tax--tax-type"
+    },
+    "rate": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Rate (%)"
+    },
+    "taxable": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Taxable"
+    },
+    "tax": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Tax"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:42bc8063732b88b838e2bd5be3a6bf06adfe0e1b29196d0ab673d40155318252"
+  }
+}

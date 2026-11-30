@@ -1,0 +1,134 @@
+{
+  "@part": {
+    "id": "432dc2ad-4d8a-5996-abcf-8e9f518860c8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Check out in steps: address, delivery, payment and review",
+  "purposes": [
+    "checkout",
+    "pay for an order",
+    "enter a delivery address"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Checkout",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "orientation": "vertical",
+        "active": "address",
+        "steps": {
+          "address": {
+            "_label": "Address"
+          },
+          "delivery": {
+            "_label": "Delivery"
+          },
+          "payment": {
+            "_label": "Payment"
+          },
+          "review": {
+            "_label": "Review"
+          }
+        }
+      },
+      "form": {
+        "component": "form",
+        "placement": {
+          "span": 2
+        },
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Full name",
+            "required": true
+          },
+          "street": {
+            "component": "textField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Street and number",
+            "required": true
+          },
+          "postalCode": {
+            "component": "textField",
+            "_label": "Postal code",
+            "required": true
+          },
+          "city": {
+            "component": "textField",
+            "_label": "City",
+            "required": true
+          },
+          "email": {
+            "component": "textField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Email",
+            "inputType": "email"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Continue",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "fields": {
+      "path": "children.form.children",
+      "description": "The fields of the current step"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Checkout",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7ee72b0299f545ebaf1f7cba11be4ed848d446d358d114a2063dbcff873fbb45"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "@part": {
+    "id": "e7cf4852-328a-58e1-9d77-f1fdd7d2bad6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Items wanted, by priority, with their price",
+  "purposes": [
+    "wishlist",
+    "gift ideas",
+    "what to buy next"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Wishlist",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "wishesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add wish"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.wishes",
+        "columns": {
+          "title": {
+            "_title": "Title",
+            "field": "title",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "sortable": true,
+            "align": "end",
+            "format": "number"
+          },
+          "creator": {
+            "_title": "By",
+            "field": "creator",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "priority": {
+            "_title": "Priority",
+            "field": "priority",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#wishesSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Wishlist",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.wishes",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bf652f98008878d1aa9d4fa4928e00c121f8c9f8e2c3da992782ea8642a236ed"
+  }
+}

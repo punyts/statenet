@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "871581bf-01b4-502a-96c9-a84490fa7a23",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One payslip: gross, each deduction and the net pay",
+  "purposes": [
+    "view a payslip",
+    "what was deducted from my pay",
+    "net pay of an employee"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Payslip: Ana Ruiz",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "summary": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "November 2026",
+        "children": {
+          "net": {
+            "component": "stat",
+            "_label": "Net pay",
+            "format": "currency",
+            "currency": "USD",
+            "<-value": "$.data.payslips.psAna.net"
+          },
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.payslips.psAna",
+            "items": {
+              "gross": {
+                "_term": "Gross",
+                "field": "gross",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "deductions": {
+                "_term": "Deductions",
+                "field": "deductions",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "lines": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Lines",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.payslips.psAna.lines",
+            "columns": {
+              "label": {
+                "_title": "Line",
+                "field": "label"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD",
+                "total": "sum"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Payslip: Ana Ruiz",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "payslip": {
+      "type": "path",
+      "default": "$.data.payslips.psAna",
+      "paths": [
+        "children.summary.children.terms.<-record"
+      ],
+      "description": "The payslip"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bda5b46cde785612ae7e1203b4ec65a0c42cd206daeb0c115ce55680a284e001"
+  }
+}

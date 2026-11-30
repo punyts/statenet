@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "03899f2b-2681-5d10-924d-cd4e8d3fd977",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of an invoice: what was billed, how many and for how much",
+  "purposes": [
+    "lines of an invoice",
+    "bill time and products",
+    "tax per line"
+  ],
+  "fields": {
+    "invoice": {
+      "type": "reference",
+      "label": "Invoice",
+      "description": "Empty for a line not yet billed",
+      "model": "business--invoice--invoice"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "source": {
+      "type": "string",
+      "label": "Source",
+      "description": "The order item, time entry or product billed"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1,
+      "label": "Quantity"
+    },
+    "unitPrice": {
+      "type": "number",
+      "default": 0,
+      "label": "Unit price"
+    },
+    "amount": {
+      "type": "number",
+      "default": 0,
+      "label": "Amount"
+    },
+    "tax": {
+      "type": "number",
+      "default": 0,
+      "label": "Tax"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5658a1ecb49da17d079cc90a6e58fb8dd8c5ece8b98e87ada3de47896a6831e1"
+  }
+}

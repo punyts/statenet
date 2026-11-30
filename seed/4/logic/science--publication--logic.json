@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "a3067cbb-bdbe-5dd6-8cf9-280b6d835f78",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "manuscripts": {
+      "model": "science--publication--manuscript"
+    },
+    "submissions": {
+      "model": "science--publication--submission"
+    }
+  },
+  "params": {},
+  "rules": {
+    "publicationFlow": {
+      "when": {
+        "path": "$.data.manuscripts.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['drafting>internalReview', 'internalReview>submitted', 'submitted>underReview', 'underReview>revising', 'revising>submitted', 'internalReview>drafting', 'underReview>accepted', 'underReview>rejected', 'accepted>published', 'rejected>drafting']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "manuscripts.status: not a transition of its machine"
+        }
+      ]
+    },
+    "decidedAfterSubmitted": {
+      "when": {
+        "path": "$.data.submissions.{id}.decidedAt",
+        "if": "$trigger && $.data.submissions.{id}.submittedAt && $trigger < $.data.submissions.{id}.submittedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "submissions: a decision comes after the submission"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c2e018408bac769c064ed2ab1273c6171692b16c7449243e3dddc7a3db8311d7"
+  }
+}

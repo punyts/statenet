@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "f69913a8-8761-5fd0-9204-c716232331bc",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Parties exempt from a tax, with their certificates",
+  "purposes": [
+    "tax exempt customers",
+    "exemption certificates on file",
+    "who does not pay sales tax"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Exemptions",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "taxExemptionListSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add exemption"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.taxExemptions",
+        "columns": {
+          "name": {
+            "_title": "Party",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "certificateNumber": {
+            "_title": "Certificate",
+            "field": "certificateNumber",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "thruDate": {
+            "_title": "Thru",
+            "field": "thruDate",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#taxExemptionListSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Exemptions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.taxExemptions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:074211ab87ec1f7edbf0356fac5b622e3239ff53d8afbb2152b13a9423ca7fae"
+  }
+}

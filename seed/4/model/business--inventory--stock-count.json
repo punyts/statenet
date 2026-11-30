@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "bc239534-e6ba-5628-bd8f-1c11e83fd3f1",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A counted quantity of an item against what the books expect",
+  "purposes": [
+    "stock take",
+    "count sheet",
+    "differences found in a count"
+  ],
+  "fields": {
+    "item": {
+      "type": "reference",
+      "label": "Item",
+      "model": "business--inventory--inventory-item"
+    },
+    "name": {
+      "type": "string",
+      "label": "Item"
+    },
+    "bin": {
+      "type": "string",
+      "label": "Bin"
+    },
+    "countedOn": {
+      "type": "date",
+      "label": "Counted"
+    },
+    "expected": {
+      "type": "integer",
+      "label": "Expected"
+    },
+    "counted": {
+      "type": "integer",
+      "label": "Counted"
+    },
+    "difference": {
+      "type": "integer",
+      "label": "Difference"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:558ca54a6d857f09be4bfeba2fec9eb8817b475b2a0638de92e9361ea52ab866"
+  }
+}

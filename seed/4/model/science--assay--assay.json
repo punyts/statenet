@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "7bdf67e8-83d4-5d9c-a384-8bf86e9fa19b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A run of a protocol on samples with an instrument: who ran it, when, and what came out",
+  "purposes": [
+    "lab runs of a method",
+    "which samples were analysed",
+    "assay results",
+    "run sheets"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "protocol": {
+      "type": "reference",
+      "label": "Protocol",
+      "model": "science--protocol--protocol"
+    },
+    "protocolName": {
+      "type": "string",
+      "label": "Protocol name"
+    },
+    "samples": {
+      "type": "array",
+      "label": "Samples",
+      "description": "Sample keys"
+    },
+    "instrument": {
+      "type": "reference",
+      "label": "Instrument",
+      "model": "science--instrument--instrument"
+    },
+    "instrumentName": {
+      "type": "string",
+      "label": "Instrument name"
+    },
+    "operator": {
+      "type": "string",
+      "label": "Operator"
+    },
+    "startedAt": {
+      "type": "dateTime",
+      "label": "Started"
+    },
+    "endedAt": {
+      "type": "dateTime",
+      "label": "Ended"
+    },
+    "plate": {
+      "type": "string",
+      "label": "Plate"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science--assay--assay-status"
+    },
+    "outputs": {
+      "type": "array",
+      "label": "Outputs",
+      "description": "Observation and dataset keys"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:620f5508691010c494c306a2a7a2a78684043f938fd098b869711b7b1a7d88df"
+  }
+}

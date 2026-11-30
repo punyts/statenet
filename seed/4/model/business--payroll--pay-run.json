@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "d1dd0139-bac9-56d8-b0ab-94f3778c3a73",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A pay run for a period: its pay date, status and totals",
+  "purposes": [
+    "run payroll",
+    "pay employees for a month",
+    "approve a pay run"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "period": {
+      "type": "reference",
+      "label": "Period",
+      "model": "universal--time-period--period"
+    },
+    "payDate": {
+      "type": "date",
+      "label": "Pay date"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "business--payroll--pay-run-status"
+    },
+    "gross": {
+      "type": "number",
+      "default": 0,
+      "label": "Gross"
+    },
+    "net": {
+      "type": "number",
+      "default": 0,
+      "label": "Net"
+    },
+    "payslips": {
+      "type": "integer",
+      "default": 0,
+      "label": "Payslips",
+      "description": "How many payslips the run has, kept by the logic"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal--quantity--currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d0e49cedf80430bc51c3610708ba65b3cb308b972fc19a0cbff2d45816787fd0"
+  }
+}

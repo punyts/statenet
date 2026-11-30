@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "088cbc47-eb34-513e-b122-f8c67ed5bc45",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The coming appointments, day by day, beside the open reminders",
+  "purposes": [
+    "what is next",
+    "agenda and reminders",
+    "my day ahead"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Agenda",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "agenda": {
+        "component": "calendar",
+        "placement": {
+          "span": 2
+        },
+        "view": "agenda",
+        "date": "2026-12-01",
+        "startField": "start",
+        "endField": "end",
+        "titleField": "title",
+        "<-records": "$.data.appointments"
+      },
+      "reminders": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Reminders",
+        "children": {
+          "list": {
+            "component": "table",
+            "<-items": "$.data.reminders",
+            "columns": {
+              "done": {
+                "_title": "Done",
+                "field": "done",
+                "edit": "check",
+                "width": "64px"
+              },
+              "about": {
+                "_title": "Reminder",
+                "field": "about",
+                "minWidth": 140
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Agenda",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "appointments": {
+      "type": "path",
+      "default": "$.data.appointments",
+      "paths": [
+        "children.agenda.<-records"
+      ],
+      "description": "The appointments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:67434572247c0fe48cca2da7be5aa9817a4ba3fdfd9b84e40dae539f5ef8d83f"
+  }
+}

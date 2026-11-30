@@ -1,0 +1,62 @@
+{
+  "@part": {
+    "id": "115b3357-7e40-56bd-b9cd-c3e98acc4211",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "habits": {
+      "model": "personal--habits--habit"
+    },
+    "checkIns": {
+      "model": "personal--habits--check-in"
+    },
+    "habitGoals": {
+      "model": "personal--habits--goal"
+    }
+  },
+  "params": {},
+  "rules": {
+    "total": {
+      "when": {
+        "path": "$.data.habits.{id}.lastDone"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.habits.{id}.total",
+          "value": "{{ count($.data.checkIns, 'habit', '{id}') }}"
+        }
+      ]
+    },
+    "best": {
+      "when": {
+        "path": "$.data.habits.{id}.streak",
+        "if": "$trigger > $.data.habits.{id}.best"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.habits.{id}.best",
+          "value": "{{ $trigger }}"
+        }
+      ]
+    },
+    "goalProgress": {
+      "when": {
+        "path": "$.data.habitGoals.{id}.current"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.habitGoals.{id}.progress",
+          "value": "{{ round($trigger / $.data.habitGoals.{id}.target * 100) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a70654e96cc995152ab819e21c26fd0d729abca34af599c45eee0a3ddfcec6b8"
+  }
+}
