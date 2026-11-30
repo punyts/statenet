@@ -434,6 +434,8 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
         const terms = { offline: message.offline === true, ...(message.grant === undefined ? {} : { grant: message.grant }), subject: session.subject };
         if (Math.abs(now() - message.at) > TAKE_PROOF_MS || typeof message.proof !== 'string' || usedProofs.has(message.proof) || !checkDevice(message.key, takeProofText(message.scope, message.at, terms), message.proof)) return refuse('proof', 'the proof does not check');
         usedProofs.set(message.proof, message.at + TAKE_PROOF_MS);
+        // the owner's system namespaces (its part index) are derived by its node and never handed to a device
+        if ([...scope.namespaces.keys()].some((address) => address.startsWith(`${scope.owner}/system/`))) return refuse('access', "a token never covers the owner's system namespaces");
         const policy = await options.policy?.(scope.owner);
         if (policy?.devices === false) return refuse('policy', `${scope.owner} lets no device take a token`);
         // the device orders every change its patterns match, so the person must write every path they can match

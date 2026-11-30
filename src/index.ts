@@ -20,12 +20,15 @@ export { addressOfNamespace, namespaceOfAddress, startClientServer } from "./mes
 export type { ClientServer, ClientServerOptions } from "./mesh/ClientServer.js";
 export { createAggregate, createAggregateStorage, startAggregateNode } from "./mesh/Aggregate.js";
 export type { Aggregate, AggregateLink, AggregateNode, AggregateNodeOptions, AggregateOptions, AggregateStats, ListedRelay, RelayListing } from "./mesh/Aggregate.js";
-export { createFileEpochStorage, EPOCH_FILE } from "./FileEpochStorage.js";
+export { BATCH_FILE, createFileEpochStorage, DataFolderLockedError, EPOCH_FILE, LOCK_FILE } from "./FileEpochStorage.js";
+export type { FileEpochStorage, FileEpochStorageOptions } from "./FileEpochStorage.js";
+export { createLocalNode, createLocalOwnershipStore, inProcessDevices } from "./mesh/LocalNode.js";
+export type { InProcessDevices, LocalNode, LocalNodeOptions } from "./mesh/LocalNode.js";
 export type { BatchOutcome, LoadOutcome, PersistOutcome, RemoveOutcome } from "./mesh/protocol.js";
 export { createWriteTokens } from "./mesh/WriteTokens.js";
 export type { HeldTokenView, TokenSession, WriteTokenPolicy, WriteTokens, WriteTokensOptions } from "./mesh/WriteTokens.js";
-export { startTokenServer } from "./mesh/TokenServer.js";
-export type { TokenServer, TokenServerOptions } from "./mesh/TokenServer.js";
+export { createTokenSockets, startTokenServer } from "./mesh/TokenServer.js";
+export type { TokenServer, TokenServerOptions, TokenSockets, TokenSocketsOptions } from "./mesh/TokenServer.js";
 export type { AggregateStorageBackend } from "./mesh/Aggregate.js";
 export { startRelayNode } from "./mesh/RelayNode.js";
 export type { RelayNode, RelayNodeOptions } from "./mesh/RelayNode.js";

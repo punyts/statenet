@@ -14,13 +14,7 @@ const CATEGORY = 'statenet.tokens.socket';
 /** The largest message a device sends: a stream of what it ordered */
 const MAX_PAYLOAD = 4 * 1024 * 1024;
 
-export interface TokenServerOptions {
-    /** The node's write tokens: each socket is one device's session */
-    readonly tokens: WriteTokens;
-    /** Who the device's person is, from its request (a session cookie, a token); undefined refuses the socket */
-    readonly subjectOf: (request: IncomingMessage) => string | undefined | Promise<string | undefined>;
-    /** Whether a socket from this `Origin` is let in; without it every origin is */
-    readonly origin?: (origin: string | undefined) => boolean;
+export interface TokenServerOptions extends TokenSocketsOptions {
     readonly host?: string;
     /** 0 for any free port */
     readonly port?: number;
@@ -32,16 +26,28 @@ export interface TokenServer {
     close(): Promise<void>;
 }
 
+export interface TokenSocketsOptions {
+    /** The node's write tokens: each socket is one device's session */
+    readonly tokens: WriteTokens;
+    /** Who the device's person is, from its request (a session cookie, a token); undefined refuses the socket */
+    readonly subjectOf: (request: IncomingMessage) => string | undefined | Promise<string | undefined>;
+    /** Whether a socket from this `Origin` is let in; without it every origin is */
+    readonly origin?: (origin: string | undefined) => boolean;
+}
+
+/** The token sockets of a server that has its own HTTP server: it hands each upgrade on the token path here */
+export interface TokenSockets {
+    upgrade(request: IncomingMessage, socket: Duplex, head: Buffer): void;
+    close(): void;
+}
+
 /**
  * The devices' side of a node's write tokens (docs/design/statenet-write-token.md): a WebSocket per device, whose text
  * frames are the token protocol's messages as JSON, passed to a `WriteTokens` session of the person the request
  * signs in as. The node's messages (grants, forwards, recalls, fences) go back the same way. A socket that closes
  * closes its session, which leaves its tokens held until their leases end
  */
-export async function startTokenServer(options: TokenServerOptions): Promise<TokenServer> {
-    const http = createServer((_request, response) => {
-        response.writeHead(426, { 'Content-Type': 'text/plain' }).end('Upgrade Required');
-    });
+export function createTokenSockets(options: TokenSocketsOptions): TokenSockets {
     const sockets = new WebSocketServer({ noServer: true, maxPayload: MAX_PAYLOAD });
     const refuse = (socket: Duplex, status: number, reason: string): void => {
         socket.end(`HTTP/1.1 ${status} ${reason}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
@@ -64,18 +70,33 @@ export async function startTokenServer(options: TokenServerOptions): Promise<Tok
         ws.on('close', () => session.close());
         ws.on('error', () => ws.terminate());
     };
-    http.on('upgrade', (request: IncomingMessage, socket: Duplex, head: Buffer) => {
-        socket.on('error', () => socket.destroy());
-        void (async () => {
-            if (options.origin !== undefined && !options.origin(request.headers.origin)) return refuse(socket, 403, 'Forbidden');
-            const subject = await options.subjectOf(request);
-            if (subject === undefined) return refuse(socket, 401, 'Unauthorized');
-            sockets.handleUpgrade(request, socket, head, (ws) => open(ws, subject));
-        })().catch((error: unknown) => {
-            report.error('A token socket failed to open: %s', [error instanceof Error ? error.name : typeof error]);
-            if (!socket.destroyed) refuse(socket, 500, 'Internal Server Error');
-        });
+    return {
+        upgrade: (request, socket, head) => {
+            socket.on('error', () => socket.destroy());
+            void (async () => {
+                if (options.origin !== undefined && !options.origin(request.headers.origin)) return refuse(socket, 403, 'Forbidden');
+                const subject = await options.subjectOf(request);
+                if (subject === undefined) return refuse(socket, 401, 'Unauthorized');
+                sockets.handleUpgrade(request, socket, head, (ws) => open(ws, subject));
+            })().catch((error: unknown) => {
+                report.error('A token socket failed to open: %s', [error instanceof Error ? error.name : typeof error]);
+                if (!socket.destroyed) refuse(socket, 500, 'Internal Server Error');
+            });
+        },
+        close: () => {
+            for (const client of sockets.clients) client.terminate();
+            sockets.close();
+        }
+    };
+}
+
+/** The token sockets on an HTTP server of their own, for a node that has no other */
+export async function startTokenServer(options: TokenServerOptions): Promise<TokenServer> {
+    const http = createServer((_request, response) => {
+        response.writeHead(426, { 'Content-Type': 'text/plain' }).end('Upgrade Required');
     });
+    const sockets = createTokenSockets(options);
+    http.on('upgrade', (request: IncomingMessage, socket: Duplex, head: Buffer) => sockets.upgrade(request, socket, head));
     await new Promise<void>((resolve, reject) => {
         http.once('error', reject);
         http.listen(options.port ?? 0, options.host ?? '127.0.0.1', () => {
@@ -90,7 +111,6 @@ export async function startTokenServer(options: TokenServerOptions): Promise<Tok
         url: `ws://${host}:${address.port}`,
         close: () =>
             (closed ??= new Promise<void>((resolve) => {
-                for (const client of sockets.clients) client.terminate();
                 sockets.close();
                 http.close(() => resolve());
             }))

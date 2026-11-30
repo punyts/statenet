@@ -256,6 +256,20 @@ describe('write tokens', () => {
         expect(answers).toEqual([expect.objectContaining({ type: 'token-refused', code: 'proof' })]);
     });
 
+    it("should refuse a take whose scope reaches the owner's system namespaces, even by the owner", async () => {
+        // Arrange
+        const { device } = setup();
+        const owner = await device('alice');
+
+        // Act
+        const refused = await owner.device.take({ scope: [{ address: 'alice/system/parts', pattern: '$' }] }).catch((error: unknown) => error);
+        const prefixed = await owner.device.take({ scope: [{ prefix: 'alice/', pattern: '$', addresses: [NOTES, 'alice/system/parts'] }] }).catch((error: unknown) => error);
+
+        // Assert
+        expect(refused).toMatchObject({ code: 'access' });
+        expect(prefixed).toMatchObject({ code: 'access' });
+    });
+
     it('should save what a device ordered in several namespaces of a prefix as one batch', async () => {
         // Arrange
         const { device, aggregate, storage, node } = setup();

@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **A local node and the file storage's journal and lock** (docs/design/statenet-seed.md, stage 1).
+  `createLocalNode` orders an owner's namespaces in one process with no links; `inProcessDevices` holds write
+  tokens for the process's own devices; the local ownership store lets a node take a record in its own name.
+  `createFileEpochStorage` writes a batch over several namespaces to `batch.json` first and replays it at the next
+  start, and with `lock: true` refuses a folder another live process holds (`statenet.lock`) and takes over the lock
+  of a dead one. Tests: `src/FileEpochStorage.test.ts`, `src/mesh/LocalNode.test.ts`,
+  `src/mesh/writeTokens.test.ts`.
 - **Undo and redo reach the owner's authority.** The client server passes a browser's `undo` and `redo` through the
   authority tunnel, as it does decisions (`src/mesh/ClientServer.ts`). The owner node makes its authorities without a
   history yet, and a browser's change reaches them through `OwnerNode.write`, which keeps none, so an undo through a
