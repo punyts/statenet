@@ -29,7 +29,8 @@ export interface WriteTokensOptions {
     readonly aggregate: Pick<AggregateLink, 'persistBatch'>;
     /** The grant keys and revoked entries; without it only an owner can take a token */
     readonly context?: () => GrantContext;
-    readonly policy?: (owner: string) => WriteTokenPolicy | undefined;
+    /** The owner's policy, read at each take and renewal */
+    readonly policy?: (owner: string) => WriteTokenPolicy | undefined | Promise<WriteTokenPolicy | undefined>;
     /** The lease of a token renewed by heartbeat: 5 minutes */
     readonly onlineMs?: number;
     /** The offline lease: 24 hours by default, capped by the entry and the owner's policy */
@@ -225,8 +226,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
     const checkHeldProof = async (claims: WriteTokenClaims, message: TokenHeldMessage): Promise<boolean> =>
         typeof message.seq === 'number' && checkDevice(claims.device, tokenProofText(message.type, claims.id, message.seq, await tokenBodyDigest({ batches: message.batches, grant: message.grant })), message.proof);
 
-    const leaseOf = (offline: boolean, owner: string, cap: number): number => {
-        const policy = options.policy?.(owner);
+    const leaseOf = (offline: boolean, policy: WriteTokenPolicy | undefined, cap: number): number => {
         const span = offline ? Math.min(offlineMs, policy?.offlineMs ?? Number.POSITIVE_INFINITY) : onlineMs;
         return Math.min(now() + span, cap);
     };
@@ -434,7 +434,8 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
         const terms = { offline: message.offline === true, ...(message.grant === undefined ? {} : { grant: message.grant }), subject: session.subject };
         if (Math.abs(now() - message.at) > TAKE_PROOF_MS || typeof message.proof !== 'string' || usedProofs.has(message.proof) || !checkDevice(message.key, takeProofText(message.scope, message.at, terms), message.proof)) return refuse('proof', 'the proof does not check');
         usedProofs.set(message.proof, message.at + TAKE_PROOF_MS);
-        if (options.policy?.(scope.owner)?.devices === false) return refuse('policy', `${scope.owner} lets no device take a token`);
+        const policy = await options.policy?.(scope.owner);
+        if (policy?.devices === false) return refuse('policy', `${scope.owner} lets no device take a token`);
         // the device orders every change its patterns match, so the person must write every path they can match
         const access: Access = { subject: session.subject, ...(message.grant === undefined ? {} : { grant: message.grant }) };
         const chain = new Set<string>();
@@ -487,7 +488,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
             ...(entries[0] === undefined ? {} : { entry: entries[0] }),
             epoch: bump(scope.owner),
             issued: now(),
-            until: leaseOf(offline, scope.owner, cap),
+            until: leaseOf(offline, policy, cap),
             offline
         };
         const record: Record = {
@@ -591,7 +592,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
             return { type: 'token-fenced', rid: message.rid, id, requested };
         }
         if (message.type === 'token-renew') {
-            const claims: WriteTokenClaims = { ...record.claims, until: leaseOf(record.claims.offline, record.claims.owner, record.cap) };
+            const claims: WriteTokenClaims = { ...record.claims, until: leaseOf(record.claims.offline, await options.policy?.(record.claims.owner), record.cap) };
             record.claims = claims;
             record.token = signToken(claims);
             return { type: 'token-renewed', rid: message.rid, token: record.token };

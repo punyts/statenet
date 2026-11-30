@@ -24,6 +24,8 @@ export { createFileEpochStorage, EPOCH_FILE } from "./FileEpochStorage.js";
 export type { BatchOutcome, LoadOutcome, PersistOutcome, RemoveOutcome } from "./mesh/protocol.js";
 export { createWriteTokens } from "./mesh/WriteTokens.js";
 export type { HeldTokenView, TokenSession, WriteTokenPolicy, WriteTokens, WriteTokensOptions } from "./mesh/WriteTokens.js";
+export { startTokenServer } from "./mesh/TokenServer.js";
+export type { TokenServer, TokenServerOptions } from "./mesh/TokenServer.js";
 export type { AggregateStorageBackend } from "./mesh/Aggregate.js";
 export { startRelayNode } from "./mesh/RelayNode.js";
 export type { RelayNode, RelayNodeOptions } from "./mesh/RelayNode.js";
