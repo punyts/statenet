@@ -128,6 +128,7 @@ export async function startRelayNode(options: RelayNodeOptions): Promise<RelayNo
         certify: (certificate) => upstream.certify(certificate),
         // and keeps nothing: what a node below sends to be saved goes on up, toward an aggregate
         persist: (address, stored, epoch, node) => upstream.persist(address, stored, epoch, node),
+        persistBatch: (saves, node) => upstream.persistBatch(saves, node),
         load: (address, node) => upstream.load(address, node),
         remove: (address, epoch, node) => upstream.remove(address, epoch, node),
         upstream: relay,

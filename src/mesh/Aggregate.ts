@@ -1,11 +1,11 @@
 import { report } from '@punyts/core';
 import { FencedError, isResave, serialOf } from '@punyts/state-sync/authority';
-import type { EpochStorage, StoredNamespace, Upstream } from '@punyts/state-sync/authority';
+import type { BatchSave, EpochStorage, StoredNamespace, Upstream } from '@punyts/state-sync/authority';
 import { verifyNodeCertificate } from './certificates.js';
 import type { KeyPair, NodeCertificateClaims, NodeRole } from './certificates.js';
 import { startMeshServer } from './MeshServer.js';
 import type { MeshServer, MeshServerOptions, OpenedLink } from './MeshServer.js';
-import type { DirectoryView, LoadOutcome, PersistOutcome, RemoveOutcome } from './protocol.js';
+import type { BatchOutcome, DirectoryView, LoadOutcome, PersistOutcome, RemoveOutcome } from './protocol.js';
 import { createRelayTree } from './relayTree.js';
 
 /** The category of an aggregate's reports: addresses, epochs, revisions, counts and durations, never values */
@@ -20,6 +20,11 @@ export type AggregateStorageBackend = EpochStorage & { remove?(address: string, 
  */
 export interface AggregateLink {
     persist(address: string, stored: StoredNamespace, epoch: number, node?: string): Promise<PersistOutcome>;
+    /**
+     * Saves several namespaces of one owner whole, in one transaction, each fenced by its own epoch: a write token's
+     * return (docs/design/statenet-write-token.md)
+     */
+    persistBatch(saves: readonly BatchSave[], node?: string): Promise<BatchOutcome>;
     load(address: string, node?: string): Promise<LoadOutcome>;
     /** Removes a namespace whole, for the node that holds it under `epoch` */
     remove(address: string, epoch: number, node?: string): Promise<RemoveOutcome>;
@@ -157,6 +162,71 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
                 held.work = run(address, held);
             });
         },
+        persistBatch: async (batch, node): Promise<BatchOutcome> => {
+            if (batch.length === 0) return { result: 'saved' };
+            const owners = new Set(batch.map((save) => save.address.split('/')[0]));
+            const addresses = new Set(batch.map((save) => save.address));
+            if (owners.size !== 1 || addresses.size !== batch.length) return { result: 'failed', reason: 'a batch holds each namespace of one owner once' };
+            for (const save of batch) {
+                if (options.mayPersist !== undefined && !(await options.mayPersist(save.address, node, save.epoch))) {
+                    report.warning('Refused a batch of %s from %s: it does not order it', [save.address, node ?? 'a node']);
+                    return { result: 'failed', reason: `${node ?? 'this node'} does not order ${save.address}` };
+                }
+            }
+            const held = batch.map((save) => {
+                let lane = lanes.get(save.address);
+                if (lane === undefined) lanes.set(save.address, (lane = { running: false }));
+                return lane;
+            });
+            // after the batch of each namespace that came before it, and before those after it: the lanes are taken whole
+            while (held.some((lane) => lane.running || lane.next !== undefined)) await Promise.all(held.map((lane) => lane.work));
+            for (const lane of held) lane.running = true;
+            const start = performance.now();
+            try {
+                const fencedBy = batch.findIndex((save, index) => {
+                    const head = (held[index] as Lane).head;
+                    return head !== undefined && save.epoch < head.epoch;
+                });
+                if (fencedBy >= 0) {
+                    const save = batch[fencedBy] as BatchSave;
+                    fenced++;
+                    report(CATEGORY, 'Fenced a batch at %s under epoch %s: it has epoch %s', [save.address, save.epoch, (held[fencedBy] as Lane).head?.epoch]);
+                    return { result: 'fenced', address: save.address, epoch: save.epoch, current: (held[fencedBy] as Lane).head?.epoch ?? 0 };
+                }
+                const writing = batch.filter((save, index) => {
+                    const head = (held[index] as Lane).head;
+                    return !(head !== undefined && save.epoch === head.epoch && isResave(save.stored, head));
+                });
+                folded += batch.length - writing.length;
+                if (writing.length > 1 && storage.saveBatch === undefined) return { result: 'failed', reason: 'this aggregate\'s storage takes no batch of several namespaces' };
+                try {
+                    if (writing.length === 1) await storage.save((writing[0] as BatchSave).address, (writing[0] as BatchSave).stored, (writing[0] as BatchSave).epoch);
+                    else if (writing.length > 1) await storage.saveBatch?.(writing);
+                } catch (error) {
+                    if (error instanceof FencedError) {
+                        const lane = held[batch.findIndex((save) => save.address === error.address)];
+                        if (lane !== undefined) lane.head = { revision: lane.head?.revision ?? 0, serial: lane.head?.serial ?? 0, epoch: Math.max(error.current, lane.head?.epoch ?? 0) };
+                        fenced++;
+                        report(CATEGORY, 'Fenced a batch at %s under epoch %s: the storage has epoch %s', [error.address, error.epoch, error.current]);
+                        return { result: 'fenced', address: error.address, epoch: error.epoch, current: error.current };
+                    }
+                    report.error('Saving a batch of %s namespaces failed: %s', [writing.length, error instanceof Error ? error.name : typeof error]);
+                    return { result: 'failed', reason: error instanceof Error ? error.message : String(error) };
+                }
+                for (const save of writing) {
+                    const lane = held[batch.indexOf(save)] as Lane;
+                    lane.head = { revision: save.stored.revision, serial: serialOf(save.stored), epoch: save.epoch };
+                }
+                saves += writing.length > 0 ? 1 : 0;
+                report(CATEGORY, 'Saved a batch of %s namespaces of %s in %s ms, %s written', [batch.length, [...owners][0], Math.round((performance.now() - start) * 10) / 10, writing.length]);
+                return { result: 'saved' };
+            } finally {
+                for (const [index, lane] of held.entries()) {
+                    lane.running = false;
+                    if (lane.next !== undefined) lane.work = run((batch[index] as BatchSave).address, lane);
+                }
+            }
+        },
         remove: async (address, epoch, node) => {
             if (options.mayPersist !== undefined && !(await options.mayPersist(address, node, epoch))) return { result: 'failed', reason: `${node ?? 'this node'} does not order ${address}` };
             if (storage.remove === undefined) return { result: 'failed', reason: 'this aggregate\'s storage removes nothing' };
@@ -196,7 +266,7 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
  * fences throws `FencedError`, so the node stops ordering the namespace. `node` is the node's own id, for an
  * aggregate that checks who orders what
  */
-export function createAggregateStorage(link: AggregateLink, node?: string): EpochStorage & { remove(address: string, epoch?: number): Promise<void> } {
+export function createAggregateStorage(link: AggregateLink, node?: string): EpochStorage & { remove(address: string, epoch?: number): Promise<void>; saveBatch(saves: readonly BatchSave[]): Promise<void> } {
     return {
         remove: async (address, epoch = 0) => {
             const outcome = await link.remove(address, epoch, node);
@@ -207,6 +277,11 @@ export function createAggregateStorage(link: AggregateLink, node?: string): Epoc
             const outcome = await link.load(address, node);
             if (!outcome.ok) throw new Error(`Loading ${address} from the aggregate failed: ${outcome.reason}`);
             return outcome.stored;
+        },
+        saveBatch: async (batch) => {
+            const outcome = await link.persistBatch(batch, node);
+            if (outcome.result === 'fenced') throw new FencedError(outcome.address, outcome.epoch, outcome.current);
+            if (outcome.result === 'failed') throw new Error(`Saving a batch at the aggregate failed: ${outcome.reason}`);
         },
         save: async (address, stored, epoch) => {
             const outcome = await link.persist(address, stored, epoch, node);
@@ -355,6 +430,7 @@ export async function startAggregateNode(options: AggregateNodeOptions): Promise
         write: async () => ({ result: 'rejected', reason: 'an aggregate orders nothing: write to the node that owns the namespace' }),
         directory: options.directory ?? (() => EMPTY),
         persist: (address, stored, epoch, node) => aggregate.persist(address, stored, epoch, node),
+        persistBatch: (batch, node) => aggregate.persistBatch(batch, node),
         load: (address, node) => aggregate.load(address, node),
         remove: (address, epoch, node) => aggregate.remove(address, epoch, node),
         ...(options.host === undefined ? {} : { host: options.host }),

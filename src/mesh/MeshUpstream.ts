@@ -1,6 +1,6 @@
 import { report } from '@punyts/core';
 import type { Change } from '@punyts/state-sync';
-import type { Access, AuthorityConnection, AuthoritySession, Handoff, RelayListener, RelaySubscription, StoredNamespace, Upstream, WriteOutcome } from '@punyts/state-sync/authority';
+import type { Access, AuthorityConnection, BatchSave, AuthoritySession, Handoff, RelayListener, RelaySubscription, StoredNamespace, Upstream, WriteOutcome } from '@punyts/state-sync/authority';
 import WebSocket from 'ws';
 import { checkProof, mayLink, newNonce, proveNode, verifyNodeCertificate } from './certificates.js';
 import { newShare, sealOf, transcript } from './sealing.js';
@@ -11,7 +11,7 @@ import type { NodeCertificateClaims } from './certificates.js';
 import type { KeyPair, NodeRole } from './certificates.js';
 import { decodeLinkMessage, encodeLinkMessage, MAX_LINK_MESSAGE_BYTES, MESH_PROTOCOL, parseLinkMessage } from './protocol.js';
 import { createRelayTree } from './relayTree.js';
-import type { DirectoryView, LinkMessage, LoadOutcome, MeshMessage, PersistOutcome, RemoveOutcome } from './protocol.js';
+import type { BatchOutcome, DirectoryView, LinkMessage, LoadOutcome, MeshMessage, PersistOutcome, RemoveOutcome } from './protocol.js';
 
 /** The category of the link up's reports: node ids, parent URLs and counts, never values */
 const CATEGORY = 'statenet.mesh';
@@ -102,6 +102,8 @@ export interface MeshUpstream extends Upstream {
      * not yet answered when the link drops is sent again on the next one; the aggregate writes nothing twice
      */
     persist(address: string, stored: StoredNamespace, epoch: number, node?: string): Promise<PersistOutcome>;
+    /** Sends several namespaces of one owner up to be saved in one transaction (a write token's batch); sent again on the next link like a save */
+    persistBatch(saves: readonly BatchSave[], node?: string): Promise<BatchOutcome>;
     /** Loads a namespace from the aggregate; asked again on the next link when this one drops */
     load(address: string, node?: string): Promise<LoadOutcome>;
     /** Has the aggregate remove a namespace whole, under the epoch this node holds it under; asked again on the next link */
@@ -181,6 +183,8 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
     /** Saves and loads not yet answered: kept across links, like writes */
     const persists = new Map<number, { address: string; stored: StoredNamespace; epoch: number; node?: string; done: (outcome: PersistOutcome) => void }>();
     const loads = new Map<number, { address: string; node?: string; done: (outcome: LoadOutcome) => void }>();
+    const batches = new Map<number, { saves: BatchSave[]; node?: string; done: (outcome: BatchOutcome) => void }>();
+    const batchMessage = (pid: number, batch: { saves: BatchSave[]; node?: string }): MeshMessage => ({ type: 'persist-batch', pid, saves: batch.saves, ...(batch.node === undefined ? {} : { node: batch.node }) });
     const persistMessage = (pid: number, save: { address: string; stored: StoredNamespace; epoch: number; node?: string }): MeshMessage => ({ type: 'persist', pid, address: save.address, epoch: save.epoch, stored: save.stored, ...(save.node === undefined ? {} : { node: save.node }) });
     const removals = new Map<number, { address: string; epoch: number; node?: string; done: (outcome: RemoveOutcome) => void }>();
     const removeMessage = (lid: number, removal: { address: string; epoch: number; node?: string }): MeshMessage => ({ type: 'remove', lid, address: removal.address, epoch: removal.epoch, ...(removal.node === undefined ? {} : { node: removal.node }) });
@@ -277,6 +281,7 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
         for (const [wid, write] of writes) queue(writeMessage(wid, write));
         for (const tid of tunnels.keys()) openTunnel(tid);
         for (const [pid, save] of persists) queue(persistMessage(pid, save));
+        for (const [pid, batch] of batches) queue(batchMessage(pid, batch));
         for (const [lid, load] of loads) queue(loadMessage(lid, load));
         for (const [lid, removal] of removals) queue(removeMessage(lid, removal));
         for (const relay of below.walk()) queue({ type: 'relay-linked', certificate: relay.value, via: relay.parent });
@@ -333,6 +338,12 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
                 const write = writes.get(message.wid);
                 writes.delete(message.wid);
                 write?.done(message.outcome);
+                return;
+            }
+            case 'persisted-batch': {
+                const done = batches.get(message.pid)?.done;
+                batches.delete(message.pid);
+                done?.(message.outcome);
                 return;
             }
             case 'persisted': {
@@ -604,6 +615,14 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
                 persists.set(pid, save);
                 queue(persistMessage(pid, save));
             }),
+        persistBatch: (saves, node) =>
+            new Promise((done) => {
+                if (closed) return done({ result: 'failed', reason: 'the link is closed' });
+                const pid = nextCid++;
+                const batch = { saves: [...saves], ...(node === undefined ? {} : { node }), done };
+                batches.set(pid, batch);
+                queue(batchMessage(pid, batch));
+            }),
         remove: (address, epoch, node) =>
             new Promise((done) => {
                 if (closed) return done({ result: 'failed', reason: 'the link is closed' });
@@ -633,6 +652,8 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
             certifies.clear();
             for (const save of persists.values()) save.done({ result: 'failed', reason: 'the link is closed' });
             persists.clear();
+            for (const batch of batches.values()) batch.done({ result: 'failed', reason: 'the link is closed' });
+            batches.clear();
             for (const load of loads.values()) load.done({ ok: false, reason: 'the link is closed' });
             loads.clear();
             for (const removal of removals.values()) removal.done({ result: 'failed', reason: 'the link is closed' });

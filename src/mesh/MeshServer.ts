@@ -3,7 +3,7 @@ import { createServer as createHttpServer } from 'node:http';
 import type { Server as HttpServer } from 'node:http';
 import { createServer as createHttpsServer } from 'node:https';
 import type { AddressInfo } from 'node:net';
-import type { Access, Handoff, StoredNamespace, Upstream } from '@punyts/state-sync/authority';
+import type { Access, BatchSave, Handoff, StoredNamespace, Upstream } from '@punyts/state-sync/authority';
 import { WebSocketServer } from 'ws';
 import type { WebSocket } from 'ws';
 import { checkProof, mayLink, newNonce, proveNode, verifyNodeCertificate } from './certificates.js';
@@ -11,7 +11,7 @@ import type { KeyPair, NodeCertificateClaims, NodeRole } from './certificates.js
 import { createLinkClient } from './linkClient.js';
 import type { LinkClient } from './linkClient.js';
 import { decodeLinkMessage, encodeLinkMessage, MAX_LINK_MESSAGE_BYTES, MESH_PROTOCOL, parseLinkMessage } from './protocol.js';
-import type { DirectoryView, LinkMessage, LoadOutcome, MeshMessage, PersistOutcome, RemoveOutcome } from './protocol.js';
+import type { BatchOutcome, DirectoryView, LinkMessage, LoadOutcome, MeshMessage, PersistOutcome, RemoveOutcome } from './protocol.js';
 import { newShare, sealOf, transcript } from './sealing.js';
 import type { LinkSeal } from './sealing.js';
 import { createServing } from './serving.js';
@@ -43,6 +43,8 @@ export interface MeshServerOptions {
      * is the node that orders it. Without them this node keeps nothing for others
      */
     readonly persist?: (address: string, stored: StoredNamespace, epoch: number, node: string) => Promise<PersistOutcome>;
+    /** Saves several namespaces of one owner in one transaction, each fenced by its epoch (a write token's batch) */
+    readonly persistBatch?: (saves: readonly BatchSave[], node: string) => Promise<BatchOutcome>;
     readonly load?: (address: string, node: string) => Promise<LoadOutcome>;
     /** Removes a namespace a node below asks to have removed: an aggregate's own, or a relay's link up to one */
     readonly remove?: (address: string, epoch: number, node: string) => Promise<RemoveOutcome>;

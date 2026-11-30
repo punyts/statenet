@@ -1,7 +1,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { FencedError, isResave, serialOf } from "@punyts/state-sync/authority";
-import type { EpochStorage } from "@punyts/state-sync/authority";
+import type { BatchSave, EpochStorage } from "@punyts/state-sync/authority";
 import { createFileNamespaceStorage, NAMESPACE_FILE } from "./FileNamespaceStorage.js";
 import type { FileNamespaceStorageOptions } from "./FileNamespaceStorage.js";
 
@@ -13,7 +13,8 @@ export const EPOCH_FILE = "epoch.json";
  * "Locally"): each namespace as `createFileNamespaceStorage` keeps it, in a folder named by its address with dots for
  * slashes, and beside it the newest epoch it was saved under with the revision and serial that landed. A save under an
  * older epoch is refused with `FencedError`; one that landed already under its own epoch (`isResave`) writes nothing.
- * The saves of one address run one at a time
+ * The saves of one address run one at a time. A batch (`saveBatch`) waits for the queue of each of its addresses,
+ * checks every fence, and only then writes each namespace: it is not atomic across a crash
  */
 interface Head {
     epoch: number;
@@ -21,7 +22,7 @@ interface Head {
     serial: number;
 }
 
-export const createFileEpochStorage = (options: FileNamespaceStorageOptions): EpochStorage & { remove(address: string, epoch?: number): Promise<void> } => {
+export const createFileEpochStorage = (options: FileNamespaceStorageOptions): EpochStorage & { remove(address: string, epoch?: number): Promise<void>; saveBatch(saves: readonly BatchSave[]): Promise<void> } => {
     const files = createFileNamespaceStorage(options);
     const queues = new Map<string, Promise<void>>();
     const nameOf = (address: string): string => address.split("/").join(".");
@@ -41,7 +42,27 @@ export const createFileEpochStorage = (options: FileNamespaceStorageOptions): Ep
         await writeFile(epochFile(address), JSON.stringify(head), "utf8");
     };
 
+    const write = async (save: BatchSave, head: Head): Promise<void> => {
+        // a save sent again (after the aggregate restarted, or over another relay) is what landed
+        if (save.epoch === head.epoch && head.serial > 0 && isResave(save.stored, head)) return;
+        await files.save(nameOf(save.address), save.stored);
+        await writeHead(save.address, { epoch: save.epoch, revision: save.stored.revision, serial: serialOf(save.stored) });
+    };
+
     return {
+        saveBatch: (saves) => {
+            const before = saves.map((save) => queues.get(save.address) ?? Promise.resolve());
+            const turn = Promise.all(before).then(async () => {
+                const heads = await Promise.all(saves.map((save) => headOf(save.address)));
+                for (const [index, save] of saves.entries()) {
+                    const head = heads[index] as Head;
+                    if (save.epoch < head.epoch) throw new FencedError(save.address, save.epoch, head.epoch);
+                }
+                for (const [index, save] of saves.entries()) await write(save, heads[index] as Head);
+            });
+            for (const save of saves) queues.set(save.address, turn.catch(() => undefined));
+            return turn;
+        },
         load: (address) => files.load(nameOf(address)),
         // the namespace's file goes, after the saves that came before; its epoch stays, so an older owner stays refused,
         // and what landed is forgotten, so the next save writes
@@ -59,10 +80,7 @@ export const createFileEpochStorage = (options: FileNamespaceStorageOptions): Ep
             const turn = (queues.get(address) ?? Promise.resolve()).then(async () => {
                 const head = await headOf(address);
                 if (epoch < head.epoch) throw new FencedError(address, epoch, head.epoch);
-                // a save sent again (after the aggregate restarted, or over another relay) is what landed
-                if (epoch === head.epoch && head.serial > 0 && isResave(stored, head)) return;
-                await files.save(nameOf(address), stored);
-                await writeHead(address, { epoch, revision: stored.revision, serial: serialOf(stored) });
+                await write({ address, stored, epoch }, head);
             });
             queues.set(address, turn.catch(() => undefined));
             return turn;

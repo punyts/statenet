@@ -1,6 +1,6 @@
 import { decodeCbor, DEFAULT_SYNC_LIMITS, encodeCbor } from '@punyts/state-sync';
 import type { CborValue, Change } from '@punyts/state-sync';
-import type { Access, GrantKey, RelayBatch, RelayWelcome, StoredNamespace, WriteOutcome } from '@punyts/state-sync/authority';
+import type { Access, BatchSave, GrantKey, RelayBatch, RelayWelcome, StoredNamespace, WriteOutcome } from '@punyts/state-sync/authority';
 import type { NodeRole } from './certificates.js';
 
 /** The version of the mesh protocol, named in `link-hello` */
@@ -22,6 +22,12 @@ export interface DirectoryView {
 
 /** An aggregate's answer to a save: it landed (up to `revision`), a newer epoch holds the namespace, or it failed */
 export type PersistOutcome = { result: 'saved'; revision: number } | { result: 'fenced'; epoch: number; current: number } | { result: 'failed'; reason: string };
+
+/**
+ * An aggregate's answer to a batch over several namespaces of one owner, saved whole in one transaction: every one
+ * landed, or the first one under an older epoch fenced the batch and nothing was written, or it failed
+ */
+export type BatchOutcome = { result: 'saved' } | { result: 'fenced'; address: string; epoch: number; current: number } | { result: 'failed'; reason: string };
 
 /** An aggregate's answer to a removal: the namespace is gone, a newer epoch holds it, or it failed */
 export type RemoveOutcome = { result: 'removed' } | { result: 'fenced'; epoch: number; current: number } | { result: 'failed'; reason: string };
@@ -68,6 +74,9 @@ export type MeshMessage =
      */
     | { type: 'persist'; pid: number; address: string; epoch: number; stored: StoredNamespace; node?: string }
     | { type: 'persisted'; pid: number; outcome: PersistOutcome }
+    /** Several namespaces of one owner saved whole (a write token returned, docs/design/statenet-write-token.md) */
+    | { type: 'persist-batch'; pid: number; saves: BatchSave[]; node?: string }
+    | { type: 'persisted-batch'; pid: number; outcome: BatchOutcome }
     | { type: 'load'; lid: number; address: string; node?: string }
     | { type: 'loaded'; lid: number; outcome: LoadOutcome }
     /** A node has its namespace removed whole (a reset, a deleted app), under the epoch it holds it under */

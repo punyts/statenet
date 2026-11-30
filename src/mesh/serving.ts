@@ -1,9 +1,9 @@
 import { isReported, report } from '@punyts/core';
 import type { Change, RevisedChange } from '@punyts/state-sync';
-import type { Access, Authority, AuthorityConnection, AuthoritySession, Handoff, RelayBatch, RelaySubscription, StoredNamespace, Upstream, WriteOutcome } from '@punyts/state-sync/authority';
+import type { Access, Authority, AuthorityConnection, AuthoritySession, BatchSave, Handoff, RelayBatch, RelaySubscription, StoredNamespace, Upstream, WriteOutcome } from '@punyts/state-sync/authority';
 import { verifyNodeCertificate } from './certificates.js';
 import type { NodeCertificateClaims } from './certificates.js';
-import type { LoadOutcome, MeshMessage, PersistOutcome, RemoveOutcome } from './protocol.js';
+import type { BatchOutcome, LoadOutcome, MeshMessage, PersistOutcome, RemoveOutcome } from './protocol.js';
 
 /** The category of a link's serving: node ids, addresses, prefixes and counts, never values */
 const CATEGORY = 'statenet.mesh.serving';
@@ -54,6 +54,7 @@ export interface ServingOptions {
      * is the node that orders it. Without them this node keeps nothing for others
      */
     readonly persist?: (address: string, stored: StoredNamespace, epoch: number, node: string) => Promise<PersistOutcome>;
+    readonly persistBatch?: (saves: readonly BatchSave[], node: string) => Promise<BatchOutcome>;
     readonly load?: (address: string, node: string) => Promise<LoadOutcome>;
     readonly remove?: (address: string, epoch: number, node: string) => Promise<RemoveOutcome>;
     /**
@@ -279,6 +280,14 @@ export function createServing(options: ServingOptions, peer: NodeCertificateClai
                 const target = routed(message.to);
                 const ok = target === undefined ? false : target !== null ? await target.take(message.address) : ((await options.take?.(message.address).catch(() => false)) ?? false);
                 push({ type: 'taken', cid: message.cid, ok });
+                return;
+            }
+            case 'persist-batch': {
+                const node = peer.role === 'relay' && typeof message.node === 'string' ? message.node : peer.nodeId;
+                const failed = (reason: string): BatchOutcome => ({ result: 'failed', reason });
+                const outcome = options.persistBatch === undefined || !Array.isArray(message.saves) ? failed(`${options.nodeId} keeps nothing for other nodes`) : await options.persistBatch(message.saves, node).catch((error: unknown) => failed(error instanceof Error ? error.message : String(error)));
+                if (isReported(CATEGORY)) report(CATEGORY, 'Node %s saved a batch of %s namespaces for %s: %s', [options.nodeId, message.saves.length, node, outcome.result]);
+                push({ type: 'persisted-batch', pid: message.pid, outcome });
                 return;
             }
             case 'persist': {
