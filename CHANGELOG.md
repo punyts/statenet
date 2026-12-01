@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Seed 1, the system seed.** `seed/1/` holds Magnetic's `magnetic` theme and its sign-in and link pages
+  (`magnetic-signin`, `magnetic-link`) with their models, written by stateui-mcp's `npm run system:build`. Tests:
+  stateui-mcp's `test/systemSeed.test.ts`.
 - **A stream store's removal and puts hold under contention.** `StreamPut` answers `storedAt`; `remove(owner, hash,
   storedAtMost?)` removes only when the stream was not stored again after `storedAtMost`; `cleanUp(owner, before)` removes
   the bytes of puts cut short; the optional `exclusive(owner, work)` runs one collection at a time across servers
