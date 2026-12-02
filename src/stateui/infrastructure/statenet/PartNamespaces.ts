@@ -31,10 +31,10 @@ export const INDEX_DERIVED = 'the part index is derived by the owner node; nothi
 const STALE_INDEX = 'the part index changed since it was read';
 
 /** The category of the index's reports: an entry derived again, a derive retried or given up, the index rebuilt */
-const INDEX_CATEGORY = 'stateui-mcp.index';
+const INDEX_CATEGORY = 'statenet.index';
 
 /** The category of the released bodies' reports: releases not kept */
-const RELEASE_CATEGORY = 'stateui-mcp.releases';
+const RELEASE_CATEGORY = 'statenet.releases';
 
 /** How long a failed derive waits before each next try */
 const RETRY_MS = [50, 250, 1_000, 4_000];

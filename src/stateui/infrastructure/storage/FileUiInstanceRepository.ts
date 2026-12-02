@@ -33,7 +33,7 @@ function datasetProblem(value: unknown): string | undefined {
 }
 
 /** The category of the instance store's reports: an instance written or reset, a person dataset written */
-const STORAGE_CATEGORY = 'stateui-mcp.storage';
+const STORAGE_CATEGORY = 'statenet.storage';
 
 /**
  * One person's instances as files (`PartFolders.instanceFile`, `personDataFile`); the owner's own (the person is the

@@ -1,0 +1,361 @@
+import { VERSION_KEY, applyDefaults, applyLensToRecords, composeRecords, createSearchIndex, localPartName, planRelease, resolveModel } from '@punyts/stateui-app/core';
+import type { JsonObject as LibraryJsonObject, ModelPart, ReferencePart, ReleasePlan, SearchEntry, VersionChange } from '@punyts/stateui-app/core';
+import { isJsonObject } from '../../domain/JsonValue.js';
+import { libraryAddressOf } from '../LibraryReleases.js';
+import { nearestNames } from '../../domain/nearestNames.js';
+import { partNameProblem } from '../../domain/UiPart.js';
+import { partReferences } from '../../domain/partReferences.js';
+import { releasedBodyOf } from '../../domain/releasedBody.js';
+import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
+import type { LibraryReleases } from '../LibraryReleases.js';
+import type { PartKind } from '../../domain/partName.js';
+import type { ReleasedBody } from '../ports/ReleasedBodies.js';
+import type { UiBuildError } from '../../domain/UiBuildError.js';
+import type { UiPartBodies } from '../../domain/UiPart.js';
+import type { UiPartRepository } from '../ports/UiPartRepository.js';
+import type { UseCaseReport } from '../ports/UseCaseReport.js';
+import type { WritePart, WritePartResult } from './WritePart.js';
+
+/** The kinds `ui_parts_search` reads: the owner's first three by default, the library's all six */
+export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components'] as const;
+
+/** The kinds an owner's own search reads by default */
+const OWN_KINDS: readonly LibraryKind[] = ['models', 'references', 'lenses'];
+
+export type LibraryKind = (typeof LIBRARY_KINDS)[number];
+
+type NotFound = { readonly kind: 'not-found'; readonly what: string; readonly nearest: readonly string[] };
+
+async function notFound(parts: UiPartRepository, kind: PartKind, name: string, what: string): Promise<NotFound> {
+    return { kind: 'not-found', what, nearest: nearestNames(name, (await parts.list(kind)).map((summary) => summary.name)) };
+}
+
+/** Every reference set of the owner by name, which code and unit checks and conversions look up */
+async function allReferences(parts: UiPartRepository): Promise<Record<string, ReferencePart>> {
+    const sets: Record<string, ReferencePart> = {};
+    for (const summary of await parts.list('references')) {
+        const part = await parts.findByName('references', summary.name);
+        if (part !== undefined) sets[summary.name] = part.body;
+    }
+    return sets;
+}
+
+export interface WriteLibraryPartInput {
+    readonly kind: 'references' | 'lenses';
+    readonly name: string;
+    readonly body: JsonObject;
+    /** Absent: the first write, which creates the part */
+    readonly expectedRevision?: number;
+}
+
+export type WriteLibraryPartResult = WritePartResult | { readonly kind: 'invalid-name'; readonly reason: string };
+
+/**
+ * Writes a reference set or a lens whole. The library's reader checks it (`readReference`, `readLens`) through
+ * `WritePart`, which keeps the stored `@version` for a body without one, so a release is not lost by an edit
+ */
+export class WriteLibraryPart {
+    constructor(
+        private readonly parts: UiPartRepository,
+        private readonly writePart: WritePart,
+        private readonly log: UseCaseReport
+    ) {}
+
+    async execute(input: WriteLibraryPartInput): Promise<WriteLibraryPartResult> {
+        const problem = partNameProblem(input.name);
+        if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
+        const body: JsonObject = input.body;
+        const result = await this.writePart.execute({
+            kind: input.kind,
+            name: input.name,
+            body: body as unknown as UiPartBodies[typeof input.kind],
+            ...(input.expectedRevision !== undefined && { expectedRevision: input.expectedRevision })
+        });
+        this.log.info('Library part write', { kind: input.kind, outcome: result.kind });
+        return result;
+    }
+}
+
+export interface ApplyLensInput {
+    readonly lens: string;
+    /** The dataset whose records the lens maps; or `records` */
+    readonly dataset?: string;
+    readonly records?: Readonly<Record<string, JsonObject>>;
+}
+
+export type ApplyLensResult =
+    | { readonly kind: 'applied'; readonly records: Readonly<Record<string, JsonObject>>; readonly errors: readonly UiBuildError[] }
+    | NotFound
+    | { readonly kind: 'invalid'; readonly reason: string };
+
+/** Maps records through a lens, read only: nothing is written. A record a step fails on is left out with its error */
+export class ApplyLens {
+    constructor(
+        private readonly parts: UiPartRepository,
+        private readonly log: UseCaseReport
+    ) {}
+
+    async execute(input: ApplyLensInput): Promise<ApplyLensResult> {
+        const lens = await this.parts.findByName('lenses', input.lens);
+        if (lens === undefined) return notFound(this.parts, 'lenses', input.lens, 'lens');
+        let records: Readonly<Record<string, JsonObject>>;
+        if (input.dataset !== undefined) {
+            const dataset = await this.parts.findByName('data', input.dataset);
+            if (dataset === undefined) return notFound(this.parts, 'data', input.dataset, 'dataset');
+            records = dataset.body.records as unknown as Record<string, JsonObject>;
+        } else if (input.records !== undefined) records = input.records;
+        else return { kind: 'invalid', reason: 'Pass a dataset or records' };
+        const applied = applyLensToRecords(lens.body, records as unknown as Record<string, LibraryJsonObject>, { references: await allReferences(this.parts) });
+        this.log.info('Lens applied', { recordCount: Object.keys(records).length, errorCount: applied.errors.length });
+        return { kind: 'applied', records: applied.records as unknown as Record<string, JsonObject>, errors: applied.errors };
+    }
+}
+
+export interface ReleasePartInput {
+    readonly kind: PartKind;
+    readonly name: string;
+    /** False: plan only; true: write the part with its new `@version` */
+    readonly publish: boolean;
+    /** A derived part's base, `<reference>@<exact version>` */
+    readonly base?: string;
+    /** The owner a derived version names */
+    readonly owner?: string;
+    /** With publish: the revision the caller read */
+    readonly expectedRevision?: number;
+}
+
+export type ReleasePartResult =
+    | {
+          readonly kind: 'planned' | 'released';
+          readonly version: string;
+          readonly hash: string;
+          /** Absent for a first release */
+          readonly bump?: string;
+          readonly first?: true;
+          readonly unchanged: boolean;
+          readonly changes: readonly VersionChange[];
+          readonly previous?: { readonly version: string; readonly hash: string };
+          readonly revision: number;
+      }
+    | NotFound
+    | { readonly kind: 'invalid'; readonly reason: string; readonly argument: 'base' | 'owner' }
+    | { readonly kind: 'conflict'; readonly currentRevision: number }
+    | { readonly kind: 'invalid-part'; readonly errors: readonly UiBuildError[] }
+    | { readonly kind: 'missing-targets'; readonly missing: readonly { readonly kind: PartKind; readonly name: string }[] };
+
+/** The kinds whose parts a release must find: what a released part names has to exist where it is read */
+const RELEASE_TARGET_KINDS: readonly PartKind[] = ['models', 'references', 'data'];
+
+/**
+ * Plans or publishes a release of a part of any kind (`planRelease`): its content hash, the version it gets and the
+ * changes since the last release, by what each does to data written against it. Publishing writes the part with the new
+ * `@version` through `WritePart`; an unchanged part is not written, and a part that names a model, reference set or
+ * dataset the owner lacks is not released (writing it only warns). The next release diffs against the body kept at the
+ * last release, by the part's id and version (`released`, docs/design/statenet-library.md, "Released bodies"); a
+ * release whose body was never kept and has changed since makes the next release a major one
+ */
+export class ReleasePart {
+    constructor(
+        private readonly parts: UiPartRepository,
+        private readonly writePart: WritePart,
+        private readonly log: UseCaseReport
+    ) {}
+
+    async execute(input: ReleasePartInput): Promise<ReleasePartResult> {
+        const part = await this.parts.findByName(input.kind, input.name);
+        if (part === undefined) return notFound(this.parts, input.kind, input.name, input.kind);
+        if (input.expectedRevision !== undefined && part.revision !== input.expectedRevision) return { kind: 'conflict', currentRevision: part.revision };
+        let plan: ReleasePlan;
+        try {
+            const last = (part.body as unknown as JsonObject)[VERSION_KEY];
+            const version = isJsonObject(last) && typeof last['version'] === 'string' ? last['version'] : undefined;
+            // the body kept at the last release; a part released before bodies were kept is its own when unchanged
+            const kept = version === undefined ? undefined : await this.parts.released(input.kind, part.id, version);
+            const unchanged = version !== undefined && releasedBodyOf(input.kind, part.id, part.name, part.body as unknown as JsonObject) !== undefined;
+            const released = kept ?? (unchanged ? part.body : undefined);
+            plan = planRelease(input.kind, part.body as unknown as LibraryJsonObject, {
+                revision: part.revision,
+                ...(released !== undefined && { released: released as unknown as LibraryJsonObject }),
+                ...(input.base !== undefined && { base: input.base }),
+                ...(input.owner !== undefined && { owner: input.owner })
+            });
+        } catch (error) {
+            const reason = error instanceof RangeError ? error.message : 'The release could not be planned';
+            return { kind: 'invalid', reason, argument: reason.includes('owner') ? 'owner' : 'base' };
+        }
+        const outcome = {
+            version: plan.version,
+            hash: plan.hash,
+            ...(plan.bump !== undefined && { bump: plan.bump }),
+            ...(plan.first === true && { first: true as const }),
+            unchanged: plan.unchanged,
+            changes: plan.changes,
+            ...(plan.previous !== undefined && { previous: plan.previous })
+        };
+        if (!input.publish || plan.unchanged) {
+            this.log.info('Release planned', { kind: input.kind, bump: plan.bump, changeCount: plan.changes.length });
+            return { kind: 'planned', ...outcome, revision: part.revision };
+        }
+        const missing: { kind: PartKind; name: string }[] = [];
+        for (const ref of partReferences(input.kind, part.body)) {
+            if (RELEASE_TARGET_KINDS.includes(ref.kind as PartKind) && (await this.parts.findByName(ref.kind as PartKind, ref.name)) === undefined) missing.push({ kind: ref.kind as PartKind, name: ref.name });
+        }
+        if (missing.length > 0) {
+            this.log.info('Release refused', { kind: input.kind, missingCount: missing.length });
+            return { kind: 'missing-targets', missing };
+        }
+        const body = { ...(part.body as unknown as JsonObject), [VERSION_KEY]: plan.next as unknown as JsonValue };
+        const written = await this.writePart.execute({ kind: input.kind, name: input.name, body: body as unknown as UiPartBodies[PartKind], expectedRevision: part.revision, release: true });
+        this.log.info('Release published', { kind: input.kind, bump: plan.bump, outcome: written.kind });
+        switch (written.kind) {
+            case 'written':
+                return { kind: 'released', ...outcome, revision: written.revision };
+            case 'conflict':
+                return written;
+            case 'invalid':
+                return { kind: 'invalid-part', errors: written.errors };
+            default:
+                return notFound(this.parts, input.kind, input.name, input.kind);
+        }
+    }
+}
+
+export interface PartHit {
+    readonly kind: LibraryKind;
+    readonly name: string;
+    readonly summary?: string;
+    readonly score: number;
+    readonly matched: readonly string[];
+    /** A library hit: what `ui_version` takes it from, its address (or name) at its newest version */
+    readonly from?: string;
+    readonly version?: string;
+}
+
+function strings(value: unknown): string[] {
+    return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
+/** The search texts of one part: its purposes, name, summary, and field names, codes and labels */
+function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry {
+    const properties: string[] = [];
+    const words = (holder: unknown): void => {
+        if (!isJsonObject(holder as JsonValue)) return;
+        for (const [key, value] of Object.entries(holder as JsonObject)) {
+            properties.push(key);
+            if (isJsonObject(value) && typeof value['label'] === 'string') properties.push(value['label']);
+        }
+    };
+    words(body['fields']);
+    words(body['values']);
+    for (const subtype of Object.entries(isJsonObject(body['subtypes']) ? body['subtypes'] : {})) {
+        properties.push(subtype[0]);
+        if (isJsonObject(subtype[1])) words(subtype[1]['fields']);
+    }
+    for (const key of ['from', 'to', 'roleOf', 'extends']) if (typeof body[key] === 'string') properties.push(body[key] as string);
+    return {
+        id: `${kind}/${name}`,
+        fields: { purposes: strings(body['purposes']), name: [name], summary: typeof body['summary'] === 'string' ? [body['summary']] : [], properties }
+    };
+}
+
+/**
+ * Searches the owner's models, reference sets and lenses by need in plain words (BM25 over purposes, names, summaries
+ * and fields); with `library`, the newest releases of the library's parts instead. Undefined when there is no library
+ * to search
+ */
+export class SearchParts {
+    constructor(
+        private readonly parts: UiPartRepository,
+        private readonly library?: LibraryReleases
+    ) {}
+
+    async execute(input: { readonly need: string; readonly kinds?: readonly LibraryKind[]; readonly limit?: number; readonly library?: boolean }): Promise<readonly PartHit[] | undefined> {
+        if (input.library === true) return this.searchLibrary(input);
+        const entries: SearchEntry[] = [];
+        const summaries = new Map<string, string | undefined>();
+        for (const kind of input.kinds ?? OWN_KINDS) {
+            for (const summary of await this.parts.list(kind)) {
+                const part = await this.parts.findByName(kind, summary.name);
+                if (part === undefined) continue;
+                const body = part.body as unknown as JsonObject;
+                entries.push(entryOf(kind, summary.name, body));
+                summaries.set(`${kind}/${summary.name}`, typeof body['summary'] === 'string' ? body['summary'] : undefined);
+            }
+        }
+        return createSearchIndex(entries)
+            .search(input.need, input.limit ?? 10)
+            .map((hit) => {
+                const [kind, name] = hit.id.split('/') as [LibraryKind, string];
+                const summary = summaries.get(hit.id);
+                return { kind, name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched };
+            });
+    }
+
+    private async searchLibrary(input: { readonly need: string; readonly kinds?: readonly LibraryKind[]; readonly limit?: number }): Promise<readonly PartHit[] | undefined> {
+        if (this.library === undefined) return undefined;
+        const releases = new Map<string, ReleasedBody>();
+        for (const release of await this.library.latest(input.kinds ?? LIBRARY_KINDS)) releases.set(`${release.kind}/${release.name}`, release);
+        const entries = [...releases.values()].map((release) => entryOf(release.kind as LibraryKind, release.name, release.body));
+        return createSearchIndex(entries)
+            .search(input.need, input.limit ?? 10)
+            .flatMap((hit) => {
+                const release = releases.get(hit.id);
+                if (release === undefined) return [];
+                const summary = typeof release.body['summary'] === 'string' ? release.body['summary'] : undefined;
+                const from = `${libraryAddressOf(release.kind, release.name) ?? release.name}@${release.version}`;
+                return [{ kind: release.kind as LibraryKind, name: release.name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched, from, version: release.version }];
+            });
+    }
+}
+
+export type ReadComposedResult =
+    | { readonly kind: 'composed'; readonly records: Readonly<Record<string, JsonObject>>; readonly errors: readonly UiBuildError[] }
+    | NotFound
+    | { readonly kind: 'invalid'; readonly reason: string };
+
+/**
+ * The records of a composed model, computed on read from the datasets of its sources (`composeRecords`); nothing is
+ * stored. Each source record has its model's defaults (an extension's resolved over its base) before it is composed
+ */
+export class ReadComposed {
+    constructor(
+        private readonly parts: UiPartRepository,
+        private readonly log: UseCaseReport
+    ) {}
+
+    async execute(input: { readonly model: string }): Promise<ReadComposedResult> {
+        const part = await this.parts.findByName('models', input.model);
+        if (part === undefined) return notFound(this.parts, 'models', input.model, 'model');
+        const model: ModelPart = part.body;
+        if (model.composes === undefined) return { kind: 'invalid', reason: `"${input.model}" composes nothing; read its datasets with ui_data_query` };
+        const records: Record<string, Record<string, LibraryJsonObject>> = {};
+        for (const [name, source] of Object.entries(model.composes)) {
+            const dataset = await this.parts.findByName('data', source.dataset);
+            if (dataset === undefined) return notFound(this.parts, 'data', source.dataset, 'dataset');
+            const raw = dataset.body.records as unknown as Record<string, LibraryJsonObject>;
+            const sourceModel = await this.model(source.model);
+            records[name] = sourceModel === undefined ? raw : Object.fromEntries(Object.entries(raw).map(([key, record]) => [key, applyDefaults(sourceModel, record)]));
+        }
+        const composed = composeRecords(model, records);
+        this.log.info('Composed read', { recordCount: Object.keys(composed.records).length, errorCount: composed.errors.length });
+        return { kind: 'composed', records: composed.records as unknown as Record<string, JsonObject>, errors: composed.errors };
+    }
+
+    /** A source's model with its bases applied, or undefined when it is another owner's or not found */
+    private async model(target: string): Promise<ModelPart | undefined> {
+        const found: Record<string, ModelPart> = {};
+        const load = async (reference: string | undefined): Promise<void> => {
+            const name = localPartName(reference);
+            if (name === undefined || Object.hasOwn(found, name)) return;
+            const part = await this.parts.findByName('models', name);
+            if (part === undefined) return;
+            found[name] = part.body;
+            await load(part.body.extends);
+        };
+        await load(target);
+        const name = localPartName(target);
+        const own = name === undefined ? undefined : found[name];
+        return own === undefined ? undefined : resolveModel(own, (reference) => found[localPartName(reference) ?? '']).model;
+    }
+}
+

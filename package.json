@@ -29,6 +29,11 @@
             "types": "./dist/stateui/index.d.ts",
             "default": "./dist/stateui/index.js"
         },
+        "./stateui/testing": {
+            "types": "./dist/stateui/testing/index.d.ts",
+            "default": "./dist/stateui/testing/index.js"
+        },
+        "./stateui/view": "./dist/stateui/browser/statenetView.js",
         "./package.json": "./package.json"
     },
     "bin": {
@@ -46,8 +51,8 @@
         "node": ">=22"
     },
     "scripts": {
-        "build": "tsc -p tsconfig.build.json",
-        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.browser.json --noEmit && node scripts/build-host.mjs",
+        "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.browser.json --noEmit",
         "test": "vitest run",
         "start": "node dist/cli.js"
     },
@@ -62,18 +67,23 @@
     "dependencies": {
         "@aws-sdk/client-sesv2": "^3.1169.0",
         "@punyts/core": "^1.0.0",
+        "@punyts/state": "^1.2.0",
         "@punyts/state-sync": "^0.8.0",
         "@punyts/stateui-app": "^0.1.0",
         "@xmldom/xmldom": "^0.8.15",
+        "busboy": "^1.6.0",
         "jose": "^6.2.17",
         "openid-client": "^6.8.9",
         "ws": "^8.21.1",
         "xml-crypto": "^6.4.0"
     },
+    "optionalDependencies": {
+        "@punyts/stateui-3d": "^0.1.0"
+    },
     "devDependencies": {
-        "@punyts/state": "^1.2.0",
         "@types/node": "^26.1.1",
         "@types/ws": "^8.18.1",
+        "esbuild": "^0.28.1",
         "typescript": "^5.9.3",
         "vitest": "^4.1.10"
     }

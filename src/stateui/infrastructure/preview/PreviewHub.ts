@@ -63,7 +63,7 @@ interface AppChannel {
 }
 
 /** The category of the hub's reports: a view attached, detached, and a revision it rendered */
-const PREVIEW_CATEGORY = 'stateui-mcp.preview';
+const PREVIEW_CATEGORY = 'statenet.preview';
 
 /**
  * The in-memory side of the live views: who has an app open, what they rendered, the `emit` events they raised and

@@ -1,0 +1,78 @@
+import type { AccountStore, AgentTokenStore, DeviceLinkStore, SessionStore } from './accounts.js';
+import type { AdminListStore, AdminStore } from './admin.js';
+import type { BudgetStore, ChatStore } from './agent.js';
+import type { AppMoveStore, DatasetSettingStore, WorkspaceAppStore } from './apps.js';
+import type { BetaStore } from './beta.js';
+import type { CreditStore } from './billing.js';
+import type { ConnectionStore } from './connections.js';
+import type { EdgeDirectory } from './directory.js';
+import type { FeedbackStore } from './feedback.js';
+import type { OwnerKeyStore } from './keys.js';
+import type { OrgDomainStore, OrgLifecycleStore, OrgPolicyStore, OrgSamlStore, OrgScimStore, OrgSsoStore, OrgStore, SamlSignInStore, ScimDirectoryStore, SignInRuleStore } from './orgs.js';
+import type { EditorViewStore, PublishedPageStore } from './pages.js';
+import type { PermissionStore } from './permissions.js';
+import type { PreferenceStore } from './preferences.js';
+import type { GrantStore, ShareAnswerStore } from './sharing.js';
+import type { PendingRequestStore, StateHeadStore } from './state.js';
+import type { StampStore } from './storage.js';
+
+export * from './accounts.js';
+export * from './admin.js';
+export * from './agent.js';
+export * from './apps.js';
+export * from './beta.js';
+export * from './billing.js';
+export * from './connections.js';
+export * from './directory.js';
+export * from './feedback.js';
+export * from './keys.js';
+export * from './orgs.js';
+export * from './pages.js';
+export * from './permissions.js';
+export * from './preferences.js';
+export * from './sharing.js';
+export * from './state.js';
+export * from './storage.js';
+
+/**
+ * Every store the browser edge keeps, by what it holds. statenet-pg (and stateui-pg, for the stores over StateUI's
+ * workspace tables) implements them over Postgres; a server builds the ones it uses
+ */
+export interface EdgeStores {
+    readonly accounts: AccountStore;
+    readonly sessions: SessionStore;
+    readonly deviceLinks: DeviceLinkStore;
+    readonly agentTokens: AgentTokenStore;
+    readonly admins: AdminListStore;
+    readonly admin: AdminStore;
+    readonly feedback: FeedbackStore;
+    readonly beta: BetaStore;
+    readonly credits: CreditStore;
+    readonly budgets: BudgetStore;
+    readonly chats: ChatStore;
+    readonly keys: OwnerKeyStore;
+    readonly stamps: StampStore;
+    readonly grants: GrantStore;
+    readonly shareAnswers: ShareAnswerStore;
+    readonly preferences: PreferenceStore;
+    readonly connections: ConnectionStore;
+    readonly orgs: OrgStore;
+    readonly domains: OrgDomainStore;
+    readonly policies: OrgPolicyStore;
+    readonly sso: OrgSsoStore;
+    readonly saml: OrgSamlStore;
+    readonly samlSignIn: SamlSignInStore;
+    readonly scim: OrgScimStore;
+    readonly scimDirectory: ScimDirectoryStore;
+    readonly signInRules: SignInRuleStore;
+    readonly lifecycle: OrgLifecycleStore;
+    readonly permissions: PermissionStore;
+    readonly directory: EdgeDirectory;
+    readonly apps: WorkspaceAppStore;
+    readonly datasetSettings: DatasetSettingStore;
+    readonly appMoves: AppMoveStore;
+    readonly heads: StateHeadStore;
+    readonly pendingRequests: PendingRequestStore;
+    readonly pages: PublishedPageStore;
+    readonly editorViews: EditorViewStore;
+}

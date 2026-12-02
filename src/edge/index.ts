@@ -16,3 +16,4 @@ export * from './mail/Mailer.js';
 export * from './scim/filter.js';
 export * from './scim/patch.js';
 export * from './scim/schemas.js';
+export * from './stores/index.js';

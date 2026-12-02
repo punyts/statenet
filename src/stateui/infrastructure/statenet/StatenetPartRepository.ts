@@ -38,7 +38,7 @@ import type { PartNamespaces } from './PartNamespaces.js';
 import { STALE_PART } from './PartNamespaces.js';
 
 /** The category of the part store's reports: a part read, created, written, deleted or renamed, by kind, id and revision */
-const STORAGE_CATEGORY = 'stateui-mcp.storage';
+const STORAGE_CATEGORY = 'statenet.storage';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
