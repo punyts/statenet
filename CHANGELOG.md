@@ -1,6 +1,14 @@
 # Changelog
 
 ## Unreleased
+- **Write tokens name who acted on what a device ordered** (docs/design/statenet-write-token.md, Decisions 2026-12-01).
+  The node sets each streamed change's `actor`: the writer of a change it forwarded to the device, else the token's
+  holder (its agent, or its subject); an actor the device sent is replaced. `WriteTokens.session(send, subject,
+  agent?)` takes the agent acting for the person, kept on the token's claims (`agent`) and in `held()`; a held
+  message from a session of another agent is refused as `proof`. `createTokenSockets` takes `agentOf(request)`, and
+  `inProcessDevices` and `LocalNode.device(subject, agent?)` make one device per subject and agent. Writes through
+  `OwnerNode.write` and client sessions get their actor from the access they carry (state-sync). Tests:
+  `src/mesh/writeTokens.test.ts` ("actor").
 - **Seeds 1 and 2 mark their deriving rules `onLoad`.** Rules run on change now (stateui-app); the 56 rules of the
   system pages and the demo apps that derived at start carry `"onLoad": true`. Seed 4's library models carry `fits`
   and are released at 1.0.1. Tests: stateui-mcp's seed tests.

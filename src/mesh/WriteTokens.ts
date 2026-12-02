@@ -1,8 +1,8 @@
 import { createPrivateKey, createPublicKey, randomUUID, sign, verify } from 'node:crypto';
 import { report } from '@punyts/core';
 import { heldPatterns, holdsWhole, readWriteToken, scopeOf, scopesOverlap, takeProofText, tokenBodyDigest, tokenPatternPath, tokenProofText } from '@punyts/state-sync';
-import type { AckMessage, Change, HeldNamespace, JsonValue, RevisedChange, TokenBatch, TokenDeviceMessage, TokenDurable, TokenHeldMessage, TokenNodeMessage, TokenRefusalCode, TokenScope, TokenTakeMessage, WriteTokenClaims } from '@punyts/state-sync';
-import { checkAccess } from '@punyts/state-sync/authority';
+import type { AckMessage, ActedChange, Change, HeldNamespace, JsonValue, RevisedChange, TokenBatch, TokenDeviceMessage, TokenDurable, TokenHeldMessage, TokenNodeMessage, TokenRefusalCode, TokenScope, TokenTakeMessage, WriteTokenClaims } from '@punyts/state-sync';
+import { actorOf, checkAccess } from '@punyts/state-sync/authority';
 import type { Access, Authority, AuthorityHold, BatchSave, GrantContext, HeldSave, OwnerNode } from '@punyts/state-sync/authority';
 import type { AggregateLink } from './Aggregate.js';
 import type { KeyPair } from './certificates.js';
@@ -65,6 +65,8 @@ export interface HeldTokenView {
     readonly owner: string;
     readonly scope: TokenScope;
     readonly subject: string;
+    /** The agent that took it for the subject, by id */
+    readonly agent?: string;
     readonly entry?: string;
     readonly until: number;
     readonly offline: boolean;
@@ -76,8 +78,12 @@ export interface HeldTokenView {
 }
 
 export interface WriteTokens {
-    /** A device's session; `subject` is who the host authenticated it as */
-    session(send: (message: TokenNodeMessage) => void, subject: string): TokenSession;
+    /**
+     * A device's session; `subject` is who the host authenticated it as, and `agent` the agent acting for them, by id,
+     * when the device is an agent's. The changes it orders under its tokens name the agent, or else the subject, as
+     * their actor
+     */
+    session(send: (message: TokenNodeMessage) => void, subject: string, agent?: string): TokenSession;
     /** Recalls a token: a connected device gives it back, an away one is fenced. Resolves when it is no longer held */
     recall(id: string): Promise<void>;
     /** A permission entry was revoked: every token resting on it is recalled */
@@ -99,6 +105,7 @@ interface Forwarded {
 interface Session {
     readonly send: (message: TokenNodeMessage) => void;
     readonly subject: string;
+    readonly agent?: string;
     open: boolean;
 }
 
@@ -143,10 +150,16 @@ const decode = (text: string): Buffer => Buffer.from(text, 'base64url');
 
 const errorName = (error: unknown): string => (error instanceof Error ? error.name : typeof error);
 
-/** A device's change without its revision or sequence */
+/** A device's change without its revision or sequence, and without an actor it may have set */
 const plainOf = (change: RevisedChange): Change => {
-    const { revision: _revision, ephemeral: _ephemeral, ...plain } = change;
+    const { revision: _revision, ephemeral: _ephemeral, actor: _actor, ...plain } = change;
     return plain as Change;
+};
+
+/** A change as by `actor`: whatever actor the device gave it is replaced */
+const actedAs = <T extends ActedChange>(change: T, actor: string | undefined): T => {
+    const { actor: _given, ...plain } = change;
+    return (actor === undefined ? plain : { ...plain, actor }) as T;
 };
 
 const isChange = (value: unknown): value is RevisedChange => {
@@ -288,6 +301,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
         owner: record.claims.owner,
         scope: record.claims.scope,
         subject: record.claims.subject,
+        ...(record.claims.agent === undefined ? {} : { agent: record.claims.agent }),
         ...(record.claims.entry === undefined ? {} : { entry: record.claims.entry }),
         until: record.claims.until,
         offline: record.claims.offline,
@@ -350,7 +364,9 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
             }
             const refused = part === undefined ? authority.check(changes, gated) : authority.checkFold(hold, changes.map(plainOf), gated);
             if (refused !== undefined) return { ok: false, reason: refused };
-            fresh.set(batch.address, { authority, hold, changes, gated });
+            // the node names who acted: the writer of a change it forwarded, else the token's holder; never the device's say
+            const acted = changes.map((change) => actedAs(change, actorOf(record.forwarded.get(change.id)?.from.access ?? record.access)));
+            fresh.set(batch.address, { authority, hold, changes: acted, gated });
         }
         for (const [address, { authority, hold, changes, gated }] of fresh) {
             if (changes.length === 0) continue;
@@ -358,7 +374,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
             try {
                 if (part === undefined) authority.accept(changes, gated);
                 else {
-                    const revisions = authority.fold(hold, changes.map(plainOf), gated);
+                    const revisions = authority.fold(hold, changes.map((change) => actedAs(plainOf(change), change.actor)), gated);
                     changes.forEach((change, index) => part.pending.push({ seq: change.revision, revision: revisions[index] as number }));
                     part.folded = (changes[changes.length - 1] as RevisedChange).revision;
                 }
@@ -439,7 +455,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
         const policy = await options.policy?.(scope.owner);
         if (policy?.devices === false) return refuse('policy', `${scope.owner} lets no device take a token`);
         // the device orders every change its patterns match, so the person must write every path they can match
-        const access: Access = { subject: session.subject, ...(message.grant === undefined ? {} : { grant: message.grant }) };
+        const access: Access = { subject: session.subject, ...(message.grant === undefined ? {} : { grant: message.grant }), ...(session.agent === undefined ? {} : { agent: session.agent }) };
         const chain = new Set<string>();
         let cap = Number.POSITIVE_INFINITY;
         for (const [address, patterns] of scope.namespaces) {
@@ -487,6 +503,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
             scope: message.scope,
             device: message.key,
             subject: session.subject,
+            ...(session.agent === undefined ? {} : { agent: session.agent }),
             ...(entries[0] === undefined ? {} : { entry: entries[0] }),
             epoch: bump(scope.owner),
             issued: now(),
@@ -566,10 +583,10 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
      * answered a fenced return that was lost. Only its holder may return it, with the proof of the device's key
      */
     const unknownReturn = async (session: Session, claims: WriteTokenClaims, message: TokenHeldMessage): Promise<TokenNodeMessage> => {
-        if (claims.subject !== session.subject || !(await checkHeldProof(claims, message))) {
+        if (claims.subject !== session.subject || claims.agent !== session.agent || !(await checkHeldProof(claims, message))) {
             return { type: 'token-refused', rid: message.rid, code: 'proof', reason: 'the proof does not check' };
         }
-        const access: Access = { subject: claims.subject, ...(typeof message.grant === 'string' ? { grant: message.grant } : {}) };
+        const access: Access = { subject: claims.subject, ...(typeof message.grant === 'string' ? { grant: message.grant } : {}), ...(claims.agent === undefined ? {} : { agent: claims.agent }) };
         const requested = await asRequests(claims, access, message.batches, async (address) => {
             const placed = await options.node.place(address).catch(() => undefined);
             return placed?.here === true ? options.node.authorityOf(address) : undefined;
@@ -666,8 +683,8 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
     };
 
     return {
-        session: (send, subject) => {
-            const session: Session = { send, subject, open: true };
+        session: (send, subject, agent) => {
+            const session: Session = { send, subject, ...(agent === undefined ? {} : { agent }), open: true };
             return {
                 receive: async (message) => {
                     if (!session.open || typeof message !== 'object' || message === null) return;
@@ -689,7 +706,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
                             return;
                         }
                         const seq = message.seq;
-                        if (claims.subject !== session.subject || typeof seq !== 'number' || seq <= record.floor || record.seen.has(seq) || !(await checkHeldProof(record.claims, message))) {
+                        if (claims.subject !== session.subject || claims.agent !== session.agent || typeof seq !== 'number' || seq <= record.floor || record.seen.has(seq) || !(await checkHeldProof(record.claims, message))) {
                             send({ type: 'token-refused', rid, code: 'proof', reason: 'the proof does not check' });
                             return;
                         }

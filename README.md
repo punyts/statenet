@@ -130,6 +130,13 @@ stream is at most 100 MiB and an owner's at most 1 GiB.
 - **Logging.** Through the `@punyts/core` reporter (categories `statenet` and `state-sync`): namespaces, revisions and
   errors, never change values.
 
+### Who acted
+Every change the node orders names its `actor`, a person or agent id (never a name), kept in the log, the aggregate's
+saves and the database: the access a write or session carries (`Access.agent` when an agent acts for the person, else
+`subject`), and for a write token's changes the writer of a change the node forwarded, else the token's holder. A host
+passes the agent with `agentOf` on the token sockets and `device(subject, agent)` for its own steps. A client or device
+never sets it.
+
 ## With an app server
 An app server connects as a client without an `Origin` and keeps its own authority with the server logic.
 `@punyts/stateui-mcp` does this: it serves no HTTP and writes every app's live state here, and its view pages (static

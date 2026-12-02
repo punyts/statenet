@@ -72,10 +72,10 @@ const setup = (options: Partial<WriteTokensOptions> = {}) => {
 };
 
 /** A device that speaks the token protocol by hand: every answer is kept */
-const byHand = async (tokens: WriteTokens, subject: string) => {
+const byHand = async (tokens: WriteTokens, subject: string, agent?: string) => {
     const key: DeviceKey = await createDeviceKey();
     const answers: TokenNodeMessage[] = [];
-    const session = tokens.session((message) => answers.push(message), subject);
+    const session = tokens.session((message) => answers.push(message), subject, agent);
     let rid = 0;
     let seq = 0;
     const last = () => answers[answers.length - 1] as TokenNodeMessage;
@@ -542,5 +542,57 @@ describe('the aggregate\'s batch', () => {
         expect(saved).toEqual({ result: 'saved' });
         expect((await storage.load('alice/a'))?.state).toEqual({ v: 1 });
         expect((await storage.load('alice/b'))?.revision).toBe(2);
+    });
+
+    describe('actor', () => {
+        it('should log what a device ordered as by the token holder, whatever actor the device sent', async () => {
+            // Arrange
+            const { tokens, node, storage } = setup();
+            const hand = await byHand(tokens, 'alice');
+            const token = tokenOf((await hand.take(WHOLE)).answer);
+
+            // Act
+            const answer = await hand.held('token-stream', token, [{ address: NOTES, changes: [{ id: 'c1', path: '$.data.notes.n1', op: 'set', value: 'One', base: 0, revision: 1, actor: 'forged' }] }]);
+
+            // Assert
+            expect(answer).toMatchObject({ type: 'token-accepted' });
+            expect((await node.authorityOf(NOTES))?.changesSince(0)).toEqual([expect.objectContaining({ id: 'c1', actor: 'alice' })]);
+            expect((await storage.load(NOTES))?.log).toEqual([expect.objectContaining({ id: 'c1', actor: 'alice' })]);
+        });
+
+        it('should log a change the node forwarded to the device as by its writer, not the holder', async () => {
+            // Arrange
+            const { tokens, node } = setup();
+            const hand = await byHand(tokens, 'alice');
+            const token = tokenOf((await hand.take(WHOLE)).answer);
+            const written = node.write(NOTES, change('$.data.notes.n2', 'From the web'), 'n1', { subject: 'alice', agent: 'agent-3' });
+            await until(() => hand.answers.some((message) => message.type === 'token-forward'));
+            const forwarded = hand.answers.find((message): message is Extract<TokenNodeMessage, { type: 'token-forward' }> => message.type === 'token-forward')!.change;
+
+            // Act
+            await hand.held('token-stream', token, [{ address: NOTES, changes: [
+                { id: 'c1', path: '$.data.notes.n1', op: 'set', value: 'Mine', base: 0, revision: 1 },
+                { ...forwarded, base: 1, revision: 2, actor: 'alice' }
+            ] }]);
+
+            // Assert
+            expect(await written).toMatchObject({ result: 'applied', revision: 2 });
+            expect((await node.authorityOf(NOTES))?.changesSince(0)?.map((logged) => logged.actor)).toEqual(['alice', 'agent-3']);
+        });
+
+        it('should name the agent of an agent token on its claims and on what it ordered, in part too', async () => {
+            // Arrange
+            const { tokens, node } = setup();
+            await node.write(NOTES, change('$.data.notes.n0', 'Before'), 'n1', { subject: 'alice' });
+            const hand = await byHand(tokens, 'alice', 'agent-3');
+            const token = tokenOf((await hand.take([{ address: NOTES, pattern: '$.data.notes.n1' }])).answer);
+
+            // Act
+            await hand.held('token-stream', token, [{ address: NOTES, changes: [{ id: 'c1', path: '$.data.notes.n1', op: 'set', value: 'Drafted', base: 0, revision: 1, actor: 'alice' }] }]);
+
+            // Assert
+            expect(tokens.held()).toEqual([expect.objectContaining({ subject: 'alice', agent: 'agent-3' })]);
+            expect((await node.authorityOf(NOTES))?.changesSince(0)?.map((logged) => logged.actor)).toEqual(['alice', 'agent-3']);
+        });
     });
 });

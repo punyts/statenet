@@ -55,10 +55,10 @@ export interface LocalNodeOptions {
     readonly policy?: (owner: string) => WriteTokenPolicy | undefined | Promise<WriteTokenPolicy | undefined>;
 }
 
-/** Token devices of a node's own steps, connected to its write tokens in the same process: one per subject */
+/** Token devices of a node's own steps, connected to its write tokens in the same process: one per subject and agent */
 export interface InProcessDevices {
-    /** The device of `subject`, made at its first use */
-    device(subject: string): Promise<TokenDevice>;
+    /** The device of `subject` (and of `agent` acting for it, the actor of its changes), made at its first use */
+    device(subject: string, agent?: string): Promise<TokenDevice>;
     close(): void;
 }
 
@@ -66,16 +66,17 @@ export interface InProcessDevices {
 export function inProcessDevices(tokens: WriteTokens): InProcessDevices {
     const devices = new Map<string, Promise<TokenDevice>>();
     return {
-        device: (subject) => {
-            let found = devices.get(subject);
+        device: (subject, agent) => {
+            const key = agent === undefined ? subject : `${subject}\n${agent}`;
+            let found = devices.get(key);
             if (found === undefined) {
-                found = createDeviceKey().then((key) => {
-                    const device = createTokenDevice({ key, subject });
-                    const session = tokens.session((message) => queueMicrotask(() => device.receive(message)), subject);
+                found = createDeviceKey().then((deviceKey) => {
+                    const device = createTokenDevice({ key: deviceKey, subject });
+                    const session = tokens.session((message) => queueMicrotask(() => device.receive(message)), subject, agent);
                     device.connect((message) => void session.receive(message));
                     return device;
                 });
-                devices.set(subject, found);
+                devices.set(key, found);
             }
             return found;
         },
@@ -93,8 +94,8 @@ export interface LocalNode {
     readonly keys: KeyPair;
     /** Where the tokens' batches are saved */
     readonly aggregate: Pick<AggregateLink, 'persistBatch'>;
-    /** A token device of `subject` connected to the tokens in this process, made once per subject */
-    device(subject: string): Promise<TokenDevice>;
+    /** A token device of `subject` (and `agent` acting for it) connected to the tokens in this process, made once per pair */
+    device(subject: string, agent?: string): Promise<TokenDevice>;
     stop(): Promise<void>;
 }
 
@@ -130,7 +131,7 @@ export function createLocalNode(options: LocalNodeOptions): LocalNode {
         tokens,
         keys,
         aggregate,
-        device: (subject) => devices.device(subject),
+        device: (subject, agent) => devices.device(subject, agent),
         stop: async () => {
             devices.close();
             tokens.close();

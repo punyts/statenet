@@ -31,6 +31,8 @@ export interface TokenSocketsOptions {
     readonly tokens: WriteTokens;
     /** Who the device's person is, from its request (a session cookie, a token); undefined refuses the socket */
     readonly subjectOf: (request: IncomingMessage) => string | undefined | Promise<string | undefined>;
+    /** The agent acting for the person, by id, when the request is an agent's: the actor of the changes it orders */
+    readonly agentOf?: (request: IncomingMessage) => string | undefined | Promise<string | undefined>;
     /** Whether a socket from this `Origin` is let in; without it every origin is */
     readonly origin?: (origin: string | undefined) => boolean;
 }
@@ -52,10 +54,14 @@ export function createTokenSockets(options: TokenSocketsOptions): TokenSockets {
     const refuse = (socket: Duplex, status: number, reason: string): void => {
         socket.end(`HTTP/1.1 ${status} ${reason}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
     };
-    const open = (ws: WebSocket, subject: string): void => {
-        const session = options.tokens.session((message) => {
-            if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(message));
-        }, subject);
+    const open = (ws: WebSocket, subject: string, agent: string | undefined): void => {
+        const session = options.tokens.session(
+            (message) => {
+                if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(message));
+            },
+            subject,
+            agent
+        );
         ws.on('message', (data, isBinary) => {
             if (isBinary) return;
             let message: TokenDeviceMessage;
@@ -77,7 +83,8 @@ export function createTokenSockets(options: TokenSocketsOptions): TokenSockets {
                 if (options.origin !== undefined && !options.origin(request.headers.origin)) return refuse(socket, 403, 'Forbidden');
                 const subject = await options.subjectOf(request);
                 if (subject === undefined) return refuse(socket, 401, 'Unauthorized');
-                sockets.handleUpgrade(request, socket, head, (ws) => open(ws, subject));
+                const agent = await options.agentOf?.(request);
+                sockets.handleUpgrade(request, socket, head, (ws) => open(ws, subject, agent));
             })().catch((error: unknown) => {
                 report.error('A token socket failed to open: %s', [error instanceof Error ? error.name : typeof error]);
                 if (!socket.destroyed) refuse(socket, 500, 'Internal Server Error');
