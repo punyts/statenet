@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "f6d0d19c-8abf-5b3e-8f3c-241dd064ca7c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A fund of a non-profit or public body: its purpose and whether donors restricted it",
+  "purposes": [
+    "funds of a non-profit",
+    "restricted and unrestricted money"
+  ],
+  "fits": {
+    "form": [
+      "nonProfit",
+      "government"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "restriction": {
+      "type": "code",
+      "default": "unrestricted",
+      "label": "Restriction",
+      "reference": "business.accounting.fundRestriction"
+    },
+    "purpose": {
+      "type": "string",
+      "label": "Purpose"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec9759a30d2908e3ec5ce4d8e0e02cbc190b00c29e9b11766b9e420d80a7ef0e"
+  }
+}

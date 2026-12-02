@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "ef93f066-d2f6-540d-8d31-7751d86f5089",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A contact as a common party: a person with a display name, given and family name",
+  "from": "personal.contacts.contact",
+  "to": "common.party.party",
+  "operations": {
+    "displayName": {
+      "op": "rename",
+      "field": "name",
+      "to": "displayName"
+    },
+    "person": {
+      "op": "add",
+      "field": "subtype",
+      "default": "person"
+    },
+    "given": {
+      "op": "compute",
+      "field": "givenName",
+      "expression": "$.givenName ? $.givenName : $.displayName"
+    },
+    "dropHow": {
+      "op": "remove",
+      "field": "howWeMet"
+    },
+    "dropBirthday": {
+      "op": "remove",
+      "field": "birthday"
+    },
+    "dropPhone": {
+      "op": "remove",
+      "field": "phone"
+    },
+    "dropEmail": {
+      "op": "remove",
+      "field": "email"
+    },
+    "dropGroups": {
+      "op": "remove",
+      "field": "groups"
+    },
+    "dropParty": {
+      "op": "remove",
+      "field": "party"
+    },
+    "dropNext": {
+      "op": "remove",
+      "field": "nextBirthday"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e4c4d8952a91d645663dfb4187510b0ab50e5411e7284696f9ae535fb9c0108e"
+  }
+}

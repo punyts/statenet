@@ -1,0 +1,140 @@
+{
+  "@part": {
+    "id": "ddf5887f-feaa-5c04-9379-6f018987f0c8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Search scientific names, with rank, status and common name",
+  "purposes": [
+    "look up a species name",
+    "find synonyms",
+    "name search"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Names",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "nameSearchSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add name"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.taxonNames",
+        "columns": {
+          "scientificName": {
+            "_title": "Scientific name",
+            "field": "scientificName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "rank": {
+            "_title": "Rank",
+            "field": "rank",
+            "sortable": true,
+            "options": {
+              "kingdom": {
+                "_label": "Kingdom"
+              },
+              "phylum": {
+                "_label": "Phylum"
+              },
+              "class": {
+                "_label": "Class"
+              },
+              "order": {
+                "_label": "Order"
+              },
+              "family": {
+                "_label": "Family"
+              },
+              "genus": {
+                "_label": "Genus"
+              },
+              "species": {
+                "_label": "Species"
+              },
+              "subspecies": {
+                "_label": "Subspecies"
+              }
+            }
+          },
+          "nameStatus": {
+            "_title": "Status",
+            "field": "nameStatus",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "accepted": {
+                "_label": "Accepted"
+              },
+              "synonym": {
+                "_label": "Synonym"
+              },
+              "doubtful": {
+                "_label": "Doubtful"
+              }
+            }
+          },
+          "authorship": {
+            "_title": "Authorship",
+            "field": "authorship",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "vernacular": {
+            "_title": "Common name",
+            "field": "vernacular",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#nameSearchSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Names",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.taxonNames",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:037bc463c81a3587cc0c6c1f45b67ad511ea4b092d508ddbb875d99f61f36f97"
+  }
+}

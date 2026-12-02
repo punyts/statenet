@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "6ff91c65-21a2-5fb6-8886-17b122f51d48",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An instrument placed at a site for a period",
+  "purposes": [
+    "where sensors are deployed",
+    "deployment history",
+    "instruments in the field"
+  ],
+  "fields": {
+    "instrument": {
+      "type": "reference",
+      "required": true,
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    },
+    "site": {
+      "type": "string",
+      "label": "Site"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0cfb181630b28abb887f1a9062494027caa619c6b3f9c4f4d2f33e9575eb320b"
+  }
+}

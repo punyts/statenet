@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "c05ae120-821b-56b4-8e6f-e9c7ca91c825",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Review a flash card: its front, the answer and a grade",
+  "purposes": [
+    "review flash cards",
+    "spaced repetition queue",
+    "practise vocabulary"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Review",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "card": {
+        "component": "card",
+        "placement": {
+          "span": 2
+        },
+        "<-_title": "$.data.flashCards.fc1.front",
+        "_subtitle": "Spanish · 4 due today",
+        "children": {
+          "answer": {
+            "component": "text",
+            "muted": true,
+            "<-_text": "$.data.flashCards.fc1.back"
+          },
+          "grade": {
+            "component": "toolbar",
+            "align": "end",
+            "wrap": true,
+            "children": {
+              "again": {
+                "component": "button",
+                "variant": "soft",
+                "tone": "danger",
+                "_title": "Again"
+              },
+              "hard": {
+                "component": "button",
+                "variant": "soft",
+                "_title": "Hard"
+              },
+              "good": {
+                "component": "button",
+                "variant": "soft",
+                "tone": "success",
+                "_title": "Good"
+              }
+            }
+          }
+        }
+      },
+      "due": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Due",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.flashCards",
+            "columns": {
+              "front": {
+                "_title": "Card",
+                "field": "front",
+                "minWidth": 120
+              },
+              "due": {
+                "_title": "Due",
+                "field": "due"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Review",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e88bddfbd189399351333dae297f27f3e2e72c2409f7f6ce307766c3abff3eaa"
+  }
+}

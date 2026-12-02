@@ -1,0 +1,171 @@
+{
+  "@part": {
+    "id": "3ebb812c-2563-5dfb-84e6-856029b6b5da",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An invoice as it is printed: who it is for, its lines and what is due",
+  "purposes": [
+    "print an invoice",
+    "send an invoice as a PDF",
+    "invoice with lines and totals"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.invoices.inv1042.number",
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "to": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Bill to",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.invoices.inv1042",
+                "items": {
+                  "billToName": {
+                    "_term": "Name",
+                    "field": "billToName"
+                  },
+                  "issuedOn": {
+                    "_term": "Issued on",
+                    "field": "issuedOn"
+                  },
+                  "dueOn": {
+                    "_term": "Due on",
+                    "field": "dueOn"
+                  }
+                }
+              }
+            }
+          },
+          "due": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Amount due",
+            "children": {
+              "total": {
+                "component": "stat",
+                "_label": "Balance",
+                "format": "currency",
+                "currency": "USD",
+                "<-value": "$.data.invoices.inv1042.balance"
+              },
+              "paid": {
+                "component": "descriptionList",
+                "<-record": "$.data.invoices.inv1042",
+                "items": {
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "paid": {
+                    "_term": "Paid",
+                    "field": "paid",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "lines": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Lines",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.invoiceItems",
+            "columns": {
+              "description": {
+                "_title": "Description",
+                "field": "description",
+                "minWidth": 140
+              },
+              "quantity": {
+                "_title": "Quantity",
+                "field": "quantity",
+                "align": "end",
+                "format": "number",
+                "hideBelow": "sm"
+              },
+              "unitPrice": {
+                "_title": "Unit price",
+                "field": "unitPrice",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD",
+                "hideBelow": "sm"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD",
+                "total": "sum"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "ghost",
+            "icon": "printer",
+            "_title": "Print"
+          },
+          "send": {
+            "component": "button",
+            "icon": "send",
+            "_title": "Send"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "invoice": {
+      "type": "path",
+      "default": "$.data.invoices.inv1042",
+      "paths": [
+        "children.head.children.to.children.terms.<-record",
+        "children.head.children.due.children.paid.<-record"
+      ],
+      "description": "The invoice printed"
+    },
+    "lines": {
+      "type": "path",
+      "default": "$.data.invoiceItems",
+      "paths": [
+        "children.lines.children.table.<-items"
+      ],
+      "description": "The lines of the invoice"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3d7a5ceeb2bd5789b6917341f66b408a7add91404ebc2cfc0d549a0b31656ed4"
+  }
+}

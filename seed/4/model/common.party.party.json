@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "01364322-7274-5284-8df9-a06a6c66e3f7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person or an organization that takes part in things: the subject of roles, relationships and contact details",
+  "purposes": [
+    "people and organizations in one directory",
+    "customers, suppliers and staff",
+    "who a record is about",
+    "contacts of an organization"
+  ],
+  "fields": {
+    "displayName": {
+      "type": "string",
+      "label": "Name",
+      "description": "The name shown everywhere, kept by the logic"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Part of",
+      "model": "common.party.party"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "subtypes": {
+    "person": {
+      "summary": "A human being",
+      "fields": {
+        "givenName": {
+          "type": "string",
+          "required": true,
+          "label": "Given name"
+        },
+        "familyName": {
+          "type": "string",
+          "label": "Family name"
+        },
+        "jobTitle": {
+          "type": "string",
+          "label": "Job title"
+        },
+        "birthDate": {
+          "type": "date",
+          "label": "Birth date",
+          "sensitive": true
+        }
+      }
+    },
+    "organization": {
+      "summary": "A company, body, household or group",
+      "fields": {
+        "legalName": {
+          "type": "string",
+          "required": true,
+          "label": "Legal name"
+        },
+        "organizationForm": {
+          "type": "code",
+          "label": "Legal form",
+          "reference": "common.party.organizationForm"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:65aece22f0f8ae17e80d3c6db67824f94d03275c90e9fc7b38a33e317e1aed21"
+  }
+}

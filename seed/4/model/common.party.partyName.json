@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "45814a12-e80e-582b-9f50-aa11eee88043",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A dated name of a party, of one kind",
+  "purposes": [
+    "former and trading names",
+    "name history of a party"
+  ],
+  "fields": {
+    "party": {
+      "type": "reference",
+      "required": true,
+      "label": "Party",
+      "model": "common.party.party"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "nameType": {
+      "type": "code",
+      "default": "legal",
+      "label": "Kind",
+      "reference": "common.party.nameType"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aae4713cc273d65696d23c5342476f8fa72ca9f77bf2c6bbc2bbf83270dd9e51"
+  }
+}

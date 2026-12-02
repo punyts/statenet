@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "102b9430-6e5c-556f-a040-2387d40f6234",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A bill that comes back: payee, amount, how often and when it is due",
+  "purposes": [
+    "bills to pay",
+    "when the rent is due",
+    "repeating bills"
+  ],
+  "fields": {
+    "payee": {
+      "type": "string",
+      "required": true,
+      "label": "Payee"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "recurrence": {
+      "type": "code",
+      "label": "Repeats",
+      "reference": "universal.timePeriod.frequency"
+    },
+    "due": {
+      "type": "date",
+      "required": true,
+      "label": "Due"
+    },
+    "paid": {
+      "type": "boolean",
+      "default": false,
+      "label": "Paid"
+    },
+    "dueSoon": {
+      "type": "boolean",
+      "default": false,
+      "label": "Due soon"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dbae77b30331318a9264242bc44ce7e4f62d3a0afe15356c455098d473beb142"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "1d5d75c4-7767-5d5c-9205-07e55df42e1f",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "items": {
+      "model": "universal.status.trackedItem"
+    }
+  },
+  "params": {},
+  "rules": {
+    "statusFlow": {
+      "when": {
+        "path": "$.data.items.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['todo>doing', 'doing>blocked', 'blocked>doing', 'doing>done', 'done>doing']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "items.status: not a transition of its machine"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:699178d0ef88b2c1ca51bd1e1ef3fef363dfcca4720d045bfed7dd1b9b2fda35"
+  }
+}

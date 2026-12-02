@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "694d6adf-c792-5f2a-b342-858fe867864f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "What a shipment holds of an order line",
+  "purposes": [
+    "pick list",
+    "what is in a parcel"
+  ],
+  "fields": {
+    "shipment": {
+      "type": "reference",
+      "label": "Shipment",
+      "model": "business.shipment.shipment"
+    },
+    "orderItem": {
+      "type": "reference",
+      "label": "Order line",
+      "model": "business.order.orderItem"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1,
+      "label": "Quantity"
+    },
+    "bin": {
+      "type": "string",
+      "label": "Bin"
+    },
+    "picked": {
+      "type": "boolean",
+      "default": false,
+      "label": "Picked"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e34861768d2193e38bbbff139ffdc9f1640b2e6f1a5574b324665c70145c184e"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "e83fb928-1ceb-5ac7-887a-097a12d464d3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A habit to keep: how often, and its current streak",
+  "purposes": [
+    "build a habit",
+    "daily habits",
+    "my streaks"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Habit"
+    },
+    "schedule": {
+      "type": "code",
+      "default": "daily",
+      "label": "How often",
+      "reference": "universal.timePeriod.frequency"
+    },
+    "streak": {
+      "type": "integer",
+      "default": 0,
+      "label": "Streak"
+    },
+    "best": {
+      "type": "integer",
+      "default": 0,
+      "label": "Best streak"
+    },
+    "lastDone": {
+      "type": "date",
+      "label": "Last done"
+    },
+    "total": {
+      "type": "integer",
+      "default": 0,
+      "label": "Times done"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:acc6c88fffef2c5d6106233bc8fd5b5c3c5a32b79b191c23d008f0ae3e95d059"
+  }
+}

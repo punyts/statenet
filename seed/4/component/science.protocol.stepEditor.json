@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "a9f75fea-2cbe-59a1-a469-e56e93eea370",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Edit the steps of a protocol in place, with their durations",
+  "purposes": [
+    "edit protocol steps",
+    "write a method step by step",
+    "change step durations"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Steps",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add step"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.protocolSteps",
+        "columns": {
+          "text": {
+            "_title": "Step",
+            "field": "text",
+            "sortable": true,
+            "minWidth": 220,
+            "edit": "text"
+          },
+          "minutes": {
+            "_title": "Minutes",
+            "field": "minutes",
+            "sortable": true,
+            "edit": "number",
+            "align": "end"
+          },
+          "inputs": {
+            "_title": "Inputs",
+            "field": "inputs",
+            "sortable": true,
+            "hideBelow": "sm",
+            "edit": "text"
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Steps",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.protocolSteps",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9712ba010cea859c3a581aa7ba247534f2e6bb64bdc95b76d73daf1beaca3d18"
+  }
+}

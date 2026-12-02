@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "369f274b-ba80-560b-8d10-51c91fcba355",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "occurrences": {
+      "model": "science.occurrence.occurrence"
+    }
+  },
+  "params": {},
+  "rules": {
+    "latNeedsLng": {
+      "when": {
+        "path": "$.data.occurrences.{id}.lat",
+        "if": "$trigger !== undefined && $trigger !== null && $.data.occurrences.{id}.lng === undefined"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "occurrences: coordinates are a latitude and a longitude"
+        }
+      ]
+    },
+    "notInFuture": {
+      "when": {
+        "path": "$.data.occurrences.{id}.eventDate",
+        "if": "$trigger > today()"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "occurrences: an occurrence is not in the future"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eabad07d7b0453f30c9f8b0fbe75cd4dd0c8988bfb7632088eab75df0cce51f3"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "312accf5-fdca-5480-b64c-b8619cee4d46",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A release of net assets from a donor restriction, once its purpose is met",
+  "purposes": [
+    "release restricted funds",
+    "purpose met for a grant"
+  ],
+  "fits": {
+    "form": [
+      "nonProfit",
+      "government"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "fund": {
+      "type": "reference",
+      "required": true,
+      "label": "Fund",
+      "model": "business.accounting.fund"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "reason": {
+      "type": "string",
+      "label": "Reason"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce26a61d2ad4bdd1dcce0591fd1abe509ae69c984b783fc5e3b4f43ddccd818c"
+  }
+}

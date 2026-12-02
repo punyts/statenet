@@ -1,5 +1,5 @@
 import { partWriteError } from '../../domain/partLink.js';
-import { partNameProblem } from '../../domain/UiPart.js';
+import { screenNameProblem } from '../../domain/UiPart.js';
 import { nearestNames } from '../../domain/nearestNames.js';
 import type { JsonObject } from '../../domain/JsonValue.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
@@ -57,7 +57,7 @@ export class CreateScreen {
     }
 
     private async create(input: CreateScreenInput): Promise<CreateScreenResult> {
-        const problem = partNameProblem(input.name);
+        const problem = screenNameProblem(input.name);
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
         if (input.name === APP_TREE) return { kind: 'invalid-name', reason: `"${APP_TREE}" names the app node in the node tools, so no screen takes it` };
         const app = await this.parts.findByName('apps', input.app);

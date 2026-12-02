@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "55c7bb7a-e6a5-58d4-94eb-19b4aa6a4ab9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The settings of an organization members share",
+  "purposes": [
+    "organization settings",
+    "team name and defaults"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "defaultType": {
+      "type": "code",
+      "default": "member",
+      "label": "New members join as",
+      "reference": "common.membership.membershipType"
+    },
+    "allowInvites": {
+      "type": "boolean",
+      "default": false,
+      "label": "Members may invite"
+    },
+    "domain": {
+      "type": "string",
+      "label": "Email domain"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:81a6d4ad2cee831ec55b87cc845c60a06de8d6206de88e137a3dcbe3079427bf"
+  }
+}

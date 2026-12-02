@@ -1,0 +1,119 @@
+{
+  "@part": {
+    "id": "f55f722a-d261-5b98-b7f6-41d5d27b14d1",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The price components of a list, amounts edited in place",
+  "purposes": [
+    "edit prices",
+    "price list grid",
+    "discounts and surcharges in one table"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Prices 2026",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "priceGridSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add price"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.priceComponents",
+        "columns": {
+          "label": {
+            "_title": "Price",
+            "field": "label",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "sortable": true,
+            "edit": "number",
+            "align": "end",
+            "format": "number"
+          },
+          "percent": {
+            "_title": "Percent",
+            "field": "percent",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "customerClass": {
+            "_title": "Class",
+            "field": "customerClass",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "retail": {
+                "_label": "Retail"
+              },
+              "trade": {
+                "_label": "Trade"
+              },
+              "wholesale": {
+                "_label": "Wholesale"
+              }
+            }
+          },
+          "minQuantity": {
+            "_title": "From qty",
+            "field": "minQuantity",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#priceGridSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Prices 2026",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.priceComponents",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6856648ba6ef91c9b5f25819179e05159c4f852061b6c62c82e728b1ac1a9b4b"
+  }
+}

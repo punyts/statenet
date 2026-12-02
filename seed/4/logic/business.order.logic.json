@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "b6a7ec1c-aa97-5118-87f8-7cc438f98189",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "orders": {
+      "model": "business.order.order"
+    },
+    "orderItems": {
+      "model": "business.order.orderItem"
+    }
+  },
+  "params": {},
+  "rules": {
+    "salesFlow": {
+      "when": {
+        "path": "$.data.orders.{id}.status",
+        "if": "$.data.orders.{id}.subtype === 'salesOrder' && $previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>placed', 'placed>paid', 'paid>packed', 'packed>shipped', 'shipped>delivered', 'draft>cancelled', 'placed>cancelled', 'paid>cancelled', 'delivered>returned']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "orders.status: not a transition of the sales order machine"
+        }
+      ]
+    },
+    "purchaseFlow": {
+      "when": {
+        "path": "$.data.orders.{id}.status",
+        "if": "$.data.orders.{id}.subtype === 'purchaseOrder' && $previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>approved', 'approved>sent', 'sent>received', 'draft>cancelled', 'sent>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "orders.status: not a transition of the purchase order machine"
+        }
+      ]
+    },
+    "lineTotalOnQuantity": {
+      "when": {
+        "path": "$.data.orderItems.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orderItems.{id}.lineTotal",
+          "value": "{{ round(coalesce($.data.orderItems.{id}.quantity, 0) * coalesce($.data.orderItems.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "lineTotalOnUnitPrice": {
+      "when": {
+        "path": "$.data.orderItems.{id}.unitPrice"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orderItems.{id}.lineTotal",
+          "value": "{{ round(coalesce($.data.orderItems.{id}.quantity, 0) * coalesce($.data.orderItems.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "totalOnSubtotal": {
+      "when": {
+        "path": "$.data.orders.{id}.subtotal"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{id}.total",
+          "value": "{{ round(coalesce($.data.orders.{id}.subtotal, 0) + coalesce($.data.orders.{id}.adjustments, 0), 2) }}"
+        }
+      ]
+    },
+    "totalOnAdjustments": {
+      "when": {
+        "path": "$.data.orders.{id}.adjustments"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{id}.total",
+          "value": "{{ round(coalesce($.data.orders.{id}.subtotal, 0) + coalesce($.data.orders.{id}.adjustments, 0), 2) }}"
+        }
+      ]
+    },
+    "placedAt": {
+      "when": {
+        "path": "$.data.orders.{id}.status",
+        "is": "placed",
+        "if": "!$.data.orders.{id}.placedAt"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{id}.placedAt",
+          "value": "{{ now() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3c4a8d5cd8b6e6052d5b97ae057f18878b3642152fee1f0dfa40aa5204d9dede"
+  }
+}

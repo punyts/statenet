@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "dc84d646-c798-5f44-94be-a91e2b2bb86b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "padding": "none",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "gap": "sm"
+    },
+    "children": {
+      "amount": {
+        "component": "numberField",
+        "placement": {
+          "span": 2
+        },
+        "_label": "Amount",
+        "format": "number"
+      },
+      "currency": {
+        "component": "selectField",
+        "_label": "Currency",
+        "value": "usd",
+        "options": {
+          "usd": {
+            "_label": "USD"
+          },
+          "eur": {
+            "_label": "EUR"
+          },
+          "gbp": {
+            "_label": "GBP"
+          },
+          "jpy": {
+            "_label": "JPY"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.amount.value",
+      "description": "The amount"
+    },
+    {
+      "path": "children.currency.value",
+      "description": "The currency code"
+    },
+    {
+      "path": "children.amount._label",
+      "description": "The label"
+    }
+  ],
+  "summary": "An amount of money with its currency picked beside it",
+  "category": "forms",
+  "purposes": [
+    "enter a price with a currency",
+    "amount of money input",
+    "pay or charge an amount"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8e3db85df115cbcfbddfc171051ac8a45ef77c209aa622cd40c04c5b9c7d26f0"
+  }
+}

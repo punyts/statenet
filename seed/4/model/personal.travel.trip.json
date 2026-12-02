@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "3bd7a48d-157a-5cd5-96a1-909e5a9f6d84",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A trip: its name, dates, destinations and cost",
+  "purposes": [
+    "plan a holiday",
+    "my trips",
+    "trip budget"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "destinations": {
+      "type": "array",
+      "label": "Destinations"
+    },
+    "cost": {
+      "type": "number",
+      "label": "Cost",
+      "description": "Kept by the logic from the bookings"
+    },
+    "currency": {
+      "type": "code",
+      "default": "eur",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:874a55ad55a178b138cb1dade503e1a1b5134a742989da760925eb63ff8aa221"
+  }
+}

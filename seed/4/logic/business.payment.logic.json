@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "58ea0c1b-b6c5-509d-9e71-3e58f79823f8",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "payments": {
+      "model": "business.payment.payment"
+    }
+  },
+  "params": {},
+  "rules": {
+    "paymentFlow": {
+      "when": {
+        "path": "$.data.payments.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['pending>authorized', 'authorized>captured', 'captured>settled', 'pending>failed', 'authorized>failed', 'captured>refunded', 'settled>refunded']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "payments.status: not a transition of its machine"
+        }
+      ]
+    },
+    "refundHasReason": {
+      "when": {
+        "path": "$.data.payments.{id}.status",
+        "is": "pending",
+        "if": "$.data.payments.{id}.subtype === 'refund' && !$.data.payments.{id}.reason"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "payments: a refund says why"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5973a832f5c28f6af16a44b5ade14d6c03a5b5aef2c91a47c8a76f293ecfe64e"
+  }
+}

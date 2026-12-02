@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "26ce6fc8-b575-5a67-ab53-a7bd7ff497df",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "places": {
+      "model": "common.place.place"
+    }
+  },
+  "params": {},
+  "rules": {
+    "notOwnParent": {
+      "when": {
+        "path": "$.data.places.{id}.parent",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "places: a place is not inside itself"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f794113d81a1925182e89f1986de19011f600f988eebc6ce2e7960febd05ce95"
+  }
+}

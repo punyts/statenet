@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "c952557f-9c6a-5fe7-9b2c-5847aa6b346c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A section of a document, inside another section",
+  "purposes": [
+    "outline of a document",
+    "chapters and sections"
+  ],
+  "fields": {
+    "document": {
+      "type": "reference",
+      "required": true,
+      "label": "Document",
+      "model": "common.document.document"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Inside",
+      "model": "common.document.section"
+    },
+    "text": {
+      "type": "string",
+      "label": "Text"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:178bd1a1d1f0ffb16e3edae7d738e192f9203ec5c53cc1af3a18953b85ddf9d8"
+  }
+}

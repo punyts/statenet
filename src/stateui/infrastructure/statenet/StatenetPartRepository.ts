@@ -31,7 +31,7 @@ import { SeedPartError, starterId } from '../../domain/starterId.js';
 import type { SeedInstallOptions } from '../../domain/starterId.js';
 import { LINKED_PART_PROBLEM, partLinkOf } from '../../domain/partLink.js';
 import { releasedBodyOf } from '../../domain/releasedBody.js';
-import { partInputProblem } from '../../domain/UiPart.js';
+import { nestedNameProblem, partInputProblem } from '../../domain/UiPart.js';
 import type { LinkedReleases, ReleasedBodies } from '../../application/ports/ReleasedBodies.js';
 import type { UiPart, UiPartBodies } from '../../domain/UiPart.js';
 import type { PartNamespaces } from './PartNamespaces.js';
@@ -139,6 +139,8 @@ export class StatenetPartRepository implements UiPartRepository {
         const address = this.address(input.kind, input.name);
         const authority = await this.node.authority(address);
         if (partHeaderOf(authority.state()) !== undefined) return { kind: 'duplicate-name' };
+        const nested = await this.nestingProblem(input.kind, input.name);
+        if (nested !== undefined) return { kind: 'invalid', reason: nested };
         const now = this.options.now();
         const header: PartHeader = { id: input.id ?? this.options.newId(), kind: input.kind, createdAt: now.toISOString() };
         const prepared = await this.prepareModels([input]);
@@ -164,6 +166,11 @@ export class StatenetPartRepository implements UiPartRepository {
             const address = this.address(input.kind, input.name);
             if (addresses.has(address)) return { kind: 'duplicate-name', part: { kind: input.kind, name: input.name } };
             addresses.add(address);
+        }
+        for (const input of inputs) {
+            const others = inputs.filter((other) => PART_KEYS[other.kind] === PART_KEYS[input.kind]).map((other) => other.name);
+            const nested = await this.nestingProblem(input.kind, input.name, others);
+            if (nested !== undefined) return { kind: 'invalid', reason: nested };
         }
         if (inputs.length === 0) return { kind: 'created', parts: [] };
         const now = this.options.now();
@@ -330,6 +337,8 @@ export class StatenetPartRepository implements UiPartRepository {
         if (header === undefined || header.kind !== kind) return { kind: 'not-found' };
         const targetAuthority = source === target ? renamed : await this.node.authority(target);
         if (source !== target && partHeaderOf(targetAuthority.state()) !== undefined) return { kind: 'duplicate-name' };
+        const nested = await this.nestingProblem(kind, to, [], from);
+        if (nested !== undefined) return { kind: 'invalid', reason: nested };
         // each rewritten part as read now; one that moved since the rename read it is a conflict, and nothing is written
         const read: Array<{ rewrite: UiPartRewrite; address: string; header: PartHeader; revision: number }> = [];
         for (const rewrite of rewrites) {
@@ -410,6 +419,16 @@ export class StatenetPartRepository implements UiPartRepository {
 
     private address(kind: PartKind, name: string): string {
         return partStateAddress(this.ownerId, kind, name, this.owners);
+    }
+
+    /**
+     * Why `name` would lie inside or around another part of its key, or differ from one only in case (`nestedNameProblem`),
+     * among the parts the index has, but `except`, and `others`
+     */
+    private async nestingProblem(kind: PartKind, name: string, others: readonly string[] = [], except?: string): Promise<string | undefined> {
+        const key = PART_KEYS[kind];
+        const names = [...(await this.index()).values()].filter((entry) => PART_KEYS[entry.kind] === key && entry.name !== except).map((entry) => entry.name);
+        return nestedNameProblem(name, [...names, ...others]);
     }
 
     private async index(): Promise<Map<string, PartIndexEntry>> {

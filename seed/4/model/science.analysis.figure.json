@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "0d25ba98-4e81-52ad-bf6a-61c2ef6d4e65",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A figure of an analysis: its image, caption and source data",
+  "purposes": [
+    "figures of a paper",
+    "where a figure’s data came from"
+  ],
+  "fields": {
+    "analysis": {
+      "type": "reference",
+      "label": "Analysis",
+      "model": "science.analysis.analysis"
+    },
+    "caption": {
+      "type": "string",
+      "label": "Caption"
+    },
+    "media": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Image",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    },
+    "sourceData": {
+      "type": "reference",
+      "label": "Source data",
+      "model": "common.dataset.dataset"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5a23304e454ecb11e2654d0d9de587a89a87a11073d981f2085d6cc1211be22f"
+  }
+}

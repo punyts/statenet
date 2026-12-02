@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "efe08de6-1292-5bd8-8805-fd17814ea307",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A recipe: servings, ingredients with amounts, steps in order, time and tags",
+  "purposes": [
+    "my recipes",
+    "what to cook tonight",
+    "scale a recipe",
+    "cook step by step"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "servings": {
+      "type": "integer",
+      "default": 2,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Servings"
+    },
+    "ingredients": {
+      "type": "object",
+      "label": "Ingredients",
+      "description": "An ordered map of { food, amount, unit }, keyed by name"
+    },
+    "steps": {
+      "type": "object",
+      "label": "Steps",
+      "description": "An ordered map of { text, minutes }, keyed by name"
+    },
+    "minutes": {
+      "type": "integer",
+      "label": "Minutes"
+    },
+    "tags": {
+      "type": "array",
+      "label": "Tags"
+    },
+    "photo": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Photo",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    },
+    "kcalPerServing": {
+      "type": "number",
+      "label": "kcal a serving"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d7633b1214224aea82030c74b26697fc9073e207798a5373a28154abadcff41e"
+  }
+}

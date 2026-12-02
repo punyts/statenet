@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "cc60073b-2207-5ddc-843a-c1a63f44f761",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Tell us what happened: the kind of feedback, the text and a screenshot",
+  "purposes": [
+    "report a bug",
+    "send feedback",
+    "suggest an idea"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Send feedback",
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "kind": {
+            "component": "radioField",
+            "_label": "What is it?",
+            "value": "bug",
+            "options": {
+              "bug": {
+                "_label": "Something is broken"
+              },
+              "idea": {
+                "_label": "An idea"
+              },
+              "question": {
+                "_label": "A question"
+              }
+            }
+          },
+          "text": {
+            "component": "textareaField",
+            "_label": "What happened?",
+            "rows": 4,
+            "required": true
+          },
+          "screenshot": {
+            "component": "fileField",
+            "_label": "Screenshot",
+            "accept": [
+              "image/*"
+            ],
+            "maxFiles": 1
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Send",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Send feedback",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:88176361ae1dcabb181b189b184d042861cefebafa3505df17d833d7204149dd"
+  }
+}

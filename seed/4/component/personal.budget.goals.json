@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "ad036a5c-9daf-533e-b95e-92397da4b69c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Savings goals with how far each has come",
+  "purposes": [
+    "savings goals progress",
+    "how close am I to my target",
+    "saving for something"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Goals",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.savingsGoals",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.by",
+          "children": {
+            "progress": {
+              "component": "progress",
+              "_label": "Saved",
+              "<-value": "$row.progress",
+              "max": 100,
+              "showValue": true
+            },
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "saved": {
+                  "_term": "Saved",
+                  "field": "saved",
+                  "format": "number"
+                },
+                "target": {
+                  "_term": "Target",
+                  "field": "target",
+                  "format": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Goals",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "goals": {
+      "type": "path",
+      "default": "$.data.savingsGoals",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The goals"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bb4c915c6bfefbb0efcb87c9c915646b2cab22256f9630f746561b50f532b686"
+  }
+}

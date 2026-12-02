@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "f4a901dc-077a-5b4d-adc2-9790610b40c0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Create an account: name, email and agreement to the terms",
+  "purposes": [
+    "sign up screen",
+    "create an account",
+    "register a new user"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Create an account",
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Name",
+            "required": true
+          },
+          "email": {
+            "component": "textField",
+            "_label": "Email",
+            "inputType": "email",
+            "required": true
+          },
+          "terms": {
+            "component": "checkField",
+            "_label": "I agree to the terms"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "create": {
+              "component": "button",
+              "_title": "Create account",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Create an account",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e70f85b660a6ec3ccc553b491edb428bc001f2aed94cebe4b7b67192c7b0f33e"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "@part": {
+    "id": "583c55a6-caf6-5691-b53a-c104f61457e6",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The amount set aside for a category in a month, and how much is spent",
+  "purposes": [
+    "monthly budget by category",
+    "how much is left for groceries",
+    "envelope budgeting"
+  ],
+  "fields": {
+    "category": {
+      "type": "code",
+      "required": true,
+      "label": "Category",
+      "reference": "personal.budget.budgetCategory"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "month": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[0-9]{4}-[0-9]{2}$"
+      },
+      "label": "Month"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Budgeted"
+    },
+    "spent": {
+      "type": "number",
+      "default": 0,
+      "label": "Spent"
+    },
+    "left": {
+      "type": "number",
+      "label": "Left",
+      "description": "Kept by the logic"
+    },
+    "overspent": {
+      "type": "boolean",
+      "default": false,
+      "label": "Overspent"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ca8bfea95587bbe9dd76abc11d811af7f7d2a897f949376005f3a4613acad1bd"
+  }
+}

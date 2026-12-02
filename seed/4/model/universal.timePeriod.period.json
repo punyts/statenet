@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "d3e65aaa-f0a4-508a-a3a3-1066893900f7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A named stretch of time of one type, inside a parent period",
+  "purposes": [
+    "fiscal years and quarters",
+    "reporting periods",
+    "the period a date falls in"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "periodType": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "universal.timePeriod.periodType"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Inside",
+      "model": "universal.timePeriod.period"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3809f267c1ed24d677f56f2545626d8e8f9eaecd19012e8532d4c735ebac14c3"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "@part": {
+    "id": "be6c5dcd-2c4c-5d8b-a287-fdd53062c491",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The most a subscription may spend in a period",
+  "purposes": [
+    "budget cap on usage",
+    "stop spending at a limit"
+  ],
+  "fields": {
+    "subscription": {
+      "type": "reference",
+      "required": true,
+      "label": "Subscription",
+      "model": "business.subscription.subscription"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Cap"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dd5c5578747f55e4926ab15e2447558cbfb38e46def87f5d3bd1348d5c29478c"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "b94992e6-edf7-5bac-80eb-b3fd0e04a003",
+    "kind": "data",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "model": "business.accounting.ledgerAccount",
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:892bb4750236ee725c882a41758f40098c35918263413ecff9b31a69290bb07f"
+  },
+  "data": {
+    "records": {
+      "assets": {
+        "code": "1000",
+        "name": "Assets",
+        "accountType": "asset",
+        "balance": 58400
+      },
+      "bank": {
+        "code": "1010",
+        "name": "Cash at bank",
+        "accountType": "asset",
+        "parent": "assets",
+        "balance": 42000
+      },
+      "receivable": {
+        "code": "1200",
+        "name": "Accounts receivable",
+        "accountType": "asset",
+        "parent": "assets",
+        "balance": 16400
+      },
+      "liabilities": {
+        "code": "2000",
+        "name": "Liabilities",
+        "accountType": "liability",
+        "balance": 11800
+      },
+      "payable": {
+        "code": "2100",
+        "name": "Accounts payable",
+        "accountType": "liability",
+        "parent": "liabilities",
+        "balance": 9200
+      },
+      "payrollTaxes": {
+        "code": "2200",
+        "name": "Payroll taxes due",
+        "accountType": "liability",
+        "parent": "liabilities",
+        "balance": 2600
+      },
+      "revenue": {
+        "code": "4000",
+        "name": "Revenue",
+        "accountType": "revenue",
+        "balance": 86000
+      },
+      "sales": {
+        "code": "4100",
+        "name": "Sales",
+        "accountType": "revenue",
+        "parent": "revenue",
+        "balance": 86000
+      },
+      "donations": {
+        "code": "4200",
+        "name": "Donations",
+        "accountType": "revenue",
+        "parent": "revenue",
+        "balance": 0
+      },
+      "expenses": {
+        "code": "6000",
+        "name": "Expenses",
+        "accountType": "expense",
+        "balance": 39400
+      },
+      "rent": {
+        "code": "6100",
+        "name": "Rent",
+        "accountType": "expense",
+        "parent": "expenses",
+        "balance": 8000
+      },
+      "wages": {
+        "code": "6200",
+        "name": "Wages",
+        "accountType": "expense",
+        "parent": "expenses",
+        "balance": 31400
+      }
+    }
+  }
+}

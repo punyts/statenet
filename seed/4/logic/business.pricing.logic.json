@@ -1,0 +1,111 @@
+{
+  "@part": {
+    "id": "4677b7c8-00c2-59c6-9e35-b1d27ab1bbb9",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "priceQuotes": {
+      "model": "business.pricing.priceQuote"
+    },
+    "promotions": {
+      "model": "business.pricing.promotion"
+    }
+  },
+  "params": {},
+  "tables": {
+    "volumeDiscount": {
+      "inputs": {
+        "quantity": {
+          "path": "$.data.priceQuotes.{id}.quantity",
+          "breaks": [
+            6,
+            20
+          ]
+        }
+      },
+      "outputs": {
+        "discountPercent": "$.data.priceQuotes.{id}.discountPercent"
+      },
+      "rows": [
+        {
+          "quantity": "<6",
+          "discountPercent": 0
+        },
+        {
+          "quantity": "<20",
+          "discountPercent": 10
+        },
+        {
+          "discountPercent": 15
+        }
+      ]
+    }
+  },
+  "rules": {
+    "totalOnUnitPrice": {
+      "when": {
+        "path": "$.data.priceQuotes.{id}.unitPrice"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.priceQuotes.{id}.total",
+          "value": "{{ round($.data.priceQuotes.{id}.unitPrice * $.data.priceQuotes.{id}.quantity * (100 - $.data.priceQuotes.{id}.discountPercent) / 100, 2) }}"
+        }
+      ]
+    },
+    "totalOnQuantity": {
+      "when": {
+        "path": "$.data.priceQuotes.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.priceQuotes.{id}.total",
+          "value": "{{ round($.data.priceQuotes.{id}.unitPrice * $.data.priceQuotes.{id}.quantity * (100 - $.data.priceQuotes.{id}.discountPercent) / 100, 2) }}"
+        }
+      ]
+    },
+    "totalOnDiscountPercent": {
+      "when": {
+        "path": "$.data.priceQuotes.{id}.discountPercent"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.priceQuotes.{id}.total",
+          "value": "{{ round($.data.priceQuotes.{id}.unitPrice * $.data.priceQuotes.{id}.quantity * (100 - $.data.priceQuotes.{id}.discountPercent) / 100, 2) }}"
+        }
+      ]
+    },
+    "promotionsThruAfterFrom": {
+      "when": {
+        "path": "$.data.promotions.{id}.thruDate",
+        "if": "$trigger && $.data.promotions.{id}.fromDate && $trigger < $.data.promotions.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "promotions: thruDate before fromDate"
+        }
+      ]
+    },
+    "promotionsFromBeforeThru": {
+      "when": {
+        "path": "$.data.promotions.{id}.fromDate",
+        "if": "$trigger && $.data.promotions.{id}.thruDate && $trigger > $.data.promotions.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "promotions: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5250855228552b1f477b68b88405b1ae1b6fc9d6ba80334b0755cac3bff16665"
+  }
+}

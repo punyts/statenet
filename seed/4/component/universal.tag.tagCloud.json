@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "1526773b-583e-5039-80f3-c74ebf08495a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every tag as a chip with the number of records it is on",
+  "purposes": [
+    "see which tags are used most",
+    "tag cloud with counts",
+    "browse records by tag"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Tags",
+    "children": {
+      "cloud": {
+        "component": "chipList",
+        "_label": "Tags",
+        "removable": false,
+        "tone": "accent",
+        "<-items": "$.data.tagCounts"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Tags",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "counts": {
+      "type": "path",
+      "default": "$.data.tagCounts",
+      "paths": [
+        "children.cloud.<-items"
+      ],
+      "description": "The tags, each with the text its chip shows"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a2a8a991dff323a7263ee75594012a29d8ac83ba263f3a1f2362e0a549d04ebf"
+  }
+}

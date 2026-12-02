@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "0c0b8894-5d75-58bf-ad04-a077d2fe682f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Medications with their dose, route and next dose",
+  "purposes": [
+    "when to take my medication",
+    "medication schedule",
+    "pills for today"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Medications",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "medicationsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add medication"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.medications",
+        "columns": {
+          "name": {
+            "_title": "Medication",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "schedule": {
+            "_title": "When",
+            "field": "schedule",
+            "sortable": true
+          },
+          "route": {
+            "_title": "Route",
+            "field": "route",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "oral": {
+                "_label": "By mouth"
+              },
+              "inhaled": {
+                "_label": "Inhaled"
+              },
+              "topical": {
+                "_label": "On the skin"
+              },
+              "injection": {
+                "_label": "Injection"
+              },
+              "drops": {
+                "_label": "Drops"
+              }
+            }
+          }
+        },
+        "<-filter": "#medicationsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Medications",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.medications",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:00c6c5e788199c499168a3601ee32806a5eeb9b02c5c4dc43cf92d350beec1fb"
+  }
+}

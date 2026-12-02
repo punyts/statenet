@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "af17f2c9-6973-5ea9-882a-0517cd7fbbfb",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The places of a trip as pins on a map, with the list beside it",
+  "purposes": [
+    "map of a trip",
+    "where we stay and go",
+    "travel map"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "placement": {
+          "span": 2
+        },
+        "_label": "Trip",
+        "lat": 38.75,
+        "lng": -9.2,
+        "zoom": 10,
+        "<-markers": "$.data.itinerary"
+      },
+      "list": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Places",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.itinerary",
+            "columns": {
+              "title": {
+                "_title": "Place",
+                "field": "title",
+                "minWidth": 140
+              },
+              "where": {
+                "_title": "Where",
+                "field": "where"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "items": {
+      "type": "path",
+      "default": "$.data.itinerary",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.children.table.<-items"
+      ],
+      "description": "The places"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fa3dca0fa66cccbcd396b15e1dc037f6d7044830f0597a4f7d1eda1316c4af61"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "13700f58-ee3a-5d70-8450-52302265a96f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product kept in stock: how many are on hand and when to order more",
+  "purposes": [
+    "stock levels",
+    "what to reorder",
+    "how many are left"
+  ],
+  "fields": {
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business.product.product"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "sku": {
+      "type": "string",
+      "label": "SKU"
+    },
+    "onHand": {
+      "type": "integer",
+      "default": 0,
+      "label": "On hand"
+    },
+    "reorderPoint": {
+      "type": "integer",
+      "default": 0,
+      "label": "Reorder at"
+    },
+    "reorderQuantity": {
+      "type": "integer",
+      "default": 0,
+      "label": "Reorder quantity"
+    },
+    "belowReorder": {
+      "type": "boolean",
+      "default": false,
+      "label": "Below the reorder point"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1d8862653f29f90c14d5e835269d688543200c8e21cc96d2d0d0a2468553c266"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "e1f851f0-185b-56c1-a5ad-3f2718f718d6",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A risk to a project: how likely, how bad and what is done about it",
+  "purposes": [
+    "risk register",
+    "risk matrix",
+    "mitigate project risks"
+  ],
+  "fields": {
+    "project": {
+      "type": "reference",
+      "required": true,
+      "label": "Project",
+      "model": "business.project.project"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Risk"
+    },
+    "likelihood": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "label": "Likelihood"
+    },
+    "impact": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "label": "Impact"
+    },
+    "score": {
+      "type": "integer",
+      "default": 1,
+      "label": "Score",
+      "description": "Likelihood times impact, kept by the logic"
+    },
+    "mitigation": {
+      "type": "string",
+      "label": "Mitigation"
+    },
+    "owner": {
+      "type": "string",
+      "label": "Owner"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:03db5c5c6f06a1fa680992e0680277002af631f26fb1a0712c53a4170270c6b9"
+  }
+}

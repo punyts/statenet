@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "97dcd308-5abb-5c0e-89f6-9de8c36bbf5d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Minutes studied per session as a chart",
+  "purposes": [
+    "study time chart",
+    "how much I studied this week",
+    "learning progress"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Study time",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.studySessions",
+            "x": "date",
+            "series": {
+              "minutes": {
+                "field": "minutes",
+                "_label": "Minutes"
+              }
+            },
+            "_title": "Minutes"
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "total": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "This week",
+        "children": {
+          "minutes": {
+            "component": "stat",
+            "_label": "Minutes",
+            "value": 190
+          },
+          "sessions": {
+            "component": "stat",
+            "_label": "Sessions",
+            "value": 5
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Study time",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sessions": {
+      "type": "path",
+      "default": "$.data.studySessions",
+      "paths": [
+        "children.chart.children.chart.<-records"
+      ],
+      "description": "The sessions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bd1b623ca910db3ffbe75f5262592a395b2fc7d00c0ca60af1e63639c66f82f5"
+  }
+}

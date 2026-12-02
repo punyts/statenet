@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "68d0ee2e-169d-59b7-9342-b0f5bc83288a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product inside another, and how many: a bill of materials",
+  "purposes": [
+    "bill of materials",
+    "parts of a kit",
+    "what a product is made from"
+  ],
+  "relates": {
+    "from": "business.product.product",
+    "to": "business.product.product"
+  },
+  "fields": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Part"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Quantity"
+    },
+    "parentLine": {
+      "type": "reference",
+      "label": "Inside",
+      "model": "business.product.component"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b625d5f67a480784d3801f13a8de1fa4cc7b28071edd14f53d042f8781514382"
+  }
+}

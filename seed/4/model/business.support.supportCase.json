@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "f0ada9c1-278d-5992-b82d-d6ea340655db",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A customer’s question or problem: its priority, owner and status",
+  "purposes": [
+    "support tickets",
+    "help desk queue",
+    "cases by priority",
+    "service level breaches"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "subject": {
+      "type": "string",
+      "required": true,
+      "label": "Subject"
+    },
+    "customer": {
+      "type": "reference",
+      "label": "Customer",
+      "model": "business.customerRelationship.customer"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer name"
+    },
+    "priority": {
+      "type": "code",
+      "default": "normal",
+      "label": "Priority",
+      "reference": "business.support.casePriority"
+    },
+    "category": {
+      "type": "code",
+      "default": "other",
+      "label": "Category",
+      "reference": "business.support.caseCategory"
+    },
+    "channel": {
+      "type": "code",
+      "default": "email",
+      "label": "Channel",
+      "reference": "common.communication.channel"
+    },
+    "assignee": {
+      "type": "string",
+      "label": "Assignee"
+    },
+    "status": {
+      "type": "code",
+      "default": "new",
+      "label": "Status",
+      "reference": "business.support.caseStatus"
+    },
+    "openedAt": {
+      "type": "dateTime",
+      "label": "Opened"
+    },
+    "dueBy": {
+      "type": "dateTime",
+      "label": "Due by"
+    },
+    "slaBreached": {
+      "type": "boolean",
+      "default": false,
+      "label": "Past its service level"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:efa3c29f0873e5822dc705c67e266f2b48587c5d4e08a826c9455dd436543e3a"
+  }
+}

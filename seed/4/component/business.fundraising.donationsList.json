@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "8024471e-392d-557f-9774-15507d44068e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every donation with its donor, amount and campaign",
+  "purposes": [
+    "list of donations",
+    "gifts by campaign",
+    "gifts not yet thanked by date"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Donations",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "donationsListSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Record gift"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.donations",
+        "columns": {
+          "donorName": {
+            "_title": "Donor",
+            "field": "donorName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "sortable": true,
+            "align": "end",
+            "format": "currency",
+            "currency": "USD",
+            "total": "sum"
+          },
+          "receivedOn": {
+            "_title": "Received",
+            "field": "receivedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "campaignName": {
+            "_title": "Campaign",
+            "field": "campaignName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "acknowledgedAt": {
+            "_title": "Thanked",
+            "field": "acknowledgedAt",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#donationsListSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Donations",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.donations",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4630080b7da6d7ec9ff8c4ff36669f79e662cb4f17ccf076d88691b1b26bda57"
+  }
+}

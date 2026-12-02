@@ -1,0 +1,92 @@
+{
+  "@part": {
+    "id": "b1b1b16c-dc35-502d-9839-7d8a7e7eceb7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A person’s card beside the details of their record",
+  "purposes": [
+    "profile of a person",
+    "contact details of someone",
+    "who a person is and where they work"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Person",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "card": {
+        "component": "common.party.personCard",
+        "placement": {
+          "span": 1
+        }
+      },
+      "details": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Details",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.parties.ana",
+            "items": {
+              "displayName": {
+                "_term": "Name",
+                "field": "displayName"
+              },
+              "jobTitle": {
+                "_term": "Job title",
+                "field": "jobTitle"
+              },
+              "parent": {
+                "_term": "Part of",
+                "field": "parent"
+              },
+              "note": {
+                "_term": "Note",
+                "field": "note"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {
+    "details": {
+      "path": "children.details.children",
+      "description": "More views of the person"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Person",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "person": {
+      "type": "path",
+      "default": "$.data.parties.ana",
+      "paths": [
+        "children.details.children.terms.<-record"
+      ],
+      "description": "The person described"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f400ed4672905dc757fac5b1082427aa780969e28e9ab1ba5c3a5ac2dec5fbbc"
+  }
+}

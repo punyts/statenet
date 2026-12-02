@@ -10,7 +10,7 @@ function themeCreateInput(presets: readonly ThemePresetSummary[]) {
     const names = presets.map((preset) => preset.name);
     const described = presets.map((preset) => (preset.summary === '' ? preset.name : `${preset.name} (${preset.summary})`)).join('; ');
     return defineInput({
-        name: { type: 'string', required: true, description: 'The new theme\'s name: lower-case letters, digits and dashes, starting with a letter' },
+        name: { type: 'string', required: true, description: 'The new theme\'s name: a part name, such as "harbor" or "brand.harbor"' },
         from: { type: 'string', description: 'A theme of yours to copy (ui_list kind "themes"), with all its tokens and overlays' },
         preset: {
             type: 'string',

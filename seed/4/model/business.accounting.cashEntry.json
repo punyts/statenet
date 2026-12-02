@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "a563a0b0-0c57-5201-bce7-660cb0394f7b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of a cash book: money in or out, on a date, for a category, with its receipt",
+  "purposes": [
+    "simple bookkeeping",
+    "cash book of a sole proprietor",
+    "income and expenses",
+    "household accounts"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "household"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "direction": {
+      "type": "code",
+      "required": true,
+      "label": "In or out",
+      "reference": "business.accounting.cashDirection"
+    },
+    "category": {
+      "type": "code",
+      "required": true,
+      "label": "Category",
+      "reference": "business.accounting.cashCategory"
+    },
+    "account": {
+      "type": "code",
+      "default": "bank",
+      "label": "Account",
+      "reference": "business.accounting.cashAccount"
+    },
+    "memo": {
+      "type": "string",
+      "label": "Memo"
+    },
+    "receipt": {
+      "type": "object",
+      "label": "Receipt",
+      "description": "The stream record of the receipt"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b8ccbabec0528d5c90cf4fdd83c6cb9de728e57486091ce3824dcd3e3b01cdb4"
+  }
+}

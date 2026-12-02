@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "3c3ca8d9-d43f-522d-94f8-749e426cbf93",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The days habits were done, on a month calendar",
+  "purposes": [
+    "streak calendar",
+    "which days I kept my habits",
+    "habit history by month"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "November",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-11-01",
+        "startField": "date",
+        "titleField": "title",
+        "<-records": "$.data.checkIns"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "November",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "checkIns": {
+      "type": "path",
+      "default": "$.data.checkIns",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The check-ins"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e229ae54d047b29d3f50c3d772851be3582357deb51950c41e19760e28b58fa"
+  }
+}

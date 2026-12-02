@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "d3da001d-06b6-5d02-b4b1-f7f0d6bc4122",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Usage as an invoice line: its quantity billed, described by its meter",
+  "from": "business.subscription.usageRecord",
+  "to": "business.invoice.invoiceItem",
+  "operations": {
+    "describe": {
+      "op": "compute",
+      "field": "description",
+      "expression": "'Usage: ' + $.meter"
+    },
+    "source": {
+      "op": "add",
+      "field": "source",
+      "default": "usageRecord"
+    },
+    "dropSubscription": {
+      "op": "remove",
+      "field": "subscription"
+    },
+    "dropAt": {
+      "op": "remove",
+      "field": "at"
+    },
+    "dropMeter": {
+      "op": "remove",
+      "field": "meter"
+    },
+    "amount": {
+      "op": "add",
+      "field": "amount",
+      "default": 0
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f0b689f133114bd5da23903c269824cda955f26b0af40b01c3d8590e9076ff4"
+  }
+}

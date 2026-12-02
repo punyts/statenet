@@ -1,0 +1,40 @@
+{
+  "@part": {
+    "id": "d6b9ffa9-d13a-51de-9440-06d7fc9097ec",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party who gives: their segment and what they gave",
+  "purposes": [
+    "donors of a charity",
+    "major donors",
+    "lapsed donors"
+  ],
+  "roleOf": "common.party.party",
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "segment": {
+      "type": "code",
+      "default": "first",
+      "label": "Segment",
+      "reference": "business.fundraising.donorSegment"
+    },
+    "totalGiven": {
+      "type": "number",
+      "default": 0,
+      "label": "Given in total"
+    },
+    "lastGift": {
+      "type": "date",
+      "label": "Last gift"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d3dc301f2b00451630b3efca37598f234c387c70dea94bd7d8faf0806c425a54"
+  }
+}

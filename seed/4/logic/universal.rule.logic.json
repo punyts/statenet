@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "f5686718-778f-5651-9779-bb33ee8f7dda",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "requests": {
+      "model": "universal.rule.approvalRequest"
+    }
+  },
+  "params": {
+    "alertThreshold": {
+      "type": "number",
+      "default": 10000
+    }
+  },
+  "tables": {
+    "approvalLevel": {
+      "inputs": {
+        "amount": {
+          "path": "$.data.requests.{id}.amount",
+          "breaks": [
+            1000,
+            10000
+          ]
+        }
+      },
+      "outputs": {
+        "level": "$.data.requests.{id}.level"
+      },
+      "rows": [
+        {
+          "amount": "<1000",
+          "level": "team"
+        },
+        {
+          "amount": "<10000",
+          "level": "manager"
+        },
+        {
+          "level": "director"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "approvalFlow": {
+      "when": {
+        "path": "$.data.requests.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>pendingApproval', 'pendingApproval>approved', 'pendingApproval>rejected', 'pendingApproval>escalated', 'escalated>approved', 'escalated>rejected', 'rejected>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "requests.status: not a transition of its machine"
+        }
+      ]
+    },
+    "thresholdAlert": {
+      "when": {
+        "path": "$.data.requests.{id}.amount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.requests.{id}.overLimit",
+          "value": "{{ $trigger >= $params.alertThreshold }}"
+        }
+      ]
+    },
+    "decidedNeedsDecider": {
+      "when": {
+        "path": "$.data.requests.{id}.status",
+        "is": [
+          "approved",
+          "rejected"
+        ],
+        "if": "!$.data.requests.{id}.decidedBy"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "requests: a decision names who decided"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dff792d38b0ff570eca3882b3e43504174876eee3caa4b2733d05683dd70b1db"
+  }
+}

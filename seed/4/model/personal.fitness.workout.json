@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "11a2fe2a-25bf-5f52-a345-898cf49fcb74",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A workout: its kind, start, duration, distance and energy",
+  "purposes": [
+    "log my runs",
+    "workouts this month",
+    "distance and time of training"
+  ],
+  "fields": {
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "personal.fitness.workoutType"
+    },
+    "start": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "minutes": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Minutes"
+    },
+    "distance": {
+      "type": "quantity",
+      "label": "Distance",
+      "units": "universal.quantity.lengthUnit"
+    },
+    "distanceKm": {
+      "type": "number",
+      "label": "Distance (km)"
+    },
+    "energy": {
+      "type": "quantity",
+      "label": "Energy",
+      "units": "universal.quantity.energyUnit"
+    },
+    "avgHeartRate": {
+      "type": "integer",
+      "label": "Average heart rate"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5e3db5c36916beb85de06d5be4c8f192dcf78dc22e747c562057e7c76e4b623b"
+  }
+}

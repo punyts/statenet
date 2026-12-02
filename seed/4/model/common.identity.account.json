@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "460e941a-e4b7-526d-a837-1b694b12a183",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Someone who signs in: their name, email, status, language and time zone",
+  "purposes": [
+    "user accounts",
+    "sign in and sign up",
+    "profile of a user",
+    "who can use an app"
+  ],
+  "fields": {
+    "displayName": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "email": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      },
+      "label": "Email"
+    },
+    "status": {
+      "type": "code",
+      "default": "invited",
+      "label": "Status",
+      "reference": "common.identity.accountStatus"
+    },
+    "locale": {
+      "type": "string",
+      "default": "en",
+      "label": "Language"
+    },
+    "timeZone": {
+      "type": "code",
+      "default": "utc",
+      "label": "Time zone",
+      "reference": "universal.timePeriod.timeZone"
+    },
+    "party": {
+      "type": "reference",
+      "label": "Party",
+      "model": "common.party.party"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cfcb4bdf7ca9e8c32ead5872322c5487c25508118bb8a5ff925abfdf782ab747"
+  }
+}

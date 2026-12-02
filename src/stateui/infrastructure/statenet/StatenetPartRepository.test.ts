@@ -100,6 +100,29 @@ describe('StatenetPartRepository', () => {
         expect(((await made.parts.findByName('themes', 'morning'))?.body as unknown as Record<string, unknown>)['@version']).toEqual({ version: '1.0.0', revision: 3 });
     });
 
+    it('should keep a dotted name at its address and refuse a name that lies inside or around another of its key', async () => {
+        // Arrange
+        const made = parts();
+        await made.parts.create({ kind: 'models', name: 'common.party.person', body: MODEL });
+        await made.parts.create({ kind: 'models', name: 'order', body: MODEL });
+
+        // Act
+        const around = await made.parts.create({ kind: 'models', name: 'common.party', body: MODEL });
+        const inside = await made.parts.createAll([{ kind: 'models', name: 'order.line', body: MODEL }]);
+        const together = await made.parts.createAll([
+            { kind: 'models', name: 'shop.cart', body: MODEL },
+            { kind: 'models', name: 'shop.cart.line', body: MODEL }
+        ]);
+        const renamed = await made.parts.rename('models', 'order', 'common.party.person.order');
+        const otherKind = await made.parts.create({ kind: 'themes', name: 'common.party', body: { tokens: {} } as never });
+        const found = await made.parts.findByName('models', 'common.party.person');
+
+        // Assert
+        expect([around.kind, inside.kind, together.kind, renamed.kind, otherKind.kind]).toEqual(['invalid', 'invalid', 'invalid', 'invalid', 'created']);
+        expect(found?.name).toBe('common.party.person');
+        expect((await made.parts.list('models')).map((part) => part.name)).toEqual(['common.party.person', 'order']);
+    });
+
     it("should check a new dataset's records against the model it names, read before the write and not loaded before", async () => {
         // Arrange
         const made = parts();

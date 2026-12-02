@@ -38,7 +38,7 @@ const LENS_APPLY = defineInput({
 
 const VERSION = defineInput({
     kind: { type: 'string', enum: PART_KINDS, description: `The kind of the part: ${PART_KINDS.join(', ')}. Required but with take` },
-    name: { type: 'string', description: 'The part name; with take, the name it gets here (the library name by default)' },
+    name: { type: 'string', description: 'The part name; with take, the name it gets here (the library name by default, such as common.party.person)' },
     take: { type: 'string', enum: ['link', 'copy'], description: 'Take a library part: link (read-only, follows the range) or copy (your own, a derived version); give from' },
     from: { type: 'string', description: 'With take: the library part, as ui_parts_search with library: true gives it, with a range: library.model.common.party.person@^1.0.0' },
     publish: { type: 'boolean', description: 'true writes the part with its new @version; leave it out to see the plan only' },

@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "bb230b68-00bf-508f-8d80-f84d887c89f7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Move a record under another parent, picked from the tree",
+  "purposes": [
+    "move a record in a tree",
+    "change the parent of a node",
+    "reorganize a hierarchy"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Move",
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "parent": {
+            "component": "treeSelectField",
+            "_label": "New parent",
+            "<-options": "$.data.nodes",
+            "parentField": "parent",
+            "labelField": "label",
+            "showPath": true,
+            "required": true
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "move": {
+              "component": "button",
+              "_title": "Move here",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Move",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "nodes": {
+      "type": "path",
+      "default": "$.data.nodes",
+      "paths": [
+        "children.form.children.parent.<-options"
+      ],
+      "description": "The nodes to pick the parent from"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f3c4b890ba0ecf1f0e2b37ac029f8f65fa6aa400af3dc538a441111212e540af"
+  }
+}

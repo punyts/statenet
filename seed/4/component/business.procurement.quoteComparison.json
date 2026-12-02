@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "480d11de-0030-505d-807e-e82e16248a66",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Quotes for one request side by side, the best price marked",
+  "purposes": [
+    "compare quotes",
+    "pick a supplier",
+    "best price and lead time"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Quotes for linen shades",
+    "children": {
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "_title": "Amount by supplier",
+        "x": "supplierName",
+        "legend": "none",
+        "format": "currency",
+        "currency": "USD",
+        "<-records": "$.data.quotes",
+        "series": {
+          "amount": {
+            "field": "amount",
+            "_label": "Amount"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.quotes",
+        "columns": {
+          "supplierName": {
+            "_title": "Supplier",
+            "field": "supplierName",
+            "minWidth": 140
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "align": "end",
+            "format": "number"
+          },
+          "leadTimeDays": {
+            "_title": "Lead time",
+            "field": "leadTimeDays",
+            "align": "end"
+          },
+          "best": {
+            "_title": "Best",
+            "field": "best",
+            "align": "center",
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Quotes for linen shades",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "quotes": {
+      "type": "path",
+      "default": "$.data.quotes",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The quotes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fa93297624001948b8a1620282d7afa1a7e5445e4e2ae99374573f19692ec387"
+  }
+}

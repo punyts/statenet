@@ -361,6 +361,23 @@ describe('statenet seed export', () => {
         expect(await seedOf(fileSeedSource(node.dir), '2')).toEqual(SEED);
     });
 
+    it("should read a dotted part name from a data folder as one step, so it writes and reads back as <key>/<name>", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const dotted = [{ path: 'model/common.party.person', state: { '@part': { id: 'p1', kind: 'models' } } }];
+        await installSeed(dotted, node.target('2'));
+        await stored(node.storage, '2/model/common.party.person');
+        const out = join(await folder(), 'seed');
+
+        // Act
+        const seed = await seedOf(fileSeedSource(node.dir), '2');
+        await writeSeed(out, seed);
+
+        // Assert
+        expect(seed.map((namespace) => namespace.path)).toEqual(['model/common.party.person']);
+        expect(await readSeed(out)).toEqual(seed);
+    });
+
     it('should answer a usage error with the help and exit code 2', async () => {
         // Arrange
         const errors: string[] = [];
@@ -428,7 +445,7 @@ describe('seed checks', () => {
         await expect(refused).rejects.toThrow('model/secret holds the root key server, which a seed never holds');
     });
 
-    it("should refuse to install or read a namespace with a root runtime key, a release stamp's revision, a dotted name or a key that is not a part's", async () => {
+    it("should refuse to install or read a namespace with a root runtime key, a release stamp's revision, an empty dotted step or a key that is not a part's", async () => {
         // Arrange
         const node = await nodeOver();
         const dir = await folder();
@@ -437,13 +454,13 @@ describe('seed checks', () => {
 
         // Act
         const runtime = installSeed([{ path: 'component/app', state: { runtime: {} } }], node.target('2'));
-        const dotted = installSeed([{ path: 'component/a.b', state: {} }], node.target('2'));
+        const dotted = installSeed([{ path: 'component/a..b', state: {} }], node.target('2'));
         const loose = installSeed([{ path: 'notes/a', state: {} }], node.target('2'));
         const stamped = readSeed(dir);
 
         // Assert
         await expect(runtime).rejects.toThrow('component/app holds the root key runtime');
-        await expect(dotted).rejects.toThrow('component/a.b is not a path a seed can hold');
+        await expect(dotted).rejects.toThrow('component/a..b is not a path a seed can hold');
         await expect(loose).rejects.toThrow('notes/a is under notes, which is not a key a seed holds');
         await expect(stamped).rejects.toThrow('model/task holds @version.revision, a revision of the statenet it came from');
         await expect(installSeed([{ path: 'model/task', state: { '@version': '1.0.0' } }], node.target('2'))).rejects.toThrow("model/task holds a @version that is not a release's");

@@ -1,0 +1,86 @@
+{
+  "@part": {
+    "id": "948ced6a-ab48-5efb-9bf7-04b08a210916",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A project: its sponsor, budget, dates, status and health",
+  "purposes": [
+    "portfolio of projects",
+    "project status and health",
+    "projects over budget"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "sponsor": {
+      "type": "reference",
+      "label": "Sponsor",
+      "model": "common.party.party"
+    },
+    "sponsorName": {
+      "type": "string",
+      "label": "Sponsor name"
+    },
+    "budget": {
+      "type": "reference",
+      "label": "Budget",
+      "model": "business.budget.budget"
+    },
+    "budgetAmount": {
+      "type": "number",
+      "default": 0,
+      "label": "Budget"
+    },
+    "spent": {
+      "type": "number",
+      "default": 0,
+      "label": "Spent"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "status": {
+      "type": "code",
+      "default": "proposed",
+      "label": "Status",
+      "reference": "business.project.projectStatus"
+    },
+    "health": {
+      "type": "code",
+      "default": "onTrack",
+      "label": "Health",
+      "reference": "business.project.health"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Progress"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:63b90cccf07f94956082e3be7cbe51ee92a1c55e74963d022f7c67dea320d0a1"
+  }
+}

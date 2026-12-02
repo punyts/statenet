@@ -1,0 +1,68 @@
+{
+  "@part": {
+    "id": "c2ef3fc7-9f8b-57eb-97e8-e79b9ffb21eb",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "assays": {
+      "model": "science.assay.assay"
+    }
+  },
+  "params": {},
+  "rules": {
+    "assayFlow": {
+      "when": {
+        "path": "$.data.assays.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>running', 'running>completed', 'running>failed', 'planned>failed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "assays.status: not a transition of its machine"
+        }
+      ]
+    },
+    "assaysThruAfterFrom": {
+      "when": {
+        "path": "$.data.assays.{id}.endedAt",
+        "if": "$trigger && $.data.assays.{id}.startedAt && $trigger < $.data.assays.{id}.startedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "assays: endedAt before startedAt"
+        }
+      ]
+    },
+    "assaysFromBeforeThru": {
+      "when": {
+        "path": "$.data.assays.{id}.startedAt",
+        "if": "$trigger && $.data.assays.{id}.endedAt && $trigger > $.data.assays.{id}.endedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "assays: startedAt after endedAt"
+        }
+      ]
+    },
+    "completedHasEnd": {
+      "when": {
+        "path": "$.data.assays.{id}.status",
+        "is": "completed",
+        "if": "!$.data.assays.{id}.endedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "assays: a completed run has its end time"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1456f646c1f698263af2a3d293b537d1fe0f19d9cf4cf607db9ea31c549b6ccd"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "729f9e56-a3f4-5aca-8ece-d9996a651e3d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "events": {
+      "model": "common.event.event"
+    }
+  },
+  "params": {},
+  "rules": {
+    "eventFlow": {
+      "when": {
+        "path": "$.data.events.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>confirmed', 'confirmed>held', 'planned>cancelled', 'confirmed>cancelled', 'confirmed>postponed', 'postponed>confirmed', 'postponed>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "events.status: not a transition of its machine"
+        }
+      ]
+    },
+    "eventsThruAfterFrom": {
+      "when": {
+        "path": "$.data.events.{id}.end",
+        "if": "$trigger && $.data.events.{id}.start && $trigger < $.data.events.{id}.start"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "events: end before start"
+        }
+      ]
+    },
+    "eventsFromBeforeThru": {
+      "when": {
+        "path": "$.data.events.{id}.start",
+        "if": "$trigger && $.data.events.{id}.end && $trigger > $.data.events.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "events: start after end"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:226a6edebd59d43cfb87649351d0398329ea7664963369e59e0bad3ce6ef5026"
+  }
+}

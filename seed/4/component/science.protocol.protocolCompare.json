@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "f4c31e37-c10b-59e4-8a3e-ff2d5de1b5f4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Two versions of a protocol side by side",
+  "purposes": [
+    "compare protocol versions",
+    "what changed in a method",
+    "review a protocol revision"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Compare versions",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "left": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Version 3",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.protocols.filtration",
+            "items": {
+              "purpose": {
+                "_term": "Purpose",
+                "field": "purpose"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "review": {
+                    "_label": "In review"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                }
+              },
+              "author": {
+                "_term": "Author",
+                "field": "author"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Version 4",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.protocols.filtrationDraft",
+            "items": {
+              "purpose": {
+                "_term": "Purpose",
+                "field": "purpose"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "review": {
+                    "_label": "In review"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                }
+              },
+              "author": {
+                "_term": "Author",
+                "field": "author"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Compare versions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "older": {
+      "type": "path",
+      "default": "$.data.protocols.filtration",
+      "paths": [
+        "children.left.children.terms.<-record"
+      ],
+      "description": "The older"
+    },
+    "newer": {
+      "type": "path",
+      "default": "$.data.protocols.filtrationDraft",
+      "paths": [
+        "children.right.children.terms.<-record"
+      ],
+      "description": "The newer"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ffb704a6fd787ee69868508680bd22dc05e3f2690f3624dad8a6cbb1180207d5"
+  }
+}

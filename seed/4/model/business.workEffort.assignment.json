@@ -1,0 +1,28 @@
+{
+  "@part": {
+    "id": "653b7881-da9c-5b87-8d80-02f32f28e75d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party assigned to a piece of work, in a role",
+  "purposes": [
+    "who works on what",
+    "reviewers of a task"
+  ],
+  "relates": {
+    "from": "common.party.party",
+    "to": "business.workEffort.workEffort"
+  },
+  "fields": {
+    "role": {
+      "type": "code",
+      "default": "assignee",
+      "label": "Role",
+      "reference": "business.workEffort.assignmentRole"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ad9f98784a9710bb592306b9776afdab5d922efa2e188053aefa0e790efb7cde"
+  }
+}

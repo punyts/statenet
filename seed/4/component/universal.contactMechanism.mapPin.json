@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "213b33ad-37be-5cfa-bcfc-5c57baaa588a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Addresses as pins on a map, with the picked one described",
+  "purposes": [
+    "show an address on a map",
+    "pin addresses on a map",
+    "where a customer is"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "On the map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "placement": {
+          "span": 2
+        },
+        "_label": "Addresses",
+        "lat": 46,
+        "lng": -30,
+        "zoom": 2,
+        "<-markers": "$.data.contactMechanisms"
+      },
+      "list": {
+        "component": "list",
+        "placement": {
+          "span": 1
+        },
+        "divided": true,
+        "<-items": "$.data.contactMechanisms",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.label"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "On the map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "details": {
+      "type": "path",
+      "default": "$.data.contactMechanisms",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The addresses with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9bbcc7b64cc7471b23c7ed3918cf50c6ec79b50122ab6bedf79c3d269e497e53"
+  }
+}

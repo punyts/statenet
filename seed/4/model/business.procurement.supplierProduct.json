@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "26b23194-d832-5ca7-bab6-8814cf81792a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product a supplier sells us, at a cost and lead time",
+  "purposes": [
+    "who sells a product",
+    "supplier prices"
+  ],
+  "relates": {
+    "from": "business.procurement.supplier",
+    "to": "business.product.product"
+  },
+  "fields": {
+    "cost": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Cost"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "leadTime": {
+      "type": "quantity",
+      "label": "Lead time",
+      "units": "universal.quantity.timeUnit"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4fa7e59d5eaab0aed291b78010ec3535793a96c96774fc94834a7848cea9082c"
+  }
+}

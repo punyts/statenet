@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "be4cd807-f60d-5822-bb81-2e3e2bf1311f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A piece of work: a task, job or request, its plan, estimate, status and the work it is part of",
+  "purposes": [
+    "tasks of a project",
+    "jobs and maintenance work",
+    "plan work on a timeline",
+    "kanban of tasks"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "plannedStart": {
+      "type": "date",
+      "label": "Starts"
+    },
+    "plannedEnd": {
+      "type": "date",
+      "label": "Ends"
+    },
+    "estimate": {
+      "type": "number",
+      "default": 0,
+      "label": "Estimate (hours)"
+    },
+    "hours": {
+      "type": "number",
+      "default": 0,
+      "label": "Hours logged"
+    },
+    "status": {
+      "type": "code",
+      "default": "notStarted",
+      "label": "Status",
+      "reference": "business.workEffort.workStatus"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Part of",
+      "model": "business.workEffort.workEffort"
+    },
+    "project": {
+      "type": "reference",
+      "label": "Project",
+      "model": "business.project.project"
+    },
+    "assigneeName": {
+      "type": "string",
+      "label": "Assignee"
+    }
+  },
+  "subtypes": {
+    "task": {
+      "summary": "A task of a project or list",
+      "fields": {}
+    },
+    "activity": {
+      "summary": "Ongoing work with no set end",
+      "fields": {}
+    },
+    "job": {
+      "summary": "Work for a customer, billed by time",
+      "fields": {
+        "customerName": {
+          "type": "string",
+          "label": "Customer"
+        }
+      }
+    },
+    "maintenance": {
+      "summary": "Work to keep an asset running",
+      "fields": {
+        "asset": {
+          "type": "reference",
+          "label": "Asset",
+          "model": "common.asset.asset"
+        }
+      }
+    },
+    "request": {
+      "summary": "Work someone asked for",
+      "fields": {
+        "requestedBy": {
+          "type": "string",
+          "label": "Requested by"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:31d89d5e46cc7b614b59757a9a3fa6eedae4d97675c5eeaa2216304a0e872d5d"
+  }
+}

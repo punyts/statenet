@@ -1,5 +1,5 @@
 import type { AppBlueprint, ComposedPart, DatasetPart, LensPart, LogicModule, ModelPart, PatternPart, ReferencePart, ThemePart } from '@punyts/stateui-app/core';
-import { PART_KINDS, isPartName } from './partName.js';
+import { PART_KINDS, isPartName, isScreenName } from './partName.js';
 import type { PartKind } from './partName.js';
 import { INITIAL_REVISION, nextRevision } from './revision.js';
 
@@ -51,7 +51,29 @@ export function isPartKind(value: unknown): value is PartKind {
 /** Why `name` cannot name a part, or undefined when it can */
 export function partNameProblem(name: unknown): string | undefined {
     if (isPartName(name)) return undefined;
-    return `"${String(name)}" is not a part name: lower-case letters, digits and dashes, starting with a letter, at most 63 characters`;
+    return `"${String(name)}" is not a part name: one to four segments joined by dots, each a lower-case letter followed by letters, digits and dashes, at most 127 characters`;
+}
+
+/** Why `name` cannot name a screen, or undefined when it can */
+export function screenNameProblem(name: unknown): string | undefined {
+    if (isScreenName(name)) return undefined;
+    return `"${String(name)}" is not a screen name: lower-case letters, digits and dashes, starting with a letter, at most 63 characters`;
+}
+
+/**
+ * Why `name` cannot sit beside `names` under one key (docs/design/statenet-library.md, "Part names"), or undefined:
+ * a name's dots are path steps, so one name may not be the dot-prefix of another (`common.party` beside
+ * `common.party.person`), and two names may not differ only in case
+ */
+export function nestedNameProblem(name: string, names: Iterable<string>): string | undefined {
+    const lower = name.toLowerCase();
+    for (const other of names) {
+        if (other === name) continue;
+        const otherLower = other.toLowerCase();
+        if (otherLower === lower) return `"${name}" differs from the part "${other}" only in case`;
+        if (otherLower.startsWith(`${lower}.`) || lower.startsWith(`${otherLower}.`)) return `"${name}" and the part "${other}" would lie one inside the other: no name may start with another name and a dot`;
+    }
+    return undefined;
 }
 
 /** The error code of a part whose body does not have the shape of its kind, where the library has no reader of its own */

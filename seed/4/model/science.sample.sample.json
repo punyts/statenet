@@ -1,0 +1,109 @@
+{
+  "@part": {
+    "id": "1d09e9cf-9ee4-5538-af99-6d9c337e0d4b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A physical sample of a feature: who took it, where and when, what it is, how much and where it is kept",
+  "purposes": [
+    "register of lab samples",
+    "where a sample is stored",
+    "samples taken in the field",
+    "aliquots of a sample",
+    "chain of custody"
+  ],
+  "fields": {
+    "identifier": {
+      "type": "string",
+      "required": true,
+      "label": "Sample ID"
+    },
+    "sampledFeature": {
+      "type": "string",
+      "label": "Sampled feature"
+    },
+    "collectedAt": {
+      "type": "reference",
+      "label": "Collected at",
+      "model": "common.place.place"
+    },
+    "collectedBy": {
+      "type": "reference",
+      "label": "Collected by",
+      "model": "common.party.party"
+    },
+    "collector": {
+      "type": "string",
+      "label": "Collector"
+    },
+    "collectedOn": {
+      "type": "date",
+      "label": "Collected on"
+    },
+    "material": {
+      "type": "code",
+      "label": "Material",
+      "reference": "science.sample.material"
+    },
+    "amount": {
+      "type": "quantity",
+      "label": "Amount",
+      "units": "universal.quantity.volumeUnit"
+    },
+    "storage": {
+      "type": "code",
+      "label": "Storage",
+      "reference": "science.sample.storageCondition"
+    },
+    "box": {
+      "type": "string",
+      "label": "Box"
+    },
+    "position": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[a-h][0-9]{2}$"
+      },
+      "label": "Position"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Derived from",
+      "model": "science.sample.sample"
+    },
+    "keeper": {
+      "type": "string",
+      "label": "Kept by",
+      "description": "Who has the sample now: the last hand-over’s receiver, kept by the logic"
+    },
+    "status": {
+      "type": "code",
+      "default": "collected",
+      "label": "Status",
+      "reference": "science.sample.sampleStatus"
+    }
+  },
+  "subtypes": {
+    "materialSample": {
+      "summary": "A sample taken from a feature",
+      "fields": {}
+    },
+    "aliquot": {
+      "summary": "A portion of a sample, the same material",
+      "fields": {}
+    },
+    "subsample": {
+      "summary": "A part of a sample, prepared or fractionated",
+      "fields": {
+        "preparation": {
+          "type": "string",
+          "label": "Preparation"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1f81dfed1103e5f5609a8f22059f3cc5417a278ba3bb99f0f0bda7a51a968e0c"
+  }
+}

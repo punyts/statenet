@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "32cc3bd1-ca2d-5e30-b082-c76e73055b5e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A booking with a provider: confirmation code and cost",
+  "purposes": [
+    "booking confirmations",
+    "what the trip costs"
+  ],
+  "fields": {
+    "trip": {
+      "type": "reference",
+      "label": "Trip",
+      "model": "personal.travel.trip"
+    },
+    "provider": {
+      "type": "string",
+      "required": true,
+      "label": "Provider"
+    },
+    "confirmation": {
+      "type": "string",
+      "label": "Confirmation"
+    },
+    "cost": {
+      "type": "number",
+      "label": "Cost"
+    },
+    "currency": {
+      "type": "code",
+      "default": "eur",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:626c7203a86716ca8a4e43253c1e480a641bfe7c940a0e62a6b48686a3102185"
+  }
+}

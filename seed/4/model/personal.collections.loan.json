@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "30275652-0cfd-5d15-8205-f79805d7c84a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An item lent to a contact until a date",
+  "purposes": [
+    "who borrowed my book",
+    "loans overdue"
+  ],
+  "relates": {
+    "from": "personal.collections.item",
+    "to": "personal.contacts.contact"
+  },
+  "fields": {
+    "due": {
+      "type": "date",
+      "label": "Due back"
+    },
+    "returned": {
+      "type": "boolean",
+      "default": false,
+      "label": "Returned"
+    },
+    "title": {
+      "type": "string",
+      "label": "Item"
+    },
+    "borrower": {
+      "type": "string",
+      "label": "Borrower"
+    },
+    "overdue": {
+      "type": "boolean",
+      "default": false,
+      "label": "Overdue"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f202d141ddeb642723bf97c14fb49eb6a8eaf37996c34e00c0adfd1b4e40b89f"
+  }
+}

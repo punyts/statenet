@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "4d5d8757-a1a8-5b01-a7b4-36d536d9d515",
+    "kind": "data",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "model": "universal.hierarchy.node",
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1114bc0d4e71387219291e82f5af49c9102865f9e44db336a36f38f27c71b801"
+  },
+  "data": {
+    "records": {
+      "acme": {
+        "label": "Acme",
+        "kind": "company"
+      },
+      "sales": {
+        "label": "Sales",
+        "parent": "acme",
+        "kind": "division"
+      },
+      "ops": {
+        "label": "Operations",
+        "parent": "acme",
+        "kind": "division"
+      },
+      "east": {
+        "label": "Sales East",
+        "parent": "sales",
+        "kind": "team"
+      },
+      "west": {
+        "label": "Sales West",
+        "parent": "sales",
+        "kind": "team"
+      },
+      "plant": {
+        "label": "Plant",
+        "parent": "ops",
+        "kind": "team"
+      },
+      "logistics": {
+        "label": "Logistics",
+        "parent": "ops",
+        "kind": "team"
+      }
+    }
+  }
+}

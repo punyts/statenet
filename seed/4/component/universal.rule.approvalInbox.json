@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "922c3a82-3646-5f2e-8970-9f78cd3f1fad",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Requests waiting for a decision, each a row with approve and reject",
+  "purposes": [
+    "approve or reject requests",
+    "inbox of pending approvals",
+    "expense approvals by amount"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Approvals",
+    "children": {
+      "list": {
+        "component": "recordGrid",
+        "<-records": "$.data.requests",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.requestedBy",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "amount": {
+                  "_term": "Amount",
+                  "field": "amount",
+                  "format": "number"
+                },
+                "currency": {
+                  "_term": "Currency",
+                  "field": "currency"
+                },
+                "level": {
+                  "_term": "Approver",
+                  "field": "level"
+                }
+              }
+            },
+            "decide": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "reject": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "tone": "danger",
+                  "_title": "Reject"
+                },
+                "approve": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "soft",
+                  "tone": "success",
+                  "_title": "Approve"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "row": {
+      "path": "children.list.row.children",
+      "description": "More content on each request, linked to $row fields"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Approvals",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "requests": {
+      "type": "path",
+      "default": "$.data.requests",
+      "paths": [
+        "children.list.<-records"
+      ],
+      "description": "The requests to decide"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e9fc44d9a91295c84eee061378f222c2c3d35228bf96b29a6d1441ec88859b2"
+  }
+}

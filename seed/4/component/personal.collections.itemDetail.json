@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "b6b269c0-3ac8-529d-94d3-b32affca1e86",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One item’s details and its value",
+  "purposes": [
+    "details of an item",
+    "what an item is worth",
+    "item record"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.collectionItems.i3.title",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "details": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Details",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.collectionItems.i3",
+            "items": {
+              "creator": {
+                "_term": "By",
+                "field": "creator"
+              },
+              "format": {
+                "_term": "Format",
+                "field": "format"
+              },
+              "condition": {
+                "_term": "Condition",
+                "field": "condition",
+                "options": {
+                  "mint": {
+                    "_label": "Mint"
+                  },
+                  "fine": {
+                    "_label": "Fine"
+                  },
+                  "good": {
+                    "_label": "Good"
+                  },
+                  "fair": {
+                    "_label": "Fair"
+                  },
+                  "poor": {
+                    "_label": "Poor"
+                  }
+                }
+              },
+              "acquiredOn": {
+                "_term": "Got on",
+                "field": "acquiredOn"
+              }
+            }
+          }
+        }
+      },
+      "value": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Value",
+        "children": {
+          "estimate": {
+            "component": "stat",
+            "_label": "Estimate",
+            "<-value": "$.data.collectionItems.i3.estimate",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "cost": {
+            "component": "stat",
+            "_label": "Paid",
+            "<-value": "$.data.collectionItems.i3.cost",
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "item": {
+      "type": "path",
+      "default": "$.data.collectionItems.i3",
+      "paths": [
+        "children.details.children.terms.<-record"
+      ],
+      "description": "The item described"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:87869a8f8f7f5730f53bbceb3efdbc84239a9e2495ae64beaabf70007f49b3ea"
+  }
+}

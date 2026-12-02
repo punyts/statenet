@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "3aed9172-218a-588b-b1b6-68dd4ca122b1",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The activities on a record in time order",
+  "purposes": [
+    "history of a record",
+    "what happened to data and when",
+    "activity log"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "History",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "provHistorySearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.activities",
+        "columns": {
+          "name": {
+            "_title": "Activity",
+            "field": "name",
+            "sortable": true
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true
+          },
+          "startedAt": {
+            "_title": "Started",
+            "field": "startedAt",
+            "sortable": true
+          },
+          "endedAt": {
+            "_title": "Ended",
+            "field": "endedAt",
+            "sortable": true
+          }
+        },
+        "<-filter": "#provHistorySearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "History",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.activities",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dddd7d9bf98fcbdcfa8b4a8b81dd1fbf3977b8a81bf4a6d5d28af38f8c6a4224"
+  }
+}

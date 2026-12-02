@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "7cd33d9e-abcf-5382-810e-6a2cbc36857d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "citations": {
+      "model": "common.citation.citation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "formatOnTitle": {
+      "when": {
+        "path": "$.data.citations.{id}.title"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.citations.{id}.formatted",
+          "value": "{{ $.data.citations.{id}.authors + ' (' + $.data.citations.{id}.year + '). ' + $trigger + '. ' + coalesce($.data.citations.{id}.venue, '') + '.' }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:afe6da6103d9f375caab6e9d7ecb023f40200532b25b7600c18bb9cb6059cd80"
+  }
+}

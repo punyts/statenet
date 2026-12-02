@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "4fae49a8-e12d-5a8e-8dda-2694ce2579f7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A calibration of an instrument: its factor and offset",
+  "purposes": [
+    "calibration log of an instrument",
+    "when an instrument was calibrated",
+    "factor and offset applied to readings"
+  ],
+  "fields": {
+    "instrument": {
+      "type": "reference",
+      "required": true,
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    },
+    "instrumentName": {
+      "type": "string",
+      "label": "Instrument name"
+    },
+    "at": {
+      "type": "date",
+      "required": true,
+      "label": "On"
+    },
+    "factor": {
+      "type": "number",
+      "default": 1,
+      "label": "Factor"
+    },
+    "offset": {
+      "type": "number",
+      "default": 0,
+      "label": "Offset"
+    },
+    "by": {
+      "type": "string",
+      "label": "By"
+    },
+    "certificate": {
+      "type": "reference",
+      "label": "Certificate",
+      "model": "common.document.document"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ff8bf106b238c53f3d76c3e996cd866be689ed3fa724e7e9bc018c23912ebe15"
+  }
+}

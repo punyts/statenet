@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "db9f217d-d87c-554f-89e0-c68e0c312aa0",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "periods": {
+      "model": "universal.timePeriod.period"
+    }
+  },
+  "params": {},
+  "rules": {
+    "periodsThruAfterFrom": {
+      "when": {
+        "path": "$.data.periods.{id}.thruDate",
+        "if": "$trigger && $.data.periods.{id}.fromDate && $trigger < $.data.periods.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "periods: thruDate before fromDate"
+        }
+      ]
+    },
+    "periodsFromBeforeThru": {
+      "when": {
+        "path": "$.data.periods.{id}.fromDate",
+        "if": "$trigger && $.data.periods.{id}.thruDate && $trigger > $.data.periods.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "periods: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7a3998552a02f17cd22b805bf9d664a3449eedb62f4ecdb009c36278c1b44e8e"
+  }
+}

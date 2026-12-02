@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "8aa2d97f-ebd4-592b-a366-d5302665d7f4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How many units of one currency one unit of another buys, as of a date",
+  "purposes": [
+    "convert money between currencies",
+    "keep exchange rates by date",
+    "rate in force on a day"
+  ],
+  "fields": {
+    "from": {
+      "type": "code",
+      "required": true,
+      "label": "From",
+      "reference": "universal.quantity.currency"
+    },
+    "to": {
+      "type": "code",
+      "required": true,
+      "label": "To",
+      "reference": "universal.quantity.currency"
+    },
+    "rate": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Rate"
+    },
+    "asOf": {
+      "type": "date",
+      "required": true,
+      "label": "As of"
+    },
+    "source": {
+      "type": "string",
+      "label": "Source"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:81c6b34c292a8fb06822f38659d92980b2aef91ce2a85da81765fa34114b6e96"
+  }
+}

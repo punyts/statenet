@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "68f2e8b3-c618-5246-8058-5a581555d4a5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A request to buy something, before it becomes a purchase order",
+  "purposes": [
+    "request a purchase",
+    "purchase requests to approve",
+    "what the team needs to buy"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "requestedBy": {
+      "type": "string",
+      "label": "Requested by"
+    },
+    "neededBy": {
+      "type": "date",
+      "label": "Needed by"
+    },
+    "amount": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Estimate"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "approver": {
+      "type": "code",
+      "label": "Approver",
+      "reference": "universal.rule.approvalLevel"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "business.procurement.requisitionStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:faf9e8a48ee34461a0d602cc72de56c8fe73e5de315a80f2ff5893bca5b8daa0"
+  }
+}

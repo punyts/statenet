@@ -1,0 +1,28 @@
+{
+  "@part": {
+    "id": "bcc34376-7206-5eee-bb1b-a65ce8694e34",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party in a part of an order: who placed it, pays or receives it",
+  "purposes": [
+    "bill to and ship to",
+    "who approved an order"
+  ],
+  "relates": {
+    "from": "common.party.party",
+    "to": "business.order.order"
+  },
+  "fields": {
+    "role": {
+      "type": "code",
+      "required": true,
+      "label": "Role",
+      "reference": "business.order.orderRoleType"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8591488619f9ad45358778a195e1e6e7ddbb84cd24b5b238f71598cae895a4d7"
+  }
+}

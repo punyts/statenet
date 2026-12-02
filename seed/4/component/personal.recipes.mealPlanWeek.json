@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "c1150f89-4647-5597-bdbc-3d12bea729b8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The week’s meals on a calendar",
+  "purposes": [
+    "meal plan for the week",
+    "what we eat this week",
+    "plan dinners"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Meal plan",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "agenda",
+        "date": "2026-12-01",
+        "startField": "date",
+        "titleField": "title",
+        "<-records": "$.data.mealPlan"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Meal plan",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "plan": {
+      "type": "path",
+      "default": "$.data.mealPlan",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The planned meals"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68a583d3b0c55fb2c7cccd0ac941b037b7229e2dc1c69d48d4570397d9effb01"
+  }
+}

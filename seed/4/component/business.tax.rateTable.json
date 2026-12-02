@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "6c5ed087-256a-5bf1-9a9a-5ce0ab0a56eb",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Tax rates by jurisdiction, tax and category",
+  "purposes": [
+    "table of tax rates",
+    "VAT and sales tax rates",
+    "edit a tax rate"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Tax rates",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "taxRateTableSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add rate"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.taxRates",
+        "columns": {
+          "jurisdiction": {
+            "_title": "Jurisdiction",
+            "field": "jurisdiction",
+            "sortable": true,
+            "minWidth": 140,
+            "options": {
+              "us": {
+                "_label": "United States"
+              },
+              "usNy": {
+                "_label": "New York"
+              },
+              "usCa": {
+                "_label": "California"
+              },
+              "de": {
+                "_label": "Germany"
+              }
+            }
+          },
+          "rate": {
+            "_title": "Rate (%)",
+            "field": "rate",
+            "sortable": true,
+            "align": "end"
+          },
+          "taxType": {
+            "_title": "Tax",
+            "field": "taxType",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "salesTax": {
+                "_label": "Sales tax"
+              },
+              "vat": {
+                "_label": "VAT"
+              },
+              "gst": {
+                "_label": "GST"
+              },
+              "withholding": {
+                "_label": "Withholding"
+              }
+            }
+          },
+          "taxCategory": {
+            "_title": "Category",
+            "field": "taxCategory",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "standard": {
+                "_label": "Standard"
+              },
+              "reduced": {
+                "_label": "Reduced"
+              },
+              "zero": {
+                "_label": "Zero rated"
+              },
+              "exempt": {
+                "_label": "Exempt"
+              }
+            }
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#taxRateTableSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Tax rates",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.taxRates",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d35a098059e0c78819c103c4579b902094fe3e1da0359346059891712df64df2"
+  }
+}

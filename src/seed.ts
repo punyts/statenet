@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { report } from "@punyts/core";
 import type { HeldToken, JsonValue, TokenScope } from "@punyts/state-sync";
 import { BATCH_FILE } from "./FileEpochStorage.js";
+import { addressOfFolder } from "./FileNamespaceStorage.js";
 import { readAll, MAX_STREAM_BYTES } from "./streams/StreamStore.js";
 import type { StreamStore } from "./streams/StreamStore.js";
 import { STREAM_HASH, streamReferencesIn } from "./streams/records.js";
@@ -55,8 +56,11 @@ export interface SeedStream {
 /** A namespace's file in a seed folder: `<key>/<name>.json` */
 const FILE_SUFFIX = ".json";
 
-/** A step of a path in a seed: a safe file or folder name on every platform, without dots */
-const SEGMENT = /^[A-Za-z0-9_][A-Za-z0-9_-]{0,199}$/;
+/**
+ * A step of a path in a seed: a safe file or folder name on every platform, with dots only between words, so a dotted
+ * part name (`common.party.person`) is one step and no step ends in a dot
+ */
+const SEGMENT = /^(?=.{1,200}$)[A-Za-z0-9_][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_][A-Za-z0-9_-]*)*$/;
 
 type JsonObject = { [key: string]: JsonValue };
 
@@ -370,8 +374,8 @@ const exists = (path: string): Promise<boolean> =>
 
 /**
  * A statenet's data folder as a seed source, read only: each folder named by an address with dots for slashes (as the
- * file storages keep them) and its `namespace.json`. It takes no lock and removes nothing, so it reads the folder of a
- * statenet that is running: what that statenet saved
+ * file storages keep them; the steps after owner and key are the name, whose dots stay) and its `namespace.json`. It
+ * takes no lock and removes nothing, so it reads the folder of a statenet that is running: what that statenet saved
  */
 export const fileSeedSource = (dataDir: string): SeedSource => {
     const plain: SeedSource = {
@@ -379,7 +383,7 @@ export const fileSeedSource = (dataDir: string): SeedSource => {
             const names = await readdir(dataDir, { withFileTypes: true }).catch(() => []);
             return names
                 .filter((entry) => entry.isDirectory())
-                .map((entry) => entry.name.split(".").join("/"))
+                .map((entry) => addressOfFolder(entry.name))
                 .filter((address) => address.startsWith(prefix))
                 .sort();
         },

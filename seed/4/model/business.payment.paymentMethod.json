@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "e59940aa-3d3f-544d-8b59-a27a535e635e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A saved way a party pays: its kind and label, with the processor’s token kept on the server",
+  "purposes": [
+    "saved cards",
+    "how a customer pays"
+  ],
+  "fields": {
+    "party": {
+      "type": "reference",
+      "label": "Party",
+      "model": "common.party.party"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "business.payment.paymentMethodType"
+    },
+    "label": {
+      "type": "string",
+      "label": "Label",
+      "description": "What the person sees, such as the card brand; never the number"
+    },
+    "expires": {
+      "type": "string",
+      "label": "Expires"
+    },
+    "token": {
+      "type": "string",
+      "label": "Processor token",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34cb98de14e806fbfc017e38577d1c9e7abe027a3639e0eee88ffe88f644ce46"
+  }
+}

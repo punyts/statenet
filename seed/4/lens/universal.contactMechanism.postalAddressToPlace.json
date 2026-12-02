@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "788627bd-13a3-59d1-8a9a-4c2212462c88",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A postal address as a place: named by its first line and city, of type site",
+  "from": "universal.contactMechanism.contactMechanism",
+  "to": "common.place.place",
+  "operations": {
+    "nameFromLines": {
+      "op": "compute",
+      "field": "name",
+      "expression": "$.lines + ', ' + $.locality"
+    },
+    "siteType": {
+      "op": "add",
+      "field": "placeType",
+      "default": "site"
+    },
+    "dropLines": {
+      "op": "remove",
+      "field": "lines"
+    },
+    "dropLocality": {
+      "op": "remove",
+      "field": "locality"
+    },
+    "dropRegion": {
+      "op": "remove",
+      "field": "region"
+    },
+    "dropPostalCode": {
+      "op": "remove",
+      "field": "postalCode"
+    },
+    "dropCountry": {
+      "op": "remove",
+      "field": "country"
+    },
+    "dropLabel": {
+      "op": "remove",
+      "field": "label"
+    },
+    "dropFormatted": {
+      "op": "remove",
+      "field": "formatted"
+    },
+    "dropSubtype": {
+      "op": "remove",
+      "field": "subtype"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9574bb5429991ff72602c7fb56f9f0a650c99a3a94f8ff0eca6cf501dc648021"
+  }
+}

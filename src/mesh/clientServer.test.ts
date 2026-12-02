@@ -4,7 +4,7 @@ import type { Change, SyncTransport } from '@punyts/state-sync';
 import { createAuthorityUpstream, createMemoryEpochStorage, createMemoryOwnershipStore, createRelay, generateGrantKey, OwnerNode, signGrant } from '@punyts/state-sync/authority';
 import type { Access, Authority, GrantContext } from '@punyts/state-sync/authority';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { namespaceOfAddress, startClientServer } from './ClientServer.js';
+import { addressOfNamespace, namespaceOfAddress, startClientServer } from './ClientServer.js';
 
 const HOUR = 3_600_000;
 const ADDRESS = 'alice/notes/user';
@@ -50,6 +50,21 @@ function browser(url: string) {
     closers.push(() => client.stop());
     return { store, client };
 }
+
+describe('namespace names', () => {
+    it('should keep the dots of a dotted part name and read the first two steps as owner and key', () => {
+        // Arrange
+        const addresses = ['4/model/common.party.person', '7/instance/app-1.test', 'alice/notes/user'];
+
+        // Act
+        const back = addresses.map((address) => addressOfNamespace(namespaceOfAddress(address)));
+
+        // Assert
+        expect(namespaceOfAddress('4/model/common.party.person')).toBe('4.model.common.party.person');
+        expect(back).toEqual(addresses);
+        expect(addressOfNamespace('4.model')).toBeUndefined();
+    });
+});
 
 describe("a relay's browsers", () => {
     it("should tell a browser that may only request of its request and of the owner's decision, and give it the requests waiting when it connects again", async () => {

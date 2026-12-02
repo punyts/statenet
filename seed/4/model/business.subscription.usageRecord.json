@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "291cd4c3-fd5a-563b-b23a-2c1a5fcf6619",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Use of a metered subscription: how much, of what, when",
+  "purposes": [
+    "metered usage",
+    "usage over time",
+    "bill by use"
+  ],
+  "fields": {
+    "subscription": {
+      "type": "reference",
+      "required": true,
+      "label": "Subscription",
+      "model": "business.subscription.subscription"
+    },
+    "quantity": {
+      "type": "number",
+      "required": true,
+      "label": "Quantity"
+    },
+    "at": {
+      "type": "date",
+      "required": true,
+      "label": "On"
+    },
+    "meter": {
+      "type": "string",
+      "label": "Meter"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dd4be37d83181228091615c296aaa2a6f7adf39b5d501e5453d0efe7fc88ecaa"
+  }
+}

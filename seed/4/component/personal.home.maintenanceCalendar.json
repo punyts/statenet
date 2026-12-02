@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "bee3ee9d-379c-5961-9c15-9dda26713e09",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Home maintenance jobs on a month calendar by due date",
+  "purposes": [
+    "home maintenance calendar",
+    "chores due this month",
+    "when to service things"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Maintenance",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "nextDue",
+        "titleField": "title",
+        "<-records": "$.data.maintenanceTasks"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Maintenance",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "jobs": {
+      "type": "path",
+      "default": "$.data.maintenanceTasks",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The jobs"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:754594f3945e934ddebc9df0401a6cc2662e9d38148937448d406b7528352254"
+  }
+}

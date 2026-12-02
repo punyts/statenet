@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "2198f784-8c27-5ca9-9409-bf2efbcac1a4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something that happened to an asset, when, and a note",
+  "purposes": [
+    "history of an asset",
+    "service log",
+    "who moved an asset"
+  ],
+  "fields": {
+    "asset": {
+      "type": "reference",
+      "required": true,
+      "label": "Asset",
+      "model": "common.asset.asset"
+    },
+    "at": {
+      "type": "date",
+      "required": true,
+      "label": "On"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "What",
+      "reference": "common.asset.assetEventKind"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    },
+    "by": {
+      "type": "string",
+      "label": "By"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:77d6e0b24b2a5fc3b82e268bedff5a37a5592b57b31ac7e838671fa9441bb6fa"
+  }
+}

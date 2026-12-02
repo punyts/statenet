@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "2ef51f40-0b41-5256-a958-97646f3138f8",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "agreements": {
+      "model": "common.agreement.agreement"
+    }
+  },
+  "params": {},
+  "rules": {
+    "agreementFlow": {
+      "when": {
+        "path": "$.data.agreements.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>negotiation', 'negotiation>signed', 'signed>active', 'active>expired', 'negotiation>draft', 'active>terminated', 'signed>terminated']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "agreements.status: not a transition of its machine"
+        }
+      ]
+    },
+    "agreementsThruAfterFrom": {
+      "when": {
+        "path": "$.data.agreements.{id}.thruDate",
+        "if": "$trigger && $.data.agreements.{id}.fromDate && $trigger < $.data.agreements.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "agreements: thruDate before fromDate"
+        }
+      ]
+    },
+    "agreementsFromBeforeThru": {
+      "when": {
+        "path": "$.data.agreements.{id}.fromDate",
+        "if": "$trigger && $.data.agreements.{id}.thruDate && $trigger > $.data.agreements.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "agreements: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:42dae37fd20ac493364a8cc748ae700b89eb60f4538cf2783e4a342dba728778"
+  }
+}

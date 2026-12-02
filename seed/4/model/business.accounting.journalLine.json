@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "87f33000-fd75-5626-87f7-75419a803748",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A posted line of the ledger: the account it moves, debit or credit, and its entry",
+  "purposes": [
+    "general ledger lines",
+    "movements of an account",
+    "debits and credits by account"
+  ],
+  "fits": {
+    "form": [
+      "smallBusiness",
+      "enterprise",
+      "government",
+      "nonProfit"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "entry": {
+      "type": "reference",
+      "required": true,
+      "label": "Entry",
+      "model": "business.accounting.journalEntry"
+    },
+    "date": {
+      "type": "date",
+      "label": "Date"
+    },
+    "account": {
+      "type": "reference",
+      "required": true,
+      "label": "Account",
+      "model": "business.accounting.ledgerAccount"
+    },
+    "accountName": {
+      "type": "string",
+      "label": "Account name"
+    },
+    "debit": {
+      "type": "number",
+      "default": 0,
+      "label": "Debit"
+    },
+    "credit": {
+      "type": "number",
+      "default": 0,
+      "label": "Credit"
+    },
+    "memo": {
+      "type": "string",
+      "label": "Memo"
+    },
+    "costCenter": {
+      "type": "string",
+      "label": "Cost center"
+    },
+    "project": {
+      "type": "reference",
+      "label": "Project",
+      "model": "business.project.project"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46edbac33e70baad2d12e2fe75312f8c41581d964643a5e82abb91ec62bdadd8"
+  }
+}

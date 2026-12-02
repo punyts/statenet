@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "86987909-499c-5691-907a-98e388abd500",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "When to reorder a product at a place, and how many",
+  "purposes": [
+    "reorder rules",
+    "minimum stock per warehouse"
+  ],
+  "fields": {
+    "product": {
+      "type": "reference",
+      "required": true,
+      "label": "Product",
+      "model": "business.product.product"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "minimum": {
+      "type": "integer",
+      "required": true,
+      "label": "Minimum"
+    },
+    "reorderQuantity": {
+      "type": "integer",
+      "label": "Reorder quantity"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f423a3104e62bdd1df9074b71e4ad828379e846f3b8859fca56fac01da5d9570"
+  }
+}

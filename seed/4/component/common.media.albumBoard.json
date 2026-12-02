@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "fd573771-823e-552d-ab93-76a2fc38db90",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Media items in a column per album, moved between albums by drag",
+  "purposes": [
+    "sort photos into albums",
+    "organize media by album",
+    "move items between albums"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Albums",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.mediaItems",
+        "columnField": "album",
+        "labelField": "title",
+        "movable": true,
+        "columns": {
+          "launch": {
+            "_title": "Launch"
+          },
+          "office": {
+            "_title": "Office"
+          },
+          "team": {
+            "_title": "Team day"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.kind"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Albums",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "items": {
+      "type": "path",
+      "default": "$.data.mediaItems",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The media items"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dc5407ed54fa83cfe7642bc2743e14ddb8611d3354e93908332edf37100749e8"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "1a956191-3f77-5b3f-9782-2c5c3ded9e52",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Hours logged by day and task, edited in place, with the total",
+  "purposes": [
+    "timesheet",
+    "log hours",
+    "billable hours this week"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Timesheet",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Log time"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.timeEntries",
+        "columns": {
+          "partyName": {
+            "_title": "Who",
+            "field": "partyName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "sortable": true,
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "total": "sum"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "workName": {
+            "_title": "Work",
+            "field": "workName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "billable": {
+            "_title": "Billable",
+            "field": "billable",
+            "sortable": true,
+            "hideBelow": "sm",
+            "edit": "check",
+            "align": "center"
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Timesheet",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.timeEntries",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e30fa6187b4a161ebb511f9c970caaff9e72cdcd221bf3f9df46ebadc8b702db"
+  }
+}

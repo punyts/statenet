@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "a55b64b2-4c32-565e-803c-a7b3c0b8bce4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A thing an owner keeps track of: its tag, kind, status, place and who looks after it",
+  "purposes": [
+    "register of equipment",
+    "where our laptops are",
+    "who has which asset",
+    "assets on a map"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "tag": {
+      "type": "string",
+      "required": true,
+      "label": "Asset tag"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "common.asset.assetKind"
+    },
+    "status": {
+      "type": "code",
+      "default": "inService",
+      "label": "Status",
+      "reference": "common.asset.assetStatus"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Where",
+      "model": "common.place.place"
+    },
+    "custodian": {
+      "type": "string",
+      "label": "Looked after by"
+    },
+    "acquiredOn": {
+      "type": "date",
+      "label": "Acquired"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Value"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "serial": {
+      "type": "string",
+      "label": "Serial number"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b379c9428d34650eea241e0289720c72666adf7b59037fb0a9a2afadf20b6c18"
+  }
+}

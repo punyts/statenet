@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "0b45ca13-a80f-596d-9a50-6254e5bfe6c4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A reminder at a time about something, perhaps repeating",
+  "purposes": [
+    "remind me to do something",
+    "repeating reminders",
+    "what to remember today"
+  ],
+  "fields": {
+    "about": {
+      "type": "string",
+      "required": true,
+      "label": "About"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Day"
+    },
+    "time": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "label": "Time"
+    },
+    "repeat": {
+      "type": "code",
+      "label": "Repeats",
+      "reference": "universal.timePeriod.frequency"
+    },
+    "done": {
+      "type": "boolean",
+      "default": false,
+      "label": "Done"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68e4a1e8cbf480cc9426c47f9a882d742c78ee279ca561e8b82e596c691083f7"
+  }
+}

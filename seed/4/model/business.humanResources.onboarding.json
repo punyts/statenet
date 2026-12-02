@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "5dbfd0be-1830-5f8c-ad5e-d8d5bd458d01",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Bringing a new employee on board, step by step",
+  "purposes": [
+    "onboarding checklist",
+    "new hire progress"
+  ],
+  "fields": {
+    "employee": {
+      "type": "reference",
+      "required": true,
+      "label": "Employee",
+      "model": "business.humanResources.employee"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "startDate": {
+      "type": "date",
+      "label": "Starts"
+    },
+    "step": {
+      "type": "code",
+      "default": "offer",
+      "label": "Step",
+      "reference": "business.humanResources.onboardingStep"
+    },
+    "buddy": {
+      "type": "string",
+      "label": "Buddy"
+    },
+    "laptop": {
+      "type": "string",
+      "label": "Laptop"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8873e8b7c0e0b700ef499f97cf408c4297847226c0d93f579f751c9fd401545e"
+  }
+}

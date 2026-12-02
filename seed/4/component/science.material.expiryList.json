@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "3f27a393-1763-5547-8df5-944de15442cb",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Lots by expiry date, the expired ones marked",
+  "purposes": [
+    "what expires soon",
+    "expired chemicals to dispose of",
+    "expiry dates of reagents"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Expiry",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "expiryListSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.lots",
+        "columns": {
+          "name": {
+            "_title": "Material",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "expires": {
+            "_title": "Expires",
+            "field": "expires",
+            "sortable": true
+          },
+          "expired": {
+            "_title": "Expired",
+            "field": "expired",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "location": {
+            "_title": "Location",
+            "field": "location",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "lotNumber": {
+            "_title": "Lot",
+            "field": "lotNumber",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#expiryListSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Expiry",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.lots",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8d10e8784941ed50209cca4512257d0cbf8a9ee84f1789a606bc1c90a361d4d2"
+  }
+}

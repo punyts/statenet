@@ -1,0 +1,37 @@
+{
+  "@part": {
+    "id": "be0a1704-ada9-5de2-a92b-ee5948fdfb90",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A reviewer’s report on a submission",
+  "purposes": [
+    "peer review reports",
+    "what reviewers recommended"
+  ],
+  "fields": {
+    "submission": {
+      "type": "reference",
+      "required": true,
+      "label": "Submission",
+      "model": "science.publication.submission"
+    },
+    "reviewer": {
+      "type": "string",
+      "label": "Reviewer"
+    },
+    "recommendation": {
+      "type": "code",
+      "label": "Recommendation",
+      "reference": "science.publication.decision"
+    },
+    "text": {
+      "type": "string",
+      "label": "Report"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e9c23b308efcfd3334e8a1e0e2f41874aa9f10f421b12d8f85f9a33c64e6c949"
+  }
+}

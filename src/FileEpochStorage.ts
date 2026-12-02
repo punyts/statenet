@@ -3,7 +3,7 @@ import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promise
 import { join } from "node:path";
 import { FencedError, isResave, serialOf } from "@punyts/state-sync/authority";
 import type { BatchSave, EpochStorage } from "@punyts/state-sync/authority";
-import { createFileNamespaceStorage, NAMESPACE_FILE } from "./FileNamespaceStorage.js";
+import { addressOfFolder, createFileNamespaceStorage, NAMESPACE_FILE } from "./FileNamespaceStorage.js";
 import type { FileNamespaceStorageOptions } from "./FileNamespaceStorage.js";
 
 /** The file beside a namespace's that keeps the newest epoch it was saved under and the revision and serial saved under it */
@@ -179,7 +179,7 @@ export const createFileEpochStorage = (options: FileEpochStorageOptions): FileEp
         addresses: async (prefix) => {
             await recovered;
             const names = await readdir(options.dataDir, { withFileTypes: true }).catch(() => []);
-            return names.filter((entry) => entry.isDirectory()).map((entry) => entry.name.split(".").join("/")).filter((address) => address.startsWith(prefix)).sort();
+            return names.filter((entry) => entry.isDirectory()).map((entry) => addressOfFolder(entry.name)).filter((address) => address.startsWith(prefix)).sort();
         },
         close: () => {
             if (options.lock !== true) {

@@ -1,0 +1,35 @@
+{
+  "@part": {
+    "id": "5fbff1a6-fcd8-57f2-a630-11f646d31dbc",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A term of an invoice: payment days, discount for early payment",
+  "purposes": [
+    "payment terms of an invoice",
+    "early payment discount"
+  ],
+  "fields": {
+    "invoice": {
+      "type": "reference",
+      "required": true,
+      "label": "Invoice",
+      "model": "business.invoice.invoice"
+    },
+    "termType": {
+      "type": "code",
+      "required": true,
+      "label": "Term",
+      "reference": "common.agreement.termType"
+    },
+    "value": {
+      "type": "string",
+      "required": true,
+      "label": "Value"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b742e3e5980a5fe207f2fd49463e7ae5e9175e9bf7f00d37bc4fca0c66405c93"
+  }
+}

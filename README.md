@@ -61,7 +61,8 @@ namespaces, close }`; `close` closes the connections, waits for the pending save
 ## Seeds
 
 A seed is one owner's state as files: `seed/<owner>/<key>/<name>.json`, one per namespace at its address relative to
-the owner, the state as two-space JSON with a closing newline. The package ships the seed owners' seeds: `seed/2` (the
+the owner, the state as two-space JSON with a closing newline. A dotted part name keeps its dots in the file name
+(`model/common.party.person.json`); a step may not start or end with a dot or hold two in a row. The package ships the seed owners' seeds: `seed/2` (the
 demo apps), `seed/3` (the component showcase) and `seed/4` (the pattern library); seed owners are numbered 1 to 99. A seed holds only part namespaces
 (`SEED_KEYS`): it leaves out `system/` (the part index, which the node derives), `instance/` (what people did) and any
 other key, and never holds a root `server` or `runtime`. A released part keeps its `@version` (version, hash, base)
@@ -113,7 +114,10 @@ stream is at most 100 MiB and an owner's at most 1 GiB.
 
 - **Namespaces.** A connection names its namespace with its first message, the protocol's `hello`; any other first
   message is answered with an `error` and the socket is closed (1008). The namespace is loaded from storage the first
-  time it is asked for, and one authority serves every client of it.
+  time it is asked for, and one authority serves every client of it. An address `<owner>/<key>/<name>` is the
+  namespace `<owner>.<key>.<name>` (`namespaceOfAddress`); a dotted part name keeps its dots, which are path steps too,
+  and `addressOfNamespace` reads the first two steps as owner and key and the rest as the name
+  (`4.model.common.party.person` is `4/model/common.party.person`).
 - **Shape.** A namespace starts empty and the statenet creates missing parents of a change, since it does not know the
   app's shape.
 - **Emit relay.** The protocol's `emit` (a named event outside the state) is relayed between the clients of a

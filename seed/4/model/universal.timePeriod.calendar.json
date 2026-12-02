@@ -1,0 +1,40 @@
+{
+  "@part": {
+    "id": "0a893484-29f5-5c83-b285-5336c1946c1c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A working calendar: its time zone and working week",
+  "purposes": [
+    "working days of an organization",
+    "business hours calendar"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "timeZone": {
+      "type": "code",
+      "default": "utc",
+      "label": "Time zone",
+      "reference": "universal.timePeriod.timeZone"
+    },
+    "workWeek": {
+      "type": "array",
+      "default": [
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday"
+      ],
+      "label": "Working days"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5a35a16020dbfe7bbafef3a147a2452158e0e82cb0e1dd0c1b590e028fd0863f"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "3d6d6cda-0bb7-553f-a1af-ef2145e16a11",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Hours a party worked on a piece of work on a day, billable or not",
+  "purposes": [
+    "timesheets",
+    "log hours on a task",
+    "billable time"
+  ],
+  "fields": {
+    "party": {
+      "type": "reference",
+      "label": "Who",
+      "model": "common.party.party"
+    },
+    "partyName": {
+      "type": "string",
+      "label": "Name"
+    },
+    "workEffort": {
+      "type": "reference",
+      "required": true,
+      "label": "Work",
+      "model": "business.workEffort.workEffort"
+    },
+    "workName": {
+      "type": "string",
+      "label": "Work name"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "hours": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 24
+        }
+      },
+      "label": "Hours"
+    },
+    "billable": {
+      "type": "boolean",
+      "default": true,
+      "label": "Billable"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b588125fef078a69326b4a70d67b3b81ec587c5ef28fe3caf4d9ebaed0485180"
+  }
+}

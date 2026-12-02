@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "5990c723-c410-5b35-888e-1569edd8a80c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "documents": {
+      "model": "common.document.document"
+    }
+  },
+  "params": {},
+  "rules": {
+    "documentFlow": {
+      "when": {
+        "path": "$.data.documents.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>inReview', 'inReview>approved', 'approved>published', 'inReview>draft', 'published>archived']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "documents.status: not a transition of its machine"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9c001bd9f3bc4b011770eda3c5f3580f8d5182d045b15b2b300a22fb542feeda"
+  }
+}

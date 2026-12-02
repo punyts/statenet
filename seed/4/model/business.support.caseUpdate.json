@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "3d7d0cc2-bd9f-5ba7-a8a8-d2e291ffa3e1",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A reply or note on a case, public or internal",
+  "purposes": [
+    "conversation on a ticket",
+    "internal notes on a case"
+  ],
+  "fields": {
+    "case": {
+      "type": "reference",
+      "required": true,
+      "label": "Case",
+      "model": "business.support.supportCase"
+    },
+    "author": {
+      "type": "string",
+      "required": true,
+      "label": "Author"
+    },
+    "text": {
+      "type": "string",
+      "required": true,
+      "label": "Text"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "public": {
+      "type": "boolean",
+      "default": true,
+      "label": "Seen by the customer"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0cc9fde484b035fff0fed996b39e43b1134305655836d2ec321e3bec8e9acea0"
+  }
+}

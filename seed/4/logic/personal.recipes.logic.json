@@ -1,0 +1,32 @@
+{
+  "@part": {
+    "id": "ae637fdd-269e-5094-9e42-7187bb6d5047",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "shoppingItems": {
+      "model": "personal.recipes.shoppingItem"
+    }
+  },
+  "params": {},
+  "rules": {
+    "boughtOn": {
+      "when": {
+        "path": "$.data.shoppingItems.{id}.checked",
+        "is": true
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.shoppingItems.{id}.boughtOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b7647f68edd88ca9dcf95a757cd256de7c33a1843c24f259ce599ba4853012d"
+  }
+}

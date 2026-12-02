@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "868cc55f-c67a-5459-a430-fb8e786d5e5c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "assets": {
+      "model": "common.asset.asset"
+    }
+  },
+  "params": {},
+  "rules": {
+    "tagKeyOnTag": {
+      "when": {
+        "path": "$.data.assets.{id}.tag"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.assets.{id}.tagKey",
+          "value": "{{ $.data.assets.{id}.tag }}"
+        }
+      ]
+    },
+    "tagKeyUnique": {
+      "when": {
+        "path": "$.data.assets.{id}.tagKey",
+        "if": "$trigger && count($.data.assets, 'tagKey', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "assets: an asset tag is unique"
+        }
+      ]
+    },
+    "assetFlow": {
+      "when": {
+        "path": "$.data.assets.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['ordered>inService', 'inService>retired', 'inService>inRepair', 'inService>lost', 'inRepair>inService', 'inRepair>retired', 'lost>inService']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "assets.status: not a transition of its machine"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:70e3b04fa344201957bc71245cb5e67026cc9cd9c9c91efa416ac90ce5c509fd"
+  }
+}

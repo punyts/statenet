@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "e37ebe91-9b20-5010-adcd-b6849df7c403",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A deduction an employee has from each pay: an amount or a percent",
+  "purposes": [
+    "tax and pension deductions",
+    "standing deductions of an employee"
+  ],
+  "fields": {
+    "employee": {
+      "type": "reference",
+      "required": true,
+      "label": "Employee",
+      "model": "business.humanResources.employee"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "business.payroll.deductionType"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount"
+    },
+    "percent": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Percent"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46956ffa130ea37aed22f456ab9124785eae867bae54a5b571538d4792428aef"
+  }
+}

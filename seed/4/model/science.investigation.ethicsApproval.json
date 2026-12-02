@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "39946fdf-316f-574d-8f63-9d2c603beed4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An ethics approval of an investigation and when it lapses",
+  "purposes": [
+    "ethics approvals",
+    "when approval expires"
+  ],
+  "fields": {
+    "investigation": {
+      "type": "reference",
+      "required": true,
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "board": {
+      "type": "string",
+      "label": "Board"
+    },
+    "reference": {
+      "type": "string",
+      "label": "Reference"
+    },
+    "document": {
+      "type": "reference",
+      "label": "Letter",
+      "model": "common.document.document"
+    },
+    "approvedOn": {
+      "type": "date",
+      "label": "Approved on"
+    },
+    "expires": {
+      "type": "date",
+      "label": "Expires"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:646c0e254e517fd67eef1c9e144d1841e202982f80b03c7c1138708fd482c99e"
+  }
+}

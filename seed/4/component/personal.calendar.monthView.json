@@ -1,0 +1,52 @@
+{
+  "@part": {
+    "id": "8020256c-9fae-503b-b13c-5b060b2c2298",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Appointments on a month calendar",
+  "purposes": [
+    "my month",
+    "appointments by month",
+    "plan the month"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "December",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "start",
+        "endField": "end",
+        "titleField": "title",
+        "<-records": "$.data.appointments"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "December",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "appointments": {
+      "type": "path",
+      "default": "$.data.appointments",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The appointments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3d46196674dc0c558036b413fc0f7b74647e8ad5ef0de9cc92a7e9e2f7c49351"
+  }
+}

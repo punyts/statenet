@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "0897ee2d-3d37-52b8-88ac-d5eeed96da7a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "One component of an uncertainty budget: its source, kind and standard uncertainty",
+  "purposes": [
+    "uncertainty budget of a measurement",
+    "combine uncertainty components"
+  ],
+  "fields": {
+    "series": {
+      "type": "reference",
+      "required": true,
+      "label": "Series",
+      "model": "science.measurement.series"
+    },
+    "source": {
+      "type": "string",
+      "required": true,
+      "label": "Source"
+    },
+    "kind": {
+      "type": "code",
+      "default": "typeB",
+      "label": "Kind",
+      "reference": "science.measurement.uncertaintyKind"
+    },
+    "standardUncertainty": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Standard uncertainty"
+    },
+    "squared": {
+      "type": "number",
+      "label": "Squared",
+      "description": "Kept by the logic, summed for the combined uncertainty"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1c2c94de9065b250cc664aa6e043b511efe7ef4dd3f54173d11f69987a357d24"
+  }
+}

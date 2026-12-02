@@ -1,0 +1,100 @@
+{
+  "@part": {
+    "id": "ad9fa19d-2aa4-55b2-b0ac-c3bd3e6ceb9c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Risks plotted by likelihood and impact beside the risk register",
+  "purposes": [
+    "risk matrix",
+    "risk register",
+    "which risks matter most"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Risks",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "scatter",
+            "x": "likelihood",
+            "legend": "none",
+            "<-records": "$.data.risks",
+            "series": {
+              "impact": {
+                "field": "impact",
+                "_label": "Impact"
+              }
+            },
+            "_title": "Likelihood and impact"
+          }
+        }
+      },
+      "register": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Register",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.risks",
+            "sortBy": "score",
+            "sortDir": "desc",
+            "columns": {
+              "title": {
+                "_title": "Risk",
+                "field": "title"
+              },
+              "score": {
+                "_title": "Score",
+                "field": "score",
+                "align": "end",
+                "format": "number"
+              },
+              "owner": {
+                "_title": "Owner",
+                "field": "owner",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Risks",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "risks": {
+      "type": "path",
+      "default": "$.data.risks",
+      "paths": [
+        "children.chart.children.chart.<-records",
+        "children.register.children.table.<-items"
+      ],
+      "description": "The risks"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fcbbb1f6842a075a75e6664c6ef0ddfde5accca2a5d4e94396fc8e3974a688e5"
+  }
+}

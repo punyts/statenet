@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "34fffc6e-61e5-587b-acab-3a80b622673d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "trips": {
+      "model": "personal.travel.trip"
+    },
+    "travelDocuments": {
+      "model": "personal.travel.travelDocument"
+    },
+    "bookings": {
+      "model": "personal.travel.booking"
+    }
+  },
+  "params": {},
+  "rules": {
+    "tripsThruAfterFrom": {
+      "when": {
+        "path": "$.data.trips.{id}.thruDate",
+        "if": "$trigger && $.data.trips.{id}.fromDate && $trigger < $.data.trips.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "trips: thruDate before fromDate"
+        }
+      ]
+    },
+    "tripsFromBeforeThru": {
+      "when": {
+        "path": "$.data.trips.{id}.fromDate",
+        "if": "$trigger && $.data.trips.{id}.thruDate && $trigger > $.data.trips.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "trips: fromDate after thruDate"
+        }
+      ]
+    },
+    "documentExpiresBeforeTrip": {
+      "when": {
+        "path": "$.data.travelDocuments.{id}.expires",
+        "if": "!!$.data.travelDocuments.{id}.trip"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.travelDocuments.{id}.expiresBeforeTrip",
+          "value": "{{ !!$trigger && $trigger < coalesce(at(at($.data.trips, $.data.travelDocuments.{id}.trip), 'thruDate'), '') }}"
+        }
+      ]
+    },
+    "tripCost": {
+      "when": {
+        "path": "$.data.bookings.{id}.cost",
+        "if": "!!$.data.bookings.{id}.trip"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.trips.{{ $.data.bookings.{id}.trip }}.cost",
+          "value": "{{ coalesce(at(at($.data.trips, $.data.bookings.{id}.trip), 'cost'), 0) + coalesce($trigger, 0) - coalesce($previous, 0) }}"
+        }
+      ]
+    },
+    "bookingLeavesTrip": {
+      "when": {
+        "path": "$.data.bookings.{id}.trip",
+        "if": "!!$previous && $previous !== $trigger"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.trips.{{ $previous }}.cost",
+          "value": "{{ coalesce(at(at($.data.trips, $previous), 'cost'), 0) - coalesce($.data.bookings.{id}.cost, 0) }}"
+        }
+      ]
+    },
+    "bookingJoinsTrip": {
+      "when": {
+        "path": "$.data.bookings.{id}.trip",
+        "if": "!!$previous && !!$trigger && $previous !== $trigger"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.trips.{{ $trigger }}.cost",
+          "value": "{{ coalesce(at(at($.data.trips, $trigger), 'cost'), 0) + coalesce($.data.bookings.{id}.cost, 0) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:087bc7aae276dfc42a52cdd71f8086f88ef81756e4fd14ffeeca26399fd0ece7"
+  }
+}

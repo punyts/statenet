@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "cf8a6b5c-fdce-588c-bc3f-76b1a608e67c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Who signs an agreement, in which role, and who has signed",
+  "purposes": [
+    "collect signatures",
+    "who still has to sign",
+    "signatories of a contract"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Signatures",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.signatories",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.role",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "signedOn": {
+                  "_term": "Signed on",
+                  "field": "signedOn"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Signatures",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "signatories": {
+      "type": "path",
+      "default": "$.data.signatories",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The parties to the agreement"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b37580be73da08b9299b9a559a9a051558fbb7d91dd6d9f85dc0df6d716f810c"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "5b0d8710-af73-5188-8756-42689bf80a6c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "campaigns": {
+      "model": "business.fundraising.campaign"
+    },
+    "donations": {
+      "model": "business.fundraising.donation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "campaignsThruAfterFrom": {
+      "when": {
+        "path": "$.data.campaigns.{id}.thruDate",
+        "if": "$trigger && $.data.campaigns.{id}.fromDate && $trigger < $.data.campaigns.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "campaigns: thruDate before fromDate"
+        }
+      ]
+    },
+    "campaignsFromBeforeThru": {
+      "when": {
+        "path": "$.data.campaigns.{id}.fromDate",
+        "if": "$trigger && $.data.campaigns.{id}.thruDate && $trigger > $.data.campaigns.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "campaigns: fromDate after thruDate"
+        }
+      ]
+    },
+    "progressFromRaised": {
+      "when": {
+        "path": "$.data.campaigns.{id}.raised"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.campaigns.{id}.progress",
+          "value": "{{ $.data.campaigns.{id}.goal > 0 ? round($trigger / $.data.campaigns.{id}.goal * 100, 0) : 0 }}"
+        }
+      ]
+    },
+    "progressFromGoal": {
+      "when": {
+        "path": "$.data.campaigns.{id}.goal"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.campaigns.{id}.progress",
+          "value": "{{ $trigger > 0 ? round(coalesce($.data.campaigns.{id}.raised, 0) / $trigger * 100, 0) : 0 }}"
+        }
+      ]
+    },
+    "acknowledged": {
+      "when": {
+        "path": "$.data.donations.{id}.acknowledgedAt"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.donations.{id}.acknowledgementDue",
+          "value": "{{ !$trigger }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ab79489ac1bb31e5224a0f1c1a1bcaecfd5fa5a23ba389588f481625cfd9eb2c"
+  }
+}

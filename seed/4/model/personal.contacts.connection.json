@@ -1,0 +1,33 @@
+{
+  "@part": {
+    "id": "6bca07bd-bf2c-5bae-962f-6fe36e5ef662",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How two contacts are connected: family, friend, colleague",
+  "purposes": [
+    "family tree of contacts",
+    "who knows whom",
+    "friends of a friend"
+  ],
+  "relates": {
+    "from": "personal.contacts.contact",
+    "to": "personal.contacts.contact"
+  },
+  "fields": {
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "personal.contacts.connectionKind"
+    },
+    "toName": {
+      "type": "string",
+      "label": "Connected to"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e20aa1e52d353d2d8eeddccbc99d0e860e0fce805e0f53000b7d82868071f673"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "1d8f8e2f-777a-5368-b7b5-4dc84cb359e4",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "view": {
+      "model": "universal.collection.viewState"
+    }
+  },
+  "params": {},
+  "rules": {
+    "firstPageOnFilter": {
+      "when": {
+        "path": "$.data.view.{id}.filter"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.view.{id}.page",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:87eeea8d2584cb419f6d6d4b8d60cc0d5e6c458ee15702d0f0fcd51be18dd266"
+  }
+}

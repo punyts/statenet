@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "d02ea889-80b4-5372-bd58-f951952b1abc",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A well of a plate: its position, what it holds and its result",
+  "purposes": [
+    "plate layout",
+    "results by well",
+    "standards and blanks of a plate"
+  ],
+  "fields": {
+    "assay": {
+      "type": "reference",
+      "required": true,
+      "label": "Assay",
+      "model": "science.assay.assay"
+    },
+    "position": {
+      "type": "string",
+      "required": true,
+      "label": "Position"
+    },
+    "sample": {
+      "type": "reference",
+      "label": "Sample",
+      "model": "science.sample.sample"
+    },
+    "kind": {
+      "type": "code",
+      "default": "sample",
+      "label": "Kind",
+      "reference": "science.assay.wellKind"
+    },
+    "label": {
+      "type": "string",
+      "label": "Label"
+    },
+    "result": {
+      "type": "number",
+      "label": "Result"
+    },
+    "unit": {
+      "type": "code",
+      "label": "Unit",
+      "reference": "science.observation.measurementUnit"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34498fa92129088a4fac293c7a7fe6b5c23c84b3f7b267313095ffa98909ec32"
+  }
+}

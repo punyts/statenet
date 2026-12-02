@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "aa7d727e-671e-5de5-aa0f-9216dbb26902",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A transaction as a business cash book entry, for a sole proprietor separating business spending",
+  "from": "personal.budget.transaction",
+  "to": "business.accounting.cashEntry",
+  "operations": {
+    "direction": {
+      "op": "compute",
+      "field": "direction",
+      "expression": "$.amount < 0 ? 'out' : 'in'"
+    },
+    "amount": {
+      "op": "compute",
+      "field": "amount",
+      "expression": "$.amount < 0 ? 0 - $.amount : $.amount"
+    },
+    "memo": {
+      "op": "compute",
+      "field": "memo",
+      "expression": "$.memo ? $.payee + ' ' + $.memo : $.payee"
+    },
+    "dropPayee": {
+      "op": "remove",
+      "field": "payee"
+    },
+    "dropCategory": {
+      "op": "remove",
+      "field": "category"
+    },
+    "dropAccount": {
+      "op": "remove",
+      "field": "account"
+    },
+    "category": {
+      "op": "add",
+      "field": "category",
+      "default": "other"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e9b17b2bb09c624fd2a64332647d5a0e8fd8b731f0fc7e4b282f63e68057f3ac"
+  }
+}

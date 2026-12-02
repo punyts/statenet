@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "d7b1fb14-605b-539c-b25b-dbc6bc28b783",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "envelopes": {
+      "model": "personal.budget.envelope"
+    },
+    "bills": {
+      "model": "personal.budget.bill"
+    },
+    "savingsGoals": {
+      "model": "personal.budget.savingsGoal"
+    }
+  },
+  "params": {
+    "billNoticeDays": {
+      "type": "number",
+      "default": 7
+    }
+  },
+  "rules": {
+    "leftOnSpent": {
+      "when": {
+        "path": "$.data.envelopes.{id}.spent"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.envelopes.{id}.left",
+          "value": "{{ round($.data.envelopes.{id}.amount - $trigger, 2) }}"
+        }
+      ]
+    },
+    "overspent": {
+      "when": {
+        "path": "$.data.envelopes.{id}.spent"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.envelopes.{id}.overspent",
+          "value": "{{ $trigger > $.data.envelopes.{id}.amount }}"
+        }
+      ]
+    },
+    "billDue": {
+      "when": {
+        "path": "$.data.bills.{id}.due"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bills.{id}.dueSoon",
+          "value": "{{ !$.data.bills.{id}.paid && ((floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice($trigger, 5, 7)) + 9) % 12) + 2) / 5) + number(slice($trigger, 8, 10)) - 1) - 719468) - (floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice(today(), 5, 7)) + 9) % 12) + 2) / 5) + number(slice(today(), 8, 10)) - 1) - 719468)) <= $params.billNoticeDays }}"
+        }
+      ]
+    },
+    "goalProgress": {
+      "when": {
+        "path": "$.data.savingsGoals.{id}.saved"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.savingsGoals.{id}.progress",
+          "value": "{{ round($trigger / $.data.savingsGoals.{id}.target * 100) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:95fd5c988918086aa4fa98ac2bd7ebdf23ef5d7485e036a3cb4f5da5fa07a93d"
+  }
+}

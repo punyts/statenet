@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "edc77dd8-94d1-567a-aa83-cbc9605d4b76",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "rates": {
+      "model": "universal.quantity.exchangeRate"
+    }
+  },
+  "params": {},
+  "rules": {
+    "noSameCurrency": {
+      "when": {
+        "path": "$.data.rates.{id}.to",
+        "if": "$trigger === $.data.rates.{id}.from"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rates: a rate converts between two currencies"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6c93d2589566bed7ec4a18197f5e09292bfd72a7c00d6729cefc3e8102af6ba1"
+  }
+}

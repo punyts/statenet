@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "9738efb9-5454-5cfa-b4e2-47750be7c3dd",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One donor: what they gave, their segment and their gifts",
+  "purposes": [
+    "donor profile",
+    "giving history of a donor",
+    "major donor overview"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Maria Rivera",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "facts": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Donor",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.donors.rivera",
+            "items": {
+              "segment": {
+                "_term": "Segment",
+                "field": "segment",
+                "options": {
+                  "major": {
+                    "_label": "Major donor"
+                  },
+                  "regular": {
+                    "_label": "Regular giver"
+                  },
+                  "lapsed": {
+                    "_label": "Lapsed"
+                  },
+                  "first": {
+                    "_label": "First gift"
+                  }
+                }
+              },
+              "totalGiven": {
+                "_term": "Given in total",
+                "field": "totalGiven",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "lastGift": {
+                "_term": "Last gift",
+                "field": "lastGift"
+              },
+              "fromDate": {
+                "_term": "Donor since",
+                "field": "fromDate"
+              }
+            }
+          }
+        }
+      },
+      "gifts": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Gifts",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.donations",
+            "where": {
+              "donor": "rivera"
+            },
+            "columns": {
+              "receivedOn": {
+                "_title": "Received",
+                "field": "receivedOn"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "campaignName": {
+                "_title": "Campaign",
+                "field": "campaignName",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Maria Rivera",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "donor": {
+      "type": "path",
+      "default": "$.data.donors.rivera",
+      "paths": [
+        "children.facts.children.terms.<-record"
+      ],
+      "description": "The donor"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5794303916a29a28f6e290d49b47d8c31aed9632df1869f87ae0e7322d431656"
+  }
+}

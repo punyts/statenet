@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "5dc3be71-4ac6-5f8d-ac2c-3d7047f3dd51",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "employees": {
+      "model": "business.humanResources.employee"
+    },
+    "leaveRequests": {
+      "model": "business.humanResources.leaveRequest"
+    },
+    "onboardings": {
+      "model": "business.humanResources.onboarding"
+    }
+  },
+  "params": {},
+  "rules": {
+    "leaveFlow": {
+      "when": {
+        "path": "$.data.leaveRequests.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['submitted>approved', 'approved>taken', 'submitted>rejected']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leaveRequests.status: not a transition of its machine"
+        }
+      ]
+    },
+    "leaveRequestsThruAfterFrom": {
+      "when": {
+        "path": "$.data.leaveRequests.{id}.thruDate",
+        "if": "$trigger && $.data.leaveRequests.{id}.fromDate && $trigger < $.data.leaveRequests.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leaveRequests: thruDate before fromDate"
+        }
+      ]
+    },
+    "leaveRequestsFromBeforeThru": {
+      "when": {
+        "path": "$.data.leaveRequests.{id}.fromDate",
+        "if": "$trigger && $.data.leaveRequests.{id}.thruDate && $trigger > $.data.leaveRequests.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leaveRequests: fromDate after thruDate"
+        }
+      ]
+    },
+    "onboardingFlow": {
+      "when": {
+        "path": "$.data.onboardings.{id}.step",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['offer>paperwork', 'paperwork>equipment', 'equipment>training', 'training>done']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "onboardings.step: not a transition of its machine"
+        }
+      ]
+    },
+    "leaveBalance": {
+      "when": {
+        "path": "$.data.leaveRequests.{id}.status",
+        "is": "approved",
+        "if": "$.data.leaveRequests.{id}.kind === 'vacation' && $.data.leaveRequests.{id}.days > coalesce(at(at($.data.employees, $.data.leaveRequests.{id}.employee), 'leaveBalance'), 0)"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leaveRequests: more days than the employee has left"
+        }
+      ]
+    },
+    "notOwnManager": {
+      "when": {
+        "path": "$.data.employees.{id}.reportsTo",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "employees: nobody reports to themselves"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e0181f1568716e1882b78871c8ebcfafe3458f3031d86047e69768fbb541afb"
+  }
+}

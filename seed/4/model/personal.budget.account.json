@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "9bd5d9f1-d58b-5797-81f3-977155424310",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A money account a person keeps: its kind, institution and balance (never its number)",
+  "purposes": [
+    "my bank accounts",
+    "balances of my accounts",
+    "net worth across accounts"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "personal.budget.accountKind"
+    },
+    "institution": {
+      "type": "string",
+      "label": "Bank"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "label": "Balance"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9a8e082815db20e36b9fffe58cf2f0506cdfe846c6face1db7c1a6200be26023"
+  }
+}

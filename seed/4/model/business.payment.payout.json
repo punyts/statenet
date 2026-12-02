@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "25a8cd17-4dba-58a2-b8c5-290cfba168ba",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Money the processor pays out to the organization on a date",
+  "purposes": [
+    "payout schedule",
+    "when money arrives"
+  ],
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "amount": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "pending",
+      "label": "Status",
+      "reference": "business.payment.paymentStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c511af55a684ef2700e7575e2b5048490f3ae24e7923e856e13b6eb2990dc43"
+  }
+}

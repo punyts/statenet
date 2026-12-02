@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "cbdc806a-c305-5bdc-a389-aabfc38c7598",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A vital as a measurement observation of the person: its type as the observed property, the day at midnight UTC",
+  "from": "personal.health.vital",
+  "to": "science.observation.observation",
+  "operations": {
+    "asMeasurement": {
+      "op": "add",
+      "field": "subtype",
+      "default": "measurement"
+    },
+    "feature": {
+      "op": "add",
+      "field": "featureOfInterest",
+      "default": "The person"
+    },
+    "property": {
+      "op": "compute",
+      "field": "property",
+      "expression": "$.vitalType === 'weight' ? 'bodyMass' : $.vitalType === 'temperature' ? 'bodyTemperature' : $.vitalType"
+    },
+    "dropType": {
+      "op": "remove",
+      "field": "vitalType"
+    },
+    "time": {
+      "op": "compute",
+      "field": "phenomenonTime",
+      "expression": "$.at + 'T00:00:00Z'"
+    },
+    "dropAt": {
+      "op": "remove",
+      "field": "at"
+    },
+    "status": {
+      "op": "add",
+      "field": "status",
+      "default": "final"
+    },
+    "dropHeight": {
+      "op": "remove",
+      "field": "heightM"
+    },
+    "dropBmi": {
+      "op": "remove",
+      "field": "bmi"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0a36c8704e61817e779d55097f3938a63dded2e814bb21491bfb85d36ace377f"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "@part": {
+    "id": "2d3526be-8c18-5574-8696-e03c2d63e28c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A contact detail used by an {owner} record for a purpose, for a time",
+  "purposes": [
+    "which address is for billing",
+    "the primary phone of a person",
+    "contact details by purpose"
+  ],
+  "relates": {
+    "from": "{owner}",
+    "to": "universal.contactMechanism.contactMechanism"
+  },
+  "fields": {
+    "purpose": {
+      "type": "code",
+      "required": true,
+      "label": "Purpose",
+      "reference": "universal.contactMechanism.contactPurpose"
+    },
+    "openPurpose": {
+      "type": "string",
+      "label": "Open purpose",
+      "description": "Kept by the logic so a guard can find a duplicate; empty once the record ends"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2945af1215a5a4a30dbfd0a9bf7fea1e6bb12f809270b34cb12b2767eef60aae"
+  }
+}

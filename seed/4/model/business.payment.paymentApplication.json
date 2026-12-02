@@ -1,0 +1,32 @@
+{
+  "@part": {
+    "id": "74d1dd6e-21f6-544e-96d3-05cf3a0bd5bb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How much of a payment settles an invoice",
+  "purposes": [
+    "apply a payment to invoices",
+    "what a payment paid"
+  ],
+  "relates": {
+    "from": "business.payment.payment",
+    "to": "business.invoice.invoice"
+  },
+  "fields": {
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8dffcbf0c5af0725c9ba5d3c53d85a5935d9618776fddd32e18561c4adb3d618"
+  }
+}

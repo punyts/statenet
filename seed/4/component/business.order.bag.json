@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "a11c8b76-de00-58ec-9056-443927a7dfde",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The bag: its lines with quantities, the totals and a checkout button",
+  "purposes": [
+    "shopping bag",
+    "cart with totals",
+    "review items before checkout"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Your bag",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "lines": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Items",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.orderItems",
+            "where": {
+              "order": "so1044"
+            },
+            "columns": {
+              "description": {
+                "_title": "Item",
+                "field": "description",
+                "minWidth": 140
+              },
+              "quantity": {
+                "_title": "Qty",
+                "field": "quantity",
+                "align": "end",
+                "edit": "number"
+              },
+              "lineTotal": {
+                "_title": "Total",
+                "field": "lineTotal",
+                "align": "end",
+                "format": "number"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "summary": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Summary",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.orders.so1044",
+            "items": {
+              "itemCount": {
+                "_term": "Items",
+                "field": "itemCount"
+              },
+              "subtotal": {
+                "_term": "Subtotal",
+                "field": "subtotal",
+                "format": "number"
+              },
+              "adjustments": {
+                "_term": "Adjustments",
+                "field": "adjustments",
+                "format": "number"
+              }
+            }
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Total",
+            "format": "currency",
+            "currency": "USD",
+            "<-value": "$.data.orders.so1044.total"
+          },
+          "go": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "checkout": {
+                "component": "button",
+                "_title": "Check out"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Your bag",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "bag": {
+      "type": "path",
+      "default": "$.data.orders.so1044",
+      "paths": [
+        "children.summary.children.terms.<-record"
+      ],
+      "description": "The draft order"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3f417fddf2bf31ddfac67a8b639b6a596a2506210358dfa75f54a7f33a38d970"
+  }
+}

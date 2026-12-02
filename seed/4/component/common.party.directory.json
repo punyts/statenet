@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "cecab3d6-f8d0-5c40-9b37-af1bf11dc5ee",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every person and organization with a search box, grouped by kind",
+  "purposes": [
+    "directory of people and organizations",
+    "search contacts",
+    "list of customers and suppliers"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Directory",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "directorySearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add party"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.parties",
+        "columns": {
+          "displayName": {
+            "_title": "Name",
+            "field": "displayName",
+            "sortable": true
+          },
+          "jobTitle": {
+            "_title": "Job title",
+            "field": "jobTitle",
+            "sortable": true
+          },
+          "parent": {
+            "_title": "Part of",
+            "field": "parent",
+            "sortable": true
+          }
+        },
+        "<-filter": "#directorySearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "subtype"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Directory",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.parties",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ae6841fa5822a562f9f86e66eb804be023aa873d06d5257a8cdf851d9821f357"
+  }
+}

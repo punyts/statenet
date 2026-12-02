@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "a69806cc-2512-5308-9cec-19c7529631a8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The plans side by side: price, allowance and features",
+  "purposes": [
+    "compare pricing plans",
+    "choose a plan",
+    "upgrade a subscription"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Plans",
+    "children": {
+      "plans": {
+        "component": "recordGrid",
+        "<-records": "$.data.plans",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.meter",
+          "children": {
+            "price": {
+              "component": "stat",
+              "_label": "Per month",
+              "format": "currency",
+              "currency": "USD",
+              "<-value": "$row.price"
+            },
+            "allowance": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "allowance": {
+                  "_term": "Included",
+                  "field": "allowance",
+                  "format": "number"
+                }
+              }
+            },
+            "choose": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "pick": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "soft",
+                  "_title": "Choose"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Plans",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "plans": {
+      "type": "path",
+      "default": "$.data.plans",
+      "paths": [
+        "children.plans.<-records"
+      ],
+      "description": "The plans"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ad16d0f94633b5858800914d42bf8b50c8218e9f2781ad9c938a4a78d725a76"
+  }
+}

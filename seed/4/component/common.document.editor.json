@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "043364e8-af73-5942-953b-a13d1a942507",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Write a document: its title and its body in a rich-text editor",
+  "purposes": [
+    "write a document",
+    "edit a policy",
+    "rich text editor with a title"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Edit document",
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "title": {
+            "component": "textField",
+            "_label": "Title",
+            "required": true,
+            "<-value": "$.data.documents.d3.title"
+          },
+          "body": {
+            "component": "richTextField",
+            "_label": "Body",
+            "<-value": "$.data.documents.d3.body"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Save",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Edit document",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a973eb4f15a030bcafa3f05a19e24b30e28f24c05ccc13eceb547158b889a540"
+  }
+}

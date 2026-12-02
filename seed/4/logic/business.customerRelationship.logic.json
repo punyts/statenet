@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "b7ab4ca4-2cfc-5ba2-ba8f-90e84b2dfc66",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "leads": {
+      "model": "business.customerRelationship.lead"
+    },
+    "opportunities": {
+      "model": "business.customerRelationship.opportunity"
+    }
+  },
+  "params": {},
+  "rules": {
+    "leadFlow": {
+      "when": {
+        "path": "$.data.leads.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['new>contacted', 'contacted>qualified', 'qualified>converted', 'new>disqualified', 'contacted>disqualified', 'qualified>disqualified']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leads.status: not a transition of its machine"
+        }
+      ]
+    },
+    "opportunityFlow": {
+      "when": {
+        "path": "$.data.opportunities.{id}.stage",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['prospecting>proposal', 'proposal>negotiation', 'negotiation>won', 'prospecting>lost', 'proposal>lost', 'negotiation>lost', 'negotiation>proposal']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "opportunities.stage: not a transition of its machine"
+        }
+      ]
+    },
+    "weightedOnAmount": {
+      "when": {
+        "path": "$.data.opportunities.{id}.amount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.opportunities.{id}.weighted",
+          "value": "{{ round(coalesce($.data.opportunities.{id}.amount, 0) * coalesce($.data.opportunities.{id}.probability, 0) / 100, 2) }}"
+        }
+      ]
+    },
+    "weightedOnProbability": {
+      "when": {
+        "path": "$.data.opportunities.{id}.probability"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.opportunities.{id}.weighted",
+          "value": "{{ round(coalesce($.data.opportunities.{id}.amount, 0) * coalesce($.data.opportunities.{id}.probability, 0) / 100, 2) }}"
+        }
+      ]
+    },
+    "wonIsCertain": {
+      "when": {
+        "path": "$.data.opportunities.{id}.stage",
+        "is": "won"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.opportunities.{id}.probability",
+          "value": 100
+        }
+      ]
+    },
+    "lostIsNothing": {
+      "when": {
+        "path": "$.data.opportunities.{id}.stage",
+        "is": "lost"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.opportunities.{id}.probability",
+          "value": 0
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7efa1a90e5bafddbdbc89d0de28db6fde642bd47b274952474ed8c741a64c1f2"
+  }
+}

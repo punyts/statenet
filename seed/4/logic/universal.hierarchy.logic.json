@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "63fcfbd6-edeb-53a1-bb63-f2863858da7c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "links": {
+      "model": "universal.hierarchy.hierarchyLink"
+    },
+    "nodes": {
+      "model": "universal.hierarchy.node"
+    }
+  },
+  "params": {},
+  "rules": {
+    "noSelfLink": {
+      "when": {
+        "path": "$.data.links.{id}.to",
+        "if": "$trigger === $.data.links.{id}.from"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "links: a node is not its own parent"
+        }
+      ]
+    },
+    "nodeNotOwnParent": {
+      "when": {
+        "path": "$.data.nodes.{id}.parent",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "nodes: a node is not its own parent"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9be674dc8be9f44ccbb3ee3b2ecb8eeb37cb16f333ec03bb1ce07a0f9db881f4"
+  }
+}

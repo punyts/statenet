@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "5fb29bde-3e1f-5732-a98f-3a2d00d5e641",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A change to an approved budget: why, when and by how much",
+  "purposes": [
+    "budget revisions",
+    "why a budget changed"
+  ],
+  "fields": {
+    "budget": {
+      "type": "reference",
+      "required": true,
+      "label": "Budget",
+      "model": "business.budget.budget"
+    },
+    "reason": {
+      "type": "string",
+      "required": true,
+      "label": "Reason"
+    },
+    "at": {
+      "type": "date",
+      "label": "On"
+    },
+    "change": {
+      "type": "number",
+      "default": 0,
+      "label": "Change"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:71e466b3563e10c278ca42c8ecebfd50a9de7b5c0f69ea28745b566d51f4dec1"
+  }
+}

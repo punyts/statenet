@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "ae5426cd-6399-57ee-88a3-6667335379e2",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Shipments in a column per status, from scheduled to delivered",
+  "purposes": [
+    "dispatch board",
+    "shipments by status",
+    "what leaves today"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Dispatch",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.shipments",
+        "columnField": "status",
+        "labelField": "number",
+        "columns": {
+          "scheduled": {
+            "_title": "Scheduled"
+          },
+          "packed": {
+            "_title": "Packed"
+          },
+          "inTransit": {
+            "_title": "In transit"
+          },
+          "delivered": {
+            "_title": "Delivered"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.number",
+          "<-_subtitle": "$row.carrier"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Dispatch",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "shipments": {
+      "type": "path",
+      "default": "$.data.shipments",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The shipments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:159e7a19450c4a57140c932a6d2340536a1f24c183908ac963b21bfc828f0e3f"
+  }
+}

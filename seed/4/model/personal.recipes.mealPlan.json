@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "0a936e92-d3c3-58ad-a407-9199f97a3e8a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A recipe planned for a meal on a day",
+  "purposes": [
+    "meal plan for the week",
+    "what we eat on Tuesday"
+  ],
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "slot": {
+      "type": "code",
+      "required": true,
+      "label": "Meal",
+      "reference": "personal.recipes.meal"
+    },
+    "recipe": {
+      "type": "reference",
+      "required": true,
+      "label": "Recipe",
+      "model": "personal.recipes.recipe"
+    },
+    "title": {
+      "type": "string",
+      "label": "Title"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d7e925be791cb240f92651eccb911d4cc4a77af3a3a1faf767186ba371c19e89"
+  }
+}

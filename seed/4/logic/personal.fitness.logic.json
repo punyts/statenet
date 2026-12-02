@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "a8aee859-00c4-5b61-a79d-b50d1694218b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "fitnessGoals": {
+      "model": "personal.fitness.fitnessGoal"
+    }
+  },
+  "params": {},
+  "rules": {
+    "goalProgress": {
+      "when": {
+        "path": "$.data.fitnessGoals.{id}.current"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.fitnessGoals.{id}.progress",
+          "value": "{{ round($trigger / $.data.fitnessGoals.{id}.target * 100) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6a7074f463ad5369bfe102eb61579bf74f62393659aea9e07cfd0edfd0ff3c0a"
+  }
+}

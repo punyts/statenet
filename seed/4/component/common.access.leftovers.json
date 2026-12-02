@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "eb98f9ca-5b65-567a-84dd-242aeb15351d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Grants that ended or belong to people who left, to clean up",
+  "purposes": [
+    "access left behind",
+    "clean up old permissions",
+    "expired grants"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Access to clean up",
+    "_description": "Grants that ended, or whose holder is no longer a member",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "leftoversSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.grants",
+        "columns": {
+          "subjectName": {
+            "_title": "What",
+            "field": "subjectName",
+            "sortable": true
+          },
+          "granteeName": {
+            "_title": "Who",
+            "field": "granteeName",
+            "sortable": true
+          },
+          "permission": {
+            "_title": "Allows",
+            "field": "permission",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Ended",
+            "field": "thruDate",
+            "sortable": true
+          }
+        },
+        "<-filter": "#leftoversSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Access to clean up",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.grants",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d072b7f14c94a01e813c2140db46223ec86da80347253644c6cca893a9f22461"
+  }
+}

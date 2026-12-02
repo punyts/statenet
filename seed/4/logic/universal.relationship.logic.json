@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "25212215-21b1-5415-82b3-8ab40f88c2f7",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "relationships": {
+      "model": "universal.relationship.relationship"
+    }
+  },
+  "params": {},
+  "rules": {
+    "noSelfRelation": {
+      "when": {
+        "path": "$.data.relationships.{id}.to",
+        "if": "$trigger === $.data.relationships.{id}.from"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "relationships: a record does not relate to itself"
+        }
+      ]
+    },
+    "relationshipsThruAfterFrom": {
+      "when": {
+        "path": "$.data.relationships.{id}.thruDate",
+        "if": "$trigger && $.data.relationships.{id}.fromDate && $trigger < $.data.relationships.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "relationships: thruDate before fromDate"
+        }
+      ]
+    },
+    "relationshipsFromBeforeThru": {
+      "when": {
+        "path": "$.data.relationships.{id}.fromDate",
+        "if": "$trigger && $.data.relationships.{id}.thruDate && $trigger > $.data.relationships.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "relationships: fromDate after thruDate"
+        }
+      ]
+    },
+    "relationshipFlow": {
+      "when": {
+        "path": "$.data.relationships.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['proposed>active', 'active>inactive', 'inactive>active']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "relationships.status: not a transition of its machine"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:544f2b3952078bd586b6f706dba0afdd42558a72ed5d6424e0eeb56c1edeedba"
+  }
+}

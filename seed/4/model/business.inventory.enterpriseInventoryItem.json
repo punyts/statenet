@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "f364ca16-d4ca-54aa-8d66-e7b71afbb926",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Stock of an enterprise: held at a facility and bin, by lot and serial number",
+  "purposes": [
+    "stock by warehouse and bin",
+    "lots and serial numbers",
+    "warehouse floor plan"
+  ],
+  "fits": {
+    "form": [
+      "enterprise",
+      "government",
+      "nonProfit",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "extends": "business.inventory.inventoryItem",
+  "fields": {
+    "place": {
+      "type": "reference",
+      "label": "Facility",
+      "model": "common.place.place"
+    },
+    "bin": {
+      "type": "string",
+      "label": "Bin"
+    },
+    "lot": {
+      "type": "string",
+      "label": "Lot"
+    },
+    "serial": {
+      "type": "string",
+      "label": "Serial"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6990823dc71875d85e77ae1f969fd32cf6a65e3f3f5f800b109216f41953dfe8"
+  }
+}

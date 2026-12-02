@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "7c694764-faf5-50c5-9f28-5119f687c3f9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An organism or group seen at a place and time: what it was, how many, and on what basis",
+  "purposes": [
+    "species records on a map",
+    "what was seen where and when",
+    "biodiversity survey records",
+    "occurrence data"
+  ],
+  "fields": {
+    "scientificName": {
+      "type": "string",
+      "required": true,
+      "label": "Scientific name"
+    },
+    "taxon": {
+      "type": "code",
+      "label": "Taxon",
+      "reference": "science.taxon.taxon"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "locality": {
+      "type": "string",
+      "label": "Locality"
+    },
+    "lat": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -180,
+          "max": 180
+        }
+      },
+      "label": "Longitude"
+    },
+    "eventDate": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "recordedBy": {
+      "type": "string",
+      "label": "Recorded by"
+    },
+    "basisOfRecord": {
+      "type": "code",
+      "default": "humanObservation",
+      "label": "Basis",
+      "reference": "science.occurrence.basisOfRecord"
+    },
+    "count": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Count"
+    },
+    "lifeStage": {
+      "type": "code",
+      "label": "Life stage",
+      "reference": "science.occurrence.lifeStage"
+    },
+    "sex": {
+      "type": "code",
+      "label": "Sex",
+      "reference": "science.occurrence.sex"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5a2b8009035dcaf0fad3f7b8198cf8284758912988e0882f945545fa21b4bdf7"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "b4368d36-9b68-5da3-a18e-e58c89e4d89b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Deals in a column per stage, moved by drag",
+  "purposes": [
+    "sales pipeline board",
+    "move deals between stages",
+    "kanban of opportunities"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Pipeline",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.opportunities",
+        "columnField": "stage",
+        "labelField": "name",
+        "columns": {
+          "prospecting": {
+            "_title": "Prospecting"
+          },
+          "proposal": {
+            "_title": "Proposal"
+          },
+          "negotiation": {
+            "_title": "Negotiation"
+          },
+          "won": {
+            "_title": "Won"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.customerName"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Pipeline",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "deals": {
+      "type": "path",
+      "default": "$.data.opportunities",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The opportunities"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:47f36f0b5df5c037f7ae6b8bf2ba2397b78c9c29f2d7bcc393665987b6db5020"
+  }
+}

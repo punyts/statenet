@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "0fae03ad-ca37-50c0-9a1e-4b9b5f6f008c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "appointments": {
+      "model": "personal.calendar.appointment"
+    },
+    "availability": {
+      "model": "personal.calendar.availability"
+    }
+  },
+  "params": {},
+  "rules": {
+    "appointmentsThruAfterFrom": {
+      "when": {
+        "path": "$.data.appointments.{id}.end",
+        "if": "$trigger && $.data.appointments.{id}.start && $trigger < $.data.appointments.{id}.start"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "appointments: end before start"
+        }
+      ]
+    },
+    "appointmentsFromBeforeThru": {
+      "when": {
+        "path": "$.data.appointments.{id}.start",
+        "if": "$trigger && $.data.appointments.{id}.end && $trigger > $.data.appointments.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "appointments: start after end"
+        }
+      ]
+    },
+    "hoursOrdered": {
+      "when": {
+        "path": "$.data.availability.{id}.to",
+        "if": "$trigger <= $.data.availability.{id}.from"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "availability: the hours end after they start"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4d140132e65ae241ec1fb301d1c6da3b41439d918b8f21c606d1bc93650621d7"
+  }
+}

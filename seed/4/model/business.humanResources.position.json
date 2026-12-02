@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "a3b8ccf7-213a-5e5a-b97e-26fd53f3aa9a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A position of an organization, filled or open, and its share of a full week",
+  "purposes": [
+    "positions and headcount",
+    "open positions"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "organization": {
+      "type": "reference",
+      "label": "Organization",
+      "model": "common.party.party"
+    },
+    "department": {
+      "type": "string",
+      "label": "Department"
+    },
+    "fte": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 1
+        }
+      },
+      "label": "FTE"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9dc9eb9283a368ec019618189a2f060aa9dcba63d668b833908ecec94ab3c377"
+  }
+}

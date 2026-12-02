@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "3eb5aaa9-be35-5b98-a713-71f0e9df1875",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A fundraising campaign: its goal, what it raised and its dates",
+  "purposes": [
+    "fundraising campaigns",
+    "progress to a goal",
+    "appeals"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "goal": {
+      "type": "number",
+      "default": 0,
+      "label": "Goal"
+    },
+    "raised": {
+      "type": "number",
+      "default": 0,
+      "label": "Raised"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0,
+      "label": "Progress (%)"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "business.fundraising.campaignStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f1f46cb05522fe9bc0a16930d8c13bbb9d060749121945a01d2dcd3465b6cced"
+  }
+}

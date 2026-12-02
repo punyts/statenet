@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "34f3766c-06e6-529f-a3de-6706d642debe",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A ledger line of a fund ledger: the general ledger line with its fund and restriction",
+  "purposes": [
+    "fund accounting",
+    "lines by fund",
+    "net assets with donor restrictions"
+  ],
+  "fits": {
+    "form": [
+      "nonProfit",
+      "government"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "extends": "business.accounting.journalLine",
+  "fields": {
+    "fund": {
+      "type": "reference",
+      "label": "Fund",
+      "model": "business.accounting.fund"
+    },
+    "restriction": {
+      "type": "code",
+      "default": "unrestricted",
+      "label": "Restriction",
+      "reference": "business.accounting.fundRestriction"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c18af07c471c3889fb384d6242286cf733587dc50c7294d1ba8565baf0c37229"
+  }
+}

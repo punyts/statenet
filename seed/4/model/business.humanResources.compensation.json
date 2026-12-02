@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "a6cc2d31-20d1-52da-9506-a1e62a8e0b30",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "What an employee is paid, per period",
+  "purposes": [
+    "salaries and rates",
+    "pay of an employee"
+  ],
+  "fields": {
+    "employee": {
+      "type": "reference",
+      "required": true,
+      "label": "Employee",
+      "model": "business.humanResources.employee"
+    },
+    "rate": {
+      "type": "number",
+      "required": true,
+      "label": "Rate"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "per": {
+      "type": "code",
+      "default": "month",
+      "label": "Per",
+      "reference": "universal.timePeriod.periodType"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68da1c9111477bee5b8c4afc19e2a3ecebf2eb8a1d020960c696bb028c6902ed"
+  }
+}

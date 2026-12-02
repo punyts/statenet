@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "688a0c77-0ace-5804-9da7-c02ceb831195",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A performance review: who reviewed whom, for which period, and the rating",
+  "purposes": [
+    "performance reviews",
+    "rate an employee"
+  ],
+  "fields": {
+    "employee": {
+      "type": "reference",
+      "required": true,
+      "label": "Employee",
+      "model": "business.humanResources.employee"
+    },
+    "reviewer": {
+      "type": "reference",
+      "label": "Reviewer",
+      "model": "business.humanResources.employee"
+    },
+    "period": {
+      "type": "string",
+      "label": "Period"
+    },
+    "rating": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "label": "Rating"
+    },
+    "strengths": {
+      "type": "string",
+      "label": "Strengths"
+    },
+    "goals": {
+      "type": "string",
+      "label": "Goals"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a01710b64f7c8bbf97d39e305868d99c9440d321daf4ad405fe5d5e308a38712"
+  }
+}

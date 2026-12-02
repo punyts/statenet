@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "9f0239d2-c193-52a9-803e-56d6917ee45a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A value that identifies a {subject} record in a scheme, issued by a party, for a time",
+  "purposes": [
+    "keep tax ids and company numbers",
+    "barcodes and ISBNs of products",
+    "identifiers of a record in other systems"
+  ],
+  "fields": {
+    "subject": {
+      "type": "reference",
+      "required": true,
+      "label": "Of",
+      "model": "{subject}"
+    },
+    "scheme": {
+      "type": "code",
+      "required": true,
+      "label": "Scheme",
+      "reference": "universal.identifier.identifierScheme"
+    },
+    "value": {
+      "type": "string",
+      "label": "Value",
+      "description": "A public identifier such as a GTIN or DOI"
+    },
+    "schemeValue": {
+      "type": "string",
+      "label": "Scheme and value",
+      "description": "Kept by the logic so a guard can find a duplicate; empty once the record ends"
+    },
+    "protectedValue": {
+      "type": "string",
+      "label": "Protected value",
+      "description": "An identifier of a person (a tax id): kept on the authority, never synced",
+      "sensitive": true
+    },
+    "issuer": {
+      "type": "reference",
+      "label": "Issuer",
+      "model": "common.party.party"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cc9ef55be7cc5b637f1b231609c80f8ab21b84fed0248077407fefc62126c04b"
+  }
+}

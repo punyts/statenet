@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "21f83a92-4855-5d7a-8026-7a4d165b637e",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "datasets": {
+      "model": "common.dataset.dataset"
+    }
+  },
+  "params": {},
+  "rules": {
+    "licenseRequired": {
+      "when": {
+        "path": "$.data.datasets.{id}.accessLevel",
+        "is": "public",
+        "if": "!$.data.datasets.{id}.license"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "datasets: a public dataset names its license"
+        }
+      ]
+    },
+    "licenseKept": {
+      "when": {
+        "path": "$.data.datasets.{id}.license",
+        "if": "!$trigger && $.data.datasets.{id}.accessLevel === 'public'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "datasets: a public dataset names its license"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b8d50a320a0511cade0cd33efb52c8aee2237f13a06ff3bb2ab138b7691de0e6"
+  }
+}

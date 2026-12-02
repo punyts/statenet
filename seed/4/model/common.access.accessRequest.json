@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "e5f92ab8-dcf8-5d44-9ce6-3926b207e9a0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party asking for access to a {subject} record",
+  "purposes": [
+    "request access",
+    "queue of access requests",
+    "approve who may see a record"
+  ],
+  "fields": {
+    "subject": {
+      "type": "reference",
+      "required": true,
+      "label": "To",
+      "model": "{subject}"
+    },
+    "subjectName": {
+      "type": "string",
+      "label": "What"
+    },
+    "requester": {
+      "type": "reference",
+      "required": true,
+      "label": "Who",
+      "model": "common.party.party"
+    },
+    "requesterName": {
+      "type": "string",
+      "label": "Who (name)"
+    },
+    "permission": {
+      "type": "code",
+      "default": "view",
+      "label": "Asks for",
+      "reference": "common.access.permission"
+    },
+    "reason": {
+      "type": "string",
+      "label": "Why"
+    },
+    "status": {
+      "type": "code",
+      "default": "pending",
+      "label": "Status",
+      "reference": "common.access.requestStatus"
+    },
+    "at": {
+      "type": "date",
+      "label": "Asked on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8a258ca3e77c3ead9902075b20e7f52e7f3cc172ff42c261dfaa5c2ceb035c64"
+  }
+}

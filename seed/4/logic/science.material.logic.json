@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "6d9d0f3b-c0ea-5533-bc61-7b0bf901c186",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "lots": {
+      "model": "science.material.lot"
+    }
+  },
+  "params": {},
+  "rules": {
+    "expired": {
+      "when": {
+        "path": "$.data.lots.{id}.expires"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.lots.{id}.expired",
+          "value": "{{ !!$trigger && $trigger < today() }}"
+        }
+      ]
+    },
+    "receivedBeforeExpiry": {
+      "when": {
+        "path": "$.data.lots.{id}.expires",
+        "if": "$trigger && $.data.lots.{id}.received && $trigger < $.data.lots.{id}.received"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "lots: a lot expires after it was received"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bb0da3acc62b355d8a21dccba4e96730bc3f6ffd4fe0dad8f9c6349cbaea3f15"
+  }
+}

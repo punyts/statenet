@@ -1,0 +1,41 @@
+{
+  "@part": {
+    "id": "16ddadd1-08d0-511b-a04e-26630730df68",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A parcel of a shipment: its weight and size",
+  "purposes": [
+    "parcels and weights",
+    "size of a package"
+  ],
+  "fields": {
+    "shipment": {
+      "type": "reference",
+      "required": true,
+      "label": "Shipment",
+      "model": "business.shipment.shipment"
+    },
+    "weight": {
+      "type": "quantity",
+      "label": "Weight",
+      "units": "universal.quantity.massUnit"
+    },
+    "length": {
+      "type": "number",
+      "label": "Length (cm)"
+    },
+    "width": {
+      "type": "number",
+      "label": "Width (cm)"
+    },
+    "height": {
+      "type": "number",
+      "label": "Height (cm)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d206b0b99695cc10193301585b2beccb3843b0080df5112e6de39a35c4470ad6"
+  }
+}

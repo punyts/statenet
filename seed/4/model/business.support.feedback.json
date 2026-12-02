@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "d42cc9be-9519-5e1a-aed0-89485cc02a4f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A bug, idea, comment or question about an app, from its user",
+  "purposes": [
+    "report a bug",
+    "suggest an idea",
+    "feedback on a screen",
+    "triage feedback"
+  ],
+  "fields": {
+    "text": {
+      "type": "string",
+      "required": true,
+      "label": "Text"
+    },
+    "app": {
+      "type": "string",
+      "label": "App"
+    },
+    "screen": {
+      "type": "string",
+      "label": "Screen"
+    },
+    "screenshot": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Screenshot",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    },
+    "reporter": {
+      "type": "string",
+      "label": "Reporter"
+    },
+    "status": {
+      "type": "code",
+      "default": "new",
+      "label": "Status",
+      "reference": "business.support.feedbackStatus"
+    },
+    "votes": {
+      "type": "integer",
+      "label": "Votes"
+    }
+  },
+  "subtypes": {
+    "bug": {
+      "summary": "Something that does not work",
+      "fields": {
+        "steps": {
+          "type": "string",
+          "label": "Steps to reproduce"
+        }
+      }
+    },
+    "idea": {
+      "summary": "Something to add or change",
+      "fields": {}
+    },
+    "comment": {
+      "summary": "A remark",
+      "fields": {}
+    },
+    "question": {
+      "summary": "Something to answer",
+      "fields": {}
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:37dbde7bd1832fd878fadacd4d548ff0a0d7de9c72e79ecf34670b7456fe2f2e"
+  }
+}

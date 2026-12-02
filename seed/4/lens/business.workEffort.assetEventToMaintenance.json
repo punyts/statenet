@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "cc450b14-c2b1-5290-b969-aa9f1ff1489b",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A service or repair of an asset as a maintenance job",
+  "from": "common.asset.assetEvent",
+  "to": "business.workEffort.workEffort",
+  "operations": {
+    "name": {
+      "op": "compute",
+      "field": "name",
+      "expression": "'Maintenance: ' + $.kind"
+    },
+    "start": {
+      "op": "rename",
+      "field": "at",
+      "to": "plannedStart"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "dropNote": {
+      "op": "remove",
+      "field": "note"
+    },
+    "dropBy": {
+      "op": "remove",
+      "field": "by"
+    },
+    "subtype": {
+      "op": "add",
+      "field": "subtype",
+      "default": "maintenance"
+    },
+    "status": {
+      "op": "add",
+      "field": "status",
+      "default": "notStarted"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f2c0427200d45b95d06ee11c1ace991943dc3f1e262508caaa35071bebf5eeac"
+  }
+}

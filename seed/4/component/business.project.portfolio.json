@@ -1,0 +1,136 @@
+{
+  "@part": {
+    "id": "089a25a2-a5d5-52e8-924a-f5bd38ef397f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every project with its status, health, budget and progress",
+  "purposes": [
+    "portfolio dashboard",
+    "projects at risk",
+    "status of all projects"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Portfolio",
+    "children": {
+      "stats": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "active": {
+            "component": "stat",
+            "_label": "Active projects",
+            "value": 2
+          },
+          "budget": {
+            "component": "stat",
+            "_label": "Budget",
+            "format": "currency",
+            "currency": "USD",
+            "value": 305000
+          },
+          "risk": {
+            "component": "stat",
+            "_label": "At risk or off track",
+            "value": 2,
+            "tone": "danger"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.projects",
+        "columns": {
+          "name": {
+            "_title": "Project",
+            "field": "name",
+            "minWidth": 140
+          },
+          "health": {
+            "_title": "Health",
+            "field": "health",
+            "options": {
+              "onTrack": {
+                "_label": "On track"
+              },
+              "atRisk": {
+                "_label": "At risk"
+              },
+              "offTrack": {
+                "_label": "Off track"
+              }
+            }
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "options": {
+              "proposed": {
+                "_label": "Proposed"
+              },
+              "approved": {
+                "_label": "Approved"
+              },
+              "active": {
+                "_label": "Active"
+              },
+              "onHold": {
+                "_label": "On hold"
+              },
+              "closed": {
+                "_label": "Closed"
+              }
+            },
+            "hideBelow": "sm"
+          },
+          "spent": {
+            "_title": "Spent",
+            "field": "spent",
+            "align": "end",
+            "format": "currency",
+            "currency": "USD",
+            "hideBelow": "sm"
+          },
+          "progress": {
+            "_title": "Progress",
+            "field": "progress",
+            "align": "end",
+            "format": "number",
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Portfolio",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "projects": {
+      "type": "path",
+      "default": "$.data.projects",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The projects"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0db1a9809baccfaca1cee41ab30d2efb9677bdffb5d6f9c675a59d96fc8b96b3"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "@part": {
+    "id": "fb166f4d-0460-5568-be49-bd6a3f07d801",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A specimen label: the name, place, date, collector and catalogue number, with a code",
+  "purposes": [
+    "print a specimen label",
+    "herbarium label",
+    "label of a museum specimen"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Specimen label",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "label": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Label",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.specimens.sp1",
+            "items": {
+              "scientificName": {
+                "_term": "Name",
+                "field": "scientificName"
+              },
+              "locality": {
+                "_term": "Locality",
+                "field": "locality"
+              },
+              "eventDate": {
+                "_term": "Date",
+                "field": "eventDate"
+              },
+              "recordedBy": {
+                "_term": "Collector",
+                "field": "recordedBy"
+              },
+              "catalogNumber": {
+                "_term": "Catalogue number",
+                "field": "catalogNumber"
+              },
+              "institutionName": {
+                "_term": "Institution",
+                "field": "institutionName"
+              }
+            }
+          }
+        }
+      },
+      "code": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Code",
+        "children": {
+          "qr": {
+            "component": "qrCode",
+            "value": "FL-H-00412",
+            "_label": "FL-H-00412"
+          },
+          "print": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "print": {
+                "component": "button",
+                "icon": "printer",
+                "_title": "Print"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Specimen label",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "specimen": {
+      "type": "path",
+      "default": "$.data.specimens.sp1",
+      "paths": [
+        "children.label.children.terms.<-record"
+      ],
+      "description": "The specimen"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50cc100588a0d422bf5f791871cfb748857921b0c87755f757376df5c3ea72e6"
+  }
+}

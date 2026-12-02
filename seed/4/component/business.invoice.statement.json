@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "d5c252b1-105a-5e26-ad4d-d00387b78565",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A statement for one customer: what is open and the balance due",
+  "purposes": [
+    "customer statement",
+    "open invoices of a customer",
+    "remind a customer what they owe"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Statement: Globex",
+    "children": {
+      "stats": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "open": {
+            "component": "stat",
+            "_label": "Open invoices",
+            "value": 2
+          },
+          "due": {
+            "component": "stat",
+            "_label": "Balance due",
+            "format": "currency",
+            "currency": "USD",
+            "value": 5200
+          },
+          "overdue": {
+            "component": "stat",
+            "_label": "Overdue",
+            "format": "currency",
+            "currency": "USD",
+            "value": 5600,
+            "tone": "danger"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.invoices",
+        "where": {
+          "billToName": "Globex"
+        },
+        "columns": {
+          "number": {
+            "_title": "Number",
+            "field": "number",
+            "minWidth": 120
+          },
+          "dueOn": {
+            "_title": "Due",
+            "field": "dueOn",
+            "hideBelow": "sm"
+          },
+          "balance": {
+            "_title": "Balance",
+            "field": "balance",
+            "align": "end",
+            "format": "currency",
+            "currency": "USD",
+            "total": "sum"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Statement: Globex",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "invoices": {
+      "type": "path",
+      "default": "$.data.invoices",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The invoices of the customer"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:db31369d92f831e2861e6016a163cfd3fba3a84ba011e5cd2d49aaf83dc0a0bc"
+  }
+}

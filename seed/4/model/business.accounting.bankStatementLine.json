@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "125796bc-19de-5afd-a6af-c331af8351e2",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of a bank statement, matched to a ledger line when reconciled",
+  "purposes": [
+    "reconcile the bank",
+    "match bank lines to the ledger"
+  ],
+  "fits": {
+    "form": [
+      "smallBusiness",
+      "enterprise",
+      "government",
+      "nonProfit"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "matched": {
+      "type": "reference",
+      "label": "Matched line",
+      "model": "business.accounting.journalLine"
+    },
+    "reconciled": {
+      "type": "boolean",
+      "default": false,
+      "label": "Reconciled"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c098814129ab2d44f7149cfd5ce21d1fbe7e49e0e121b8e3f329d9f11d696e07"
+  }
+}

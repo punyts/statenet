@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "46814753-ec70-5a4d-b3a2-3b57ca45b70e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One record’s details: who issued it, when, and where it is kept",
+  "purposes": [
+    "details of a document",
+    "where is my passport",
+    "record page"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.records.rc2.title",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "details": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Details",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.records.rc2",
+            "items": {
+              "holder": {
+                "_term": "Holder",
+                "field": "holder"
+              },
+              "issuer": {
+                "_term": "Issued by",
+                "field": "issuer"
+              },
+              "issuedOn": {
+                "_term": "Issued on",
+                "field": "issuedOn"
+              },
+              "expires": {
+                "_term": "Expires",
+                "field": "expires"
+              },
+              "kept": {
+                "_term": "Kept at",
+                "field": "kept"
+              }
+            }
+          }
+        }
+      },
+      "note": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Renewal",
+        "children": {
+          "alert": {
+            "component": "alert",
+            "tone": "warning",
+            "_text": "This licence expires within three months."
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "remind": {
+                "component": "button",
+                "variant": "soft",
+                "icon": "bell",
+                "_title": "Remind me"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "record": {
+      "type": "path",
+      "default": "$.data.records.rc2",
+      "paths": [
+        "children.details.children.terms.<-record"
+      ],
+      "description": "The record described"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1a91a98e6fcdc9f94b9828e0c0b2dfb0fbe97d98d2c35ad2b708bcee0a98555c"
+  }
+}

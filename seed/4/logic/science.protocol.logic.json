@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "e8ec8c53-b15e-57ae-a895-13512c300d02",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "protocols": {
+      "model": "science.protocol.protocol"
+    }
+  },
+  "params": {},
+  "rules": {
+    "protocolFlow": {
+      "when": {
+        "path": "$.data.protocols.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>review', 'review>approved', 'approved>retired', 'review>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "protocols.status: not a transition of its machine"
+        }
+      ]
+    },
+    "approvedNamesApprover": {
+      "when": {
+        "path": "$.data.protocols.{id}.status",
+        "is": "approved",
+        "if": "!$.data.protocols.{id}.approvedBy"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "protocols: an approved protocol names who approved it"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c38ef4a4cd934d056d192ef0a69611dd5a85d098a9491689b9148b2aa27d25ab"
+  }
+}

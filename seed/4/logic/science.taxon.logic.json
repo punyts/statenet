@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "272c622d-1e98-5c2e-8797-59e7d18d2e3b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "taxonNames": {
+      "model": "science.taxon.taxonName"
+    }
+  },
+  "params": {},
+  "rules": {
+    "synonymNamesAccepted": {
+      "when": {
+        "path": "$.data.taxonNames.{id}.nameStatus",
+        "is": "synonym",
+        "if": "!$.data.taxonNames.{id}.accepted"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "taxonNames: a synonym names its accepted name"
+        }
+      ]
+    },
+    "notOwnParent": {
+      "when": {
+        "path": "$.data.taxonNames.{id}.parent",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "taxonNames: a taxon is not its own parent"
+        }
+      ]
+    },
+    "acceptedIsOther": {
+      "when": {
+        "path": "$.data.taxonNames.{id}.accepted",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "taxonNames: a synonym points to another name"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ca373cc9929924e805f3f2dc5870d660d69b1398b8d8c5e73861b33e228e2dcc"
+  }
+}

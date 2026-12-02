@@ -1,0 +1,127 @@
+{
+  "@part": {
+    "id": "55f03682-137f-5d46-acac-2164c4408192",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The species recorded, how many and when",
+  "purposes": [
+    "species checklist of a site",
+    "what species were recorded",
+    "counts by species"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Species checklist",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "checklistSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add record"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.occurrences",
+        "columns": {
+          "scientificName": {
+            "_title": "Species",
+            "field": "scientificName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "sortable": true,
+            "align": "end"
+          },
+          "eventDate": {
+            "_title": "Date",
+            "field": "eventDate",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "locality": {
+            "_title": "Locality",
+            "field": "locality",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "lifeStage": {
+            "_title": "Life stage",
+            "field": "lifeStage",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "egg": {
+                "_label": "Egg"
+              },
+              "larva": {
+                "_label": "Larva"
+              },
+              "juvenile": {
+                "_label": "Juvenile"
+              },
+              "adult": {
+                "_label": "Adult"
+              },
+              "unknown": {
+                "_label": "Unknown"
+              }
+            }
+          },
+          "recordedBy": {
+            "_title": "Recorded by",
+            "field": "recordedBy",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#checklistSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Species checklist",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.occurrences",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:97cf60d1750ac15032a87112b9c4570cdf7a3ef70a684eb4982dc02f7d1b3556"
+  }
+}

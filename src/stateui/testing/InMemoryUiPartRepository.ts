@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { PART_BODY_PROBLEM, createUiPart, isPartBody, partInputProblem, partNameProblem, renameUiPart, reviseUiPart } from '../domain/UiPart.js';
+import { PART_BODY_PROBLEM, createUiPart, nestedNameProblem, isPartBody, partInputProblem, partNameProblem, renameUiPart, reviseUiPart } from '../domain/UiPart.js';
 import { PART_ID_PROBLEM, PART_ID_TAKEN } from '../application/ports/UiPartRepository.js';
 import { isJsonObject } from '../domain/JsonValue.js';
 import { isRevisionCurrent } from '../domain/revision.js';
@@ -37,6 +37,8 @@ export class InMemoryUiPartRepository implements UiPartRepository {
         if (problem !== undefined) return { kind: 'invalid', reason: problem };
         const names = this.namesOf(input.kind);
         if (names.has(input.name)) return { kind: 'duplicate-name' };
+        const nested = nestedNameProblem(input.name, names.keys());
+        if (nested !== undefined) return { kind: 'invalid', reason: nested };
         if (input.id !== undefined && !UUID.test(input.id)) return { kind: 'invalid', reason: PART_ID_PROBLEM };
         if (input.id !== undefined && this.parts.has(input.id.toLowerCase())) return { kind: 'invalid', reason: PART_ID_TAKEN };
         const part = createUiPart({ id: input.id?.toLowerCase() ?? this.newId(), kind: input.kind, name: input.name, body: structuredClone(input.body), now: this.now() });
@@ -111,6 +113,8 @@ export class InMemoryUiPartRepository implements UiPartRepository {
         if (part === undefined) return { kind: 'not-found' };
         const names = this.namesOf(kind);
         if (names.has(to)) return { kind: 'duplicate-name' };
+        const nested = nestedNameProblem(to, [...names.keys()].filter((name) => name !== from));
+        if (nested !== undefined) return { kind: 'invalid', reason: nested };
         const now = this.now();
         let body = part.body;
         const revised: UiPart[] = [];

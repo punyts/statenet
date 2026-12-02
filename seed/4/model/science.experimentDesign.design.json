@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "d74e5d70-6b04-5fb0-ade1-4e40c4ec4862",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The design of an experiment: its kind, factors, replicates and the seed of its allocation",
+  "purposes": [
+    "plan an experiment",
+    "factorial design",
+    "randomize treatments"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "science.experimentDesign.designType"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "replicates": {
+      "type": "integer",
+      "default": 3,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Replicates"
+    },
+    "seed": {
+      "type": "integer",
+      "label": "Seed",
+      "description": "Makes the allocation repeatable"
+    },
+    "treatments": {
+      "type": "integer",
+      "label": "Treatments",
+      "description": "Kept by the logic: the product of the factor levels"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dc86d77dbb5445753eadfbc021e1c08d360300aee18e3daa5075601dbde82fba"
+  }
+}

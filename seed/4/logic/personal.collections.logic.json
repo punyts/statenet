@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "51a7fc40-9159-5af7-b7b9-3c495e1028e3",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "loans": {
+      "model": "personal.collections.loan"
+    }
+  },
+  "params": {},
+  "rules": {
+    "loanOverdue": {
+      "when": {
+        "path": "$.data.loans.{id}.due"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.loans.{id}.overdue",
+          "value": "{{ !$.data.loans.{id}.returned && $trigger < today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:41cea1f010e8fadc3d7a08dab70c3cc8415651a78447f68907c393967a40d2f2"
+  }
+}

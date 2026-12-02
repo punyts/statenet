@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "7d5c3b12-4549-5a46-89b1-9543e40fe4ed",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The devices signed in to an account, with sign out",
+  "purposes": [
+    "devices signed in",
+    "sign out of other devices",
+    "recent sign-ins"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Signed-in devices",
+    "children": {
+      "table": {
+        "component": "table",
+        "<-items": "$.data.sessions",
+        "columns": {
+          "device": {
+            "_title": "Device",
+            "field": "device",
+            "sortable": true
+          },
+          "startedAt": {
+            "_title": "Signed in",
+            "field": "startedAt",
+            "sortable": true
+          },
+          "lastSeen": {
+            "_title": "Last seen",
+            "field": "lastSeen",
+            "sortable": true
+          },
+          "current": {
+            "_title": "This device",
+            "field": "current",
+            "sortable": true
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Signed-in devices",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.sessions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2b4a81442278ed070da87ef491e5b70a30b49b22e5b7dd2641fc222346fb083b"
+  }
+}

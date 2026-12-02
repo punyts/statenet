@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "08a80b9c-c7c8-5b1b-89e8-10e6583fa982",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A published manuscript as a citation: the venue kept, the drafting fields dropped",
+  "from": "science.publication.manuscript",
+  "to": "common.citation.citation",
+  "operations": {
+    "venue": {
+      "op": "rename",
+      "field": "targetVenue",
+      "to": "venue"
+    },
+    "dropAbstract": {
+      "op": "remove",
+      "field": "abstract"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropCorresponding": {
+      "op": "remove",
+      "field": "correspondingAuthor"
+    },
+    "dropInvestigation": {
+      "op": "remove",
+      "field": "investigation"
+    },
+    "article": {
+      "op": "add",
+      "field": "kind",
+      "default": "article"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6a1c515c8cdae89eda9bd60d592144c464a37ab5bda2c5e175eb442cfe473d65"
+  }
+}

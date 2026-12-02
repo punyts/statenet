@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "f1ebc518-ca47-587d-8445-4bd737675d0c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A sale being worked on: its value, stage and odds",
+  "purposes": [
+    "sales pipeline",
+    "deals by stage",
+    "forecast of sales",
+    "expected close dates"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "customer": {
+      "type": "reference",
+      "label": "Customer",
+      "model": "business.customerRelationship.customer"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer name"
+    },
+    "amount": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "stage": {
+      "type": "code",
+      "default": "prospecting",
+      "label": "Stage",
+      "reference": "business.customerRelationship.opportunityStage"
+    },
+    "probability": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Probability (%)"
+    },
+    "expectedClose": {
+      "type": "date",
+      "label": "Expected close"
+    },
+    "weighted": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Weighted value"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cdc974571be2be5be0fbc67ffe8fa00732857d88e39a9a5a4b7501fcad86d768"
+  }
+}

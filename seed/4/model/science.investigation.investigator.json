@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "c22b26b2-d03f-572f-af47-a848bf44b40b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person in an investigation, in a role, for a time",
+  "purposes": [
+    "team of a project",
+    "principal investigator",
+    "who works on a study"
+  ],
+  "roleOf": "common.party.party",
+  "fields": {
+    "role": {
+      "type": "code",
+      "required": true,
+      "label": "Role",
+      "reference": "science.investigation.investigatorRole"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "affiliation": {
+      "type": "string",
+      "label": "Affiliation"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4ce4ebc4fae527404723376c4045938cc86ea7f8f0c2bb8d5c7971faf774a8ac"
+  }
+}

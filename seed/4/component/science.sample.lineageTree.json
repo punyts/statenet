@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "89b3bf6a-1cb1-5437-881e-71b64c8b4e32",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A sample and the aliquots and subsamples made from it as a tree, beside the one picked",
+  "purposes": [
+    "aliquots of a sample",
+    "what was derived from a sample",
+    "sample lineage"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Lineage",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "tree",
+        "placement": {
+          "span": 1
+        },
+        "<-records": "$.data.samples",
+        "parentField": "parent",
+        "labelField": "identifier",
+        "selectable": "single",
+        "expanded": [
+          "rlA1"
+        ],
+        "row": {
+          "component": "text",
+          "truncate": 1,
+          "<-_text": "$row.identifier"
+        }
+      },
+      "detail": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Sample",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.samples.rlA1d",
+            "items": {
+              "identifier": {
+                "_term": "Sample ID",
+                "field": "identifier"
+              },
+              "material": {
+                "_term": "Material",
+                "field": "material",
+                "options": {
+                  "water": {
+                    "_label": "Water"
+                  },
+                  "sediment": {
+                    "_label": "Sediment"
+                  },
+                  "soil": {
+                    "_label": "Soil"
+                  },
+                  "tissue": {
+                    "_label": "Tissue"
+                  },
+                  "blood": {
+                    "_label": "Blood"
+                  },
+                  "dna": {
+                    "_label": "DNA extract"
+                  },
+                  "air": {
+                    "_label": "Air filter"
+                  }
+                }
+              },
+              "preparation": {
+                "_term": "Preparation",
+                "field": "preparation"
+              },
+              "storage": {
+                "_term": "Storage",
+                "field": "storage",
+                "options": {
+                  "roomTemperature": {
+                    "_label": "Room temperature"
+                  },
+                  "fridge": {
+                    "_label": "Fridge (4 °C)"
+                  },
+                  "minus20": {
+                    "_label": "Freezer (−20 °C)"
+                  },
+                  "minus80": {
+                    "_label": "Freezer (−80 °C)"
+                  },
+                  "liquidNitrogen": {
+                    "_label": "Liquid nitrogen"
+                  }
+                }
+              },
+              "position": {
+                "_term": "Position",
+                "field": "position"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "collected": {
+                    "_label": "Collected"
+                  },
+                  "received": {
+                    "_label": "Received"
+                  },
+                  "stored": {
+                    "_label": "Stored"
+                  },
+                  "inAnalysis": {
+                    "_label": "In analysis"
+                  },
+                  "consumed": {
+                    "_label": "Consumed"
+                  },
+                  "disposed": {
+                    "_label": "Disposed"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Lineage",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "samples": {
+      "type": "path",
+      "default": "$.data.samples",
+      "paths": [
+        "children.tree.<-records"
+      ],
+      "description": "The samples, each naming its parent"
+    },
+    "sample": {
+      "type": "path",
+      "default": "$.data.samples.rlA1d",
+      "paths": [
+        "children.detail.children.terms.<-record"
+      ],
+      "description": "The sample described"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:75802fd92fafb8757fbafb6537643ad0c9e78773071a48182c1675ddce4d43dc"
+  }
+}

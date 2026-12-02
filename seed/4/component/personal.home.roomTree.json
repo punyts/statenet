@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "755e29de-1280-53be-aab7-a6b4504086e2",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The rooms of a home as a tree beside what is in the room picked",
+  "purposes": [
+    "rooms of my home",
+    "what is in the kitchen",
+    "browse the home by room"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Rooms",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Home",
+        "children": {
+          "tree": {
+            "component": "tree",
+            "<-records": "$.data.rooms",
+            "parentField": "parent",
+            "labelField": "name",
+            "selectable": "single",
+            "expanded": [
+              "home"
+            ],
+            "row": {
+              "component": "text",
+              "truncate": 1,
+              "<-_text": "$row.name"
+            }
+          }
+        }
+      },
+      "things": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Living room",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.homeAssets",
+            "where": {
+              "room": "living"
+            },
+            "columns": {
+              "name": {
+                "_title": "Thing",
+                "field": "name",
+                "minWidth": 140
+              },
+              "tag": {
+                "_title": "Tag",
+                "field": "tag"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Rooms",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "rooms": {
+      "type": "path",
+      "default": "$.data.rooms",
+      "paths": [
+        "children.tree.children.tree.<-records"
+      ],
+      "description": "The rooms"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f0757a801ad449faa4a8620edeb14b57e5505dd681ff89ef089454bc161c49cc"
+  }
+}

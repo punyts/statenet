@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "0c338164-4134-5e8f-aa8b-55965aa312a5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A place with a name, a kind, a position and the place it is inside",
+  "purposes": [
+    "sites, buildings and rooms",
+    "where something is",
+    "places on a map",
+    "rooms of a floor"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "placeType": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "common.place.placeType"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Inside",
+      "model": "common.place.place"
+    },
+    "lat": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -180,
+          "max": 180
+        }
+      },
+      "label": "Longitude"
+    },
+    "capacity": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Capacity"
+    },
+    "address": {
+      "type": "string",
+      "label": "Address"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cbbc5f13d2476201728821f0490fe95047acc220fb352b50a817dde66a606a53"
+  }
+}

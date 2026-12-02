@@ -1,0 +1,120 @@
+{
+  "@part": {
+    "id": "566b3231-f419-50fc-b83a-d760da9cc20f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every care event of the pets with its kind and next due date",
+  "purposes": [
+    "pet care history",
+    "vaccination record",
+    "medication log of a pet"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Care log",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "petCareSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add care"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.petCare",
+        "columns": {
+          "title": {
+            "_title": "What",
+            "field": "title",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "date": {
+            "_title": "On",
+            "field": "date",
+            "sortable": true
+          },
+          "petName": {
+            "_title": "Pet",
+            "field": "petName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "vaccination": {
+                "_label": "Vaccination"
+              },
+              "medication": {
+                "_label": "Medication"
+              },
+              "vetVisit": {
+                "_label": "Vet visit"
+              },
+              "grooming": {
+                "_label": "Grooming"
+              },
+              "worming": {
+                "_label": "Worming"
+              }
+            }
+          },
+          "nextDue": {
+            "_title": "Next due",
+            "field": "nextDue",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#petCareSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Care log",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.petCare",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bc2ebe9b46d5f5159b3f979a9e3d5df6747573b8911b33b31e1a10dafb91f91b"
+  }
+}

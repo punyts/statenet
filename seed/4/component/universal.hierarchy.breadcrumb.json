@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "e821615e-315b-5e3a-95d5-9d65d2e0af17",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Where a record sits in its tree, as a breadcrumb above its content",
+  "purposes": [
+    "show the path to a record",
+    "navigate up a hierarchy",
+    "breadcrumb trail"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sales East",
+    "children": {
+      "crumbs": {
+        "component": "breadcrumb",
+        "current": "east",
+        "items": {
+          "acme": {
+            "_label": "Acme"
+          },
+          "sales": {
+            "_label": "Sales"
+          },
+          "east": {
+            "_label": "Sales East"
+          }
+        }
+      },
+      "body": {
+        "component": "text",
+        "muted": true,
+        "_text": "The content of the record goes here."
+      }
+    }
+  },
+  "slots": {
+    "body": {
+      "path": "children",
+      "description": "The content under the breadcrumb"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sales East",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ecccd35a211aa4e3f189de2e7ffed21988896bbbda2a657981df08eeacbb3178"
+  }
+}

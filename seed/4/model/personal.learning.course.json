@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "3fd08cf1-cb3f-55cc-ab9c-b9f0e2284e77",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A course a person takes: provider, link, status and progress",
+  "purposes": [
+    "my courses",
+    "online classes I am taking",
+    "course progress"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "provider": {
+      "type": "string",
+      "label": "Provider"
+    },
+    "url": {
+      "type": "url",
+      "label": "Link"
+    },
+    "status": {
+      "type": "code",
+      "default": "enrolled",
+      "label": "Status",
+      "reference": "personal.learning.courseStatus"
+    },
+    "lessonsDone": {
+      "type": "integer",
+      "default": 0,
+      "label": "Lessons done"
+    },
+    "lessons": {
+      "type": "integer",
+      "label": "Lessons"
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progress"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:574ec1a5fe550e6d4e3a0823bc0f191cfc8f08ef3f31a8556d1e7edd69a8b713"
+  }
+}

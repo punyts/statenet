@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "0c80bace-5e9f-5df9-9f63-71dfebc01a51",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "supportCases": {
+      "model": "business.support.supportCase"
+    },
+    "feedbackItems": {
+      "model": "business.support.feedback"
+    }
+  },
+  "params": {},
+  "rules": {
+    "caseFlow": {
+      "when": {
+        "path": "$.data.supportCases.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['new>open', 'open>pending', 'pending>resolved', 'resolved>closed', 'pending>open', 'resolved>open', 'closed>open', 'new>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "supportCases.status: not a transition of its machine"
+        }
+      ]
+    },
+    "feedbackFlow": {
+      "when": {
+        "path": "$.data.feedbackItems.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['new>triaged', 'triaged>planned', 'planned>done', 'new>declined', 'triaged>declined']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "feedbackItems.status: not a transition of its machine"
+        }
+      ]
+    },
+    "urgentNeedsAssignee": {
+      "when": {
+        "path": "$.data.supportCases.{id}.status",
+        "is": "open",
+        "if": "$.data.supportCases.{id}.priority === 'urgent' && !$.data.supportCases.{id}.assignee"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "supportCases: an urgent case is opened with an assignee"
+        }
+      ]
+    },
+    "slaBreach": {
+      "when": {
+        "path": "$.data.supportCases.{id}.dueBy"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.supportCases.{id}.slaBreached",
+          "value": "{{ $trigger < now() && $.data.supportCases.{id}.status !isin ['resolved', 'closed'] }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:15761bf392c76e2ed8c82316eb901e49db81938db6a6a7bece6a00b127f4bd33"
+  }
+}

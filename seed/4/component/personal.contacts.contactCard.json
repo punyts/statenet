@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "74034044-d988-5636-9e37-64ed2ea93db5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One contact’s details and the people they are connected to",
+  "purposes": [
+    "details of a contact",
+    "how I know someone",
+    "a friend’s birthday and number"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.contacts.maya.name",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "details": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Details",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.contacts.maya",
+            "items": {
+              "phone": {
+                "_term": "Phone",
+                "field": "phone"
+              },
+              "email": {
+                "_term": "Email",
+                "field": "email"
+              },
+              "birthday": {
+                "_term": "Birthday",
+                "field": "birthday"
+              },
+              "howWeMet": {
+                "_term": "How we met",
+                "field": "howWeMet"
+              }
+            }
+          }
+        }
+      },
+      "connections": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Connections",
+        "children": {
+          "list": {
+            "component": "table",
+            "<-items": "$.data.connections",
+            "where": {
+              "from": "maya"
+            },
+            "columns": {
+              "toName": {
+                "_title": "Contact",
+                "field": "toName",
+                "minWidth": 140
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "options": {
+                  "family": {
+                    "_label": "Family"
+                  },
+                  "friend": {
+                    "_label": "Friend"
+                  },
+                  "colleague": {
+                    "_label": "Colleague"
+                  },
+                  "neighbour": {
+                    "_label": "Neighbour"
+                  },
+                  "acquaintance": {
+                    "_label": "Acquaintance"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "contact": {
+      "type": "path",
+      "default": "$.data.contacts.maya",
+      "paths": [
+        "children.details.children.terms.<-record"
+      ],
+      "description": "The contact described"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a7b8f50ee8ae5c5a15fff9d76e97ca71e83d74166745a6b357fb00bdeefab036"
+  }
+}

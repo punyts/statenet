@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "404ee232-9974-5459-9d09-ac9d0ca292fd",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Tasks in a column per list, moved between lists by drag",
+  "purposes": [
+    "board of tasks",
+    "move tasks between lists",
+    "kanban of chores"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Board",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.tasks",
+        "columnField": "list",
+        "labelField": "title",
+        "movable": true,
+        "columns": {
+          "home": {
+            "_title": "Home"
+          },
+          "errands": {
+            "_title": "Errands"
+          },
+          "work": {
+            "_title": "Work"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.due"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Board",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "tasks": {
+      "type": "path",
+      "default": "$.data.tasks",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The tasks"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aa4f878a794f9ad6b69dd2abeb00b6d64e9156d8b369edb67f7a84b2afc05662"
+  }
+}

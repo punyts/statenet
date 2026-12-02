@@ -1,0 +1,37 @@
+{
+  "@part": {
+    "id": "f9e5f096-1979-55c1-95fe-cc6e7db9b582",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A request to suppliers to quote for a requisition",
+  "purposes": [
+    "ask suppliers for prices",
+    "tender"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "requisition": {
+      "type": "reference",
+      "label": "Requisition",
+      "model": "business.procurement.requisition"
+    },
+    "dueBy": {
+      "type": "date",
+      "label": "Quotes due"
+    },
+    "open": {
+      "type": "boolean",
+      "default": true,
+      "label": "Open"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d3c37cf76b75556098dc22916d899043e31e7dfbcec54d8dab55dae98494e637"
+  }
+}

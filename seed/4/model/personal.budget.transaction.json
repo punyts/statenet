@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "061c2d79-09cb-5e94-8094-71df3ae2d6b5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Money in or out of an account: date, payee, amount and category",
+  "purposes": [
+    "track spending",
+    "transactions of an account",
+    "what I spent on food",
+    "categorize bank transactions"
+  ],
+  "fields": {
+    "account": {
+      "type": "reference",
+      "required": true,
+      "label": "Account",
+      "model": "personal.budget.account"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "payee": {
+      "type": "string",
+      "required": true,
+      "label": "Payee"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount",
+      "description": "Negative for money out"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "category": {
+      "type": "code",
+      "label": "Category",
+      "reference": "personal.budget.budgetCategory"
+    },
+    "memo": {
+      "type": "string",
+      "label": "Memo"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b8a07930c4ffba541095d36f425792d394a3bddf2a637775f9a72935582f6655"
+  }
+}

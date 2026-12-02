@@ -1,6 +1,22 @@
 # Changelog
 
 ## Unreleased
+- **Dotted part names** (docs/design/statenet-library.md, "Part names"). A part's name may be dotted, and a library
+  part's name is its address without `library.<kind>.`. The name's dots are path steps: `addressOfNamespace` reads a
+  namespace's first two steps as owner and key and the rest as the name (`4.model.common.party.person`), a seed step
+  takes dots between words (`model/common.party.person.json`), the file storages and `fileSeedSource` read a folder
+  `<owner>.<key>.<name>` back with the name's dots kept (`addressOfFolder`), and a dataset grant's steps after `data` are the
+  dataset's name. The part repositories refuse a name that would lie inside or around another of its key
+  (`common.party` beside `common.party.person`) or differ from one only in case (`nestedNameProblem`), at create and
+  rename. `libraryAddressOf` and `parseLibraryTarget` no longer map `<scope>--<subject>--<name>`: the address is
+  `library.<kind>.<name>`, and `from` takes the dotted address, `4/model/<name>` or the library name. Screens are
+  checked with `screenNameProblem`. The name descriptions of `ui_rename`, `ui_get`, `ui_app_create`,
+  `ui_theme_create` and `ui_version`, and the `parts` guide topic, give the rule. Breaking: the `--` library names
+  are gone. Tests: `src/stateui/domain/UiPart.test.ts`, `src/stateui/infrastructure/statenet/StatenetPartRepository.test.ts`,
+  `src/mesh/clientServer.test.ts`, `src/edge/grants/StateGrants.test.ts`, `src/seed.test.ts`, stateui-mcp
+  `test/libraryTake.test.ts`.
+- **The library seed under dotted names.** `seed/4` is rebuilt: every part is at `<key>/<scope>.<subject>.<name>.json`
+  with the starter id of its new name, released at 1.0.0. Test: stateui-mcp `npm run library:check`.
 - **Magnetic's settings are data.** The service's name, the beta's places, the amounts of agent use to buy, the names
   the server orgs are made with and the operator and privacy contact are the system owner's dataset `settings`
   (record `site`), read through the new `Settings` (`src/edge/settings/Settings.ts`): the system seed's record until

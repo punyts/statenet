@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "bd50d610-0b06-5a76-90b8-d838381d8254",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A supplier’s price for a request, its lead time and how long it holds",
+  "purposes": [
+    "compare quotes",
+    "best price from suppliers"
+  ],
+  "fields": {
+    "request": {
+      "type": "reference",
+      "label": "Request",
+      "model": "business.procurement.requestForQuote"
+    },
+    "supplier": {
+      "type": "reference",
+      "label": "Supplier",
+      "model": "business.procurement.supplier"
+    },
+    "supplierName": {
+      "type": "string",
+      "label": "Supplier name"
+    },
+    "amount": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "leadTimeDays": {
+      "type": "integer",
+      "label": "Lead time (days)"
+    },
+    "validUntil": {
+      "type": "date",
+      "label": "Valid until"
+    },
+    "best": {
+      "type": "boolean",
+      "default": false,
+      "label": "Best price"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:52ce24bcc90f45f93154a2e4a71db206896eed9b36b0be64bc95db863ee9702d"
+  }
+}

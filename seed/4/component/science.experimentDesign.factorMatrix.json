@@ -1,0 +1,105 @@
+{
+  "@part": {
+    "id": "b2f4a104-31e0-5bf6-8a1a-310d19b7a147",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The treatments as a matrix of factor levels",
+  "purposes": [
+    "factor matrix",
+    "treatment combinations",
+    "levels of each factor"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Treatments",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "factors": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Factors",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.factors",
+            "columns": {
+              "name": {
+                "_title": "Factor",
+                "field": "name",
+                "sortable": true
+              },
+              "levelCount": {
+                "_title": "Levels",
+                "field": "levelCount",
+                "sortable": true,
+                "align": "end"
+              }
+            }
+          }
+        }
+      },
+      "matrix": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Combinations",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.treatments",
+            "columns": {
+              "label": {
+                "_title": "Treatment",
+                "field": "label",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "temperature": {
+                "_title": "Temperature",
+                "field": "temperature",
+                "sortable": true
+              },
+              "nutrient": {
+                "_title": "Nutrient",
+                "field": "nutrient",
+                "sortable": true
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Treatments",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "treatments": {
+      "type": "path",
+      "default": "$.data.treatments",
+      "paths": [
+        "children.matrix.children.table.<-items"
+      ],
+      "description": "The treatments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8b2cae6797bed43905673b43f61487cdd64806f36386bb14db58e0b8dfaa8e69"
+  }
+}

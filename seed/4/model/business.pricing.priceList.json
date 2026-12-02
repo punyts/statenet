@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "ee4ed11c-6451-5678-bf60-9988a14b3fa0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A named list of prices in one currency for a time",
+  "purposes": [
+    "price lists by season",
+    "prices in another currency"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1b8bf4e26d1d2295565ebdafa319a9295fc474aa8163978aced70f76374f6fd9"
+  }
+}

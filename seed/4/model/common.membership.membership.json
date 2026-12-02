@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "250d39ac-9a2a-5ed3-89cd-03f935ae5963",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party’s membership of an organization: its type, status and dates",
+  "purposes": [
+    "members of an organization",
+    "invite someone to a team",
+    "admins and owners",
+    "who belongs to which group"
+  ],
+  "fields": {
+    "member": {
+      "type": "reference",
+      "required": true,
+      "label": "Member",
+      "model": "common.party.party"
+    },
+    "memberName": {
+      "type": "string",
+      "label": "Name"
+    },
+    "organization": {
+      "type": "reference",
+      "required": true,
+      "label": "Organization",
+      "model": "common.party.party"
+    },
+    "membershipType": {
+      "type": "code",
+      "default": "member",
+      "label": "Type",
+      "reference": "common.membership.membershipType"
+    },
+    "status": {
+      "type": "code",
+      "default": "invited",
+      "label": "Status",
+      "reference": "common.membership.membershipStatus"
+    },
+    "invitedBy": {
+      "type": "string",
+      "label": "Invited by"
+    },
+    "email": {
+      "type": "string",
+      "label": "Email"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f98050d06025440f291a27af911107ce78826228744b2605233f8fffa2946fbf"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "327374f8-73e5-5118-a5de-07988291d351",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Access to a {subject} record given to a party, with what it allows and for how long",
+  "purposes": [
+    "share a record with someone",
+    "who has access to what",
+    "access that expires"
+  ],
+  "fields": {
+    "subject": {
+      "type": "reference",
+      "required": true,
+      "label": "To",
+      "model": "{subject}"
+    },
+    "subjectName": {
+      "type": "string",
+      "label": "What"
+    },
+    "grantee": {
+      "type": "reference",
+      "required": true,
+      "label": "Who",
+      "model": "common.party.party"
+    },
+    "granteeName": {
+      "type": "string",
+      "label": "Who (name)"
+    },
+    "permission": {
+      "type": "code",
+      "default": "view",
+      "label": "Allows",
+      "reference": "common.access.permission"
+    },
+    "grantedBy": {
+      "type": "string",
+      "label": "Given by"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:14e8a4734ceaee6c045ed9495df3e66f6e6576908a1ea17ed7459fad41bd11cd"
+  }
+}

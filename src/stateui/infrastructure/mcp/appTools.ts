@@ -12,7 +12,7 @@ const APP_CREATE = defineInput({
     name: {
         type: 'string',
         required: true,
-        description: 'The app name, unique among the apps: lower-case letters, digits and dashes, starting with a letter'
+        description: 'The app name, unique among the apps: a part name, such as "order-desk" or "shop.orders.desk"'
     },
     ...PART_APP_FIELDS
 });

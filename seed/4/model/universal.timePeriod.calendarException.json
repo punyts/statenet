@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "dd7dc801-60f0-5ace-b615-bcbc8231c451",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A day a calendar differs from its working week: a holiday or a closure",
+  "purposes": [
+    "public holidays",
+    "office closures"
+  ],
+  "fields": {
+    "calendar": {
+      "type": "reference",
+      "required": true,
+      "label": "Calendar",
+      "model": "universal.timePeriod.calendar"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "kind": {
+      "type": "code",
+      "default": "holiday",
+      "label": "Kind",
+      "reference": "universal.timePeriod.exceptionKind"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d732717c8fba93adc1a529902a91ba283df7f6ce981e6bc4ab2da305c328216d"
+  }
+}

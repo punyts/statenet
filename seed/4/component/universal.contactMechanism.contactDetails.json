@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "7ed5dc5d-75ab-5ae2-8e4d-97a9a0b317ed",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A party’s contact card beside every way to reach them",
+  "purposes": [
+    "contact details of a person",
+    "addresses, phones and emails",
+    "how to reach a customer"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Contact",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "card": {
+        "component": "universal.contactMechanism.contactCard",
+        "placement": {
+          "span": 1
+        }
+      },
+      "all": {
+        "component": "table",
+        "placement": {
+          "span": 2
+        },
+        "<-items": "$.data.contactMechanisms",
+        "columns": {
+          "label": {
+            "_title": "Label",
+            "field": "label",
+            "sortable": true
+          },
+          "subtype": {
+            "_title": "Kind",
+            "field": "subtype",
+            "sortable": true
+          },
+          "formatted": {
+            "_title": "Detail",
+            "field": "formatted",
+            "sortable": true
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Contact",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "details": {
+      "type": "path",
+      "default": "$.data.contactMechanisms",
+      "paths": [
+        "children.all.<-items"
+      ],
+      "description": "The contact details"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b23f9933df44d67502f3eeeee861bf07d64fd51ce007882588e63f8165836b83"
+  }
+}

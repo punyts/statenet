@@ -1,0 +1,36 @@
+{
+  "@part": {
+    "id": "838efe65-51c2-5d62-b932-fb91181ef865",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "records": {
+      "model": "personal.records.record"
+    }
+  },
+  "params": {
+    "noticeDays": {
+      "type": "number",
+      "default": 90
+    }
+  },
+  "rules": {
+    "expiringSoon": {
+      "when": {
+        "path": "$.data.records.{id}.expires"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.records.{id}.expiringSoon",
+          "value": "{{ $trigger >= today() && ((floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($trigger, 0, 4)) - (number(slice($trigger, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice($trigger, 5, 7)) + 9) % 12) + 2) / 5) + number(slice($trigger, 8, 10)) - 1) - 719468) - (floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice(today(), 0, 4)) - (number(slice(today(), 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice(today(), 5, 7)) + 9) % 12) + 2) / 5) + number(slice(today(), 8, 10)) - 1) - 719468)) <= $params.noticeDays }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:56d7f4714732d9d29a4a4f05aa542f0fe280cc585a916542bc5bc1b5f699afde"
+  }
+}

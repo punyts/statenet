@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "b5a3ef88-9f19-5c83-85e2-70b1a58a6017",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Someone who may buy: where they came from and how warm",
+  "purposes": [
+    "leads from the website",
+    "qualify leads",
+    "lead score"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "company": {
+      "type": "string",
+      "label": "Company"
+    },
+    "email": {
+      "type": "string",
+      "label": "Email"
+    },
+    "source": {
+      "type": "code",
+      "label": "Source",
+      "reference": "business.customerRelationship.leadSource"
+    },
+    "score": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Score"
+    },
+    "status": {
+      "type": "code",
+      "default": "new",
+      "label": "Status",
+      "reference": "business.customerRelationship.leadStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:58bf6786e1b0dc09e29a592b3f6e68ce22d6d933c40b4aadf4fdf19a7d28f2e6"
+  }
+}

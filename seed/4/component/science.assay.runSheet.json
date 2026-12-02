@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "f7fc8a8e-04b8-5cf6-a7cb-cfdf5c25c789",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An assay run: its protocol, operator and times, and deviations noted",
+  "purposes": [
+    "run sheet of an assay",
+    "record a lab run",
+    "deviations during a run"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Nitrate, November",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "run": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Run",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.assays.nitrate",
+            "items": {
+              "protocolName": {
+                "_term": "Protocol",
+                "field": "protocolName"
+              },
+              "instrumentName": {
+                "_term": "Instrument",
+                "field": "instrumentName"
+              },
+              "operator": {
+                "_term": "Operator",
+                "field": "operator"
+              },
+              "plate": {
+                "_term": "Plate",
+                "field": "plate"
+              },
+              "startedAt": {
+                "_term": "Started",
+                "field": "startedAt"
+              },
+              "endedAt": {
+                "_term": "Ended",
+                "field": "endedAt"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "running": {
+                    "_label": "Running"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "failed": {
+                    "_label": "Failed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "deviations": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Deviations",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.deviations",
+            "columns": {
+              "step": {
+                "_title": "Step",
+                "field": "step",
+                "sortable": true,
+                "minWidth": 80
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "sortable": true
+              }
+            },
+            "_empty": "No deviations"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Nitrate, November",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "assay": {
+      "type": "path",
+      "default": "$.data.assays.nitrate",
+      "paths": [
+        "children.run.children.terms.<-record"
+      ],
+      "description": "The assay run"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5949921e5d26515c95286ad741c3a74fdc834df424032ecfdd49663eb1f1b110"
+  }
+}

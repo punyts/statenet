@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "5f0d7a1d-e334-5546-96b8-f76efbbc799b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party invited to an event, in a role, and their answer",
+  "purposes": [
+    "who is invited",
+    "RSVP to an event",
+    "attendees and speakers"
+  ],
+  "relates": {
+    "from": "common.event.event",
+    "to": "common.party.party"
+  },
+  "fields": {
+    "role": {
+      "type": "code",
+      "default": "attendee",
+      "label": "Role",
+      "reference": "common.event.participationRole"
+    },
+    "rsvp": {
+      "type": "code",
+      "default": "invited",
+      "label": "Answer",
+      "reference": "common.event.rsvp"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:267b36af2c8fb908134e7c26f690a26b8fc08050aee04c35ce7452f5bfb0dfb5"
+  }
+}

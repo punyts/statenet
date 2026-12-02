@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "692f7fdf-eefd-5670-a820-ce95b2e3bac5",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An asset of the asset register read as an instrument: its name, serial and place kept",
+  "from": "common.asset.asset",
+  "to": "science.instrument.instrument",
+  "operations": {
+    "dropTag": {
+      "op": "remove",
+      "field": "tag"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "dropCustodian": {
+      "op": "remove",
+      "field": "custodian"
+    },
+    "dropAcquired": {
+      "op": "remove",
+      "field": "acquiredOn"
+    },
+    "dropAmount": {
+      "op": "remove",
+      "field": "amount"
+    },
+    "dropCurrency": {
+      "op": "remove",
+      "field": "currency"
+    },
+    "dropLat": {
+      "op": "remove",
+      "field": "lat"
+    },
+    "dropLng": {
+      "op": "remove",
+      "field": "lng"
+    },
+    "available": {
+      "op": "compute",
+      "field": "status",
+      "expression": "$.status === 'retired' ? 'retired' : $.status === 'inRepair' ? 'maintenance' : 'available'"
+    },
+    "asAnalyzer": {
+      "op": "add",
+      "field": "subtype",
+      "default": "analyzer"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:78dfd6b4e59cc8b008fd22ec21e92127bc0a097b040edc785eebfd7f108b9cf5"
+  }
+}

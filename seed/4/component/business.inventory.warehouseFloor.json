@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "b875df0a-733d-5060-b504-0a45e8af0c2b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The bins of a warehouse as tiles with what each holds",
+  "purposes": [
+    "warehouse floor plan",
+    "what is in each bin",
+    "stock by location"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Warehouse",
+    "children": {
+      "bins": {
+        "component": "recordGrid",
+        "<-records": "$.data.binStock",
+        "row": {
+          "component": "card",
+          "<-_title": "$row.bin",
+          "<-_subtitle": "$row.name",
+          "children": {
+            "onHand": {
+              "component": "stat",
+              "_label": "On hand",
+              "<-value": "$row.onHand"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Warehouse",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "stock": {
+      "type": "path",
+      "default": "$.data.binStock",
+      "paths": [
+        "children.bins.<-records"
+      ],
+      "description": "The stock items of a facility with their bins"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4c2c6c7aa9314790c8185c0a75277ea67c9423c7c19f63c90e4f2438a01e757a"
+  }
+}

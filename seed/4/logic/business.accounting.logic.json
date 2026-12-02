@@ -1,0 +1,92 @@
+{
+  "@part": {
+    "id": "8d3d588f-170b-5f8f-8210-5f6489a42e89",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "journalEntries": {
+      "model": "business.accounting.journalEntry"
+    },
+    "accountingPeriods": {
+      "model": "business.accounting.accountingPeriod"
+    },
+    "journalLines": {
+      "model": "business.accounting.journalLine"
+    }
+  },
+  "params": {},
+  "rules": {
+    "entryFlow": {
+      "when": {
+        "path": "$.data.journalEntries.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>posted', 'posted>reversed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "journalEntries.status: not a transition of its machine"
+        }
+      ]
+    },
+    "debitsFromLines": {
+      "when": {
+        "path": "$.data.journalEntries.{id}.lines"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.journalEntries.{id}.debits",
+          "value": "{{ round(sum($trigger, 'debit'), 2) }}"
+        },
+        {
+          "command": "set",
+          "target": "$.data.journalEntries.{id}.credits",
+          "value": "{{ round(sum($trigger, 'credit'), 2) }}"
+        }
+      ]
+    },
+    "balanced": {
+      "when": {
+        "path": "$.data.journalEntries.{id}.status",
+        "is": "posted",
+        "if": "round(sum($.data.journalEntries.{id}.lines, 'debit'), 2) !== round(sum($.data.journalEntries.{id}.lines, 'credit'), 2)"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "journalEntries: debits and credits differ"
+        }
+      ]
+    },
+    "periodClosed": {
+      "when": {
+        "path": "$.data.journalEntries.{id}.status",
+        "is": "posted",
+        "if": "at(at($.data.accountingPeriods, $.data.journalEntries.{id}.period), 'closed') === true"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "journalEntries: the period is closed"
+        }
+      ]
+    },
+    "oneSided": {
+      "when": {
+        "path": "$.data.journalLines.{id}.debit",
+        "if": "$trigger > 0 && $.data.journalLines.{id}.credit > 0"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "journalLines: a line is a debit or a credit"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bbe9748307d4b520010e6a380e58096d3967e452dd1d6914a3343d6494a88f22"
+  }
+}

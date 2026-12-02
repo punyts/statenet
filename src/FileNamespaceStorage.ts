@@ -6,6 +6,15 @@ import type { NamespaceStorage, StoredNamespace } from "@punyts/state-sync/autho
 /** The file of a namespace inside its folder */
 export const NAMESPACE_FILE = "namespace.json";
 
+/**
+ * The address a storage folder holds, its name with dots for slashes: `<owner>.<key>.<name>` is `<owner>/<key>/<name>`,
+ * since a part name's dots are steps of its name (docs/design/statenet-library.md, "Part names")
+ */
+export const addressOfFolder = (folder: string): string => {
+    const [owner, key, ...name] = folder.split(".");
+    return [owner, key, name.length > 0 ? name.join(".") : undefined].filter((step) => step !== undefined).join("/");
+};
+
 const TEMPORARY_SUFFIX = ".tmp";
 const RETRYABLE = new Set(["EPERM", "EBUSY", "EACCES"]);
 const RENAME_ATTEMPTS = 5;

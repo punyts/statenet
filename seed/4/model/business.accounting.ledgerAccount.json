@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "dd36d85e-649f-51cd-85df-4e586ce38fb7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An account of the chart of accounts: its code, name, type, parent and balance",
+  "purposes": [
+    "chart of accounts",
+    "ledger accounts",
+    "account balances"
+  ],
+  "fits": {
+    "form": [
+      "smallBusiness",
+      "enterprise",
+      "government",
+      "nonProfit"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "accountType": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "business.accounting.accountType"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Under",
+      "model": "business.accounting.ledgerAccount"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "label": "Balance"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ae19e44ba0743f91f8cad5bfbfc0da59b457f34104334c57c179ac1bc3cdc2e4"
+  }
+}

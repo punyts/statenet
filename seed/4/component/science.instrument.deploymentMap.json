@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "31bd3774-cf48-506f-801c-21819eb17445",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Deployed instruments as pins on a map beside the list",
+  "purposes": [
+    "where sensors are deployed",
+    "map of field instruments",
+    "deployments by site"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Deployments",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "placement": {
+          "span": 2
+        },
+        "_label": "Deployments",
+        "lat": 54.03,
+        "lng": -2.84,
+        "zoom": 10,
+        "<-markers": "$.data.deployments"
+      },
+      "list": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Deployed",
+        "children": {
+          "list": {
+            "component": "table",
+            "<-items": "$.data.deployments",
+            "columns": {
+              "site": {
+                "_title": "Site",
+                "field": "site",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "Since",
+                "field": "fromDate",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Deployments",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "deployments": {
+      "type": "path",
+      "default": "$.data.deployments",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.children.list.<-items"
+      ],
+      "description": "The deployments with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4138fe2a7aa57872451e862bc11ebfba4632d97c884fc48d9b35d69fdfffe7ea"
+  }
+}

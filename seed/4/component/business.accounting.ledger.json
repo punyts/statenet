@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "e7e790cc-26bf-58a8-93aa-6d32b477add2",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The general ledger: posted lines by account with debits and credits",
+  "purposes": [
+    "general ledger",
+    "movements of an account",
+    "ledger lines"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "General ledger",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "ledgerSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.journalLines",
+        "columns": {
+          "accountName": {
+            "_title": "Account",
+            "field": "accountName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "debit": {
+            "_title": "Debit",
+            "field": "debit",
+            "sortable": true,
+            "align": "end",
+            "format": "number"
+          },
+          "credit": {
+            "_title": "Credit",
+            "field": "credit",
+            "sortable": true,
+            "align": "end",
+            "format": "number"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "memo": {
+            "_title": "Memo",
+            "field": "memo",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#ledgerSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "General ledger",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.journalLines",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a7b9ecd3107a9585b90617db2763e31e66a9f4a0fd573749bc81dc5991a28909"
+  }
+}

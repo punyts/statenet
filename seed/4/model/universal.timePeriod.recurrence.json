@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "0b0fc7e1-1d13-5f37-8872-518c09bd0817",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How something repeats: frequency, interval, weekdays and an end",
+  "purposes": [
+    "repeat an event weekly",
+    "recurring schedule",
+    "next occurrence of a task"
+  ],
+  "fields": {
+    "frequency": {
+      "type": "code",
+      "default": "weekly",
+      "label": "Repeats",
+      "reference": "universal.timePeriod.frequency"
+    },
+    "interval": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Every"
+    },
+    "byDay": {
+      "type": "array",
+      "label": "On"
+    },
+    "until": {
+      "type": "date",
+      "label": "Until"
+    },
+    "count": {
+      "type": "integer",
+      "label": "Times"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ad349ddc5a85fc832bfe65196b43d0fa218371c325f3ebdd481c743fe7003837"
+  }
+}

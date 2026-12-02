@@ -94,10 +94,14 @@ function subjectOfName(name: string): string {
     return name.startsWith('org:') ? membersSubject(name.slice('org:'.length), 'admin') : ownerSubject(name);
 }
 
-/** The address and prefix an entry under an owner names (`$.instance.<app>.data` is `<owner>/instance/<app>` and `$.data`) */
+/**
+ * The address and prefix an entry under an owner names (`$.instance.<app>.data` is `<owner>/instance/<app>` and
+ * `$.data`). A dataset grant covers the whole dataset, so every step after `data` is its name, dotted or not
+ */
 export function addressOfEntry(entry: Pick<Permission, 'owner' | 'pattern'>): { readonly address: string; readonly prefix: string } {
     const [, branch, name, ...rest] = entry.pattern.split('.');
-    if ((branch === 'instance' || branch === 'component' || branch === 'data') && name !== undefined) return { address: `${entry.owner}/${branch}/${name}`, prefix: ['$', ...rest].join('.') };
+    if (branch === 'data' && name !== undefined) return { address: `${entry.owner}/data/${[name, ...rest].join('.')}`, prefix: '$' };
+    if ((branch === 'instance' || branch === 'component') && name !== undefined) return { address: `${entry.owner}/${branch}/${name}`, prefix: ['$', ...rest].join('.') };
     return { address: entry.owner, prefix: entry.pattern };
 }
 

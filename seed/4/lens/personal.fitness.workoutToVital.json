@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "823a5876-0f82-5f64-ab2b-66b4204657b3",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A workout’s average heart rate as a heart rate vital",
+  "from": "personal.fitness.workout",
+  "to": "personal.health.vital",
+  "operations": {
+    "type": {
+      "op": "add",
+      "field": "vitalType",
+      "default": "heartRate"
+    },
+    "at": {
+      "op": "rename",
+      "field": "start",
+      "to": "at"
+    },
+    "value": {
+      "op": "rename",
+      "field": "avgHeartRate",
+      "to": "value"
+    },
+    "unit": {
+      "op": "add",
+      "field": "unit",
+      "default": "beatsPerMinute"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "dropMinutes": {
+      "op": "remove",
+      "field": "minutes"
+    },
+    "dropDistance": {
+      "op": "remove",
+      "field": "distance"
+    },
+    "dropKm": {
+      "op": "remove",
+      "field": "distanceKm"
+    },
+    "dropEnergy": {
+      "op": "remove",
+      "field": "energy"
+    },
+    "dropNote": {
+      "op": "remove",
+      "field": "note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f9b7934bbd8b9bfbdaaca5483f1ff72550f413bb4112d8a88e33e00a5926207"
+  }
+}

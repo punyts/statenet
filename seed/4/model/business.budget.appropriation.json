@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "e7446c46-92ce-5809-b486-efb7659e4a88",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An amount a public body is authorized to spend on a purpose",
+  "purposes": [
+    "appropriations of a public budget",
+    "authorized spending"
+  ],
+  "fits": {
+    "form": [
+      "government"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "budget": {
+      "type": "reference",
+      "required": true,
+      "label": "Budget",
+      "model": "business.budget.budget"
+    },
+    "purpose": {
+      "type": "string",
+      "required": true,
+      "label": "Purpose"
+    },
+    "amount": {
+      "type": "number",
+      "default": 0,
+      "label": "Amount"
+    },
+    "authority": {
+      "type": "string",
+      "label": "Authority"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3f35f78510843b41609b2afb4d87fce20d0f192dea7bad5b3a7f26e177f0d7d1"
+  }
+}

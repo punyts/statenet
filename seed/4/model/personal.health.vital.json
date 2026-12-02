@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "f05ef329-2feb-5e76-9a88-b0e1e775f23f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A vital sign measured at a time: weight, blood pressure, heart rate",
+  "purposes": [
+    "track my weight",
+    "blood pressure log",
+    "vitals over time"
+  ],
+  "fields": {
+    "vitalType": {
+      "type": "code",
+      "required": true,
+      "label": "Vital",
+      "reference": "personal.health.vitalType"
+    },
+    "at": {
+      "type": "date",
+      "required": true,
+      "label": "On"
+    },
+    "value": {
+      "type": "number",
+      "required": true,
+      "label": "Value"
+    },
+    "secondValue": {
+      "type": "number",
+      "label": "Second value",
+      "description": "The diastolic of a blood pressure"
+    },
+    "unit": {
+      "type": "code",
+      "label": "Unit",
+      "reference": "personal.health.vitalUnit"
+    },
+    "heightM": {
+      "type": "number",
+      "label": "Height (m)",
+      "description": "With a weight, to compute the BMI"
+    },
+    "bmi": {
+      "type": "number",
+      "label": "BMI",
+      "description": "Kept by the logic from a weight and a height"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f47f65922e37d82f373308b5965c17959d068ca58709209076c858053cb5528a"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "518012f6-0e55-562b-847f-1b4b36dd8491",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A donation as a credit line of the fund ledger to the donations account, in the entry of the day's gifts (gifts-<date>), unrestricted unless its fund says otherwise",
+  "from": "business.fundraising.donation",
+  "to": "business.accounting.fundLine",
+  "operations": {
+    "credit": {
+      "op": "rename",
+      "field": "amount",
+      "to": "credit"
+    },
+    "date": {
+      "op": "rename",
+      "field": "receivedOn",
+      "to": "date"
+    },
+    "memo": {
+      "op": "compute",
+      "field": "memo",
+      "expression": "'Donation from ' + $.donorName"
+    },
+    "dropDonor": {
+      "op": "remove",
+      "field": "donor"
+    },
+    "dropName": {
+      "op": "remove",
+      "field": "donorName"
+    },
+    "dropCurrency": {
+      "op": "remove",
+      "field": "currency"
+    },
+    "dropCampaign": {
+      "op": "remove",
+      "field": "campaign"
+    },
+    "dropCampaignName": {
+      "op": "remove",
+      "field": "campaignName"
+    },
+    "dropThanks": {
+      "op": "remove",
+      "field": "acknowledgedAt"
+    },
+    "dropDue": {
+      "op": "remove",
+      "field": "acknowledgementDue"
+    },
+    "account": {
+      "op": "add",
+      "field": "account",
+      "default": "donations"
+    },
+    "entry": {
+      "op": "compute",
+      "field": "entry",
+      "expression": "'gifts-' + $.date"
+    },
+    "restriction": {
+      "op": "add",
+      "field": "restriction",
+      "default": "unrestricted"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e3396db9cc57db8e5075ce81a51314eb9b6cec2ce76d94666db2d120ddaaa47e"
+  }
+}

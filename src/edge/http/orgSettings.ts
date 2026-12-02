@@ -424,7 +424,8 @@ export function sharedPage(view: SharedPageView): string {
     const covers = (entry: Permission): { what: string; path: string } => {
         const [, branch, name = '', ...rest] = entry.pattern.split('.');
         const path = ['$', ...rest].join('.');
-        if (branch === 'data') return { what: fill(t['shared.dataset'], { name }), path };
+        // a dataset grant covers the whole dataset: every step after data is its name
+        if (branch === 'data') return { what: fill(t['shared.dataset'], { name: [name, ...rest].join('.') }), path: '$' };
         if (branch === 'instance') return { what: name === '*' ? t['shared.allApps'] : (view.apps.get(name) ?? name), path };
         return { what: '', path: entry.pattern };
     };

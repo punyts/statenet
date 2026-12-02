@@ -1,0 +1,36 @@
+{
+  "@part": {
+    "id": "ee89ab87-6450-52b9-8093-d0549bf8662b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How many deals are in a stage and what they are worth",
+  "purposes": [
+    "sales funnel",
+    "pipeline value by stage"
+  ],
+  "fields": {
+    "stage": {
+      "type": "string",
+      "required": true,
+      "label": "Stage"
+    },
+    "deals": {
+      "type": "integer",
+      "label": "Deals"
+    },
+    "value": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Value"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cf995b1c01880b70bbfa5baaa77c5b74baefcc792c39d7bfa1913ee777d3df20"
+  }
+}

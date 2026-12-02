@@ -1,0 +1,130 @@
+{
+  "@part": {
+    "id": "5138d67c-b742-5b2e-9083-5cb62646a3bb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something an organization sells: a good, a service, a digital product or a kit",
+  "purposes": [
+    "product catalog",
+    "goods and services we sell",
+    "price and unit of a product",
+    "products by category"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "sku": {
+      "type": "string",
+      "required": true,
+      "label": "SKU"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "category": {
+      "type": "code",
+      "label": "Category",
+      "reference": "business.product.productCategory"
+    },
+    "unit": {
+      "type": "code",
+      "default": "each",
+      "label": "Unit",
+      "reference": "business.product.countUnit"
+    },
+    "price": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Price"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "business.product.productStatus"
+    },
+    "introducedOn": {
+      "type": "date",
+      "label": "Introduced"
+    },
+    "discontinuedOn": {
+      "type": "date",
+      "label": "Discontinued"
+    },
+    "media": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Photo",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    }
+  },
+  "subtypes": {
+    "good": {
+      "summary": "A physical thing",
+      "fields": {
+        "weight": {
+          "type": "quantity",
+          "label": "Weight",
+          "units": "universal.quantity.massUnit"
+        }
+      }
+    },
+    "service": {
+      "summary": "Work done for a customer",
+      "fields": {
+        "duration": {
+          "type": "quantity",
+          "label": "Duration",
+          "units": "universal.quantity.timeUnit"
+        }
+      }
+    },
+    "digitalProduct": {
+      "summary": "A download, a license or a gift card",
+      "fields": {
+        "deliveredBy": {
+          "type": "string",
+          "label": "Delivered by"
+        }
+      }
+    },
+    "kit": {
+      "summary": "Products sold together as one, through its bill of materials",
+      "fields": {}
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bfd816bb2d21d671d028f9babb1e530f971dbf277ce57a2baf147e228c56b97d"
+  }
+}

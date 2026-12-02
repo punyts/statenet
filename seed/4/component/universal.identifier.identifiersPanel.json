@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "4811eb84-2645-5f8a-af3f-edcf5c442006",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The identifiers of a record in every scheme, on its detail screen",
+  "purposes": [
+    "list the ids of a record",
+    "tax ids and company numbers",
+    "barcodes of a product"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Identifiers",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "identifiersPanelSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add identifier"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.identifiers",
+        "columns": {
+          "scheme": {
+            "_title": "Scheme",
+            "field": "scheme",
+            "sortable": true
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "sortable": true
+          },
+          "subject": {
+            "_title": "Of",
+            "field": "subject",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Thru",
+            "field": "thruDate",
+            "sortable": true
+          }
+        },
+        "<-filter": "#identifiersPanelSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Identifiers",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.identifiers",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:09b79808227e35f360180ce3520d4ce9803c76a0a78201696eaa493db33a3ce9"
+  }
+}

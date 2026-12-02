@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "a847d6f0-7541-5cf0-9041-71cbfcd5aea8",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "products": {
+      "model": "business.product.product"
+    }
+  },
+  "params": {},
+  "rules": {
+    "productFlow": {
+      "when": {
+        "path": "$.data.products.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>active', 'active>discontinued', 'draft>discontinued']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "products.status: not a transition of its machine"
+        }
+      ]
+    },
+    "skuUnique": {
+      "when": {
+        "path": "$.data.products.{id}.sku",
+        "if": "$trigger && count($.data.products, 'sku', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "products: the SKU is taken"
+        }
+      ]
+    },
+    "discontinuedOn": {
+      "when": {
+        "path": "$.data.products.{id}.status",
+        "is": "discontinued",
+        "if": "!$.data.products.{id}.discontinuedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.products.{id}.discontinuedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1832367ed585052656b1e1186dfa824ebf8ca5c318f28328aa87d78cc7079c1"
+  }
+}

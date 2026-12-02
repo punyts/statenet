@@ -1,0 +1,92 @@
+{
+  "@part": {
+    "id": "ed556c73-7b3e-5cea-993c-1306cc92efbe",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An organization’s name, how new members join and who may invite",
+  "purposes": [
+    "organization settings",
+    "team settings",
+    "who may invite members"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Organization",
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Name",
+            "<-value": "$.data.organizations.acme.name"
+          },
+          "defaultType": {
+            "component": "selectField",
+            "_label": "New members join as",
+            "<-value": "$.data.organizations.acme.defaultType",
+            "options": {
+              "guest": {
+                "_label": "Guest"
+              },
+              "member": {
+                "_label": "Member"
+              },
+              "admin": {
+                "_label": "Admin"
+              }
+            }
+          },
+          "domain": {
+            "component": "textField",
+            "_label": "Email domain",
+            "<-value": "$.data.organizations.acme.domain"
+          },
+          "invites": {
+            "component": "switchField",
+            "_label": "Members may invite",
+            "<-checked": "$.data.organizations.acme.allowInvites"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Save",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Organization",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:32010fc5a830afe5a8d1f0557233f49b416d747cad248c799679442ff76e7cf0"
+  }
+}

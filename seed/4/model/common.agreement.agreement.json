@@ -1,0 +1,68 @@
+{
+  "@part": {
+    "id": "f662e289-2a9e-5b5e-b1d7-71e6d92a7484",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An agreement between parties for a time, with its value and when it renews",
+  "purposes": [
+    "contracts with customers and suppliers",
+    "leases and licenses",
+    "when contracts renew",
+    "value of agreements"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "agreementType": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "common.agreement.agreementType"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "common.agreement.agreementStatus"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "renewsOn": {
+      "type": "date",
+      "label": "Renews on"
+    },
+    "noticeBy": {
+      "type": "date",
+      "label": "Notice by"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Value"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "counterparty": {
+      "type": "string",
+      "label": "With"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:16c7818ba43f2c43e3e73418bde46639ec690163623496dc88f219c966b06c93"
+  }
+}

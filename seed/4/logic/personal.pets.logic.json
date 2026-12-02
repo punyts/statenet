@@ -1,0 +1,31 @@
+{
+  "@part": {
+    "id": "5897e5dd-5915-58d0-aeea-697f73a326e3",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "petCare": {
+      "model": "personal.pets.petCare"
+    }
+  },
+  "params": {},
+  "rules": {
+    "nextAfterOn": {
+      "when": {
+        "path": "$.data.petCare.{id}.nextDue",
+        "if": "$trigger && $trigger < $.data.petCare.{id}.date"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "petCare: the next due date comes after the care"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:932fd92038498d70331f9c89d73cdc2187d7aa6cbe6453de09e899cf0dd7d2ab"
+  }
+}

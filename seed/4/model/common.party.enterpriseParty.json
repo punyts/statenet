@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "4fd4f0bd-a4ca-5eb2-9b69-e782714a466a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party of an enterprise: its account manager, credit limit and tax region",
+  "purposes": [
+    "credit limit of a customer",
+    "account manager of a client"
+  ],
+  "fits": {
+    "form": [
+      "enterprise"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "extends": "common.party.party",
+  "fields": {
+    "accountManager": {
+      "type": "string",
+      "label": "Account manager"
+    },
+    "creditLimit": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Credit limit"
+    },
+    "currency": {
+      "type": "code",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "taxRegion": {
+      "type": "code",
+      "label": "Tax region",
+      "reference": "universal.contactMechanism.country"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:04f60cb49d4ea3483f1fa4b1dff26d460c230a2598a6ef3d86d8218e33f281c1"
+  }
+}

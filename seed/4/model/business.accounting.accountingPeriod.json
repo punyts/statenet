@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "d6068fbd-575a-5528-b8f9-b8735f2a0107",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A period of the books, open for posting or closed",
+  "purposes": [
+    "close the books for a month",
+    "periods open for posting"
+  ],
+  "fits": {
+    "form": [
+      "smallBusiness",
+      "enterprise",
+      "government",
+      "nonProfit"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "period": {
+      "type": "reference",
+      "label": "Period",
+      "model": "universal.timePeriod.period"
+    },
+    "closed": {
+      "type": "boolean",
+      "default": false,
+      "label": "Closed"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:292c201d62a1a91f59863303ea1eee5ade7bc3483806dd5fcd3aa6e559463e0d"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "6b88a190-fe8f-5a34-9f4d-ace97255476d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "workEfforts": {
+      "model": "business.workEffort.workEffort"
+    }
+  },
+  "params": {},
+  "rules": {
+    "workFlow": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['notStarted>inProgress', 'inProgress>done', 'inProgress>blocked', 'inProgress>cancelled', 'blocked>inProgress', 'blocked>cancelled', 'notStarted>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workEfforts.status: not a transition of its machine"
+        }
+      ]
+    },
+    "workEffortsThruAfterFrom": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.plannedEnd",
+        "if": "$trigger && $.data.workEfforts.{id}.plannedStart && $trigger < $.data.workEfforts.{id}.plannedStart"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workEfforts: plannedEnd before plannedStart"
+        }
+      ]
+    },
+    "workEffortsFromBeforeThru": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.plannedStart",
+        "if": "$trigger && $.data.workEfforts.{id}.plannedEnd && $trigger > $.data.workEfforts.{id}.plannedEnd"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workEfforts: plannedStart after plannedEnd"
+        }
+      ]
+    },
+    "notOwnParent": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.parent",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workEfforts: work is not part of itself"
+        }
+      ]
+    },
+    "noCycle": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.parent",
+        "if": "$trigger && includes(ancestors($.data.workEfforts, $trigger), '{id}')"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workEfforts: work is not part of what it holds"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cd220b15fe96db75cee880a16cf44a616358aafab586e6252c045d0592b68fb0"
+  }
+}

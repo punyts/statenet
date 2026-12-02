@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "9c93c8bb-cc02-528a-ae5d-eb971321569b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "One set of an exercise: reps and load",
+  "purposes": [
+    "strength training log",
+    "sets and reps"
+  ],
+  "fields": {
+    "workout": {
+      "type": "reference",
+      "required": true,
+      "label": "Workout",
+      "model": "personal.fitness.workout"
+    },
+    "exercise": {
+      "type": "string",
+      "required": true,
+      "label": "Exercise"
+    },
+    "reps": {
+      "type": "integer",
+      "label": "Reps"
+    },
+    "load": {
+      "type": "quantity",
+      "label": "Load",
+      "units": "universal.quantity.massUnit"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:56bf68352bc12063e065ec973f09de97283fe8fef0af8d6d281879ce9a4e8e23"
+  }
+}

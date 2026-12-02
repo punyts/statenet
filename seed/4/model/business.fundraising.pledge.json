@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "e20fb683-65de-5d6c-b703-6d350bcb2dc5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A promise to give an amount on a schedule",
+  "purposes": [
+    "pledges",
+    "monthly giving"
+  ],
+  "fields": {
+    "donor": {
+      "type": "reference",
+      "required": true,
+      "label": "Donor",
+      "model": "business.fundraising.donor"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "schedule": {
+      "type": "code",
+      "default": "monthly",
+      "label": "Schedule",
+      "reference": "universal.timePeriod.frequency"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9a35b46038a52fa90d327d221c9f5320541d9e831cffeaaaf28d158fc9be6c90"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "0c0f267d-b0db-53fb-8d7e-38693ca5f932",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something that happens at a time and a place: a meeting, a class, a launch",
+  "purposes": [
+    "meetings and appointments",
+    "events on a calendar",
+    "classes and sessions",
+    "plan an event"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "start": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Starts"
+    },
+    "end": {
+      "type": "dateTime",
+      "label": "Ends"
+    },
+    "allDay": {
+      "type": "boolean",
+      "default": false,
+      "label": "All day"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Where",
+      "model": "common.place.place"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "common.event.eventStatus"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "room": {
+      "type": "string",
+      "label": "Room"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5339a4294377f732dd895cd8fde6c9256139179d9ab7e34558883e618c1d6473"
+  }
+}

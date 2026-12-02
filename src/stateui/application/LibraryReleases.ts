@@ -27,25 +27,20 @@ export interface LibraryTarget {
     readonly range: string;
 }
 
-const kebab = (segment: string): string => segment.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
-const camel = (segment: string): string => segment.replace(/-([a-z0-9])/g, (_match, letter: string) => letter.toUpperCase());
-
 /**
- * The library address of a library part, `library.<kind>.<scope>.<subject>.<name>`, from its name
- * (`<scope>--<subject>--<name>`, kebab-case); undefined when the name does not have that shape
+ * The library address of a library part, `library.<kind>.<name>`: a library part's name is its address without the
+ * owner and kind (`common.party.person`). Undefined when that is no address (a plain name, a kind without one)
  */
 export function libraryAddressOf(kind: PartKind, name: string): string | undefined {
-    const segments = name.split('--');
     const addressKind = (Object.keys(ADDRESS_PART_KINDS) as AddressKind[]).find((candidate) => ADDRESS_PART_KINDS[candidate]?.includes(kind));
-    if (segments.length !== 3 || addressKind === undefined) return undefined;
-    const [scope, subject, part] = segments.map(camel) as [string, string, string];
-    const address = { owner: LIBRARY_ADDRESS_OWNER, kind: addressKind, scope, subject, name: part };
-    return parseDottedAddress(formatAddress(address)) === undefined ? undefined : formatAddress(address);
+    if (addressKind === undefined) return undefined;
+    const address = parseDottedAddress(`${LIBRARY_ADDRESS_OWNER}.${addressKind}.${name}`);
+    return address === undefined ? undefined : formatAddress(address);
 }
 
 /**
  * The library part a text names, or a reason: a dotted address (`library.model.common.party.person@^1.0.0`), a
- * statenet address (`4/model/common--party--person@^1.0.0`) or a library part name, each with an optional range.
+ * statenet address (`4/model/common.party.person@^1.0.0`) or a library part name, each with an optional range.
  * `owners` are the names the library's owner goes by
  */
 export function parseLibraryTarget(text: string, owners: readonly string[]): LibraryTarget | string {
@@ -58,7 +53,7 @@ export function parseLibraryTarget(text: string, owners: readonly string[]): Lib
         if (!owners.includes(dotted.owner)) return 'Only the library\'s parts are taken from another owner';
         const kinds = ADDRESS_PART_KINDS[dotted.kind];
         if (kinds === undefined) return `A ${dotted.kind} is not a part that can be taken`;
-        return { kinds, name: [...dotted.scope.split('.'), dotted.subject, dotted.name].map(kebab).join('--'), range };
+        return { kinds, name: `${dotted.scope}.${dotted.subject}.${dotted.name}`, range };
     }
     const segments = target.split('/');
     if (segments.length === 3) {

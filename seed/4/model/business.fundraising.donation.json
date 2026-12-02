@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "d8b7a868-96f8-54d5-ba1b-baf8f602c944",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A gift: from whom, how much, to which fund and campaign, and its thanks",
+  "purposes": [
+    "record donations",
+    "thank donors",
+    "gifts to a campaign"
+  ],
+  "fields": {
+    "donor": {
+      "type": "reference",
+      "required": true,
+      "label": "Donor",
+      "model": "business.fundraising.donor"
+    },
+    "donorName": {
+      "type": "string",
+      "label": "Donor name"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "fund": {
+      "type": "reference",
+      "label": "Fund",
+      "model": "business.accounting.fund"
+    },
+    "campaign": {
+      "type": "reference",
+      "label": "Campaign",
+      "model": "business.fundraising.campaign"
+    },
+    "campaignName": {
+      "type": "string",
+      "label": "Campaign name"
+    },
+    "receivedOn": {
+      "type": "date",
+      "label": "Received"
+    },
+    "acknowledgedAt": {
+      "type": "date",
+      "label": "Thanked on"
+    },
+    "acknowledgementDue": {
+      "type": "boolean",
+      "default": true,
+      "label": "Thanks due"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b0e3ff61300e381f1956890310fcb5dea16365a193950d67e9283687eea9bd8d"
+  }
+}

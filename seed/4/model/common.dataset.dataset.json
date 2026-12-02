@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "ca624194-a86f-54e0-89bf-205b4234cd93",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A published set of data: its title, publisher, license, access and keywords",
+  "purposes": [
+    "publish a dataset",
+    "data catalog",
+    "license and access of data",
+    "find datasets by keyword"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "publisher": {
+      "type": "string",
+      "label": "Publisher"
+    },
+    "license": {
+      "type": "code",
+      "label": "License",
+      "reference": "common.dataset.license"
+    },
+    "accessLevel": {
+      "type": "code",
+      "default": "private",
+      "label": "Access",
+      "reference": "common.dataset.accessLevel"
+    },
+    "issued": {
+      "type": "date",
+      "label": "Issued"
+    },
+    "modified": {
+      "type": "date",
+      "label": "Modified"
+    },
+    "keywords": {
+      "type": "array",
+      "label": "Keywords"
+    },
+    "records": {
+      "type": "integer",
+      "label": "Records"
+    },
+    "landingUrl": {
+      "type": "url",
+      "label": "Landing page"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2028c47cc1e5364c129ade4bc4ad90ef9be4d001457dfb853f2f464c2e8efacf"
+  }
+}

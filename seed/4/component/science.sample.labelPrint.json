@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "fdd0915d-6896-5a76-b586-09dbe870c428",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A sample label with its code and the facts printed on the tube",
+  "purposes": [
+    "print a sample label",
+    "label a tube with a code",
+    "barcode of a sample"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Label",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "code": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Code",
+        "children": {
+          "qr": {
+            "component": "qrCode",
+            "value": "RL-A-001-a",
+            "_label": "RL-A-001-a"
+          }
+        }
+      },
+      "facts": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Printed",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.samples.rlA1a",
+            "items": {
+              "identifier": {
+                "_term": "Sample ID",
+                "field": "identifier"
+              },
+              "material": {
+                "_term": "Material",
+                "field": "material",
+                "options": {
+                  "water": {
+                    "_label": "Water"
+                  },
+                  "sediment": {
+                    "_label": "Sediment"
+                  },
+                  "soil": {
+                    "_label": "Soil"
+                  },
+                  "tissue": {
+                    "_label": "Tissue"
+                  },
+                  "blood": {
+                    "_label": "Blood"
+                  },
+                  "dna": {
+                    "_label": "DNA extract"
+                  },
+                  "air": {
+                    "_label": "Air filter"
+                  }
+                }
+              },
+              "storage": {
+                "_term": "Storage",
+                "field": "storage",
+                "options": {
+                  "roomTemperature": {
+                    "_label": "Room temperature"
+                  },
+                  "fridge": {
+                    "_label": "Fridge (4 °C)"
+                  },
+                  "minus20": {
+                    "_label": "Freezer (−20 °C)"
+                  },
+                  "minus80": {
+                    "_label": "Freezer (−80 °C)"
+                  },
+                  "liquidNitrogen": {
+                    "_label": "Liquid nitrogen"
+                  }
+                }
+              },
+              "box": {
+                "_term": "Box",
+                "field": "box"
+              },
+              "position": {
+                "_term": "Position",
+                "field": "position"
+              }
+            }
+          },
+          "print": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "print": {
+                "component": "button",
+                "icon": "printer",
+                "_title": "Print"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Label",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sample": {
+      "type": "path",
+      "default": "$.data.samples.rlA1a",
+      "paths": [
+        "children.facts.children.terms.<-record"
+      ],
+      "description": "The sample"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f369f609cf6c1f83b9cec44dd8f906a2f075933eeb4354d13113e6e6bafe38b6"
+  }
+}

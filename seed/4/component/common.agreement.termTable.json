@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "4528fa15-2797-5e6f-b723-ce707e1b644e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The terms of an agreement, edited in place",
+  "purposes": [
+    "terms of a contract",
+    "edit price and notice terms",
+    "contract clauses as a table"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Terms",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add term"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.terms",
+        "columns": {
+          "termType": {
+            "_title": "Term",
+            "field": "termType",
+            "sortable": true
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "sortable": true,
+            "edit": "text"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "sortable": true,
+            "edit": "text"
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Terms",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.terms",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f0b9ae9664024fe2c3be084daf0c4880827730704e8015e8bf3c69aa5f2285ff"
+  }
+}

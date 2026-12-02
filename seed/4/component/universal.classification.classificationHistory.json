@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "a1cd4167-4ac4-5d6f-9c7e-e0c9166fb451",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The codes a record has had, newest first, with their dates",
+  "purposes": [
+    "history of a record’s categories",
+    "when a classification changed",
+    "audit of codes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Classification history",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "classHistorySearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.classifications",
+        "columns": {
+          "subject": {
+            "_title": "Record",
+            "field": "subject",
+            "sortable": true
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Thru",
+            "field": "thruDate",
+            "sortable": true
+          }
+        },
+        "<-filter": "#classHistorySearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Classification history",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.classifications",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:da3a653a21b883b290975d207a10312a5738264f620d0c1b295ff237f397646f"
+  }
+}

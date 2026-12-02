@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "c497ac37-79d9-5598-9893-a318efbddcf9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every grant on an owner’s records, grouped by record",
+  "purposes": [
+    "who has access to what",
+    "audit access",
+    "review permissions"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Who has access",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "whoHasAccessSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.grants",
+        "columns": {
+          "granteeName": {
+            "_title": "Who",
+            "field": "granteeName",
+            "sortable": true
+          },
+          "permission": {
+            "_title": "Allows",
+            "field": "permission",
+            "sortable": true
+          },
+          "fromDate": {
+            "_title": "From",
+            "field": "fromDate",
+            "sortable": true
+          },
+          "thruDate": {
+            "_title": "Until",
+            "field": "thruDate",
+            "sortable": true
+          }
+        },
+        "<-filter": "#whoHasAccessSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "subjectName"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Who has access",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.grants",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9fed3409a19b7232003cfb4919deea457bd351a2cee647c843c98a844021d699"
+  }
+}

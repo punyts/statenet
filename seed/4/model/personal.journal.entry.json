@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "8383593b-c186-58e6-9aa8-07241b843627",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A journal entry: its date, title, sections of text, mood, place, media and tags",
+  "purposes": [
+    "keep a diary",
+    "write about my day",
+    "track my mood",
+    "what happened on this day"
+  ],
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "sections": {
+      "type": "object",
+      "label": "Sections",
+      "description": "An ordered map of { heading, body }, keyed by name"
+    },
+    "text": {
+      "type": "string",
+      "label": "Text"
+    },
+    "mood": {
+      "type": "code",
+      "label": "Mood",
+      "reference": "personal.journal.mood"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Where",
+      "model": "common.place.place"
+    },
+    "media": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Photo",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    },
+    "tags": {
+      "type": "array",
+      "label": "Tags"
+    },
+    "moodScore": {
+      "type": "integer",
+      "label": "Mood score",
+      "description": "Kept by the logic: 5 for great down to 1 for bad"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:60268039d9820f08d4157ddf4b9b6a10b83eb03e0ea0d510cb6ed3fd05e45804"
+  }
+}

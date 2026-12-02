@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "f3811d25-ca50-56a9-b057-b8f4ff26a95b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A health condition: what it is, since when and where it stands",
+  "purposes": [
+    "my conditions",
+    "medical history",
+    "chronic conditions"
+  ],
+  "fields": {
+    "code": {
+      "type": "code",
+      "required": true,
+      "label": "Condition",
+      "reference": "personal.health.conditionCode"
+    },
+    "onset": {
+      "type": "date",
+      "label": "Since"
+    },
+    "abatement": {
+      "type": "date",
+      "label": "Until"
+    },
+    "status": {
+      "type": "code",
+      "default": "active",
+      "label": "Status",
+      "reference": "personal.health.conditionStatus"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    },
+    "member": {
+      "type": "string",
+      "label": "Household member"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec563ad20e86444365e1debf18ad8ca49738bf2a378b995ecbf19f81873fae8f"
+  }
+}

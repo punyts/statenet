@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "ecdc8e43-0559-518e-8add-216ccd26b567",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The taxonomy as a tree from kingdom to species, beside the name picked",
+  "purposes": [
+    "browse a taxonomy",
+    "species of a genus",
+    "where a species sits in the tree"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Taxonomy",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "tree",
+        "placement": {
+          "span": 1
+        },
+        "<-records": "$.data.taxonNames",
+        "parentField": "parent",
+        "labelField": "scientificName",
+        "selectable": "single",
+        "expanded": [
+          "plantae",
+          "fagaceae",
+          "quercus"
+        ],
+        "row": {
+          "component": "text",
+          "truncate": 1,
+          "<-_text": "$row.scientificName"
+        }
+      },
+      "detail": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Name",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.taxonNames.quercusRobur",
+            "items": {
+              "scientificName": {
+                "_term": "Scientific name",
+                "field": "scientificName"
+              },
+              "authorship": {
+                "_term": "Authorship",
+                "field": "authorship"
+              },
+              "rank": {
+                "_term": "Rank",
+                "field": "rank",
+                "options": {
+                  "kingdom": {
+                    "_label": "Kingdom"
+                  },
+                  "phylum": {
+                    "_label": "Phylum"
+                  },
+                  "class": {
+                    "_label": "Class"
+                  },
+                  "order": {
+                    "_label": "Order"
+                  },
+                  "family": {
+                    "_label": "Family"
+                  },
+                  "genus": {
+                    "_label": "Genus"
+                  },
+                  "species": {
+                    "_label": "Species"
+                  },
+                  "subspecies": {
+                    "_label": "Subspecies"
+                  }
+                }
+              },
+              "nameStatus": {
+                "_term": "Status",
+                "field": "nameStatus",
+                "options": {
+                  "accepted": {
+                    "_label": "Accepted"
+                  },
+                  "synonym": {
+                    "_label": "Synonym"
+                  },
+                  "doubtful": {
+                    "_label": "Doubtful"
+                  }
+                }
+              },
+              "vernacular": {
+                "_term": "Common name",
+                "field": "vernacular"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Taxonomy",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "names": {
+      "type": "path",
+      "default": "$.data.taxonNames",
+      "paths": [
+        "children.tree.<-records"
+      ],
+      "description": "The names, each naming its parent"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9a6ea7c44ce4f403f5a216f5a8bafec0c2e46833c7c6247ef8909de5cdf8ee15"
+  }
+}

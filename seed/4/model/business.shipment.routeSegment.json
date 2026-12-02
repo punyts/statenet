@@ -1,0 +1,41 @@
+{
+  "@part": {
+    "id": "5ee3c594-edc7-5616-bd78-75ea7812d210",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "One leg of a shipment’s route, its vehicle and arrival",
+  "purposes": [
+    "route of a delivery",
+    "legs of a shipment"
+  ],
+  "fields": {
+    "shipment": {
+      "type": "reference",
+      "required": true,
+      "label": "Shipment",
+      "model": "business.shipment.shipment"
+    },
+    "from": {
+      "type": "string",
+      "label": "From"
+    },
+    "to": {
+      "type": "string",
+      "label": "To"
+    },
+    "vehicle": {
+      "type": "reference",
+      "label": "Vehicle",
+      "model": "common.asset.asset"
+    },
+    "eta": {
+      "type": "dateTime",
+      "label": "Arrives"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4cd9f32466da22a23562292e8efea03d83540253d49846f0823cf788e4474d8d"
+  }
+}

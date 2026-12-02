@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "b573d9c6-bae9-56e5-8a42-2f457c76af00",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An invoice as a draft journal entry of the general ledger, dated when it was issued, its total as the debits and credits",
+  "from": "business.invoice.invoice",
+  "to": "business.accounting.journalEntry",
+  "operations": {
+    "date": {
+      "op": "rename",
+      "field": "issuedOn",
+      "to": "date"
+    },
+    "memo": {
+      "op": "compute",
+      "field": "memo",
+      "expression": "'Invoice ' + $.number"
+    },
+    "dropNumber": {
+      "op": "remove",
+      "field": "number"
+    },
+    "dropDue": {
+      "op": "remove",
+      "field": "dueOn"
+    },
+    "dropBillTo": {
+      "op": "remove",
+      "field": "billTo"
+    },
+    "dropName": {
+      "op": "remove",
+      "field": "billToName"
+    },
+    "dropOrder": {
+      "op": "remove",
+      "field": "order"
+    },
+    "dropTheirNumber": {
+      "op": "remove",
+      "field": "supplierNumber"
+    },
+    "dropCredits": {
+      "op": "remove",
+      "field": "credits"
+    },
+    "debits": {
+      "op": "compute",
+      "field": "debits",
+      "expression": "$.total < 0 ? 0 - $.total : $.total"
+    },
+    "credits": {
+      "op": "compute",
+      "field": "credits",
+      "expression": "$.debits"
+    },
+    "dropCurrency": {
+      "op": "remove",
+      "field": "currency"
+    },
+    "dropTotal": {
+      "op": "remove",
+      "field": "total"
+    },
+    "dropPaid": {
+      "op": "remove",
+      "field": "paid"
+    },
+    "dropBalance": {
+      "op": "remove",
+      "field": "balance"
+    },
+    "dropAging": {
+      "op": "remove",
+      "field": "agingBucket"
+    },
+    "dropSubtype": {
+      "op": "remove",
+      "field": "subtype"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "draft": {
+      "op": "add",
+      "field": "status",
+      "default": "draft"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1cf4b4f0e7dcad2a66d5e491b563b364f6cf593610d1562f94be8ae068c0ac3"
+  }
+}

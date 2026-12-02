@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "8e4d8836-9a91-5597-ac6b-f433c7a12ce9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Stock coming in or going out, and why",
+  "purposes": [
+    "stock movements",
+    "receipts and sales of stock",
+    "write-offs"
+  ],
+  "fields": {
+    "item": {
+      "type": "reference",
+      "required": true,
+      "label": "Item",
+      "model": "business.inventory.inventoryItem"
+    },
+    "itemName": {
+      "type": "string",
+      "label": "Item name"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "label": "Quantity"
+    },
+    "reason": {
+      "type": "code",
+      "required": true,
+      "label": "Reason",
+      "reference": "business.inventory.movementReason"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "source": {
+      "type": "reference",
+      "label": "Order",
+      "model": "business.order.order"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6519f6e55b3cf640b7408d64d18c2ddab2b3284693336f548cd5839c49ed37a0"
+  }
+}

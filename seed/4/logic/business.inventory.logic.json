@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "41e3578b-84a4-5ab8-961d-5f13a1516608",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "stock": {
+      "model": "business.inventory.inventoryItem"
+    },
+    "stockCounts": {
+      "model": "business.inventory.stockCount"
+    }
+  },
+  "params": {
+    "allowNegative": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "rules": {
+    "belowReorderOnOnHand": {
+      "when": {
+        "path": "$.data.stock.{id}.onHand"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stock.{id}.belowReorder",
+          "value": "{{ $.data.stock.{id}.onHand <= $.data.stock.{id}.reorderPoint }}"
+        }
+      ]
+    },
+    "belowReorderOnReorderPoint": {
+      "when": {
+        "path": "$.data.stock.{id}.reorderPoint"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stock.{id}.belowReorder",
+          "value": "{{ $.data.stock.{id}.onHand <= $.data.stock.{id}.reorderPoint }}"
+        }
+      ]
+    },
+    "noNegativeStock": {
+      "when": {
+        "path": "$.data.stock.{id}.onHand",
+        "if": "!$params.allowNegative && $trigger < 0"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stock: on hand cannot go below zero"
+        }
+      ]
+    },
+    "differenceOnCounted": {
+      "when": {
+        "path": "$.data.stockCounts.{id}.counted",
+        "if": "$.data.stockCounts.{id}.counted !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stockCounts.{id}.difference",
+          "value": "{{ coalesce($.data.stockCounts.{id}.counted, 0) - coalesce($.data.stockCounts.{id}.expected, 0) }}"
+        }
+      ]
+    },
+    "differenceOnExpected": {
+      "when": {
+        "path": "$.data.stockCounts.{id}.expected",
+        "if": "$.data.stockCounts.{id}.counted !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stockCounts.{id}.difference",
+          "value": "{{ coalesce($.data.stockCounts.{id}.counted, 0) - coalesce($.data.stockCounts.{id}.expected, 0) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b05074e2c885a62f7752f3addfeae36f5a6324e96f29cf4b161d9ef9a2a6b6cc"
+  }
+}

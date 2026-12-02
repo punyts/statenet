@@ -1,0 +1,104 @@
+{
+  "@part": {
+    "id": "d89bbdfb-6916-5bfb-9c46-766352d08846",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "invoices": {
+      "model": "business.invoice.invoice"
+    }
+  },
+  "params": {},
+  "rules": {
+    "invoiceFlow": {
+      "when": {
+        "path": "$.data.invoices.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>issued', 'issued>partiallyPaid', 'partiallyPaid>paid', 'issued>paid', 'issued>overdue', 'issued>void', 'partiallyPaid>overdue', 'overdue>partiallyPaid', 'overdue>paid', 'overdue>void', 'draft>void']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "invoices.status: not a transition of its machine"
+        }
+      ]
+    },
+    "invoicesThruAfterFrom": {
+      "when": {
+        "path": "$.data.invoices.{id}.dueOn",
+        "if": "$trigger && $.data.invoices.{id}.issuedOn && $trigger < $.data.invoices.{id}.issuedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "invoices: dueOn before issuedOn"
+        }
+      ]
+    },
+    "invoicesFromBeforeThru": {
+      "when": {
+        "path": "$.data.invoices.{id}.issuedOn",
+        "if": "$trigger && $.data.invoices.{id}.dueOn && $trigger > $.data.invoices.{id}.dueOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "invoices: issuedOn after dueOn"
+        }
+      ]
+    },
+    "balanceFromTotal": {
+      "when": {
+        "path": "$.data.invoices.{id}.total"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoices.{id}.balance",
+          "value": "{{ round(coalesce($trigger, 0) - coalesce($.data.invoices.{id}.paid, 0), 2) }}"
+        }
+      ]
+    },
+    "balanceFromPaid": {
+      "when": {
+        "path": "$.data.invoices.{id}.paid"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoices.{id}.balance",
+          "value": "{{ round(coalesce($.data.invoices.{id}.total, 0) - coalesce($trigger, 0), 2) }}"
+        }
+      ]
+    },
+    "paidInFull": {
+      "when": {
+        "path": "$.data.invoices.{id}.balance",
+        "if": "$trigger <= 0 && $.data.invoices.{id}.total > 0 && $.data.invoices.{id}.status !== 'paid'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoices.{id}.status",
+          "value": "paid"
+        }
+      ]
+    },
+    "noEditIssued": {
+      "when": {
+        "path": "$.data.invoices.{id}.number",
+        "if": "$previous !== undefined && $.data.invoices.{id}.status !== 'draft'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "invoices: the number of an issued invoice does not change"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bf9f3447a3ce182d0fedaafec39399a983fde19a4a2f3878df1699f3a6270d5d"
+  }
+}

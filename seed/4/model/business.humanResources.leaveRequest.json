@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "aba77129-5274-590b-9dfc-ca79d691774c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A request for leave: kind, dates, days and its decision",
+  "purposes": [
+    "request vacation",
+    "approve leave",
+    "who is away when"
+  ],
+  "fields": {
+    "employee": {
+      "type": "reference",
+      "required": true,
+      "label": "Employee",
+      "model": "business.humanResources.employee"
+    },
+    "employeeName": {
+      "type": "string",
+      "label": "Name"
+    },
+    "kind": {
+      "type": "code",
+      "default": "vacation",
+      "label": "Kind",
+      "reference": "business.humanResources.leaveType"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "days": {
+      "type": "number",
+      "default": 1,
+      "label": "Days"
+    },
+    "status": {
+      "type": "code",
+      "default": "submitted",
+      "label": "Status",
+      "reference": "business.humanResources.leaveStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d612e852a2af7f6a7b412ed5b033b1ac9cbd48c2320a6b54d9db5d5cf4a68aa0"
+  }
+}

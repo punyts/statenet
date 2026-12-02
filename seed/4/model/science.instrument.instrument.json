@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "79feb2ee-ef4e-57f6-9c69-3afc65fa88c8",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A sensor, analyzer, microscope or platform: what it measures, its range and resolution",
+  "purposes": [
+    "instrument registry of a lab",
+    "which sensors measure what",
+    "instruments due for calibration",
+    "equipment of a research group"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "make": {
+      "type": "string",
+      "label": "Make"
+    },
+    "modelName": {
+      "type": "string",
+      "label": "Model"
+    },
+    "serial": {
+      "type": "string",
+      "label": "Serial number"
+    },
+    "measures": {
+      "type": "array",
+      "label": "Measures",
+      "description": "Observable property codes"
+    },
+    "range": {
+      "type": "string",
+      "label": "Range"
+    },
+    "resolution": {
+      "type": "string",
+      "label": "Resolution"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Where",
+      "model": "common.place.place"
+    },
+    "room": {
+      "type": "string",
+      "label": "Room"
+    },
+    "status": {
+      "type": "code",
+      "default": "available",
+      "label": "Status",
+      "reference": "science.instrument.instrumentStatus"
+    },
+    "calibrationDue": {
+      "type": "date",
+      "label": "Calibration due"
+    },
+    "calibrationOverdue": {
+      "type": "boolean",
+      "default": false,
+      "label": "Calibration overdue"
+    }
+  },
+  "subtypes": {
+    "sensor": {
+      "summary": "A device that turns a property into a signal",
+      "fields": {}
+    },
+    "analyzer": {
+      "summary": "A bench instrument that analyses samples",
+      "fields": {}
+    },
+    "microscope": {
+      "summary": "An instrument that magnifies",
+      "fields": {
+        "magnification": {
+          "type": "string",
+          "label": "Magnification"
+        }
+      }
+    },
+    "platform": {
+      "summary": "What carries sensors: a buoy, a mast, a drone",
+      "fields": {}
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b02a1b692a1eb4330f7b0e5e139c6be104b48f7acd6677087fdb40968dde36ea"
+  }
+}

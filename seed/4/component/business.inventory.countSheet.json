@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "5cd56f5b-73c3-5d7c-abd2-b15b44a4c5c5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Count each bin: expected against counted, and the difference",
+  "purposes": [
+    "stock take",
+    "count sheet",
+    "record a stock count"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Stock count",
+    "children": {
+      "table": {
+        "component": "table",
+        "<-items": "$.data.stockCounts",
+        "columns": {
+          "name": {
+            "_title": "Item",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "expected": {
+            "_title": "Expected",
+            "field": "expected",
+            "sortable": true,
+            "align": "end"
+          },
+          "counted": {
+            "_title": "Counted",
+            "field": "counted",
+            "sortable": true,
+            "align": "end",
+            "edit": "number"
+          },
+          "bin": {
+            "_title": "Bin",
+            "field": "bin",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "difference": {
+            "_title": "Difference",
+            "field": "difference",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Stock count",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.stockCounts",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6e82066a641ad791946970c82dc322464dd77dd0285dc7423876f0bb3ecbbc4a"
+  }
+}

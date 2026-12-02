@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "48a612eb-33d5-53c7-a353-cdda6ab12ae2",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An author of a manuscript, in order, with what they did",
+  "purposes": [
+    "author list with roles",
+    "contributor roles",
+    "author order"
+  ],
+  "relates": {
+    "from": "common.party.party",
+    "to": "science.publication.manuscript"
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "sequence": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Order"
+    },
+    "role": {
+      "type": "code",
+      "label": "Main contribution",
+      "reference": "science.publication.contributorRole"
+    },
+    "corresponding": {
+      "type": "boolean",
+      "default": false,
+      "label": "Corresponding"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8bd89476e22b7acf9ff4450fdc598c06dafef32f7cce7d536f713b8cfb0acc82"
+  }
+}

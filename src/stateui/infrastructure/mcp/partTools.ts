@@ -15,7 +15,7 @@ const KIND = {
     required: true,
     description: 'apps, themes, logic (modules), models, references (reference sets), lenses, data (datasets), components, patterns, or screens (of the app named by app)'
 } as const;
-const NAME = { type: 'string', required: true, description: 'The part name (a slug such as "order-form"), or the screen name with kind "screens"' } as const;
+const NAME = { type: 'string', required: true, description: 'The part name (a slug such as "order-form", or dotted such as "common.party.person"), or the screen name with kind "screens"' } as const;
 const APP = { type: 'string', description: 'With kind "screens": the app whose screens these are' } as const;
 const EXPECTED = {
     type: 'integer',
@@ -44,7 +44,7 @@ const DELETE = defineInput({ kind: KIND, name: NAME, app: APP, expectedRevision:
 const RENAME = defineInput({
     kind: KIND,
     name: NAME,
-    to: { type: 'string', required: true, description: 'The new name: lower-case letters, digits and dashes, starting with a letter' },
+    to: { type: 'string', required: true, description: 'The new name: a part name is one to four dot-joined segments, each a lower-case letter then letters, digits and dashes; a screen name one segment of lower-case letters, digits and dashes' },
     app: APP,
     expectedRevision: EXPECTED
 });

@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "2831616a-d544-50b3-bd63-5be8744e94b8",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A run of readings of one property by one instrument at a fixed interval",
+  "purposes": [
+    "logger data of a sensor",
+    "readings at a fixed interval",
+    "a measurement series"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "instrument": {
+      "type": "reference",
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    },
+    "property": {
+      "type": "code",
+      "required": true,
+      "label": "Property",
+      "reference": "science.observation.observableProperty"
+    },
+    "interval": {
+      "type": "quantity",
+      "label": "Interval",
+      "units": "universal.quantity.timeUnit"
+    },
+    "unit": {
+      "type": "code",
+      "label": "Unit",
+      "reference": "science.observation.measurementUnit"
+    },
+    "minimum": {
+      "type": "number",
+      "label": "Lowest plausible"
+    },
+    "maximum": {
+      "type": "number",
+      "label": "Highest plausible"
+    },
+    "calibration": {
+      "type": "reference",
+      "label": "Calibration",
+      "description": "The calibration whose factor and offset its readings get",
+      "model": "science.measurement.calibration"
+    },
+    "values": {
+      "type": "array",
+      "label": "Values",
+      "description": "Pairs of [time, value], oldest first"
+    },
+    "mean": {
+      "type": "number",
+      "label": "Mean",
+      "description": "Kept by the logic: the mean of the calibrated readings"
+    },
+    "standardDeviation": {
+      "type": "number",
+      "label": "Standard deviation",
+      "description": "Kept by the logic: the sample standard deviation of the calibrated readings"
+    },
+    "combinedUncertainty": {
+      "type": "number",
+      "label": "Combined uncertainty",
+      "description": "Kept by the logic: the square root of the sum of the squared components of its uncertainty budget"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8846d45f6c0467684e43fadf4d8688467bfb555a9b0946310936617a4fdb0ad9"
+  }
+}

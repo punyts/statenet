@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "137dfb7b-0159-57a5-8594-79c5ab8baede",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "memberships": {
+      "model": "common.membership.membership"
+    }
+  },
+  "params": {},
+  "rules": {
+    "membershipFlow": {
+      "when": {
+        "path": "$.data.memberships.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['invited>active', 'invited>left', 'active>suspended', 'suspended>active', 'active>left', 'suspended>left']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "memberships.status: not a transition of its machine"
+        }
+      ]
+    },
+    "membershipsThruAfterFrom": {
+      "when": {
+        "path": "$.data.memberships.{id}.thruDate",
+        "if": "$trigger && $.data.memberships.{id}.fromDate && $trigger < $.data.memberships.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "memberships: thruDate before fromDate"
+        }
+      ]
+    },
+    "membershipsFromBeforeThru": {
+      "when": {
+        "path": "$.data.memberships.{id}.fromDate",
+        "if": "$trigger && $.data.memberships.{id}.thruDate && $trigger > $.data.memberships.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "memberships: fromDate after thruDate"
+        }
+      ]
+    },
+    "openMemberOnOrganization": {
+      "when": {
+        "path": "$.data.memberships.{id}.organization"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.memberships.{id}.openMember",
+          "value": "{{ $.data.memberships.{id}.status === 'left' ? '' : $.data.memberships.{id}.organization + '>' + $.data.memberships.{id}.member }}"
+        }
+      ]
+    },
+    "openMemberOnMember": {
+      "when": {
+        "path": "$.data.memberships.{id}.member"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.memberships.{id}.openMember",
+          "value": "{{ $.data.memberships.{id}.status === 'left' ? '' : $.data.memberships.{id}.organization + '>' + $.data.memberships.{id}.member }}"
+        }
+      ]
+    },
+    "openMemberOnStatus": {
+      "when": {
+        "path": "$.data.memberships.{id}.status"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.memberships.{id}.openMember",
+          "value": "{{ $.data.memberships.{id}.status === 'left' ? '' : $.data.memberships.{id}.organization + '>' + $.data.memberships.{id}.member }}"
+        }
+      ]
+    },
+    "openMemberUnique": {
+      "when": {
+        "path": "$.data.memberships.{id}.openMember",
+        "if": "$trigger && count($.data.memberships, 'openMember', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "memberships: one open membership per member and organization"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:faff435e954348e56b4864cf040ddd716ec8c10c3cb14ccc181bec285727ef6d"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "6c928971-6e05-5cd6-8554-77df3b995c5b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Time booked on shared equipment",
+  "purposes": [
+    "book a microscope",
+    "who uses an instrument when",
+    "shared equipment calendar"
+  ],
+  "fields": {
+    "instrument": {
+      "type": "reference",
+      "required": true,
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "bookedBy": {
+      "type": "string",
+      "label": "Booked by"
+    },
+    "start": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Starts"
+    },
+    "end": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Ends"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:feb99121cf5781c9549393c6bcd63208f4d9661bec501fc8f806a1b14fbaaf52"
+  }
+}

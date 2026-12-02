@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "5d22a4eb-50db-550e-affb-2cbe54e1e835",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How a person is looking at a collection: its page, filter, sort and grouping",
+  "purposes": [
+    "remember the page and filter of a list",
+    "sort and group the records of a collection",
+    "page through a long list"
+  ],
+  "fields": {
+    "page": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Page"
+    },
+    "pageSize": {
+      "type": "integer",
+      "default": 25,
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 500
+        }
+      },
+      "label": "Page size"
+    },
+    "filter": {
+      "type": "string",
+      "default": "",
+      "label": "Filter"
+    },
+    "sortBy": {
+      "type": "string",
+      "label": "Sort by"
+    },
+    "sortDir": {
+      "type": "code",
+      "default": "asc",
+      "label": "Sort direction",
+      "reference": "universal.collection.sortDirection"
+    },
+    "groupBy": {
+      "type": "string",
+      "label": "Group by"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:16480f47ff61573ba2d3834ab5efd1f647f700488c65efe7481343507834d1cf"
+  }
+}

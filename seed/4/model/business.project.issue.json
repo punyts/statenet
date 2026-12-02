@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "d5b957fa-4fbf-5057-a1ef-aeced37f7b2b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A problem a project has now, who handles it and whether it is resolved",
+  "purposes": [
+    "issue log of a project",
+    "open problems"
+  ],
+  "fields": {
+    "project": {
+      "type": "reference",
+      "required": true,
+      "label": "Project",
+      "model": "business.project.project"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Issue"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "business.project.issueStatus"
+    },
+    "owner": {
+      "type": "string",
+      "label": "Owner"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:150fad0ec0c249789269b3e963bbd7d24911483a82f48c5fa0d3034aa24f3929"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "@part": {
+    "id": "3342ad68-33b6-5c73-ac15-a36029520251",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A household membership read as a plain membership: every member a member",
+  "from": "common.membership.householdMembership",
+  "to": "common.membership.membership",
+  "operations": {
+    "asMember": {
+      "op": "compute",
+      "field": "membershipType",
+      "expression": "'member'"
+    },
+    "dropDependant": {
+      "op": "remove",
+      "field": "dependant"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ba8a14f543f5803878cc5d641f0e96553daf10c2dea45ad2db1a290c6b4e95d0"
+  }
+}

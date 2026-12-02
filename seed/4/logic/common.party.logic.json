@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "7d233521-6015-5eb6-a36f-9b7a5bbe5635",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "parties": {
+      "model": "common.party.party"
+    }
+  },
+  "params": {},
+  "rules": {
+    "nameFromGiven": {
+      "when": {
+        "path": "$.data.parties.{id}.givenName"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.parties.{id}.displayName",
+          "value": "{{ trim($trigger + ' ' + coalesce($.data.parties.{id}.familyName, '')) }}"
+        }
+      ]
+    },
+    "nameFromFamily": {
+      "when": {
+        "path": "$.data.parties.{id}.familyName"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.parties.{id}.displayName",
+          "value": "{{ trim(coalesce($.data.parties.{id}.givenName, '') + ' ' + $trigger) }}"
+        }
+      ]
+    },
+    "nameFromLegal": {
+      "when": {
+        "path": "$.data.parties.{id}.legalName"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.parties.{id}.displayName",
+          "value": "{{ $trigger }}"
+        }
+      ]
+    },
+    "notOwnParent": {
+      "when": {
+        "path": "$.data.parties.{id}.parent",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "parties: a party is not part of itself"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a5b968d9963618fb78cac53c3da715c53fb64a01927bcf6d8f372ab8b72a4be4"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "@part": {
+    "id": "76ff8645-d143-5767-98b5-50ea39411cae",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A journal entry: its date, period, memo and its lines of debits and credits, which balance",
+  "purposes": [
+    "post a journal entry",
+    "double-entry bookkeeping",
+    "debits and credits that balance"
+  ],
+  "fits": {
+    "form": [
+      "smallBusiness",
+      "enterprise",
+      "government",
+      "nonProfit"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "period": {
+      "type": "reference",
+      "label": "Period",
+      "model": "business.accounting.accountingPeriod"
+    },
+    "memo": {
+      "type": "string",
+      "label": "Memo"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "business.accounting.entryStatus"
+    },
+    "lines": {
+      "type": "object",
+      "label": "Lines",
+      "description": "An ordered map of { account, debit, credit, memo }"
+    },
+    "debits": {
+      "type": "number",
+      "default": 0,
+      "label": "Debits"
+    },
+    "credits": {
+      "type": "number",
+      "default": 0,
+      "label": "Credits"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c927c7b75b98449d432f4fdb5fa3c84587f9de0e58c025b9c58a8ed159ee1896"
+  }
+}

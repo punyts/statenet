@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "5c2d51fe-b007-599e-94b3-54cac4f684a3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A pet: name, species, breed, birthday and vet",
+  "purposes": [
+    "my pets",
+    "pet profile",
+    "who is our vet"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "species": {
+      "type": "code",
+      "required": true,
+      "label": "Species",
+      "reference": "personal.pets.species"
+    },
+    "breed": {
+      "type": "string",
+      "label": "Breed"
+    },
+    "born": {
+      "type": "date",
+      "label": "Born"
+    },
+    "careProvider": {
+      "type": "reference",
+      "label": "Vet",
+      "model": "common.party.party"
+    },
+    "vet": {
+      "type": "string",
+      "label": "Vet"
+    },
+    "weightKg": {
+      "type": "number",
+      "label": "Weight (kg)"
+    },
+    "photo": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Photo",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aaede4dd2d7eb084e501f15527e5ed9018be4e8a0dd4674bc0005ce70c24a08e"
+  }
+}

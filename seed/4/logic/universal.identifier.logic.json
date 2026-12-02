@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "33824b23-2e21-5689-9d06-e2466fab7cf1",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "identifiers": {
+      "model": "universal.identifier.identifier"
+    }
+  },
+  "params": {},
+  "rules": {
+    "schemeValueOnScheme": {
+      "when": {
+        "path": "$.data.identifiers.{id}.scheme"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.identifiers.{id}.schemeValue",
+          "value": "{{ $.data.identifiers.{id}.value ? $.data.identifiers.{id}.scheme + ':' + $.data.identifiers.{id}.value : '' }}"
+        }
+      ]
+    },
+    "schemeValueOnValue": {
+      "when": {
+        "path": "$.data.identifiers.{id}.value"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.identifiers.{id}.schemeValue",
+          "value": "{{ $.data.identifiers.{id}.value ? $.data.identifiers.{id}.scheme + ':' + $.data.identifiers.{id}.value : '' }}"
+        }
+      ]
+    },
+    "schemeValueUnique": {
+      "when": {
+        "path": "$.data.identifiers.{id}.schemeValue",
+        "if": "$trigger && count($.data.identifiers, 'schemeValue', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "identifiers: a value is unique in its scheme"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:67ded6f7ad7e041f29fbdf5a74f2b30140fbdeed10be97e79c447d017654e91d"
+  }
+}

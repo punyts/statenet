@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "a1527214-1865-5990-86d9-4b2227c8cf49",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "series": {
+      "model": "universal.numbering.numberSeries"
+    }
+  },
+  "params": {},
+  "rules": {
+    "gapless": {
+      "when": {
+        "path": "$.data.series.{id}.next",
+        "if": "$previous !== undefined && $.data.series.{id}.gapless && $trigger !== $previous + 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "series: a gapless series moves on by one"
+        }
+      ]
+    },
+    "preview": {
+      "when": {
+        "path": "$.data.series.{id}.next"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.series.{id}.preview",
+          "value": "{{ $.data.series.{id}.prefix + $trigger }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:60e4b2707cad042d0d76cb9a1ee2139249939556bce36ed30fc0c64780a01d26"
+  }
+}

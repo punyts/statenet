@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "6d1029d9-ce92-599d-8267-8b2c286c64d1",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Where a record came from: its sources and the activities that made it",
+  "purposes": [
+    "where did this come from",
+    "sources of a record",
+    "how a figure was made"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Where this came from",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "sources": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Derived from",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.derivations",
+            "columns": {
+              "from": {
+                "_title": "Record",
+                "field": "from",
+                "sortable": true
+              },
+              "to": {
+                "_title": "Source",
+                "field": "to",
+                "sortable": true
+              },
+              "kind": {
+                "_title": "How",
+                "field": "kind",
+                "sortable": true
+              }
+            }
+          }
+        }
+      },
+      "steps": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Made by",
+        "children": {
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.activities",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.name"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Where this came from",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "derivations": {
+      "type": "path",
+      "default": "$.data.derivations",
+      "paths": [
+        "children.sources.children.table.<-items"
+      ],
+      "description": "The derivations"
+    },
+    "activities": {
+      "type": "path",
+      "default": "$.data.activities",
+      "paths": [
+        "children.steps.children.list.<-items"
+      ],
+      "description": "The activities"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c1ff823e83f6a2b935fbc61cf1e9920de2f9f6a38c5046f8f2d2c2db98a38428"
+  }
+}

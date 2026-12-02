@@ -1,0 +1,52 @@
+{
+  "@part": {
+    "id": "092fc7cb-3ff6-5044-9f74-58eceb973ef0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Leave on a month calendar, who is away when",
+  "purposes": [
+    "leave calendar",
+    "who is on vacation",
+    "plan around absences"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Leave",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "fromDate",
+        "endField": "thruDate",
+        "titleField": "employeeName",
+        "<-records": "$.data.leaveRequests"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Leave",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "leave": {
+      "type": "path",
+      "default": "$.data.leaveRequests",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The leave requests"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34f59d8a277193d57500eab33f5eb13953ecd38afb4f44094267c89df82cab29"
+  }
+}

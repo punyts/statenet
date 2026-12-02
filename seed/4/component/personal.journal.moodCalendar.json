@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "1b695d83-9b4b-5d65-b172-51cb69c183ba",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Entries on a month calendar with a chart of mood over the days",
+  "purposes": [
+    "mood over the month",
+    "calendar of journal entries",
+    "how my days felt"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Mood",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-11-01",
+        "startField": "date",
+        "titleField": "title",
+        "<-records": "$.data.journalEntries"
+      },
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "line",
+            "<-records": "$.data.journalEntries",
+            "x": "date",
+            "series": {
+              "moodScore": {
+                "field": "moodScore",
+                "_label": "Mood"
+              }
+            },
+            "_title": "Mood score"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Mood",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "entries": {
+      "type": "path",
+      "default": "$.data.journalEntries",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The entries"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:129415608306cbea166c360b776f3b7f17e179d7370a2928c5659ae80cd1b7ae"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "9b3252b9-d350-5787-9b51-16dd6698d46b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A customer’s request to send items back, and why",
+  "purposes": [
+    "return an item",
+    "returns to approve",
+    "refunds for returns"
+  ],
+  "fields": {
+    "order": {
+      "type": "reference",
+      "required": true,
+      "label": "Order",
+      "model": "business.order.order"
+    },
+    "item": {
+      "type": "reference",
+      "label": "Item",
+      "model": "business.order.orderItem"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1,
+      "label": "Quantity"
+    },
+    "reason": {
+      "type": "string",
+      "required": true,
+      "label": "Reason"
+    },
+    "status": {
+      "type": "code",
+      "default": "requested",
+      "label": "Status",
+      "reference": "business.order.returnStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2c1cb232c64de657a53234936ece9b7d842a19145f7a939aa58f1ddb19f6b888"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "@part": {
+    "id": "e524b46a-56bb-5d88-a639-7a586af01861",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The coming events as an agenda, day by day",
+  "purposes": [
+    "what is coming up",
+    "agenda of the week",
+    "list of upcoming events"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Agenda",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "agenda",
+        "date": "2026-12-01",
+        "startField": "start",
+        "endField": "end",
+        "titleField": "title",
+        "<-records": "$.data.events"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Agenda",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "events": {
+      "type": "path",
+      "default": "$.data.events",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The events"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ef11c38e4fa74ab90b933e1a99db9549cf3833549b8eb92105a94a7ededdb12a"
+  }
+}

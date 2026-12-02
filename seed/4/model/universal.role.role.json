@@ -1,0 +1,35 @@
+{
+  "@part": {
+    "id": "34c002bb-a6f3-5645-ba6d-478d97aabbe5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A part a player takes on for a time: the player is the {player} model the taker names",
+  "purposes": [
+    "record who plays which role and when",
+    "roles with start and end dates",
+    "responsibilities of a person or thing"
+  ],
+  "roleOf": "{player}",
+  "fields": {
+    "roleType": {
+      "type": "code",
+      "required": true,
+      "label": "Role",
+      "reference": "universal.role.roleType"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    },
+    "openSlot": {
+      "type": "string",
+      "label": "Open slot",
+      "description": "Kept by the logic so a guard can find a duplicate; empty once the record ends"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b7ad81827c9e93420fea838cfa604c115442a8b7efc2d8984564efa957aa3246"
+  }
+}

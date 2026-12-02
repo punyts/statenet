@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "d0f6ac89-aa7c-5ec9-9c97-0293bfa2b8b2",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A paper being written and submitted: its title, authors, venue and where it stands",
+  "purposes": [
+    "papers in progress",
+    "track submissions of a group",
+    "manuscripts by status"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "abstract": {
+      "type": "string",
+      "label": "Abstract"
+    },
+    "authors": {
+      "type": "string",
+      "label": "Authors"
+    },
+    "targetVenue": {
+      "type": "string",
+      "label": "Target venue"
+    },
+    "correspondingAuthor": {
+      "type": "string",
+      "label": "Corresponding author"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "status": {
+      "type": "code",
+      "default": "drafting",
+      "label": "Status",
+      "reference": "science.publication.manuscriptStatus"
+    },
+    "year": {
+      "type": "integer",
+      "label": "Year"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:536b25a51370216afed8dc58b93adfb42bc8e09a80ef26196789c180e105e9f3"
+  }
+}

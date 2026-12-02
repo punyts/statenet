@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "ab5e0d7a-d59b-5a25-a437-90ad48442b67",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A photo, video or recording: its stream record, title, album and when it was taken",
+  "purposes": [
+    "photos and videos",
+    "a gallery of images",
+    "recordings of a meeting",
+    "media library"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "kind": {
+      "type": "code",
+      "default": "image",
+      "label": "Kind",
+      "reference": "common.media.mediaKind"
+    },
+    "media": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Media",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    },
+    "album": {
+      "type": "reference",
+      "label": "Album",
+      "model": "common.media.album"
+    },
+    "takenAt": {
+      "type": "date",
+      "label": "Taken"
+    },
+    "caption": {
+      "type": "string",
+      "label": "Caption"
+    },
+    "credit": {
+      "type": "string",
+      "label": "Credit"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34933d2de09fae7dddc94e37159f6ab94237b3588351172037370a45bbdace2f"
+  }
+}

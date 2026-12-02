@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "6586c2f9-dd4d-5a70-84c0-f97a4d58c355",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "What an account prefers: color scheme, language and notices",
+  "purposes": [
+    "user preferences",
+    "dark mode setting",
+    "notification settings"
+  ],
+  "fields": {
+    "account": {
+      "type": "reference",
+      "required": true,
+      "label": "Account",
+      "model": "common.identity.account"
+    },
+    "colorScheme": {
+      "type": "code",
+      "default": "system",
+      "label": "Appearance",
+      "reference": "common.identity.colorScheme"
+    },
+    "locale": {
+      "type": "string",
+      "default": "en",
+      "label": "Language"
+    },
+    "emailNotices": {
+      "type": "boolean",
+      "default": true,
+      "label": "Email me updates"
+    },
+    "weeklySummary": {
+      "type": "boolean",
+      "default": false,
+      "label": "Weekly summary"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c67ae85f3007dfe3fcf7a90b49b502ea7ac383b6667bc29de272233a3acac011"
+  }
+}

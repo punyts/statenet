@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "902e269b-2938-5731-ac5e-d9eb849e6d59",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A repeating job on the home or a thing in it",
+  "purposes": [
+    "home maintenance schedule",
+    "when to service the boiler",
+    "chores that come back"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Job"
+    },
+    "asset": {
+      "type": "reference",
+      "label": "Thing",
+      "model": "personal.home.homeAsset"
+    },
+    "recurrence": {
+      "type": "code",
+      "label": "Repeats",
+      "reference": "universal.timePeriod.frequency"
+    },
+    "lastDone": {
+      "type": "date",
+      "label": "Last done"
+    },
+    "nextDue": {
+      "type": "date",
+      "label": "Next due"
+    },
+    "due": {
+      "type": "boolean",
+      "default": false,
+      "label": "Due"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:917906595c3747fc0bd60f22297bf71a6fb0a852e66e27f3bad4657e10102962"
+  }
+}

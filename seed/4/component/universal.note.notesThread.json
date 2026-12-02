@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "e2a32cc2-6e7a-59bc-8994-4e535c5cd245",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The notes on a record, oldest first, with a box to add one",
+  "purposes": [
+    "comments on a record",
+    "notes thread on a detail screen",
+    "write a note about a customer"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Notes",
+    "children": {
+      "list": {
+        "component": "list",
+        "divided": true,
+        "rowHeight": "xl",
+        "<-items": "$.data.notes",
+        "row": {
+          "component": "panel",
+          "padding": "none",
+          "children": {
+            "who": {
+              "component": "text",
+              "textRole": "label",
+              "<-_text": "$row.authorName"
+            },
+            "text": {
+              "component": "text",
+              "truncate": 1,
+              "<-_text": "$row.text"
+            }
+          }
+        }
+      },
+      "add": {
+        "component": "form",
+        "children": {
+          "text": {
+            "component": "textareaField",
+            "_label": "Add a note",
+            "rows": 3
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "post": {
+              "component": "button",
+              "_title": "Add note",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Notes",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "notes": {
+      "type": "path",
+      "default": "$.data.notes",
+      "paths": [
+        "children.list.<-items"
+      ],
+      "description": "The notes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b9176420708ce5166e9eaa5049771c1af2419f73f3cd7539cb843d822506914"
+  }
+}

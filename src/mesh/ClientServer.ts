@@ -11,12 +11,15 @@ import type { MeshWriter } from './MeshServer.js';
 /** The category of a relay's browser side: addresses, revisions, paths and outcomes, never values */
 const CATEGORY = 'statenet.relay.client';
 
-/** A namespace name of the sync protocol for an address: `<owner>.<app>.<scope>` for `<owner>/<app>/<scope>` */
+/**
+ * A namespace name of the sync protocol for an address: `<owner>.<key>.<name>` for `<owner>/<key>/<name>`. A dotted
+ * name keeps its dots, which are path steps too (`4.model.common.party.person`)
+ */
 export const namespaceOfAddress = (address: string): string => address.split('/').join('.');
-/** The address a namespace name stands for, or undefined */
+/** The address a namespace name stands for: its first two steps are the owner and the key, the rest the name; or undefined */
 export const addressOfNamespace = (namespace: string): string | undefined => {
-    const parts = namespace.split('.');
-    return parts.length === 3 ? parts.join('/') : undefined;
+    const [owner, key, ...name] = namespace.split('.');
+    return owner === undefined || key === undefined || name.length === 0 ? undefined : `${owner}/${key}/${name.join('.')}`;
 };
 
 export interface ClientServerOptions {

@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "f5a9c970-a054-57f4-a606-16253d150cb4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A research project: its aims, period, status and the studies it holds",
+  "purposes": [
+    "research projects of a group",
+    "aims and timeline of a study",
+    "grant-funded research"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "aims": {
+      "type": "string",
+      "label": "Aims"
+    },
+    "lead": {
+      "type": "string",
+      "label": "Lead"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "status": {
+      "type": "code",
+      "default": "proposed",
+      "label": "Status",
+      "reference": "science.investigation.investigationStatus"
+    },
+    "studies": {
+      "type": "integer",
+      "label": "Studies"
+    },
+    "budget": {
+      "type": "number",
+      "label": "Budget"
+    },
+    "currency": {
+      "type": "code",
+      "default": "gbp",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:98420ebb6b736f203e1bde981bb25348df01a2fd0614dbf92088d14b14b44d6c"
+  }
+}

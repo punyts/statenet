@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "99fed9e5-c7f0-5e93-aa37-6a9b35d9c599",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "instruments": {
+      "model": "science.instrument.instrument"
+    },
+    "bookings": {
+      "model": "science.instrument.booking"
+    }
+  },
+  "params": {},
+  "rules": {
+    "instrumentFlow": {
+      "when": {
+        "path": "$.data.instruments.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['available>inUse', 'inUse>available', 'available>maintenance', 'available>retired', 'maintenance>available', 'maintenance>retired', 'inUse>maintenance']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "instruments.status: not a transition of its machine"
+        }
+      ]
+    },
+    "calibrationDue": {
+      "when": {
+        "path": "$.data.instruments.{id}.calibrationDue"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.instruments.{id}.calibrationOverdue",
+          "value": "{{ !!$trigger && $trigger < today() }}"
+        }
+      ]
+    },
+    "bookingsThruAfterFrom": {
+      "when": {
+        "path": "$.data.bookings.{id}.end",
+        "if": "$trigger && $.data.bookings.{id}.start && $trigger < $.data.bookings.{id}.start"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "bookings: end before start"
+        }
+      ]
+    },
+    "bookingsFromBeforeThru": {
+      "when": {
+        "path": "$.data.bookings.{id}.start",
+        "if": "$trigger && $.data.bookings.{id}.end && $trigger > $.data.bookings.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "bookings: start after end"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d83ebbe5f5f0df2f66cd3aba406617922287176c2f4e89a352ece045e29b4f89"
+  }
+}

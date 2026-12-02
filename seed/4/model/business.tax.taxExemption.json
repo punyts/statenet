@@ -1,0 +1,35 @@
+{
+  "@part": {
+    "id": "9a28550c-7126-5c24-9559-8a0e601bce2a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party exempt from a tax rate, with its certificate",
+  "purposes": [
+    "tax exempt customers",
+    "exemption certificates"
+  ],
+  "relates": {
+    "from": "common.party.party",
+    "to": "business.tax.taxRate"
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "certificate": {
+      "type": "reference",
+      "label": "Certificate",
+      "model": "common.document.document"
+    },
+    "certificateNumber": {
+      "type": "string",
+      "label": "Certificate number"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:628e9d60fda6799700f735ffbaacbe5eec45bffaa2e6da77f5e869f566e96968"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "@part": {
+    "id": "c5299a45-5265-531b-8a03-375c94cabb99",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A feature of a product: its kind and value",
+  "purposes": [
+    "size and color of a product",
+    "what a product is made of"
+  ],
+  "fields": {
+    "product": {
+      "type": "reference",
+      "required": true,
+      "label": "Product",
+      "model": "business.product.product"
+    },
+    "featureType": {
+      "type": "code",
+      "required": true,
+      "label": "Feature",
+      "reference": "business.product.featureType"
+    },
+    "value": {
+      "type": "string",
+      "required": true,
+      "label": "Value"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f2db638bffe711cbf4560fd5410bc236a8e1685fbbd6817e9389b123d51aa194"
+  }
+}

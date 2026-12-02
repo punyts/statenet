@@ -1,4 +1,4 @@
-import { partNameProblem } from '../../domain/UiPart.js';
+import { partNameProblem, screenNameProblem } from '../../domain/UiPart.js';
 import type { PartKind } from '../../domain/partName.js';
 import type { UiPartRepository, UiPartRewrite, UiPartRewritten } from '../ports/UiPartRepository.js';
 import type { UsageSource } from '../UsageIndex.js';
@@ -55,7 +55,7 @@ export class RenamePart {
     ) {}
 
     async execute(input: RenamePartInput | RenameScreenInput): Promise<RenamePartResult> {
-        const problem = partNameProblem(input.to);
+        const problem = input.kind === 'screens' ? screenNameProblem(input.to) : partNameProblem(input.to);
         const result: RenamePartResult =
             problem !== undefined ? { kind: 'invalid', reason: problem } : input.kind === 'screens' ? await this.renameScreen(input) : await this.renamePart(input);
         this.report.info('Part rename', {

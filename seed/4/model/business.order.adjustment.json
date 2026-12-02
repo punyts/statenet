@@ -1,0 +1,38 @@
+{
+  "@part": {
+    "id": "8e534d14-78a2-53ed-ba18-3469de8fd49b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A discount, tax, shipping charge or fee on an order",
+  "purposes": [
+    "discounts on an order",
+    "shipping and tax of an order"
+  ],
+  "fields": {
+    "order": {
+      "type": "reference",
+      "required": true,
+      "label": "Order",
+      "model": "business.order.order"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "business.order.adjustmentType"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:95d9458e49157eee2e7ab035af18e68a3fef9aea17917b4aa57adcbdd9cb10b1"
+  }
+}

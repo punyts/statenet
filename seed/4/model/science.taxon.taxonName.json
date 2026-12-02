@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "1c690988-6444-5d49-aa0b-94f132666b10",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A scientific name: its authorship, rank, place in the tree and whether it is accepted",
+  "purposes": [
+    "taxonomy of a project",
+    "accepted names and synonyms",
+    "browse species by family"
+  ],
+  "fields": {
+    "scientificName": {
+      "type": "string",
+      "required": true,
+      "label": "Scientific name"
+    },
+    "authorship": {
+      "type": "string",
+      "label": "Authorship"
+    },
+    "rank": {
+      "type": "code",
+      "required": true,
+      "label": "Rank",
+      "reference": "science.taxon.taxonRank"
+    },
+    "nameStatus": {
+      "type": "code",
+      "default": "accepted",
+      "label": "Status",
+      "reference": "science.taxon.nameStatus"
+    },
+    "accepted": {
+      "type": "reference",
+      "label": "Accepted name",
+      "model": "science.taxon.taxonName"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Parent",
+      "model": "science.taxon.taxonName"
+    },
+    "taxon": {
+      "type": "code",
+      "label": "Taxon",
+      "reference": "science.taxon.taxon"
+    },
+    "vernacular": {
+      "type": "string",
+      "label": "Common name"
+    },
+    "backboneId": {
+      "type": "string",
+      "label": "Backbone ID"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c72e72f35f4068e8f9754062544d57513b92e47d784f10e4722d343f558d69fd"
+  }
+}

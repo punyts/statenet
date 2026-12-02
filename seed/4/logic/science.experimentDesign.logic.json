@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "35cc9d59-3cc0-5329-9387-f9d939d79297",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "designs": {
+      "model": "science.experimentDesign.design"
+    },
+    "factors": {
+      "model": "science.experimentDesign.factor"
+    }
+  },
+  "params": {},
+  "rules": {
+    "seedRequired": {
+      "when": {
+        "path": "$.data.designs.{id}.kind",
+        "is": [
+          "randomized",
+          "factorial",
+          "blocked"
+        ],
+        "if": "!$.data.designs.{id}.seed"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "designs: a randomized design keeps the seed of its allocation"
+        }
+      ]
+    },
+    "levelCount": {
+      "when": {
+        "path": "$.data.factors.{id}.levels"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.factors.{id}.levelCount",
+          "value": "{{ size($trigger) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:caa791c4cfddd0db7f38522af90e51a3681e78896704ed3af9e59b30f71154f7"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "7a45f5bb-a176-5a2f-bd20-a936d1034fe0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A shopping list to tick off in the shop",
+  "purposes": [
+    "shopping list",
+    "groceries to buy",
+    "tick off items"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Shopping list",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add item"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "<-items": "$.data.shoppingItems",
+        "columns": {
+          "checked": {
+            "_title": "Done",
+            "field": "checked",
+            "edit": "check",
+            "width": "64px"
+          },
+          "name": {
+            "_title": "Item",
+            "field": "name",
+            "minWidth": 140
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Shopping list",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "items": {
+      "type": "path",
+      "default": "$.data.shoppingItems",
+      "paths": [
+        "children.list.<-items"
+      ],
+      "description": "The items"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c3ba761b62626ea2bb9f97a436e01b4df08a586670585696d522d2da09fcfe1e"
+  }
+}

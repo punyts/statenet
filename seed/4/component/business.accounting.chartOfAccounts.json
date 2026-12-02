@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "0f6ddb7f-0266-5d47-9873-8ac772cbfd79",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The chart of accounts as a tree beside the account picked",
+  "purposes": [
+    "chart of accounts",
+    "browse ledger accounts",
+    "account hierarchy"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Chart of accounts",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "tree",
+        "placement": {
+          "span": 1
+        },
+        "<-records": "$.data.ledgerAccounts",
+        "parentField": "parent",
+        "labelField": "name",
+        "selectable": "single",
+        "expanded": [
+          "assets",
+          "liabilities",
+          "revenue",
+          "expenses"
+        ],
+        "row": {
+          "component": "text",
+          "truncate": 1,
+          "<-_text": "$row.name"
+        }
+      },
+      "detail": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Account",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.ledgerAccounts.bank",
+            "items": {
+              "code": {
+                "_term": "Code",
+                "field": "code"
+              },
+              "name": {
+                "_term": "Name",
+                "field": "name"
+              },
+              "accountType": {
+                "_term": "Type",
+                "field": "accountType",
+                "options": {
+                  "asset": {
+                    "_label": "Asset"
+                  },
+                  "liability": {
+                    "_label": "Liability"
+                  },
+                  "equity": {
+                    "_label": "Equity"
+                  },
+                  "revenue": {
+                    "_label": "Revenue"
+                  },
+                  "expense": {
+                    "_label": "Expense"
+                  }
+                }
+              },
+              "balance": {
+                "_term": "Balance",
+                "field": "balance",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Chart of accounts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "accounts": {
+      "type": "path",
+      "default": "$.data.ledgerAccounts",
+      "paths": [
+        "children.tree.<-records"
+      ],
+      "description": "The ledger accounts"
+    },
+    "account": {
+      "type": "path",
+      "default": "$.data.ledgerAccounts.bank",
+      "paths": [
+        "children.detail.children.terms.<-record"
+      ],
+      "description": "The account described"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8efe242701b039720d78acad9206e19693750d309785eaab01603e08aae209a8"
+  }
+}

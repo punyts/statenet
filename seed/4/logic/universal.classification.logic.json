@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "e67e5c9d-3d09-5a47-8e90-600858d89e77",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "classifications": {
+      "model": "universal.classification.classification"
+    }
+  },
+  "params": {
+    "exclusive": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "rules": {
+    "openSubjectOnSubject": {
+      "when": {
+        "path": "$.data.classifications.{id}.subject"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.classifications.{id}.openSubject",
+          "value": "{{ $.data.classifications.{id}.thruDate ? '' : $.data.classifications.{id}.subject }}"
+        }
+      ]
+    },
+    "openSubjectOnThruDate": {
+      "when": {
+        "path": "$.data.classifications.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.classifications.{id}.openSubject",
+          "value": "{{ $.data.classifications.{id}.thruDate ? '' : $.data.classifications.{id}.subject }}"
+        }
+      ]
+    },
+    "openSubjectUnique": {
+      "when": {
+        "path": "$.data.classifications.{id}.openSubject",
+        "if": "$params.exclusive && $trigger && count($.data.classifications, 'openSubject', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "classifications: one open code per subject in an exclusive scheme"
+        }
+      ]
+    },
+    "classificationsThruAfterFrom": {
+      "when": {
+        "path": "$.data.classifications.{id}.thruDate",
+        "if": "$trigger && $.data.classifications.{id}.fromDate && $trigger < $.data.classifications.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "classifications: thruDate before fromDate"
+        }
+      ]
+    },
+    "classificationsFromBeforeThru": {
+      "when": {
+        "path": "$.data.classifications.{id}.fromDate",
+        "if": "$trigger && $.data.classifications.{id}.thruDate && $trigger > $.data.classifications.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "classifications: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1334fbf27ff31083cf28b70e23f34cd33a2c3a0cc9d5c33a9742bef51e532c0e"
+  }
+}

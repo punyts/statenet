@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "6075e399-ff2f-51de-b92c-f305337243af",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A dated relationship from one {from} record to one {to} record",
+  "purposes": [
+    "record how two records are related",
+    "relationships with start and end dates",
+    "network of related parties"
+  ],
+  "relates": {
+    "from": "{from}",
+    "to": "{to}"
+  },
+  "fields": {
+    "relationshipType": {
+      "type": "code",
+      "required": true,
+      "label": "Relationship",
+      "reference": "universal.relationship.relationshipType"
+    },
+    "priority": {
+      "type": "integer",
+      "label": "Priority"
+    },
+    "status": {
+      "type": "code",
+      "default": "active",
+      "label": "Status",
+      "reference": "universal.relationship.relationshipStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:60c8ba25862100d90c90243fd53d225ec21cbad665c8f22c79776f1e5a99befb"
+  }
+}

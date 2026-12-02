@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "4fa7fc8e-b824-5cc2-b562-3af8fe846ca3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person seen from the owner: name, how we met, birthday, phone, email and the groups they are in",
+  "purposes": [
+    "my address book",
+    "birthdays of friends and family",
+    "how I know someone",
+    "phone numbers and emails of people"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "givenName": {
+      "type": "string",
+      "label": "Given name"
+    },
+    "familyName": {
+      "type": "string",
+      "label": "Family name"
+    },
+    "howWeMet": {
+      "type": "string",
+      "label": "How we met"
+    },
+    "birthday": {
+      "type": "date",
+      "label": "Birthday"
+    },
+    "phone": {
+      "type": "string",
+      "label": "Phone"
+    },
+    "email": {
+      "type": "string",
+      "label": "Email"
+    },
+    "groups": {
+      "type": "array",
+      "label": "Groups",
+      "description": "Tag codes the contact is in"
+    },
+    "party": {
+      "type": "reference",
+      "label": "Party",
+      "description": "The shared party record, when there is one",
+      "model": "common.party.party"
+    },
+    "nextBirthday": {
+      "type": "date",
+      "label": "Next birthday",
+      "description": "The next birthday from today, kept by the logic"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:12fd6f9235430d072724dc241bec6b004e6cefde20b961b44ab0ebe6d91a2bc6"
+  }
+}

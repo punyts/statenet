@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "2985f164-6556-5bca-8704-2d14b2d383f7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The rooms of a floor as tiles with their capacity",
+  "purposes": [
+    "rooms of a floor",
+    "book a meeting room",
+    "capacity of each room"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Second floor",
+    "children": {
+      "rooms": {
+        "component": "recordGrid",
+        "<-records": "$.data.places",
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.placeType",
+          "children": {
+            "cap": {
+              "component": "stat",
+              "_label": "Seats",
+              "<-value": "$row.capacity"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Second floor",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "rooms": {
+      "type": "path",
+      "default": "$.data.places",
+      "paths": [
+        "children.rooms.<-records"
+      ],
+      "description": "The rooms"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f3d5cee8af77a74ac555ce37f65704bc81bb614e655cb177f675a5d920040eac"
+  }
+}

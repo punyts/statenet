@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "b20a8074-78a7-504d-b433-acb0bbc11b48",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A travel document and when it expires; its number stays on the authority",
+  "purposes": [
+    "passport expiry",
+    "documents for a trip",
+    "does my visa cover the trip"
+  ],
+  "fields": {
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "personal.travel.travelDocumentKind"
+    },
+    "trip": {
+      "type": "reference",
+      "label": "For the trip",
+      "model": "personal.travel.trip"
+    },
+    "holder": {
+      "type": "string",
+      "label": "Holder"
+    },
+    "expires": {
+      "type": "date",
+      "label": "Expires"
+    },
+    "number": {
+      "type": "string",
+      "label": "Number",
+      "description": "Kept on the authority in $.server",
+      "sensitive": true
+    },
+    "expiresBeforeTrip": {
+      "type": "boolean",
+      "default": false,
+      "label": "Expires before the trip ends"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e2766e737f31e7ed18fcaff34f7cb67d492a515274ad3ff2e86abd1b0e57570"
+  }
+}

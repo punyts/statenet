@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "c4b3a4d6-aec6-5c0a-94aa-52788c691328",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Money received, paid out or refunded: its amount, method and status",
+  "purposes": [
+    "payments received",
+    "refunds",
+    "card payments and transfers",
+    "payment status"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "method": {
+      "type": "code",
+      "default": "card",
+      "label": "Method",
+      "reference": "business.payment.paymentMethodType"
+    },
+    "at": {
+      "type": "dateTime",
+      "label": "At"
+    },
+    "from": {
+      "type": "string",
+      "label": "From"
+    },
+    "to": {
+      "type": "string",
+      "label": "To"
+    },
+    "processorReference": {
+      "type": "string",
+      "label": "Processor reference"
+    },
+    "status": {
+      "type": "code",
+      "default": "pending",
+      "label": "Status",
+      "reference": "business.payment.paymentStatus"
+    },
+    "order": {
+      "type": "reference",
+      "label": "Order",
+      "model": "business.order.order"
+    }
+  },
+  "subtypes": {
+    "receipt": {
+      "summary": "Money in",
+      "fields": {}
+    },
+    "disbursement": {
+      "summary": "Money out",
+      "fields": {}
+    },
+    "refund": {
+      "summary": "Money given back",
+      "fields": {
+        "reason": {
+          "type": "string",
+          "label": "Reason"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:98d3eadcb739bd70aeb4d97f58306f86d9cd4199f21c186d0d82a68fde66806e"
+  }
+}

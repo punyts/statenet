@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "fbe35d69-db16-5def-9241-74d08eb2db3c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "How data came to be: activities from the first source down, as linked cards",
+  "purposes": [
+    "trace where data came from",
+    "lineage of a dataset",
+    "graph of activities and their outputs"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Lineage",
+    "children": {
+      "graph": {
+        "component": "treeDiagram",
+        "_label": "Lineage",
+        "<-nodes": "$.data.activities",
+        "parentField": "parent",
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.label",
+          "<-_subtitle": "$row.kind"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Lineage",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "activities": {
+      "type": "path",
+      "default": "$.data.activities",
+      "paths": [
+        "children.graph.<-nodes"
+      ],
+      "description": "The activities, each naming the one it came from"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8b9fb9d2f281eeb69bc4f860249fa296866d55dfc74c86027453daccbb9b4ff8"
+  }
+}

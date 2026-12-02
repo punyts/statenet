@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "35cfe771-56fe-5f87-adb9-390f8530799f",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "taxRates": {
+      "model": "business.tax.taxRate"
+    },
+    "taxTotals": {
+      "model": "business.tax.taxTotal"
+    },
+    "taxExemptions": {
+      "model": "business.tax.taxExemption"
+    }
+  },
+  "params": {},
+  "rules": {
+    "taxRatesThruAfterFrom": {
+      "when": {
+        "path": "$.data.taxRates.{id}.thruDate",
+        "if": "$trigger && $.data.taxRates.{id}.fromDate && $trigger < $.data.taxRates.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "taxRates: thruDate before fromDate"
+        }
+      ]
+    },
+    "taxRatesFromBeforeThru": {
+      "when": {
+        "path": "$.data.taxRates.{id}.fromDate",
+        "if": "$trigger && $.data.taxRates.{id}.thruDate && $trigger > $.data.taxRates.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "taxRates: fromDate after thruDate"
+        }
+      ]
+    },
+    "taxOnTaxable": {
+      "when": {
+        "path": "$.data.taxTotals.{id}.taxable"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.taxTotals.{id}.tax",
+          "value": "{{ round($.data.taxTotals.{id}.taxable * $.data.taxTotals.{id}.rate / 100, 2) }}"
+        }
+      ]
+    },
+    "taxOnRate": {
+      "when": {
+        "path": "$.data.taxTotals.{id}.rate"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.taxTotals.{id}.tax",
+          "value": "{{ round($.data.taxTotals.{id}.taxable * $.data.taxTotals.{id}.rate / 100, 2) }}"
+        }
+      ]
+    },
+    "exemptionValid": {
+      "when": {
+        "path": "$.data.taxExemptions.{id}.certificateNumber",
+        "if": "!$trigger"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "taxExemptions: an exemption names its certificate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eaaf5dac5a8b79f8ebe8e917499d0ded0788e14b545faa9af5a344723dd4f002"
+  }
+}

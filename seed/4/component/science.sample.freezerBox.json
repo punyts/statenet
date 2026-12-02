@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "f285b229-1b36-596f-84b3-c8e4be293b03",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A storage box as a grid of positions, each with the sample in it or free",
+  "purposes": [
+    "freezer box layout",
+    "find a free position",
+    "where an aliquot is stored"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Box 7",
+    "_description": "Freezer 2, shelf 3, −80 °C",
+    "children": {
+      "grid": {
+        "component": "recordGrid",
+        "<-records": "$.data.boxPositions",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 3.5)",
+            "itemheight": "calc({size.control.md} * 2.5)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.position",
+          "<-_subtitle": "$row.label"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Box 7",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "positions": {
+      "type": "path",
+      "default": "$.data.boxPositions",
+      "paths": [
+        "children.grid.<-records"
+      ],
+      "description": "The positions of the box"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a03344475a80ec399eb36d1409b1ff3d600115da8a77a51ee46d32576ae574d5"
+  }
+}

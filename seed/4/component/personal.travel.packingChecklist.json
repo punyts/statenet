@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "ccd3c1ab-c46a-5102-af41-9bf50c40f144",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "What to pack for a trip, ticked off as it goes in",
+  "purposes": [
+    "packing list",
+    "what to bring on holiday",
+    "tick off packing"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Packing",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "list": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Pack",
+        "children": {
+          "list": {
+            "component": "table",
+            "<-items": "$.data.packingItems",
+            "columns": {
+              "checked": {
+                "_title": "Done",
+                "field": "checked",
+                "edit": "check",
+                "width": "64px"
+              },
+              "name": {
+                "_title": "Item",
+                "field": "name",
+                "minWidth": 140
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "docs": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Documents",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.travelDocuments",
+            "columns": {
+              "holder": {
+                "_title": "Holder",
+                "field": "holder"
+              },
+              "expires": {
+                "_title": "Expires",
+                "field": "expires"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Packing",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "items": {
+      "type": "path",
+      "default": "$.data.packingItems",
+      "paths": [
+        "children.list.children.list.<-items"
+      ],
+      "description": "The items to pack"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:79c318246e76e1d55dcc3ad2e93a885782673b25c3c9b1d1c3d6359d5fdcf0ef"
+  }
+}

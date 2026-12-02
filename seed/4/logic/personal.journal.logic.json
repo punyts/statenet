@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "799289c8-2ac1-5106-aa2f-0281c7509aa7",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "journalEntries": {
+      "model": "personal.journal.entry"
+    }
+  },
+  "params": {},
+  "tables": {
+    "moodScore": {
+      "inputs": {
+        "mood": {
+          "path": "$.data.journalEntries.{id}.mood",
+          "values": [
+            "great",
+            "good",
+            "okay",
+            "low",
+            "bad"
+          ]
+        }
+      },
+      "outputs": {
+        "score": "$.data.journalEntries.{id}.moodScore"
+      },
+      "rows": [
+        {
+          "mood": "great",
+          "score": 5
+        },
+        {
+          "mood": "good",
+          "score": 4
+        },
+        {
+          "mood": "okay",
+          "score": 3
+        },
+        {
+          "mood": "low",
+          "score": 2
+        },
+        {
+          "mood": "bad",
+          "score": 1
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3b2a23a05c43ae24ed8bd4a0fcd74e59d4eb397590894e9c3e8eb1c6215b347d"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "d4255da8-c6f5-5609-bcea-e85083f23fba",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A milestone of a project and when it is due",
+  "purposes": [
+    "milestones of a project",
+    "what is due when"
+  ],
+  "fields": {
+    "project": {
+      "type": "reference",
+      "required": true,
+      "label": "Project",
+      "model": "business.project.project"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Milestone"
+    },
+    "time": {
+      "type": "date",
+      "label": "Due"
+    },
+    "text": {
+      "type": "string",
+      "label": "Note"
+    },
+    "done": {
+      "type": "boolean",
+      "default": false,
+      "label": "Reached"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:679810a05b331ec7580916e958775c8ca2729d975860fa65eb30748c174a19ad"
+  }
+}

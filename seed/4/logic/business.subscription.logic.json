@@ -1,0 +1,92 @@
+{
+  "@part": {
+    "id": "643b18ea-5ad3-5e7b-a2a4-fd2960478160",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "subscriptions": {
+      "model": "business.subscription.subscription"
+    }
+  },
+  "params": {},
+  "rules": {
+    "subscriptionFlow": {
+      "when": {
+        "path": "$.data.subscriptions.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['trialing>active', 'active>pastDue', 'trialing>canceled', 'active>canceled', 'pastDue>active', 'pastDue>canceled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "subscriptions.status: not a transition of its machine"
+        }
+      ]
+    },
+    "subscriptionsThruAfterFrom": {
+      "when": {
+        "path": "$.data.subscriptions.{id}.periodEnd",
+        "if": "$trigger && $.data.subscriptions.{id}.periodStart && $trigger < $.data.subscriptions.{id}.periodStart"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "subscriptions: periodEnd before periodStart"
+        }
+      ]
+    },
+    "subscriptionsFromBeforeThru": {
+      "when": {
+        "path": "$.data.subscriptions.{id}.periodStart",
+        "if": "$trigger && $.data.subscriptions.{id}.periodEnd && $trigger > $.data.subscriptions.{id}.periodEnd"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "subscriptions: periodStart after periodEnd"
+        }
+      ]
+    },
+    "overageFromUse": {
+      "when": {
+        "path": "$.data.subscriptions.{id}.used"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.subscriptions.{id}.overage",
+          "value": "{{ $trigger > $.data.subscriptions.{id}.allowance ? $trigger - $.data.subscriptions.{id}.allowance : 0 }}"
+        }
+      ]
+    },
+    "overageFromAllowance": {
+      "when": {
+        "path": "$.data.subscriptions.{id}.allowance"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.subscriptions.{id}.overage",
+          "value": "{{ $.data.subscriptions.{id}.used > $trigger ? $.data.subscriptions.{id}.used - $trigger : 0 }}"
+        }
+      ]
+    },
+    "allowanceExhausted": {
+      "when": {
+        "path": "$.data.subscriptions.{id}.overage",
+        "if": "$trigger > 0 && $.data.subscriptions.{id}.status === 'trialing'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.subscriptions.{id}.stopped",
+          "value": true
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:da21e6578edd82dec028ff5b7debabba3f337f839385c86722562361ee64ef5a"
+  }
+}

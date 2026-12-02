@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "3db3c8cf-be1a-5172-9d44-11cf20b3fca1",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Asset labels with a QR code of the tag, ready to print",
+  "purposes": [
+    "print asset labels",
+    "QR codes for equipment",
+    "tag new assets"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Labels",
+    "children": {
+      "labels": {
+        "component": "recordGrid",
+        "<-records": "$.data.assets",
+        "row": {
+          "component": "card",
+          "<-_title": "$row.tag",
+          "<-_subtitle": "$row.name",
+          "children": {
+            "code": {
+              "component": "qrCode",
+              "<-value": "$row.tag"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Labels",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "assets": {
+      "type": "path",
+      "default": "$.data.assets",
+      "paths": [
+        "children.labels.<-records"
+      ],
+      "description": "The assets to label"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1d6e66195777f12a690d28ec7b81c2a689841429d30930069125383237210683"
+  }
+}

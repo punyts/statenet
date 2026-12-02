@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "0857a033-7198-5370-8b2c-973df9277d7a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A hand-over of a sample from one keeper to another",
+  "purposes": [
+    "chain of custody of a sample",
+    "who had a sample when"
+  ],
+  "fields": {
+    "sample": {
+      "type": "reference",
+      "required": true,
+      "label": "Sample",
+      "model": "science.sample.sample"
+    },
+    "from": {
+      "type": "string",
+      "required": true,
+      "label": "From"
+    },
+    "to": {
+      "type": "string",
+      "required": true,
+      "label": "To"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:71925d8fc0dffb6e5401cabb7c1c758666948728a34c69c08beccced3f4fcae6"
+  }
+}

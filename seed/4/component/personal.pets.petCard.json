@@ -1,0 +1,116 @@
+{
+  "@part": {
+    "id": "05e9734a-a8c3-54b9-8a80-305a66bb0231",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Each pet as a card with species, age and vet",
+  "purposes": [
+    "my pets",
+    "pet profiles",
+    "details of a pet"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Pets",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.pets",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "children": {
+            "who": {
+              "component": "toolbar",
+              "children": {
+                "avatar": {
+                  "component": "avatar",
+                  "<-_name": "$row.name"
+                },
+                "name": {
+                  "component": "text",
+                  "textRole": "title",
+                  "<-_text": "$row.name"
+                }
+              }
+            },
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "species": {
+                  "_term": "Species",
+                  "field": "species",
+                  "options": {
+                    "dog": {
+                      "_label": "Dog"
+                    },
+                    "cat": {
+                      "_label": "Cat"
+                    },
+                    "rabbit": {
+                      "_label": "Rabbit"
+                    },
+                    "bird": {
+                      "_label": "Bird"
+                    },
+                    "fish": {
+                      "_label": "Fish"
+                    },
+                    "horse": {
+                      "_label": "Horse"
+                    },
+                    "reptile": {
+                      "_label": "Reptile"
+                    }
+                  }
+                },
+                "breed": {
+                  "_term": "Breed",
+                  "field": "breed"
+                },
+                "born": {
+                  "_term": "Born",
+                  "field": "born"
+                },
+                "vet": {
+                  "_term": "Vet",
+                  "field": "vet"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Pets",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "pets": {
+      "type": "path",
+      "default": "$.data.pets",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The pets"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:47b9de1492d030fd725aa2958feef8126fb0373afd3d043596531cbaeeae85da"
+  }
+}

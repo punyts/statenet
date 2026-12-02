@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "539653c5-a884-51c7-8c4f-3d6c62b53467",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A budget as a grid: a row per category, a column per quarter",
+  "purposes": [
+    "edit a budget by quarter",
+    "plan spending by category",
+    "budget spreadsheet"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Operations 2027",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add line"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.budgetLines",
+        "columns": {
+          "category": {
+            "_title": "Category",
+            "field": "category",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "amount": {
+            "_title": "Year",
+            "field": "amount",
+            "sortable": true,
+            "align": "end",
+            "format": "currency",
+            "currency": "USD",
+            "total": "sum"
+          },
+          "q1": {
+            "_title": "Q1",
+            "field": "q1",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "total": "sum"
+          },
+          "q2": {
+            "_title": "Q2",
+            "field": "q2",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "total": "sum"
+          },
+          "q3": {
+            "_title": "Q3",
+            "field": "q3",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "total": "sum"
+          },
+          "q4": {
+            "_title": "Q4",
+            "field": "q4",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "total": "sum"
+          }
+        },
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Operations 2027",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.budgetLines",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4040394ade9ceb255189bf0c7bcbc430c7df8190535782d500260b73503edadb"
+  }
+}
