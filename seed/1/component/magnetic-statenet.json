@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "4ab9cbf1-8d1b-5524-80b9-4bd4272b93b4",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Statenet",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "statenet": {
+        "model": "magnetic-statenet",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Statenet",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "adhoc"
+        },
+        "children": {
+          "canvas": {
+            "component": "viewport",
+            "grid": true,
+            "placement": {
+              "x": "0px",
+              "y": "0px",
+              "width": "100%",
+              "height": "calc(100vh - 7px)"
+            },
+            "_label": "The Statenet canvas",
+            "<-x": "$.data.statenet.view.x",
+            "<-y": "$.data.statenet.view.y",
+            "<-zoom": "$.data.statenet.view.zoom",
+            "<-inset": "$.data.statenet.inset",
+            "@id": "canvas",
+            "content": {
+              "component": "treeDiagram",
+              "_label": "Statenet",
+              "twoSided": true,
+              "columns": 2,
+              "leafBlock": 420,
+              "<-nodes": "$.data.statenet.nodes",
+              "<-links": "$.data.statenet.links",
+              "<-selected": "$.data.statenet.selected",
+              "card": {
+                "component": "card",
+                "<-padding": "$row.padding",
+                "<-corners": "$row.corners",
+                "<-elevation": "$row.elevation",
+                "<-selected": "$row.current",
+                "layout": {
+                  "type": "row",
+                  "gap": "md",
+                  "align": "center"
+                },
+                "children": {
+                  "body": {
+                    "component": "panel",
+                    "padding": "none",
+                    "placement": {
+                      "grow": 1
+                    },
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "head": {
+                        "component": "panel",
+                        "padding": "none",
+                        "layout": {
+                          "type": "column",
+                          "gap": "none"
+                        },
+                        "children": {
+                          "kind": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "tone": "accent",
+                            "caps": true,
+                            "<-_text": "$row.kind",
+                            "<-hidden": "$row.noKind"
+                          },
+                          "label": {
+                            "component": "text",
+                            "textRole": "label",
+                            "<-_text": "$row.label",
+                            "<-muted": "$row.muted"
+                          }
+                        }
+                      },
+                      "note": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "muted": true,
+                        "<-_text": "$row.note",
+                        "<-hidden": "$row.noNote"
+                      }
+                    }
+                  },
+                  "add": {
+                    "component": "button",
+                    "icon": "plus",
+                    "iconPosition": "only",
+                    "size": "sm",
+                    "variant": "ghost",
+                    "corners": "pill",
+                    "tone": "accent",
+                    "<-_title": "$row.addLabel",
+                    "<-hidden": "$row.noAdd",
+                    "@id": "add"
+                  }
+                }
+              },
+              "@id": "tree"
+            }
+          },
+          "status": {
+            "component": "card",
+            "padding": "sm",
+            "corners": "pill",
+            "elevation": "raised",
+            "placement": {
+              "x": "calc(50% - 180px)",
+              "y": "76px",
+              "width": "360px"
+            },
+            "hidden": true,
+            "children": {
+              "text": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "<-_text": "$.data.statenet.status"
+              }
+            },
+            "@id": "statusPart"
+          },
+          "refused": {
+            "component": "alert",
+            "tone": "danger",
+            "placement": {
+              "x": "calc(50% - 180px)",
+              "y": "76px",
+              "width": "360px"
+            },
+            "<-_text": "$.data.statenet.refusal",
+            "dismissible": true,
+            "hidden": true,
+            "open": true,
+            "@id": "refused"
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "canvas": {
+              "_label": "Die Statenet-Arbeitsfläche",
+              "content": {
+                "_label": "Statenet"
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "canvas": {
+              "_label": "Le canevas Statenet",
+              "content": {
+                "_label": "Statenet"
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "canvas": {
+              "_label": "El lienzo de Statenet",
+              "content": {
+                "_label": "Statenet"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,552 @@
+{
+  "@part": {
+    "id": "fa857b56-49d9-5192-a558-c697c2c1a7cf",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Logic",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "logic": {
+        "model": "magnetic-logic",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Logic",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "elevation": "raised",
+        "padding": "md",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end",
+              "wrap": true
+            },
+            "children": {
+              "back": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "← Statenet",
+                "hidden": true,
+                "@id": "back"
+              },
+              "group": {
+                "component": "selectField",
+                "_label": "Kind",
+                "width": 18,
+                "size": "sm",
+                "options": {
+                  "machines": {
+                    "_label": "Machine"
+                  },
+                  "rules": {
+                    "_label": "Rule"
+                  },
+                  "tables": {
+                    "_label": "Table"
+                  },
+                  "computes": {
+                    "_label": "Compute"
+                  },
+                  "effects": {
+                    "_label": "Effect"
+                  }
+                },
+                "<-value": "$.data.logic.group",
+                "@id": "group"
+              },
+              "unitName": {
+                "component": "textField",
+                "_label": "Its name",
+                "width": 18,
+                "size": "sm",
+                "<-value": "$.data.logic.unitName",
+                "@id": "unitName"
+              },
+              "create": {
+                "component": "button",
+                "size": "sm",
+                "icon": "plus",
+                "_title": "New",
+                "@id": "create"
+              },
+              "status": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "placement": {
+                  "grow": 1
+                },
+                "align": "end",
+                "<-_text": "$.data.logic.status"
+              }
+            }
+          },
+          "refused": {
+            "component": "alert",
+            "tone": "danger",
+            "<-_text": "$.data.logic.refusal",
+            "dismissible": true,
+            "hidden": true,
+            "open": true,
+            "@id": "refused"
+          },
+          "none": {
+            "component": "text",
+            "muted": true,
+            "_text": "The app has no logic yet.",
+            "hidden": true,
+            "@id": "nonePart"
+          },
+          "notes": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "md"
+            },
+            "children": {
+              "server": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "placement": {
+                  "grow": 1
+                },
+                "_text": "Runs on the server: kept, trusted and shared by everyone."
+              },
+              "browser": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "placement": {
+                  "grow": 1
+                },
+                "_text": "Runs in each person’s browser: at once, with nothing to wait for."
+              }
+            }
+          },
+          "lanes": {
+            "component": "board",
+            "columnField": "runs",
+            "orderField": "order",
+            "labelField": "title",
+            "cardHeight": "lg",
+            "theme": {
+              "board": {
+                "column": "440px",
+                "height": "420px"
+              }
+            },
+            "columns": {
+              "server": {
+                "_title": "Server"
+              },
+              "browser": {
+                "_title": "Browser"
+              }
+            },
+            "<-records": "$.data.logic.units",
+            "card": {
+              "component": "card",
+              "interactive": true,
+              "padding": "sm",
+              "<-selected": "$row.chosen",
+              "<-_title": "$row.title",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "start"
+              },
+              "@id": "unit",
+              "children": {
+                "body": {
+                  "component": "panel",
+                  "padding": "none",
+                  "placement": {
+                    "grow": 1
+                  },
+                  "layout": {
+                    "type": "column",
+                    "gap": "none"
+                  },
+                  "children": {
+                    "kind": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "tone": "accent",
+                      "caps": true,
+                      "<-_text": "$row.kind"
+                    },
+                    "does": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "truncate": 1,
+                      "<-_text": "$row.does"
+                    },
+                    "paths": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "muted": true,
+                      "truncate": 1,
+                      "<-_text": "$row.paths"
+                    },
+                    "failed": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "tone": "danger",
+                      "truncate": 2,
+                      "<-_text": "$row.failure",
+                      "<-hidden": "$row.noFailure"
+                    }
+                  }
+                },
+                "toServer": {
+                  "component": "button",
+                  "icon": "chevron-left",
+                  "iconPosition": "only",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "_title": "Move to the server",
+                  "<-hidden": "$row.noServer",
+                  "@id": "toServer"
+                },
+                "toBrowser": {
+                  "component": "button",
+                  "icon": "chevron-right",
+                  "iconPosition": "only",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "_title": "Move to the browser",
+                  "<-hidden": "$row.noBrowser",
+                  "@id": "toBrowser"
+                },
+                "delete": {
+                  "component": "button",
+                  "icon": "trash",
+                  "iconPosition": "only",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "_title": "Delete",
+                  "<-hidden": "$row.fixed",
+                  "tone": "danger",
+                  "@id": "deleteUnit"
+                }
+              }
+            },
+            "@id": "lanes"
+          },
+          "handlersTitle": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Handlers on the screens",
+            "hidden": true,
+            "@id": "handlersTitlePart"
+          },
+          "handlersNote": {
+            "component": "text",
+            "textRole": "caption",
+            "muted": true,
+            "_text": "What a press, a change or a submit does. They run in the browser.",
+            "hidden": true,
+            "@id": "handlersNotePart"
+          },
+          "handlers": {
+            "component": "list",
+            "divided": true,
+            "placement": {
+              "height": "160px"
+            },
+            "hidden": true,
+            "<-items": "$.data.logic.handlers",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "screen": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.screen"
+                },
+                "does": {
+                  "component": "text",
+                  "truncate": 1,
+                  "placement": {
+                    "grow": 1
+                  },
+                  "<-_text": "$row.does"
+                }
+              }
+            },
+            "@id": "handlersPart"
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                },
+                "group": {
+                  "_label": "Art",
+                  "options": {
+                    "machines": {
+                      "_label": "Automat"
+                    },
+                    "rules": {
+                      "_label": "Regel"
+                    },
+                    "tables": {
+                      "_label": "Tabelle"
+                    },
+                    "computes": {
+                      "_label": "Berechnung"
+                    },
+                    "effects": {
+                      "_label": "Effekt"
+                    }
+                  }
+                },
+                "unitName": {
+                  "_label": "Ihr Name"
+                },
+                "create": {
+                  "_title": "Neu"
+                }
+              }
+            },
+            "none": {
+              "_text": "Die App hat noch keine Logik."
+            },
+            "notes": {
+              "children": {
+                "server": {
+                  "_text": "Läuft auf dem Server: gespeichert, vertrauenswürdig und für alle gleich."
+                },
+                "browser": {
+                  "_text": "Läuft im Browser jeder Person: sofort, ohne Warten."
+                }
+              }
+            },
+            "lanes": {
+              "columns": {
+                "server": {
+                  "_title": "Server"
+                },
+                "browser": {
+                  "_title": "Browser"
+                }
+              },
+              "card": {
+                "children": {
+                  "toServer": {
+                    "_title": "Auf den Server verschieben"
+                  },
+                  "toBrowser": {
+                    "_title": "In den Browser verschieben"
+                  },
+                  "delete": {
+                    "_title": "Löschen"
+                  }
+                }
+              }
+            },
+            "handlersTitle": {
+              "_text": "Handler auf den Seiten"
+            },
+            "handlersNote": {
+              "_text": "Was ein Drücken, eine Änderung oder ein Absenden tut. Sie laufen im Browser."
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                },
+                "group": {
+                  "_label": "Sorte",
+                  "options": {
+                    "machines": {
+                      "_label": "Automate"
+                    },
+                    "rules": {
+                      "_label": "Règle"
+                    },
+                    "tables": {
+                      "_label": "Table"
+                    },
+                    "computes": {
+                      "_label": "Calcul"
+                    },
+                    "effects": {
+                      "_label": "Effet"
+                    }
+                  }
+                },
+                "unitName": {
+                  "_label": "Son nom"
+                },
+                "create": {
+                  "_title": "Nouveau"
+                }
+              }
+            },
+            "none": {
+              "_text": "L’app n’a pas encore de logique."
+            },
+            "notes": {
+              "children": {
+                "server": {
+                  "_text": "S’exécute sur le serveur : gardé, sûr et commun à tous."
+                },
+                "browser": {
+                  "_text": "S’exécute dans le navigateur de chacun : tout de suite, sans attendre."
+                }
+              }
+            },
+            "lanes": {
+              "columns": {
+                "server": {
+                  "_title": "Serveur"
+                },
+                "browser": {
+                  "_title": "Navigateur"
+                }
+              },
+              "card": {
+                "children": {
+                  "toServer": {
+                    "_title": "Passer au serveur"
+                  },
+                  "toBrowser": {
+                    "_title": "Passer au navigateur"
+                  },
+                  "delete": {
+                    "_title": "Supprimer"
+                  }
+                }
+              }
+            },
+            "handlersTitle": {
+              "_text": "Gestionnaires des écrans"
+            },
+            "handlersNote": {
+              "_text": "Ce que fait un appui, un changement ou un envoi. Ils s’exécutent dans le navigateur."
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                },
+                "group": {
+                  "_label": "Tipo",
+                  "options": {
+                    "machines": {
+                      "_label": "Máquina"
+                    },
+                    "rules": {
+                      "_label": "Regla"
+                    },
+                    "tables": {
+                      "_label": "Tabla"
+                    },
+                    "computes": {
+                      "_label": "Cálculo"
+                    },
+                    "effects": {
+                      "_label": "Efecto"
+                    }
+                  }
+                },
+                "unitName": {
+                  "_label": "Su nombre"
+                },
+                "create": {
+                  "_title": "Nueva"
+                }
+              }
+            },
+            "none": {
+              "_text": "La app aún no tiene lógica."
+            },
+            "notes": {
+              "children": {
+                "server": {
+                  "_text": "Se ejecuta en el servidor: guardado, fiable y común a todos."
+                },
+                "browser": {
+                  "_text": "Se ejecuta en el navegador de cada persona: al instante, sin esperas."
+                }
+              }
+            },
+            "lanes": {
+              "columns": {
+                "server": {
+                  "_title": "Servidor"
+                },
+                "browser": {
+                  "_title": "Navegador"
+                }
+              },
+              "card": {
+                "children": {
+                  "toServer": {
+                    "_title": "Pasar al servidor"
+                  },
+                  "toBrowser": {
+                    "_title": "Pasar al navegador"
+                  },
+                  "delete": {
+                    "_title": "Eliminar"
+                  }
+                }
+              }
+            },
+            "handlersTitle": {
+              "_text": "Manejadores de las pantallas"
+            },
+            "handlersNote": {
+              "_text": "Lo que hace una pulsación, un cambio o un envío. Se ejecutan en el navegador."
+            }
+          }
+        }
+      }
+    }
+  }
+}

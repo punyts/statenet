@@ -1,0 +1,246 @@
+{
+  "@part": {
+    "id": "dd0232a8-be17-545e-a254-499fdec7222a",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "The screens of the app",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "screens": {
+        "model": "magnetic-screens",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "The screens of the app",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "canvas": {
+            "component": "viewport",
+            "grid": true,
+            "placement": {
+              "height": "calc(100vh - 7px)"
+            },
+            "_label": "The screens canvas",
+            "<-x": "$.data.screens.view.x",
+            "<-y": "$.data.screens.view.y",
+            "<-zoom": "$.data.screens.view.zoom",
+            "<-inset": "$.data.screens.inset",
+            "@id": "canvas",
+            "content": {
+              "component": "board",
+              "key": "id",
+              "columnField": "column",
+              "orderField": "row",
+              "labelField": "title",
+              "bare": true,
+              "<-columns": "$.data.screens.lanes",
+              "<-records": "$.data.screens.tiles",
+              "<-movable": "$.data.screens.names",
+              "card": {
+                "component": "panel",
+                "padding": "none",
+                "passThrough": true,
+                "layout": {
+                  "type": "adhoc"
+                },
+                "children": {
+                  "tile": {
+                    "component": "panel",
+                    "padding": "none",
+                    "placement": {
+                      "x": "0px",
+                      "y": "0px",
+                      "width": "100%"
+                    },
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "head": {
+                        "component": "panel",
+                        "padding": "md",
+                        "<-hidden": "$row.noHead",
+                        "layout": {
+                          "type": "row",
+                          "gap": "sm",
+                          "align": "center"
+                        },
+                        "children": {
+                          "title": {
+                            "component": "text",
+                            "textRole": "title",
+                            "<-_text": "$row.title"
+                          },
+                          "note": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "muted": true,
+                            "placement": {
+                              "grow": 1
+                            },
+                            "<-_text": "$row.note"
+                          },
+                          "more": {
+                            "component": "button",
+                            "icon": "dots",
+                            "iconPosition": "only",
+                            "size": "md",
+                            "variant": "ghost",
+                            "tone": "neutral",
+                            "<-_title": "$row.moreLabel",
+                            "@id": "headMore"
+                          }
+                        }
+                      },
+                      "app": {
+                        "component": "embeddedApp",
+                        "<-app": "$row.app",
+                        "<-appScreen": "$row.id",
+                        "<-live": "$row.live",
+                        "<-active": "$row.active",
+                        "<-width": "$row.width",
+                        "<-height": "$row.height",
+                        "<-_label": "$row.title",
+                        "<-hidden": "$row.add",
+                        "@id": "app"
+                      },
+                      "add": {
+                        "component": "button",
+                        "icon": "plus",
+                        "variant": "outline",
+                        "_title": "Add a screen",
+                        "<-hidden": "$row.noAdd",
+                        "@id": "add"
+                      }
+                    }
+                  },
+                  "corner": {
+                    "component": "panel",
+                    "padding": "none",
+                    "passThrough": true,
+                    "<-hidden": "$row.noMore",
+                    "placement": {
+                      "right": "24px",
+                      "y": "24px"
+                    },
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": {
+                      "more": {
+                        "component": "button",
+                        "icon": "dots",
+                        "iconPosition": "only",
+                        "size": "lg",
+                        "variant": "soft",
+                        "tone": "neutral",
+                        "<-_title": "$row.moreLabel",
+                        "<-hidden": "$row.noMore",
+                        "@id": "cornerMore"
+                      },
+                      "close": {
+                        "component": "button",
+                        "icon": "x",
+                        "iconPosition": "only",
+                        "size": "lg",
+                        "variant": "soft",
+                        "tone": "neutral",
+                        "<-_title": "$row.closeLabel",
+                        "<-hidden": "$row.noClose",
+                        "@id": "close"
+                      }
+                    }
+                  }
+                }
+              },
+              "@id": "board"
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "canvas": {
+              "_label": "Die Arbeitsfläche der Seiten",
+              "content": {
+                "card": {
+                  "children": {
+                    "tile": {
+                      "children": {
+                        "add": {
+                          "_title": "Eine Seite hinzufügen"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "canvas": {
+              "_label": "La toile des écrans",
+              "content": {
+                "card": {
+                  "children": {
+                    "tile": {
+                      "children": {
+                        "add": {
+                          "_title": "Ajouter un écran"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "canvas": {
+              "_label": "El lienzo de las pantallas",
+              "content": {
+                "card": {
+                  "children": {
+                    "tile": {
+                      "children": {
+                        "add": {
+                          "_title": "Añadir una pantalla"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

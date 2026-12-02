@@ -1,0 +1,1399 @@
+{
+  "@part": {
+    "id": "959f6207-f1e3-5271-8223-1b317dba542c",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Side panel",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "part": {
+        "model": "magnetic-side-part",
+        "scope": "person"
+      },
+      "links": {
+        "model": "magnetic-side-links",
+        "scope": "person"
+      },
+      "form": {
+        "model": "magnetic-side-form",
+        "scope": "person"
+      },
+      "unit": {
+        "model": "magnetic-side-unit",
+        "scope": "person"
+      },
+      "code": {
+        "model": "magnetic-side-code",
+        "scope": "person"
+      },
+      "dataset": {
+        "model": "magnetic-side-dataset",
+        "scope": "person"
+      },
+      "model": {
+        "model": "magnetic-side-model",
+        "scope": "person"
+      },
+      "connection": {
+        "model": "magnetic-side-connection",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Side panel",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "elevation": "raised",
+        "padding": "md",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "start"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "heading",
+                "element": "h3",
+                "placement": {
+                  "grow": 1
+                },
+                "<-_text": "$.data.part.title"
+              },
+              "close": {
+                "component": "button",
+                "icon": "x",
+                "iconPosition": "only",
+                "size": "sm",
+                "variant": "ghost",
+                "_title": "Close",
+                "@id": "close"
+              }
+            }
+          },
+          "notes": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "note": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "<-_text": "$.data.part.note",
+                "hidden": true,
+                "@id": "notePart"
+              },
+              "detail": {
+                "component": "text",
+                "<-_text": "$.data.part.detail",
+                "hidden": true,
+                "@id": "detailPart"
+              },
+              "path": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "<-_text": "$.data.part.path",
+                "hidden": true,
+                "@id": "pathPart"
+              }
+            },
+            "@id": "notesPart"
+          },
+          "actions": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end",
+              "wrap": true
+            },
+            "hidden": true,
+            "children": {
+              "openApp": {
+                "component": "button",
+                "size": "sm",
+                "variant": "solid",
+                "_title": "Open this app",
+                "hidden": true,
+                "@id": "openApp"
+              },
+              "openLogic": {
+                "component": "button",
+                "size": "sm",
+                "variant": "solid",
+                "_title": "Open in the Logic view",
+                "hidden": true,
+                "@id": "openLogic"
+              },
+              "editTheme": {
+                "component": "button",
+                "size": "sm",
+                "variant": "solid",
+                "_title": "Edit in the Theme view",
+                "hidden": true,
+                "@id": "editTheme"
+              },
+              "makeDefault": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "Make it the default",
+                "hidden": true,
+                "@id": "makeDefault"
+              },
+              "removeTheme": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "Remove from the app",
+                "hidden": true,
+                "tone": "danger",
+                "@id": "removeTheme"
+              },
+              "use": {
+                "component": "button",
+                "size": "sm",
+                "variant": "solid",
+                "_title": "Use in this app",
+                "hidden": true,
+                "@id": "use"
+              },
+              "openConnections": {
+                "component": "button",
+                "size": "sm",
+                "variant": "solid",
+                "_title": "Open Connections",
+                "hidden": true,
+                "@id": "openConnections"
+              }
+            },
+            "@id": "actionsPart"
+          },
+          "linksPart": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "linksTitle": {
+                "component": "text",
+                "textRole": "label",
+                "element": "h4",
+                "<-_text": "$.data.links.linksTitle"
+              },
+              "links": {
+                "component": "list",
+                "rowHeight": "sm",
+                "divided": true,
+                "placement": {
+                  "height": "160px"
+                },
+                "<-items": "$.data.links.links",
+                "row": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "<-_title": "$row.label",
+                  "@id": "link"
+                }
+              }
+            },
+            "@id": "linksPartPart"
+          },
+          "unitPart": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "madeByRow": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "end",
+                  "wrap": true
+                },
+                "hidden": true,
+                "children": {
+                  "madeBy": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "muted": true,
+                    "placement": {
+                      "grow": 1
+                    },
+                    "<-_text": "$.data.unit.madeBy"
+                  },
+                  "openPart": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "outline",
+                    "<-_title": "$.data.unit.openPartText",
+                    "@id": "unitOpenPart"
+                  }
+                },
+                "@id": "madeByRowPart"
+              },
+              "unitNote": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "<-_text": "$.data.unit.unitNote",
+                "hidden": true,
+                "@id": "unitNotePart"
+              },
+              "unitLines": {
+                "component": "list",
+                "rowHeight": "xl",
+                "placement": {
+                  "height": "420px"
+                },
+                "<-items": "$.data.unit.unitLines",
+                "hidden": true,
+                "row": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "end"
+                  },
+                  "children": {
+                    "heading": {
+                      "component": "text",
+                      "textRole": "label",
+                      "element": "h4",
+                      "placement": {
+                        "grow": 1
+                      },
+                      "<-_text": "$row.label",
+                      "<-hidden": "$row.noHeading"
+                    },
+                    "note": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "muted": true,
+                      "placement": {
+                        "grow": 1
+                      },
+                      "<-_text": "$row.text",
+                      "<-hidden": "$row.noNote"
+                    },
+                    "choice": {
+                      "component": "selectField",
+                      "size": "sm",
+                      "placement": {
+                        "grow": 1
+                      },
+                      "<-_label": "$row.label",
+                      "<-options": "$row.options",
+                      "<-value": "$row.value",
+                      "<-hidden": "$row.noChoice",
+                      "@id": "unitChoice"
+                    },
+                    "line": {
+                      "component": "textField",
+                      "size": "sm",
+                      "placement": {
+                        "grow": 1
+                      },
+                      "<-_label": "$row.label",
+                      "<-value": "$row.value",
+                      "<-hidden": "$row.noLine",
+                      "@id": "unitLine"
+                    },
+                    "toggle": {
+                      "component": "switch",
+                      "size": "sm",
+                      "placement": {
+                        "grow": 1
+                      },
+                      "<-_label": "$row.label",
+                      "<-checked": "$row.checked",
+                      "<-hidden": "$row.noToggle",
+                      "@id": "unitToggle"
+                    },
+                    "add": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "outline",
+                      "icon": "plus",
+                      "<-_title": "$row.addText",
+                      "<-hidden": "$row.noAdd",
+                      "@id": "unitAdd"
+                    },
+                    "up": {
+                      "component": "button",
+                      "icon": "arrow-up",
+                      "iconPosition": "only",
+                      "size": "sm",
+                      "variant": "ghost",
+                      "<-_title": "$row.upText",
+                      "<-hidden": "$row.noUp",
+                      "@id": "unitUp"
+                    },
+                    "remove": {
+                      "component": "button",
+                      "icon": "x",
+                      "iconPosition": "only",
+                      "size": "sm",
+                      "variant": "ghost",
+                      "tone": "danger",
+                      "<-_title": "$row.removeText",
+                      "<-hidden": "$row.noRemove",
+                      "@id": "unitRemove"
+                    }
+                  }
+                },
+                "@id": "unitLinesPart"
+              },
+              "unitButtons": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "end",
+                  "wrap": true
+                },
+                "children": {
+                  "unitSave": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "solid",
+                    "_title": "Save",
+                    "hidden": true,
+                    "@id": "unitSave"
+                  },
+                  "unitJson": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "outline",
+                    "_title": "Edit as JSON",
+                    "hidden": true,
+                    "@id": "unitJson"
+                  },
+                  "unitForm": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "outline",
+                    "_title": "Back to the form",
+                    "hidden": true,
+                    "@id": "unitForm"
+                  }
+                }
+              }
+            },
+            "@id": "unitPartPart"
+          },
+          "codePart": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "code": {
+                "component": "textarea",
+                "rows": 12,
+                "<-_label": "$.data.code.codeLabel",
+                "<-value": "$.data.code.code",
+                "@id": "code"
+              },
+              "buttons": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "end",
+                  "wrap": true
+                },
+                "children": {
+                  "save": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "solid",
+                    "_title": "Save",
+                    "hidden": true,
+                    "@id": "save"
+                  },
+                  "delete": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "outline",
+                    "_title": "Delete",
+                    "hidden": true,
+                    "tone": "danger",
+                    "@id": "delete"
+                  }
+                }
+              }
+            },
+            "@id": "codePartPart"
+          },
+          "inputsTitle": {
+            "component": "text",
+            "textRole": "label",
+            "element": "h4",
+            "_text": "Inputs",
+            "hidden": true,
+            "@id": "inputsTitlePart"
+          },
+          "inputs": {
+            "component": "codeBlock",
+            "language": "json",
+            "size": "sm",
+            "wrap": true,
+            "<-code": "$.data.code.inputs",
+            "hidden": true,
+            "@id": "inputsPart"
+          },
+          "outputsTitle": {
+            "component": "text",
+            "textRole": "label",
+            "element": "h4",
+            "_text": "Outputs",
+            "hidden": true,
+            "@id": "outputsTitlePart"
+          },
+          "outputs": {
+            "component": "codeBlock",
+            "language": "json",
+            "size": "sm",
+            "wrap": true,
+            "<-code": "$.data.code.outputs",
+            "hidden": true,
+            "@id": "outputsPart"
+          },
+          "records": {
+            "component": "table",
+            "density": "compact",
+            "placement": {
+              "height": "280px"
+            },
+            "<-items": "$.data.dataset.records",
+            "hidden": true,
+            "columns": {
+              "key": {
+                "_title": "Record",
+                "field": "keyShown",
+                "width": "80px"
+              },
+              "field": {
+                "_title": "Field",
+                "field": "field",
+                "width": "90px"
+              },
+              "value": {
+                "_title": "Value",
+                "width": "1fr",
+                "cell": {
+                  "component": "input",
+                  "size": "sm",
+                  "<-value": "$row.value",
+                  "<-_label": "$row.label",
+                  "@id": "cell"
+                }
+              },
+              "remove": {
+                "_title": "",
+                "width": "40px",
+                "cell": {
+                  "component": "button",
+                  "icon": "x",
+                  "iconPosition": "only",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "tone": "danger",
+                  "<-_title": "$row.removeText",
+                  "<-hidden": "$row.noRemove",
+                  "@id": "removeRecord"
+                }
+              }
+            },
+            "@id": "recordsPart"
+          },
+          "more": {
+            "component": "text",
+            "textRole": "caption",
+            "muted": true,
+            "<-_text": "$.data.dataset.more",
+            "hidden": true,
+            "@id": "morePart"
+          },
+          "fields": {
+            "component": "list",
+            "rowHeight": "lg",
+            "divided": true,
+            "placement": {
+              "height": "240px"
+            },
+            "<-items": "$.data.model.fields",
+            "hidden": true,
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "end"
+              },
+              "children": {
+                "type": {
+                  "component": "selectField",
+                  "size": "sm",
+                  "width": 16,
+                  "options": {
+                    "string": {
+                      "_label": "string"
+                    },
+                    "number": {
+                      "_label": "number"
+                    },
+                    "integer": {
+                      "_label": "integer"
+                    },
+                    "boolean": {
+                      "_label": "boolean"
+                    },
+                    "array": {
+                      "_label": "array"
+                    },
+                    "object": {
+                      "_label": "object"
+                    },
+                    "any": {
+                      "_label": "any"
+                    },
+                    "url": {
+                      "_label": "url"
+                    }
+                  },
+                  "<-_label": "$row.name",
+                  "<-value": "$row.type",
+                  "@id": "fieldType"
+                },
+                "remove": {
+                  "component": "button",
+                  "icon": "x",
+                  "iconPosition": "only",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "tone": "danger",
+                  "<-_title": "$row.removeText",
+                  "<-hidden": "$row.noRemove",
+                  "@id": "removeField"
+                }
+              }
+            },
+            "@id": "fieldsPart"
+          },
+          "connection": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "baseUrlRow": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "end",
+                  "wrap": true
+                },
+                "children": {
+                  "baseUrl": {
+                    "component": "textField",
+                    "_label": "Base URL",
+                    "placement": {
+                      "grow": 1
+                    },
+                    "<-value": "$.data.connection.baseUrl",
+                    "@id": "baseUrl"
+                  },
+                  "saveUrl": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "outline",
+                    "_title": "Save",
+                    "hidden": true,
+                    "@id": "saveUrl"
+                  }
+                }
+              },
+              "secretRow": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "end",
+                  "wrap": true
+                },
+                "hidden": true,
+                "children": {
+                  "secret": {
+                    "component": "textField",
+                    "inputType": "password",
+                    "_label": "A new secret",
+                    "placement": {
+                      "grow": 1
+                    },
+                    "<-value": "$.data.connection.secret",
+                    "@id": "secret"
+                  },
+                  "keep": {
+                    "component": "button",
+                    "size": "sm",
+                    "variant": "outline",
+                    "_title": "Keep it",
+                    "hidden": true,
+                    "@id": "keep"
+                  }
+                },
+                "@id": "secretRowPart"
+              },
+              "connect": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "Connect",
+                "hidden": true,
+                "@id": "connect"
+              }
+            },
+            "@id": "connectionPart"
+          },
+          "endpointsPart": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "endpointsTitle": {
+                "component": "text",
+                "textRole": "label",
+                "element": "h4",
+                "_text": "Endpoints"
+              },
+              "endpoints": {
+                "component": "table",
+                "density": "compact",
+                "placement": {
+                  "height": "200px"
+                },
+                "<-items": "$.data.connection.endpoints",
+                "columns": {
+                  "name": {
+                    "_title": "Name",
+                    "field": "name",
+                    "width": "1fr"
+                  },
+                  "does": {
+                    "_title": "Path",
+                    "field": "does",
+                    "width": "2fr"
+                  },
+                  "try": {
+                    "_title": "",
+                    "width": "64px",
+                    "cell": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "ghost",
+                      "_title": "Try",
+                      "<-hidden": "$row.noManage",
+                      "@id": "try"
+                    }
+                  },
+                  "remove": {
+                    "_title": "",
+                    "width": "40px",
+                    "cell": {
+                      "component": "button",
+                      "icon": "x",
+                      "iconPosition": "only",
+                      "size": "sm",
+                      "variant": "ghost",
+                      "tone": "danger",
+                      "<-_title": "$row.removeText",
+                      "<-hidden": "$row.noManage",
+                      "@id": "removeEndpoint"
+                    }
+                  }
+                }
+              },
+              "tried": {
+                "component": "codeBlock",
+                "size": "sm",
+                "wrap": true,
+                "<-code": "$.data.connection.tried",
+                "hidden": true,
+                "@id": "triedPart"
+              }
+            },
+            "@id": "endpointsPartPart"
+          },
+          "form": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "formNote": {
+                "component": "text",
+                "textRole": "label",
+                "<-_text": "$.data.form.formNote"
+              },
+              "name": {
+                "component": "textField",
+                "<-_label": "$.data.form.nameLabel",
+                "<-value": "$.data.form.form.name",
+                "hidden": true,
+                "@id": "name"
+              },
+              "choice": {
+                "component": "selectField",
+                "<-_label": "$.data.form.choiceLabel",
+                "<-options": "$.data.form.choices",
+                "<-value": "$.data.form.form.choice",
+                "hidden": true,
+                "@id": "choice"
+              },
+              "second": {
+                "component": "textField",
+                "<-_label": "$.data.form.secondLabel",
+                "<-value": "$.data.form.form.second",
+                "hidden": true,
+                "@id": "second"
+              },
+              "record": {
+                "component": "list",
+                "rowHeight": "md",
+                "placement": {
+                  "height": "200px"
+                },
+                "<-items": "$.data.form.form.record",
+                "hidden": true,
+                "row": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center"
+                  },
+                  "children": {
+                    "label": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "truncate": 1,
+                      "<-_text": "$row.label"
+                    },
+                    "value": {
+                      "component": "input",
+                      "size": "sm",
+                      "placement": {
+                        "grow": 1
+                      },
+                      "<-value": "$row.value",
+                      "<-_label": "$row.label",
+                      "@id": "recordValue"
+                    }
+                  }
+                },
+                "@id": "recordPart"
+              },
+              "submit": {
+                "component": "button",
+                "size": "sm",
+                "variant": "solid",
+                "<-_title": "$.data.form.submitText",
+                "@id": "submit"
+              }
+            },
+            "@id": "formPart"
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "head": {
+              "children": {
+                "close": {
+                  "_title": "Schließen"
+                }
+              }
+            },
+            "actions": {
+              "children": {
+                "openApp": {
+                  "_title": "Diese App öffnen"
+                },
+                "openLogic": {
+                  "_title": "In der Logik-Ansicht öffnen"
+                },
+                "editTheme": {
+                  "_title": "In der Design-Ansicht bearbeiten"
+                },
+                "makeDefault": {
+                  "_title": "Zum Standard machen"
+                },
+                "removeTheme": {
+                  "_title": "Aus der App entfernen"
+                },
+                "use": {
+                  "_title": "In dieser App nutzen"
+                },
+                "openConnections": {
+                  "_title": "Verbindungen öffnen"
+                }
+              }
+            },
+            "unitPart": {
+              "children": {
+                "unitButtons": {
+                  "children": {
+                    "unitSave": {
+                      "_title": "Speichern"
+                    },
+                    "unitJson": {
+                      "_title": "Als JSON bearbeiten"
+                    },
+                    "unitForm": {
+                      "_title": "Zurück zum Formular"
+                    }
+                  }
+                }
+              }
+            },
+            "codePart": {
+              "children": {
+                "buttons": {
+                  "children": {
+                    "save": {
+                      "_title": "Speichern"
+                    },
+                    "delete": {
+                      "_title": "Löschen"
+                    }
+                  }
+                }
+              }
+            },
+            "inputsTitle": {
+              "_text": "Eingaben"
+            },
+            "outputsTitle": {
+              "_text": "Ausgaben"
+            },
+            "records": {
+              "columns": {
+                "key": {
+                  "_title": "Eintrag"
+                },
+                "field": {
+                  "_title": "Feld"
+                },
+                "value": {
+                  "_title": "Wert"
+                },
+                "remove": {
+                  "_title": ""
+                }
+              }
+            },
+            "fields": {
+              "row": {
+                "children": {
+                  "type": {
+                    "options": {
+                      "string": {
+                        "_label": "string"
+                      },
+                      "number": {
+                        "_label": "number"
+                      },
+                      "integer": {
+                        "_label": "integer"
+                      },
+                      "boolean": {
+                        "_label": "boolean"
+                      },
+                      "array": {
+                        "_label": "array"
+                      },
+                      "object": {
+                        "_label": "object"
+                      },
+                      "any": {
+                        "_label": "any"
+                      },
+                      "url": {
+                        "_label": "url"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "connection": {
+              "children": {
+                "baseUrlRow": {
+                  "children": {
+                    "baseUrl": {
+                      "_label": "Basis-URL"
+                    },
+                    "saveUrl": {
+                      "_title": "Speichern"
+                    }
+                  }
+                },
+                "secretRow": {
+                  "children": {
+                    "secret": {
+                      "_label": "Ein neues Geheimnis"
+                    },
+                    "keep": {
+                      "_title": "Speichern"
+                    }
+                  }
+                },
+                "connect": {
+                  "_title": "Verbinden"
+                }
+              }
+            },
+            "endpointsPart": {
+              "children": {
+                "endpointsTitle": {
+                  "_text": "Endpunkte"
+                },
+                "endpoints": {
+                  "columns": {
+                    "name": {
+                      "_title": "Name"
+                    },
+                    "does": {
+                      "_title": "Pfad"
+                    },
+                    "try": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Testen"
+                      }
+                    },
+                    "remove": {
+                      "_title": ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "head": {
+              "children": {
+                "close": {
+                  "_title": "Fermer"
+                }
+              }
+            },
+            "actions": {
+              "children": {
+                "openApp": {
+                  "_title": "Ouvrir cette app"
+                },
+                "openLogic": {
+                  "_title": "Ouvrir dans la vue Logique"
+                },
+                "editTheme": {
+                  "_title": "Modifier dans la vue Thème"
+                },
+                "makeDefault": {
+                  "_title": "En faire le thème par défaut"
+                },
+                "removeTheme": {
+                  "_title": "Retirer de l’app"
+                },
+                "use": {
+                  "_title": "Utiliser dans cette app"
+                },
+                "openConnections": {
+                  "_title": "Ouvrir Connexions"
+                }
+              }
+            },
+            "unitPart": {
+              "children": {
+                "unitButtons": {
+                  "children": {
+                    "unitSave": {
+                      "_title": "Enregistrer"
+                    },
+                    "unitJson": {
+                      "_title": "Modifier en JSON"
+                    },
+                    "unitForm": {
+                      "_title": "Revenir au formulaire"
+                    }
+                  }
+                }
+              }
+            },
+            "codePart": {
+              "children": {
+                "buttons": {
+                  "children": {
+                    "save": {
+                      "_title": "Enregistrer"
+                    },
+                    "delete": {
+                      "_title": "Supprimer"
+                    }
+                  }
+                }
+              }
+            },
+            "inputsTitle": {
+              "_text": "Entrées"
+            },
+            "outputsTitle": {
+              "_text": "Sorties"
+            },
+            "records": {
+              "columns": {
+                "key": {
+                  "_title": "Enregistrement"
+                },
+                "field": {
+                  "_title": "Champ"
+                },
+                "value": {
+                  "_title": "Valeur"
+                },
+                "remove": {
+                  "_title": ""
+                }
+              }
+            },
+            "fields": {
+              "row": {
+                "children": {
+                  "type": {
+                    "options": {
+                      "string": {
+                        "_label": "string"
+                      },
+                      "number": {
+                        "_label": "number"
+                      },
+                      "integer": {
+                        "_label": "integer"
+                      },
+                      "boolean": {
+                        "_label": "boolean"
+                      },
+                      "array": {
+                        "_label": "array"
+                      },
+                      "object": {
+                        "_label": "object"
+                      },
+                      "any": {
+                        "_label": "any"
+                      },
+                      "url": {
+                        "_label": "url"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "connection": {
+              "children": {
+                "baseUrlRow": {
+                  "children": {
+                    "baseUrl": {
+                      "_label": "URL de base"
+                    },
+                    "saveUrl": {
+                      "_title": "Enregistrer"
+                    }
+                  }
+                },
+                "secretRow": {
+                  "children": {
+                    "secret": {
+                      "_label": "Un nouveau secret"
+                    },
+                    "keep": {
+                      "_title": "Le garder"
+                    }
+                  }
+                },
+                "connect": {
+                  "_title": "Connecter"
+                }
+              }
+            },
+            "endpointsPart": {
+              "children": {
+                "endpointsTitle": {
+                  "_text": "Points d’accès"
+                },
+                "endpoints": {
+                  "columns": {
+                    "name": {
+                      "_title": "Nom"
+                    },
+                    "does": {
+                      "_title": "Chemin"
+                    },
+                    "try": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Essayer"
+                      }
+                    },
+                    "remove": {
+                      "_title": ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "head": {
+              "children": {
+                "close": {
+                  "_title": "Cerrar"
+                }
+              }
+            },
+            "actions": {
+              "children": {
+                "openApp": {
+                  "_title": "Abrir esta app"
+                },
+                "openLogic": {
+                  "_title": "Abrir en la vista Lógica"
+                },
+                "editTheme": {
+                  "_title": "Editar en la vista Tema"
+                },
+                "makeDefault": {
+                  "_title": "Hacerlo el predeterminado"
+                },
+                "removeTheme": {
+                  "_title": "Quitar de la app"
+                },
+                "use": {
+                  "_title": "Usar en esta app"
+                },
+                "openConnections": {
+                  "_title": "Abrir Conexiones"
+                }
+              }
+            },
+            "unitPart": {
+              "children": {
+                "unitButtons": {
+                  "children": {
+                    "unitSave": {
+                      "_title": "Guardar"
+                    },
+                    "unitJson": {
+                      "_title": "Editar como JSON"
+                    },
+                    "unitForm": {
+                      "_title": "Volver al formulario"
+                    }
+                  }
+                }
+              }
+            },
+            "codePart": {
+              "children": {
+                "buttons": {
+                  "children": {
+                    "save": {
+                      "_title": "Guardar"
+                    },
+                    "delete": {
+                      "_title": "Eliminar"
+                    }
+                  }
+                }
+              }
+            },
+            "inputsTitle": {
+              "_text": "Entradas"
+            },
+            "outputsTitle": {
+              "_text": "Salidas"
+            },
+            "records": {
+              "columns": {
+                "key": {
+                  "_title": "Registro"
+                },
+                "field": {
+                  "_title": "Campo"
+                },
+                "value": {
+                  "_title": "Valor"
+                },
+                "remove": {
+                  "_title": ""
+                }
+              }
+            },
+            "fields": {
+              "row": {
+                "children": {
+                  "type": {
+                    "options": {
+                      "string": {
+                        "_label": "string"
+                      },
+                      "number": {
+                        "_label": "number"
+                      },
+                      "integer": {
+                        "_label": "integer"
+                      },
+                      "boolean": {
+                        "_label": "boolean"
+                      },
+                      "array": {
+                        "_label": "array"
+                      },
+                      "object": {
+                        "_label": "object"
+                      },
+                      "any": {
+                        "_label": "any"
+                      },
+                      "url": {
+                        "_label": "url"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "connection": {
+              "children": {
+                "baseUrlRow": {
+                  "children": {
+                    "baseUrl": {
+                      "_label": "URL base"
+                    },
+                    "saveUrl": {
+                      "_title": "Guardar"
+                    }
+                  }
+                },
+                "secretRow": {
+                  "children": {
+                    "secret": {
+                      "_label": "Un secreto nuevo"
+                    },
+                    "keep": {
+                      "_title": "Guardarlo"
+                    }
+                  }
+                },
+                "connect": {
+                  "_title": "Conectar"
+                }
+              }
+            },
+            "endpointsPart": {
+              "children": {
+                "endpointsTitle": {
+                  "_text": "Puntos de acceso"
+                },
+                "endpoints": {
+                  "columns": {
+                    "name": {
+                      "_title": "Nombre"
+                    },
+                    "does": {
+                      "_title": "Ruta"
+                    },
+                    "try": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Probar"
+                      }
+                    },
+                    "remove": {
+                      "_title": ""
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

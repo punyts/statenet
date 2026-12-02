@@ -1,0 +1,855 @@
+{
+  "@part": {
+    "id": "d3a7a41d-4f43-5c68-96c3-63c5f410e3bd",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Theme",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "theme": {
+        "model": "magnetic-theme",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Theme",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "elevation": "raised",
+        "padding": "md",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end",
+              "wrap": true
+            },
+            "children": {
+              "back": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "← Statenet",
+                "hidden": true,
+                "@id": "back"
+              },
+              "choose": {
+                "component": "selectField",
+                "_label": "Theme",
+                "width": 24,
+                "size": "sm",
+                "<-options": "$.data.theme.themes",
+                "<-value": "$.data.theme.chosen",
+                "hidden": false,
+                "@id": "choose"
+              },
+              "makeDefault": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "Make it the default",
+                "hidden": true,
+                "@id": "makeDefault"
+              },
+              "clone": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "Clone for this app",
+                "hidden": true,
+                "@id": "clone"
+              },
+              "remove": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "Remove from the app",
+                "hidden": true,
+                "tone": "danger",
+                "@id": "remove"
+              },
+              "add": {
+                "component": "selectField",
+                "_label": "Add a theme…",
+                "width": 22,
+                "size": "sm",
+                "<-options": "$.data.theme.others",
+                "<-value": "$.data.theme.adding",
+                "hidden": true,
+                "@id": "add"
+              },
+              "newName": {
+                "component": "textField",
+                "_label": "The new theme’s name",
+                "width": 20,
+                "size": "sm",
+                "<-value": "$.data.theme.newName",
+                "@id": "newName"
+              },
+              "preset": {
+                "component": "selectField",
+                "_label": "Preset",
+                "width": 16,
+                "size": "sm",
+                "options": {
+                  "clean": {
+                    "_label": "Clean"
+                  },
+                  "moody": {
+                    "_label": "Moody"
+                  },
+                  "playful": {
+                    "_label": "Playful"
+                  },
+                  "professional": {
+                    "_label": "Professional"
+                  }
+                },
+                "<-value": "$.data.theme.preset",
+                "@id": "preset"
+              },
+              "create": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "New theme",
+                "@id": "create"
+              },
+              "status": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "placement": {
+                  "grow": 1
+                },
+                "align": "end",
+                "<-_text": "$.data.theme.status"
+              }
+            }
+          },
+          "refused": {
+            "component": "alert",
+            "tone": "danger",
+            "<-_text": "$.data.theme.refusal",
+            "dismissible": true,
+            "hidden": true,
+            "open": true,
+            "@id": "refused"
+          },
+          "none": {
+            "component": "text",
+            "muted": true,
+            "_text": "This app has no theme yet. Make one with New theme.",
+            "hidden": true,
+            "@id": "nonePart"
+          },
+          "shared": {
+            "component": "alert",
+            "tone": "info",
+            "<-_text": "$.data.theme.sharedText",
+            "hidden": true,
+            "actions": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm"
+              },
+              "children": {
+                "editAll": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "outline",
+                  "_title": "Edit for all",
+                  "@id": "editAll"
+                },
+                "cloneShared": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "outline",
+                  "_title": "Clone for this app",
+                  "@id": "cloneShared"
+                }
+              }
+            },
+            "@id": "sharedPart"
+          },
+          "specimens": {
+            "component": "panel",
+            "padding": "none",
+            "hidden": false,
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "light": {
+                "component": "drawing",
+                "viewBox": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 240,
+                  "height": 120
+                },
+                "_title": "Light",
+                "children": {
+                  "surface": {
+                    "component": "rect",
+                    "x": 1,
+                    "y": 1,
+                    "width": 238,
+                    "height": 118,
+                    "radius": 12,
+                    "<-fill": "$.data.theme.specimens.light.surface",
+                    "<-stroke": "$.data.theme.specimens.light.border"
+                  },
+                  "title": {
+                    "component": "drawText",
+                    "_text": "Light",
+                    "x": 16,
+                    "y": 30,
+                    "fontSize": 16,
+                    "<-fill": "$.data.theme.specimens.light.text"
+                  },
+                  "sample": {
+                    "component": "drawText",
+                    "_text": "The quick brown fox jumps over the lazy dog.",
+                    "x": 16,
+                    "y": 54,
+                    "fontSize": 9,
+                    "<-fill": "$.data.theme.specimens.light.text"
+                  },
+                  "pill": {
+                    "component": "rect",
+                    "x": 16,
+                    "y": 74,
+                    "width": 84,
+                    "height": 28,
+                    "radius": 14,
+                    "<-fill": "$.data.theme.specimens.light.accent"
+                  },
+                  "label": {
+                    "component": "drawText",
+                    "_text": "Button",
+                    "x": 58,
+                    "y": 88,
+                    "anchor": "middle",
+                    "baseline": "middle",
+                    "fontSize": 11,
+                    "<-fill": "$.data.theme.specimens.light.accentOn"
+                  }
+                }
+              },
+              "dark": {
+                "component": "drawing",
+                "viewBox": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 240,
+                  "height": 120
+                },
+                "_title": "Dark",
+                "children": {
+                  "surface": {
+                    "component": "rect",
+                    "x": 1,
+                    "y": 1,
+                    "width": 238,
+                    "height": 118,
+                    "radius": 12,
+                    "<-fill": "$.data.theme.specimens.dark.surface",
+                    "<-stroke": "$.data.theme.specimens.dark.border"
+                  },
+                  "title": {
+                    "component": "drawText",
+                    "_text": "Dark",
+                    "x": 16,
+                    "y": 30,
+                    "fontSize": 16,
+                    "<-fill": "$.data.theme.specimens.dark.text"
+                  },
+                  "sample": {
+                    "component": "drawText",
+                    "_text": "The quick brown fox jumps over the lazy dog.",
+                    "x": 16,
+                    "y": 54,
+                    "fontSize": 9,
+                    "<-fill": "$.data.theme.specimens.dark.text"
+                  },
+                  "pill": {
+                    "component": "rect",
+                    "x": 16,
+                    "y": 74,
+                    "width": 84,
+                    "height": 28,
+                    "radius": 14,
+                    "<-fill": "$.data.theme.specimens.dark.accent"
+                  },
+                  "label": {
+                    "component": "drawText",
+                    "_text": "Button",
+                    "x": 58,
+                    "y": 88,
+                    "anchor": "middle",
+                    "baseline": "middle",
+                    "fontSize": 11,
+                    "<-fill": "$.data.theme.specimens.dark.accentOn"
+                  }
+                }
+              },
+              "contrast": {
+                "component": "drawing",
+                "viewBox": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 240,
+                  "height": 120
+                },
+                "_title": "High contrast",
+                "children": {
+                  "surface": {
+                    "component": "rect",
+                    "x": 1,
+                    "y": 1,
+                    "width": 238,
+                    "height": 118,
+                    "radius": 12,
+                    "<-fill": "$.data.theme.specimens.contrast.surface",
+                    "<-stroke": "$.data.theme.specimens.contrast.border"
+                  },
+                  "title": {
+                    "component": "drawText",
+                    "_text": "High contrast",
+                    "x": 16,
+                    "y": 30,
+                    "fontSize": 16,
+                    "<-fill": "$.data.theme.specimens.contrast.text"
+                  },
+                  "sample": {
+                    "component": "drawText",
+                    "_text": "The quick brown fox jumps over the lazy dog.",
+                    "x": 16,
+                    "y": 54,
+                    "fontSize": 9,
+                    "<-fill": "$.data.theme.specimens.contrast.text"
+                  },
+                  "pill": {
+                    "component": "rect",
+                    "x": 16,
+                    "y": 74,
+                    "width": 84,
+                    "height": 28,
+                    "radius": 14,
+                    "<-fill": "$.data.theme.specimens.contrast.accent"
+                  },
+                  "label": {
+                    "component": "drawText",
+                    "_text": "Button",
+                    "x": 58,
+                    "y": 88,
+                    "anchor": "middle",
+                    "baseline": "middle",
+                    "fontSize": 11,
+                    "<-fill": "$.data.theme.specimens.contrast.accentOn"
+                  }
+                }
+              }
+            },
+            "@id": "specimensPart"
+          },
+          "tokens": {
+            "component": "table",
+            "_empty": "This app has no theme yet. Make one with New theme.",
+            "placement": {
+              "height": "480px"
+            },
+            "hidden": false,
+            "<-items": "$.data.theme.tokens",
+            "columns": {
+              "group": {
+                "_title": "",
+                "field": "group",
+                "width": "100px"
+              },
+              "name": {
+                "_title": "Token",
+                "field": "name",
+                "width": "2fr"
+              },
+              "all": {
+                "_title": "All modes",
+                "width": "1fr",
+                "cell": {
+                  "component": "input",
+                  "<-value": "$row.all",
+                  "<-_placeholder": "$row.allShown",
+                  "<-_label": "$row.allLabel",
+                  "<-disabled": "$row.locked",
+                  "@id": "allValue"
+                }
+              },
+              "light": {
+                "_title": "Light",
+                "width": "1fr",
+                "cell": {
+                  "component": "input",
+                  "<-value": "$row.light",
+                  "<-_placeholder": "$row.lightShown",
+                  "<-_label": "$row.lightLabel",
+                  "<-disabled": "$row.modesLocked",
+                  "@id": "lightValue"
+                }
+              },
+              "dark": {
+                "_title": "Dark",
+                "width": "1fr",
+                "cell": {
+                  "component": "input",
+                  "<-value": "$row.dark",
+                  "<-_placeholder": "$row.darkShown",
+                  "<-_label": "$row.darkLabel",
+                  "<-disabled": "$row.modesLocked",
+                  "@id": "darkValue"
+                }
+              },
+              "contrast": {
+                "_title": "High contrast",
+                "width": "1fr",
+                "cell": {
+                  "component": "input",
+                  "<-value": "$row.contrast",
+                  "<-_placeholder": "$row.contrastShown",
+                  "<-_label": "$row.contrastLabel",
+                  "<-disabled": "$row.modesLocked",
+                  "@id": "contrastValue"
+                }
+              }
+            },
+            "@id": "tokensPart"
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                },
+                "choose": {
+                  "_label": "Design"
+                },
+                "makeDefault": {
+                  "_title": "Zum Standard machen"
+                },
+                "clone": {
+                  "_title": "Für diese App kopieren"
+                },
+                "remove": {
+                  "_title": "Aus der App entfernen"
+                },
+                "add": {
+                  "_label": "Design hinzufügen…"
+                },
+                "newName": {
+                  "_label": "Name des neuen Designs"
+                },
+                "preset": {
+                  "_label": "Vorlage",
+                  "options": {
+                    "clean": {
+                      "_label": "Klar"
+                    },
+                    "moody": {
+                      "_label": "Stimmungsvoll"
+                    },
+                    "playful": {
+                      "_label": "Verspielt"
+                    },
+                    "professional": {
+                      "_label": "Professionell"
+                    }
+                  }
+                },
+                "create": {
+                  "_title": "Neues Design"
+                }
+              }
+            },
+            "none": {
+              "_text": "Diese App hat noch kein Design. Leg eines mit Neues Design an."
+            },
+            "shared": {
+              "actions": {
+                "children": {
+                  "editAll": {
+                    "_title": "Für alle bearbeiten"
+                  },
+                  "cloneShared": {
+                    "_title": "Für diese App kopieren"
+                  }
+                }
+              }
+            },
+            "specimens": {
+              "children": {
+                "light": {
+                  "_title": "Hell",
+                  "children": {
+                    "title": {
+                      "_text": "Hell"
+                    },
+                    "sample": {
+                      "_text": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern."
+                    },
+                    "label": {
+                      "_text": "Schaltfläche"
+                    }
+                  }
+                },
+                "dark": {
+                  "_title": "Dunkel",
+                  "children": {
+                    "title": {
+                      "_text": "Dunkel"
+                    },
+                    "sample": {
+                      "_text": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern."
+                    },
+                    "label": {
+                      "_text": "Schaltfläche"
+                    }
+                  }
+                },
+                "contrast": {
+                  "_title": "Hoher Kontrast",
+                  "children": {
+                    "title": {
+                      "_text": "Hoher Kontrast"
+                    },
+                    "sample": {
+                      "_text": "Franz jagt im komplett verwahrlosten Taxi quer durch Bayern."
+                    },
+                    "label": {
+                      "_text": "Schaltfläche"
+                    }
+                  }
+                }
+              }
+            },
+            "tokens": {
+              "_empty": "Diese App hat noch kein Design. Leg eines mit Neues Design an.",
+              "columns": {
+                "group": {
+                  "_title": ""
+                },
+                "name": {
+                  "_title": "Token"
+                },
+                "all": {
+                  "_title": "Alle Modi"
+                },
+                "light": {
+                  "_title": "Hell"
+                },
+                "dark": {
+                  "_title": "Dunkel"
+                },
+                "contrast": {
+                  "_title": "Hoher Kontrast"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                },
+                "choose": {
+                  "_label": "Thème"
+                },
+                "makeDefault": {
+                  "_title": "En faire le thème par défaut"
+                },
+                "clone": {
+                  "_title": "Copier pour cette app"
+                },
+                "remove": {
+                  "_title": "Retirer de l’app"
+                },
+                "add": {
+                  "_label": "Ajouter un thème…"
+                },
+                "newName": {
+                  "_label": "Le nom du nouveau thème"
+                },
+                "preset": {
+                  "_label": "Modèle",
+                  "options": {
+                    "clean": {
+                      "_label": "Épuré"
+                    },
+                    "moody": {
+                      "_label": "Feutré"
+                    },
+                    "playful": {
+                      "_label": "Ludique"
+                    },
+                    "professional": {
+                      "_label": "Professionnel"
+                    }
+                  }
+                },
+                "create": {
+                  "_title": "Nouveau thème"
+                }
+              }
+            },
+            "none": {
+              "_text": "Cette app n’a pas encore de thème. Créez-en un avec Nouveau thème."
+            },
+            "shared": {
+              "actions": {
+                "children": {
+                  "editAll": {
+                    "_title": "Modifier pour toutes"
+                  },
+                  "cloneShared": {
+                    "_title": "Copier pour cette app"
+                  }
+                }
+              }
+            },
+            "specimens": {
+              "children": {
+                "light": {
+                  "_title": "Clair",
+                  "children": {
+                    "title": {
+                      "_text": "Clair"
+                    },
+                    "sample": {
+                      "_text": "Portez ce vieux whisky au juge blond qui fume."
+                    },
+                    "label": {
+                      "_text": "Bouton"
+                    }
+                  }
+                },
+                "dark": {
+                  "_title": "Sombre",
+                  "children": {
+                    "title": {
+                      "_text": "Sombre"
+                    },
+                    "sample": {
+                      "_text": "Portez ce vieux whisky au juge blond qui fume."
+                    },
+                    "label": {
+                      "_text": "Bouton"
+                    }
+                  }
+                },
+                "contrast": {
+                  "_title": "Contraste élevé",
+                  "children": {
+                    "title": {
+                      "_text": "Contraste élevé"
+                    },
+                    "sample": {
+                      "_text": "Portez ce vieux whisky au juge blond qui fume."
+                    },
+                    "label": {
+                      "_text": "Bouton"
+                    }
+                  }
+                }
+              }
+            },
+            "tokens": {
+              "_empty": "Cette app n’a pas encore de thème. Créez-en un avec Nouveau thème.",
+              "columns": {
+                "group": {
+                  "_title": ""
+                },
+                "name": {
+                  "_title": "Jeton"
+                },
+                "all": {
+                  "_title": "Tous les modes"
+                },
+                "light": {
+                  "_title": "Clair"
+                },
+                "dark": {
+                  "_title": "Sombre"
+                },
+                "contrast": {
+                  "_title": "Contraste élevé"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                },
+                "choose": {
+                  "_label": "Tema"
+                },
+                "makeDefault": {
+                  "_title": "Hacerlo el predeterminado"
+                },
+                "clone": {
+                  "_title": "Copiar para esta app"
+                },
+                "remove": {
+                  "_title": "Quitar de la app"
+                },
+                "add": {
+                  "_label": "Añadir un tema…"
+                },
+                "newName": {
+                  "_label": "El nombre del tema nuevo"
+                },
+                "preset": {
+                  "_label": "Plantilla",
+                  "options": {
+                    "clean": {
+                      "_label": "Limpio"
+                    },
+                    "moody": {
+                      "_label": "Atmosférico"
+                    },
+                    "playful": {
+                      "_label": "Juguetón"
+                    },
+                    "professional": {
+                      "_label": "Profesional"
+                    }
+                  }
+                },
+                "create": {
+                  "_title": "Tema nuevo"
+                }
+              }
+            },
+            "none": {
+              "_text": "Esta app aún no tiene tema. Crea uno con Tema nuevo."
+            },
+            "shared": {
+              "actions": {
+                "children": {
+                  "editAll": {
+                    "_title": "Editar para todas"
+                  },
+                  "cloneShared": {
+                    "_title": "Copiar para esta app"
+                  }
+                }
+              }
+            },
+            "specimens": {
+              "children": {
+                "light": {
+                  "_title": "Claro",
+                  "children": {
+                    "title": {
+                      "_text": "Claro"
+                    },
+                    "sample": {
+                      "_text": "El veloz murciélago hindú comía feliz cardillo y kiwi."
+                    },
+                    "label": {
+                      "_text": "Botón"
+                    }
+                  }
+                },
+                "dark": {
+                  "_title": "Oscuro",
+                  "children": {
+                    "title": {
+                      "_text": "Oscuro"
+                    },
+                    "sample": {
+                      "_text": "El veloz murciélago hindú comía feliz cardillo y kiwi."
+                    },
+                    "label": {
+                      "_text": "Botón"
+                    }
+                  }
+                },
+                "contrast": {
+                  "_title": "Alto contraste",
+                  "children": {
+                    "title": {
+                      "_text": "Alto contraste"
+                    },
+                    "sample": {
+                      "_text": "El veloz murciélago hindú comía feliz cardillo y kiwi."
+                    },
+                    "label": {
+                      "_text": "Botón"
+                    }
+                  }
+                }
+              }
+            },
+            "tokens": {
+              "_empty": "Esta app aún no tiene tema. Crea uno con Tema nuevo.",
+              "columns": {
+                "group": {
+                  "_title": ""
+                },
+                "name": {
+                  "_title": "Token"
+                },
+                "all": {
+                  "_title": "Todos los modos"
+                },
+                "light": {
+                  "_title": "Claro"
+                },
+                "dark": {
+                  "_title": "Oscuro"
+                },
+                "contrast": {
+                  "_title": "Alto contraste"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

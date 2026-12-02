@@ -1,0 +1,262 @@
+{
+  "@part": {
+    "id": "c024790e-14e8-5037-ac58-9bb64be1cfad",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "The apps of a workspace",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "board": {
+        "model": "magnetic-board",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "The apps of a workspace",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "levels": {
+            "component": "panel",
+            "padding": "sm",
+            "bordered": true,
+            "layout": {
+              "type": "row",
+              "align": "center"
+            },
+            "children": {
+              "crumbs": {
+                "component": "breadcrumb",
+                "current": "here",
+                "_label": "Where you are",
+                "<-items": "$.data.board.levels"
+              }
+            }
+          },
+          "none": {
+            "component": "text",
+            "muted": true,
+            "_text": "No apps here yet.",
+            "<-hidden": "$.data.board.filled"
+          },
+          "canvas": {
+            "component": "viewport",
+            "grid": true,
+            "placement": {
+              "height": "calc(100vh - 3rem)"
+            },
+            "_label": "The apps canvas",
+            "<-x": "$.data.board.view.x",
+            "<-y": "$.data.board.view.y",
+            "<-zoom": "$.data.board.view.zoom",
+            "content": {
+              "component": "board",
+              "key": "id",
+              "columnField": "column",
+              "orderField": "row",
+              "labelField": "title",
+              "bare": true,
+              "movable": false,
+              "theme": {
+                "board": {
+                  "column": "320px",
+                  "card": "168px",
+                  "gap": "48px",
+                  "height": "0px"
+                },
+                "space": {
+                  "gap": {
+                    "md": "48px"
+                  }
+                }
+              },
+              "<-columns": "$.data.board.lanes",
+              "<-records": "$.data.board.tiles",
+              "card": {
+                "component": "card",
+                "interactive": true,
+                "<-selected": "$row.selected",
+                "<-_title": "$row.title",
+                "<-_subtitle": "$row.note",
+                "on": {
+                  "press": {
+                    "command": "set",
+                    "target": "$.data.board.open",
+                    "value": "$row.href"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "levels": {
+              "children": {
+                "crumbs": {
+                  "_label": "Wo du bist"
+                }
+              }
+            },
+            "none": {
+              "_text": "Hier gibt es noch keine Apps."
+            },
+            "canvas": {
+              "_label": "Die Arbeitsfläche der Apps"
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "levels": {
+              "children": {
+                "crumbs": {
+                  "_label": "Où vous êtes"
+                }
+              }
+            },
+            "none": {
+              "_text": "Aucune application ici pour l’instant."
+            },
+            "canvas": {
+              "_label": "La toile des applications"
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "levels": {
+              "children": {
+                "crumbs": {
+                  "_label": "Dónde estás"
+                }
+              }
+            },
+            "none": {
+              "_text": "Aún no hay aplicaciones aquí."
+            },
+            "canvas": {
+              "_label": "El lienzo de las aplicaciones"
+            }
+          }
+        }
+      }
+    }
+  },
+  "logic": {
+    "rules": {
+      "open": {
+        "when": {
+          "path": "$.data.board.open",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.board.open"
+          }
+        ]
+      },
+      "up": {
+        "when": {
+          "path": "$.raised.screens.home.children.levels.children.crumbs.select",
+          "if": "$trigger == 'up'"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.board.upHref"
+          }
+        ]
+      },
+      "zoom-in": {
+        "when": {
+          "path": "$.raised.app.key.mod+plus",
+          "if": "!empty($.data.board.into)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.board.into"
+          }
+        ]
+      },
+      "zoom-out": {
+        "when": {
+          "path": "$.raised.app.key.mod+underscore",
+          "if": "!empty($.data.board.out)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.board.out"
+          }
+        ]
+      },
+      "height": {
+        "runs": "browser",
+        "when": {
+          "path": "$.data.board.height"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.canvas.content.theme.board.height",
+            "value": "{{ $trigger }}"
+          }
+        ]
+      },
+      "look": {
+        "runs": "browser",
+        "when": {
+          "path": "$.data.board.tiles",
+          "if": "!empty($.data.board.selectedBox)"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "node-command",
+            "target": "$.screens.home.children.canvas",
+            "name": "center",
+            "value": "$.data.board.selectedBox"
+          }
+        ]
+      },
+      "fit": {
+        "runs": "browser",
+        "when": {
+          "path": "$.data.board.tiles",
+          "if": "empty($.data.board.selectedBox)"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "node-command",
+            "target": "$.screens.home.children.canvas",
+            "name": "fit",
+            "value": 48
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "@part": {
+    "id": "b9a161d8-6d6a-5907-a390-1daba0205d81",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Locale",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "locale": {
+        "model": "magnetic-locale",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Locale",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "elevation": "raised",
+        "padding": "md",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "theme": {
+          "size": {
+            "control": {
+              "sm": "clamp({scale.size.5}, (760px - 100vw) * 1000, 44px)",
+              "md": "clamp({scale.size.6}, (760px - 100vw) * 1000, 44px)"
+            }
+          }
+        },
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "wrap": true
+            },
+            "children": {
+              "back": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "← Statenet",
+                "hidden": true,
+                "@id": "back"
+              },
+              "status": {
+                "component": "text",
+                "textRole": "caption",
+                "muted": true,
+                "placement": {
+                  "grow": 1
+                },
+                "align": "end",
+                "<-_text": "$.data.locale.status"
+              }
+            }
+          },
+          "refused": {
+            "component": "alert",
+            "tone": "danger",
+            "<-_text": "$.data.locale.refusal",
+            "dismissible": true,
+            "hidden": true,
+            "open": true,
+            "@id": "refused"
+          },
+          "languagesTitle": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Languages"
+          },
+          "staleLine": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "collapseBelow": "sm"
+            },
+            "hidden": true,
+            "children": {
+              "stale": {
+                "component": "alert",
+                "tone": "warning",
+                "placement": {
+                  "grow": 1
+                },
+                "<-_text": "$.data.locale.stale"
+              },
+              "removeStale": {
+                "component": "button",
+                "size": "sm",
+                "variant": "outline",
+                "_title": "Remove them",
+                "@id": "removeStale"
+              }
+            },
+            "@id": "staleLinePart"
+          },
+          "languages": {
+            "component": "recordGrid",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "100%",
+                "itemheight": "calc({size.control.md} * 1.5)"
+              }
+            },
+            "<-records": "$.data.locale.languages",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "collapseBelow": "sm"
+              },
+              "children": {
+                "about": {
+                  "component": "panel",
+                  "padding": "none",
+                  "placement": {
+                    "grow": 1
+                  },
+                  "layout": {
+                    "type": "column",
+                    "gap": "none"
+                  },
+                  "children": {
+                    "name": {
+                      "component": "text",
+                      "textRole": "label",
+                      "truncate": 1,
+                      "<-_text": "$row.name"
+                    },
+                    "count": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "muted": true,
+                      "truncate": 1,
+                      "<-_text": "$row.count"
+                    }
+                  }
+                },
+                "actions": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center",
+                    "collapseBelow": "sm"
+                  },
+                  "children": {
+                    "translate": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "outline",
+                      "<-_title": "$row.translate",
+                      "<-hidden": "$row.isDefault",
+                      "@id": "languageTranslate"
+                    },
+                    "remove": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "outline",
+                      "<-_title": "$row.remove",
+                      "<-hidden": "$row.isDefault",
+                      "@id": "languageRemove"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "add": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end",
+              "collapseBelow": "sm"
+            },
+            "children": {
+              "newLanguage": {
+                "component": "selectField",
+                "_label": "Add a language",
+                "placement": {
+                  "grow": 1
+                },
+                "<-options": "$.data.locale.addOptions",
+                "<-value": "$.data.locale.newLanguage",
+                "@id": "newLanguage"
+              },
+              "otherLanguage": {
+                "component": "textField",
+                "_label": "Another code",
+                "_placeholder": "A code such as pt-BR",
+                "placement": {
+                  "grow": 1
+                },
+                "<-value": "$.data.locale.otherLanguage",
+                "hidden": true,
+                "@id": "otherLanguage"
+              },
+              "addLanguage": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Add",
+                "@id": "addLanguage"
+              }
+            }
+          },
+          "writtenIn": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end",
+              "collapseBelow": "sm"
+            },
+            "children": {
+              "defaultLanguage": {
+                "component": "selectField",
+                "_label": "The app’s texts are written in",
+                "placement": {
+                  "grow": 1
+                },
+                "<-options": "$.data.locale.defaultOptions",
+                "<-value": "$.data.locale.defaultLanguage",
+                "@id": "defaultLanguage"
+              },
+              "setDefault": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Make it the default language",
+                "@id": "setDefault"
+              }
+            }
+          },
+          "textsTitle": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Texts"
+          },
+          "choices": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end",
+              "collapseBelow": "sm"
+            },
+            "children": {
+              "language": {
+                "component": "selectField",
+                "_label": "Translate into",
+                "placement": {
+                  "grow": 1
+                },
+                "<-options": "$.data.locale.languageOptions",
+                "<-value": "$.data.locale.language",
+                "@id": "language"
+              },
+              "where": {
+                "component": "selectField",
+                "_label": "Where",
+                "placement": {
+                  "grow": 1
+                },
+                "<-options": "$.data.locale.whereOptions",
+                "<-value": "$.data.locale.where",
+                "@id": "where"
+              },
+              "onlyMissing": {
+                "component": "checkField",
+                "_label": "Only missing",
+                "placement": {
+                  "grow": 1
+                },
+                "<-checked": "$.data.locale.onlyMissing",
+                "@id": "onlyMissing"
+              }
+            }
+          },
+          "empty": {
+            "component": "text",
+            "muted": true,
+            "<-_text": "$.data.locale.empty",
+            "hidden": false,
+            "@id": "emptyPart"
+          },
+          "rows": {
+            "component": "recordGrid",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "100%",
+                "itemheight": "calc({size.control.md} * 3)"
+              }
+            },
+            "hidden": true,
+            "<-records": "$.data.locale.rows",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "column",
+                "gap": "none"
+              },
+              "children": {
+                "shown": {
+                  "component": "text",
+                  "textRole": "caption",
+                  "tone": "accent",
+                  "truncate": 1,
+                  "<-_text": "$row.shown"
+                },
+                "base": {
+                  "component": "text",
+                  "<-_text": "$row.base"
+                },
+                "value": {
+                  "component": "textField",
+                  "titlePosition": "hidden",
+                  "<-value": "$row.value",
+                  "<-_label": "$row.label",
+                  "<-_placeholder": "$row.placeholder",
+                  "@id": "translationValue"
+                }
+              }
+            },
+            "@id": "rowsPart"
+          },
+          "moreRows": {
+            "component": "button",
+            "size": "sm",
+            "variant": "outline",
+            "_title": "Show more",
+            "hidden": true,
+            "@id": "moreRows"
+          },
+          "linked": {
+            "component": "text",
+            "textRole": "caption",
+            "muted": true,
+            "<-_text": "$.data.locale.linked",
+            "hidden": true,
+            "@id": "linkedPart"
+          },
+          "showIn": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end",
+              "collapseBelow": "sm"
+            },
+            "children": {
+              "previewLanguage": {
+                "component": "selectField",
+                "_label": "Show the app in",
+                "placement": {
+                  "grow": 1
+                },
+                "<-options": "$.data.locale.previewOptions",
+                "<-value": "$.data.locale.preview",
+                "@id": "previewLanguage"
+              },
+              "previewBoard": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Show on the board",
+                "@id": "previewBoard"
+              },
+              "previewRun": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Open the run page",
+                "@id": "previewRun"
+              }
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                }
+              }
+            },
+            "languagesTitle": {
+              "_text": "Sprachen"
+            },
+            "staleLine": {
+              "children": {
+                "removeStale": {
+                  "_title": "Entfernen"
+                }
+              }
+            },
+            "add": {
+              "children": {
+                "newLanguage": {
+                  "_label": "Sprache hinzufügen"
+                },
+                "otherLanguage": {
+                  "_label": "Anderer Code",
+                  "_placeholder": "Ein Code wie pt-BR"
+                },
+                "addLanguage": {
+                  "_title": "Hinzufügen"
+                }
+              }
+            },
+            "writtenIn": {
+              "children": {
+                "defaultLanguage": {
+                  "_label": "Die Texte der App sind geschrieben auf"
+                },
+                "setDefault": {
+                  "_title": "Zur Standardsprache machen"
+                }
+              }
+            },
+            "textsTitle": {
+              "_text": "Texte"
+            },
+            "choices": {
+              "children": {
+                "language": {
+                  "_label": "Übersetzen nach"
+                },
+                "where": {
+                  "_label": "Wo"
+                },
+                "onlyMissing": {
+                  "_label": "Nur fehlende"
+                }
+              }
+            },
+            "moreRows": {
+              "_title": "Mehr zeigen"
+            },
+            "showIn": {
+              "children": {
+                "previewLanguage": {
+                  "_label": "App zeigen auf"
+                },
+                "previewBoard": {
+                  "_title": "Auf der Arbeitsfläche zeigen"
+                },
+                "previewRun": {
+                  "_title": "Laufende App öffnen"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                }
+              }
+            },
+            "languagesTitle": {
+              "_text": "Langues"
+            },
+            "staleLine": {
+              "children": {
+                "removeStale": {
+                  "_title": "Les retirer"
+                }
+              }
+            },
+            "add": {
+              "children": {
+                "newLanguage": {
+                  "_label": "Ajouter une langue"
+                },
+                "otherLanguage": {
+                  "_label": "Autre code",
+                  "_placeholder": "Un code comme pt-BR"
+                },
+                "addLanguage": {
+                  "_title": "Ajouter"
+                }
+              }
+            },
+            "writtenIn": {
+              "children": {
+                "defaultLanguage": {
+                  "_label": "Les textes de l’app sont écrits en"
+                },
+                "setDefault": {
+                  "_title": "En faire la langue par défaut"
+                }
+              }
+            },
+            "textsTitle": {
+              "_text": "Textes"
+            },
+            "choices": {
+              "children": {
+                "language": {
+                  "_label": "Traduire en"
+                },
+                "where": {
+                  "_label": "Où"
+                },
+                "onlyMissing": {
+                  "_label": "Seulement les manquants"
+                }
+              }
+            },
+            "moreRows": {
+              "_title": "Afficher plus"
+            },
+            "showIn": {
+              "children": {
+                "previewLanguage": {
+                  "_label": "Afficher l’app en"
+                },
+                "previewBoard": {
+                  "_title": "Afficher sur la toile"
+                },
+                "previewRun": {
+                  "_title": "Ouvrir la page de l’app"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "head": {
+              "children": {
+                "back": {
+                  "_title": "← Statenet"
+                }
+              }
+            },
+            "languagesTitle": {
+              "_text": "Idiomas"
+            },
+            "staleLine": {
+              "children": {
+                "removeStale": {
+                  "_title": "Quitarlas"
+                }
+              }
+            },
+            "add": {
+              "children": {
+                "newLanguage": {
+                  "_label": "Añadir un idioma"
+                },
+                "otherLanguage": {
+                  "_label": "Otro código",
+                  "_placeholder": "Un código como pt-BR"
+                },
+                "addLanguage": {
+                  "_title": "Añadir"
+                }
+              }
+            },
+            "writtenIn": {
+              "children": {
+                "defaultLanguage": {
+                  "_label": "Los textos de la app están escritos en"
+                },
+                "setDefault": {
+                  "_title": "Hacerlo el idioma predeterminado"
+                }
+              }
+            },
+            "textsTitle": {
+              "_text": "Textos"
+            },
+            "choices": {
+              "children": {
+                "language": {
+                  "_label": "Traducir a"
+                },
+                "where": {
+                  "_label": "Dónde"
+                },
+                "onlyMissing": {
+                  "_label": "Solo los que faltan"
+                }
+              }
+            },
+            "moreRows": {
+              "_title": "Mostrar más"
+            },
+            "showIn": {
+              "children": {
+                "previewLanguage": {
+                  "_label": "Mostrar la app en"
+                },
+                "previewBoard": {
+                  "_title": "Mostrar en el lienzo"
+                },
+                "previewRun": {
+                  "_title": "Abrir la página de la app"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
