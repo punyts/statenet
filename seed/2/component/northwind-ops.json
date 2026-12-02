@@ -1760,6 +1760,7 @@
         "when": {
           "path": "$.data.orders"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "set",
@@ -1844,6 +1845,7 @@
         "when": {
           "path": "$.data.customers"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "set",
@@ -1856,6 +1858,7 @@
         "when": {
           "path": "$.data.products"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "query",
@@ -1870,6 +1873,7 @@
         "when": {
           "path": "$.data.orders"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "query",
@@ -1884,6 +1888,7 @@
         "when": {
           "path": "$.screens.orders.children.content.children.tools"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "query",
@@ -1927,6 +1932,7 @@
           "path": "$.route",
           "if": "$.route.screen === 'order'"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "copy",
@@ -1990,6 +1996,7 @@
           "path": "$.data.orders.{id}",
           "if": "$.route.screen === 'order' && $id === $.route.params.id"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "copy",
@@ -2147,6 +2154,7 @@
         "when": {
           "path": "$.data.orders.{id}.customerId"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "copy",
@@ -2164,6 +2172,7 @@
         "when": {
           "path": "$.data.orders.{id}.product"
         },
+        "onLoad": true,
         "do": [
           {
             "command": "copy",

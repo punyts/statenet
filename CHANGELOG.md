@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Seeds 1 and 2 mark their deriving rules `onLoad`.** Rules run on change now (stateui-app); the 56 rules of the
+  system pages and the demo apps that derived at start carry `"onLoad": true`. Seed 4's library models carry `fits`
+  and are released at 1.0.1. Tests: stateui-mcp's seed tests.
 - **Seed 1, the system seed.** `seed/1/` holds Magnetic's `magnetic` theme and its sign-in and link pages
   (`magnetic-signin`, `magnetic-link`) with their models, written by stateui-mcp's `npm run system:build`. Tests:
   stateui-mcp's `test/systemSeed.test.ts`.
