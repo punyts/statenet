@@ -37,8 +37,6 @@ export interface Membership extends Org {
 
 /** The server itself, as the one who invites the admins to its own orgs */
 export const SERVER_ACTOR = Symbol('server');
-/** How an invite from the server names who sent it */
-export const MAGNETIC_NAME = 'Magnetic';
 
 /** What an invite link is for, to show before it is accepted */
 export interface Invitation {
@@ -46,8 +44,8 @@ export interface Invitation {
     /** The address it was sent to, lower case */
     readonly email: string;
     readonly role: OrgRole;
-    /** The name of who sent it: a person, or Magnetic */
-    readonly invitedBy: string;
+    /** The name of the person who sent it; absent when the server did (its name is a setting) */
+    readonly invitedBy?: string;
 }
 
 /** An invite waiting for the person it is for, as their Your apps shows it */
@@ -55,8 +53,8 @@ export interface PendingInvite {
     readonly id: string;
     readonly org: Org;
     readonly role: OrgRole;
-    /** The name of the person who invited them */
-    readonly invitedBy: string;
+    /** The name of the person who invited them; absent when the server did (its name is a setting) */
+    readonly invitedBy?: string;
     readonly expiresAt: string;
 }
 
@@ -421,7 +419,8 @@ export interface SignInRuleStore {
 /** One org the server keeps (docs/design/magnetic-orgs-and-invites.md) */
 export interface ServerOrg {
     readonly slug: string;
-    readonly name: string;
+    /** Which of the server's orgs it is: its name when it is made is a setting (`betaOrgName`, `companyOrgName`) */
+    readonly kind: 'company' | 'beta';
     /** The org's agent budget per UTC month, given when the server makes it */
     readonly monthlyBudget?: number;
     /** The org that holds Magnetic's own pages: their drafts are apps in its workspace (docs/design/magnetic-editable.md) */
@@ -440,9 +439,9 @@ export interface ServerOrgsContext {
  * policies are the org's own after that. Answers each org, in the order given. Run under a lock when servers share
  * the database
  */
-export async function ensureServerOrgs(context: ServerOrgsContext, wanted: readonly ServerOrg[]): Promise<Array<Org & { readonly pages?: true }>> {
+export async function ensureServerOrgs(context: ServerOrgsContext, wanted: readonly ServerOrg[], nameOf: (org: ServerOrg) => string): Promise<Array<Org & { readonly pages?: true }>> {
     const made: Array<Org & { readonly pages?: true }> = [];
-    for (const want of wanted) made.push({ ...(await ensure(context, want)), ...(want.pages === true && { pages: true as const }) });
+    for (const want of wanted) made.push({ ...(await ensure(context, want, nameOf(want))), ...(want.pages === true && { pages: true as const }) });
     return made;
 }
 
@@ -452,7 +451,7 @@ export async function ensureServerOrgs(context: ServerOrgsContext, wanted: reado
  * servers share the database
  */
 export async function inviteServerAdmins(
-    context: ServerOrgsContext & { readonly mailer?: Mailer; readonly origin: string },
+    context: ServerOrgsContext & { readonly mailer?: Mailer; readonly origin: string; /** Who the invites come from: the server's name */ readonly inviterName: string },
     orgs: readonly Org[],
     admins: readonly string[]
 ): Promise<void> {
@@ -463,7 +462,7 @@ export async function inviteServerAdmins(
             context.report('Invited an admin to a server org', { org: org.slug });
             if (context.mailer === undefined) continue;
             try {
-                await context.mailer.invite({ to: email, orgName: org.name, inviterName: MAGNETIC_NAME, role: 'an owner', link: `${context.origin}/invites/${invite.token}`, expiresAt: invite.expiresAt });
+                await context.mailer.invite({ to: email, orgName: org.name, inviterName: context.inviterName, role: 'an owner', link: `${context.origin}/invites/${invite.token}`, expiresAt: invite.expiresAt });
             } catch (error) {
                 context.report('Invite email failed', { org: org.slug, error: error instanceof Error ? error.message : String(error) });
             }
@@ -471,12 +470,12 @@ export async function inviteServerAdmins(
     }
 }
 
-async function ensure(context: ServerOrgsContext, want: ServerOrg): Promise<Org> {
+async function ensure(context: ServerOrgsContext, want: ServerOrg, name: string): Promise<Org> {
     const found = await context.orgs.bySlug(want.slug);
     if (found !== undefined) return found;
     let org: Org;
     try {
-        org = await context.orgs.create(undefined, { name: want.name, slug: want.slug });
+        org = await context.orgs.create(undefined, { name, slug: want.slug });
     } catch (error) {
         // another server made it between the look and the make
         if (error instanceof OrgError && error.status === 409) return (await context.orgs.bySlug(want.slug)) as Org;

@@ -43,6 +43,19 @@
             "<-y": "$.data.screens.view.y",
             "<-zoom": "$.data.screens.view.zoom",
             "<-inset": "$.data.screens.inset",
+            "<-hand": "$.data.screens.hand",
+            "on": {
+              "key.space": {
+                "command": "set",
+                "target": "$.data.screens.hand",
+                "value": true
+              },
+              "keyup.space": {
+                "command": "set",
+                "target": "$.data.screens.hand",
+                "value": false
+              }
+            },
             "@id": "canvas",
             "content": {
               "component": "board",

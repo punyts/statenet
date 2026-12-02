@@ -39,6 +39,10 @@ import { SCRIPT_TEXTS } from './text.js';
  * - **Zooming in** (Ctrl+Shift+=, the shell's `onZoomIn`) goes to the running app on the selected screen, or else the
  *   one with the most in view, which becomes the one worked on, in the same entry of the address.
  * - The live app moving to another screen itself (`navigated`) makes that screen the one worked on.
+ * - **Space held** on the canvas pans it: the canvas's own `key.space` and `keyup.space` bindings set its `hand`, and
+ *   every press then drags the canvas, the live app and the cards included. The script only lets presses through the
+ *   inspector's shield meanwhile (`data-hand` on the board's element), and lets the hand go when the window loses the
+ *   focus.
  * - **The address** (the shell's `address`): the screen worked on is `/screens/<name>` after the app's path, and the
  *   board's view `#x,y,zoom` while it is not the fit. A screen chosen, or the live app moving after the person pressed
  *   or typed, pushes an entry; the board following the view replaces it. Back and Forward choose the screen and set
@@ -455,6 +459,12 @@ function boardMounted(panel, element, doc) {
     });
     pageArrived();
 }
+// A Space released in another window is never heard: the hand goes when the window loses the focus
+addEventListener('blur', () => {
+    if (!holder || !holder.hasAttribute('data-hand')) return;
+    holder.removeAttribute('data-hand');
+    pageWrite({ hand: false });
+});
 function boardDisposed() {
     if (holder) holder.removeEventListener('stateui:raised', boardHeard);
     holder = null;
@@ -775,6 +785,8 @@ async function onBoard(name, payload) {
         case 'menu': { const screen = screenOf(payload); if (screen) openMenu(screen, pointer.x, pointer.y); return; }
         case 'deselect': deselect(); return;
         case 'canvas': deselect(); return;
+        // Space pressed and released on the canvas, whose own bindings set its hand: the inspector's shield lets presses through meanwhile
+        case 'hand': if (holder) holder.toggleAttribute('data-hand', payload === 'on'); return;
         case 'navigated': followed(screenOf(payload)); return;
         case 'add': {
             const added = freeName('home');

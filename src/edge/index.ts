@@ -40,6 +40,7 @@ export * from './requests/PendingRequests.js';
 export * from './screens/ScreensPage.js';
 export * from './server/backend.js';
 export * from './server/startEdge.js';
+export * from './settings/Settings.js';
 export * from './sharing/facts.js';
 export * from './side/SidePage.js';
 export * from './statenet/StatenetPage.js';

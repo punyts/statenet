@@ -1,6 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { appPage } from '../http/appPage.js';
-import { homeData, homeOfPage } from './HomeApp.js';
+import type { PersonDataset, UiInstanceRepository } from '../../stateui/index.js';
+import { homeData, homeOfPage, keepTab, keptTab } from './HomeApp.js';
+
+/** A person's instances in memory: only the person bindings' records */
+function memoryInstances(): UiInstanceRepository {
+    const data = new Map<string, PersonDataset>();
+    return {
+        get: async () => ({ value: {} }),
+        write: async () => ({}),
+        getData: async (appId, binding) => ({ value: data.get(`${appId} ${binding}`) }),
+        writeData: async (appId, binding, dataset) => void data.set(`${appId} ${binding}`, dataset),
+        reset: async () => undefined
+    };
+}
 
 describe('Your apps', () => {
     it("should write the person's lists keyed by id in their order, what waits for them, and their choices twice", () => {
@@ -41,5 +54,21 @@ describe('Your apps', () => {
         expect((data['$.data.home'] as { requestsLine: string; admin: boolean }).requestsLine).toBe('');
         expect((data['$.data.home'] as { admin: boolean }).admin).toBe(false);
         expect(read).toEqual({ apps: [{ id: 'app-one', name: 'Mine', note: '', own: true, answered: true }], orgs: [], invites: [] });
+    });
+
+    it('should open on the tab the person kept in their instance, and on the first tab before they kept one', async () => {
+        // Arrange
+        const instances = memoryInstances();
+        const appId = '00000000-0000-4000-8000-000000000001';
+        const before = await keptTab(instances, appId);
+
+        // Act
+        await keepTab(instances, appId, 'usage');
+        const data = homeData({ apps: [] }, { mode: 'system', language: 'en' }, await keptTab(instances, appId));
+
+        // Assert
+        expect(before).toBe('apps');
+        expect(data['$.data.home']).toMatchObject({ tab: 'usage', tabNow: 'usage' });
+        expect(await keptTab(instances, '00000000-0000-4000-8000-000000000002')).toBe('apps');
     });
 });

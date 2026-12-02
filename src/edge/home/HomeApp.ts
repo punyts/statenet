@@ -1,4 +1,5 @@
 import { fill, textsOf } from '../http/text.js';
+import type { UiInstanceRepository } from '../../stateui/index.js';
 import type { Preferences } from '../stores/preferences.js';
 
 /** The system seed's app of "Your apps" (stateui-mcp's `scripts/system/home.mjs`), served at `/` */
@@ -6,6 +7,35 @@ export const HOME_PAGE = 'magnetic-home';
 
 /** The models of Your apps' data: the inspector leaves them out of a person's copy */
 export const HOME_MODELS: readonly string[] = ['magnetic-home', 'magnetic-card'];
+
+/** The person binding of Your apps that holds the page's own fields, the tab shown among them */
+export const HOME_BINDING = 'home';
+
+/** The tab Your apps opens on when the person kept none */
+export const FIRST_TAB = 'apps';
+
+/** A tab's key as a page names it: a person's own copy of Your apps may have tabs of its own */
+const TAB_KEY = /^[A-Za-z][A-Za-z0-9-]{0,62}$/;
+
+/** Whether a value can be a tab's key */
+export function isTabKey(value: unknown): value is string {
+    return typeof value === 'string' && TAB_KEY.test(value);
+}
+
+/**
+ * The tab the person last showed on Your apps, kept in their instance of the page (`<person>/apps/<app>`, the records of
+ * its `home` binding: docs/design/statenet-seed.md, Decisions), or the first tab
+ */
+export async function keptTab(instances: UiInstanceRepository, appId: string): Promise<string> {
+    const tab = (await instances.getData(appId, HOME_BINDING)).value?.records['tab'];
+    return isTabKey(tab) ? tab : FIRST_TAB;
+}
+
+/** Keeps the tab shown in the person's instance of Your apps; the page runs unsynced, so nothing else writes there */
+export async function keepTab(instances: UiInstanceRepository, appId: string, tab: string): Promise<void> {
+    const kept = (await instances.getData(appId, HOME_BINDING)).value;
+    await instances.writeData(appId, HOME_BINDING, { model: HOME_MODELS[0] as string, records: { ...(kept?.records ?? {}), tab } });
+}
 
 /** One card of Your apps: an app, an org or an invite */
 export interface HomeCard {
@@ -56,9 +86,10 @@ function byId(cards: readonly HomeCard[]): Record<string, HomeCard> {
 
 /**
  * What the page writes into Your apps once it is ready, by state path (src/http/appPage.ts): the lists of cards and the
- * person's record, whose `modeNow` and `languageNow` let the page's logic tell a choice from the server's own write
+ * person's record, whose `modeNow`, `languageNow` and `tabNow` let the page's logic tell a choice from the server's own
+ * write; `tab` is the one the person last showed (`keptTab`)
  */
-export function homeData(data: HomeData, prefs: Preferences): Record<string, unknown> {
+export function homeData(data: HomeData, prefs: Preferences, tab: string = FIRST_TAB): Record<string, unknown> {
     const usage = data.usage ?? { line: '', today: '', usedCents: 0, totalCents: 1, tone: 'accent' };
     const requests = data.requests ?? 0;
     return {
@@ -66,6 +97,8 @@ export function homeData(data: HomeData, prefs: Preferences): Record<string, unk
         '$.data.orgs': byId(data.orgs ?? []),
         '$.data.invites': byId(data.invites ?? []),
         '$.data.home': {
+            tab,
+            tabNow: tab,
             requestsLine: requests === 0 ? '' : fill(textsOf(prefs.language)['home.requestsWaiting'], { count: String(requests) }),
             admin: data.admin === true,
             makeOrg: data.makeOrgs !== false,

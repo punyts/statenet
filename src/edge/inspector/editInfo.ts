@@ -877,10 +877,10 @@ export interface AppScope {
     readonly results: readonly { readonly name: string; readonly unit: string }[];
 }
 
-/** The text content properties of a component logic may write: `_` properties of type string */
+/** The text content properties of a component logic may write: `_` properties that take a string (a text of plural forms too) */
 function contentProperties(shapes: Shapes, component: unknown): { name: string; type: unknown }[] {
     return Object.entries(shapeProperties(shapes, component))
-        .filter(([name, property]) => name.startsWith('_') && isRecord(property) && property['type'] === 'string')
+        .filter(([name, property]) => name.startsWith('_') && isRecord(property) && (property['type'] === 'string' || (Array.isArray(property['type']) && property['type'].includes('string'))))
         .map(([name]) => ({ name, type: 'string' }));
 }
 

@@ -16,6 +16,8 @@ export interface InviteRouteContext {
     readonly redirect: (response: ServerResponse, location: string, cookie?: string) => void;
     /** Starts a session for the person and answers its cookie, replacing whoever was signed in in this browser */
     readonly startSession: (request: IncomingMessage, userId: string) => Promise<string>;
+    /** The server's name, which an invite the server sent comes from */
+    readonly serverName: () => string;
     /** Never given the address or the token */
     readonly report: (message: string, fields: Record<string, unknown>) => void;
 }
@@ -39,7 +41,7 @@ export function inviteRoutes(context: InviteRouteContext) {
         const signedInAs = invite !== undefined && who?.user.email?.toLowerCase() === invite.email;
         const show = async (status: number, error?: string): Promise<void> => {
             const name = signedInAs || invite === undefined ? undefined : (await accounts.byVerifiedEmail(invite.email))?.name;
-            context.sendPage(response, invitePage({ look, token, ...(invite !== undefined && { invite }), ...(signedInAs && { signedInAs }), ...(name !== undefined && { name }), ...(error !== undefined && { error }) }), status);
+            context.sendPage(response, invitePage({ look, token, from: invite?.invitedBy ?? context.serverName(), ...(invite !== undefined && { invite }), ...(signedInAs && { signedInAs }), ...(name !== undefined && { name }), ...(error !== undefined && { error }) }), status);
         };
         if (method === 'GET' || invite === undefined) {
             await show(invite === undefined ? 404 : 200);

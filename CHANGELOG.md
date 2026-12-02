@@ -1,6 +1,40 @@
 # Changelog
 
 ## Unreleased
+- **Magnetic's settings are data.** The service's name, the beta's places, the amounts of agent use to buy, the names
+  the server orgs are made with and the operator and privacy contact are the system owner's dataset `settings`
+  (record `site`), read through the new `Settings` (`src/edge/settings/Settings.ts`): the system seed's record until
+  the seed owners are installed, then the dataset's, read again after half a minute. `RunningEdge.settings` exposes it.
+  Admins edit it on Admin, Settings (`/admin/settings`, `POST /admin/settings`, refused with the problem of each
+  field). The texts' `{brand}` (`signin.title`, `home.pageTitle`, `feedback.note`, `editor.fallback`), the editor's
+  title, the privacy page and a server invite's sender take the name. Breaking: the options `privacy`,
+  `payments.topUps` and `agent.budgets.allowanceUsers` and the constants `MAGNETIC_NAME`, `BETA_ORG_NAME` and
+  `DEFAULT_TOP_UPS` are gone; `ServerOrg` has a `kind` instead of a `name` and `ensureServerOrgs` takes the names;
+  `inviteServerAdmins` takes `inviterName`; `Invitation.invitedBy` and `PendingInvite.invitedBy` are absent for the
+  server; `privacyPage`, `textBlock` and `shellPage` take the name; the admin routes' `allowance` and the billing
+  routes' `topUps` are functions. Tests: `src/edge/settings/Settings.test.ts`, stateui-pg `server/admin.test.ts`.
+- **A seed keeps a dataset it lists.** A seed folder's `kept.json` lists datasets (`data/<name>`) the seed only fills:
+  `installSeed` with `update` writes a kept dataset while it holds no records and leaves it once it does, so what an
+  owner wrote there stays across new seeds. `readSeed` marks them (`SeedNamespace.kept`), `writeSeed` writes the
+  file and refuses a kept part that is not a dataset, `exportSeed` keeps the folder's list (`ExportSeedOptions.kept`).
+  The system seed keeps `data/settings`. Test: `src/seed.test.ts`.
+- **Your apps opens on the tab the person showed last.** `POST /home/tab { tab }` keeps it in the person's instance of
+  Your apps (`keepTab`, binding `home`), and `/` opens on it (`keptTab`; `homeData` takes the tab and writes `tab`
+  and `tabNow`). A tab that is not a key is refused. The tab is kept under the seed's Your apps id, so it stays when
+  the person copies the page. Tests: `src/edge/home/HomeApp.test.ts`, stateui-pg `server/sitePages.test.ts`, e2e `home.spec.ts` ("keeps
+  the tab last shown").
+- **Space-held panning moved from the shell script to the screens board's bindings.** The shell's `spaceHeld` is gone:
+  the screens board binds `key.space` and `keyup.space` to the canvas's `hand` (stateui-mcp's seed), `screens.ts`
+  sets `data-hand` while it is on, `LAYERS_CSS` lets presses through the shield then, and a blur releases it. Test:
+  stateui-mcp `test/systemSeed.test.ts`.
+- **Fix: `hearingIds` cuts an id at its first dot.** An event holding a dot (`canvas.key.space`) left part of itself in
+  the id (`canvas.key`), which a copy of the page was then asked to keep. Test: stateui-mcp `test/systemSeed.test.ts`.
+- **The guide's `shortcuts` and `texts` topics cover key release and plural forms** (`keyup.<chord>` bindings, a
+  text's `{ one, other }` forms), within the guide's size caps. Test: stateui-mcp
+  `src/infrastructure/mcp/instructions.test.ts`.
+- **Fix: the inspector shows a plural text read only.** A text of plural forms keeps its Text field read only, with a
+  note (`inspect.pluralForms`, in en, de, fr and es) that its forms are edited in Locale. Test:
+  `src/edge/http/pluralField.test.ts`.
 - **Your apps is each person's own page again.** `/` serves Magnetic's Your apps until the person edits theirs, then
   their copy (`PersonPages`, as the editor; `?page=default` serves the seed's). `POST /home` makes the copy and answers
   its id, `POST /home/reset` puts it back to Magnetic's. `PersonPages` gains `has` and `document` (moved from

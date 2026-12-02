@@ -7,6 +7,7 @@ import { ADMIN_PAGE, adminData } from '../admin/AdminApp.js';
 import type { AdminSection, AllowanceInfo, BetaInfo } from '../admin/AdminApp.js';
 import { usd } from '../http/billingPage.js';
 import type { SeedPages } from '../pages/SeedPages.js';
+import { type Settings, SettingsError, type SettingsRecord } from '../settings/Settings.js';
 
 /** The most an admin may give at once, in dollars: a typo of a few zeros stays small */
 export const MAX_GIFT = 500;
@@ -16,7 +17,10 @@ export interface AdminRouteContext {
     readonly admins: AdminListStore;
     /** The pages of the system seed, which admins edit in drafts and publish over the seed */
     readonly seeded: SeedPages;
-    readonly allowance: AllowanceInfo;
+    /** Who gets free agent use now: the places are a setting */
+    readonly allowance: () => AllowanceInfo;
+    /** Magnetic's settings, which the Settings tab edits */
+    readonly settings: Settings;
     /** The beta, when the server runs one (`--beta-org`) */
     readonly beta?: BetaStore;
     /** The origin people reach the server at, for the beta link */
@@ -36,7 +40,8 @@ const SECTIONS: ReadonlyMap<string, AdminSection> = new Map([
     ['/admin', 'overview'],
     ['/admin/feedback', 'feedback'],
     ['/admin/people', 'people'],
-    ['/admin/pages', 'pages']
+    ['/admin/pages', 'pages'],
+    ['/admin/settings', 'settings']
 ]);
 
 const filterOf = (query: URLSearchParams): FeedbackFilter => {
@@ -50,11 +55,12 @@ const backTo = (value: string | null): string => (value !== null && /^\/admin\/f
 
 /**
  * The operator's admin pages (docs/design/magnetic-admin.md): `/admin` (the numbers), `/admin/feedback` (what people
- * sent from the editor, with Done and Reopen), `/admin/people` (everyone in sign-in order, with Give) and `/admin/pages`
- * (Magnetic's own pages, with Edit, Publish and Reset), as one app of the system seed (`magnetic-admin`) over four
- * tabs, each path opening its tab. The app's request effects get JSON (`{ next }`, `{ message }`); a form post gets a
- * redirect or the page with the error. Only people whose verified email is in `EDGE_ADMIN_EMAILS` reach them; to
- * anyone else there are no such pages. Answers true when it handled the request
+ * sent from the editor, with Done and Reopen), `/admin/people` (everyone in sign-in order, with Give), `/admin/pages`
+ * (Magnetic's own pages, with Edit, Publish and Reset) and `/admin/settings` (Magnetic's settings, the system owner's
+ * dataset `settings`, with Save), as one app of the system seed (`magnetic-admin`) over five tabs, each path opening
+ * its tab. The app's request effects get JSON (`{ next }`, `{ message }`); a form post gets a redirect or the page
+ * with the error. Only people whose verified email is in `EDGE_ADMIN_EMAILS` reach them; to anyone else there are no
+ * such pages. Answers true when it handled the request
  */
 export function adminRoutes(context: AdminRouteContext) {
     const { admin, admins, beta, seeded } = context;
@@ -66,7 +72,7 @@ export function adminRoutes(context: AdminRouteContext) {
     }
 
     /** The admin app on `section`, with every tab's data and what was just done or refused */
-    async function send(request: IncomingMessage, response: ServerResponse, section: AdminSection, filter: FeedbackFilter, said: { readonly notice?: string; readonly error?: string } = {}, status = 200): Promise<void> {
+    async function send(request: IncomingMessage, response: ServerResponse, section: AdminSection, filter: FeedbackFilter, said: { readonly notice?: string; readonly error?: string } = {}, status = 200, settings: SettingsRecord = context.settings.record): Promise<void> {
         const statuses = await seeded.status();
         const publishers = new Map<string, string>();
         for (const page of statuses) if (page.published !== undefined) publishers.set(page.published.by, (await admin.personName(page.published.by)) ?? 'an admin');
@@ -74,22 +80,23 @@ export function adminRoutes(context: AdminRouteContext) {
         const data = adminData({
             section,
             overview: await admin.overview(),
-            allowance: context.allowance,
+            allowance: context.allowance(),
             ...(betaNow !== undefined && { beta: betaNow }),
             feedback: await admin.feedback(filter),
             filter,
             people: await admin.people(beta?.slug),
             pages: statuses,
             publishers,
+            settings,
             ...said
         });
         await context.sendSeedPage(request, response, ADMIN_PAGE, 'Magnetic admin', data, status);
     }
 
     /** A refusal: `{ message }` to a request effect, the page with the error to a form */
-    async function refuse(request: IncomingMessage, response: ServerResponse, section: AdminSection, message: string): Promise<void> {
+    async function refuse(request: IncomingMessage, response: ServerResponse, section: AdminSection, message: string, settings?: SettingsRecord): Promise<void> {
         if (context.wantsJson(request)) context.sendJson(response, 400, { message });
-        else await send(request, response, section, { status: 'open' }, { error: message }, 400);
+        else await send(request, response, section, { status: 'open' }, { error: message }, 400, settings);
     }
 
     /** What was just done, from the query of the address a request effect answered with */
@@ -98,6 +105,7 @@ export function adminRoutes(context: AdminRouteContext) {
         if (section === 'feedback' && done !== null) return done === 'open' ? 'Opened again.' : 'Marked done.';
         if (section === 'pages' && done === 'published') return 'Published: every visitor gets it now.';
         if (section === 'pages' && done === 'reset') return "Back to Magnetic's own.";
+        if (section === 'settings' && done === 'saved') return 'Saved: every page uses them now.';
         const gave = query.get('gave');
         if (section !== 'people' || gave === null) return undefined;
         const name = await admin.personName(gave);
@@ -145,6 +153,30 @@ export function adminRoutes(context: AdminRouteContext) {
             await admin.give({ userId, dollars, note, by: who.user.id });
             context.report('Agent use given', { user: userId, dollars, by: who.user.id });
             context.redirect(response, `/admin/people?gave=${userId}&dollars=${dollars}`);
+            return true;
+        }
+        if (method === 'POST' && path === '/admin/settings') {
+            const form = await context.readForm(request);
+            const text = (name: string): string => (form.get(name) ?? '').trim();
+            const places = text('sitePlaces');
+            const record: SettingsRecord = {
+                name: text('siteName'),
+                places: /^\d{1,9}$/.test(places) ? Number(places) : -1,
+                topUps: text('siteTopUps'),
+                betaOrgName: text('siteBetaOrg'),
+                companyOrgName: text('siteCompanyOrg'),
+                operator: text('siteOperator'),
+                contactEmail: text('siteContact')
+            };
+            try {
+                await context.settings.save(record);
+            } catch (error) {
+                if (!(error instanceof SettingsError)) throw error;
+                await refuse(request, response, 'settings', `Not saved: ${Object.values(error.problems).join(' ')}`, record);
+                return true;
+            }
+            context.report('Settings saved', { by: who.user.id });
+            context.redirect(response, '/admin/settings?done=saved');
             return true;
         }
         const page = /^\/admin\/pages\/([a-z0-9-]{1,63})\/(edit|publish|reset)$/.exec(path);

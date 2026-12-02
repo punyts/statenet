@@ -23,7 +23,9 @@ export const SCREENS_HEARING: Hearing = {
     'add.press': { name: 'add' },
     'canvas.change': { name: 'view' },
     'canvas.press': { name: 'canvas' },
-    'board.move': { name: 'move' }
+    'board.move': { name: 'move' },
+    'canvas.key.space': { name: 'hand', send: 'on' },
+    'canvas.keyup.space': { name: 'hand', send: 'off' }
 };
 
 /** The screens board's contract with `screens.ts` */

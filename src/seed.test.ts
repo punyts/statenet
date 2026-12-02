@@ -178,6 +178,49 @@ describe('installSeed', () => {
         expect(await node.storage.load('3/component/shop')).toBeUndefined();
     });
 
+    it("should fill a seed owner's kept dataset only while it is empty, and keep what the owner wrote there across updates", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const settings = { path: 'data/settings', kept: true as const, state: { '@part': { id: 's1', kind: 'data', createdAt: '2026-11-29T00:00:00.000Z' }, model: 'settings', data: { records: { site: { name: 'Magnetic' } } } } };
+        const options = { update: true };
+        await installSeed([settings, SEED[2] as Seed[number]], node.target('1'), options);
+        await stored(node.storage, '1/data/settings');
+        const written = { '@part': settings.state['@part'], model: 'settings', data: { records: { site: { name: 'Ours' } } } };
+        await node.local.node.write('1/data/settings', { id: 'w1', path: '$', op: 'replace', value: written, base: 1 }, undefined, { subject: '1' });
+        await (await node.local.node.authorityOf('1/data/settings'))?.whenDurable();
+        const changed = { ...settings, state: { ...settings.state, data: { records: { site: { name: 'Magnetic 2' } } } } };
+        const theme = { path: 'theme/tide', state: { ...(SEED[2] as Seed[number]).state, color: { accent: { base: '#000000' } } } };
+
+        // Act
+        const updated = await installSeed([changed, theme], node.target('1'), options);
+        await expect.poll(async () => (await node.storage.load('1/theme/tide'))?.revision, { timeout: 5000 }).toBe(2);
+        await node.local.node.write('1/data/settings', { id: 'w2', path: '$', op: 'replace', value: { ...written, data: { records: {} } }, base: 2 }, undefined, { subject: '1' });
+        await (await node.local.node.authorityOf('1/data/settings'))?.whenDurable();
+        const refilled = await installSeed([changed, theme], node.target('1'), options);
+
+        // Assert
+        expect(updated).toEqual({ result: 'updated', namespaces: 1 });
+        expect(refilled).toEqual({ result: 'updated', namespaces: 1 });
+        await expect.poll(async () => (await node.storage.load('1/data/settings'))?.state['data'], { timeout: 5000 }).toEqual({ records: { site: { name: 'Magnetic 2' } } });
+    });
+
+    it('should read and write the kept datasets of a seed folder, and refuse a kept part that is not a dataset', async () => {
+        // Arrange
+        const dir = await folder();
+        const seed: Seed = [{ ...(SEED[1] as Seed[number]), kept: true }, SEED[2] as Seed[number]];
+
+        // Act
+        await writeSeed(dir, seed);
+        const read = await readSeed(dir);
+        const keptFile = await readFile(join(dir, 'kept.json'), 'utf8');
+        const refused = writeSeed(await folder(), [{ ...(SEED[2] as Seed[number]), kept: true }]);
+
+        // Assert
+        expect(read).toEqual(seed);
+        expect(JSON.parse(keptFile)).toEqual(['data/products']);
+        await expect(refused).rejects.toThrow(/only a dataset/);
+    });
+
     it("should leave a seed alone when one of its namespaces was written before, though emptied since", async () => {
         // Arrange
         const node = await nodeOver();

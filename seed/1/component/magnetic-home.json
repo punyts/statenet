@@ -2049,6 +2049,29 @@
           }
         ]
       },
+      "tab": {
+        "when": {
+          "path": "$.data.home.tab",
+          "if": "!empty($.data.home.tabNow) && $trigger != $.data.home.tabNow"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.tabNow",
+            "value": "{{ $trigger }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.tabKept",
+            "value": {
+              "request": {
+                "tab": "{{ $trigger }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
       "chosen": {
         "when": {
           "path": "$.data.home.prefs.value",
@@ -2563,6 +2586,14 @@
         "status": "$.data.home.prefs.status",
         "value": "$.data.home.prefs.value",
         "error": "$.data.home.prefs.error"
+      },
+      "tabKept": {
+        "request": "$.data.home.tabKept.request",
+        "method": "POST",
+        "route": "/home/tab",
+        "status": "$.data.home.tabKept.status",
+        "value": "$.data.home.tabKept.value",
+        "error": "$.data.home.tabKept.error"
       },
       "editor": {
         "request": "$.data.home.editor.request",

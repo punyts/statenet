@@ -17,8 +17,8 @@ export interface BillingRouteContext {
     readonly credits: CreditStore;
     /** Absent: this server takes no payments, and the page only shows the balance */
     readonly stripe?: Stripe;
-    /** The amounts offered, in dollars */
-    readonly topUps: readonly number[];
+    /** The amounts offered, in dollars: a setting, read at each request */
+    readonly topUps: () => readonly number[];
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly readForm: (request: IncomingMessage) => Promise<URLSearchParams>;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
@@ -50,7 +50,7 @@ async function readText(request: IncomingMessage, limit: number): Promise<string
  */
 export function billingRoutes(context: BillingRouteContext) {
     const { budgets, credits, stripe } = context;
-    const topUps = stripe === undefined ? [] : context.topUps;
+    const topUps = (): readonly number[] => (stripe === undefined ? [] : context.topUps());
 
     async function show(request: IncomingMessage, response: ServerResponse, user: User, extra: Pick<BillingView, 'notice' | 'error' | 'pending'> = {}, status = 200): Promise<void> {
         const spent = await budgets.spent(user.id);
@@ -59,7 +59,7 @@ export function billingRoutes(context: BillingRouteContext) {
         const first = budgets.limits.allowanceUsers;
         context.sendPage(
             response,
-            billingPage({ look: await context.lookOf(request, user.id), ...(allowance !== undefined && { allowance }), ...(allowance === 0 && full !== undefined && { firstOnly: { allowance: full, people: first, full: await budgets.allowanceFull() } }), bought: spent.bought, spent: spent.total, credits: await credits.of(user.id), topUps, ...extra }),
+            billingPage({ look: await context.lookOf(request, user.id), ...(allowance !== undefined && { allowance }), ...(allowance === 0 && full !== undefined && { firstOnly: { allowance: full, people: first, full: await budgets.allowanceFull() } }), bought: spent.bought, spent: spent.total, credits: await credits.of(user.id), topUps: topUps(), ...extra }),
             status,
             stripe === undefined ? [] : [stripe.checkoutOrigin]
         );
@@ -117,7 +117,7 @@ export function billingRoutes(context: BillingRouteContext) {
         }
         if (method === 'POST') {
             const amount = Number((await context.readForm(request)).get('amount') ?? '');
-            if (stripe === undefined || !topUps.includes(amount)) {
+            if (stripe === undefined || !topUps().includes(amount)) {
                 await show(request, response, who.user, { error: { key: 'billing.badAmount' } }, 400);
                 return true;
             }

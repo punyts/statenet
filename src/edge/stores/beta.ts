@@ -14,13 +14,12 @@ export interface BetaStatus {
 /** What opening the link did: `invited` takes no place, since an invite to the org waits for the person's verified email */
 export type BetaJoin = 'joined' | 'member' | 'invited' | 'full' | 'closed';
 
-export const BETA_ORG_NAME = 'Magnetic beta';
 
 /** The beta: one org, joined through one link, whose first members get the free agent use */
 export interface BetaStore {
     /** The beta org's slug */
     readonly slug: string;
-    /** How many places; undefined for no limit */
+    /** How many places now (a setting); undefined for no limit */
     readonly places: number | undefined;
     /** The code in the beta link */
     readonly code: string;

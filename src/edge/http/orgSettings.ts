@@ -347,6 +347,8 @@ export interface InvitePageView {
     readonly token: string;
     /** Absent when the invite does not work any more */
     readonly invite?: Invitation;
+    /** Who sent it: the person, or the server's name */
+    readonly from: string;
     /** Signed in already with the invited address: Join alone, no name to give */
     readonly signedInAs?: boolean;
     /** The name the field starts with: the account's, when the address has one */
@@ -367,7 +369,7 @@ export function invitePage(view: InvitePageView): string {
         invite === undefined
             ? `${top(t, title, [['/', t['orgs.back']]])}${messages(view)}`
             : `${top(t, title, [])}<p>${e(fill(t['orgs.inviteText'], { org: invite.org.name, role: t[`orgs.role.${invite.role}`], email: invite.email }))}</p>
-<p class="muted">${e(fill(t['orgs.inviteFrom'], { name: invite.invitedBy }))}</p>${messages(view)}
+<p class="muted">${e(fill(t['orgs.inviteFrom'], { name: view.from }))}</p>${messages(view)}
 <form method="post" action="/invites/${e(view.token)}">${name}<p class="muted">${e(view.signedInAs === true ? t['orgs.inviteSignedIn'] : t['orgs.inviteConfirms'])}</p><button class="primary">${e(t['orgs.accept'])}</button></form>`;
     return page(view.look, `${title} · Magnetic`, body);
 }

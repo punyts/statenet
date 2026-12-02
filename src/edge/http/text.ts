@@ -6,7 +6,7 @@ import type { Language } from '../stores/preferences.js';
  */
 const EN = {
     // Sign-in and share-link pages
-    'signin.title': 'Sign in to Magnetic',
+    'signin.title': 'Sign in to {brand}',
     'signin.as': 'Sign in as {name}',
     'link.yourApps': 'Your apps',
     'link.remix': 'Remix',
@@ -32,7 +32,7 @@ const EN = {
     'signin.emailInvalid': 'That is not an email address.',
 
     // Your apps
-    'home.pageTitle': 'Your apps · Magnetic',
+    'home.pageTitle': 'Your apps · {brand}',
     'home.device': 'Sign in on another device',
     'device.text': 'Open this link on the other device within {minutes} minutes. It signs you in there once, so keep it to yourself: {link}',
     'home.changed': 'Changed {date}',
@@ -594,6 +594,7 @@ const EN = {
     'inspect.syncWaiting': 'Changes waiting to be sent',
     'inspect.allRecords': 'All records',
     'inspect.notTranslated': 'A linked text is not translated',
+    'inspect.pluralForms': 'Plural forms: edit them in Locale',
     'inspect.translations': 'Translations',
     'inspect.translationOf': '{label} in {language}',
     'inspect.translationNotSaved': 'The translation was not saved: the server could not be reached.',
@@ -811,7 +812,7 @@ const EN = {
     'feedback.kind.feature': "A feature request",
     'feedback.text': "Tell us",
     'feedback.placeholder': "What you did, what you expected, and what happened instead",
-    'feedback.note': "It goes to the people who run Magnetic, with the app's name, the frame size and your browser.",
+    'feedback.note': "It goes to the people who run {brand}, with the app's name, the frame size and your browser.",
     'feedback.send': "Send feedback",
     'feedback.empty': "Write something first.",
     'feedback.sending': "Sending…",
@@ -834,7 +835,7 @@ const EN = {
     'editor.title': "Editor",
     'editor.you': "You",
     'editor.agent': "Agent",
-    'editor.fallback': "Your editor could not load, so this is Magnetic's own. Fix yours, or reset it from Your apps.",
+    'editor.fallback': "Your editor could not load, so this is {brand}'s own. Fix yours, or reset it from Your apps.",
     'editor.zoomFit': "Fit",
     'editor.close': 'Close',
 } as const;
@@ -843,7 +844,7 @@ export type TextKey = keyof typeof EN;
 export type Texts = Record<TextKey, string>;
 
 const DE: Texts = {
-    'signin.title': 'Bei Magnetic anmelden',
+    'signin.title': 'Bei {brand} anmelden',
     'signin.as': 'Als {name} anmelden',
     'link.yourApps': 'Deine Apps',
     'link.remix': 'Remixen',
@@ -867,7 +868,7 @@ const DE: Texts = {
     'signin.networkText': 'Um dich hier anzumelden, öffne „Deine Apps“ auf einem Gerät, auf dem du angemeldet bist, und wähle „Auf einem anderen Gerät anmelden“.',
     'signin.emailSent': 'Wenn ein Konto {email} verwendet, haben wir ihm einen Anmeldelink geschickt. Er funktioniert einmal, {minutes} Minuten lang.',
     'signin.emailInvalid': 'Das ist keine E-Mail-Adresse.',
-    'home.pageTitle': 'Deine Apps · Magnetic',
+    'home.pageTitle': 'Deine Apps · {brand}',
     'home.device': 'Auf einem anderen Gerät anmelden',
     'device.text': 'Öffne diesen Link innerhalb von {minutes} Minuten auf dem anderen Gerät. Er meldet dich dort einmal an, gib ihn also nicht weiter: {link}',
     'home.changed': 'Geändert am {date}',
@@ -1421,6 +1422,7 @@ const DE: Texts = {
     'inspect.syncWaiting': 'Änderungen, die auf das Senden warten',
     'inspect.allRecords': 'Alle Datensätze',
     'inspect.notTranslated': 'Ein verknüpfter Text wird nicht übersetzt',
+    'inspect.pluralForms': 'Pluralformen: in Sprachen bearbeiten',
     'inspect.translations': 'Übersetzungen',
     'inspect.translationOf': '{label} auf {language}',
     'inspect.translationNotSaved': 'Die Übersetzung wurde nicht gespeichert: Der Server war nicht erreichbar.',
@@ -1636,7 +1638,7 @@ const DE: Texts = {
     'feedback.kind.feature': "Ein Funktionswunsch",
     'feedback.text': "Erzähl uns davon",
     'feedback.placeholder': "Was du getan hast, was du erwartet hast und was stattdessen passiert ist",
-    'feedback.note': "Es geht an die Betreiber von Magnetic, mit dem Namen der App, der Rahmengröße und deinem Browser.",
+    'feedback.note': "Es geht an die Betreiber von {brand}, mit dem Namen der App, der Rahmengröße und deinem Browser.",
     'feedback.send': "Feedback senden",
     'feedback.empty': "Schreib zuerst etwas.",
     'feedback.sending': "Wird gesendet …",
@@ -1659,13 +1661,13 @@ const DE: Texts = {
     'editor.title': "Editor",
     'editor.you': "Du",
     'editor.agent': "Agent",
-    'editor.fallback': "Dein Editor konnte nicht geladen werden, darum ist das der von Magnetic. Repariere deinen oder setz ihn unter Deine Apps zurück.",
+    'editor.fallback': "Dein Editor konnte nicht geladen werden, darum ist das der von {brand}. Repariere deinen oder setz ihn unter Deine Apps zurück.",
     'editor.zoomFit': "Einpassen",
     'editor.close': 'Schließen',
 };
 
 const FR: Texts = {
-    'signin.title': 'Se connecter à Magnetic',
+    'signin.title': 'Se connecter à {brand}',
     'signin.as': 'Se connecter en tant que {name}',
     'link.yourApps': 'Vos applications',
     'link.remix': 'Remixer',
@@ -1689,7 +1691,7 @@ const FR: Texts = {
     'signin.networkText': 'Pour vous connecter ici, ouvrez Vos applications sur un appareil où vous êtes connecté et choisissez Se connecter sur un autre appareil.',
     'signin.emailSent': 'Si un compte utilise {email}, nous lui avons envoyé un lien de connexion. Il fonctionne une fois, pendant {minutes} minutes.',
     'signin.emailInvalid': 'Ce n’est pas une adresse e-mail.',
-    'home.pageTitle': 'Vos applications · Magnetic',
+    'home.pageTitle': 'Vos applications · {brand}',
     'home.device': 'Se connecter sur un autre appareil',
     'device.text': 'Ouvrez ce lien sur l’autre appareil dans les {minutes} minutes. Il vous y connecte une seule fois ; ne le partagez pas : {link}',
     'home.changed': 'Modifiée le {date}',
@@ -2243,6 +2245,7 @@ const FR: Texts = {
     'inspect.syncWaiting': 'Modifications en attente d’envoi',
     'inspect.allRecords': 'Tous les enregistrements',
     'inspect.notTranslated': 'Un texte lié n’est pas traduit',
+    'inspect.pluralForms': 'Formes plurielles : à modifier dans Langues',
     'inspect.translations': 'Traductions',
     'inspect.translationOf': '{label} en {language}',
     'inspect.translationNotSaved': 'La traduction n’a pas été enregistrée : le serveur était injoignable.',
@@ -2458,7 +2461,7 @@ const FR: Texts = {
     'feedback.kind.feature': "Une demande de fonctionnalité",
     'feedback.text': "Dites-nous",
     'feedback.placeholder': "Ce que vous avez fait, ce que vous attendiez et ce qui s’est passé à la place",
-    'feedback.note': "Il est envoyé aux personnes qui gèrent Magnetic, avec le nom de l’application, la taille du cadre et votre navigateur.",
+    'feedback.note': "Il est envoyé aux personnes qui gèrent {brand}, avec le nom de l’application, la taille du cadre et votre navigateur.",
     'feedback.send': "Envoyer l’avis",
     'feedback.empty': "Écrivez d’abord quelque chose.",
     'feedback.sending': "Envoi…",
@@ -2481,13 +2484,13 @@ const FR: Texts = {
     'editor.title': "Éditeur",
     'editor.you': "Vous",
     'editor.agent': "Agent",
-    'editor.fallback': "Votre éditeur n’a pas pu se charger, voici donc celui de Magnetic. Réparez le vôtre ou réinitialisez-le depuis Vos applications.",
+    'editor.fallback': "Votre éditeur n’a pas pu se charger, voici donc celui de {brand}. Réparez le vôtre ou réinitialisez-le depuis Vos applications.",
     'editor.zoomFit': "Ajuster",
     'editor.close': 'Fermer',
 };
 
 const ES: Texts = {
-    'signin.title': 'Iniciar sesión en Magnetic',
+    'signin.title': 'Iniciar sesión en {brand}',
     'signin.as': 'Iniciar sesión como {name}',
     'link.yourApps': 'Tus aplicaciones',
     'link.remix': 'Remezclar',
@@ -2511,7 +2514,7 @@ const ES: Texts = {
     'signin.networkText': 'Para iniciar sesión aquí, abre Tus aplicaciones en un dispositivo donde tengas la sesión iniciada y elige Iniciar sesión en otro dispositivo.',
     'signin.emailSent': 'Si una cuenta usa {email}, le enviamos un enlace para iniciar sesión. Funciona una vez, durante {minutes} minutos.',
     'signin.emailInvalid': 'Eso no es una dirección de correo.',
-    'home.pageTitle': 'Tus aplicaciones · Magnetic',
+    'home.pageTitle': 'Tus aplicaciones · {brand}',
     'home.device': 'Iniciar sesión en otro dispositivo',
     'device.text': 'Abre este enlace en el otro dispositivo en los próximos {minutes} minutos. Inicia tu sesión allí una sola vez, así que no lo compartas: {link}',
     'home.changed': 'Modificada el {date}',
@@ -3065,6 +3068,7 @@ const ES: Texts = {
     'inspect.syncWaiting': 'Cambios pendientes de enviar',
     'inspect.allRecords': 'Todos los registros',
     'inspect.notTranslated': 'Un texto vinculado no se traduce',
+    'inspect.pluralForms': 'Formas de plural: edítalas en Idiomas',
     'inspect.translations': 'Traducciones',
     'inspect.translationOf': '{label} en {language}',
     'inspect.translationNotSaved': 'La traducción no se guardó: no se pudo contactar con el servidor.',
@@ -3280,7 +3284,7 @@ const ES: Texts = {
     'feedback.kind.feature': "Una petición de función",
     'feedback.text': "Cuéntanos",
     'feedback.placeholder': "Qué hiciste, qué esperabas y qué pasó en su lugar",
-    'feedback.note': "Llega a quienes gestionan Magnetic, con el nombre de la aplicación, el tamaño del marco y tu navegador.",
+    'feedback.note': "Llega a quienes gestionan {brand}, con el nombre de la aplicación, el tamaño del marco y tu navegador.",
     'feedback.send': "Enviar comentarios",
     'feedback.empty': "Escribe algo primero.",
     'feedback.sending': "Enviando…",
@@ -3303,7 +3307,7 @@ const ES: Texts = {
     'editor.title': "Editor",
     'editor.you': "Tú",
     'editor.agent': "Agente",
-    'editor.fallback': "Tu editor no se pudo cargar, así que este es el de Magnetic. Arregla el tuyo o restablécelo desde Tus aplicaciones.",
+    'editor.fallback': "Tu editor no se pudo cargar, así que este es el de {brand}. Arregla el tuyo o restablécelo desde Tus aplicaciones.",
     'editor.zoomFit': "Ajustar",
     'editor.close': 'Cerrar',
 };
@@ -3322,10 +3326,11 @@ export function fill(text: string, values: Record<string, string | number> = {})
 
 /**
  * The texts a page's scripts read, as a JSON script block (`#magnetic-text`), never run. `<` is escaped so no text can
- * close the block
+ * close the block. `{brand}` is the service's name (a setting), filled here
  */
-export function textBlock(language: Language): string {
-    return `<script type="application/json" id="magnetic-text">${JSON.stringify(ALL[language]).replace(/</g, '\\u003c')}</script>`;
+export function textBlock(language: Language, brand: string): string {
+    const texts = Object.fromEntries(Object.entries(ALL[language]).map(([key, text]) => [key, text.replaceAll('{brand}', brand)]));
+    return `<script type="application/json" id="magnetic-text">${JSON.stringify(texts).replace(/</g, '\\u003c')}</script>`;
 }
 
 /** What a page's script starts with to read the texts: `T` holds them, `fill` fills their marks */

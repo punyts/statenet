@@ -25,9 +25,9 @@ export interface Heard {
 /** A page's table: `<id>.<event>` to what the script hears */
 export type Hearing = Readonly<Record<string, Heard>>;
 
-/** The ids a page's table hears, each once: the ids a copy of the page must keep */
+/** The ids a page's table hears, each once: the ids a copy of the page must keep. An id holds no dot; an event may (`key.space`) */
 export function hearingIds(hearing: Hearing): string[] {
-    return [...new Set(Object.keys(hearing).map((key) => key.slice(0, key.lastIndexOf('.'))))];
+    return [...new Set(Object.keys(hearing).map((key) => key.slice(0, key.indexOf('.'))))];
 }
 
 /**

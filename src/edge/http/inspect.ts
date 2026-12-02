@@ -9,6 +9,7 @@ import { SAVE_RECORD_JS } from './saveRecord.js';
 import { COMPUTED_VALUE_JS } from './computedValue.js';
 import { HISTORY_JS } from './history.js';
 import { TYPED_FIELDS_JS } from './typedFields.js';
+import { PLURAL_FIELD_JS } from './pluralField.js';
 import { LOGIC_FUNCTION_NAMES } from '@punyts/stateui-app/core';
 import { localeRefusal } from '../locale/localeFields.js';
 
@@ -93,7 +94,7 @@ import { localeRefusal } from '../locale/localeFields.js';
  * - State: `$.data` as a tree, what shows, reads and writes each path (a part whose component writes a property linked
  *   to it, such as a field's value, and the logic units), and the changes as they happen.
  */
-export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}${LIBRARY_RANK_JS}${PRESS_ACTIONS_JS}${LINK_CHOICES_JS}${DATA_CHOICES_JS}${SAVE_RECORD_JS}${COMPUTED_VALUE_JS}${HISTORY_JS}${TYPED_FIELDS_JS}${CRUMBS_JS}${localeRefusal.toString()}
+export const INSPECT_JS = String.raw`${SCRIPT_TEXTS}${LIBRARY_RANK_JS}${PRESS_ACTIONS_JS}${LINK_CHOICES_JS}${DATA_CHOICES_JS}${SAVE_RECORD_JS}${COMPUTED_VALUE_JS}${HISTORY_JS}${TYPED_FIELDS_JS}${PLURAL_FIELD_JS}${CRUMBS_JS}${localeRefusal.toString()}
 const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const shell = window.magneticShell;
@@ -2292,6 +2293,8 @@ function fieldsOf(info) {
         else if (shape.type === 'boolean') children[key] = withLink({ component: 'switchField', size: 'sm', _label: label, checked: value === true, ...on }, index, label);
         else if (Array.isArray(shape.values) && shape.values.every((option) => typeof option === 'string' && option !== '')) children[key] = withLink({ component: 'selectField', size: 'sm', _label: label, options: Object.fromEntries(shape.values.map((option) => [option, { _label: option }])), value: typeof value === 'string' ? value : '', ...on }, index, label);
         else if (shape.type === 'number' || shape.type === 'integer') children[key] = withLink({ component: 'numberField', size: 'sm', _label: label, value: typeof value === 'number' ? value : '', ...on }, index, label);
+        // A text of plural forms has no editor here: its forms show read only, edited in the Locale view
+        else if (pluralFormsShown(value) !== undefined) children[key] = { component: 'panel', padding: 'none', layout: { type: 'column', gap: 'xs' }, children: { field: { component: 'textField', size: 'sm', _label: label, value: pluralFormsShown(value), disabled: true }, note: { component: 'text', muted: true, _text: T['inspect.pluralForms'] } } };
         else if (translatable(info, name) && translating.languages.length > 0) {
             // The text, said to be in the default language while the board shows another, then its Translations
             const own = translating.shown ? fill(T['inspect.inDefault'], { label, language: languageName(translating.base) }) : label;

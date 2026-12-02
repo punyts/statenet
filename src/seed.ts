@@ -64,7 +64,26 @@ type JsonObject = { [key: string]: JsonValue };
 export interface SeedNamespace {
     readonly path: string;
     readonly state: JsonObject;
+    /**
+     * A kept dataset (`data/<name>`, listed in the seed folder's `kept.json`): the seed fills it only while it is empty,
+     * and an update of a seed owner never replaces it, so what the owner wrote there stays across reseeds
+     */
+    readonly kept?: true;
 }
+
+/** The file of a seed folder that lists its kept datasets by path, a JSON array: `["data/settings"]` */
+export const SEED_KEPT_FILE = "kept.json";
+
+/** The key a kept namespace must be under: only a dataset is kept */
+const KEPT_KEY = "data";
+
+/** Whether a stored namespace is empty for a kept dataset: never written, no state, or a dataset with no records */
+export const isEmptyDataset = (stored: JsonObject | undefined): boolean => {
+    if (stored === undefined || Object.keys(stored).length === 0) return true;
+    const data = stored["data"];
+    const records = isObject(data) ? data["records"] : undefined;
+    return isObject(records) && Object.keys(records).length === 0;
+};
 
 /** An owner's state as a snapshot of its namespaces, sorted by path */
 export type Seed = readonly SeedNamespace[];
@@ -116,10 +135,11 @@ export const readSeed = async (dir: string): Promise<Seed> => {
         throw error;
     }
     const seed: SeedNamespace[] = [];
+    const kept = await readKept(dir);
     for (const entry of entries) {
         if (!entry.isFile() || !entry.name.endsWith(FILE_SUFFIX)) continue;
         const file = join(entry.parentPath, entry.name);
-        if (relative(dir, file).split(sep)[0] === SEED_STREAMS) continue;
+        if (relative(dir, file).split(sep)[0] === SEED_STREAMS || relative(dir, file) === SEED_KEPT_FILE) continue;
         const path = relative(dir, file).split(sep).join("/").slice(0, -FILE_SUFFIX.length);
         const problem = seedPathProblem(path);
         if (problem !== undefined) throw new Error(`The seed in ${dir}: ${problem}`);
@@ -127,10 +147,33 @@ export const readSeed = async (dir: string): Promise<Seed> => {
         if (!isObject(state)) throw new Error(`The seed in ${dir}: ${path} is not a JSON object`);
         const stateProblem = seedStateProblem(path, state);
         if (stateProblem !== undefined) throw new Error(`The seed in ${dir}: ${stateProblem}`);
-        seed.push({ path, state });
+        seed.push({ path, state, ...(kept.has(path) && { kept: true as const }) });
     }
+    const missing = [...kept].find((path) => !seed.some((namespace) => namespace.path === path));
+    if (missing !== undefined) throw new Error(`The seed in ${dir}: ${SEED_KEPT_FILE} keeps ${missing}, which the seed does not hold`);
     return seed.sort(byPath);
 };
+
+/** The kept datasets a seed folder lists (`kept.json`): none when it has no such file */
+const readKept = async (dir: string): Promise<Set<string>> => {
+    let text: string;
+    try {
+        text = await readFile(join(dir, SEED_KEPT_FILE), "utf8");
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") return new Set();
+        throw error;
+    }
+    const paths: unknown = JSON.parse(text);
+    if (!Array.isArray(paths) || paths.some((path) => typeof path !== "string")) throw new Error(`The seed in ${dir}: ${SEED_KEPT_FILE} is not a list of paths`);
+    for (const path of paths as string[]) {
+        const problem = keptPathProblem(path);
+        if (problem !== undefined) throw new Error(`The seed in ${dir}: ${problem}`);
+    }
+    return new Set(paths as string[]);
+};
+
+/** Why a path cannot be kept: only a dataset, `data/<name>`, is */
+const keptPathProblem = (path: string): string | undefined => seedPathProblem(path) ?? (path.split("/")[0] === KEPT_KEY && path.split("/").length === 2 ? undefined : `${path} is kept, and only a dataset (${KEPT_KEY}/<name>) is`);
 
 /** Whether `dir` is `other` or a folder above it (letter case aside on Windows) */
 const holdsFolder = (dir: string, other: string): boolean => {
@@ -156,7 +199,7 @@ export interface WriteSeedOptions {
  */
 export const writeSeed = async (dir: string, seed: Seed, options: WriteSeedOptions = {}): Promise<void> => {
     for (const namespace of seed) {
-        const problem = seedNamespaceProblem(namespace);
+        const problem = seedNamespaceProblem(namespace) ?? (namespace.kept === true ? keptPathProblem(namespace.path) : undefined);
         if (problem !== undefined) throw new Error(problem);
     }
     const target = resolve(dir);
@@ -171,6 +214,8 @@ export const writeSeed = async (dir: string, seed: Seed, options: WriteSeedOptio
         await mkdir(dirname(file), { recursive: true });
         await writeFile(file, seedFileText(namespace.state), "utf8");
     }
+    const keptPaths = [...seed].sort(byPath).filter((namespace) => namespace.kept === true).map((namespace) => namespace.path);
+    if (keptPaths.length > 0) await writeFile(join(temporary, SEED_KEPT_FILE), `${JSON.stringify(keptPaths, null, 2)}\n`, "utf8");
     if ((options.streams ?? []).length > 0) {
         await mkdir(join(temporary, SEED_STREAMS), { recursive: true });
         for (const stream of options.streams ?? []) {
@@ -296,11 +341,15 @@ export interface ExportSeedOptions extends WriteSeedOptions {
     readonly allowEmpty?: boolean;
     /** The owner's stream store: the bytes of the seed's stream records are exported beside it. A seed that holds a stream record and no store is refused */
     readonly streamStore?: StreamStore;
+    /** Datasets to mark kept (`data/<name>`), besides those the folder it replaces keeps already */
+    readonly kept?: readonly string[];
 }
 
 /** Exports an owner's state from a source to a seed folder (`statenet seed export`); answers how many namespaces it wrote */
 export const exportSeed = async (source: SeedSource, owner: string, dir: string, options: ExportSeedOptions = {}): Promise<number> => {
-    const seed = await seedOf(source, owner);
+    // the folder's kept datasets stay kept, as the state exported holds no mark
+    const keep = new Set([...(await readKept(dir).catch(() => new Set<string>())), ...(options.kept ?? [])]);
+    const seed = (await seedOf(source, owner)).map((namespace) => (keep.has(namespace.path) ? { ...namespace, kept: true as const } : namespace));
     if (seed.length === 0 && options.allowEmpty !== true) throw new Error(`The owner ${owner} holds nothing to export; allow an empty seed to write one`);
     if (options.streamStore === undefined && streamReferencesIn(...seed.map((namespace) => namespace.state)).size > 0) throw new Error(`The seed of ${owner} holds stream records: name the owner's stream store to export their bytes`);
     const streams = options.streamStore === undefined ? [] : await seedStreamsOf(seed, options.streamStore, owner);
@@ -475,6 +524,8 @@ export const installSeed = async (seed: Seed, target: SeedTarget, options: Insta
             }
             const stored = held.state(address) as JsonObject | undefined;
             if (holdsSeedState(stored, namespace.state)) continue;
+            // a kept dataset is filled only while it is empty: what the owner wrote there stays
+            if (namespace.kept === true && !isEmptyDataset(stored)) continue;
             // a replace over the held revision lands at the next one, which its release names
             held.order(address, { id: randomUUID(), path: "$", op: "replace", value: atRevision(namespace.state, (held.revision(address) ?? 0) + 1) });
             ordered++;

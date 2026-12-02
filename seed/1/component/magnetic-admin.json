@@ -445,6 +445,81 @@
                       }
                     }
                   },
+                  "settings": {
+                    "component": "panel",
+                    "padding": "none",
+                    "placement": {
+                      "_tab": "Settings",
+                      "icon": "settings"
+                    },
+                    "layout": {
+                      "type": "column",
+                      "gap": "md"
+                    },
+                    "children": {
+                      "about": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "_text": "Magnetic's settings, kept as data across new versions of Magnetic. Keys and passwords stay in the server's environment, never here."
+                      },
+                      "form": {
+                        "component": "panel",
+                        "bordered": true,
+                        "layout": {
+                          "type": "column",
+                          "gap": "md"
+                        },
+                        "children": {
+                          "siteName": {
+                            "component": "textField",
+                            "_label": "Name",
+                            "_help": "The service's name in its texts, and who an invite from the server comes from.",
+                            "<-value": "$.data.admin.siteName"
+                          },
+                          "sitePlaces": {
+                            "component": "textField",
+                            "_label": "Beta places",
+                            "_help": "Only the first this many people get the free agent use; 0 for everyone.",
+                            "<-value": "$.data.admin.sitePlaces"
+                          },
+                          "siteTopUps": {
+                            "component": "textField",
+                            "_label": "Agent use to buy",
+                            "_help": "The dollar amounts people may buy, comma-separated, such as 10, 25, 50.",
+                            "<-value": "$.data.admin.siteTopUps"
+                          },
+                          "siteBetaOrg": {
+                            "component": "textField",
+                            "_label": "Beta org name",
+                            "_help": "The name the beta org is made with.",
+                            "<-value": "$.data.admin.siteBetaOrg"
+                          },
+                          "siteCompanyOrg": {
+                            "component": "textField",
+                            "_label": "Company org name",
+                            "_help": "The name the company's own org is made with; empty for its slug.",
+                            "<-value": "$.data.admin.siteCompanyOrg"
+                          },
+                          "siteOperator": {
+                            "component": "textField",
+                            "_label": "Operator",
+                            "_help": "Who runs this server, on the privacy page.",
+                            "<-value": "$.data.admin.siteOperator"
+                          },
+                          "siteContact": {
+                            "component": "textField",
+                            "_label": "Privacy contact",
+                            "_help": "Where privacy requests and feedback go. With the operator, the privacy page shows.",
+                            "<-value": "$.data.admin.siteContact"
+                          },
+                          "save": {
+                            "component": "button",
+                            "_title": "Save settings"
+                          }
+                        }
+                      }
+                    }
+                  },
                   "pages": {
                     "component": "panel",
                     "padding": "none",
@@ -760,6 +835,29 @@
           }
         ]
       },
+      "settings": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.tabs.children.settings.children.form.children.save.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.admin.settings",
+            "value": {
+              "request": {
+                "siteName": "{{ $.data.admin.siteName }}",
+                "sitePlaces": "{{ $.data.admin.sitePlaces }}",
+                "siteTopUps": "{{ $.data.admin.siteTopUps }}",
+                "siteBetaOrg": "{{ $.data.admin.siteBetaOrg }}",
+                "siteCompanyOrg": "{{ $.data.admin.siteCompanyOrg }}",
+                "siteOperator": "{{ $.data.admin.siteOperator }}",
+                "siteContact": "{{ $.data.admin.siteContact }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
       "feedback-next": {
         "when": {
           "path": "$.data.admin.feedback.value.next",
@@ -909,6 +1007,56 @@
             "value": ""
           }
         ]
+      },
+      "settings-next": {
+        "when": {
+          "path": "$.data.admin.settings.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.admin.settings.value.next"
+          }
+        ]
+      },
+      "settings-error": {
+        "when": {
+          "path": "$.data.admin.settings.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.admin.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.admin.done",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.admin.reopen",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.admin.editPage",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.admin.publishPage",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.admin.resetPage",
+            "value": ""
+          }
+        ]
       }
     },
     "effects": {
@@ -935,6 +1083,14 @@
         "status": "$.data.admin.page.status",
         "value": "$.data.admin.page.value",
         "error": "$.data.admin.page.error"
+      },
+      "settings": {
+        "request": "$.data.admin.settings.request",
+        "method": "POST",
+        "route": "/admin/settings",
+        "status": "$.data.admin.settings.status",
+        "value": "$.data.admin.settings.value",
+        "error": "$.data.admin.settings.error"
       }
     }
   }

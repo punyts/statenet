@@ -17,6 +17,8 @@ import { SCRIPT_TEXTS, textBlock, textsOf } from './text.js';
 export interface ShellPageOptions {
     readonly appId: string;
     readonly name: string;
+    /** The service's name, a setting: the title's and the texts' `{brand}` */
+    readonly brand: string;
     /** The runtime page the editor's panels load in their frames, on the runtime origin */
     readonly runtimeUrl: string;
     /** The hash of the page bundle (`/assets/page/<hash>.js`), which runs the app and the screens board in the page */
@@ -79,7 +81,7 @@ export function shellPage(options: ShellPageOptions): string {
         '<head>',
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        `<title>${escapeHtml(options.name)} · Magnetic</title>`,
+        `<title>${escapeHtml(options.name)} · ${escapeHtml(options.brand)}</title>`,
         FAVICON_LINK,
         '<link rel="stylesheet" href="/assets/page.css">',
         '<link rel="stylesheet" href="/assets/shell.css">',
@@ -89,7 +91,7 @@ export function shellPage(options: ShellPageOptions): string {
         '<div class="alone" id="alone"></div>',
         `<p class="hint" id="hint" role="status" hidden>${escapeHtml(t['shell.hintBefore'])} <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>-</kbd> ${escapeHtml(t['shell.hintAfter'])}</p>`,
         `<script type="application/json" id="magnetic-models">${JSON.stringify(models).replace(/</g, '\\u003c')}</script>`,
-        textBlock(options.look.language),
+        textBlock(options.look.language, options.brand),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
         '<script type="module" src="/assets/shell.js"></script>',
@@ -161,6 +163,8 @@ export const LAYERS_CSS = `.inspect-layer { position: absolute; left: 0; top: 0;
 .inspect-layer.selecting .shield { cursor: crosshair; }
 .inspect-layer.moving .shield { cursor: grab; }
 .inspect-layer.dragging .shield { cursor: grabbing; }
+/* Space held on the board's canvas (screens.js): presses go through the shield to the canvas, which pans */
+[data-hand] > .inspect-layer .shield { pointer-events: none; }
 .overlay { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .overlay .box { position: absolute; box-sizing: border-box; border: calc(1.5px / var(--zoom, 1)) solid var(--accent); border-radius: calc(3px / var(--zoom, 1)); }
 .overlay .box.hover { border-style: dashed; opacity: 0.8; }
@@ -957,7 +961,6 @@ let frame = SIZES.desktop[0];
 /** The frame is turned: its width and height swap, landscape to portrait or back */
 let turned = false;
 let tool = 'use';
-let spaceHeld = false;
 /** What the zoom control and its keys drive: the board (base, screens.js), or Statenet while it shows (driver, views.js); each { zoomIn, zoomOut, zoomReset, fit } */
 let baseDriver = null;
 let driver = null;
@@ -1030,8 +1033,6 @@ function setSize(id, dimensions = frame) {
     for (const listener of sizeListeners) listener();
 }
 
-function moving() { return tool === 'move' || spaceHeld; }
-
 function showTool() {
     const shownTool = tool === 'place' ? 'select' : tool;
     const look = (on) => (on ? 'solid' : 'ghost');
@@ -1071,13 +1072,10 @@ document.addEventListener('keydown', (event) => {
     const level = zoomChord(event);
     if (level) { event.preventDefault(); if (level === 'in') zoomIn(); else zoomOut(); return; }
     if (!editing() || event.ctrlKey || event.metaKey || event.altKey || typing(event)) return;
-    if (event.key === ' ') { event.preventDefault(); if (!spaceHeld) { spaceHeld = true; showTool(); } return; }
     // Escape on the page is inspect.js's
     const run = event.key === 'Escape' ? undefined : TOOL_KEYS[event.key.toLowerCase()] || (event.key === '+' ? TOOL_KEYS['='] : undefined);
     if (run) { event.preventDefault(); run(); }
 });
-document.addEventListener('keyup', (event) => { if (event.key === ' ' && spaceHeld) { event.preventDefault(); spaceHeld = false; showTool(); } });
-addEventListener('blur', () => { if (spaceHeld) { spaceHeld = false; showTool(); } });
 
 // Where the editor's floating panels are (each child of the stage, as the editor says now and whenever they move), so
 // the canvas knows what of the window they cover

@@ -1,12 +1,13 @@
 import { usd } from '../http/billingPage.js';
 import type { PageStatus } from '../pages/SeedPages.js';
+import type { SettingsRecord } from '../settings/Settings.js';
 import type { FeedbackFilter, FeedbackRow, Overview, PersonRow } from '../stores/admin.js';
 
 /** The system seed's admin app (stateui-mcp's `scripts/system/admin.mjs`), served at `/admin` and its sections */
 export const ADMIN_PAGE = 'magnetic-admin';
 
 /** The admin pages' tabs, each served at its own path (`/admin` is the overview) */
-export type AdminSection = 'overview' | 'feedback' | 'people' | 'pages';
+export type AdminSection = 'overview' | 'feedback' | 'people' | 'pages' | 'settings';
 
 /** The allowance as the admin pages show it: who gets it */
 export interface AllowanceInfo {
@@ -41,6 +42,8 @@ export interface AdminPageData {
     readonly pages: readonly PageStatus[];
     /** The names of the admins who published a page, by user id */
     readonly publishers: ReadonlyMap<string, string>;
+    /** Magnetic's settings, for the Settings tab: as stored, or as an admin gave them when they were refused */
+    readonly settings: SettingsRecord;
     readonly notice?: string;
     readonly error?: string;
 }
@@ -119,6 +122,19 @@ function pageRecords(pages: readonly PageStatus[], publishers: ReadonlyMap<strin
     );
 }
 
+/** The Settings tab's fields, each as the text its field edits */
+function settingsFields(record: SettingsRecord): Record<string, string> {
+    return {
+        siteName: record.name,
+        sitePlaces: String(record.places),
+        siteTopUps: record.topUps,
+        siteBetaOrg: record.betaOrgName,
+        siteCompanyOrg: record.companyOrgName,
+        siteOperator: record.operator,
+        siteContact: record.contactEmail
+    };
+}
+
 /**
  * What the admin page writes into its app once it is ready, by state path (src/http/appPage.ts): every tab's data, the
  * tab of the address, and `statusNow` and `kindNow`, which let the page's logic tell a filter chosen from the server's own
@@ -150,6 +166,7 @@ export function adminData(data: AdminPageData): Record<string, unknown> {
             kind,
             kindNow: kind,
             back: feedbackPath(filter),
+            ...settingsFields(data.settings),
             peopleLine: `In the order they first signed in. ${allowance.betaOrg === undefined ? 'That is the order free agent use goes by.' : 'Free agent use goes by place in the beta org, in the order people joined it.'}`
         }
     };

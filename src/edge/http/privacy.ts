@@ -13,15 +13,16 @@ export interface PrivacyContact {
  * `GET /privacy`: what Magnetic keeps about a person, why, who else sees it, and how to have it deleted. Plain words,
  * readable without signing in, since a sign-in provider such as LinkedIn links to it
  */
-export function privacyPage(contact: PrivacyContact): string {
+export function privacyPage(contact: PrivacyContact, name: string): string {
+    const brand = e(name);
     const mail = `<a href="mailto:${e(contact.email)}">${e(contact.email)}</a>`;
     return [
         '<!doctype html>',
         htmlOpen({ language: 'en', mode: 'system' }),
-        '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy - Magnetic</title><link rel="stylesheet" href="/assets/magnetic.css"></head>',
+        `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy - ${brand}</title><link rel="stylesheet" href="/assets/magnetic.css"></head>`,
         '<body><main>',
-        '<header><h1 class="brand"><img class="mark" src="/assets/logo.svg" alt="">Privacy</h1><a href="/">Magnetic</a></header>',
-        `<p>Magnetic is run by ${e(contact.operator)}. This page says what it keeps about you, why, and who else sees it. Questions or requests: ${mail}.</p>`,
+        `<header><h1 class="brand"><img class="mark" src="/assets/logo.svg" alt="">Privacy</h1><a href="/">${brand}</a></header>`,
+        `<p>${brand} is run by ${e(contact.operator)}. This page says what it keeps about you, why, and who else sees it. Questions or requests: ${mail}.</p>`,
         '<h2>What we keep</h2>',
         '<ul>',
         '<li><strong>From your sign-in provider</strong> (such as LinkedIn): your name, your email address, your profile picture, and an id the provider gives you for this service. Nothing else from your profile, and we never post for you.</li>',
@@ -30,7 +31,7 @@ export function privacyPage(contact: PrivacyContact): string {
         '<li><strong>What you send us</strong>: the bugs, comments and feature requests you send from the editor, with the app, the frame size and your browser; and the amounts and dates of what you pay for agent use (your card stays with the payment provider).</li>',
         '</ul>',
         '<h2>Why</h2>',
-        '<p>Only to run Magnetic for you: to sign you in, keep your work, share it as you ask, keep the assistant within its spending limits, and find and fix problems. No advertising, no tracking cookies, and nothing is sold.</p>',
+        `<p>Only to run ${brand} for you: to sign you in, keep your work, share it as you ask, keep the assistant within its spending limits, and find and fix problems. No advertising, no tracking cookies, and nothing is sold.</p>`,
         '<h2>Who else sees it</h2>',
         '<ul>',
         '<li><strong>The people you share with</strong> see what you share with them, as you set it.</li>',
