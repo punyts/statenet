@@ -1,4 +1,5 @@
-import { PART_SHAPE_CODE, partNameProblem } from '../../domain/UiPart.js';
+import { partWriteError } from '../../domain/partLink.js';
+import { partNameProblem } from '../../domain/UiPart.js';
 import { nearestNames } from '../../domain/nearestNames.js';
 import type { JsonObject } from '../../domain/JsonValue.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
@@ -83,7 +84,7 @@ export class CreateScreen {
             case 'not-found':
                 return { kind: 'not-found', nearest: [] };
             case 'invalid':
-                return { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: written.reason }] };
+                return { kind: 'invalid', errors: [partWriteError(written.reason)] };
         }
     }
 }

@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **Fix: the system seed's requests and confirmations** (`seed/1`, built by stateui-mcp's `system:build`). The
+  pages' request rules set their effect's holder, which the server's data does not carry, instead of a path below it,
+  and the Your apps confirmations listen on the modal's `footer` slot. Tests: e2e `home.spec.ts`, `profile.spec.ts`.
+- **A write to a linked library part is `SUI-VERSION-LINKED`.** It was `SUI-PART-SHAPE`. `partWriteError(reason)`
+  (`domain/partLink.ts`) gives every part write use case the code of a refused write: `SUI-VERSION-LINKED` for a
+  linked part (`LINKED_PART_CODE`), else `SUI-PART-SHAPE`. Test: stateui-mcp `test/libraryTake.test.ts` ("should
+  find a library part by search and link it...").
+- **Checked: `@punyts/stateui-components` stays a dev dependency.** Only `src/stateui/testing/library.ts`, which only
+  test files import, loads it; `src/stateui/testing/index.ts` does not export it.
 - **`startEdge`, the browser edge's routes, pages and agent service** (docs/design/statenet-seed.md, stage 5c).
   Moved from Magnetic into `@punyts/statenet/edge`: the HTTP routes (sign-in, orgs, SCIM, grants, requests,
   connections, search, streams, billing, budgets, data, views, admin, beta), the token socket, `SeedPages`,

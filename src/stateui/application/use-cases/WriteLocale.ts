@@ -1,5 +1,5 @@
+import { partWriteError } from '../../domain/partLink.js';
 import { LANGUAGE_CODE } from '@punyts/stateui-app/core';
-import { PART_SHAPE_CODE } from '../../domain/UiPart.js';
 import { checkOperationLimit } from '../../domain/limits.js';
 import { isBlockingError } from '../../domain/UiBuildError.js';
 import { isJsonObject } from '../../domain/JsonValue.js';
@@ -165,7 +165,7 @@ export class WriteLocale {
             case 'not-found':
                 return { kind: 'not-found', nearest: [] };
             case 'invalid':
-                return { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: written.reason }] };
+                return { kind: 'invalid', errors: [partWriteError(written.reason)] };
         }
     }
 

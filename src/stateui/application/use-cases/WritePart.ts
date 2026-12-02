@@ -1,7 +1,6 @@
 import { applyLens, buildError, checkRecord, resolveModel, VERSION_KEY } from '@punyts/stateui-app/core';
 import type { LensPart, ModelPart } from '@punyts/stateui-app/core';
-import { LINKED_PART_PROBLEM } from '../../domain/partLink.js';
-import { PART_SHAPE_CODE } from '../../domain/UiPart.js';
+import { LINKED_PART_PROBLEM, partWriteError } from '../../domain/partLink.js';
 import { isBlockingError, isValid } from '../../domain/UiBuildError.js';
 import { loadPartSource } from '../partSource.js';
 import { partReferences } from '../../domain/partReferences.js';
@@ -85,7 +84,7 @@ export class WritePart {
         // a linked part is the library's release: only taking it again (a copy) replaces it
         if (given.expectedRevision !== undefined && (await this.parts.findByName(given.kind, given.name))?.link !== undefined) {
             this.report.info('Part write', { kind: given.kind, name: given.name, outcome: 'linked' });
-            return { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: LINKED_PART_PROBLEM }] };
+            return { kind: 'invalid', errors: [partWriteError(LINKED_PART_PROBLEM)] };
         }
         const versioned = given.release === true ? given : await this.withStoredVersion(given);
         if ('errors' in versioned) {
@@ -146,10 +145,10 @@ export class WritePart {
         if (input.expectedRevision === undefined) {
             const created = await this.parts.create({ kind: input.kind, name: input.name, body: input.body });
             if (created.kind === 'created') return { kind: 'written', revision: created.part.revision };
-            return created.kind === 'invalid' ? { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: created.reason }] } : created;
+            return created.kind === 'invalid' ? { kind: 'invalid', errors: [partWriteError(created.reason)] } : created;
         }
         const result = await this.parts.write(input.kind, input.name, input.body, input.expectedRevision);
-        return result.kind === 'invalid' ? { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: result.reason }] } : result;
+        return result.kind === 'invalid' ? { kind: 'invalid', errors: [partWriteError(result.reason)] } : result;
     }
 
     /** The blocking errors of one stored app, assembled with what it reaches now */

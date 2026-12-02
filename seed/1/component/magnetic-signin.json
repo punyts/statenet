@@ -447,11 +447,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.signin.dev.request",
+            "target": "$.data.signin.dev",
             "value": {
-              "user": "{{ $trigger }}",
-              "next": "{{ $.data.signin.next }}",
-              "at": "{{ now() }}"
+              "request": {
+                "user": "{{ $trigger }}",
+                "next": "{{ $.data.signin.next }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -464,11 +466,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.signin.link.request",
+            "target": "$.data.signin.link",
             "value": {
-              "token": "{{ $trigger }}",
-              "next": "{{ $.data.signin.next }}",
-              "at": "{{ now() }}"
+              "request": {
+                "token": "{{ $trigger }}",
+                "next": "{{ $.data.signin.next }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]

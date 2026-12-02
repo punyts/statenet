@@ -638,12 +638,14 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.admin.feedback.request",
+            "target": "$.data.admin.feedback",
             "value": {
-              "id": "{{ $trigger }}",
-              "status": "done",
-              "back": "{{ $.data.admin.back }}",
-              "at": "{{ now() }}"
+              "request": {
+                "id": "{{ $trigger }}",
+                "status": "done",
+                "back": "{{ $.data.admin.back }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -656,12 +658,14 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.admin.feedback.request",
+            "target": "$.data.admin.feedback",
             "value": {
-              "id": "{{ $trigger }}",
-              "status": "open",
-              "back": "{{ $.data.admin.back }}",
-              "at": "{{ now() }}"
+              "request": {
+                "id": "{{ $trigger }}",
+                "status": "open",
+                "back": "{{ $.data.admin.back }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -673,12 +677,14 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.admin.give.request",
+            "target": "$.data.admin.give",
             "value": {
-              "id": "{{ $.data.admin.giveTo }}",
-              "dollars": "{{ $.data.admin.dollars }}",
-              "note": "{{ $.data.admin.note }}",
-              "at": "{{ now() }}"
+              "request": {
+                "id": "{{ $.data.admin.giveTo }}",
+                "dollars": "{{ $.data.admin.dollars }}",
+                "note": "{{ $.data.admin.note }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -691,11 +697,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.admin.page.request",
+            "target": "$.data.admin.page",
             "value": {
-              "name": "{{ $trigger }}",
-              "what": "edit",
-              "at": "{{ now() }}"
+              "request": {
+                "name": "{{ $trigger }}",
+                "what": "edit",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -708,11 +716,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.admin.page.request",
+            "target": "$.data.admin.page",
             "value": {
-              "name": "{{ $trigger }}",
-              "what": "publish",
-              "at": "{{ now() }}"
+              "request": {
+                "name": "{{ $trigger }}",
+                "what": "publish",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -725,11 +735,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.admin.page.request",
+            "target": "$.data.admin.page",
             "value": {
-              "name": "{{ $trigger }}",
-              "what": "reset",
-              "at": "{{ now() }}"
+              "request": {
+                "name": "{{ $trigger }}",
+                "what": "reset",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]

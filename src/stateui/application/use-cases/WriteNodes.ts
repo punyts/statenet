@@ -1,4 +1,4 @@
-import { PART_SHAPE_CODE } from '../../domain/UiPart.js';
+import { partWriteError } from '../../domain/partLink.js';
 import { checkOperationLimit } from '../../domain/limits.js';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import { nearestNames } from '../../domain/nearestNames.js';
@@ -141,7 +141,7 @@ export class WriteNodes {
             case 'not-found':
                 return { kind: 'not-found', nearest: [] };
             case 'invalid':
-                return { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: written.reason }] };
+                return { kind: 'invalid', errors: [partWriteError(written.reason)] };
         }
     }
 }

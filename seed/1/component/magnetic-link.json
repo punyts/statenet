@@ -254,10 +254,12 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.link.remix.request",
+            "target": "$.data.link.remix",
             "value": {
-              "token": "{{ $.data.link.remixToken }}",
-              "at": "{{ now() }}"
+              "request": {
+                "token": "{{ $.data.link.remixToken }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]

@@ -1,3 +1,4 @@
+import { partWriteError } from '../../domain/partLink.js';
 import { applyOperation } from '../../domain/documentOperations.js';
 import type { WriteOperation } from '../../domain/documentOperations.js';
 import { isBlockingError } from '../../domain/UiBuildError.js';
@@ -153,13 +154,13 @@ export class WriteData {
         if (part === undefined) {
             const created = await this.parts.create({ kind: 'data', name: input.name, body: next });
             if (created.kind === 'created') return { kind: 'written', revision: created.part.revision, added, created: true };
-            if (created.kind === 'invalid') return { kind: 'invalid', errors: [{ code: 'SUI-PART-SHAPE', message: created.reason }] };
+            if (created.kind === 'invalid') return { kind: 'invalid', errors: [partWriteError(created.reason)] };
             // Created by someone else meanwhile: without expectedRevision the write is tried again on that dataset
             return { kind: 'conflict', currentRevision: 1 };
         }
         const written = await this.parts.write('data', input.name, next, revision);
         if (written.kind === 'written') return { kind: 'written', revision: written.revision, added, created: false };
-        if (written.kind === 'invalid') return { kind: 'invalid', errors: [{ code: 'SUI-PART-SHAPE', message: written.reason }] };
+        if (written.kind === 'invalid') return { kind: 'invalid', errors: [partWriteError(written.reason)] };
         if (written.kind === 'not-found') return { kind: 'not-found', nearest: [] };
         return written;
     }

@@ -1,6 +1,7 @@
+import { partWriteError } from '../../domain/partLink.js';
 import { logicRunOrder } from '@punyts/stateui-app/core';
 import type { LogicDocument, LogicSide, LogicUnitPlace } from '@punyts/stateui-app/core';
-import { PART_SHAPE_CODE, partNameProblem } from '../../domain/UiPart.js';
+import { partNameProblem } from '../../domain/UiPart.js';
 import { checkOperationLimit } from '../../domain/limits.js';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import { nearestNames } from '../../domain/nearestNames.js';
@@ -174,7 +175,7 @@ export class WriteLogic {
             case 'not-found':
                 return { kind: 'not-found', nearest: [] };
             case 'invalid':
-                return { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: written.reason }] };
+                return { kind: 'invalid', errors: [partWriteError(written.reason)] };
         }
     }
 

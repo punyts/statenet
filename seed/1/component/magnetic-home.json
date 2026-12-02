@@ -1736,10 +1736,12 @@
           },
           {
             "command": "set",
-            "target": "$.data.home.create.request",
+            "target": "$.data.home.create",
             "value": {
-              "name": "{{ $.data.home.make }}",
-              "at": "{{ now() }}"
+              "request": {
+                "name": "{{ $.data.home.make }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -1767,11 +1769,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.share.request",
+            "target": "$.data.home.share",
             "value": {
-              "id": "{{ $trigger }}",
-              "answer": "accept",
-              "at": "{{ now() }}"
+              "request": {
+                "id": "{{ $trigger }}",
+                "answer": "accept",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -1791,16 +1795,18 @@
       },
       "reject": {
         "when": {
-          "path": "$.raised.screens.home.children.page.children.rejectShare.children.go.press"
+          "path": "$.raised.screens.home.children.page.children.rejectShare.footer.children.go.press"
         },
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.share.request",
+            "target": "$.data.home.share",
             "value": {
-              "id": "{{ $.data.home.rejecting }}",
-              "answer": "reject",
-              "at": "{{ now() }}"
+              "request": {
+                "id": "{{ $.data.home.rejecting }}",
+                "answer": "reject",
+                "at": "{{ now() }}"
+              }
             }
           },
           {
@@ -1812,7 +1818,7 @@
       },
       "reject-keep": {
         "when": {
-          "path": "$.raised.screens.home.children.page.children.rejectShare.children.keep.press"
+          "path": "$.raised.screens.home.children.page.children.rejectShare.footer.children.keep.press"
         },
         "do": [
           {
@@ -1847,11 +1853,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.invite.request",
+            "target": "$.data.home.invite",
             "value": {
-              "id": "{{ $trigger }}",
-              "answer": "accept",
-              "at": "{{ now() }}"
+              "request": {
+                "id": "{{ $trigger }}",
+                "answer": "accept",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -1864,11 +1872,13 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.invite.request",
+            "target": "$.data.home.invite",
             "value": {
-              "id": "{{ $trigger }}",
-              "answer": "decline",
-              "at": "{{ now() }}"
+              "request": {
+                "id": "{{ $trigger }}",
+                "answer": "decline",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -1908,10 +1918,12 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.prefs.request",
+            "target": "$.data.home.prefs",
             "value": {
-              "mode": "{{ $trigger }}",
-              "at": "{{ now() }}"
+              "request": {
+                "mode": "{{ $trigger }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -1924,10 +1936,12 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.prefs.request",
+            "target": "$.data.home.prefs",
             "value": {
-              "language": "{{ $trigger }}",
-              "at": "{{ now() }}"
+              "request": {
+                "language": "{{ $trigger }}",
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -1951,9 +1965,11 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.editor.request",
+            "target": "$.data.home.editor",
             "value": {
-              "at": "{{ now() }}"
+              "request": {
+                "at": "{{ now() }}"
+              }
             }
           }
         ]
@@ -1987,14 +2003,16 @@
       },
       "reset": {
         "when": {
-          "path": "$.raised.screens.home.children.page.children.resetEditor.children.go.press"
+          "path": "$.raised.screens.home.children.page.children.resetEditor.footer.children.go.press"
         },
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.editorReset.request",
+            "target": "$.data.home.editorReset",
             "value": {
-              "at": "{{ now() }}"
+              "request": {
+                "at": "{{ now() }}"
+              }
             }
           },
           {
@@ -2006,7 +2024,7 @@
       },
       "reset-keep": {
         "when": {
-          "path": "$.raised.screens.home.children.page.children.resetEditor.children.keep.press"
+          "path": "$.raised.screens.home.children.page.children.resetEditor.footer.children.keep.press"
         },
         "do": [
           {
@@ -2023,9 +2041,11 @@
         "do": [
           {
             "command": "set",
-            "target": "$.data.home.signout.request",
+            "target": "$.data.home.signout",
             "value": {
-              "at": "{{ now() }}"
+              "request": {
+                "at": "{{ now() }}"
+              }
             }
           }
         ]

@@ -31,5 +31,13 @@ export function linkBody(link: PartLink): JsonObject {
     return { [LINK_KEY]: { owner: link.owner, id: link.id, name: link.name, range: link.range } };
 }
 
+/** The error code of a write to a linked part (`SUI-VERSION-LINKED` in stateui-app's catalog) */
+export const LINKED_PART_CODE = 'SUI-VERSION-LINKED';
+
 /** The reason a write to a linked part is refused */
 export const LINKED_PART_PROBLEM = 'The part links a library release and is read-only; take it again with ui_version (take: copy) to edit it';
+
+/** The error of a refused part write: `SUI-VERSION-LINKED` for a linked part, else the shape code `SUI-PART-SHAPE` */
+export function partWriteError(reason: string): { code: string; message: string } {
+    return { code: reason === LINKED_PART_PROBLEM ? LINKED_PART_CODE : 'SUI-PART-SHAPE', message: reason };
+}

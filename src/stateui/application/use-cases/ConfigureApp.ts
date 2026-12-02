@@ -1,3 +1,4 @@
+import { partWriteError } from '../../domain/partLink.js';
 import { PART_SHAPE_CODE } from '../../domain/UiPart.js';
 import { nearestNames } from '../../domain/nearestNames.js';
 import type { JsonObject } from '../../domain/JsonValue.js';
@@ -92,7 +93,7 @@ export class ConfigureApp {
             case 'not-found':
                 return { kind: 'not-found', nearest: [] };
             case 'invalid':
-                return { kind: 'invalid', errors: [{ code: PART_SHAPE_CODE, message: written.reason }] };
+                return { kind: 'invalid', errors: [partWriteError(written.reason)] };
         }
     }
 }
