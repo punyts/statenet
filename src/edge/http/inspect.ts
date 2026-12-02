@@ -2581,6 +2581,24 @@ function orderKept(before, next) {
 }
 
 /**
+ * Whether a choice of the fields panel reports the value it was last drawn with: a choice reports its value when it
+ * is drawn, which is no choice. A typed field is not one: what is typed may go back to the value drawn
+ */
+function drawnChoice(id, value) {
+    const find = (node) => {
+        if (!node || typeof node !== 'object') return undefined;
+        if (node['@id'] === id) return node;
+        for (const child of Object.values(node.children || {})) {
+            const found = find(child);
+            if (found) return found;
+        }
+        return undefined;
+    };
+    const found = find(drawnFields);
+    return found !== undefined && found.component === 'selectField' && found.value === value;
+}
+
+/**
  * Fills the editor's propertyFields panel, wherever the editor keeps it. When the store would keep keys out of the
  * order drawn (a written action in place of the one being made, a part with other sections selected), its children are
  * emptied first, so everything is drawn in the order given
@@ -3102,7 +3120,11 @@ function onRaised(report) {
     const added = /^actAdd(\d+)$/.exec(name);
     if (added) { const kind = String(valueOf(payload)); changeActions(() => addAction(added[1], kind)); return; }
     const field = /^act([ABC])(\d+)_(\d+)$/.exec(name);
-    if (field) { chooseActionField(field[1], field[2], field[3], valueOf(payload)); return; }
+    if (field) {
+        // Not the value drawn, even once a write queued behind the one being written has changed what the action holds
+        if (!drawnChoice(name, valueOf(payload))) chooseActionField(field[1], field[2], field[3], valueOf(payload));
+        return;
+    }
     const lay = /^lay(\d+)$/.exec(name);
     if (lay) {
         const field = layoutFieldNames[Number(lay[1])];

@@ -15,6 +15,11 @@ export interface AppPageOptions {
     readonly app: PageAppDocument;
     /** What the page writes into the app's data once it is ready, by state path */
     readonly data: Readonly<Record<string, unknown>>;
+    /**
+     * A level of the zoom between boards and the editor (the apps boards): the page takes part in the zoom's view
+     * transition (`/assets/zoom.css`), as the shell it zooms to and from does
+     */
+    readonly zoom?: boolean;
 }
 
 /** JSON in a page, never run: `<` is escaped so nothing in it can close the block */
@@ -39,6 +44,7 @@ export function appPage(options: AppPageOptions): string {
         FAVICON_LINK,
         '<link rel="stylesheet" href="/assets/page.css">',
         '<link rel="stylesheet" href="/assets/app-page.css">',
+        ...(options.zoom === true ? ['<link rel="stylesheet" href="/assets/zoom.css">'] : []),
         '</head>',
         `<body class="view app-page" data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page" data-mode="${options.look.mode}" data-locale="${options.look.language}">`,
         '<div class="page-app" id="page-app"></div>',

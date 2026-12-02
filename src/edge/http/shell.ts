@@ -1159,8 +1159,13 @@ function editorChanged() {
 // listener reads that again
 let appRevision = null;
 const revisionListeners = [];
+// A revision read while a write of the page is being sent is held until its answer: the write's own revision, read
+// before its answer came back, is then not taken for a change made elsewhere
+let sending = false;
+let heldRead = null;
 function revised(next, read) {
     if (typeof next !== 'number' || (appRevision !== null && next <= appRevision)) return;
+    if (read === true && sending && appRevision !== null) { heldRead = heldRead === null ? next : Math.max(heldRead, next); return; }
     appRevision = next;
     for (const listener of revisionListeners) listener(next, read === true);
 }
@@ -1179,6 +1184,7 @@ let appWrites = Promise.resolve();
 function writeApp(send) {
     const sent = appWrites.then(async () => {
         const revision = appRevision === null ? await readRevision() : appRevision;
+        sending = true;
         try {
             return await send(revision);
         } catch (error) {
@@ -1188,6 +1194,11 @@ function writeApp(send) {
                 void checkLostWrite();
             }
             throw error;
+        } finally {
+            sending = false;
+            const held = heldRead;
+            heldRead = null;
+            if (held !== null) revised(held, true);
         }
     });
     appWrites = sent.catch(() => undefined);

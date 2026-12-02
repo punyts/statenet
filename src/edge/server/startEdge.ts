@@ -37,7 +37,7 @@ import type { AppTile } from '../apps/AppsBoard.js';
 import { privacyPage } from '../http/privacy.js';
 import type { PrivacyContact } from '../http/privacy.js';
 import { LAYERS_CSS, SHELL_CSS, SHELL_JS, shellPage } from '../http/shell.js';
-import { HOME_PAGE, homeData } from '../home/HomeApp.js';
+import { HOME_MODELS, HOME_PAGE, homeData } from '../home/HomeApp.js';
 import { fill, textsOf } from '../http/text.js';
 import { INSPECT_JS } from '../http/inspect.js';
 import { SCREENS_JS } from '../http/screens.js';
@@ -67,6 +67,8 @@ import { appLanguages, isLanguageCode, LAYOUTS, matchLanguage } from '@punyts/st
 import { EDITOR, EDITOR_APP, EDITOR_MODELS, EditorApps } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
 import { SeedPages } from '../pages/SeedPages.js';
+import { PersonPages } from '../pages/PersonPages.js';
+import { ZOOM_CSS } from '../http/zoom.js';
 import type { SeededPage } from '../pages/SeedPages.js';
 import { ADMIN_PAGE } from '../admin/AdminApp.js';
 import { SCREENS } from '../screens/ScreensPage.js';
@@ -828,6 +830,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const seedPages = new SeedPages(fixedWorkspace(SYSTEM_USER_ID), stores.pages, pagesWorkspaceId, fixedWorkspace(pagesWorkspaceId), toolsOf, stamps, SEEDED_PAGES, exclusive);
     /** Each person's editor, made from Magnetic's version and kept when they change it */
     const editors = new EditorApps(toolsOf, stamps, () => seedPages, exclusive);
+    /** Each person's Your apps once they edit it, made from Magnetic's version and kept when they change it */
+    const homes = new PersonPages(HOME_PAGE, 'home', toolsOf, stamps, () => seedPages, exclusive);
     /** The component library as the Add tab lists it */
     const library = catalogFile.components.filter((component) => component.name !== 'app')
         .map((component) => ({ name: component.name, category: component.category, summary: component.summary, purposes: component.purposes ?? [], layout: component.layout === true }));
@@ -1043,7 +1047,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const localeTexts = localeLibrary(catalogFile, (name, code) => backend.components.overlay(name, code));
     // The editor's views: Screens, Statenet, Theme, Logic and Locale (docs/design/magnetic-show-views.md)
     const handleViews = viewRoutes({
-        pageModels: new Set(EDITOR_MODELS),
+        pageModels: new Set([...EDITOR_MODELS, ...HOME_MODELS]),
         toolsOf: (services) => toolsOf(services),
         readJson: (request) => readJsonBody(request, MAX_FORM_BYTES),
         sendJson,
@@ -1413,7 +1417,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const newest = (a: { readonly updatedAt: Date }, b: { readonly updatedAt: Date }): number => b.updatedAt.getTime() - a.updatedAt.getTime();
         const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
         const sendBoard = async (title: string, data: Record<string, unknown>): Promise<void> =>
-            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data }));
+            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data, zoom: true }));
         if (which === undefined) {
             const orgWords = orgTextsOf(look.language);
             const roleWords = (role: string): string => orgWords[`orgs.role.${role}` as keyof typeof orgWords] ?? role;
@@ -1433,7 +1437,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const editorId = await editors.id(services, user.id);
             tiles = [{ id: editorId, title: 'Magnetic', note: t['apps.editorNote'], href: `/edit/${encodeURIComponent(editorId)}` }];
             tiles.push(...[...(await services.instanceViews.list())]
-                .filter((app) => app.name !== EDITOR_APP)
+                .filter((app) => app.name !== EDITOR_APP && app.name !== HOME_PAGE)
                 .sort(newest)
                 .map((app) => ({ id: app.id, title: app.name, note: changed(app.updatedAt), href: `/edit/${encodeURIComponent(app.id)}` })));
             // The apps shared with them by link, but not those they rejected
@@ -1449,7 +1453,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             name = org.name;
             const visible = await access.visibleApps(user.id, org.workspaceId);
             tiles = [...(await (await workspaces.get(org.workspaceId)).instanceViews.list())]
-                .filter((app) => visible.has(app.id) && app.name !== EDITOR_APP)
+                .filter((app) => visible.has(app.id) && app.name !== EDITOR_APP && app.name !== HOME_PAGE)
                 .sort(newest)
                 .map((app) => {
                     const permission = visible.get(app.id);
@@ -1470,7 +1474,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const changed = (at: Date): string => fill(t['home.changed'], { date: at.toLocaleDateString(look.language === 'en' ? 'en-GB' : look.language, { day: 'numeric', month: 'short', year: 'numeric' }) });
         // Their own: the apps of their own workspace, and those of their orgs they edit or manage (an org that keeps apps
         // in the org has their new ones there), newest first
-        const own: Array<{ readonly id: string; readonly name: string; readonly updatedAt: Date; readonly org?: string }> = [...all].filter((app) => app.name !== EDITOR_APP);
+        const own: Array<{ readonly id: string; readonly name: string; readonly updatedAt: Date; readonly org?: string }> = [...all].filter((app) => app.name !== EDITOR_APP && app.name !== HOME_PAGE);
         for (const membership of await orgs.of(user.id)) {
             const visible = await access.visibleApps(user.id, membership.workspaceId);
             if (![...visible.values()].some((permission) => permission === 'manage' || permission === 'edit')) continue;
@@ -1519,8 +1523,20 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         sendAppPage(
             request,
             response,
-            appPage({ look, title: t['home.pageTitle'], runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(HOME_PAGE, { blueprint: wantsDefault(request) }), data: homeData(data, look) })
+            appPage({ look, title: t['home.pageTitle'], runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await homeDocument(request, services, user.id), data: homeData(data, look) })
         );
+    }
+
+    /** The Your apps a person gets: their own copy once they edited it, else Magnetic's (and with `?page=default` the seed's) */
+    async function homeDocument(request: IncomingMessage, services: StateUiServices, userId: string): Promise<PageAppDocument> {
+        if (wantsDefault(request)) return seedPages.document(HOME_PAGE, { blueprint: true });
+        if (!(await homes.has(services))) return seedPages.document(HOME_PAGE);
+        try {
+            return await homes.document(services, userId);
+        } catch (error) {
+            options.report.info("A person's Your apps did not load", { error: error instanceof Error ? error.message : String(error) });
+            return seedPages.document(HOME_PAGE);
+        }
     }
 
     /** `GET /s/<token>` and `POST /s/<token>/remix`: a share link */
@@ -1814,6 +1830,10 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             sendAsset(response, 'text/css', APP_PAGE_CSS);
             return true;
         }
+        if (method === 'GET' && path === '/assets/zoom.css') {
+            sendAsset(response, 'text/css', ZOOM_CSS);
+            return true;
+        }
         if (method === 'GET' && path === '/assets/app-page.js') {
             sendAsset(response, 'text/javascript', APP_PAGE_JS);
             return true;
@@ -1863,11 +1883,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             }
             return true;
         }
-        if (method === 'POST' && (path === '/editor' || path === '/editor/reset')) {
+        if (method === 'POST' && (path === '/editor' || path === '/editor/reset' || path === '/home' || path === '/home/reset')) {
+            // The person's editor or Your apps: Edit opens their copy, made when they have none; Reset makes it Magnetic's again
             const who = await signedIn(request);
             if (who === undefined) throw new HttpError(401, 'Sign in first', 'unauthorized');
             const services = await workspaces.get(who.user.id);
-            const id = path === '/editor' ? await editors.id(services, who.user.id) : await editors.reset(services, who.user.id);
+            const pages = path.startsWith('/editor') ? editors : homes;
+            const id = path.endsWith('/reset') ? await pages.reset(services, who.user.id) : await pages.id(services, who.user.id);
             sendJson(response, 200, { id });
             return true;
         }

@@ -253,13 +253,6 @@ export const EDITOR_MODELS: readonly string[] = [
 /** The choices of how many screens the canvas lays side by side in a row */
 export const SCREEN_COLUMNS = [1, 2, 3, 4, 5, 6, 8, 10] as const;
 
-/** The editor's assembled document and icons, as a page mounts it */
-export interface EditorDocument {
-    readonly id: string;
-    readonly document: Record<string, unknown>;
-    readonly icons: Record<string, string>;
-}
-
 /** The editor's contract with `shell.ts`: its panes' flags go to the panes by id, as its other own state does */
 export const EDITOR: PageContract = contractOf(EDITOR_APP, 'The editor', ['request', 'home'], [EDITOR_KEYS.stage, EDITOR_KEYS.propertyFields]);
 
@@ -279,14 +272,5 @@ export class EditorApps extends PersonPages {
         exclusive: Exclusive = alone
     ) {
         super(EDITOR_APP, 'editor', toolsOf, stamps, source, exclusive);
-    }
-
-    /** A person's editor as the page mounts it */
-    async document(services: StateUiServices, userId: string): Promise<EditorDocument> {
-        const id = await this.id(services, userId);
-        const app = await services.instanceViews.find(id);
-        if (app === undefined) throw new Error('The editor app is gone');
-        const message = await services.instanceViews.message(app, 'attach');
-        return { id, document: message.document as Record<string, unknown>, icons: { ...message.icons } };
     }
 }

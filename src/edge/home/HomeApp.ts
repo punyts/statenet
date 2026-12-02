@@ -4,6 +4,9 @@ import type { Preferences } from '../stores/preferences.js';
 /** The system seed's app of "Your apps" (stateui-mcp's `scripts/system/home.mjs`), served at `/` */
 export const HOME_PAGE = 'magnetic-home';
 
+/** The models of Your apps' data: the inspector leaves them out of a person's copy */
+export const HOME_MODELS: readonly string[] = ['magnetic-home', 'magnetic-card'];
+
 /** One card of Your apps: an app, an org or an invite */
 export interface HomeCard {
     readonly id: string;

@@ -42,9 +42,13 @@ export interface ComputedReadBack {
     readonly expression: string | null;
 }
 
-/** Whether a property may show a computed value: a part's Text (`_text`), the text a person reads */
+/**
+ * Whether a property may show a computed value: a part's Text (`_text`), the text a person reads, also when it may take
+ * plural forms (a map beside the string)
+ */
 export function computedTakes(name: string, property: { readonly type?: unknown }): boolean {
-    return name === '_text' && property.type === 'string';
+    const type = property.type;
+    return name === '_text' && (type === 'string' || (Array.isArray(type) && type.includes('string') && type.every((each) => each === 'string' || each === 'map')));
 }
 
 /**

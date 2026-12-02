@@ -596,7 +596,7 @@
                         "component": "panel",
                         "bordered": true,
                         "_title": "Your pages",
-                        "_description": "Magnetic's editor is an app of yours too: change it like any other, by hand or with the agent. Reset it to start again from Magnetic's.",
+                        "_description": "This page and Magnetic's editor are apps of yours too: change them like any other, by hand or with the agent. Reset one to start again from Magnetic's.",
                         "layout": {
                           "type": "column",
                           "gap": "sm"
@@ -612,6 +612,18 @@
                               "wrap": true
                             },
                             "children": {
+                              "editHome": {
+                                "component": "button",
+                                "variant": "soft",
+                                "icon": "pencil",
+                                "_title": "Edit Your apps"
+                              },
+                              "resetHome": {
+                                "component": "button",
+                                "variant": "ghost",
+                                "tone": "danger",
+                                "_title": "Reset Your apps"
+                              },
                               "edit": {
                                 "component": "button",
                                 "variant": "soft",
@@ -690,6 +702,34 @@
                       "component": "button",
                       "tone": "danger",
                       "_title": "Reset the editor"
+                    }
+                  }
+                }
+              },
+              "resetHome": {
+                "component": "modal",
+                "width": "sm",
+                "body": {
+                  "component": "text",
+                  "_text": "Reset Your apps? Your changes to it are lost, and it starts again from Magnetic's."
+                },
+                "footer": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm"
+                  },
+                  "children": {
+                    "keep": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Keep my changes"
+                    },
+                    "go": {
+                      "component": "button",
+                      "tone": "danger",
+                      "_title": "Reset Your apps"
                     }
                   }
                 }
@@ -901,10 +941,16 @@
                         },
                         "editor": {
                           "_title": "Deine Seiten",
-                          "_description": "Der Editor von Magnetic ist auch eine App von dir: Ändere ihn wie jede andere, von Hand oder mit dem Agenten. Setz ihn zurück, um wieder mit dem von Magnetic zu beginnen.",
+                          "_description": "Diese Seite und der Editor von Magnetic sind auch Apps von dir: Ändere sie wie jede andere, von Hand oder mit dem Agenten. Setz eine zurück, um wieder mit der von Magnetic anzufangen.",
                           "children": {
                             "buttons": {
                               "children": {
+                                "editHome": {
+                                  "_title": "Deine Apps bearbeiten"
+                                },
+                                "resetHome": {
+                                  "_title": "Deine Apps zurücksetzen"
+                                },
                                 "edit": {
                                   "_title": "Den Editor bearbeiten"
                                 },
@@ -948,6 +994,21 @@
                       },
                       "go": {
                         "_title": "Den Editor zurücksetzen"
+                      }
+                    }
+                  }
+                },
+                "resetHome": {
+                  "body": {
+                    "_text": "Deine Apps zurücksetzen? Deine Änderungen daran gehen verloren, und die Seite fängt wieder mit der von Magnetic an."
+                  },
+                  "footer": {
+                    "children": {
+                      "keep": {
+                        "_title": "Änderungen behalten"
+                      },
+                      "go": {
+                        "_title": "Deine Apps zurücksetzen"
                       }
                     }
                   }
@@ -1158,10 +1219,16 @@
                         },
                         "editor": {
                           "_title": "Vos pages",
-                          "_description": "L’éditeur de Magnetic est aussi une de vos applications : modifiez-le comme une autre, à la main ou avec l’agent. Réinitialisez-le pour repartir de celui de Magnetic.",
+                          "_description": "Cette page et l’éditeur de Magnetic sont aussi des applications à vous : modifiez-les comme les autres, à la main ou avec l’agent. Réinitialisez-en une pour repartir de celle de Magnetic.",
                           "children": {
                             "buttons": {
                               "children": {
+                                "editHome": {
+                                  "_title": "Modifier Vos applications"
+                                },
+                                "resetHome": {
+                                  "_title": "Réinitialiser Vos applications"
+                                },
                                 "edit": {
                                   "_title": "Modifier l’éditeur"
                                 },
@@ -1205,6 +1272,21 @@
                       },
                       "go": {
                         "_title": "Réinitialiser l’éditeur"
+                      }
+                    }
+                  }
+                },
+                "resetHome": {
+                  "body": {
+                    "_text": "Réinitialiser Vos applications ? Vos modifications sont perdues, et la page repart de celle de Magnetic."
+                  },
+                  "footer": {
+                    "children": {
+                      "keep": {
+                        "_title": "Garder mes modifications"
+                      },
+                      "go": {
+                        "_title": "Réinitialiser Vos applications"
                       }
                     }
                   }
@@ -1415,10 +1497,16 @@
                         },
                         "editor": {
                           "_title": "Tus páginas",
-                          "_description": "El editor de Magnetic también es una aplicación tuya: cámbialo como cualquier otra, a mano o con el agente. Restablécelo para volver a empezar desde el de Magnetic.",
+                          "_description": "Esta página y el editor de Magnetic también son aplicaciones tuyas: cámbialas como cualquier otra, a mano o con el agente. Restablece una para volver a empezar desde la de Magnetic.",
                           "children": {
                             "buttons": {
                               "children": {
+                                "editHome": {
+                                  "_title": "Editar Tus aplicaciones"
+                                },
+                                "resetHome": {
+                                  "_title": "Restablecer Tus aplicaciones"
+                                },
                                 "edit": {
                                   "_title": "Editar el editor"
                                 },
@@ -1462,6 +1550,21 @@
                       },
                       "go": {
                         "_title": "Restablecer el editor"
+                      }
+                    }
+                  }
+                },
+                "resetHome": {
+                  "body": {
+                    "_text": "¿Restablecer Tus aplicaciones? Tus cambios se pierden y la página vuelve a empezar desde la de Magnetic."
+                  },
+                  "footer": {
+                    "children": {
+                      "keep": {
+                        "_title": "Conservar mis cambios"
+                      },
+                      "go": {
+                        "_title": "Restablecer Tus aplicaciones"
                       }
                     }
                   }
@@ -2034,6 +2137,94 @@
           }
         ]
       },
+      "edit-home": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.tabs.children.profile.children.editor.children.buttons.children.editHome.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.homeEdit",
+            "value": {
+              "request": {
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "home-open": {
+        "when": {
+          "path": "$.data.home.homeEdit.value.id",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/edit/{id}",
+            "value": {
+              "id": "{{ $trigger }}"
+            }
+          }
+        ]
+      },
+      "reset-home-ask": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.tabs.children.profile.children.editor.children.buttons.children.resetHome.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.resetHome.open",
+            "value": true
+          }
+        ]
+      },
+      "reset-home": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.resetHome.footer.children.go.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.homeReset",
+            "value": {
+              "request": {
+                "at": "{{ now() }}"
+              }
+            }
+          },
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.resetHome.open",
+            "value": false
+          }
+        ]
+      },
+      "reset-home-keep": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.resetHome.footer.children.keep.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.resetHome.open",
+            "value": false
+          }
+        ]
+      },
+      "home-reset": {
+        "when": {
+          "path": "$.data.home.homeReset.value.id",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/"
+          }
+        ]
+      },
       "signout": {
         "when": {
           "path": "$.raised.screens.home.children.page.children.tabs.children.profile.children.who.children.settings.children.signout.press"
@@ -2272,6 +2463,72 @@
             "value": ""
           }
         ]
+      },
+      "homeEdit-error": {
+        "when": {
+          "path": "$.data.home.homeEdit.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.accepting",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.rejecting",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.joining",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.declining",
+            "value": ""
+          }
+        ]
+      },
+      "homeReset-error": {
+        "when": {
+          "path": "$.data.home.homeReset.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.accepting",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.rejecting",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.joining",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.declining",
+            "value": ""
+          }
+        ]
       }
     },
     "effects": {
@@ -2322,6 +2579,22 @@
         "status": "$.data.home.editorReset.status",
         "value": "$.data.home.editorReset.value",
         "error": "$.data.home.editorReset.error"
+      },
+      "homeEdit": {
+        "request": "$.data.home.homeEdit.request",
+        "method": "POST",
+        "route": "/home",
+        "status": "$.data.home.homeEdit.status",
+        "value": "$.data.home.homeEdit.value",
+        "error": "$.data.home.homeEdit.error"
+      },
+      "homeReset": {
+        "request": "$.data.home.homeReset.request",
+        "method": "POST",
+        "route": "/home/reset",
+        "status": "$.data.home.homeReset.status",
+        "value": "$.data.home.homeReset.value",
+        "error": "$.data.home.homeReset.error"
       },
       "signout": {
         "request": "$.data.home.signout.request",

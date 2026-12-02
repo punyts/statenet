@@ -29,13 +29,16 @@ export interface LinkProperty {
 
 /**
  * How the inspector draws a property of a component: `field` for a literal field with the Link button beside it (a
- * text, a number, a whole number, a yes or no, an icon), `line` for a line "Not linked" with the button (a union, an
- * object, a list, a url), and null for one it does not draw (what the component keeps while it runs, a node, a map)
+ * text, a text that may also take plural forms, a number, a whole number, a yes or no, an icon), `line` for a line "Not
+ * linked" with the button (a union, an object, a list, a url), and null for one it does not draw (what the component
+ * keeps while it runs, a node, a map)
  */
 export function linkDrawn(property: LinkProperty): 'field' | 'line' | null {
     if (property.runtime === true) return null;
     const type = property.type;
     if (type === 'string' || type === 'number' || type === 'integer' || type === 'boolean' || type === 'icon') return 'field';
+    // A text's plural forms are a map beside the string: the field edits the string
+    if (Array.isArray(type) && type.includes('string') && type.every((each) => each === 'string' || each === 'map')) return 'field';
     if (Array.isArray(type)) return type.length > 0 && !type.some((each) => each === 'node' || each === 'map' || each === 'any') ? 'line' : null;
     return type === 'object' || type === 'array' || type === 'url' ? 'line' : null;
 }

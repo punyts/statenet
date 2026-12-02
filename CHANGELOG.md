@@ -1,6 +1,28 @@
 # Changelog
 
 ## Unreleased
+- **Your apps is each person's own page again.** `/` serves Magnetic's Your apps until the person edits theirs, then
+  their copy (`PersonPages`, as the editor; `?page=default` serves the seed's). `POST /home` makes the copy and answers
+  its id, `POST /home/reset` puts it back to Magnetic's. `PersonPages` gains `has` and `document` (moved from
+  `EditorApps`); the copy is left out of the boards, and the inspector leaves Your apps' models (`HOME_MODELS`) out of it,
+  as it does the editor's. Restores the owner's 2026-11-18 decision that Your apps is editable per person. Test: e2e
+  `pages.spec.ts`.
+- **Boards zoom like the editor.** A board page links `/assets/zoom.css` (`appPage`'s `zoom` option), so the zoom
+  between a board, the editor and the running app is one cross-document view transition. Test: e2e `apps.spec.ts`.
+- **Fix: an action's choice drawn again is not written again.** The inspector drops a choice of an action's row that
+  reports the value it was drawn with (`drawnChoice`). A choice heard while a write was being sent was queued and run
+  after it, against the action as written, so two parts chosen in turn wrote each other without end. Test: e2e
+  `inspector.spec.ts` ("Tell a part to… lists the parts…").
+- **Fix: a text that may take plural forms keeps its Text field and its computed values.** `linkDrawn` draws a
+  property of type `["string", "map"]` as a field, and `computedTakes` offers it "Shows a computed value"; text's
+  `_text` became that type with plural forms, and the inspector had dropped it. Tests:
+  `src/edge/http/linkChoices.test.ts` ("should draw a text that may take plural forms as a field…"),
+  `src/edge/http/computedValue.test.ts`, e2e `inspector.spec.ts` ("a text shows a computed value…").
+- **Fix: Undo and Redo outlive the page's own write.** The shell holds a revision read while a write of the page is
+  being sent until the write's answer, so the write's own revision, read first, no longer empties Undo and Redo as a
+  change made elsewhere. Test: e2e `inspector.spec.ts` ("three Undos…").
+- **The system seed's admin rows fit their height, and Your apps has Edit and Reset** (`seed/1`, built by
+  stateui-mcp's `system:build`). Tests: e2e `admin.spec.ts`, `pages.spec.ts`.
 - **Fix: the system seed's requests and confirmations** (`seed/1`, built by stateui-mcp's `system:build`). The
   pages' request rules set their effect's holder, which the server's data does not carry, instead of a path below it,
   and the Your apps confirmations listen on the modal's `footer` slot. Tests: e2e `home.spec.ts`, `profile.spec.ts`.

@@ -1,5 +1,5 @@
 import { runInNewContext } from 'node:vm';
-import { describeLink, LINK_CHOICES_JS, linkFits, linkGroups, linkWrites, unlinkWrites } from './linkChoices.js';
+import { describeLink, LINK_CHOICES_JS, linkDrawn, linkFits, linkGroups, linkWrites, unlinkWrites } from './linkChoices.js';
 import { INSPECT_JS } from './inspect.js';
 import { textsOf } from './text.js';
 import type { LinkGroup } from './linkChoices.js';
@@ -42,6 +42,18 @@ const SCOPE = {
 const FIELD = `${HOME}.field`;
 
 describe("The inspector's Link chooser", () => {
+    it('should draw a text that may take plural forms as a field, and leave out a map of anything else', () => {
+        // Arrange
+        const text = { type: ['string', 'map'], items: 'string' };
+        const options = { type: ['map'] };
+
+        // Act
+        const drawn = [linkDrawn(text), linkDrawn(options)];
+
+        // Assert
+        expect(drawn).toEqual(['field', null]);
+    });
+
     it('should fit a value to a property by its types: a whole number to a number, records to a list and a map, numbers to content', () => {
         // Act and Assert
         expect(linkFits('value', { type: 'string' }, 'string')).toBe(true);

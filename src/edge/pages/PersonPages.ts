@@ -14,6 +14,13 @@ export interface PageSource {
     make(name: string, services: StateUiServices): Promise<{ id: string; revision: number }>;
 }
 
+/** A person's copy of a page as the page mounts it: its id, assembled document and icons */
+export interface PersonPageDocument {
+    readonly id: string;
+    readonly document: Record<string, unknown>;
+    readonly icons: Record<string, string>;
+}
+
 /** What is kept of a person's copy: the version of Magnetic's it was made from, and the revision it was left at */
 interface Kept {
     readonly stamp?: string;
@@ -21,9 +28,9 @@ interface Kept {
 }
 
 /**
- * A person's own copy of one of Magnetic's pages (the editor): an app in their workspace, copied from Magnetic's
- * version the first time it is needed, and again when Magnetic's changes, unless the person changed theirs (its
- * revision is no longer the one Magnetic left). They open it in the editor like any app, and reset it to Magnetic's
+ * A person's own copy of one of Magnetic's pages (the editor, Your apps): an app in their workspace, copied from
+ * Magnetic's version the first time it is needed, and again when Magnetic's changes, unless the person changed theirs
+ * (its revision is no longer the one Magnetic left). They open it in the editor like any app, and reset it to Magnetic's
  */
 export class PersonPages {
     constructor(
@@ -50,6 +57,20 @@ export class PersonPages {
             if (madeMeanwhile !== undefined) return madeMeanwhile;
             return this.make(services, userId, stamp);
         });
+    }
+
+    /** Whether the person has a copy at all: Your apps serves Magnetic's until they edit theirs */
+    async has(services: StateUiServices): Promise<boolean> {
+        return (await this.existing(services)) !== undefined;
+    }
+
+    /** The person's copy as the page mounts it, made when they have none */
+    async document(services: StateUiServices, userId: string): Promise<PersonPageDocument> {
+        const id = await this.id(services, userId);
+        const app = await services.instanceViews.find(id);
+        if (app === undefined) throw new Error(`The person's copy of ${this.name} is gone`);
+        const message = await services.instanceViews.message(app, 'attach');
+        return { id, document: message.document as Record<string, unknown>, icons: { ...message.icons } };
     }
 
     /** Whether the person changed their copy since it was made */
