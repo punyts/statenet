@@ -10,7 +10,7 @@ import type { AccountStore, BudgetStore, ConnectionStore, EdgeStores, GrantStore
 import type { AppLogicLimits, InstanceNamespaceStore, PartKind, ServicesStorage } from '../../stateui/index.js';
 import { createAggregate, createLocalNode, SEED_OWNERS, seedDirOf } from '../../index.js';
 import type { LocalNode, WriteTokenPolicy } from '../../index.js';
-import type { Authority } from '@punyts/state-sync/authority';
+import type { Authority, EpochStorage } from '@punyts/state-sync/authority';
 import { isReported, report } from '@punyts/core';
 import type { Report } from '@punyts/core';
 import { atLeast, ensureServerOrgs, inviteServerAdmins, OrgError, samlIdentityProvider, type ServerOrg, ssoIdentityProvider, type TxtResolver } from '../stores/orgs.js';
@@ -18,7 +18,9 @@ import { type BudgetLimits, CHAT_SOURCE, DEFAULT_BUDGETS } from '../stores/agent
 import { DEVICE_LINK_MINUTES, SESSION_DAYS, sessionKeyOf } from '../stores/accounts.js';
 import { FEEDBACK_KINDS, FEEDBACK_PER_HOUR, MAX_FEEDBACK_LENGTH } from '../stores/feedback.js';
 import { type Grant, GRANT_RIGHTS, type GrantRight } from '../stores/sharing.js';
-import { isLanguage, isMode, languageOf, type Preferences } from '../stores/preferences.js';
+import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, NO_SETTINGS, SETTING_KEYS, settingsInUse } from '../person/settings.js';
+import type { PersonSettings, SettingsChange, SettingsSet } from '../person/settings.js';
+import { PersonSettingsNamespaces, PersonSettingsStore, SettingsRefused } from '../person/PersonSettingsNamespaces.js';
 import { msSince, routeOf } from '../http/reporting.js';
 import { ClaudeModel } from '../agent/AgentModel.js';
 import type { AgentModel } from '../agent/AgentModel.js';
@@ -81,12 +83,13 @@ import { SIDE } from '../side/SidePage.js';
 import type { PageAppDocument } from '../pages/SeedPages.js';
 import type { PageContract } from '../pages/contracts.js';
 import { APP_PAGE_CSS, APP_PAGE_JS, appPage } from '../http/appPage.js';
+import { SETTINGS_JS } from '../http/settingsScript.js';
 import { run } from '../stateui/run.js';
 import type { HomeCard, HomeData } from '../home/HomeApp.js';
 import type { Identity, Profile, User } from '../accounts/identity.js';
 import { OidcSignIn, safeNext, SignInError } from '../auth/OidcSignIn.js';
 import type { OidcProvider } from '../auth/OidcSignIn.js';
-import { httpOnlyCookie, readCookie, SESSION_COOKIE, sessionCookie, SIGN_IN_COOKIE } from '../http/cookies.js';
+import { httpOnlyCookie, PERSONA_COOKIE, readCookie, SESSION_COOKIE, sessionCookie, SIGN_IN_COOKIE } from '../http/cookies.js';
 import { LOGO_SVG } from '../http/logo.js';
 import { MAGNETIC_CSS, MAGNETIC_PAGE_CSP } from '../http/pages.js';
 import type { PageLook, SharedApp } from '../http/pages.js';
@@ -407,6 +410,45 @@ function sendPage(response: ServerResponse, html: string, status = 200, cookie?:
     response.end(html);
 }
 
+/** The persona this device uses, from its cookie; undefined for the base settings */
+function personaOf(request: IncomingMessage): string | undefined {
+    const persona = readCookie(request, PERSONA_COOKIE);
+    return isPersonaName(persona) ? persona : undefined;
+}
+
+/** How long a device keeps its persona: 400 days, the most a browser keeps a cookie */
+const PERSONA_COOKIE_SECONDS = 400 * 24 * 60 * 60;
+
+/**
+ * A change of settings a page posted, read strictly: each setting a string or null, each persona a name with a set of
+ * settings (or null); undefined when the body is not one. The model checks the values
+ */
+function settingsChangeOf(body: Record<string, unknown>): SettingsChange | undefined {
+    const change: { -readonly [K in keyof SettingsChange]: SettingsChange[K] } = {};
+    for (const key of SETTING_KEYS) {
+        const value = body[key];
+        if (value === undefined) continue;
+        if (value !== null && typeof value !== 'string') return undefined;
+        change[key] = value;
+    }
+    const personas = body['personas'];
+    if (personas !== undefined) {
+        if (typeof personas !== 'object' || personas === null || Array.isArray(personas)) return undefined;
+        const sets: Record<string, SettingsSet | null> = {};
+        for (const [name, set] of Object.entries(personas)) {
+            if (!isPersonaName(name)) return undefined;
+            if (set === null) {
+                sets[name] = null;
+                continue;
+            }
+            if (typeof set !== 'object' || Array.isArray(set)) return undefined;
+            sets[name] = set as SettingsSet;
+        }
+        change.personas = sets;
+    }
+    return change;
+}
+
 function sendJson(response: ServerResponse, status: number, body: unknown): void {
     response.writeHead(status, { ...COMMON_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     response.end(JSON.stringify(body));
@@ -518,7 +560,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         removeState: (workspaceId, addresses) => stateWriter.remove(workspaceId, addresses),
         origin: () => publicOrigin ?? origin
     });
-    const { accounts, sessions, deviceLinks, agentTokens, stamps, orgs, policies, domains, connections, sso, saml, scim, scimDirectory, keys, signInRules: rules, samlSignIn, budgets, credits, feedback, admins, grants, shareAnswers, preferences, beta } = stores;
+    const { accounts, sessions, deviceLinks, agentTokens, stamps, orgs, policies, domains, connections, sso, saml, scim, scimDirectory, keys, signInRules: rules, samlSignIn, budgets, credits, feedback, admins, grants, shareAnswers, beta } = stores;
     // Magnetic's own apps are made by one server at a time, as several may share the database
     const exclusive = backend.exclusive;
     const access = new AppAccess(stores);
@@ -610,6 +652,11 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const namespaceWorkspaces = backend.node.namespaces;
     /** The part changes the other servers on the database announce, skipping this server's own */
     const partChanges: PartChangeFeed = backend.node.partChanges;
+    /**
+     * People's settings, `<person>/settings` (docs/design/person-settings.md): hosted by the server itself and saved
+     * through the aggregate in the person's own workspace (its id is the person's)
+     */
+    const settingsNamespaces: PersonSettingsNamespaces = new PersonSettingsNamespaces(async (address): Promise<EpochStorage> => stateWriter.forWorkspace(await owners.idOfName(address.split('/')[0] ?? '')));
     /** This server's node of the statenet, when it is one of several on the database */
     const statenet =
         options.statenet === undefined || box === undefined
@@ -626,6 +673,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                   namespaces: namespaceWorkspaces,
                   partChanges,
                   owners,
+                  own: settingsNamespaces,
                   options: options.statenet,
                   report: (message, fields) => options.report.info(message, fields)
               });
@@ -671,7 +719,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                           open: () => workspacesRef?.openAll() ?? []
                       },
                       namespaceWorkspaces,
-                      owners
+                      owners,
+                      undefined,
+                      settingsNamespaces
                   ),
                   ownership: backend.node.ownership(),
                   ...(tokenContext !== undefined && { context: tokenContext }),
@@ -684,6 +734,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
      */
     const claims = local === undefined ? undefined : await backend.node.localClaims(local.node);
     const ownerNode = statenet === undefined ? (claims as NonNullable<typeof claims>).node : backend.node.patientNode(statenet.mesh.node);
+    /** The authority of a namespace this server orders, taken by its owner node; undefined when it cannot be taken */
+    const authorityAt = async (address: string): Promise<Authority | undefined> => ((await ownerNode.claim(address)) ? ownerNode.authorityOf(address) : undefined);
+    const personSettings = new PersonSettingsStore(authorityAt);
     /**
      * The node's write tokens (docs/design/statenet-write-token.md): a device of a signed-in person takes the authority
      * of a path it may write, on a socket of the server's own origin (`TOKEN_PATH`), and gives it back as one batch to
@@ -805,8 +858,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return found;
     };
 
-    /** How Magnetic looks and speaks to a signed-in person */
-    const lookOf = (request: IncomingMessage, userId: string): Promise<Preferences> => preferences.read(userId, request.headers['accept-language']);
+    /** A person's settings, by their id; none while the namespace cannot be reached */
+    const settingsOf = async (userId: string): Promise<PersonSettings> => {
+        await owners.ensure(userId);
+        return personSettings.read(owners.of(userId)).catch((error: unknown) => {
+            options.report.info('Settings not read', { error: error instanceof Error ? error.message : String(error) });
+            return NO_SETTINGS;
+        });
+    };
+    /** How Magnetic looks and speaks to a signed-in person: their settings with this device's persona laid over them */
+    const lookOf = async (request: IncomingMessage, userId: string): Promise<PageLook> => lookOfSettings(settingsInUse(await settingsOf(userId), personaOf(request)), request.headers['accept-language']);
     /** A workspace no person owns, held open while it is used */
     const fixedWorkspace = (workspaceId: string) => async (): Promise<{ services: StateUiServices; release: () => void }> => {
         const release = workspaces.retain(workspaceId);
@@ -1097,7 +1158,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const owner = owners.of(workspaceId);
             const self = owners.of(person);
             const heads = await stores.heads.heads(workspaceId, [`${owner}/`, `${self}/instance/`]);
-            const namespaces = heads.map((head) => ({
+            // a person's settings are read only by them and their edge (docs/design/person-settings.md)
+            const namespaces = heads.filter((head) => !isSettingsAddress(head.address)).map((head) => ({
                 address: head.address,
                 revision: head.revision,
                 updatedAt: head.updatedAt.toISOString(),
@@ -1452,7 +1514,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const newest = (a: { readonly updatedAt: Date }, b: { readonly updatedAt: Date }): number => b.updatedAt.getTime() - a.updatedAt.getTime();
         const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
         const sendBoard = async (title: string, data: Record<string, unknown>): Promise<void> =>
-            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data, zoom: true }));
+            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(APPS_PAGE, { blueprint: wantsDefault(request) }), data, zoom: true, settings: true }));
         if (which === undefined) {
             const orgWords = orgTextsOf(look.language);
             const roleWords = (role: string): string => orgWords[`orgs.role.${role}` as keyof typeof orgWords] ?? role;
@@ -1553,12 +1615,14 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             makeOrgs: !inBeta,
             usage,
             person: { name: user.name, email: user.email ?? '' },
-            requests: await pendingRequests.count((await managedWorkspaces(orgs, user)).map((workspace) => workspace.id))
+            requests: await pendingRequests.count((await managedWorkspaces(orgs, user)).map((workspace) => workspace.id)),
+            personas: Object.keys((await settingsOf(user.id)).personas),
+            persona: personaOf(request) ?? ''
         };
         sendAppPage(
             request,
             response,
-            appPage({ look, title: fill(t['home.pageTitle'], { brand: settings.current.name }), runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await homeDocument(request, services, user.id), data: homeData(data, look, await keptTab(services.instancesOf(user.id), HOME_APP_ID)) })
+            appPage({ look, title: fill(t['home.pageTitle'], { brand: settings.current.name }), runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await homeDocument(request, services, user.id), data: homeData(data, look, await keptTab(services.instancesOf(user.id), HOME_APP_ID)), settings: true })
         );
     }
 
@@ -1870,6 +1934,10 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             sendAsset(response, 'text/css', ZOOM_CSS);
             return true;
         }
+        if (method === 'GET' && path === '/assets/settings.js') {
+            sendAsset(response, 'text/javascript', SETTINGS_JS);
+            return true;
+        }
         if (method === 'GET' && path === '/assets/app-page.js') {
             sendAsset(response, 'text/javascript', APP_PAGE_JS);
             return true;
@@ -1952,21 +2020,69 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             sendJson(response, 200, { answered: answer[2] });
             return true;
         }
-        if (method === 'POST' && path === '/prefs') {
+        if (method === 'POST' && path === '/settings/person') {
+            // A change of the person's settings (docs/design/person-settings.md): the settings at `<person>/settings`,
+            // and the persona in use, which is this device's and goes in its cookie only
             const who = await signedIn(request);
             if (who === undefined) throw new HttpError(401, 'Sign in first', 'unauthorized');
             const body = await readJsonBody(request, MAX_FORM_BYTES);
-            const record = typeof body === 'object' && body !== null ? (body as Record<string, unknown>) : {};
-            const change: { mode?: Preferences['mode']; language?: Preferences['language'] } = {};
-            if (record['mode'] !== undefined) {
-                if (!isMode(record['mode'])) throw new HttpError(400, 'Unknown mode', 'invalid_request');
-                change.mode = record['mode'];
+            const record = typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Record<string, unknown>) : {};
+            const change = settingsChangeOf(record);
+            if (change === undefined) throw new HttpError(400, 'Not a change of settings', 'invalid_request');
+            await owners.ensure(who.user.id);
+            let settings = await settingsOf(who.user.id);
+            if (Object.keys(change).length > 0) {
+                try {
+                    settings = await personSettings.write(owners.of(who.user.id), change);
+                } catch (error) {
+                    if (error instanceof SettingsRefused) throw new HttpError(400, error.message, 'invalid_request');
+                    throw error;
+                }
             }
-            if (record['language'] !== undefined) {
-                if (!isLanguage(record['language'])) throw new HttpError(400, 'Unknown language', 'invalid_request');
-                change.language = record['language'];
+            const asked = record['persona'];
+            if (asked !== undefined && asked !== null && asked !== '' && !(isPersonaName(asked) && Object.hasOwn(settings.personas, asked))) {
+                throw new HttpError(400, 'No persona of that name', 'invalid_request');
             }
-            sendJson(response, 200, await preferences.write(who.user.id, request.headers['accept-language'], change));
+            const persona = asked === undefined ? personaOf(request) : isPersonaName(asked) ? asked : undefined;
+            const look = lookOfSettings(settingsInUse(settings, persona), request.headers['accept-language']);
+            response.writeHead(200, {
+                ...COMMON_HEADERS,
+                'Content-Type': 'application/json; charset=utf-8',
+                'Cache-Control': 'no-store',
+                ...(asked !== undefined && {
+                    'Set-Cookie': httpOnlyCookie(PERSONA_COOKIE, persona ?? '', { maxAge: persona === undefined ? 0 : PERSONA_COOKIE_SECONDS, secure: secureHere })
+                })
+            });
+            response.end(JSON.stringify({ ...look, persona: persona ?? '', personas: Object.keys(settings.personas) }));
+            return true;
+        }
+        if (method === 'GET' && path === '/settings/person/events') {
+            // The settings in use on this device while a page is open: each change of them, from this page or another
+            // page or device of the person, as the page's look and language (/assets/settings.js applies them)
+            const who = await signedIn(request);
+            if (who === undefined) throw new HttpError(401, 'Sign in first', 'unauthorized');
+            const persona = personaOf(request);
+            const accept = request.headers['accept-language'];
+            await owners.ensure(who.user.id);
+            response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
+            response.write(': open\n\n');
+            const send = (settings: PersonSettings): void => {
+                const look = lookOfSettings(settingsInUse(settings, persona), accept);
+                response.write(`data: ${JSON.stringify({ ...look, persona: persona ?? '', personas: Object.keys(settings.personas) })}\n\n`);
+            };
+            // a namespace let go here ends the stream: the page opens it again and it is heard where it is ordered now
+            const stop = await personSettings.listen(owners.of(who.user.id), send, () => response.end()).catch(() => undefined);
+            if (stop === undefined) {
+                response.end();
+                return true;
+            }
+            // the settings now, so a page that opens the stream again (another tab switched the persona) is in step
+            send(await personSettings.read(owners.of(who.user.id)));
+            const beat = setInterval(() => response.write(': beat\n\n'), 25_000);
+            response.on('close', () => {
+                clearInterval(beat);
+                stop();
+            });
             return true;
         }
         if (method === 'POST' && path === '/new') {
@@ -2642,7 +2758,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         grants,
         ...(statenet !== undefined && { statenet }),
         writeTokens: { url: `${(publicOrigin ?? origin).replace(/^http/, 'ws')}${TOKEN_PATH}`, tokens: writeTokens.tokens },
-        namespaceAt: async (address) => ((await ownerNode.claim(address)) ? ownerNode.authorityOf(address) : undefined),
+        namespaceAt: authorityAt,
         owners,
         stop: async () => {
             if (stopped) return;

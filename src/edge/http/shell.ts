@@ -86,7 +86,7 @@ export function shellPage(options: ShellPageOptions): string {
         '<link rel="stylesheet" href="/assets/page.css">',
         '<link rel="stylesheet" href="/assets/shell.css">',
         '</head>',
-        `<body class="view shell${options.editing ? ' editing' : ''}" data-host-keys="${ZOOM_KEYS.in} ${ZOOM_KEYS.out}" data-app-id="${escapeHtml(options.appId)}" data-app-name="${escapeHtml(options.name)}" data-board="${escapeHtml(boardOf(options))}"${options.workspace === undefined ? '' : ` data-workspace-name="${escapeHtml(options.workspace)}"`} data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page"${options.chunk3d === undefined ? '' : ` data-chunk-3d="${escapeHtml(options.chunk3d)}"`} data-view-kind="browser" data-namespace="${escapeHtml(options.namespace)}"${options.editing ? ' data-run="test"' : ''}${options.paths === undefined ? '' : ` data-paths="${escapeHtml(options.paths)}"`}${options.grant === undefined ? '' : ` data-grant="${escapeHtml(options.grant)}"`} data-mode="${options.look.mode}" data-locale="${escapeHtml(options.locale ?? options.look.language)}"${options.blank === true ? ' data-blank="true"' : ''} data-status="loading">`,
+        `<body class="view shell${options.editing ? ' editing' : ''}" data-host-keys="${ZOOM_KEYS.in} ${ZOOM_KEYS.out}" data-app-id="${escapeHtml(options.appId)}" data-app-name="${escapeHtml(options.name)}" data-board="${escapeHtml(boardOf(options))}"${options.workspace === undefined ? '' : ` data-workspace-name="${escapeHtml(options.workspace)}"`} data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page"${options.chunk3d === undefined ? '' : ` data-chunk-3d="${escapeHtml(options.chunk3d)}"`} data-view-kind="browser" data-namespace="${escapeHtml(options.namespace)}"${options.editing ? ' data-run="test"' : ''}${options.paths === undefined ? '' : ` data-paths="${escapeHtml(options.paths)}"`}${options.grant === undefined ? '' : ` data-grant="${escapeHtml(options.grant)}"`} data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${escapeHtml(options.locale ?? options.look.language)}"${options.blank === true ? ' data-blank="true"' : ''} data-status="loading">`,
         '<div class="editor" id="editor"></div>',
         '<div class="alone" id="alone"></div>',
         `<p class="hint" id="hint" role="status" hidden>${escapeHtml(t['shell.hintBefore'])} <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>-</kbd> ${escapeHtml(t['shell.hintAfter'])}</p>`,
@@ -94,6 +94,7 @@ export function shellPage(options: ShellPageOptions): string {
         textBlock(options.look.language, options.brand),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
+        '<script type="module" src="/assets/settings.js"></script>',
         '<script type="module" src="/assets/shell.js"></script>',
         '<script type="module" src="/assets/inspect.js"></script>',
         '<script type="module" src="/assets/screens.js"></script>',
@@ -851,15 +852,26 @@ function scheduleDrawerClose() {
     drawerTimer = setTimeout(() => ed({ drawerHidden: true }), CLOSE_AFTER_MS);
 }
 
+// A choice of appearance or language writes the person's settings (/assets/settings.js): a mode shows at once in the
+// editor and the app, a language loads the page again without the choices sheet open
 async function choose(change) {
     try {
-        const response = await fetch('/prefs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change) });
-        if (!response.ok) throw new Error('refused');
-        // The choice is made: the page loads again without the choices sheet open
-        go({ open: address.open.filter((name) => name !== 'prefs') });
-        location.reload();
-    } catch { ed({ prefsStatus: T['prefs.failed'] }); }
+        if (change.language !== undefined) go({ open: address.open.filter((name) => name !== 'prefs') });
+        await window.magneticSettings.write(change);
+        ed({ prefsStatus: '' });
+    } catch {
+        ed({ prefsStatus: T['prefs.failed'] });
+        if (panel) panel.view({ mode: document.documentElement.dataset.mode || 'system', locale: document.documentElement.lang || 'en' });
+    }
 }
+
+// The person's settings changed (here, on another page or another device): the editor and the app show the new look
+window.addEventListener('magnetic:settings', (event) => {
+    const changed = event.detail.changed;
+    if (Object.keys(changed).length === 0) return;
+    if (panel) panel.view(changed);
+    host.view(changed);
+});
 
 heardListeners.push((name, payload) => {
     const value = valueOf(payload);
@@ -1457,8 +1469,6 @@ function showAll() {
         size,
         frame,
         frames: Object.fromEntries(SIZES[size].map((key) => [key, { _label: key.replace('x', ' × ') }])),
-        mode: document.documentElement.dataset.mode || 'system',
-        language: document.documentElement.lang || 'en',
         blank,
         notBlank: !blank,
         hintHidden: hintClosed || !blank || chatOpen || noScreens || appView,

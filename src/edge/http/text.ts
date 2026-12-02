@@ -1,4 +1,4 @@
-import type { Language } from '../stores/preferences.js';
+import type { Language } from '../person/settings.js';
 
 /**
  * Magnetic's own words, in each language it speaks. English is the source; every other language must have every key
@@ -55,6 +55,8 @@ const EN = {
     'prefs.dark': 'Dark',
     'prefs.language': 'Language',
     'prefs.failed': 'The choice could not be saved.',
+    'prefs.persona': 'Persona',
+    'prefs.basePersona': 'The base settings',
 
     // The editor's page
     'shell.allApps': 'All your apps',
@@ -889,6 +891,8 @@ const DE: Texts = {
     'prefs.dark': 'Dunkel',
     'prefs.language': 'Sprache',
     'prefs.failed': 'Die Auswahl konnte nicht gespeichert werden.',
+    'prefs.persona': 'Persona',
+    'prefs.basePersona': 'Die Grundeinstellungen',
     'shell.allApps': 'Alle deine Apps',
     'shell.frameSize': 'Gerät',
     'shell.frameDimensions': 'Bildschirmgröße',
@@ -1712,6 +1716,8 @@ const FR: Texts = {
     'prefs.dark': 'Sombre',
     'prefs.language': 'Langue',
     'prefs.failed': 'Le choix n’a pas pu être enregistré.',
+    'prefs.persona': 'Persona',
+    'prefs.basePersona': 'Les réglages de base',
     'shell.allApps': 'Toutes vos applications',
     'shell.frameSize': 'Appareil',
     'shell.frameDimensions': 'Taille d’écran',
@@ -2535,6 +2541,8 @@ const ES: Texts = {
     'prefs.dark': 'Oscuro',
     'prefs.language': 'Idioma',
     'prefs.failed': 'No se pudo guardar la elección.',
+    'prefs.persona': 'Persona',
+    'prefs.basePersona': 'Los ajustes básicos',
     'shell.allApps': 'Todas tus aplicaciones',
     'shell.frameSize': 'Dispositivo',
     'shell.frameDimensions': 'Tamaño de pantalla',

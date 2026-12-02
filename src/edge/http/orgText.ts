@@ -1,4 +1,4 @@
-import type { Language } from '../stores/preferences.js';
+import type { Language } from '../person/settings.js';
 
 /**
  * The words of the org settings pages, in each language Magnetic speaks. English is the source; every other language

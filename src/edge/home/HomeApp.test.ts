@@ -16,7 +16,7 @@ function memoryInstances(): UiInstanceRepository {
 }
 
 describe('Your apps', () => {
-    it("should write the person's lists keyed by id in their order, what waits for them, and their choices twice", () => {
+    it("should write the person's lists keyed by id in their order, what waits for them, and their personas", () => {
         // Act
         const data = homeData(
             {
@@ -29,7 +29,9 @@ describe('Your apps', () => {
                 makeOrgs: false,
                 requests: 2,
                 usage: { line: 'You have used $1.20 of $5.00.', today: 'Today: $0.20', usedCents: 120, totalCents: 0, tone: 'warning' },
-                person: { name: 'Bob', email: 'bob@example.com' }
+                person: { name: 'Bob', email: 'bob@example.com' },
+                personas: ['work'],
+                persona: 'work'
             },
             { mode: 'dark', language: 'de' }
         );
@@ -38,7 +40,8 @@ describe('Your apps', () => {
         expect(Object.keys(data['$.data.apps'] as object)).toEqual(['app-two', 'app-one']);
         expect(data['$.data.orgs']).toEqual({});
         expect(data['$.data.invites']).toEqual({ 'invite-one': { id: 'invite-one', name: 'Join Acme', note: 'As builder' } });
-        expect(data['$.data.home']).toMatchObject({ admin: true, makeOrg: false, mode: 'dark', modeNow: 'dark', language: 'de', languageNow: 'de', name: 'Bob', totalCents: 1, usageTone: 'warning' });
+        expect(data['$.data.home']).toMatchObject({ admin: true, makeOrg: false, persona: 'work', personas: { '-': { _label: 'Die Grundeinstellungen' }, work: { _label: 'work' } }, noPersonas: false, name: 'Bob', totalCents: 1, usageTone: 'warning' });
+        expect(data['$.data.home']).not.toHaveProperty('mode');
         expect((data['$.data.home'] as { requestsLine: string }).requestsLine).toMatch(/^2 /);
     });
 

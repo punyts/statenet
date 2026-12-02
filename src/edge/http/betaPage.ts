@@ -3,7 +3,7 @@ import { usd } from './billingPage.js';
 import { htmlOpen } from './pages.js';
 import type { PageLook } from './pages.js';
 import { fill } from './text.js';
-import type { Language } from '../stores/preferences.js';
+import type { Language } from '../person/settings.js';
 
 /** The words of the beta page, in each language Magnetic speaks; every language has every key (the type checks it) */
 const EN = {

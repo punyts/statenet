@@ -35,6 +35,8 @@ export * from './inspector/constants.js';
 export * from './locale/LocalePage.js';
 export * from './logic/LogicPage.js';
 export * from './orgs/AppAccess.js';
+export * from './person/PersonSettingsNamespaces.js';
+export * from './person/settings.js';
 export * from './pages/contracts.js';
 export * from './requests/PendingRequests.js';
 export * from './screens/ScreensPage.js';

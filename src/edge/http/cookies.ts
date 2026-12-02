@@ -4,6 +4,11 @@ import type { IncomingMessage } from 'node:http';
 export const SESSION_COOKIE = 'statenet_session';
 /** The cookie that ties a provider sign-in in flight to the browser that started it */
 export const SIGN_IN_COOKIE = 'statenet_signin';
+/**
+ * The cookie that holds the persona this device uses (docs/design/person-settings.md): the persona in use is per device
+ * (`@local`), never stored in the person's settings, and the edge reads it to serve a page in the persona's set
+ */
+export const PERSONA_COOKIE = 'magnetic_persona';
 
 /** The value of one cookie of a request, or `undefined` */
 export function readCookie(request: IncomingMessage, name: string): string | undefined {

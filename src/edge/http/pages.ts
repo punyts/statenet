@@ -1,9 +1,14 @@
-import type { Language, Mode } from '../stores/preferences.js';
+import type { Language, Mode, Motion } from '../person/settings.js';
 
-/** How a page of Magnetic looks and speaks: the person's choice, or the browser's language and the system's mode */
+/**
+ * How a page of Magnetic looks and speaks: the person's settings in use (docs/design/person-settings.md), or the
+ * browser's language and the system's mode and motion
+ */
 export interface PageLook {
     readonly language: Language;
     readonly mode: Mode;
+    /** Absent: the system's */
+    readonly motion?: Motion;
 }
 
 /** The colours of Magnetic's pages: light, then dark from the system unless the person chose light, or dark by choice */
@@ -14,9 +19,9 @@ export function schemeCss(light: string, dark: string): string {
 @media (prefers-color-scheme: dark) { :root:not([data-mode="light"]) { ${dark} } }`;
 }
 
-/** The opening `<html>` of a page in a language and mode */
+/** The opening `<html>` of a page in a language, mode and motion */
 export function htmlOpen(look: PageLook): string {
-    return `<html lang="${look.language}" data-mode="${look.mode}">`;
+    return `<html lang="${look.language}" data-mode="${look.mode}" data-motion="${look.motion ?? 'system'}">`;
 }
 
 /** The policy of Magnetic's own pages: its stylesheet, forms that post to itself, profile pictures over HTTPS */

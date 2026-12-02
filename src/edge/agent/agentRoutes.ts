@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { HttpError } from '../../stateui/index.js';
 import type { ToolOutcome, UiToolDefinition } from '../../stateui/index.js';
 import { isAgentAsk, sessionKeyOf } from '../stores/accounts.js';
-import { languageOf } from '../stores/preferences.js';
+import { languageOf } from '../person/settings.js';
 import { type User } from '../accounts/identity.js';
 import { fill, textsOf } from '../http/text.js';
 import { asAgent } from './acting.js';

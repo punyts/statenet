@@ -507,7 +507,7 @@
                                 "component": "selectField",
                                 "size": "sm",
                                 "_label": "Appearance",
-                                "<-value": "$.data.home.mode",
+                                "value": "{{ $.theme.active.mode }}",
                                 "options": {
                                   "system": {
                                     "_label": "Match the system"
@@ -518,13 +518,14 @@
                                   "dark": {
                                     "_label": "Dark"
                                   }
-                                }
+                                },
+                                "@id": "settingsMode"
                               },
                               "language": {
                                 "component": "selectField",
                                 "size": "sm",
                                 "_label": "Language",
-                                "<-value": "$.data.home.language",
+                                "value": "{{ $.locale }}",
                                 "options": {
                                   "en": {
                                     "_label": "English"
@@ -538,7 +539,18 @@
                                   "es": {
                                     "_label": "Español"
                                   }
-                                }
+                                },
+                                "@id": "settingsLanguage"
+                              },
+                              "persona": {
+                                "component": "selectField",
+                                "size": "sm",
+                                "_label": "Persona",
+                                "<-value": "$.data.home.persona",
+                                "options": {},
+                                "<-options": "$.data.home.personas",
+                                "<-hidden": "$.data.home.noPersonas",
+                                "@id": "settingsPersona"
                               }
                             }
                           },
@@ -912,6 +924,9 @@
                                       "_label": "Español"
                                     }
                                   }
+                                },
+                                "persona": {
+                                  "_label": "Persona"
                                 }
                               }
                             },
@@ -1190,6 +1205,9 @@
                                       "_label": "Español"
                                     }
                                   }
+                                },
+                                "persona": {
+                                  "_label": "Persona"
                                 }
                               }
                             },
@@ -1468,6 +1486,9 @@
                                       "_label": "Español"
                                     }
                                   }
+                                },
+                                "persona": {
+                                  "_label": "Persona"
                                 }
                               }
                             },
@@ -2013,42 +2034,6 @@
           }
         ]
       },
-      "mode": {
-        "when": {
-          "path": "$.data.home.mode",
-          "if": "!empty($.data.home.modeNow) && $trigger != $.data.home.modeNow"
-        },
-        "do": [
-          {
-            "command": "set",
-            "target": "$.data.home.prefs",
-            "value": {
-              "request": {
-                "mode": "{{ $trigger }}",
-                "at": "{{ now() }}"
-              }
-            }
-          }
-        ]
-      },
-      "language": {
-        "when": {
-          "path": "$.data.home.language",
-          "if": "!empty($.data.home.languageNow) && $trigger != $.data.home.languageNow"
-        },
-        "do": [
-          {
-            "command": "set",
-            "target": "$.data.home.prefs",
-            "value": {
-              "request": {
-                "language": "{{ $trigger }}",
-                "at": "{{ now() }}"
-              }
-            }
-          }
-        ]
-      },
       "tab": {
         "when": {
           "path": "$.data.home.tab",
@@ -2069,18 +2054,6 @@
                 "at": "{{ now() }}"
               }
             }
-          }
-        ]
-      },
-      "chosen": {
-        "when": {
-          "path": "$.data.home.prefs.value",
-          "if": "!empty($trigger)"
-        },
-        "do": [
-          {
-            "command": "navigate",
-            "target": "/"
           }
         ]
       },
@@ -2388,39 +2361,6 @@
           }
         ]
       },
-      "prefs-error": {
-        "when": {
-          "path": "$.data.home.prefs.error",
-          "if": "!empty($trigger)"
-        },
-        "do": [
-          {
-            "command": "set",
-            "target": "$.data.home.error",
-            "value": "{{ $trigger.reason }}"
-          },
-          {
-            "command": "set",
-            "target": "$.data.home.accepting",
-            "value": ""
-          },
-          {
-            "command": "set",
-            "target": "$.data.home.rejecting",
-            "value": ""
-          },
-          {
-            "command": "set",
-            "target": "$.data.home.joining",
-            "value": ""
-          },
-          {
-            "command": "set",
-            "target": "$.data.home.declining",
-            "value": ""
-          }
-        ]
-      },
       "editor-error": {
         "when": {
           "path": "$.data.home.editor.error",
@@ -2578,14 +2518,6 @@
         "status": "$.data.home.invite.status",
         "value": "$.data.home.invite.value",
         "error": "$.data.home.invite.error"
-      },
-      "prefs": {
-        "request": "$.data.home.prefs.request",
-        "method": "POST",
-        "route": "/prefs",
-        "status": "$.data.home.prefs.status",
-        "value": "$.data.home.prefs.value",
-        "error": "$.data.home.prefs.error"
       },
       "tabKept": {
         "request": "$.data.home.tabKept.request",

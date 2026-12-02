@@ -56,12 +56,27 @@ export interface OwnerLearning {
 }
 
 /**
- * The namespaces a server's owner node orders, started in the workspace `NamespaceWorkspaces` names for each address:
- * an instance, a part, the part index or a dataset, under the epoch the node took it under
+ * Namespaces the server hosts itself rather than in a workspace's services: a person's settings
+ * (docs/design/person-settings.md). Each is still saved through the aggregate in a workspace
  */
-export function namespaceHost(workspaces: StatenetWorkspaces, namespaces: Pick<NamespaceWorkspaces, 'of'>, owners?: OwnerLearning, taken?: (address: string, workspaceId: string) => void): NamespaceHost {
+export interface ServerNamespaces {
+    holds(address: string): boolean;
+    hosted(address: string, epoch: number): Promise<Authority>;
+    release(address: string): Promise<void>;
+}
+
+/**
+ * The namespaces a server's owner node orders, started in the workspace `NamespaceWorkspaces` names for each address:
+ * an instance, a part, the part index or a dataset, under the epoch the node took it under; or by the server itself
+ * (`own`)
+ */
+export function namespaceHost(workspaces: StatenetWorkspaces, namespaces: Pick<NamespaceWorkspaces, 'of'>, owners?: OwnerLearning, taken?: (address: string, workspaceId: string) => void, own?: ServerNamespaces): NamespaceHost {
     return {
         authority: async (address, epoch): Promise<Authority> => {
+            if (own?.holds(address) === true) {
+                await owners?.learn(address.split('/')[0] ?? '');
+                return own.hosted(address, epoch);
+            }
             const workspaceId = await namespaces.of(address);
             if (workspaceId === undefined) throw new Error(`No workspace is known for ${address}`);
             taken?.(address, workspaceId);
@@ -72,6 +87,7 @@ export function namespaceHost(workspaces: StatenetWorkspaces, namespaces: Pick<N
             return authority;
         },
         release: async (address) => {
+            if (own?.holds(address) === true) return own.release(address);
             const workspaceId = await namespaces.of(address);
             const services = workspaceId === undefined ? undefined : await workspaces.peek(workspaceId)?.catch(() => undefined);
             await services?.releaseInstance(address);
@@ -90,6 +106,8 @@ export interface StatenetNodeOptions {
     /** The part changes the other servers announce; absent, none are heard */
     readonly partChanges?: PartChangeFeed;
     readonly owners?: OwnerLearning;
+    /** The namespaces the server hosts itself (a person's settings) */
+    readonly own?: ServerNamespaces;
     readonly options: StatenetOptions;
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
 }
@@ -115,7 +133,7 @@ export interface StatenetNode {
  * this server takes over is started in the workspace `namespaces` names
  */
 export async function startStatenetNode(made: StatenetNodeOptions): Promise<StatenetNode> {
-    const { authority, directory, workspaces, namespaces, options, report, owners } = made;
+    const { authority, directory, workspaces, namespaces, options, report, owners, own } = made;
     const nodeId = options.nodeId ?? `${hostname().toLowerCase().replace(/[^a-z0-9-]+/g, '-')}-${randomUUID().slice(0, 8)}`;
     const region = options.region ?? '';
     const group = options.group ?? hostname().toLowerCase().replace(/[^a-z0-9.-]+/g, '-');
@@ -129,7 +147,7 @@ export async function startStatenetNode(made: StatenetNodeOptions): Promise<Stat
     const record = (address: string, workspaceId: string): Promise<void> => namespaces.record(address, workspaceId);
     /** The workspaces of the namespaces this server took over, so it keeps them open */
     const recorded = new Map<string, string>();
-    const host = namespaceHost(workspaces, namespaces, owners, (address, workspaceId) => recorded.set(address, workspaceId));
+    const host = namespaceHost(workspaces, namespaces, owners, (address, workspaceId) => recorded.set(address, workspaceId), own);
 
     const readDirectory = async (): Promise<void> => {
         const before = JSON.stringify(view.nodes);

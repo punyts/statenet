@@ -20,6 +20,11 @@ export interface AppPageOptions {
      * transition (`/assets/zoom.css`), as the shell it zooms to and from does
      */
     readonly zoom?: boolean;
+    /**
+     * A page of a signed-in person: it hears their settings while it is open (`/assets/settings.js`), and its app's
+     * nodes `settingsMode`, `settingsMotion`, `settingsLanguage` and `settingsPersona` write them
+     */
+    readonly settings?: boolean;
 }
 
 /** JSON in a page, never run: `<` is escaped so nothing in it can close the block */
@@ -46,12 +51,13 @@ export function appPage(options: AppPageOptions): string {
         '<link rel="stylesheet" href="/assets/app-page.css">',
         ...(options.zoom === true ? ['<link rel="stylesheet" href="/assets/zoom.css">'] : []),
         '</head>',
-        `<body class="view app-page" data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page" data-mode="${options.look.mode}" data-locale="${options.look.language}">`,
+        `<body class="view app-page" data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page" data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${options.look.language}">`,
         '<div class="page-app" id="page-app"></div>',
         block('page-app-document', options.app),
         block('page-app-data', options.data),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
+        ...(options.settings === true ? ['<script type="module" src="/assets/settings.js"></script>'] : []),
         '<script type="module" src="/assets/app-page.js"></script>',
         '</body>',
         '</html>',
@@ -66,7 +72,12 @@ html, body.app-page { height: 100%; margin: 0; overflow: hidden; background: var
 .page-app > .stateui-panel { position: absolute; inset: 0; overflow: auto; }
 `;
 
-/** `/assets/app-page.js`, after the host script: mounts the app, may leave the page, and writes the server's data */
+/**
+ * `/assets/app-page.js`, after the host script: mounts the app, may leave the page, and writes the server's data. On a
+ * page with the person's settings (`/assets/settings.js`), a change of a settings menu (`settingsMode`,
+ * `settingsMotion`, `settingsLanguage`, `settingsPersona`, its value '-' for the base settings) writes them, and a new
+ * mode or motion is shown in the app
+ */
 export const APP_PAGE_JS = String.raw`const read = (id) => JSON.parse(document.getElementById(id).textContent);
 const app = read('page-app-document');
 const data = read('page-app-data');
@@ -75,4 +86,20 @@ const panel = window.stateuiHost.mount(holder, { ...app, inPage: true, leave: tr
 holder.addEventListener('stateui:ready', () => {
     panel.write(Object.entries(data).map(([path, value]) => ({ path, value })), { logic: true });
 }, { once: true });
+const SETTINGS = { settingsMode: 'mode', settingsMotion: 'motion', settingsLanguage: 'language', settingsPersona: 'persona' };
+holder.addEventListener('stateui:raised', (event) => {
+    const report = event.detail || {};
+    const key = SETTINGS[report.id];
+    if (key === undefined || report.event !== 'change' || window.magneticSettings === undefined) return;
+    const value = report.value !== null && typeof report.value === 'object' ? report.value.value : report.value;
+    if (typeof value !== 'string') return;
+    // A choice that is not saved is taken back: the app shows the look the page has
+    window.magneticSettings.write({ [key]: key === 'persona' && value === '-' ? '' : value }).catch(() => {
+        panel.view({ mode: document.documentElement.dataset.mode || 'system', motion: document.documentElement.dataset.motion || 'system' });
+    });
+});
+window.addEventListener('magnetic:settings', (event) => {
+    const changed = event.detail.changed;
+    if (Object.keys(changed).length > 0) panel.view(changed);
+});
 `;

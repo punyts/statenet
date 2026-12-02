@@ -1,9 +1,12 @@
 import { fill, textsOf } from '../http/text.js';
 import type { UiInstanceRepository } from '../../stateui/index.js';
-import type { Preferences } from '../stores/preferences.js';
+import type { PageLook } from '../http/pages.js';
 
 /** The system seed's app of "Your apps" (stateui-mcp's `scripts/system/home.mjs`), served at `/` */
 export const HOME_PAGE = 'magnetic-home';
+
+/** The persona menu's option for the base settings: never a persona's name, which starts with a letter */
+export const BASE_PERSONA = '-';
 
 /** The models of Your apps' data: the inspector leaves them out of a person's copy */
 export const HOME_MODELS: readonly string[] = ['magnetic-home', 'magnetic-card'];
@@ -77,6 +80,12 @@ export interface HomeData {
     readonly person?: { readonly name: string; readonly email: string };
     /** How many changes people asked for wait for this person's decision (docs/design/statenet-requests.md, R3c) */
     readonly requests?: number;
+    /**
+     * The person's personas by name, and the one this device uses ('' for the base settings): the Profile tab's persona
+     * menu shows while there is one (docs/design/person-settings.md)
+     */
+    readonly personas?: readonly string[];
+    readonly persona?: string;
 }
 
 /** The cards of a list, keyed by id in their order, as a record grid reads them */
@@ -86,10 +95,12 @@ function byId(cards: readonly HomeCard[]): Record<string, HomeCard> {
 
 /**
  * What the page writes into Your apps once it is ready, by state path (src/http/appPage.ts): the lists of cards and the
- * person's record, whose `modeNow`, `languageNow` and `tabNow` let the page's logic tell a choice from the server's own
- * write; `tab` is the one the person last showed (`keptTab`)
+ * person's record, whose `tabNow` lets the page's logic tell a choice from the server's own write; `tab` is the one the
+ * person last showed (`keptTab`). The look and language are not data: the page loads the app in them (`$.theme.active`,
+ * `$.locale`), and its Profile tab's menus write the person's settings (`/assets/app-page.js`)
  */
-export function homeData(data: HomeData, prefs: Preferences, tab: string = FIRST_TAB): Record<string, unknown> {
+export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB): Record<string, unknown> {
+    const personas = data.personas ?? [];
     const usage = data.usage ?? { line: '', today: '', usedCents: 0, totalCents: 1, tone: 'accent' };
     const requests = data.requests ?? 0;
     return {
@@ -99,15 +110,14 @@ export function homeData(data: HomeData, prefs: Preferences, tab: string = FIRST
         '$.data.home': {
             tab,
             tabNow: tab,
-            requestsLine: requests === 0 ? '' : fill(textsOf(prefs.language)['home.requestsWaiting'], { count: String(requests) }),
+            requestsLine: requests === 0 ? '' : fill(textsOf(look.language)['home.requestsWaiting'], { count: String(requests) }),
             admin: data.admin === true,
             makeOrg: data.makeOrgs !== false,
             name: data.person?.name ?? '',
             email: data.person?.email ?? '',
-            mode: prefs.mode,
-            modeNow: prefs.mode,
-            language: prefs.language,
-            languageNow: prefs.language,
+            persona: data.persona === undefined || data.persona === '' ? BASE_PERSONA : data.persona,
+            personas: Object.fromEntries([[BASE_PERSONA, { _label: textsOf(look.language)['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])]),
+            noPersonas: personas.length === 0,
             usageLine: usage.line,
             usageToday: usage.today,
             usedCents: usage.usedCents,

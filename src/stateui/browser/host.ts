@@ -44,15 +44,17 @@
  * `server`; a whole state the sync client loads comes as one change of `$.data`).
  *
  * A frame stays hidden (`visibility: hidden`) until its runtime says `ready`. Its `load` carries the mode, the language and
- * the screen to open, which the runtime applies in the same task as the mount, so the first frame painted is the app
+ * the screen to open (the mode and motion from the body's `data-mode` and `data-motion`, the person's settings), which the runtime applies in the same task as the mount, so the first frame painted is the app
  * as the person chose it: no blank page, and no light theme before a dark one.
  *
  * `window.stateuiHost` serves an editor laid over the page:
  * - `inspect({ at: { x, y } } | { paths })` asks the app frame about its nodes (the `inspect` message of the runtime)
  *   and resolves with its `inspected` answer, or undefined when the frame does not answer within `INSPECT_TIMEOUT_MS`.
  * - `navigate(screen, params?)` moves the app frame to a screen, as `?screen=` does (once it is ready, if it is not yet).
- * - `view({ locale })` shows the live app in another language, as the server's `locale` message does: a `locale`
- *   message to the runtime once it is ready, else the language of its next load. It is the view's own: nothing is synced
+ * - `view({ locale?, mode?, motion? })` shows the live app in another language, as the server's `locale` message does: a `locale`
+ *   message to the runtime once it is ready, else the language of its next load. A mode or motion is the person's
+ *   settings (docs/design/person-settings.md): applied as a view-only overlay, and skipped in an instance whose person
+ *   chose that kind inside the app (`$.theme.active.<kind>` in the synced instance), which wins there. It is the view's own: nothing is synced
  *   (the runtime writes an overlay with origin `locale`), and later loads keep it. Text that is not a language code
  *   (`isLanguageCode`) is ignored. A code the app and the library lack is refused by the runtime with
  *   `SUI-LOCALE-UNKNOWN`: the view keeps the language it shows (a refused load shows the app's own), and the error is
@@ -65,10 +67,10 @@
  * - `mount(element, { document, icons?, keys?, inPage? })` puts a second runtime frame in `element` (with `inPage`, in
  *   the page surface, a runtime on an element of the page instead, whose `embeddedApp` nodes reach `apps`), driven by the page alone: it
  *   is loaded in `standalone` mode with the document given and the page's language and mode (`data-locale`,
- *   `data-mode` on the body), takes the page's writes and commands, and raises the reports of its nodes with an
+ *   `data-mode`, `data-motion` on the body), takes the page's writes and commands, and raises the reports of its nodes with an
  *   `@id` on `element` (not on `window`) as `stateui:raised`; a chord named in `keys` comes to `window` as `stateui:key`. It never syncs.
  *   The panel it returns also has `inspect` (as above, of its own frame), `watch(paths, listener)` (where those nodes
- *   are, now and whenever they move, and the popovers open in the frame), `view({ locale?, mode? })` and `frame()`. Magnetic draws its whole editor, and
+ *   are, now and whenever they move, and the popovers open in the frame), `view({ locale?, mode?, motion? })` and `frame()`. Magnetic draws its whole editor, and
  *   its sign-in and link pages, with it.
  *
  * - `apps` is the page's app host (`AppHost` of `@punyts/stateui-app`), for an `embeddedApp` in an app the page mounts
@@ -420,6 +422,10 @@ export class LiveView {
     /** Counts the loads and in-place renders, so the server can drop the errors an earlier one reported */
     private load = 0;
     private mode: string | undefined;
+    /** True when the address asked for the mode (`?mode=`): it wins over the person's choice inside the app */
+    private readonly modeAsked: boolean;
+    /** The person's motion setting (`data-motion`), sent with each load as the mode is */
+    private motion: string | undefined;
     /**
      * The overlay this view applied for the server (a screenshot's mode, `?mode=`), by kind: the change it causes stays
      * in this view and is not synced as the person's choice. Any other change of that kind clears it
@@ -466,7 +472,9 @@ export class LiveView {
         this.syncStatus = { mode: 'full', status: 'connecting', waiting: 0 };
         const query = new URLSearchParams(window.location.search);
         // The address wins over what the page says (`data-mode`, `data-locale`): a page sets the person's choice
+        this.modeAsked = query.get('mode') !== null;
         this.mode = query.get('mode') ?? body.dataset['mode'] ?? undefined;
+        this.motion = body.dataset['motion'] || undefined;
         const locale = query.get('locale') ?? body.dataset['locale'];
         this.locale = isLanguageCode(locale) ? locale : undefined;
         const screen = query.get('screen');
@@ -796,6 +804,10 @@ export class LiveView {
         const at = this.openAt;
         this.openAt = undefined;
         const streams = streamsSource(this.body.dataset['paths'], this.body.dataset['grant'], window.location.href);
+        // The person's settings sit under their instance of the app: a mode or motion chosen inside it wins there
+        const active: Record<string, string> = {};
+        if (this.mode !== undefined && (this.modeAsked || !this.instanceChose('mode'))) active['mode'] = this.mode;
+        if (this.motion !== undefined && !this.instanceChose('motion')) active['motion'] = this.motion;
         this.post({
             type: 'load',
             document: app.document,
@@ -804,7 +816,7 @@ export class LiveView {
             ...(icons !== undefined && { icons }),
             ...(this.chunk3d !== undefined && { chunks: { '3d': this.chunk3d } }),
             ...(this.hostKeys.length > 0 && { keys: this.hostKeys }),
-            ...(this.mode !== undefined && { active: { mode: this.mode } }),
+            ...(Object.keys(active).length > 0 && { active }),
             ...(this.locale !== undefined && { locale: this.locale }),
             ...(at !== undefined && { open: at }),
             ...(streams !== undefined && { streams })
@@ -929,8 +941,22 @@ export class LiveView {
      * Shows the app in another language, as the server's `locale` message does: posted to the runtime when it is ready,
      * else held and sent with the next load. Nothing is synced. Text that is not a language code is ignored
      */
-    view(change: { readonly locale: string }): void {
-        this.onServerMessage({ type: 'locale', locale: change.locale });
+    view(change: { readonly locale?: string; readonly mode?: string; readonly motion?: string }): void {
+        if (change.locale !== undefined) this.onServerMessage({ type: 'locale', locale: change.locale });
+        if (change.mode !== undefined && !this.modeAsked) {
+            this.mode = change.mode;
+            if (this.ready && !this.instanceChose('mode')) this.postViewTheme('mode', change.mode);
+        }
+        if (change.motion !== undefined) {
+            this.motion = change.motion;
+            if (this.ready && !this.instanceChose('motion')) this.postViewTheme('motion', change.motion);
+        }
+    }
+
+    /** True when the person chose an overlay of this kind inside the app: their synced instance holds it */
+    private instanceChose(kind: string): boolean {
+        const theme = this.synced?.theme;
+        return this.instance && isRecord(theme) && isRecord(theme['active']) && typeof theme['active'][kind] === 'string';
     }
 
     /**
@@ -1181,7 +1207,7 @@ interface Panel {
     command(target: string, command: string, value?: Json): void;
     inspect(query: { at: { x: number; y: number } } | { paths: string[] }): Promise<JsonRecord | undefined>;
     watch(paths: string[], listener: (nodes: { path: string; rect: JsonRecord }[], floating: JsonRecord[]) => void): void;
-    view(change: { locale?: string; mode?: string }): void;
+    view(change: { locale?: string; mode?: string; motion?: string }): void;
     frame(): HTMLElement;
     dispose(): void;
 }
@@ -1257,14 +1283,14 @@ class PageView {
     private static loadOf(app: PanelApp): Record<string, unknown> {
         const icons = iconsMessage(app.icons ?? {}, new Set());
         const keys = (app.keys ?? []).filter((key) => HOST_KEY.test(key)).slice(0, 16);
-        const { locale, mode } = document.body.dataset;
+        const { locale, mode, motion } = document.body.dataset;
         return {
             type: 'load',
             document: app.document,
             mode: 'standalone',
             ...(icons !== undefined && { icons }),
             ...(keys.length > 0 && { keys }),
-            ...(mode && { active: { mode } }),
+            ...((mode || motion) && { active: { ...(mode && { mode }), ...(motion && { motion }) } }),
             ...(locale && { locale })
         };
     }
@@ -1309,9 +1335,10 @@ class PageView {
         this.later({ type: 'watch', paths });
     }
 
-    /** Switches the frame's language, or its mode (`system` follows the device) */
-    view(change: { locale?: string; mode?: string }): void {
+    /** Switches the frame's language, or its mode or motion (`system` follows the device) */
+    view(change: { locale?: string; mode?: string; motion?: string }): void {
         if (change.mode !== undefined) this.later({ type: 'theme', kind: 'mode', name: change.mode });
+        if (change.motion !== undefined) this.later({ type: 'theme', kind: 'motion', name: change.motion });
         if (change.locale !== undefined) this.later({ type: 'locale', locale: change.locale });
     }
 
@@ -1452,7 +1479,7 @@ export function installHostApi(live: LiveView | undefined): void {
     (window as unknown as { stateuiHost: unknown }).stateuiHost = {
         inspect: (query: { at: { x: number; y: number } } | { paths: string[] }) => (live === undefined ? Promise.resolve(undefined) : live.inspect(query)),
         navigate: (screen: string, params?: Json) => live?.navigate(screen, params),
-        view: (change: { locale: string }) => live?.view(change),
+        view: (change: { locale?: string; mode?: string; motion?: string }) => live?.view(change),
         snapshot: () => live?.snapshot(),
         apps,
         /** The page's own pages, which its embeddedApp nodes open by name */

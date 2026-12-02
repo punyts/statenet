@@ -162,10 +162,17 @@ Postgres code.
   pages (`PersonPages`); the agent service (`AgentSessions`, `AgentTurns`, the model, web tools), which runs the
   StateUI tools of `@punyts/statenet/stateui` in process.
 - `EdgeBackend` (`src/edge/server/backend.ts`): what the composer passes: the stores (`src/edge/stores/`: accounts,
-  orgs, permissions, grants, billing, agent, connections, preferences, feedback, beta, admin, pages, apps, state,
+  orgs, permissions, grants, billing, agent, connections, feedback, beta, admin, pages, apps, state,
   storage, directory), the node's storage pieces, the component library, search with its tools and procedures, and
   the agent's browsers (`AgentBrowsers`). `@punyts/statenet-pg/edge` implements the stores; `@punyts/stateui-pg/serve`
   composes the whole over Postgres and runs it (`stateui-pg serve`).
+- a person's settings (`src/edge/person/`, docs/design/person-settings.md): `mode`, `motion` and `language` at
+  `<person>/settings`, checked against the system seed's `personSettings` model, with personas as sparse named sets
+  laid over the base. The edge's node hosts them (`PersonSettingsNamespaces`) and saves them in the person's
+  workspace; `PersonSettingsStore` reads, writes and listens. The persona in use is the device's (`magnetic_persona`
+  cookie). Pages write them with `POST /settings/person` and hear them on `GET /settings/person/events`
+  (`/assets/settings.js`); a running app gets the outcome as its load's `active` and `locale`, under the person's
+  own choice inside that app;
 - sign-in protocols: `OidcSignIn` (OpenID Connect with PKCE, `linkedInProvider`, `safeNext`), SAML metadata
   (`parseIdpMetadata`, `fetchIdpMetadata`), and a person's identity types `User`, `Identity` and `Profile`;
 - `SecretBox` (AES-256-GCM under the server's key) and the cookies `statenet_session` and `statenet_signin`
@@ -187,7 +194,8 @@ become the system owner's settings later (docs/design/statenet-seed.md, "Propose
 `@punyts/statenet/node` (Node only) is a server's part in the statenet (docs/design/statenet-seed.md, stage 5b):
 
 - `startStatenetNode`: registers in the directory and heartbeats, signs its own certificate, runs an owner node with
-  the mesh, takes namespaces over in the workspace each address is recorded in (`namespaceHost`), and hears the part
+  the mesh, takes namespaces over in the workspace each address is recorded in (`namespaceHost`, which asks the
+  server's own namespaces first: `ServerNamespaces`, given as `own`), and hears the part
   changes the other servers announce. It gives the workspaces their `InstancePlacement`.
 - `startStatenetAggregate`: the one process that writes people's state, which relays link up to.
 - `StatenetAuthority` (the certificate authority), `OwnerNumbers` (owners by number in addresses and grants),

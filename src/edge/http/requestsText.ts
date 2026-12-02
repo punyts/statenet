@@ -1,4 +1,4 @@
-import type { Language } from '../stores/preferences.js';
+import type { Language } from '../person/settings.js';
 
 /**
  * The words of the Requests page (docs/design/statenet-requests.md, R3c), in each language Magnetic speaks. English is

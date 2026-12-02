@@ -1,7 +1,7 @@
 export { OwnerNumbers } from './OwnerNumbers.js';
 export { CERTIFICATE_MS, StatenetAuthority } from './StatenetAuthority.js';
 export { namespaceHost, startStatenetNode } from './StatenetNode.js';
-export type { HostedWorkspace, OwnerLearning, StatenetNode, StatenetNodeOptions, StatenetOptions, StatenetWorkspaces } from './StatenetNode.js';
+export type { HostedWorkspace, OwnerLearning, ServerNamespaces, StatenetNode, StatenetNodeOptions, StatenetOptions, StatenetWorkspaces } from './StatenetNode.js';
 export { startStatenetAggregate } from './aggregate.js';
 export type { StatenetAggregate, StatenetAggregateOptions } from './aggregate.js';
 export { NAMESPACES_CATEGORY, StateWriter } from './StateWriter.js';

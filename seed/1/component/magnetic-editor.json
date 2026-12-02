@@ -26,8 +26,8 @@
         "model": "magnetic-editor-sharing",
         "scope": "person"
       },
-      "preferences": {
-        "model": "magnetic-editor-preferences",
+      "appearance": {
+        "model": "magnetic-editor-appearance",
         "scope": "person"
       },
       "feedback": {
@@ -2400,7 +2400,7 @@
                         "_label": "Dark"
                       }
                     },
-                    "<-value": "$.data.preferences.mode",
+                    "value": "{{ $.theme.active.mode }}",
                     "@id": "mode"
                   },
                   "language": {
@@ -2421,12 +2421,12 @@
                         "_label": "Español"
                       }
                     },
-                    "<-value": "$.data.preferences.language",
+                    "value": "{{ $.locale }}",
                     "@id": "language"
                   },
                   "status": {
                     "component": "text",
-                    "<-_text": "$.data.preferences.prefsStatus",
+                    "<-_text": "$.data.appearance.prefsStatus",
                     "textRole": "caption"
                   }
                 },

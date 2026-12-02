@@ -1,5 +1,5 @@
 import { htmlOpen } from './pages.js';
-import type { Language } from '../stores/preferences.js';
+import type { Language } from '../person/settings.js';
 
 const WORDS: Record<Language, { readonly title: string; readonly text: string; readonly again: string }> = {
     en: { title: 'One moment', text: 'Magnetic is starting up. This page will load again in a few seconds.', again: 'Try again' },

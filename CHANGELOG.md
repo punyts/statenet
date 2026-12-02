@@ -1,6 +1,27 @@
 # Changelog
 
 ## Unreleased
+- **A person's settings are state** (docs/design/person-settings.md). The look and language move from the
+  `user_preference` table into the namespace `<person>/settings` (`src/edge/person/`): `mode`, `motion` and
+  `language`, a closed list checked at the authority against the system seed's `personSettings` model
+  (`settingsProblem`), and personas as sparse named sets at `personas.<name>`, laid over the base with
+  `layValues`. The edge's node hosts the namespaces itself (`PersonSettingsNamespaces`, a `ServerNamespaces`
+  passed to `namespaceHost` and `startStatenetNode` as `own`) and saves them through the aggregate in the person's
+  workspace; `PersonSettingsStore` reads, writes (one root replace) and listens. The persona in use is per device
+  (the model marks `persona` `@local`): it lives in the `magnetic_persona` cookie, never in the namespace, and the
+  authority refuses it. `POST /settings/person` writes settings, personas (a set or null) and the device's persona,
+  and answers the look in use; `GET /settings/person/events` streams the look in use on opening and after each
+  change. `/assets/settings.js` applies a new mode or motion to the page and raises `magnetic:settings`, and loads the
+  page again for a new language; Your apps, the boards and the editor shell carry it. Pages carry `data-motion`. The
+  statenet heads leave settings namespaces out. Breaking: `PreferenceStore`, `EdgeStores.preferences` and
+  `POST /prefs` are gone; `homeData` takes the page's look and the person's personas, and Your apps' record has
+  `persona`, `personas` and `noPersonas` in place of `mode`, `modeNow`, `language` and `languageNow`; the
+  editor's `preferences` record is `appearance` and holds only `prefsStatus`. Covered by `settings.test.ts`,
+  `PersonSettingsNamespaces.test.ts`, `HomeApp.test.ts` and stateui-pg's `agentRoutes.test.ts`.
+- **The live view layers the person's settings under their instance.** `LiveView` sends the mode and motion of the
+  page (`data-mode`, `data-motion`) with each load only where the synced instance holds no `$.theme.active` of
+  that kind, so a theme chosen inside one app wins there and a reset returns it to the settings; `?mode=` still wins.
+  `stateuiHost.view` and a panel's `view` take `mode` and `motion` too, applied as view-only overlays.
 - **Dotted part names** (docs/design/statenet-library.md, "Part names"). A part's name may be dotted, and a library
   part's name is its address without `library.<kind>.`. The name's dots are path steps: `addressOfNamespace` reads a
   namespace's first two steps as owner and key and the rest as the name (`4.model.common.party.person`), a seed step
