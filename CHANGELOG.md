@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **`@punyts/statenet/edge`, the browser edge's first part** (docs/design/statenet-seed.md, stage 5a). A Node-only
+  subpath with what Magnetic's server had that needs no storage and no StateUI: `OidcSignIn` and `linkedInProvider`,
+  SAML metadata, `SecretBox`, session cookies, the SCIM protocol (filters, PATCH, resources), `Mailer` (SES),
+  `Stripe`, `guardedCall`, local TLS, `routeOf`, and the identity types `User`, `Identity`, `Profile` and
+  `EMAIL_PROVIDER`. `@punyts/statenet/edge/testing` has `startMockOidcProvider` and `startMockSamlProvider`. The
+  package now declares `exports` (`.`, `./edge`, `./edge/testing`, `./package.json`) and depends on openid-client,
+  jose, @xmldom/xmldom, xml-crypto and @aws-sdk/client-sesv2. Tests: `src/edge/auth/samlMetadata.test.ts`,
+  `src/edge/scim/filter.test.ts`, `src/edge/scim/patch.test.ts`, `src/edge/http/localTls.test.ts` (moved from
+  Magnetic).
 - **Write tokens name who acted on what a device ordered** (docs/design/statenet-write-token.md, Decisions 2026-12-01).
   The node sets each streamed change's `actor`: the writer of a change it forwarded to the device, else the token's
   holder (its agent, or its subject); an actor the device sent is replaced. `WriteTokens.session(send, subject,

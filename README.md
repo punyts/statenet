@@ -146,6 +146,24 @@ the changes its authority makes (logic, tools) are written here, and a page's ch
 goes to its authority, which may put the value back. The document, commands, reports and files go over the emit relay.
 It keeps a directory of the apps in the namespace `stateui.apps`. `$.server` never leaves the app server.
 
+## The browser edge
+`@punyts/statenet/edge` (Node only) is how browsers and other programs reach the statenet over HTTP
+(docs/design/statenet-seed.md, "The browser edge"). It never imports stateui-mcp, which is the agents' edge. So far it
+holds the parts that need no storage:
+
+- sign-in: `OidcSignIn` (OpenID Connect with PKCE, `linkedInProvider`, `safeNext`), SAML metadata
+  (`parseIdpMetadata`, `fetchIdpMetadata`), and a person's identity types `User`, `Identity` and `Profile`;
+- `SecretBox` (AES-256-GCM under the server's key) and the session cookies (`readCookie`, `sessionCookie`);
+- the SCIM 2.0 protocol: filters, PATCH operations, and the user and group resources;
+- `Mailer` (SES, or `memoryMailer` in tests), `Stripe` (checkout and signed webhooks), and `guardedCall`, which refuses
+  outside calls to private addresses;
+- local TLS for development (`localTls`) and route patterns for reports (`routeOf`).
+
+`@punyts/statenet/edge/testing` holds stand-in providers for tests: `startMockOidcProvider` and
+`startMockSamlProvider`. The edge's Postgres stores are `@punyts/statenet-pg/edge`. Its HTTP routes, pages and agent
+service are still in Magnetic's server, which composes them with stateui-mcp; they move here once the StateUI node
+services leave stateui-mcp.
+
 ## The mesh
 
 Nodes of a larger statenet link to each other (`docs/design/statenet-relays.md`, "The mesh protocol"): an owner node
