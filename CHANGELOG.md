@@ -1,6 +1,19 @@
 # Changelog
 
 ## Unreleased
+- **`@punyts/statenet/node`, the node services** (docs/design/statenet-seed.md, stage 5b). Moved from Magnetic:
+  `startStatenetNode` and `namespaceHost`, `startStatenetAggregate` (was `startMagneticAggregate`),
+  `StatenetAuthority`, `OwnerNumbers`, `StateWriter` and the write tokens' socket. They reach storage through
+  interfaces declared here (`NodeDirectory`, `AuthorityKeys`, `OwnerStore`, `NamespaceWorkspaces`,
+  `PartChangeFeed`), which `@punyts/statenet-pg` implements. The report category of the loads, saves, removals and
+  moves through the aggregate is `statenet.namespaces` (was `magnetic.statenet`). Covered by statenet-pg's
+  `src/state/nodeStores.test.ts` and Magnetic's `statenet.test.ts`.
+- **`@punyts/statenet/stateui`, the per-workspace StateUI services** (stage 5b). Moved from stateui-mcp: parts and
+  the part index, instances, instance views, the preview hub, datasets and dataset sessions, the stream edge, library
+  releases, their ports and domain types, and `createWorkspaceServices` (the per-workspace half of stateui-mcp's
+  `createServices`), plus `workspaceNode` from Magnetic. The component library, icon catalog, core icon names and
+  component functions are passed in. statenet now depends on `@punyts/stateui-app`. Breaking for importers of those
+  names from stateui-mcp. Tests: the 22 moved files under `src/stateui/`.
 - **`@punyts/statenet/edge`, the browser edge's first part** (docs/design/statenet-seed.md, stage 5a). A Node-only
   subpath with what Magnetic's server had that needs no storage and no StateUI: `OidcSignIn` and `linkedInProvider`,
   SAML metadata, `SecretBox`, session cookies, the SCIM protocol (filters, PATCH, resources), `Mailer` (SES),

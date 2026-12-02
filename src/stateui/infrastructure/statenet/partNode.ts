@@ -1,0 +1,53 @@
+import { TokenRefusedError } from '@punyts/state-sync';
+import type { Change, TokenDevice } from '@punyts/state-sync';
+import type { Access, OwnerNode } from '@punyts/state-sync/authority';
+import type { PartNode } from '../../application/ports/PartNode.js';
+import { PartsUnavailableError } from '../../application/ports/UiPartRepository.js';
+
+/** What a part held by another server past the claim's wait tells the caller: no address, since it names an owner */
+const BUSY = 'The part is busy on another server; try again';
+
+/** How often a take is tried again when a namespace it covers moved to another server between the claim and the take */
+const TAKE_TRIES = 3;
+
+/**
+ * The part storage's way into an owner node: its authorities, claimed here before they are read; writes as `owner`
+ * (the owner's name in addresses); and tokens taken by a device of the owner connected to the node's write tokens,
+ * each namespace of the scope claimed here first (the node's claim waits for another server to let it go). A namespace
+ * still held elsewhere throws `PartsUnavailableError`.
+ *
+ * `agentOf` names the agent acting at the moment of a write or take, read each time: its changes carry the agent's id
+ * as their actor (docs/design/statenet-write-token.md, "As built: the actor"), the owner's otherwise
+ */
+export function partNodeOf(
+    node: Pick<OwnerNode, 'claim' | 'authorityOf' | 'write'>,
+    device: (agent: string | undefined) => Promise<TokenDevice>,
+    owner: string,
+    agentOf: () => string | undefined = () => undefined
+): PartNode {
+    const accessOf = (agent: string | undefined): Access => (agent === undefined ? { subject: owner } : { subject: owner, agent });
+    const authority: PartNode['authority'] = async (address) => {
+        // a namespace let go between the claim and the read (another server asked for it) is claimed again
+        for (let attempt = 0; attempt < 3; attempt++) {
+            if (!(await node.claim(address))) break;
+            const found = await node.authorityOf(address);
+            if (found !== undefined) return found;
+        }
+        throw new PartsUnavailableError(BUSY);
+    };
+    return {
+        authority,
+        write: (address: string, change: Change) => node.write(address, change, undefined, accessOf(agentOf())),
+        take: async (scope) => {
+            const addresses = scope.flatMap((entry) => ('addresses' in entry ? [...entry.addresses] : [entry.address]));
+            for (let attempt = 1; ; attempt++) {
+                for (const address of addresses) await authority(address);
+                try {
+                    return await (await device(agentOf())).take({ scope: [...scope] });
+                } catch (error) {
+                    if (!(error instanceof TokenRefusedError) || error.code !== 'elsewhere' || attempt >= TAKE_TRIES) throw error;
+                }
+            }
+        }
+    };
+}

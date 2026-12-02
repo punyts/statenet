@@ -161,8 +161,28 @@ holds the parts that need no storage:
 
 `@punyts/statenet/edge/testing` holds stand-in providers for tests: `startMockOidcProvider` and
 `startMockSamlProvider`. The edge's Postgres stores are `@punyts/statenet-pg/edge`. Its HTTP routes, pages and agent
-service are still in Magnetic's server, which composes them with stateui-mcp; they move here once the StateUI node
-services leave stateui-mcp.
+service are still in Magnetic's server, which composes them with the node services below.
+
+## The node services
+`@punyts/statenet/node` (Node only) is a server's part in the statenet (docs/design/statenet-seed.md, stage 5b):
+
+- `startStatenetNode`: registers in the directory and heartbeats, signs its own certificate, runs an owner node with
+  the mesh, takes namespaces over in the workspace each address is recorded in (`namespaceHost`), and hears the part
+  changes the other servers announce. It gives the workspaces their `InstancePlacement`.
+- `startStatenetAggregate`: the one process that writes people's state, which relays link up to.
+- `StatenetAuthority` (the certificate authority), `OwnerNumbers` (owners by number in addresses and grants),
+  `StateWriter` (loads, saves, removals and moves through the aggregate, each address's workspace recorded first;
+  report category `statenet.namespaces`), and the write tokens' socket (`writeTokenHost`, `meshWriteTokens`).
+
+Their storage is behind interfaces declared here (`NodeDirectory`, `AuthorityKeys`, `OwnerStore`,
+`NamespaceWorkspaces`, `PartChangeFeed`) and kept in Postgres by `@punyts/statenet-pg`.
+
+`@punyts/statenet/stateui` holds the StateUI services of one workspace: `createWorkspaceServices` builds the parts
+and the part index, the people's instances and their views, the preview hub, datasets and their sessions, the stream
+edge and library releases over a `ServicesStorage`. It takes the component library, the icon catalog and the
+component functions from its caller, so statenet depends on stateui-app (the logic engine) but not on
+stateui-components. `workspaceNode` is the server's owner node as one workspace's services see it. stateui-mcp builds
+its tools and live views on top of these services.
 
 ## The mesh
 

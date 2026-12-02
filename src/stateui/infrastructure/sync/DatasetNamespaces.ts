@@ -1,0 +1,180 @@
+import { createAuthority } from '@punyts/state-sync/authority';
+import type { Authority, EpochStorage, GrantContext, RequestOptions, ServerWrite } from '@punyts/state-sync/authority';
+import type { PartNode } from '../../application/ports/PartNode.js';
+import { datasetOfAddress, datasetStateAddress, OWNER_IDS } from '../../domain/StateAddress.js';
+import type { OwnerNames } from '../../domain/StateAddress.js';
+import type { JsonValue } from '../../domain/JsonValue.js';
+import type { PartNamespaces } from '../statenet/PartNamespaces.js';
+import { recordsReason } from './DatasetModels.js';
+import { PART_LOG_LENGTH } from '../statenet/PartNamespaces.js';
+import { guardStreamRecords } from './streamGuard.js';
+import type { StreamAdmissions } from './streamGuard.js';
+import type { DatasetModels } from './DatasetModels.js';
+
+/** Where a dataset's namespace holds its records: `$.data.records.<key>` */
+export const RECORDS_PATH = '$.data.records';
+
+/** The records of a dataset's whole state */
+function recordsOf(state: unknown): JsonValue {
+    const data = typeof state === 'object' && state !== null ? (state as { data?: unknown }).data : undefined;
+    const records = typeof data === 'object' && data !== null ? (data as { records?: unknown }).records : undefined;
+    return (typeof records === 'object' && records !== null ? records : {}) as JsonValue;
+}
+
+/** The model a dataset's whole state names, if any */
+function modelNamed(state: unknown): string | undefined {
+    const model = typeof state === 'object' && state !== null ? (state as { model?: unknown }).model : undefined;
+    return typeof model === 'string' ? model : undefined;
+}
+
+/** The reason a dataset refuses a write before its model was read (a read that failed); it is read again meanwhile */
+export const MODEL_NOT_READ = "the dataset's model is being read; try again";
+
+/** The reason a dataset refuses a replace naming a model that was not read first */
+export function modelUnread(model: string): string {
+    return `the model "${model}" was not read before the write that names it; try again`;
+}
+
+/** The sync namespace of a dataset's authority, its address with dots (`<owner>.data.<dataset>`), as a hello names it */
+export function syncNamespaceOf(address: string): string {
+    return address.replaceAll('/', '.');
+}
+
+export interface DatasetNamespacesOptions {
+    readonly owners?: OwnerNames;
+    /** The part namespaces: each dataset is a part, with the same stale check and its entry in the index */
+    readonly parts?: PartNamespaces;
+    /** The models records are checked with, by the authority's change handler, whoever writes */
+    readonly models?: DatasetModels;
+    /**
+     * Checks each session's access (docs/design/statenet-requests.md, R3b): the grants' keys, the clock and revocations.
+     * Without it sessions are not checked
+     */
+    readonly context?: () => GrantContext;
+    /** Requests of sessions that may request and not write, with `context` */
+    readonly requests?: RequestOptions;
+    /** The records the owner's upload edge wrote lately: a dataset's stream guard lets them through */
+    readonly streamAdmissions?: StreamAdmissions;
+}
+
+/**
+ * The namespaces of an owner's datasets (docs/design/statenet-patterns.md, "Where parts are kept"): each dataset is the
+ * part at `<owner>/data/<dataset>`, its `@part` and `model` beside its records at `$.data.records`. The owner's
+ * node orders it: `authority` reaches it through the node (claimed here when another server orders it), and the node
+ * starts and releases it by address (`hosted`, `release`). Each authority checks records against the dataset's
+ * model, and, given a context, each session's access (R3b)
+ */
+export class DatasetNamespaces {
+    /** By address */
+    private readonly authorities = new Map<string, Promise<Authority>>();
+    private closed = false;
+
+    private readonly owners: OwnerNames;
+    private node: PartNode | undefined;
+
+    constructor(
+        private readonly store: EpochStorage,
+        private readonly ownerId: string,
+        private readonly options: DatasetNamespacesOptions = {}
+    ) {
+        this.owners = options.owners ?? OWNER_IDS;
+    }
+
+    /** The node datasets are reached through; set once it exists, as it is made with this host */
+    use(node: PartNode): void {
+        this.node = node;
+    }
+
+    /** The address of a dataset of this owner */
+    address(name: string): string {
+        return datasetStateAddress(this.ownerId, name, this.owners);
+    }
+
+    /** The dataset an address of this owner names, or undefined */
+    datasetAt(address: string): string | undefined {
+        return datasetOfAddress(address, this.ownerId, this.owners);
+    }
+
+    /** The dataset's authority, through the owner's node */
+    async authority(name: string): Promise<Authority> {
+        if (this.node === undefined) throw new Error('The datasets have no node');
+        return this.node.authority(this.address(name));
+    }
+
+    /** The authority of a dataset at an address of this owner, saving under `epoch`, for the owner's node */
+    hosted(address: string, epoch: number): Promise<Authority | undefined> {
+        return this.datasetAt(address) === undefined ? Promise.resolve(undefined) : this.opened(address, epoch);
+    }
+
+    /** The owner node let a dataset's namespace go: its authority closes here once its saves are done */
+    async release(address: string): Promise<void> {
+        const authority = this.authorities.get(address);
+        if (authority === undefined) return;
+        this.authorities.delete(address);
+        await this.closeOne(authority);
+    }
+
+    /** Closes every dataset's authority once its saves are done */
+    async close(): Promise<void> {
+        this.closed = true;
+        const open = [...this.authorities.values()];
+        this.authorities.clear();
+        await Promise.all(open.map((authority) => this.closeOne(authority)));
+    }
+
+    private async closeOne(opening: Promise<Authority>): Promise<void> {
+        const authority = await opening.catch(() => undefined);
+        if (authority === undefined) return;
+        await authority.flush().catch(() => undefined);
+        authority.close();
+    }
+
+    private opened(address: string, epoch: number): Promise<Authority> {
+        let authority = this.authorities.get(address);
+        if (authority === undefined) {
+            if (this.closed) return Promise.reject(new Error('The datasets are closed'));
+            const name = this.datasetAt(address) ?? '';
+            const { models, context, requests } = this.options;
+            authority = (async () => {
+                const made = await createAuthority({
+                    namespace: syncNamespaceOf(address),
+                    createParents: true,
+                    logLength: PART_LOG_LENGTH,
+                    storage: { load: () => this.store.load(address), save: (_namespace, stored) => this.store.save(address, stored, epoch) },
+                    ...(context === undefined ? {} : { access: { address, context }, ...(requests === undefined ? {} : { requests }) })
+                });
+                // a session writes a stream record only when the dataset holds it or the upload edge just wrote it
+                guardStreamRecords(made, this.options.streamAdmissions);
+                made.onChange(RECORDS_PATH, ({ change, get }) => {
+                    // a replace of the whole dataset writes its records too, and may name another model they are checked with
+                    const write = change.path === '$' ? { path: RECORDS_PATH, op: 'set', value: recordsOf(change.value) } : change;
+                    const named = change.path === '$' ? modelNamed(change.value) : undefined;
+                    let model = models?.fields(name);
+                    if (models !== undefined && named !== undefined && named !== models.modelOf(name)) {
+                        // a handler cannot wait for a read: the part store reads the model before it writes (`prepare`),
+                        // so a model not read yet is a writer that did not, refused rather than left unchecked
+                        const fields = models.fieldsOfModel(named);
+                        if (fields === 'unread') return { result: 'reject', reason: modelUnread(named) };
+                        model = fields;
+                    } else if (models !== undefined && !models.loaded(name)) {
+                        void models.load(name);
+                        return { result: 'reject', reason: MODEL_NOT_READ };
+                    }
+                    const reason = recordsReason(model, name, RECORDS_PATH, (path) => get(path) as JsonValue | undefined, [write as ServerWrite]);
+                    return reason === undefined ? undefined : { result: 'reject', reason };
+                });
+                this.options.parts?.attach(address, made);
+                // the model its state names is read before any write is ordered; the dataset's own part is not read here,
+                // since that read would wait for this authority
+                await models?.prime(name, modelNamed(made.state()));
+                return made;
+            })();
+            const made = authority;
+            made.catch(() => {
+                if (this.authorities.get(address) === made) this.authorities.delete(address);
+            });
+            this.authorities.set(address, made);
+        }
+        return authority;
+    }
+}
