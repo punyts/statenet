@@ -116,7 +116,7 @@ export function guardedCall(
         const send = target.protocol === 'https:' ? httpsRequest : httpRequest;
         const outgoing = send(
             target,
-            { method: init.method, headers: { 'User-Agent': 'Magnetic', Accept: 'application/json, text/plain;q=0.8, */*;q=0.5', ...init.headers }, lookup: lookup as never, timeout: CALL_TIMEOUT_MS },
+            { method: init.method, headers: { 'User-Agent': 'statenet', Accept: 'application/json, text/plain;q=0.8, */*;q=0.5', ...init.headers }, lookup: lookup as never, timeout: CALL_TIMEOUT_MS },
             (incoming) => {
                 const status = incoming.statusCode ?? 0;
                 if (status >= 300 && status < 400) {

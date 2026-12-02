@@ -36,7 +36,7 @@ export interface Membership extends Org {
 }
 
 /** The server itself, as the one who invites the admins to its own orgs */
-export const MAGNETIC = Symbol('magnetic');
+export const SERVER_ACTOR = Symbol('server');
 /** How an invite from the server names who sent it */
 export const MAGNETIC_NAME = 'Magnetic';
 
@@ -208,7 +208,7 @@ export function policyOf(stored: unknown, orgId: string): OrgPolicy {
         const listed: unknown[] = Array.isArray(record['agentWebDomains']) ? record['agentWebDomains'] : [record['agentWebDomains']];
         const kept = listed.filter((domain): domain is string => typeof domain === 'string' && isWebDomain(domain));
         // The count only, never the entries
-        if (kept.length < listed.length) report('magnetic.orgs', 'Org policy lists agent sites that are not host names', { orgId, dropped: listed.length - kept.length });
+        if (kept.length < listed.length) report('statenet.edge.orgs', 'Org policy lists agent sites that are not host names', { orgId, dropped: listed.length - kept.length });
         if (kept.length > 0) policy.agentWebDomains = kept;
         else if (listed.length > 0) policy.agentWeb = false;
     }
@@ -317,7 +317,7 @@ export interface OrgStore {
     groups(actorId: string, orgId: string): Promise<OrgGroup[]>;
     setGroupMember(actorId: string, orgId: string, groupId: string, userId: string, member: boolean): Promise<void>;
     groupIdsOf(orgId: string, userId: string): Promise<string[]>;
-    invite(actorId: string | typeof MAGNETIC, orgId: string, input: { readonly email: string; readonly role: OrgRole; readonly groups?: readonly string[] }): Promise<{ readonly id: string; readonly token: string; readonly expiresAt: string }>;
+    invite(actorId: string | typeof SERVER_ACTOR, orgId: string, input: { readonly email: string; readonly role: OrgRole; readonly groups?: readonly string[] }): Promise<{ readonly id: string; readonly token: string; readonly expiresAt: string }>;
     accept(token: string, userId: string): Promise<Org>;
     acceptInvite(inviteId: string, userId: string): Promise<Org>;
     decline(inviteId: string, userId: string): Promise<void>;
@@ -346,7 +346,7 @@ export interface OrgPolicyStore {
     get(orgId: string): Promise<OrgPolicy>;
     /** The policies of each org a person is in, by org id */
     ofMember(userId: string): Promise<Map<string, OrgPolicy>>;
-    set(actorId: string | typeof MAGNETIC, orgId: string, change: PolicyChange): Promise<OrgPolicy>;
+    set(actorId: string | typeof SERVER_ACTOR, orgId: string, change: PolicyChange): Promise<OrgPolicy>;
     /** Removes chats and the state of people who left, past each org's `retentionDays`; how many were removed */
     applyRetention(now?: Date): Promise<number>;
 }
@@ -459,7 +459,7 @@ export async function inviteServerAdmins(
     for (const org of orgs) {
         for (const email of admins) {
             if (!(await context.orgs.unasked(org.id, email))) continue;
-            const invite = await context.orgs.invite(MAGNETIC, org.id, { email, role: 'owner' });
+            const invite = await context.orgs.invite(SERVER_ACTOR, org.id, { email, role: 'owner' });
             context.report('Invited an admin to a server org', { org: org.slug });
             if (context.mailer === undefined) continue;
             try {
@@ -482,7 +482,7 @@ async function ensure(context: ServerOrgsContext, want: ServerOrg): Promise<Org>
         if (error instanceof OrgError && error.status === 409) return (await context.orgs.bySlug(want.slug)) as Org;
         throw error;
     }
-    await context.policies.set(MAGNETIC, org.id, { personalWorkspaces: false, ...(want.monthlyBudget !== undefined && { monthlyBudget: want.monthlyBudget }) });
+    await context.policies.set(SERVER_ACTOR, org.id, { personalWorkspaces: false, ...(want.monthlyBudget !== undefined && { monthlyBudget: want.monthlyBudget }) });
     context.report('Made a server org', { org: org.slug });
     return org;
 }

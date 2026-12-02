@@ -1,0 +1,36 @@
+import { contractOf } from '../pages/contracts.js';
+import type { PageContract } from '../pages/contracts.js';
+import { hearingIds } from '../http/raised.js';
+import type { Hearing } from '../http/raised.js';
+
+/** The app name of the Theme view's page, in every workspace that has it */
+export const THEME_APP = 'magnetic-theme';
+
+/** The modes the page shows a column and a specimen for: the modes every theme has */
+export const THEME_MODES = ['light', 'dark', 'contrast'] as const;
+
+/** The presets a new theme starts from, as `ui_theme_create` takes them */
+export const THEME_PRESETS: readonly string[] = ['clean', 'moody', 'playful', 'professional'];
+
+/**
+ * What the page script hears of the Theme view (src/http/raised.ts): a token's value cell sends its row with the new
+ * value in the field of its column, and the preset and the new theme's name are kept as they change, for Create and Clone
+ */
+export const THEME_HEARING: Hearing = {
+    'back.press': { name: 'back' },
+    'choose.change': { name: 'choose' },
+    'makeDefault.press': { name: 'default' },
+    'clone.press': { name: 'clone' },
+    'cloneShared.press': { name: 'clone' },
+    'remove.press': { name: 'remove' },
+    'add.change': { name: 'add' },
+    'newName.change': { keep: '$.data.theme.newName' },
+    'preset.change': { keep: '$.data.theme.preset' },
+    'create.press': { name: 'create', from: '$.data.theme.preset' },
+    'editAll.press': { name: 'editAll' },
+    'refused.close': { name: 'dismiss' },
+    ...Object.fromEntries(['all', ...THEME_MODES].map((column) => [`${column}Value.change`, { name: 'token', from: 'row', merge: column }]))
+};
+
+/** The Theme view's contract with `views.ts` */
+export const THEME: PageContract = contractOf(THEME_APP, 'Theme', hearingIds(THEME_HEARING));

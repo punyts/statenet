@@ -107,7 +107,7 @@ stream is at most 100 MiB and an owner's at most 1 GiB.
   `<owner>/system/streams`, and names the streams no record has held for the grace (`STREAM_GRACE_MS`, 24 hours),
   which only the owner's node removes.
 - A stream is read by the path of the record that holds it, under that path's grants; a hash alone reads nothing. The
-  edge that serves and uploads them is stateui-mcp's `StreamEdge`.
+  edge that serves and uploads them is `StreamEdge` (`@punyts/statenet/stateui`).
 
 ## How it works
 
@@ -148,20 +148,36 @@ It keeps a directory of the apps in the namespace `stateui.apps`. `$.server` nev
 
 ## The browser edge
 `@punyts/statenet/edge` (Node only) is how browsers and other programs reach the statenet over HTTP
-(docs/design/statenet-seed.md, "The browser edge"). It never imports stateui-mcp, which is the agents' edge. So far it
-holds the parts that need no storage:
+(docs/design/statenet-seed.md, "The browser edge"). It never imports stateui-mcp, which is the agents' edge, nor any
+Postgres code.
 
-- sign-in: `OidcSignIn` (OpenID Connect with PKCE, `linkedInProvider`, `safeNext`), SAML metadata
+- `startEdge(options)`: the server. Sign-in (OIDC, LinkedIn, SAML, email links), sessions and device links; orgs,
+  domains, policies, SSO, SCIM; grants, requests, share answers and permissions; connections and their calls; search,
+  streams, billing (Stripe), budgets and credits; datasets, live views and the editor's server; the write tokens'
+  socket; the seed pages (`SeedPages`: home, sign-in, admin, the apps boards, the editor's pages) and the person
+  pages (`PersonPages`); the agent service (`AgentSessions`, `AgentTurns`, the model, web tools), which runs the
+  StateUI tools of `@punyts/statenet/stateui` in process.
+- `EdgeBackend` (`src/edge/server/backend.ts`): what the composer passes: the stores (`src/edge/stores/`: accounts,
+  orgs, permissions, grants, billing, agent, connections, preferences, feedback, beta, admin, pages, apps, state,
+  storage, directory), the node's storage pieces, the component library, search with its tools and procedures, and
+  the agent's browsers (`AgentBrowsers`). `@punyts/statenet-pg/edge` implements the stores; `@punyts/stateui-pg/serve`
+  composes the whole over Postgres and runs it (`stateui-pg serve`).
+- sign-in protocols: `OidcSignIn` (OpenID Connect with PKCE, `linkedInProvider`, `safeNext`), SAML metadata
   (`parseIdpMetadata`, `fetchIdpMetadata`), and a person's identity types `User`, `Identity` and `Profile`;
-- `SecretBox` (AES-256-GCM under the server's key) and the session cookies (`readCookie`, `sessionCookie`);
+- `SecretBox` (AES-256-GCM under the server's key) and the cookies `statenet_session` and `statenet_signin`
+  (`readCookie`, `sessionCookie`);
 - the SCIM 2.0 protocol: filters, PATCH operations, and the user and group resources;
-- `Mailer` (SES, or `memoryMailer` in tests), `Stripe` (checkout and signed webhooks), and `guardedCall`, which refuses
-  outside calls to private addresses;
-- local TLS for development (`localTls`) and route patterns for reports (`routeOf`).
+- `Mailer` (SES, or `memoryMailer` in tests; the messages name the service they come from, `sesMailer({ from,
+  region, service })`), `Stripe` (checkout and signed webhooks), and `guardedCall`, which refuses outside calls to
+  private addresses (`User-Agent: statenet`);
+- local TLS for development (`localTls`) and the route reports (`routeOf`, the categories `statenet.edge.http`,
+  `.signin`, `.agent`, `.pages`, `.statenet`, `.billing`, `.scim`).
 
-`@punyts/statenet/edge/testing` holds stand-in providers for tests: `startMockOidcProvider` and
-`startMockSamlProvider`. The edge's Postgres stores are `@punyts/statenet-pg/edge`. Its HTTP routes, pages and agent
-service are still in Magnetic's server, which composes them with the node services below.
+`@punyts/statenet/edge/testing` holds stand-ins for tests: `startMockOidcProvider`, `startMockSamlProvider` and
+`MockAgentModel`.
+
+The brand texts (`src/edge/http/text.ts`), the inviter's name in org mail and the logo are still Magnetic's; they
+become the system owner's settings later (docs/design/statenet-seed.md, "Proposed, not yet decided").
 
 ## The node services
 `@punyts/statenet/node` (Node only) is a server's part in the statenet (docs/design/statenet-seed.md, stage 5b):
@@ -181,8 +197,10 @@ Their storage is behind interfaces declared here (`NodeDirectory`, `AuthorityKey
 and the part index, the people's instances and their views, the preview hub, datasets and their sessions, the stream
 edge and library releases over a `ServicesStorage`. It takes the component library, the icon catalog and the
 component functions from its caller, so statenet depends on stateui-app (the logic engine) but not on
-stateui-components. `workspaceNode` is the server's owner node as one workspace's services see it. stateui-mcp builds
-its tools and live views on top of these services.
+stateui-components. `workspaceNode` is the server's owner node as one workspace's services see it. The use cases and the tools
+that need no browser (`createWorkspaceTools`, `createAgentTools`, `createBrowserTools` over a preview), the guide, the
+server instructions, the seeds, `installStarters`, `copyAppParts` and the HTTP server (`startHttpServer`) are here too;
+stateui-mcp builds its MCP server and live views on top of them.
 
 ## The mesh
 

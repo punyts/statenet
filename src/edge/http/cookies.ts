@@ -1,9 +1,9 @@
 import type { IncomingMessage } from 'node:http';
 
 /** The cookie that holds the session token */
-export const SESSION_COOKIE = 'magnetic_session';
+export const SESSION_COOKIE = 'statenet_session';
 /** The cookie that ties a provider sign-in in flight to the browser that started it */
-export const SIGN_IN_COOKIE = 'magnetic_signin';
+export const SIGN_IN_COOKIE = 'statenet_signin';
 
 /** The value of one cookie of a request, or `undefined` */
 export function readCookie(request: IncomingMessage, name: string): string | undefined {

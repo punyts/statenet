@@ -1,0 +1,92 @@
+import type { StampStore } from '../stores/index.js';
+import { report } from '@punyts/core';
+import type { StateUiServices } from '../../stateui/index.js';
+import type { UiToolDefinition } from '../../stateui/index.js';
+import { alone, type Exclusive, userAppsLock } from '../stores/storage.js';
+import { msSince } from '../http/reporting.js';
+import { run } from '../stateui/run.js';
+
+/** Where a person's copy of a page comes from: Magnetic's version of it now, an admin's published edit or the seed's */
+export interface PageSource {
+    /** Changes whenever Magnetic's version of the page does */
+    stamp(name: string): Promise<string>;
+    /** Copies Magnetic's version of the page into a workspace, under its name; answers its id and revision */
+    make(name: string, services: StateUiServices): Promise<{ id: string; revision: number }>;
+}
+
+/** What is kept of a person's copy: the version of Magnetic's it was made from, and the revision it was left at */
+interface Kept {
+    readonly stamp?: string;
+    readonly revision?: number;
+}
+
+/**
+ * A person's own copy of one of Magnetic's pages (the editor): an app in their workspace, copied from Magnetic's
+ * version the first time it is needed, and again when Magnetic's changes, unless the person changed theirs (its
+ * revision is no longer the one Magnetic left). They open it in the editor like any app, and reset it to Magnetic's
+ */
+export class PersonPages {
+    constructor(
+        /** The page's app name */
+        readonly name: string,
+        /** The name its stamp is kept under in the person's workspace */
+        private readonly stampName: string,
+        protected readonly toolsOf: (services: StateUiServices) => readonly UiToolDefinition[],
+        private readonly stamps: StampStore,
+        private readonly source: () => PageSource,
+        /** Keeps two servers from making the same person's copy at once */
+        private readonly exclusive: Exclusive = alone
+    ) {}
+
+    /** The id of the person's copy, making it when they have none, or when Magnetic's changed and theirs did not */
+    async id(services: StateUiServices, userId: string): Promise<string> {
+        const stamp = await this.source().stamp(this.name);
+        const kept = await this.kept(services, userId, stamp);
+        if (kept !== undefined) return kept;
+        return this.exclusive(userAppsLock(userId), async () => {
+            // Another server may have made it meanwhile, past what this server's index of the parts has heard
+            services.resyncParts();
+            const madeMeanwhile = await this.kept(services, userId, stamp);
+            if (madeMeanwhile !== undefined) return madeMeanwhile;
+            return this.make(services, userId, stamp);
+        });
+    }
+
+    /** Whether the person changed their copy since it was made */
+    async changed(services: StateUiServices, userId: string): Promise<boolean> {
+        const kept = await this.stamps.get<Kept>(userId, this.stampName);
+        const existing = await this.existing(services);
+        return existing !== undefined && kept?.revision !== undefined && kept.revision !== existing.revision;
+    }
+
+    /** Puts the person's copy back to Magnetic's version */
+    reset(services: StateUiServices, userId: string): Promise<string> {
+        return this.exclusive(userAppsLock(userId), async () => {
+            services.resyncParts();
+            return this.make(services, userId, await this.source().stamp(this.name));
+        });
+    }
+
+    private async existing(services: StateUiServices): Promise<{ readonly id: string; readonly revision: number } | undefined> {
+        return (await services.instanceViews.list()).find((app) => app.name === this.name);
+    }
+
+    /** The id of the person's copy when it may stay as it is: made from Magnetic's version now, or changed by them */
+    private async kept(services: StateUiServices, userId: string, stamp: string): Promise<string | undefined> {
+        const kept = await this.stamps.get<Kept>(userId, this.stampName);
+        const existing = await this.existing(services);
+        if (existing === undefined) return undefined;
+        const untouched = kept?.revision === undefined || kept.revision === existing.revision;
+        return kept?.stamp === stamp || !untouched ? existing.id : undefined;
+    }
+
+    private async make(services: StateUiServices, userId: string, stamp: string): Promise<string> {
+        const started = performance.now();
+        const existing = await this.existing(services);
+        if (existing !== undefined) await run(this.toolsOf(services), 'ui_delete', { kind: 'apps', name: this.name, expectedRevision: existing.revision });
+        const made = await this.source().make(this.name, services);
+        await this.stamps.set(userId, this.stampName, { stamp, revision: made.revision });
+        report('statenet.edge.pages', "Person's copy made", { page: this.name, userId, replaced: existing !== undefined, ms: msSince(started) });
+        return made.id;
+    }
+}

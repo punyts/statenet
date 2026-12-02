@@ -216,7 +216,7 @@ export async function localTls(dir: string, machine: string, names: readonly str
 }
 
 /**
- * The secret key of a server with no `MAGNETIC_SECRET_KEY` (docs/design/statenet-network.md, "Locally"): 32 random
+ * The secret key of a server with no `EDGE_SECRET_KEY` (docs/design/statenet-network.md, "Locally"): 32 random
  * bytes made once in `<dataDir>/secret-key`, which seals what the server keeps secret, its statenet's authority among
  * them. Two processes that start at once read the same one
  */

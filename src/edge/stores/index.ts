@@ -46,7 +46,8 @@ export interface EdgeStores {
     readonly admins: AdminListStore;
     readonly admin: AdminStore;
     readonly feedback: FeedbackStore;
-    readonly beta: BetaStore;
+    /** The beta, when the server runs one (a beta org and the secret key) */
+    readonly beta?: BetaStore;
     readonly credits: CreditStore;
     readonly budgets: BudgetStore;
     readonly chats: ChatStore;

@@ -2,7 +2,7 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:
 
 /**
  * Seals and opens the secrets Magnetic keeps for others, such as an org's SSO client secret, with the server's key
- * (`MAGNETIC_SECRET_KEY`): AES-256-GCM under the SHA-256 of the key, a random IV each time. A sealed secret reads
+ * (`EDGE_SECRET_KEY`): AES-256-GCM under the SHA-256 of the key, a random IV each time. A sealed secret reads
  * `v1.<iv>.<tag>.<ciphertext>` (base64url); a changed or truncated one does not open
  */
 export class SecretBox {

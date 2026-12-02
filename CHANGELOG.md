@@ -1,6 +1,25 @@
 # Changelog
 
 ## Unreleased
+- **`startEdge`, the browser edge's routes, pages and agent service** (docs/design/statenet-seed.md, stage 5c).
+  Moved from Magnetic into `@punyts/statenet/edge`: the HTTP routes (sign-in, orgs, SCIM, grants, requests,
+  connections, search, streams, billing, budgets, data, views, admin, beta), the token socket, `SeedPages`,
+  `PersonPages`, the editor's server and pages, the texts, and the agent service (`AgentModel`, `AgentSessions`,
+  `AgentTurns`, web tools). It reaches storage, search, the component library and the agent's browsers through one
+  `EdgeBackend` (`src/edge/server/backend.ts`, the store interfaces in `src/edge/stores/`, `AgentBrowsers`), so it
+  imports no Postgres code and not stateui-mcp. `MockAgentModel` and `homeOf` are in `./edge/testing`. Covered by
+  the moved unit tests (`src/edge/**/*.test.ts`) and stateui-pg's route tests over HTTP.
+- **The StateUI tools, guide, seeds and HTTP server from stateui-mcp** (stage 5c). `@punyts/statenet/stateui` holds
+  the use cases, the tools that need no browser (`createWorkspaceTools`, `createAgentTools`), `createBrowserTools`
+  over a preview, the guide and the server instructions, `startHttpServer` and the stream edge, the seeds,
+  `installStarters` and `copyAppParts`; `scripts/build-host.mjs` builds the host page's script. Tests moved with them.
+- **Neutral names at the edge.** Breaking: the cookies are `statenet_session` and `statenet_signin` (were
+  `magnetic_session`, `magnetic_signin`); outside calls send `User-Agent: statenet`; `inviteMessage`,
+  `signInMessage` and `feedbackMessage` take the service's name and `sesMailer` takes `service`; the report
+  categories are `statenet.edge.http`, `.signin`, `.agent`, `.pages`, `.statenet`, `.billing`, `.scim` (were
+  `magnetic.*`) and the services report as `statenet.preview`, `.index`, `.releases`, `.storage` (were
+  `stateui-mcp.*`); the server as an inviter is `SERVER_ACTOR` (was `MAGNETIC`). Covered by stateui-pg's `reporting.test.ts`, `mail.test.ts` and the sign-in route tests.
+- **Fix: the demo apps' logic forms test reads `seed/2` from this package.** Test: `src/edge/http/logicForms.test.ts`.
 - **`@punyts/statenet/node`, the node services** (docs/design/statenet-seed.md, stage 5b). Moved from Magnetic:
   `startStatenetNode` and `namespaceHost`, `startStatenetAggregate` (was `startMagneticAggregate`),
   `StatenetAuthority`, `OwnerNumbers`, `StateWriter` and the write tokens' socket. They reach storage through

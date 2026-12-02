@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { appPage } from '../http/appPage.js';
+import { homeData, homeOfPage } from './HomeApp.js';
+
+describe('Your apps', () => {
+    it("should write the person's lists keyed by id in their order, what waits for them, and their choices twice", () => {
+        // Act
+        const data = homeData(
+            {
+                apps: [
+                    { id: 'app-two', name: 'Shared', note: 'Alice · use', own: false, answered: false },
+                    { id: 'app-one', name: 'Mine', note: 'Changed today', own: true, answered: true }
+                ],
+                invites: [{ id: 'invite-one', name: 'Join Acme', note: 'As builder' }],
+                admin: true,
+                makeOrgs: false,
+                requests: 2,
+                usage: { line: 'You have used $1.20 of $5.00.', today: 'Today: $0.20', usedCents: 120, totalCents: 0, tone: 'warning' },
+                person: { name: 'Bob', email: 'bob@example.com' }
+            },
+            { mode: 'dark', language: 'de' }
+        );
+
+        // Assert
+        expect(Object.keys(data['$.data.apps'] as object)).toEqual(['app-two', 'app-one']);
+        expect(data['$.data.orgs']).toEqual({});
+        expect(data['$.data.invites']).toEqual({ 'invite-one': { id: 'invite-one', name: 'Join Acme', note: 'As builder' } });
+        expect(data['$.data.home']).toMatchObject({ admin: true, makeOrg: false, mode: 'dark', modeNow: 'dark', language: 'de', languageNow: 'de', name: 'Bob', totalCents: 1, usageTone: 'warning' });
+        expect((data['$.data.home'] as { requestsLine: string }).requestsLine).toMatch(/^2 /);
+    });
+
+    it('should show nothing waiting to a person with no requests, and read the lists back from the page', () => {
+        // Arrange
+        const data = homeData({ apps: [{ id: 'app-one', name: 'Mine', note: '', own: true, answered: true }] }, { mode: 'system', language: 'en' });
+        const html = appPage({ look: { mode: 'system', language: 'en' }, title: 'Your apps', runtimeUrl: 'http://127.0.0.1:1/runtime/x.html', pageBundle: 'x', app: { document: {}, icons: {} }, data });
+
+        // Act
+        const read = homeOfPage(html);
+
+        // Assert
+        expect((data['$.data.home'] as { requestsLine: string; admin: boolean }).requestsLine).toBe('');
+        expect((data['$.data.home'] as { admin: boolean }).admin).toBe(false);
+        expect(read).toEqual({ apps: [{ id: 'app-one', name: 'Mine', note: '', own: true, answered: true }], orgs: [], invites: [] });
+    });
+});

@@ -126,3 +126,44 @@ export interface StateUiLibrary {
      */
     overlay(name: string, code: string): JsonObject | undefined;
 }
+
+/** What `@punyts/stateui-components` exports that a library is read with */
+export interface ComponentPackage {
+    readonly COMPONENT_FUNCTIONS: InstanceCatalog;
+    readonly CORE_ICON_NAMES: readonly string[];
+    createIconNames(icons: IconsFile): IconNames;
+}
+
+/**
+ * Reads the component library from its package: `json(file)` reads one of the package's JSON files (`catalog.json`,
+ * `icons.json`, `components/<name>.locale.<code>.json`) and throws when it is missing. Each file is read once
+ */
+export function readStateUiLibrary(components: ComponentPackage, json: (file: string) => unknown): StateUiLibrary {
+    const catalog = json('catalog.json');
+    if (!isCatalogFile(catalog)) throw new Error('@punyts/stateui-components/catalog.json has no components list, patterns list and theme section; rebuild @punyts/stateui-components');
+    if (!hasSearchKeys(catalog.components)) throw new Error('@punyts/stateui-components/catalog.json has components without "category" or "purposes"; rebuild @punyts/stateui-components');
+    const icons = json('icons.json');
+    if (!isIconsFile(icons)) throw new Error('@punyts/stateui-components/icons.json has no icons list');
+    const overlays = new Map<string, JsonObject | undefined>();
+    return {
+        catalog,
+        icons,
+        iconNames: components.createIconNames(icons),
+        coreIconNames: components.CORE_ICON_NAMES,
+        functions: components.COMPONENT_FUNCTIONS,
+        overlay: (name, code) => {
+            const key = `${name}.${code}`;
+            if (!overlays.has(key)) {
+                let overlay: JsonObject | undefined;
+                try {
+                    const parsed = json(`components/${name}.locale.${code}.json`);
+                    overlay = typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed) ? (parsed as JsonObject) : undefined;
+                } catch {
+                    overlay = undefined;
+                }
+                overlays.set(key, overlay);
+            }
+            return overlays.get(key);
+        }
+    };
+}

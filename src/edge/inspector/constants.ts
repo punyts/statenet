@@ -1,0 +1,37 @@
+/**
+ * The workspace of Magnetic's own page-driven apps (the default editor, the sign-in and link pages). No account has
+ * this id (accounts get random ones), so no person signs in to it and none of its apps is served at `/apps`
+ */
+export const SYSTEM_USER_ID = '00000000-0000-4000-8000-000000000000';
+
+/**
+ * The workspace of the admins' drafts of Magnetic's own pages (docs/design/magnetic-editable.md): only admins reach its
+ * apps, in the editor. No account has this id either
+ */
+export const PAGES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000001';
+
+/** The most operations one node write of the editor holds: what `ui_nodes_write` takes (stateui-mcp `MAX_OPERATIONS_PER_WRITE`) */
+export const MAX_NODE_OPERATIONS = 50;
+
+/** The categories of the component library, as the editor's Add tab offers them */
+export const COMPONENT_CATEGORIES = ['layout', 'navigation', 'forms', 'data', 'feedback', 'overlays', 'content', 'conversation', 'graphics'] as const;
+
+/**
+ * The workspaces of the seed owners (docs/design/statenet-seed.md, "Seeds"): the demo apps (owner 2), the component
+ * showcase (owner 3) and the pattern library (owner 4), each installed from its seed at start. A person's own workspace
+ * starts with copies of the demo apps and the showcase; the library is read, never copied
+ */
+export const DEMO_WORKSPACE_ID = '00000000-0000-4000-8000-000000000002';
+export const SHOWCASE_WORKSPACE_ID = '00000000-0000-4000-8000-000000000003';
+export const LIBRARY_WORKSPACE_ID = '00000000-0000-4000-8000-000000000004';
+
+/**
+ * A random (version 4) UUID: the id of an app made in a workspace, which no other workspace has. A starter app has the
+ * same id in every workspace it is installed in (stateui-mcp `starterId`), so it is never shared or moved to an org
+ */
+const MADE_APP_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** Whether an app id is one made in a workspace (a random UUID) rather than a starter's */
+export function isMadeAppId(id: string): boolean {
+    return MADE_APP_ID.test(id);
+}

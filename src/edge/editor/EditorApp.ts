@@ -1,0 +1,292 @@
+import type { StampStore } from '../stores/index.js';
+import { contractOf } from '../pages/contracts.js';
+import type { PageContract } from '../pages/contracts.js';
+import type { StateUiServices } from '../../stateui/index.js';
+import type { UiToolDefinition } from '../../stateui/index.js';
+import type { Hearing } from '../http/raised.js';
+import { PersonPages } from '../pages/PersonPages.js';
+import type { PageSource } from '../pages/PersonPages.js';
+import { alone, type Exclusive } from '../stores/storage.js';
+
+/** The name of each person's editor, an app of their own in their workspace */
+export const EDITOR_APP = 'magnetic-editor';
+
+/**
+ * The editor as a StateUI app: panels floating over the canvas, as Magnetic's editor has always looked. The page lays
+ * the editor over the whole window, above the canvas, in the page itself; its screen and stage let presses through
+ * (`passThrough`), it and its app draw no surface (`seeThrough`), and its panels take the presses, so the canvas shows
+ * and a click anywhere else reaches it and the app on it.
+ *
+ * The page drives the editor through its data and the ids of its nodes only, never through the paths of its nodes, so a person (or
+ * the agent) can move, restyle, add or drop any panel and the rest keeps working:
+ *
+ * - The page writes the editor's data, a record per namespace (`$.data.app`, `chat`, `inspector`, `sharing`,
+ *   `preferences`, `feedback`, `canvas`, `rail`, `screensPanel`, `connectionsPanel`, `sharedPanel`: `RECORDS`), and the
+ *   lists `messages`, `calls`, `links`, `components`, `screens`, `connections`, `shared`, `paths` and `feed`.
+ * - The page hears what the person does through the ids of the editor's nodes (`EDITOR_HEARING`) and acts on it.
+ * - Two parts are found by their key wherever they are: `stage`, the full-window area whose children float (each is
+ *   let through), and `propertyFields`, the panel the page fills with a field per property of the selected node. The
+ *   inspector's tabs follow `$.data.inspector.tab`.
+ */
+export const EDITOR_KEYS = { stage: 'stage', propertyFields: 'propertyFields' } as const;
+
+/**
+ * What the page's script hears of the editor (src/http/raised.ts): `<id>.<event>` to the name its code acts on. A
+ * node's id is mostly that name; the narrow rail's copies of the wide rail's buttons end in `Top`
+ */
+export const EDITOR_HEARING: Hearing = {
+    'home.press': { name: 'home' },
+    'share.press': { name: 'share' },
+    'zoomReset.press': { name: 'zoomReset' },
+    'focusRemove.remove': { name: 'focusRemove' },
+    'model.change': { name: 'model' },
+    'keepOpen.change': { name: 'keepOpen' },
+    'stop.press': { name: 'stop' },
+    'continue.press': { name: 'continue' },
+    'crumb.select': { name: 'crumb' },
+    'addToChat.press': { name: 'addToChat' },
+    'remove.press': { name: 'remove' },
+    'connectionAsk.press': { name: 'connectionAsk', from: 'row.id' },
+    'sharedAsk.press': { name: 'sharedAsk', from: 'row.id' },
+    'screenColumns.change': { name: 'screenColumns' },
+    'screenGo.press': { name: 'screenGo', from: 'row.name' },
+    'category.change': { name: 'category' },
+    'path.select': { name: 'path' },
+    'ask.press': { name: 'ask' },
+    'tab.change': { name: 'tab' },
+    'orgOpen.change': { name: 'orgOpen' },
+    'shareRight.change': { name: 'shareRight' },
+    'shareMake.press': { name: 'shareMake' },
+    'linkCopy.press': { name: 'linkCopy', from: 'row.id' },
+    'linkRevoke.press': { name: 'linkRevoke', from: 'row.id' },
+    'mode.change': { name: 'mode' },
+    'language.change': { name: 'language' },
+    'feedbackKind.change': { name: 'feedbackKind' },
+    'feedbackText.change': { name: 'feedbackText' },
+    'size.change': { name: 'size' },
+    'sizeTop.change': { name: 'size' },
+    'frame.change': { name: 'frame' },
+    'frameTop.change': { name: 'frame' },
+    'views.change': { name: 'view' },
+    'viewMenu.change': { name: 'view' },
+    'toolUse.press': { name: 'tool', send: 'use' },
+    'toolMove.press': { name: 'tool', send: 'move' },
+    'toolSelect.press': { name: 'tool', send: 'select' },
+    'layerLayout.press': { name: 'layerLayout' },
+    'layerData.press': { name: 'layerData' },
+    'layerLogic.press': { name: 'layerLogic' },
+    'library.press': { name: 'library' },
+    'screensPanel.press': { name: 'screensPanel' },
+    'connectionsPanel.press': { name: 'connectionsPanel' },
+    'sharedPanel.press': { name: 'sharedPanel' },
+    'toolUseTop.press': { name: 'tool', send: 'use' },
+    'toolMoveTop.press': { name: 'tool', send: 'move' },
+    'toolSelectTop.press': { name: 'tool', send: 'select' },
+    'layerLayoutTop.press': { name: 'layerLayout' },
+    'layerDataTop.press': { name: 'layerData' },
+    'layerLogicTop.press': { name: 'layerLogic' },
+    'libraryTop.press': { name: 'library' },
+    'screensPanelTop.press': { name: 'screensPanel' },
+    'connectionsPanelTop.press': { name: 'connectionsPanel' },
+    'sharedPanelTop.press': { name: 'sharedPanel' },
+    'idea1.press': { name: 'idea1' },
+    'idea2.press': { name: 'idea2' },
+    'idea3.press': { name: 'idea3' },
+    'turn.press': { name: 'turn' },
+    'open.press': { name: 'open' },
+    'feedback.press': { name: 'feedback' },
+    'prefs.press': { name: 'prefs' },
+    'zoomOut.press': { name: 'zoomOut' },
+    'zoomIn.press': { name: 'zoomIn' },
+    'zoomFit.press': { name: 'zoomFit' },
+    'focusClear.press': { name: 'focusClear' },
+    'chatToggle.press': { name: 'chatToggle' },
+    'request.send': { name: 'chat.send' },
+    'chatClose.press': { name: 'chatClose' },
+    'hintClose.press': { name: 'hintClose' },
+    'previewBack.press': { name: 'previewBack' },
+    'connectionsClose.press': { name: 'connectionsClose' },
+    'connectionsManage.press': { name: 'connectionsManage' },
+    'sharedClose.press': { name: 'sharedClose' },
+    'sharedManage.press': { name: 'sharedManage' },
+    'libraryClose.press': { name: 'libraryClose' },
+    'screensClose.press': { name: 'screensClose' },
+    'screenNew.change': { name: 'screenNew' },
+    'screenRenameText.change': { name: 'screenRenameText' },
+    'screenAdd.press': { name: 'screenAdd' },
+    'screenRename.press': { name: 'screenRename' },
+    'screenCopy.press': { name: 'screenCopy' },
+    'screenHome.press': { name: 'screenHome' },
+    'screenDelete.press': { name: 'screenDelete' },
+    'search.input': { name: 'search' },
+    'search.change': { name: 'search' },
+    'libraryCard.press': { name: 'place', from: 'row.name' },
+    'libraryCard.dragStart': { name: 'grab', from: 'row.name' },
+    'libraryCard.dragMove': { name: 'dragMove' },
+    'libraryCard.dragEnd': { name: 'dragEnd' },
+    'inspectorClose.press': { name: 'inspectorClose' },
+    'shareClose.press': { name: 'shareClose' },
+    'prefsClose.press': { name: 'prefsClose' },
+    'feedbackClose.press': { name: 'feedbackClose' },
+    'feedbackSend.press': { name: 'feedbackSend' }
+};
+
+/** The fields of the editor's data that are true until the page says otherwise: what starts hidden */
+const HIDDEN_AT_FIRST = [
+    'noSelection', 'noDetail', 'noFocus', 'noDataLine', 'noNotice', 'cannotRemove', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
+    'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn'
+];
+
+/**
+ * The editor's panes, each shown and hidden by its own `hidden` (docs/design/state-definitions-and-instances.md, the
+ * editor's record): whether a panel is open is the panel's state, kept in the person's instance, not data. The page
+ * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
+ */
+export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
+    ['chat', 'inspector', 'share', 'prefs', 'hint', 'drawer', 'narrow', 'library', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board'].map((name) => [`${name}Hidden`, `${name}Pane`])
+);
+
+type Operation = Record<string, unknown>;
+
+const texts = (...fields: string[]): Operation[] => fields.map((field) => ({ op: 'set', field, type: 'string', default: '' }));
+
+const flags = (...fields: string[]): Operation[] => fields.map((field) => ({ op: 'set', field, type: 'boolean', default: HIDDEN_AT_FIRST.includes(field) }));
+
+/**
+ * The editor's data by namespace: each is one record at `$.data.<namespace>` with a model of its own
+ * (`magnetic-editor-<namespace>`, `magnetic-editor-screens-panel`), named for the part of the editor its fields are about. A field's name is unique
+ * across the namespaces, so the page script names a field alone and `EDITOR_FIELDS` says where it is
+ */
+const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
+    // The app worked on and the window it is edited in: its name and workspace, a notice over everything, and whether
+    // the window is narrow (below 760px) and the app blank
+    app: [...texts('appName', 'workspaceName', 'notice'), ...flags('noNotice', 'isNarrow', 'blank', 'notBlank')],
+    // The chat bar and the chat: the status and data lines, what the next request is about, the model, the agent's
+    // activity and the person's agent use
+    chat: [
+        ...texts('status', 'dataLine', 'note', 'budgetLine'),
+        // What the next request is about: a chip per thing, keyed by an id the page gives it
+        { op: 'set', field: 'focusItems', type: 'object', default: {} },
+        // What the view shown sends the agent: a fixed chip per part (the view, and in Screens each layer that is on)
+        { op: 'set', field: 'contextItems', type: 'object', default: {} },
+        { op: 'set', field: 'model', type: 'string', default: '' },
+        { op: 'set', field: 'models', type: 'object', default: {} },
+        // The person's agent use, in cents of their whole budget, and the ring's tone (accent, then warning, then danger)
+        { op: 'set', field: 'budgetUsed', type: 'number', default: 0 },
+        { op: 'set', field: 'budgetTotal', type: 'number', default: 1 },
+        { op: 'set', field: 'budgetTone', type: 'string', default: 'accent' },
+        ...flags('working', 'hasMessages', 'keepOpen', 'chatOff', 'notWorking', 'noStatus', 'noDataLine', 'noFocus', 'noModels', 'noMessages', 'noBudget', 'noContinue')
+    ],
+    // The inspector: what it is doing, the selection's breadcrumb and heading, the open tab, and the state path chosen
+    inspector: [
+        ...texts('inspectorStatus', 'heading', 'detailPath', 'detailValue', 'detailShown', 'detailRead', 'detailWritten', 'crumb'),
+        { op: 'set', field: 'crumbs', type: 'object', default: {} },
+        { op: 'set', field: 'tab', type: 'string', default: 'properties' },
+        ...flags('noSelection', 'cannotRemove', 'noDetail')
+    ],
+    // The Share sheet: what a new link allows, whether the org may open the app, and what the last change said
+    sharing: [...texts('shareStatus'), { op: 'set', field: 'shareRight', type: 'string', default: 'use' }, ...flags('orgOpen', 'notInOrg')],
+    // The person's choices: light or dark, and the language
+    preferences: [...texts('prefsStatus'), { op: 'set', field: 'mode', type: 'string', default: 'system' }, { op: 'set', field: 'language', type: 'string', default: 'en' }],
+    // The feedback sheet: what is being written, and what sending it said
+    feedback: [...texts('feedbackText', 'feedbackStatus'), { op: 'set', field: 'feedbackKind', type: 'string', default: 'bug' }],
+    // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
+    // the language the board shows the app in while it is not the default (the line over the board and its way back)
+    canvas: [
+        ...texts('zoom', 'shownIn', 'backToDefault'),
+        { op: 'set', field: 'view', type: 'string', default: 'screens' },
+        { op: 'set', field: 'size', type: 'string', default: 'desktop' },
+        // The frame's size among the common sizes of the device chosen (`1280x800`), and those sizes as options
+        { op: 'set', field: 'frame', type: 'string', default: '1280x800' },
+        { op: 'set', field: 'frames', type: 'object', default: {} },
+        ...flags('notScreensView', 'noBoard', 'noShownIn')
+    ],
+    // The rail: the pointer tool, the layers on the screen tiles, and how its buttons look: solid while on, ghost while
+    // off, the accent while on, the ink while off (the page writes the looks with the tool, the layers and the panels)
+    rail: [
+        { op: 'set', field: 'tool', type: 'string', default: 'use' },
+        { op: 'set', field: 'layers', type: 'object', default: { layout: false, data: false, logic: false } },
+        { op: 'set', field: 'toolLook', type: 'object', default: { use: 'solid', move: 'ghost', select: 'ghost' } },
+        { op: 'set', field: 'toolTone', type: 'object', default: { use: 'accent', move: 'neutral', select: 'neutral' } },
+        { op: 'set', field: 'layerLook', type: 'object', default: { layout: 'ghost', data: 'ghost', logic: 'ghost' } },
+        { op: 'set', field: 'layerTone', type: 'object', default: { layout: 'neutral', data: 'neutral', logic: 'neutral' } },
+        ...['library', 'screens', 'connections', 'shared'].flatMap((panel) => [
+            { op: 'set', field: `${panel}Look`, type: 'string', default: 'ghost' },
+            { op: 'set', field: `${panel}Tone`, type: 'string', default: 'neutral' }
+        ])
+    ],
+    // The Screens panel: the screen worked on, the names typed, what the last change said, and how many screens the
+    // canvas lays side by side before it starts a new row
+    screensPanel: [...texts('screenName', 'screenRename', 'screenNew', 'screensStatus'), { op: 'set', field: 'screenColumns', type: 'string', default: 'n5' }, ...flags('isHome', 'notHome', 'noScreensStatus')],
+    // The Connections panel: what it says of the workspace's connections, and whether the person may manage them
+    connectionsPanel: [...texts('connectionsStatus'), ...flags('noConnectionsStatus', 'cannotManage')],
+    // The Shared data panel: the same for the datasets shared with the workspace
+    sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')]
+};
+
+/** The model of a namespace of the editor's data */
+const modelOf = (namespace: string): string => `magnetic-editor-${namespace.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`;
+
+/**
+ * Where each field the page script names is: a field of the editor's data to its data path (`status` to
+ * `$.data.chat.status`), made from the models, and each pane's flag (`chatHidden`) to a path under `$.data.panes`, which
+ * is no data: a pane's flag is the pane's own `hidden`, and `EDITOR.own` takes a write there to the pane by its id. The
+ * script (src/http/shell.ts, `ed`) keeps the field names and writes each at its path here
+ */
+export const EDITOR_FIELDS: Readonly<Record<string, string>> = (() => {
+    const paths: Record<string, string> = {};
+    const add = (field: string, path: string): void => {
+        if (paths[field] !== undefined) throw new Error(`The editor's field ${field} is in two namespaces`);
+        paths[field] = path;
+    };
+    for (const [namespace, operations] of Object.entries(RECORDS)) for (const operation of operations) add(String(operation['field']), `$.data.${namespace}.${String(operation['field'])}`);
+    for (const flag of Object.keys(EDITOR_PANES)) add(flag, `$.data.panes.${flag}`);
+    return paths;
+})();
+
+/** The names of the models of the editor's data, a model per namespace and one per list: the inspector leaves them out */
+export const EDITOR_MODELS: readonly string[] = [
+    ...Object.keys(RECORDS).map(modelOf),
+    ...['magnetic-message', 'magnetic-call', 'magnetic-link', 'magnetic-connection', 'magnetic-screen', 'inspector-component', 'inspector-path', 'inspector-change']
+];
+
+/** The choices of how many screens the canvas lays side by side in a row */
+export const SCREEN_COLUMNS = [1, 2, 3, 4, 5, 6, 8, 10] as const;
+
+/** The editor's assembled document and icons, as a page mounts it */
+export interface EditorDocument {
+    readonly id: string;
+    readonly document: Record<string, unknown>;
+    readonly icons: Record<string, string>;
+}
+
+/** The editor's contract with `shell.ts`: its panes' flags go to the panes by id, as its other own state does */
+export const EDITOR: PageContract = contractOf(EDITOR_APP, 'The editor', ['request', 'home'], [EDITOR_KEYS.stage, EDITOR_KEYS.propertyFields]);
+
+/**
+ * Each person's editor: an app in their own workspace (`magnetic-editor`), copied from Magnetic's version (the system
+ * seed's, or an admin's published edit of it) the first time they edit, and again when Magnetic's changes, unless they
+ * changed theirs (`PersonPages`). They open it in the editor like any app, and reset it to Magnetic's
+ */
+export class EditorApps extends PersonPages {
+    constructor(
+        toolsOf: (services: StateUiServices) => readonly UiToolDefinition[],
+        /** Where the version of each person's editor, and the revision Magnetic left it at, is kept */
+        stamps: StampStore,
+        /** Magnetic's version of the editor */
+        source: () => PageSource,
+        /** Keeps two servers from making the same person's editor at once */
+        exclusive: Exclusive = alone
+    ) {
+        super(EDITOR_APP, 'editor', toolsOf, stamps, source, exclusive);
+    }
+
+    /** A person's editor as the page mounts it */
+    async document(services: StateUiServices, userId: string): Promise<EditorDocument> {
+        const id = await this.id(services, userId);
+        const app = await services.instanceViews.find(id);
+        if (app === undefined) throw new Error('The editor app is gone');
+        const message = await services.instanceViews.message(app, 'attach');
+        return { id, document: message.document as Record<string, unknown>, icons: { ...message.icons } };
+    }
+}
