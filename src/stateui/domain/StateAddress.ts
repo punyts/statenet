@@ -1,4 +1,4 @@
-import { ownerOfTestPerson, testPersonOf } from './InstanceKey.js';
+import { defaultsPersonOf, ownerOfDefaultsPerson, ownerOfTestPerson, testPersonOf } from './InstanceKey.js';
 
 import type { PartKind } from './partName.js';
 
@@ -10,7 +10,7 @@ const TEST_SUFFIX = '.test';
  * under `<owner>/<key>/` holds. `component` holds apps, screens, composed components and patterns; `instance` what a
  * person did in an app; `system` what the owner's node derives, such as the part index
  */
-export const STATE_KEYS = ['component', 'model', 'logic', 'reference', 'lens', 'theme', 'locale', 'icon', 'data', 'instance', 'system'] as const;
+export const STATE_KEYS = ['component', 'model', 'logic', 'reference', 'lens', 'theme', 'locale', 'icon', 'data', 'instance', 'defaults', 'peers', 'system'] as const;
 export type StateBranch = (typeof STATE_KEYS)[number];
 
 /** The key each kind of part is kept under: apps, composed components and patterns share `component`, so their names are unique across the three */
@@ -58,7 +58,7 @@ const SEGMENT = /^[^/\s]{1,200}$/;
 
 export function formatAddress(address: StateAddress): string {
     if (!SEGMENT.test(address.owner) || !SEGMENT.test(address.key)) throw new Error('An address names an owner and a key, each without a slash or a space');
-    return `${address.owner}/${address.branch}/${address.branch === 'instance' ? address.key.toLowerCase() : address.key}`;
+    return `${address.owner}/${address.branch}/${address.branch === 'instance' || address.branch === 'defaults' || address.branch === 'peers' ? address.key.toLowerCase() : address.key}`;
 }
 
 /** The address a text names, or undefined when it is not one */
@@ -73,9 +73,12 @@ export function parseAddress(text: string): StateAddress | undefined {
  * The address of a person's own state of an app: `<person>/instance/<appId>`, in the person's tree. The person is an
  * owner id: the app's owner for their own state of it, anyone else for theirs, so a person's state of an app stays in
  * their tree when the app moves into an org. The owner's test runs (`testPersonOf`) are at
- * `<owner>/instance/<appId>.test`, beside the owner's own state
+ * `<owner>/instance/<appId>.test`, beside the owner's own state; an org's team defaults (`defaultsPersonOf`) at
+ * `<owner>/defaults/<appId>`
  */
 export function userStateAddress(person: string, appId: string, owners: OwnerNames = OWNER_IDS): string {
+    const defaulted = ownerOfDefaultsPerson(person);
+    if (defaulted !== undefined) return formatAddress({ owner: owners.of(defaulted), branch: 'defaults', key: appId });
     const tested = ownerOfTestPerson(person);
     if (tested !== undefined) return formatAddress({ owner: owners.of(tested), branch: 'instance', key: `${appId}${TEST_SUFFIX}` });
     return formatAddress({ owner: owners.of(person), branch: 'instance', key: appId });
@@ -84,11 +87,26 @@ export function userStateAddress(person: string, appId: string, owners: OwnerNam
 /** The person (an owner id) and app of an address, or undefined when it is not an app's state of an owner known here */
 export function instanceOfAddress(address: string, owners: OwnerNames = OWNER_IDS): { readonly appId: string; readonly person: string } | undefined {
     const parsed = parseAddress(address);
-    const id = parsed === undefined || parsed.branch !== 'instance' ? undefined : owners.idOf(parsed.owner);
+    const id = parsed === undefined || (parsed.branch !== 'instance' && parsed.branch !== 'defaults') ? undefined : owners.idOf(parsed.owner);
     if (parsed === undefined || id === undefined) return undefined;
     const key = parsed.key.toLowerCase();
+    if (parsed.branch === 'defaults') return { appId: key, person: defaultsPersonOf(id) };
     if (key.endsWith(TEST_SUFFIX)) return { appId: key.slice(0, -TEST_SUFFIX.length), person: testPersonOf(id) };
     return { appId: key, person: id };
+}
+
+/**
+ * The address where the servers running an owner's app meet to see each other's peers
+ * (docs/design/instance-layers-and-history.md, "Peers across servers"): `<owner>/peers/<appId>`, never stored
+ */
+export function peersStateAddress(ownerId: string, appId: string, owners: OwnerNames = OWNER_IDS): string {
+    return formatAddress({ owner: owners.of(ownerId), branch: 'peers', key: appId });
+}
+
+/** True for an address of a peers meeting of the owner */
+export function isPeersAddress(address: string, ownerId: string, owners: OwnerNames = OWNER_IDS): boolean {
+    const parsed = parseAddress(address);
+    return parsed !== undefined && parsed.branch === 'peers' && owners.idOf(parsed.owner) === ownerId;
 }
 
 /** The address of an owner's part: `<owner>/<key>/<name>` */

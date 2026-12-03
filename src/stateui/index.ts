@@ -179,5 +179,6 @@ export * from './infrastructure/sync/ExternalReads.js';
 export * from './infrastructure/sync/FileNamespaceStorage.js';
 export * from './infrastructure/sync/InstanceStart.js';
 export * from './infrastructure/sync/PeerShares.js';
+export * from './infrastructure/sync/PeerMeeting.js';
 export * from './infrastructure/sync/dataWrites.js';
 export * from './infrastructure/sync/streamGuard.js';

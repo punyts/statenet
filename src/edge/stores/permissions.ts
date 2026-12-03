@@ -19,7 +19,9 @@ export type PermissionKind =
     | 'share'
     | 'passed'
     | 'org-read'
-    | 'bound';
+    | 'bound'
+    /** The org's members read its team defaults of its apps (`$.defaults`, docs/design/instance-layers-and-history.md) */
+    | 'defaults';
 
 /** The longest chain of entries passed on, the owner's own included (state-sync's `MAX_GRANT_DEPTH`) */
 export const MAX_DEPTH = 8;

@@ -55,6 +55,7 @@ export const EDITOR_HEARING: Hearing = {
     'ask.press': { name: 'ask' },
     'tab.change': { name: 'tab' },
     'orgOpen.change': { name: 'orgOpen' },
+    'teamDefaults.change': { name: 'teamDefaults' },
     'shareRight.change': { name: 'shareRight' },
     'shareMake.press': { name: 'shareMake' },
     'linkCopy.press': { name: 'linkCopy', from: 'row.id' },
@@ -184,8 +185,9 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'tab', type: 'string', default: 'properties' },
         ...flags('noSelection', 'cannotRemove', 'noDetail')
     ],
-    // The Share sheet: what a new link allows, whether the org may open the app, and what the last change said
-    sharing: [...texts('shareStatus'), { op: 'set', field: 'shareRight', type: 'string', default: 'use' }, ...flags('orgOpen', 'notInOrg')],
+    // The Share sheet: what a new link allows, whether the org may open the app, whether the editor runs the org's team
+    // defaults of it (docs/design/instance-layers-and-history.md), and what the last change said
+    sharing: [...texts('shareStatus'), { op: 'set', field: 'shareRight', type: 'string', default: 'use' }, ...flags('orgOpen', 'teamDefaults', 'notInOrg')],
     // The Appearance and language sheet: what the last choice said. The choices are the person's settings, which the
     // editor shows as any app does (`$.theme.active.mode`, `$.locale`, docs/design/person-settings.md)
     appearance: [...texts('prefsStatus')],

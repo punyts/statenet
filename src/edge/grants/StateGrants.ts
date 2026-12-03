@@ -272,7 +272,7 @@ export class StateGrants {
         const table = this.table(now);
         return table.transaction(async (t) => {
             const entry = await t.get(grantId);
-            if (entry === undefined || entry.kind === 'admins' || entry.kind === 'creator') throw new OrgError(404, 'No such grant.');
+            if (entry === undefined || entry.kind === 'admins' || entry.kind === 'creator' || entry.kind === 'defaults') throw new OrgError(404, 'No such grant.');
             const actor = await this.owners.nameOf(actorId);
             const orgNumbers = [subjectName(entry.subject).replace(/^org:/, ''), entry.owner];
             const orgAdmin = await this.stores.directory.administers(actorId, orgNumbers);

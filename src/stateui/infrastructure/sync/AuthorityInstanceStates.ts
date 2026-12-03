@@ -1,10 +1,11 @@
 import type { Access, Authority, AuthorityConnection, AuthoritySession } from '@punyts/state-sync/authority';
 import type { InstancePlacement } from '../../application/ports/InstancePlacement.js';
+import type { DefaultsLayer } from './DefaultsLayer.js';
 import type { ExternalReads, ExternalUses } from './ExternalReads.js';
 import type { InstanceShape, InstanceStates, InstanceWriteOptions, InstanceWriteValue } from '../../application/ports/InstanceStates.js';
 import type { UiInstanceRepository } from '../../application/ports/UiInstanceRepository.js';
 import type { UiPartRepository } from '../../application/ports/UiPartRepository.js';
-import { instanceKeyText, isPersonId, testPersonOf } from '../../domain/InstanceKey.js';
+import { defaultsPersonOf, instanceKeyText, isPersonId, testPersonOf } from '../../domain/InstanceKey.js';
 import type { InstanceKey } from '../../domain/InstanceKey.js';
 import { instanceOfAddress, OWNER_IDS, userStateAddress } from '../../domain/StateAddress.js';
 import type { OwnerNames } from '../../domain/StateAddress.js';
@@ -45,7 +46,11 @@ interface Running {
  *
  * With a placement (several servers on one database), an instance runs only on the server that owns its address: the
  * tools claim it first, a view anywhere gets a session from the owner (`connect`), its saves are fenced by the owner's
- * epoch, and the owner node starts and releases it by address (`hosted`, `release`)
+ * epoch, and the owner node starts and releases it by address (`hosted`, `release`).
+ *
+ * In an org's workspace (`defaults` given), the org's team defaults of each app are an instance of their own, of the
+ * defaults person (`defaultsPersonOf`), which the editor's "Team defaults" mode runs; every other instance of the app
+ * lays them under its own values (`DefaultsLayer`, docs/design/instance-layers-and-history.md)
  */
 export class AuthorityInstanceStates implements InstanceStates {
     private readonly running = new Map<string, Running>();
@@ -55,6 +60,8 @@ export class AuthorityInstanceStates implements InstanceStates {
      * names no person. Its definition is the one the views are sent
      */
     private readonly tester: string;
+    /** The person whose instance holds the org's team defaults of each app; only in an org's workspace */
+    private readonly defaultsPerson: string;
 
     constructor(
         private readonly parts: UiPartRepository,
@@ -72,9 +79,12 @@ export class AuthorityInstanceStates implements InstanceStates {
         /** The names owners go by in addresses; their ids by default */
         private readonly owners: OwnerNames = OWNER_IDS,
         /** The owner's locale, laid under each app's own translations when an instance starts; absent: the app's own only */
-        private readonly ownerLocale?: () => Promise<OwnerLocale | undefined>
+        private readonly ownerLocale?: () => Promise<OwnerLocale | undefined>,
+        /** The org's team defaults laid under every instance; absent outside an org's workspace, which has none */
+        private readonly defaults?: DefaultsLayer
     ) {
         this.tester = testPersonOf(ownerId);
+        this.defaultsPerson = defaultsPersonOf(ownerId);
     }
 
     async shape(app: UiPart<'apps'>): Promise<InstanceShape> {
@@ -169,12 +179,17 @@ export class AuthorityInstanceStates implements InstanceStates {
     private instanceAt(address: string): { appId: string; person: string } | undefined {
         const found = instanceOfAddress(address, this.owners);
         if (found === undefined) return undefined;
-        if (found.person !== this.ownerId && found.person !== this.tester && (this.personInstances === undefined || !isPersonId(found.person))) return undefined;
-        return found;
+        return this.knows(found.person) ? found : undefined;
+    }
+
+    /** The owner, the test person, the defaults person in an org's workspace, and with the factory anyone else */
+    private knows(person: string): boolean {
+        if (person === this.defaultsPerson) return this.defaults !== undefined && this.personInstances !== undefined;
+        return person === this.ownerId || person === this.tester || (this.personInstances !== undefined && isPersonId(person));
     }
 
     private checkPerson(person: string): void {
-        if (person !== this.ownerId && person !== this.tester && (this.personInstances === undefined || !isPersonId(person))) throw new Error(`No person "${person}"`);
+        if (!this.knows(person)) throw new Error(`No person "${person}"`);
     }
 
     private addressOf(key: InstanceKey): string {
@@ -193,6 +208,7 @@ export class AuthorityInstanceStates implements InstanceStates {
         if (running === undefined) return;
         this.hub?.detach(appNamespace(running.key));
         this.external?.detach(running.key);
+        this.defaults?.detach(running.key);
         await this.authorities.forgetInstance(running.key);
         this.running.delete(text);
     }
@@ -220,9 +236,12 @@ export class AuthorityInstanceStates implements InstanceStates {
         const storage = new InstanceNamespaceStorage(start, running.instances, this.report, Date.now, epoch);
         running.storage = storage;
         const ready = this.authorities.instance(start, storage).then(async (authority) => {
+            // an org's defaults hold values only: no datasets, logic, external reads or defaults of their own
+            if (start.key.person === this.defaultsPerson) return authority;
             await this.hub?.attach(appNamespace(start.key), start.key.person, authority, start.bindings, (writes) => this.authorities.receiveInstance(start.key, authority, writes));
             this.authorities.deriveInstance(start.key);
             this.external?.attach(start.key, authority, (start.document as { external?: ExternalUses }).external);
+            this.defaults?.attach(start.key, authority);
             return authority;
         });
         running.ready = ready;

@@ -44,6 +44,11 @@ export interface ShellPageOptions {
     readonly org?: string;
     /** The language the app runs in (`data-locale`) when it is not the person's interface language (`look.language`) */
     readonly locale?: string;
+    /**
+     * True in the editor's "Team defaults" mode of an org's app (`/edit/<appId>?defaults=1`): the page runs the org's
+     * defaults of the app (`data-run="defaults"`), and what the builder changes is every member's starting value
+     */
+    readonly defaults?: boolean;
     /** The `/paths` URL of the page's instance (`data-paths`), under which its stream records are read and uploaded */
     readonly paths?: string;
     /** The first read grant of `/paths` (`data-grant`); the view's socket sends the next ones */
@@ -86,7 +91,7 @@ export function shellPage(options: ShellPageOptions): string {
         '<link rel="stylesheet" href="/assets/page.css">',
         '<link rel="stylesheet" href="/assets/shell.css">',
         '</head>',
-        `<body class="view shell${options.editing ? ' editing' : ''}" data-host-keys="${ZOOM_KEYS.in} ${ZOOM_KEYS.out}" data-app-id="${escapeHtml(options.appId)}" data-app-name="${escapeHtml(options.name)}" data-board="${escapeHtml(boardOf(options))}"${options.workspace === undefined ? '' : ` data-workspace-name="${escapeHtml(options.workspace)}"`} data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page"${options.chunk3d === undefined ? '' : ` data-chunk-3d="${escapeHtml(options.chunk3d)}"`} data-view-kind="browser" data-namespace="${escapeHtml(options.namespace)}"${options.editing ? ' data-run="test"' : ''}${options.paths === undefined ? '' : ` data-paths="${escapeHtml(options.paths)}"`}${options.grant === undefined ? '' : ` data-grant="${escapeHtml(options.grant)}"`} data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${escapeHtml(options.locale ?? options.look.language)}"${options.blank === true ? ' data-blank="true"' : ''} data-status="loading">`,
+        `<body class="view shell${options.editing ? ' editing' : ''}" data-host-keys="${ZOOM_KEYS.in} ${ZOOM_KEYS.out}" data-app-id="${escapeHtml(options.appId)}" data-app-name="${escapeHtml(options.name)}" data-board="${escapeHtml(boardOf(options))}"${options.workspace === undefined ? '' : ` data-workspace-name="${escapeHtml(options.workspace)}"`} data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page"${options.chunk3d === undefined ? '' : ` data-chunk-3d="${escapeHtml(options.chunk3d)}"`} data-view-kind="browser" data-namespace="${escapeHtml(options.namespace)}"${options.editing ? ` data-run="${options.defaults === true ? 'defaults' : 'test'}"` : ''}${options.paths === undefined ? '' : ` data-paths="${escapeHtml(options.paths)}"`}${options.grant === undefined ? '' : ` data-grant="${escapeHtml(options.grant)}"`} data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${escapeHtml(options.locale ?? options.look.language)}"${options.blank === true ? ' data-blank="true"' : ''} data-status="loading">`,
         '<div class="editor" id="editor"></div>',
         '<div class="alone" id="alone"></div>',
         `<p class="hint" id="hint" role="status" hidden>${escapeHtml(t['shell.hintBefore'])} <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>-</kbd> ${escapeHtml(t['shell.hintAfter'])}</p>`,
@@ -593,8 +598,8 @@ async function loadLinks() {
         if (!response.ok) throw new Error('refused');
         const body = await response.json();
         grants = body.grants || [];
-        // An app in an org: whether everyone in the org may open and use it
-        ed({ notInOrg: !body.org, orgOpen: Boolean(body.org && body.org.open) });
+        // An app in an org: whether everyone in the org may open and use it, and whether the editor runs its team defaults
+        ed({ notInOrg: !body.org, orgOpen: Boolean(body.org && body.org.open), teamDefaults: document.body.dataset.run === 'defaults' });
         showLinks();
     } catch { shareSays(T['share.loadFailed']); }
 }
@@ -899,6 +904,8 @@ heardListeners.push((name, payload) => {
             ed({ orgOpen: open });
             shareSays(open ? T['share.orgOpened'] : T['share.orgClosed']);
         })(); return;
+        // The org's team defaults (docs/design/instance-layers-and-history.md): the editor opens again over them, or back over the test run
+        case 'teamDefaults': location.assign(base + (value ? '?defaults=1' : '')); return;
         case 'linkCopy': {
             const grant = grants.find((item) => item.id === value);
             if (grant) navigator.clipboard.writeText(grant.url).then(() => shareSays(T['share.copied']), () => shareSays(grant.url));

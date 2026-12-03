@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { formatAddress, instanceOfAddress, isPartAddress, parseAddress, partIndexAddress, partStateAddress, userStateAddress } from './StateAddress.js';
 import type { OwnerNames } from './StateAddress.js';
+import { defaultsPersonOf } from './InstanceKey.js';
 
 const APP = '0F8FAD5B-D9CB-469F-A165-70867728950E';
 const app = APP.toLowerCase();
@@ -39,6 +40,15 @@ describe('StateAddress', () => {
         expect(instanceOfAddress(theirs, NUMBERS)).toEqual({ appId: app, person: 'u7' });
         expect(instanceOfAddress(`99/instance/${app}`, NUMBERS)).toBeUndefined();
         expect(instanceOfAddress('7/data/orders', NUMBERS)).toBeUndefined();
+    });
+
+    it("should put an org's team defaults of an app under defaults in the org's tree, and find them again", () => {
+        // Act
+        const address = userStateAddress(defaultsPersonOf('w1'), APP, NUMBERS);
+
+        // Assert
+        expect(address).toBe(`7/defaults/${app}`);
+        expect(instanceOfAddress(address, NUMBERS)).toEqual({ appId: app, person: 'defaults-w1' });
     });
 
     it("should put a part under the key of its kind in its owner's tree, apps, components and patterns under component", () => {

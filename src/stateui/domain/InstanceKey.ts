@@ -23,6 +23,23 @@ export function ownerOfTestPerson(person: string): string | undefined {
     return person.startsWith(TEST_PREFIX) ? person.slice(TEST_PREFIX.length) : undefined;
 }
 
+/** What the defaults person's id starts with: `defaults-` and the owner's id */
+const DEFAULTS_PREFIX = 'defaults-';
+
+/**
+ * The person whose instance of an org's app holds the org's team defaults (docs/design/instance-layers-and-history.md):
+ * values laid under every member's instance, written by the people who may edit the app. No owner id starts with
+ * `defaults-` (they are UUIDs)
+ */
+export function defaultsPersonOf(ownerId: string): string {
+    return `${DEFAULTS_PREFIX}${ownerId.toLowerCase()}`;
+}
+
+/** The owner whose defaults person this is, or undefined when the person is not a defaults person */
+export function ownerOfDefaultsPerson(person: string): string | undefined {
+    return person.startsWith(DEFAULTS_PREFIX) ? person.slice(DEFAULTS_PREFIX.length) : undefined;
+}
+
 /**
  * Names one running instance: a person (an owner id) using one of an owner's apps (by the app part's id). The owner's
  * own instance is the one whose person is the owner

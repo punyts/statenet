@@ -100,6 +100,7 @@ import { createSettleGate } from './settleGate.js';
 import { streamsSource } from './streamRead.js';
 import { BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
 import type { ServerMessage, ViewChannel } from './viewChannel.js';
+import type { ViewRun } from './fileExport.js';
 import type { LocalChange, LocalStore, StoreBridge, SyncClient, SyncRequest, SyncState, SyncStatusReport } from '@punyts/state-sync';
 import type { AppAsk, AppDocument, AppHost, AppOpenRequest, AttachedApp, EmbeddedApp, OpenedApp, RaisedReport, RuntimeCore, StateuiPage } from '@punyts/stateui-app';
 
@@ -119,6 +120,11 @@ interface ViewState {
     route?: Json;
     /** An instance's `{ active }`: the person's choice of theme and overlays (`$.theme.active`) */
     theme?: Json;
+    /**
+     * An org's team defaults of the app (`$.defaults`: `{ app, screens, theme }`), which the server writes into a member's
+     * instance and the runtime lays between the definition and the instance (docs/design/instance-layers-and-history.md)
+     */
+    defaults?: Json;
 }
 
 type ChangeOp = 'set' | 'replace' | 'merge' | 'delete';
@@ -138,10 +144,13 @@ const INSPECT_TIMEOUT_MS = 2000;
 
 type AppMessage = Extract<ServerMessage, { type: 'app' }>;
 
-/** The `local` and `secret` path lists assembly writes into a document from its nodes' metadata, empty when absent */
-function markedPaths(document: JsonRecord | undefined): { local: string[]; secret: string[] } {
+/**
+ * The `local`, `secret` and `ephemeral` path lists assembly writes into a document from its nodes' metadata, empty when
+ * absent. `$.defaults` (an org's defaults, given again whenever the instance starts) is always ephemeral
+ */
+function markedPaths(document: JsonRecord | undefined): { local: string[]; secret: string[]; ephemeral: string[] } {
     const list = (value: unknown): string[] => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
-    return { local: list(document?.['local']), secret: list(document?.['secret']) };
+    return { local: list(document?.['local']), secret: list(document?.['secret']), ephemeral: [...list(document?.['ephemeral']), '$.defaults'] };
 }
 /** The report of a `raised` message of the runtime (validated there), without the protocol fields */
 function raisedOf(message: RuntimeMessage): RaisedReport | undefined {
@@ -260,16 +269,16 @@ function toSyncedChange(path: string, op: ChangeOp, value: Json | undefined, ins
 }
 
 /** The branches of the synced state that the frame shows */
-const VIEW_BRANCHES: readonly string[] = ['data', 'app', 'screens', 'route', 'theme'];
+const VIEW_BRANCHES: readonly string[] = ['data', 'app', 'screens', 'route', 'theme', 'defaults'];
 
 /** Applies one change to a view state in place, as the sync client does: missing parents are created, a delete below one does nothing */
 function applyTo(state: ViewState, path: string, op: ChangeOp, value: Json | undefined): void {
     const [, branch, ...rest] = path.split('.') as [string, keyof ViewState, ...string[]];
     // The view holds what the frame shows; a synced branch it does not show (`$.raised`, the events) stays out of it
     if (!VIEW_BRANCHES.includes(branch)) return;
-    if (branch === 'route' && rest.length === 0) {
-        if (op === 'delete' || value === undefined) delete state.route;
-        else state.route = copy(value);
+    if ((branch === 'route' || branch === 'defaults') && rest.length === 0) {
+        if (op === 'delete' || value === undefined) delete state[branch];
+        else state[branch] = copy(value);
         return;
     }
     if (rest.length === 0) {
@@ -280,9 +289,9 @@ function applyTo(state: ViewState, path: string, op: ChangeOp, value: Json | und
         if (op === 'delete') return;
         state.route = {};
     }
-    if (branch === 'theme' && !isRecord(state.theme)) {
+    if ((branch === 'theme' || branch === 'defaults') && !isRecord(state[branch])) {
         if (op === 'delete') return;
-        state.theme = {};
+        state[branch] = {};
     }
     let container: Record<string, unknown> = state[branch] as Record<string, unknown>;
     for (const segment of rest.slice(0, -1)) {
@@ -303,6 +312,15 @@ function applyTo(state: ViewState, path: string, op: ChangeOp, value: Json | und
     } else {
         container[last] = copy(value);
     }
+}
+
+/** An org's team defaults as the runtime lays them: an instance with values only (no data, no route) */
+function defaultsLayer(defaults: JsonRecord): JsonRecord {
+    return {
+        app: isRecord(defaults['app']) ? defaults['app'] : {},
+        screens: isRecord(defaults['screens']) ? defaults['screens'] : {},
+        ...(isRecord(defaults['theme']) && { theme: defaults['theme'] })
+    };
 }
 
 /**
@@ -377,9 +395,10 @@ export class LiveView {
     private readonly namespace: string;
     /**
      * Which of the owner's instances the page's view is (`data-run`, sent as `run=` on the socket): `test`, the test
-     * runs' (docs/design/stateui-test-runs.md), or undefined, the one the page's tenant names
+     * runs' (docs/design/stateui-test-runs.md), `defaults`, an org's team defaults of the app
+     * (docs/design/instance-layers-and-history.md), or undefined, the one the page's tenant names
      */
-    readonly run: 'test' | undefined;
+    readonly run: ViewRun | undefined;
     /** The key chords the page handles itself (`data-host-keys`), sent in `load` as `keys` */
     private readonly hostKeys: string[];
     /** An owner app's view: the state is a person's instance */
@@ -466,7 +485,8 @@ export class LiveView {
         const chunk3d = body.getAttribute('data-chunk-3d') ?? '';
         this.chunk3d = CHUNK_HASH.test(chunk3d) ? chunk3d : undefined;
         this.namespace = body.dataset['namespace'] || `apps.${this.appId.toLowerCase()}`;
-        this.run = body.dataset['run'] === 'test' ? 'test' : undefined;
+        const run = body.dataset['run'];
+        this.run = run === 'test' || run === 'defaults' ? run : undefined;
         this.instance = this.namespace.startsWith('instances.');
         this.hostKeys = (body.dataset['hostKeys'] ?? '').split(/\s+/).filter((key) => HOST_KEY.test(key)).slice(0, 16);
         this.syncStatus = { mode: 'full', status: 'connecting', waiting: 0 };
@@ -526,7 +546,8 @@ export class LiveView {
             transport: this.channel.transport((message) => this.onServerMessage(message)),
             localStore: this.store,
             clientId: this.viewId,
-            // The paths the document's nodes mark @local (never sent) and @secret (sent while online, never kept)
+            // The paths the document's nodes mark @local (never sent), @secret (sent while online, never kept) and
+            // @transient (never stored on the device)
             ...markedPaths(this.app?.document),
             onStatus: (report) => this.onSyncStatus(report),
             onEmit: (name, value) => {
@@ -762,7 +783,8 @@ export class LiveView {
             diffComplete('$.data', this.shown.data, next.data, writes) &&
             diffArticulation('$.app', this.shown.app, next.app, this.app.document['app'], writes) &&
             this.diffScreens(next, writes);
-        if (!ok) {
+        // A change of the org's defaults is laid again under the instance: the app loads again over them
+        if (!ok || (this.instance && !deepEqual(this.shown.defaults, next.defaults))) {
             this.sendLoad();
             return;
         }
@@ -813,6 +835,7 @@ export class LiveView {
             document: app.document,
             mode: 'full',
             ...(this.synced !== undefined && (this.instance ? { instance: this.instanceOf(this.synced) } : { state: { data: this.synced.data, app: this.synced.app } })),
+            ...(this.synced !== undefined && this.instance && isRecord(this.synced.defaults) && { defaults: defaultsLayer(this.synced.defaults) }),
             ...(icons !== undefined && { icons }),
             ...(this.chunk3d !== undefined && { chunks: { '3d': this.chunk3d } }),
             ...(this.hostKeys.length > 0 && { keys: this.hostKeys }),

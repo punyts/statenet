@@ -1,4 +1,4 @@
-import { testPersonOf } from '../../domain/InstanceKey.js';
+import { defaultsPersonOf, testPersonOf } from '../../domain/InstanceKey.js';
 import type { Authority, AuthorityConnection, AuthoritySession } from '@punyts/state-sync/authority';
 import { appIconNames } from '@punyts/stateui-app/core';
 import type { ComponentCatalog } from '../../application/ports/ComponentCatalog.js';
@@ -55,6 +55,11 @@ export class InstanceViews {
      */
     namespace(app: UiPart<'apps'>, person: string = testPersonOf(this.ownerId)): string {
         return appNamespace({ person, ownerId: this.ownerId, appId: app.id });
+    }
+
+    /** The sync namespace of an org's team defaults of the app, which the editor's "Team defaults" mode runs */
+    defaultsNamespace(app: UiPart<'apps'>): string {
+        return this.namespace(app, defaultsPersonOf(this.ownerId));
     }
 
     /**

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
 import { buildServerInstructions, createAgentTools, createStateUiServices } from '../../stateui/index.js';
-import { appNamespace, starterId } from '../../stateui/index.js';
+import { appNamespace, defaultsPersonOf, starterId } from '../../stateui/index.js';
 import type { GrantKeys, HttpTenant, NetworkListener, PreviewBrowser, TenantAnswer, UiToolDefinition } from '../../stateui/index.js';
 import type { StateUiServices } from '../../stateui/index.js';
 import type { EdgeBackend, EdgeSearch } from './backend.js';
@@ -781,6 +781,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     }
                 };
                 let made: StateUiServices | undefined;
+                // An org's apps lay the org's team defaults under every member's instance (docs/design/instance-layers-and-history.md)
+                const isOrg = (await orgs.byWorkspace(workspaceId)) !== undefined;
                 const services = createStateUiServices({
                     storage,
                     components: backend.components,
@@ -803,6 +805,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     ...(statenet !== undefined && { placement: statenet.placement }),
                     // Datasets other owners shared with this workspace, read by its apps' `uses.external`
                     ...(sharedData !== undefined && { sharedData: sharedData.forReader(workspaceId) }),
+                    ...(isOrg && { teamDefaults: true }),
                     // Who may write the workspace's datasets: each binding connects as its person (docs/design/statenet-requests.md, R3b)
                     ...(stateGrants !== undefined && {
                         datasetAccess: { context: () => stateGrants.accessContext(), accessFor: (person: string, dataset: string) => stateGrants.boundAccess(person, workspaceId, dataset) }
@@ -810,7 +813,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 });
                 made = services;
                 // A person's own workspace starts with copies of the starter seeds (the showcase and the demo apps); an org's starts empty
-                if ((options.starter ?? 'showcase') === 'showcase' && !FIXED_WORKSPACES.has(workspaceId) && (await orgs.byWorkspace(workspaceId)) === undefined) {
+                if ((options.starter ?? 'showcase') === 'showcase' && !FIXED_WORKSPACES.has(workspaceId) && !isOrg) {
                     opening.set(workspaceId, services);
                     try {
                         // two servers opening the same new workspace install it once: the second finds the parts there
@@ -1348,6 +1351,12 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         return new URL(request.url ?? '/', 'http://localhost').searchParams.get('run') === 'test';
     }
 
+    /** True for the editor's "Team defaults" mode: its page asks `?defaults=1`, and its view's socket `run=defaults` */
+    function defaultsRun(request: IncomingMessage): boolean {
+        const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+        return query.get('defaults') === '1' || query.get('run') === 'defaults';
+    }
+
     async function tenant(request: IncomingMessage): Promise<TenantAnswer> {
         const who = await signedIn(request);
         if (who === undefined) {
@@ -1370,7 +1379,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     liveViews: place.services.liveViews,
                     instances: place.services.instanceViews,
                     streams: place.services.streamEdge,
-                    ...(!(allows(place.permission, 'edit') && testRun(request)) && { person: who.user.id }),
+                    // the org's team defaults, for someone who may edit the app, in the editor's "Team defaults" mode
+                    ...(allows(place.permission, 'edit') && defaultsRun(request) ? { person: defaultsPersonOf(place.workspaceId) } : !(allows(place.permission, 'edit') && testRun(request)) && { person: who.user.id }),
                     access: allows(place.permission, 'edit') ? 'owner' : place.permission === 'use' ? 'use' : 'view',
                     reader: { subject: await owners.nameOf(who.user.id) },
                     retain: (close) => {
@@ -2187,7 +2197,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         person: string,
         models: readonly string[] = turns.models,
         workspace?: string,
-        org?: string
+        org?: string,
+        /** The editor's "Team defaults" mode of an org's app: the page runs the org's defaults (docs/design/instance-layers-and-history.md) */
+        defaults = false
     ): Promise<string> {
         // The run page speaks the person's language when the app holds it, else the one their browser asks for of
         // those the app holds; the editor keeps the person's language
@@ -2207,7 +2219,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`,
             pageBundle,
             ...(chunk3d !== undefined && { chunk3d: chunk3d.hash }),
-            namespace: editing ? services.instanceViews.namespace(app) : services.instanceViews.namespace(app, person),
+            namespace: defaults ? services.instanceViews.defaultsNamespace(app) : editing ? services.instanceViews.namespace(app) : services.instanceViews.namespace(app, person),
+            ...(defaults && { defaults: true }),
             models: models.map(modelChoice),
             editing,
             blank: isBlankApp(app.body),
@@ -2249,7 +2262,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const { services, app, workspaceId } = place;
         const userId = who.user.id;
         if (what === undefined && method === 'GET') {
-            sendShellPage(request, response, await appShellPage(request, services, app, true, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId));
+            // An org's app opens over the org's team defaults when asked (`?defaults=1`)
+            const defaults = place.orgId !== undefined && defaultsRun(request);
+            sendShellPage(request, response, await appShellPage(request, services, app, true, await lookOf(request, who.user.id), who.user.id, await modelsFor(place.orgId), await workspaceNameOf(place), place.orgId, defaults));
             return;
         }
         if (what === '/events' && method === 'GET') {

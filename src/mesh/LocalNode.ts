@@ -99,6 +99,17 @@ export interface LocalNode {
     stop(): Promise<void>;
 }
 
+/** The addresses of people's instances of apps and of an org's team defaults: `<owner>/instance/<app>`, `<owner>/defaults/<app>` */
+const INSTANCE_ADDRESS = /^[^/]+\/(instance|defaults)\/[^/]+$/;
+
+/**
+ * How many changes a namespace the node starts without a host keeps to undo: an instance's window
+ * (docs/design/instance-layers-and-history.md), none for any other namespace
+ */
+export function instanceHistory(address: string): number | undefined {
+    return INSTANCE_ADDRESS.test(address) ? 100 : undefined;
+}
+
 /**
  * An owner node and its write tokens in one process (docs/design/statenet-write-token.md): what a server without a mesh
  * orders its namespaces with, so a write goes the same way as on a mesh node, and a step over several namespaces takes
@@ -113,6 +124,7 @@ export function createLocalNode(options: LocalNodeOptions): LocalNode {
         storage: options.storage as EpochStorage,
         ...(options.host !== undefined && { host: options.host }),
         link: () => undefined,
+        history: instanceHistory,
         ...(options.initial !== undefined && { initial: options.initial }),
         ...(options.access !== undefined && { access: options.access })
     });

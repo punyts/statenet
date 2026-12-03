@@ -2225,6 +2225,21 @@
                     "hidden": true,
                     "@id": "orgOpen"
                   },
+                  "defaults": {
+                    "component": "switchField",
+                    "size": "sm",
+                    "_label": "Edit the team defaults",
+                    "<-checked": "$.data.sharing.teamDefaults",
+                    "hidden": true,
+                    "@id": "teamDefaults"
+                  },
+                  "defaultsNote": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "In this mode what you change in the app becomes every member's starting value. Members keep what they changed themselves.",
+                    "hidden": true,
+                    "@id": "defaultsNotePart"
+                  },
                   "make": {
                     "component": "panel",
                     "padding": "none",
@@ -3192,6 +3207,12 @@
                     "org": {
                       "_label": "Alle in der Organisation dürfen sie öffnen und benutzen"
                     },
+                    "defaults": {
+                      "_label": "Team-Vorgaben bearbeiten"
+                    },
+                    "defaultsNote": {
+                      "_text": "In diesem Modus wird, was du in der App änderst, zum Startwert aller Mitglieder. Was Mitglieder selbst geändert haben, bleibt."
+                    },
                     "make": {
                       "children": {
                         "right": {
@@ -3940,6 +3961,12 @@
                     "org": {
                       "_label": "Tous les membres de l’organisation peuvent l’ouvrir et l’utiliser"
                     },
+                    "defaults": {
+                      "_label": "Modifier les valeurs par défaut de l’équipe"
+                    },
+                    "defaultsNote": {
+                      "_text": "Dans ce mode, ce que vous changez dans l’app devient la valeur de départ de chaque membre. Les membres gardent ce qu’ils ont changé eux-mêmes."
+                    },
                     "make": {
                       "children": {
                         "right": {
@@ -4687,6 +4714,12 @@
                     },
                     "org": {
                       "_label": "Todos en la organización pueden abrirla y usarla"
+                    },
+                    "defaults": {
+                      "_label": "Editar los valores predeterminados del equipo"
+                    },
+                    "defaultsNote": {
+                      "_text": "En este modo, lo que cambias en la app pasa a ser el valor inicial de cada miembro. Los miembros conservan lo que cambiaron ellos mismos."
                     },
                     "make": {
                       "children": {

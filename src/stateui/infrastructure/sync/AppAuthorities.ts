@@ -4,6 +4,7 @@ import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, 
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
 import { createAuthority } from '@punyts/state-sync/authority';
 import type { Authority, NamespaceStorage, ServerWrite } from '@punyts/state-sync/authority';
+import { ownerOfDefaultsPerson } from '../../domain/InstanceKey.js';
 import type { InstanceKey } from '../../domain/InstanceKey.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
 import type { UiDocument } from '../../domain/UiApp.js';
@@ -15,6 +16,7 @@ import { AppLogic } from './AppLogic.js';
 import { appNamespace } from './FileNamespaceStorage.js';
 import type { InstanceStart } from './InstanceStart.js';
 import { PeerShares } from './PeerShares.js';
+import type { PeerMeeting } from './PeerShares.js';
 import { guardStreamRecords } from './streamGuard.js';
 import type { StreamAdmissions } from './streamGuard.js';
 import type { InstanceWriteValue } from '../../application/ports/InstanceStates.js';
@@ -43,7 +45,25 @@ function secretOf(document: UiDocument): string[] {
     return Array.isArray(secret) ? secret.filter((item): item is string => typeof item === 'string') : [];
 }
 
-/** How many of a person's changes to an app instance its `undo` command can take back */
+/** Where a member's instance holds the org's team defaults of the app (`DefaultsLayer`): read only, never stored */
+export const DEFAULTS_PATH = '$.defaults';
+
+/** The paths a definition marks `@local` or `@secret`: values only a person holds, which an org's defaults never set */
+function localOf(document: UiDocument): string[] {
+    const local = (document as { local?: unknown }).local;
+    return Array.isArray(local) ? local.filter((item): item is string => typeof item === 'string') : [];
+}
+
+/** The paths the app's nodes mark `@history: "none"` (assembly writes them to `noHistory`): saved, never undone */
+function noHistoryOf(document: UiDocument): string[] {
+    const marked = (document as { noHistory?: unknown }).noHistory;
+    return Array.isArray(marked) ? marked.filter((item): item is string => typeof item === 'string') : [];
+}
+
+/**
+ * How many of a person's changes to an app instance its `undo` command can take back, and how many changes its log
+ * keeps for catching a view up: a view further behind gets a snapshot (docs/design/instance-layers-and-history.md)
+ */
 export const INSTANCE_HISTORY = 100;
 
 /** The view id the events of an app's own logic (`emit`, `logic.failed`) are recorded under */
@@ -107,7 +127,7 @@ export class AppAuthorities {
     /** The answers to the apps' `call` commands */
     readonly calls: AppCalls;
     /** The running instances of each app that see their peers' shared branches */
-    readonly peers = new PeerShares();
+    readonly peers: PeerShares;
     /** By namespace: takes the instance out of its app's peers */
     private readonly leaving = new Map<string, () => void>();
     /** The effects of Full-mode logic that wait for the agent's answer */
@@ -121,8 +141,11 @@ export class AppAuthorities {
         /** Shared datasets (`DatasetHub`): asked before each server write of an instance and told after */
         private readonly dataGate?: InstanceDataGate,
         /** The records the owner's upload edge wrote lately, which an instance's stream guard lets through */
-        private readonly streamAdmissions?: StreamAdmissions
+        private readonly streamAdmissions?: StreamAdmissions,
+        /** Where this server meets the others of a placement to see peers running elsewhere; absent on one server */
+        peerMeeting?: PeerMeeting
     ) {
+        this.peers = new PeerShares(peerMeeting);
         this.calls = new AppCalls((appId, name, payload) => this.onEmit(appId.toLowerCase(), name, payload, LOGIC_VIEW_ID), logic?.procedures);
         this.effects = new AppEffects((appId, name, payload) => this.onEmit(appId.toLowerCase(), name, payload, LOGIC_VIEW_ID));
     }
@@ -134,8 +157,45 @@ export class AppAuthorities {
 
     /** The authority of a running instance, over the instance's own storage, which gives the starting state */
     instance(start: InstanceStart, storage: NamespaceStorage): Promise<Authority> {
+        const namespace = appNamespace(start.key);
+        if (ownerOfDefaultsPerson(start.key.person) !== undefined) return this.openDefaults(namespace, start.key.appId.toLowerCase(), start.document, storage);
         const group = `${start.key.ownerId}/${start.key.appId}`.toLowerCase();
-        return this.open(appNamespace(start.key), start.key.appId.toLowerCase(), start.document, storage, {}, this.dataGate === undefined, start.key.person, group);
+        return this.open(namespace, start.key.appId.toLowerCase(), start.document, storage, {}, this.dataGate === undefined, start.key.person, group);
+    }
+
+    /**
+     * The authority of an org's team defaults of an app (docs/design/instance-layers-and-history.md): shaped like an
+     * instance and kept the same way, with the same history, but values only. No logic runs and no peers are seen; a
+     * client change to `$.data` or to a value the definition marks `@local`, `@secret` or `@transient` is refused,
+     * and the route is the builder's own, never stored
+     */
+    private openDefaults(namespace: string, appId: string, document: UiDocument, storage: NamespaceStorage): Promise<Authority> {
+        let authority = this.authorities.get(namespace);
+        if (authority !== undefined) return authority;
+        const marked = [...localOf(document), ...ephemeralOf(document), ...secretOf(document)];
+        authority = createAuthority({
+            namespace,
+            storage,
+            initial: {},
+            createParents: true,
+            history: INSTANCE_HISTORY,
+            logLength: INSTANCE_HISTORY,
+            ...(this.serverKey !== undefined && { serverKey: this.serverKey }),
+            ephemeral: [...ephemeralOf(document), '$.route', '$.raised'],
+            ...(noHistoryOf(document).length > 0 && { noHistory: noHistoryOf(document) })
+        }).then((created) => {
+            const refuse = (reason: string) => () => ({ result: 'reject' as const, reason });
+            created.onChange('$.data', refuse("an org's defaults hold no data: data is never shadowed"));
+            for (const path of marked) created.onChange(path, refuse(`an org's defaults hold no value at ${path}: the definition marks it as a person's own`));
+            created.onEmit((name, value, clientId) => this.onEmit(appId, name, value as JsonValue | undefined, clientId));
+            return created;
+        }, (error: unknown) => {
+            throw this.explain(appId, error);
+        });
+        authority.catch(() => this.authorities.delete(namespace));
+        this.authorities.set(namespace, authority);
+        this.appIds.set(namespace, appId);
+        return authority;
     }
 
     /**
@@ -183,9 +243,12 @@ export class AppAuthorities {
                 createParents: true,
                 // A person's instance keeps its newest changes to undo (docs/design/state-definitions-and-instances.md)
                 history: INSTANCE_HISTORY,
+                logLength: INSTANCE_HISTORY,
+                ...(noHistoryOf(document).length > 0 && { noHistory: noHistoryOf(document) }),
                 ...(this.serverKey !== undefined && { serverKey: this.serverKey }),
-                // The app's ephemeral paths are shared like any change but never saved, and never hold up a durable save
-                ...(ephemeralOf(document).length > 0 && { ephemeral: ephemeralOf(document) }),
+                // The app's ephemeral paths are shared like any change but never saved, and never hold up a durable save;
+                // so is the org's defaults layer, which the defaults give again when the instance starts
+                ephemeral: [...ephemeralOf(document), DEFAULTS_PATH],
                 ...(secretOf(document).length > 0 && { secret: secretOf(document) })
             }).then((created) => {
                 created.onEmit((name, value, clientId) => this.onEmit(appId, name, value as JsonValue | undefined, clientId));

@@ -7,6 +7,9 @@
 
 import type { FileFetch } from './streamRead.js';
 
+/** Which of the owner's instances a view runs besides the tenant's: the test runs', or an org's team defaults */
+export type ViewRun = 'test' | 'defaults';
+
 /** The failure codes of an export, a subset of the runtime's `FILE_ERROR_CODES` */
 export type FileExportCode = 'too_large' | 'not_found' | 'unauthorized' | 'offline' | 'internal';
 
@@ -42,7 +45,7 @@ const codeOf = (status: number): FileExportCode => {
  * `401`/`403` and any other status map to `too_large`, `not_found`, `unauthorized` and `internal`. `run` `test` reads the
  * test run's instance (`?run=test`), as the view's socket does. It never throws
  */
-export async function exportRecordsFile(appId: string, message: { source: unknown; name: unknown; request: unknown }, fetcher: FileFetch, save: SaveFile = saveWithLink, run?: 'test'): Promise<FileExportOutcome> {
+export async function exportRecordsFile(appId: string, message: { source: unknown; name: unknown; request: unknown }, fetcher: FileFetch, save: SaveFile = saveWithLink, run?: ViewRun): Promise<FileExportOutcome> {
     const { source, name, request } = message;
     if (typeof name !== 'string') return { ok: false, code: 'internal', message: 'The export has no file name' };
     let response: Response;

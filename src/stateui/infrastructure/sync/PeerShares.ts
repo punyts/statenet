@@ -15,6 +15,34 @@ interface Member {
     readonly shares: readonly PeerShare[];
 }
 
+/** A running instance on another server, as the meeting tells of it: each shared branch with its `by` value and its value */
+export interface RemotePeer {
+    readonly person: string;
+    readonly shares: readonly { readonly path: string; readonly by: string; readonly byValue: JsonValue; readonly value: JsonValue }[];
+}
+
+/** This server's place in one group's meeting */
+export interface PeerSeat {
+    /** Tells the other servers what this server's members of the group share now */
+    publish(members: readonly RemotePeer[]): void;
+    /** This server has no member of the group any more */
+    leave(): void;
+}
+
+/**
+ * Where the servers running instances of one app meet (docs/design/instance-layers-and-history.md, "Peers across
+ * servers"): each publishes its own members, and hears the members of the others
+ */
+export interface PeerMeeting {
+    join(group: string, heard: (members: readonly RemotePeer[]) => void): PeerSeat;
+}
+
+/** A group's seat in the meeting and what it last heard there */
+interface Seat {
+    readonly seat: PeerSeat;
+    remote: readonly RemotePeer[];
+}
+
 /** The `@share` branches of an assembled document (`share`) */
 export function sharesOf(document: UiDocument): PeerShare[] {
     const share = (document as { share?: unknown }).share;
@@ -44,12 +72,18 @@ function sameJson(a: JsonValue | undefined, b: JsonValue | undefined): boolean {
  * server writes whenever a member's shared branch or `by` value changes, a member joins or a member leaves. `$.peers`
  * is ephemeral (assembly lists it) and a client's write under it is refused.
  *
- * Peers are the instances running on this server: an instance on another server of a placement is not seen. Every
- * person running the app reads the shared data it binds, so a peer may read the data its `by` names
+ * With a meeting (`PeerMeeting`, several servers of a placement), each group publishes its members there and its peers
+ * include the members the other servers publish, so a peer on another server is seen; without one, peers are the
+ * instances running on this server. Every person running the app reads the shared data it binds, so a peer may read the
+ * data its `by` names
  */
 export class PeerShares {
     /** By group (the owner and app, `<ownerId>/<appId>`), by namespace */
     private readonly groups = new Map<string, Map<string, Member>>();
+    /** By group, while it has a member here and a meeting is given */
+    private readonly seats = new Map<string, Seat>();
+
+    constructor(private readonly meeting?: PeerMeeting) {}
     /** The groups whose peers are rewritten at the next microtask: never from inside an authority's own listener */
     private readonly pending = new Set<string>();
 
@@ -59,6 +93,16 @@ export class PeerShares {
         if (shares.length === 0) return () => undefined;
         const members = this.groups.get(group) ?? new Map<string, Member>();
         this.groups.set(group, members);
+        if (this.meeting !== undefined && !this.seats.has(group)) {
+            const seat: Seat = {
+                remote: [],
+                seat: this.meeting.join(group, (remote) => {
+                    seat.remote = remote;
+                    this.schedule(group);
+                })
+            };
+            this.seats.set(group, seat);
+        }
         members.set(namespace, { person, authority, shares });
         const refusing = authority.onChange(PEERS_ROOT, (context) =>
             context.change.path === PEERS_ROOT || context.change.path.startsWith(`${PEERS_ROOT}.`) ? { result: 'reject', reason: '$.peers is written by the server' } : undefined
@@ -73,8 +117,13 @@ export class PeerShares {
             listening();
             if (members.get(namespace)?.authority !== authority) return;
             members.delete(namespace);
-            if (members.size === 0) this.groups.delete(group);
-            else this.schedule(group);
+            if (members.size > 0) {
+                this.schedule(group);
+                return;
+            }
+            this.groups.delete(group);
+            this.seats.get(group)?.seat.leave();
+            this.seats.delete(group);
         };
     }
 
@@ -92,9 +141,11 @@ export class PeerShares {
         });
     }
 
-    /** Rewrites the peers of every member of a group whose peers changed */
+    /** Rewrites the peers of every member of a group whose peers changed, and publishes the group's members to the meeting */
     private update(group: string): void {
         const members = [...(this.groups.get(group)?.values() ?? [])];
+        const seat = this.seats.get(group);
+        const remote = seat?.remote ?? [];
         for (const member of members) {
             const writes: ServerWrite[] = [];
             for (const share of member.shares) {
@@ -107,11 +158,28 @@ export class PeerShares {
                         if (!sameJson(other.authority.get(share.by) as JsonValue | undefined, by)) continue;
                         peers[peerKey(other.person)] = (other.authority.get(share.path) as JsonValue | undefined) ?? null;
                     }
+                    for (const other of remote) {
+                        if (other.person === member.person) continue;
+                        const theirs = other.shares.find((entry) => entry.path === share.path && entry.by === share.by);
+                        if (theirs === undefined || !sameJson(theirs.byValue, by)) continue;
+                        peers[peerKey(other.person)] = theirs.value;
+                    }
                 }
                 const path = peersPath(share.path);
                 if (!sameJson(member.authority.get(path) as JsonValue | undefined, peers)) writes.push({ path, op: 'set', value: peers as SyncValue });
             }
             if (writes.length > 0) member.authority.writeAll(writes);
         }
+        seat?.seat.publish(
+            members.map((member) => ({
+                person: member.person,
+                shares: member.shares.map((share) => ({
+                    path: share.path,
+                    by: share.by,
+                    byValue: (member.authority.get(share.by) as JsonValue | undefined) ?? null,
+                    value: (member.authority.get(share.path) as JsonValue | undefined) ?? null
+                }))
+            }))
+        );
     }
 }

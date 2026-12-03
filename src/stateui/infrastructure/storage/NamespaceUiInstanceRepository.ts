@@ -31,7 +31,7 @@ function instanceOf(stored: StoredNamespace | undefined): WholeInstance {
             if (typeof model === 'string' && isJsonObject(records)) datasets[binding] = { model, records };
         }
     }
-    return { diff: local === undefined ? rest : { ...rest, data: local }, datasets, applied: stored.applied, revision: stored.revision };
+    return { diff: local === undefined ? rest : { ...rest, data: local }, datasets, applied: stored.applied, revision: stored.revision, ...(stored.history !== undefined && stored.history.length > 0 && { history: stored.history }) };
 }
 
 /** The state a stored namespace keeps for an instance: its diff, its own unbound data, its person records and their models */
@@ -75,10 +75,10 @@ export class NamespaceUiInstanceRepository implements UiInstanceRepository {
         return { value: instanceOf(await this.store.load(this.addressOf(appId))) };
     }
 
-    async saveWhole(appId: string, definition: JsonObject, current: JsonObject, datasets: Readonly<Record<string, PersonDataset>>, kept: Pick<WholeInstance, 'applied' | 'revision'>, fence?: InstanceWriteFence): Promise<InstanceDiff> {
+    async saveWhole(appId: string, definition: JsonObject, current: JsonObject, datasets: Readonly<Record<string, PersonDataset>>, kept: Pick<WholeInstance, 'applied' | 'revision' | 'history'>, fence?: InstanceWriteFence): Promise<InstanceDiff> {
         const diff = diffInstance(definition as DiffInput, current as DiffInput) as InstanceDiff;
         if (!isAppId(appId)) return diff;
-        await this.put(appId, { diff, datasets, applied: kept.applied, revision: kept.revision }, fence);
+        await this.put(appId, { diff, datasets, applied: kept.applied, revision: kept.revision, ...(kept.history !== undefined && { history: kept.history }) }, fence);
         return diff;
     }
 
@@ -117,6 +117,6 @@ export class NamespaceUiInstanceRepository implements UiInstanceRepository {
 
     private async put(appId: string, whole: WholeInstance, fence: InstanceWriteFence | undefined): Promise<void> {
         const address = this.addressOf(appId);
-        await this.store.save(address, { state: stateOf(whole.diff, whole.datasets), revision: whole.revision, log: [], applied: [...whole.applied] }, fence?.epoch ?? this.epochOf(address) ?? 0);
+        await this.store.save(address, { state: stateOf(whole.diff, whole.datasets), revision: whole.revision, log: [], applied: [...whole.applied], ...(whole.history !== undefined && whole.history.length > 0 && { history: [...whole.history] }) }, fence?.epoch ?? this.epochOf(address) ?? 0);
     }
 }

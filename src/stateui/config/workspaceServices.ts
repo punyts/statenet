@@ -35,8 +35,10 @@ import type { StreamStates } from '../infrastructure/statenet/StreamCollection.j
 import { jsonStatesUnder } from '../infrastructure/storage/jsonStatesUnder.js';
 import { KeyedLock } from '../infrastructure/storage/KeyedLock.js';
 import { DEMO_PROCEDURES } from './demoProcedures.js';
-import { instanceOfAddress, OWNER_IDS } from '../domain/StateAddress.js';
+import { instanceOfAddress, isPeersAddress, OWNER_IDS, peersStateAddress } from '../domain/StateAddress.js';
+import { PeerMeetings, SyncPeerMeeting } from '../infrastructure/sync/PeerMeeting.js';
 import type { OwnerNames } from '../domain/StateAddress.js';
+import { DefaultsLayer } from '../infrastructure/sync/DefaultsLayer.js';
 import { ExternalReads } from '../infrastructure/sync/ExternalReads.js';
 import type { SharedData } from '../infrastructure/sync/ExternalReads.js';
 import { AppAuthorities } from '../infrastructure/sync/AppAuthorities.js';
@@ -44,7 +46,7 @@ import { AuthorityInstanceStates } from '../infrastructure/sync/AuthorityInstanc
 import { DatasetHub } from '../infrastructure/sync/DatasetHub.js';
 import { DatasetModels } from '../infrastructure/sync/DatasetModels.js';
 import { DatasetSessions } from '../infrastructure/sync/DatasetSessions.js';
-import { DatasetSession } from '../infrastructure/sync/DatasetSession.js';
+import { DatasetSession, sessionTransport } from '../infrastructure/sync/DatasetSession.js';
 import type { NamespaceConnect } from '../infrastructure/sync/DatasetSession.js';
 import type { AppCalls, AppProcedure } from '../infrastructure/sync/AppCalls.js';
 import type { AppEffects } from '../infrastructure/sync/AppEffects.js';
@@ -166,6 +168,11 @@ export interface WorkspaceServicesOptions {
     /** Datasets other owners shared with this owner, read by `uses.external` aliases that name one */
     readonly sharedData?: SharedData;
     /**
+     * Whether the owner is an org, whose apps' instances lay the org's team defaults under their own values
+     * (docs/design/instance-layers-and-history.md); false by default
+     */
+    readonly teamDefaults?: boolean;
+    /**
      * Who may write the owner's datasets (docs/design/statenet-requests.md, R3b): each dataset's authority checks a
      * session's access with `context`, and an instance's binding connects as `accessFor` its person. Absent, sessions
      * are not checked
@@ -285,12 +292,16 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     });
     let instanceHost: ((address: string) => Promise<Authority | undefined>) | undefined;
     let instanceRelease: ((address: string) => Promise<void>) | undefined;
+    // Where the servers of a placement meet to see peers on other servers; one server sees all its peers itself
+    const meetings = new PeerMeetings((address) => isPeersAddress(address, ownerId, owners));
     const hostNamespace = async (address: string, epoch: number): Promise<Authority | undefined> => {
+        if (meetings.isMeeting(address)) return meetings.hosted(address);
         if (datasetNamespaces.datasetAt(address) !== undefined) return datasetNamespaces.hosted(address, epoch);
         if (partNamespaces.holds(address)) return partNamespaces.hosted(address, epoch);
         return instanceHost?.(address);
     };
     const releaseNamespace = async (address: string): Promise<void> => {
+        if (meetings.isMeeting(address)) return meetings.release(address);
         if (datasetNamespaces.datasetAt(address) !== undefined) return datasetNamespaces.release(address);
         if (partNamespaces.holds(address)) return partNamespaces.release(address);
         return instanceRelease?.(address);
@@ -353,7 +364,19 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
             ...(options.logicLimits !== undefined && { limits: options.logicLimits })
         },
         datasets,
-        streamAdmissions
+        streamAdmissions,
+        options.placement === undefined
+            ? undefined
+            : new SyncPeerMeeting({
+                  addressOf: (group) => {
+                      const appId = group.slice(group.indexOf('/') + 1);
+                      return peersStateAddress(ownerId, appId, owners);
+                  },
+                  transportOf: (address) => {
+                      const placement = options.placement as InstancePlacement;
+                      return sessionTransport((connection) => placement.connect(address, ownerId, connection, undefined, () => meetings.hosted(address)));
+                  }
+              })
     );
     authorities.onClose(() => datasets.close());
     authorities.onClosed(async () => {
@@ -385,7 +408,9 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     );
     const external = new ExternalReads(relay, (key, authority, writes) => authorities.receiveInstance(key, authority, writes), { owners, report: (message, fields) => options.report.info(message, fields), ...(options.sharedData !== undefined && { sharedData: options.sharedData }) });
     authorities.onClose(() => external.detachAll());
-    const instanceStates = new AuthorityInstanceStates(parts, instances, authorities, ownerId, (message, fields) => options.report.info(message, fields), datasets, instancesOf, external, options.placement, owners, options.ownerLocale);
+    const defaults = options.teamDefaults === true ? new DefaultsLayer(relay, (key, authority, writes) => authorities.receiveInstance(key, authority, writes), { owners, report: (message, fields) => options.report.info(message, fields) }) : undefined;
+    if (defaults !== undefined) authorities.onClose(() => defaults.detachAll());
+    const instanceStates = new AuthorityInstanceStates(parts, instances, authorities, ownerId, (message, fields) => options.report.info(message, fields), datasets, instancesOf, external, options.placement, owners, options.ownerLocale, defaults);
     states = instanceStates;
     instanceHost = (address) => instanceStates.hosted(address);
     instanceRelease = (address) => instanceStates.release(address);

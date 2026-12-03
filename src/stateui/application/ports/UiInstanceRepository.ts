@@ -1,3 +1,4 @@
+import type { HistoryEntry } from '@punyts/state-sync/authority';
 import type { JsonObject } from '../../domain/JsonValue.js';
 
 /**
@@ -28,13 +29,16 @@ export interface InstanceWriteFence {
 
 /**
  * An instance whole, for a repository that keeps it as one stored namespace: its diff, the records of its person
- * bindings, and what the authority keeps beside its state (the revision it reached and the change ids it applied)
+ * bindings, and what the authority keeps beside its state (the revision it reached, the change ids it applied and the
+ * changes it can undo)
  */
 export interface WholeInstance {
     readonly diff: InstanceDiff;
     readonly datasets: Readonly<Record<string, PersonDataset>>;
     readonly applied: ReadonlyArray<{ id: string; revision: number }>;
     readonly revision: number;
+    /** The newest changes the instance can undo, oldest first (docs/design/instance-layers-and-history.md) */
+    readonly history?: readonly HistoryEntry[];
 }
 
 export interface InstanceRead<T> {
@@ -76,5 +80,5 @@ export interface UiInstanceRepository {
      * Stores the instance whole, in one write: the diff of `current` over `definition` as `write` takes them, the
      * records of every person binding, and what the authority keeps beside its state. Returns the diff stored
      */
-    saveWhole?(appId: string, definition: JsonObject, current: JsonObject, datasets: Readonly<Record<string, PersonDataset>>, kept: Pick<WholeInstance, 'applied' | 'revision'>, fence?: InstanceWriteFence): Promise<InstanceDiff>;
+    saveWhole?(appId: string, definition: JsonObject, current: JsonObject, datasets: Readonly<Record<string, PersonDataset>>, kept: Pick<WholeInstance, 'applied' | 'revision' | 'history'>, fence?: InstanceWriteFence): Promise<InstanceDiff>;
 }

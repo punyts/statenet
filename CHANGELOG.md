@@ -1,6 +1,22 @@
 # Changelog
 
 ## Unreleased
+- **Team defaults** (docs/design/instance-layers-and-history.md). An org keeps values for each of its apps at
+  `<org>/defaults/<app>` (state key `defaults`, the person `defaultsPersonOf(org)`): an instance of its own, values only,
+  refusing `$.data` and the definition's `@local`, `@secret` and `@transient` paths, its route never stored. In an org's
+  workspace (`teamDefaults`), every member's instance follows them through the relay (`DefaultsLayer`) at `$.defaults`,
+  read only and ephemeral, and the host loads them under the instance, again whenever they change. The editor's Share
+  sheet has a Team defaults switch (`?defaults=1`) that runs the preview over them. Tests:
+  `src/stateui/infrastructure/sync/DefaultsLayer.test.ts`, `AppAuthorities.test.ts`, `src/stateui/domain/StateAddress.test.ts`.
+- **An instance's history is saved and its catch-up log is as long** (100). The file and namespace storages keep
+  `history` with the instance, so undo survives a reload and a restart; `@history = "none"` paths reach the authority
+  as `noHistory`. `createLocalNode` gives instance and defaults namespaces the same window (`instanceHistory`).
+- **Peers across servers.** With a placement, the servers running an app meet at `<owner>/peers/<appId>` (state key
+  `peers`), a memory-only namespace (`PeerMeetings`); each publishes its members there on a 30-second lease
+  (`SyncPeerMeeting`), and `PeerShares` takes a `PeerMeeting` and lays the members it hears beside its own. Test:
+  `src/stateui/infrastructure/sync/PeerShares.test.ts`.
+- **The browser keeps `@transient` values off the device.** The host passes the document's `ephemeral` paths and
+  `$.defaults` to the sync client, which never saves them.
 - **A person's settings are state** (docs/design/person-settings.md). The look and language move from the
   `user_preference` table into the namespace `<person>/settings` (`src/edge/person/`): `mode`, `motion` and
   `language`, a closed list checked at the authority against the system seed's `personSettings` model

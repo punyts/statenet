@@ -1,9 +1,9 @@
-import { initialRoute, layInstance } from '@punyts/stateui-app/core';
+import { initialRoute, layInstances } from '@punyts/stateui-app/core';
 import type { AppDocument, AppInstance, JsonObject as LibraryJsonObject } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
 import type { NamespaceStorage, StoredNamespace } from '@punyts/state-sync/authority';
 import type { PersonDataset, UiInstanceRepository } from '../../application/ports/UiInstanceRepository.js';
-import { instanceKeyText } from '../../domain/InstanceKey.js';
+import { instanceKeyText, ownerOfDefaultsPerson } from '../../domain/InstanceKey.js';
 import type { InstanceKey } from '../../domain/InstanceKey.js';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
@@ -78,7 +78,7 @@ function storedNode(diff: Record<string, JsonValue>, path: readonly string[], cr
  *
  * `load` builds the starting state: the assembled view (`$.app` and `$.screens` empty, as sparse as for old apps, the
  * start `$.route`, the document's `$.data` by binding) with the person's records and its diff laid over it; the route
- * and the active theme are checked by `layInstance`, and what no longer fits is reported and dropped. `save` stores the
+ * and the active theme are checked by `layInstances`, and what no longer fits is reported and dropped. `save` stores the
  * diff of the state over that view, leaving out the bound data and `$.server`, and the records of each person
  * binding that changed. The copies of shared datasets under `$.data` are not the instance's, so they are never saved.
  *
@@ -89,7 +89,8 @@ function storedNode(diff: Record<string, JsonValue>, path: readonly string[], cr
  * and a save one write of the whole instance, with the change ids the authority applied, so a change sent again after
  * the instance moved to another server is applied once. The revision then never goes back (the stored one, or the
  * clock when that is later), which is what lets an aggregate tell a save sent again from a new one; the log is still
- * not kept, since the definition may have changed under it
+ * not kept, since the definition may have changed under it. The changes the instance can undo are kept with it, so undo
+ * survives a reload, a restart and a move to another server (docs/design/instance-layers-and-history.md)
  */
 export class InstanceNamespaceStorage implements NamespaceStorage {
     readonly namespace: string;
@@ -110,8 +111,13 @@ export class InstanceNamespaceStorage implements NamespaceStorage {
     ) {
         this.namespace = appNamespace(start.key);
         this.bound = Object.keys(start.bindings);
-        this.personBindings = this.bound.filter((name) => start.bindings[name]?.scope === 'person');
+        // an org's defaults hold values only: no person records, and no data is saved
+        this.values = ownerOfDefaultsPerson(start.key.person) !== undefined;
+        this.personBindings = this.values ? [] : this.bound.filter((name) => start.bindings[name]?.scope === 'person');
     }
+
+    /** True for an org's team defaults (`defaultsPersonOf`), which keep values and never data */
+    private readonly values: boolean;
 
     async load(namespace: string): Promise<StoredNamespace> {
         this.check(namespace);
@@ -139,14 +145,14 @@ export class InstanceNamespaceStorage implements NamespaceStorage {
             if (records.value !== undefined) data[binding] = records.value.records;
             this.saved.set(binding, JSON.stringify(data[binding] ?? null));
         }
-        const laid = layInstance(
+        const laid = layInstances(
             { app: {}, data: { ...data, ...without(objectOr(diff['data']), this.bound) } as LibraryJsonObject },
-            {
+            [{
                 app: {},
                 screens: {},
                 ...(diff['route'] !== undefined && { route: diff['route'] as unknown as NonNullable<AppInstance['route']> }),
                 ...(diff['theme'] !== undefined && { theme: diff['theme'] as unknown as NonNullable<AppInstance['theme']> })
-            },
+            }],
             this.start.document as unknown as AppDocument
         );
         for (const warning of laid.warnings) this.report('Instance value dropped', { app: appId, path: warning.statePath ?? '$', code: warning.code });
@@ -169,14 +175,14 @@ export class InstanceNamespaceStorage implements NamespaceStorage {
         };
         if (laid.route !== undefined) state['route'] = laid.route as unknown as SyncValue;
         if (Object.keys(laid.active).length > 0) state['theme'] = { active: laid.active };
-        return whole === undefined ? { state, revision: this.now(), log: [], applied: [] } : { state, revision: Math.max(this.now(), whole.value.revision + 1), log: [], applied: [...whole.value.applied] };
+        return whole === undefined ? { state, revision: this.now(), log: [], applied: [] } : { state, revision: Math.max(this.now(), whole.value.revision + 1), log: [], applied: [...whole.value.applied], ...(whole.value.history !== undefined && { history: [...whole.value.history] }) };
     }
 
     async save(namespace: string, stored: StoredNamespace): Promise<void> {
         this.check(namespace);
         const { appId } = this.start.key;
         const { server: _server, data, route, ...rest } = stored.state as JsonObject;
-        const allData = objectOr(data);
+        const allData = this.values ? {} : objectOr(data);
         // The route and the theme are kept whole, so a stored route always has its screen and params together
         const start = initialRoute(this.start.document as unknown as AppDocument);
         const moved = route !== undefined && JSON.stringify(route) !== JSON.stringify(start ?? null);
@@ -191,7 +197,7 @@ export class InstanceNamespaceStorage implements NamespaceStorage {
                 this.kept.set(binding, { model, records });
                 this.saved.set(binding, text);
             }
-            await this.instances.saveWhole(appId, { app: {}, screens: {}, data: {} }, { ...rest, ...(moved && { route }), data: without(allData, this.bound) }, Object.fromEntries(this.kept), { applied: stored.applied, revision: stored.revision }, fence);
+            await this.instances.saveWhole(appId, { app: {}, screens: {}, data: {} }, { ...rest, ...(moved && { route }), data: without(allData, this.bound) }, Object.fromEntries(this.kept), { applied: stored.applied, revision: stored.revision, ...(stored.history !== undefined && { history: stored.history }) }, fence);
             return;
         }
         await this.instances.write(appId, { app: {}, screens: {}, data: {} }, { ...rest, ...(moved && { route }), data: without(allData, this.bound) }, fence);

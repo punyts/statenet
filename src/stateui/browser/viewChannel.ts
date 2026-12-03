@@ -12,7 +12,7 @@ import type { RejectionCode, SyncClient, SyncStatus, SyncTransport } from '@puny
 import { readStoredStream, streamPathUrl } from './streamRead.js';
 import type { FileFetch, StreamReadOutcome } from './streamRead.js';
 import { exportRecordsFile } from './fileExport.js';
-import type { FileExportOutcome } from './fileExport.js';
+import type { FileExportOutcome, ViewRun } from './fileExport.js';
 import type { Json, JsonRecord } from './documentUpdate.js';
 
 /** What the server tells a view; the host turns each into protocol messages for the runtime */
@@ -82,7 +82,7 @@ const VIEW_FRAME = '{"type":"view"';
  * `/paths` URL of the view's instance (`data-paths`), under which its streams are uploaded and read; `run` (`test`) asks for the owner's test runs'
  * instance, which the server gives only to whoever may edit the app
  */
-export function directChannel(appId: string, viewId: string, viewKind: string, paths: string, run?: 'test'): ViewChannel {
+export function directChannel(appId: string, viewId: string, viewKind: string, paths: string, run?: ViewRun): ViewChannel {
     const uploads = new Map<number, XMLHttpRequest>();
     let client: SyncClient | undefined;
     const fetcher: FileFetch = (url, init) => fetch(url, init);

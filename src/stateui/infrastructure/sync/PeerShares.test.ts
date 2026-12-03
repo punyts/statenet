@@ -2,6 +2,8 @@ import { createAuthority, createMemoryNamespaceStorage } from '@punyts/state-syn
 import type { Authority } from '@punyts/state-sync/authority';
 import { describe, expect, it } from 'vitest';
 import type { UiDocument } from '../../domain/UiApp.js';
+import { sessionTransport } from './DatasetSession.js';
+import { PeerMeetings, SyncPeerMeeting } from './PeerMeeting.js';
 import { PeerShares } from './PeerShares.js';
 
 const DOCUMENT = {
@@ -9,6 +11,9 @@ const DOCUMENT = {
     share: [{ path: '$.screens.diagram.mousePosition', by: '$.screens.diagram.board' }],
     ephemeral: ['$.screens.diagram.mousePosition', '$.peers']
 } as unknown as UiDocument;
+
+/** Lets the meeting's messages, each passed on in a later microtask, and the peers' writes run out */
+const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
 const PEERS = '$.peers.screens__diagram__mousePosition';
 
@@ -65,5 +70,35 @@ describe('PeerShares', () => {
         // Assert
         expect(ada.get(PEERS)).toEqual({});
         expect(ack.result).toBe('rejected');
+    });
+    it('should show a peer running on another server through the meeting, and drop it when it leaves', async () => {
+        // Arrange
+        const meetings = new PeerMeetings(() => true);
+        const meeting = () =>
+            new SyncPeerMeeting({
+                addressOf: (group) => `${group.split('/')[0]}/peers/${group.split('/')[1]}`,
+                transportOf: (address) => sessionTransport(async (connection) => (await meetings.hosted(address)).connect(connection, undefined))
+            });
+        const here = new PeerShares(meeting());
+        const there = new PeerShares(meeting());
+        const [ada, grace] = await Promise.all([instance('ada', 'b1'), instance('grace', 'b1')]);
+        here.join('owner/board', 'ada', 'ada', ada, DOCUMENT);
+        const graceLeaves = there.join('owner/board', 'grace', 'grace', grace, DOCUMENT);
+        await settle();
+
+        // Act
+        const joined = [ada.get(PEERS), grace.get(PEERS)];
+        grace.write({ path: '$.screens.diagram.mousePosition', op: 'set', value: { x: 4, y: 2 } });
+        await settle();
+        const moved = ada.get(PEERS);
+        graceLeaves();
+        await settle();
+        const left = ada.get(PEERS);
+
+        // Assert
+        expect(joined).toEqual([{ grace: { x: 0, y: 0 } }, { ada: { x: 0, y: 0 } }]);
+        expect(moved).toEqual({ grace: { x: 4, y: 2 } });
+        expect(left).toEqual({});
+        expect(JSON.stringify((await meetings.hosted('owner/peers/board')).state())).not.toContain('grace');
     });
 });
