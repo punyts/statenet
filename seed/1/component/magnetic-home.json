@@ -203,8 +203,6 @@
                           "component": "card",
                           "elevation": "flat",
                           "<-interactive": "$row.answered",
-                          "<-_title": "$row.name",
-                          "<-_subtitle": "$row.note",
                           "on": {
                             "press": {
                               "command": "set",
@@ -212,13 +210,58 @@
                               "value": "$row.id"
                             }
                           },
-                          "actions": {
-                            "component": "badge",
-                            "size": "sm",
-                            "tone": "accent",
-                            "icon": "users",
-                            "_text": "Shared",
-                            "<-hidden": "$row.own"
+                          "children": {
+                            "head": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "start"
+                              },
+                              "children": {
+                                "mark": {
+                                  "component": "avatar",
+                                  "shape": "square",
+                                  "size": "md",
+                                  "<-_name": "$row.name"
+                                },
+                                "words": {
+                                  "component": "panel",
+                                  "padding": "none",
+                                  "layout": {
+                                    "type": "column",
+                                    "gap": "none"
+                                  },
+                                  "placement": {
+                                    "grow": 1
+                                  },
+                                  "children": {
+                                    "name": {
+                                      "component": "text",
+                                      "textRole": "body",
+                                      "truncate": 2,
+                                      "<-_text": "$row.name"
+                                    },
+                                    "note": {
+                                      "component": "text",
+                                      "textRole": "caption",
+                                      "muted": true,
+                                      "truncate": 1,
+                                      "<-_text": "$row.note"
+                                    }
+                                  }
+                                },
+                                "shared": {
+                                  "component": "badge",
+                                  "size": "sm",
+                                  "tone": "accent",
+                                  "icon": "users",
+                                  "_text": "Shared",
+                                  "<-hidden": "$row.own"
+                                }
+                              }
+                            }
                           },
                           "footer": {
                             "component": "panel",
@@ -1014,8 +1057,14 @@
                         },
                         "apps": {
                           "row": {
-                            "actions": {
-                              "_text": "Geteilt"
+                            "children": {
+                              "head": {
+                                "children": {
+                                  "shared": {
+                                    "_text": "Geteilt"
+                                  }
+                                }
+                              }
                             },
                             "footer": {
                               "children": {
@@ -1406,8 +1455,14 @@
                         },
                         "apps": {
                           "row": {
-                            "actions": {
-                              "_text": "Partagée"
+                            "children": {
+                              "head": {
+                                "children": {
+                                  "shared": {
+                                    "_text": "Partagée"
+                                  }
+                                }
+                              }
                             },
                             "footer": {
                               "children": {
@@ -1798,8 +1853,14 @@
                         },
                         "apps": {
                           "row": {
-                            "actions": {
-                              "_text": "Compartida"
+                            "children": {
+                              "head": {
+                                "children": {
+                                  "shared": {
+                                    "_text": "Compartida"
+                                  }
+                                }
+                              }
                             },
                             "footer": {
                               "children": {

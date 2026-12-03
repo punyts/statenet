@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Your apps' tiles show the app's initials beside its name.** `seed/1/component/magnetic-home.json`: each tile of
+  the apps grid is an initials avatar (square), the name (up to two lines) with its note under it, and the Shared badge
+  at the row's end; the card no longer carries `_title` and `_subtitle`, and the badge's translations moved with it.
+  Built and checked on a person's own Your apps through the hosted MCP. Tests: `HomeApp.test.ts`, stateui-pg
+  `sitePages.test.ts`; e2e `share.spec.ts` finds the tiles as before.
 - **The editor's Code mode: every part of an app as JSON, edited and saved through the agent's tools.**
   `viewRoutes.ts`: `GET /edit/<id>/views/code` lists the app's screens, app node, logic, and the modules, themes and
   models it uses; `?kind=&name=` reads one part with its revision and its Expanded (what the app runs, read only);
