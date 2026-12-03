@@ -210,3 +210,42 @@ export function changedSettings(settings: PersonSettings, change: SettingsChange
     }
     return { base, personas };
 }
+
+/**
+ * One persona as a page's form edits it, by value rather than by key: `was` is the persona edited ('' for a new one),
+ * `name` its name after the edit ('' removes it), and each setting a value or '' (or null, or absent) to leave it to
+ * the base
+ */
+export interface PersonaEdit {
+    readonly was: string;
+    readonly name: string;
+    readonly set: SettingsSet;
+}
+
+/**
+ * The edit of a persona a page posted (`edit`), checked against the person's settings: the names as the route checks
+ * them (`isPersonaName`), the persona edited must exist and a new name must be free. A string says why it is refused
+ * (names keys, never values); the model checks the values when the change is written
+ */
+export function personaEditOf(body: unknown, settings: PersonSettings): PersonaEdit | string {
+    if (!isObject(body)) return 'An edit of a persona must be an object';
+    const { was = '', name = '' } = body;
+    if (typeof was !== 'string' || typeof name !== 'string') return 'A persona is named by a string';
+    if (was === '' && name === '') return 'Name the persona';
+    if (name !== '' && !isPersonaName(name)) return 'A persona\'s name starts with a letter, then letters, digits, - or _ (at most 40)';
+    if (was !== '' && !Object.hasOwn(settings.personas, was)) return 'No persona of that name';
+    if (name !== '' && name !== was && Object.hasOwn(settings.personas, name)) return 'A persona of that name exists';
+    const set: SettingsSet = {};
+    for (const key of SETTING_KEYS) {
+        const value = body[key];
+        if (value === undefined || value === null || value === '') continue;
+        if (typeof value !== 'string') return `The persona's ${key} must be a string`;
+        set[key] = value;
+    }
+    return { was, name, set };
+}
+
+/** The change of the personas an edit makes: the old name removed when it is renamed or removed, the new set by its name */
+export function personaEditChange(edit: PersonaEdit): Record<string, SettingsSet | null> {
+    return { ...(edit.was !== '' && edit.was !== edit.name && { [edit.was]: null }), ...(edit.name !== '' && { [edit.name]: edit.set }) };
+}

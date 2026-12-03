@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
+- **Personas are edited by value** (docs/design/person-settings.md). `POST /settings/person` takes `edit`:
+  `{ was, name, mode, motion, language }`, `was` '' for a new persona and `name` '' to delete one, a setting '' or
+  null left to the base. The route checks the names (`personaEditOf`), that the persona edited exists and that a new
+  name is free, and refuses `edit` beside `personas`; renaming or deleting the persona this device uses moves its
+  cookie along. Your apps' data carries `personaSets`, each persona with what it sets in words (`personaNote`), and
+  `HomeData.personas` is the sets by name. Breaking. Tests: `src/edge/person/settings.test.ts`,
+  `src/edge/home/HomeApp.test.ts`.
+- **The system seed's Your apps has a motion menu and a Personas section**: "This device uses", New persona, a card per
+  persona and the persona form. Test: stateui-mcp's `systemSeed.test.ts`.
+- **Fix: the editor's Team defaults switch shows.** The page script's own map (`ownMaps.ts`) hid only the org switch
+  while an app is outside an org, not the Team defaults switch and its note, which stayed hidden in an org too. Test:
+  stateui-mcp's `systemSeed.test.ts` (the own map equals the seed editor's); e2e `defaults.spec.ts`.
+- **Fix: the Team defaults switch loads the page only when the mode changes**, not when the editor writes the
+  switch's value on opening. Test: e2e `defaults.spec.ts`.
 - **Team defaults** (docs/design/instance-layers-and-history.md). An org keeps values for each of its apps at
   `<org>/defaults/<app>` (state key `defaults`, the person `defaultsPersonOf(org)`): an instance of its own, values only,
   refusing `$.data` and the definition's `@local`, `@secret` and `@transient` paths, its route never stored. In an org's

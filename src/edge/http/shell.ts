@@ -904,8 +904,9 @@ heardListeners.push((name, payload) => {
             ed({ orgOpen: open });
             shareSays(open ? T['share.orgOpened'] : T['share.orgClosed']);
         })(); return;
-        // The org's team defaults (docs/design/instance-layers-and-history.md): the editor opens again over them, or back over the test run
-        case 'teamDefaults': location.assign(base + (value ? '?defaults=1' : '')); return;
+        // The org's team defaults (docs/design/instance-layers-and-history.md): the editor opens again over them, or back over the test run.
+        // The page's own write of the switch on opening is heard too, and changes nothing
+        case 'teamDefaults': if (Boolean(value) !== (document.body.dataset.run === 'defaults')) location.assign(base + (value ? '?defaults=1' : '')); return;
         case 'linkCopy': {
             const grant = grants.find((item) => item.id === value);
             if (grant) navigator.clipboard.writeText(grant.url).then(() => shareSays(T['share.copied']), () => shareSays(grant.url));

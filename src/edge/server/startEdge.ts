@@ -18,7 +18,7 @@ import { type BudgetLimits, CHAT_SOURCE, DEFAULT_BUDGETS } from '../stores/agent
 import { DEVICE_LINK_MINUTES, SESSION_DAYS, sessionKeyOf } from '../stores/accounts.js';
 import { FEEDBACK_KINDS, FEEDBACK_PER_HOUR, MAX_FEEDBACK_LENGTH } from '../stores/feedback.js';
 import { type Grant, GRANT_RIGHTS, type GrantRight } from '../stores/sharing.js';
-import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, NO_SETTINGS, SETTING_KEYS, settingsInUse } from '../person/settings.js';
+import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, NO_SETTINGS, personaEditChange, personaEditOf, SETTING_KEYS, settingsInUse } from '../person/settings.js';
 import type { PersonSettings, SettingsChange, SettingsSet } from '../person/settings.js';
 import { PersonSettingsNamespaces, PersonSettingsStore, SettingsRefused } from '../person/PersonSettingsNamespaces.js';
 import { msSince, routeOf } from '../http/reporting.js';
@@ -1626,7 +1626,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             usage,
             person: { name: user.name, email: user.email ?? '' },
             requests: await pendingRequests.count((await managedWorkspaces(orgs, user)).map((workspace) => workspace.id)),
-            personas: Object.keys((await settingsOf(user.id)).personas),
+            personas: (await settingsOf(user.id)).personas,
             persona: personaOf(request) ?? ''
         };
         sendAppPage(
@@ -2037,10 +2037,20 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             if (who === undefined) throw new HttpError(401, 'Sign in first', 'unauthorized');
             const body = await readJsonBody(request, MAX_FORM_BYTES);
             const record = typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Record<string, unknown>) : {};
-            const change = settingsChangeOf(record);
+            let change = settingsChangeOf(record);
             if (change === undefined) throw new HttpError(400, 'Not a change of settings', 'invalid_request');
             await owners.ensure(who.user.id);
             let settings = await settingsOf(who.user.id);
+            // One persona edited by value, as the Profile tab's form sends it: renamed or removed, the persona this
+            // device uses follows it
+            let asked = record['persona'];
+            if (record['edit'] !== undefined) {
+                if (change.personas !== undefined) throw new HttpError(400, 'Send personas or an edit, not both', 'invalid_request');
+                const edit = personaEditOf(record['edit'], settings);
+                if (typeof edit === 'string') throw new HttpError(400, edit, 'invalid_request');
+                change = { ...change, personas: personaEditChange(edit) };
+                if (asked === undefined && edit.was !== '' && edit.was !== edit.name && personaOf(request) === edit.was) asked = edit.name;
+            }
             if (Object.keys(change).length > 0) {
                 try {
                     settings = await personSettings.write(owners.of(who.user.id), change);
@@ -2049,7 +2059,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     throw error;
                 }
             }
-            const asked = record['persona'];
             if (asked !== undefined && asked !== null && asked !== '' && !(isPersonaName(asked) && Object.hasOwn(settings.personas, asked))) {
                 throw new HttpError(400, 'No persona of that name', 'invalid_request');
             }

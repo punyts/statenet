@@ -168,7 +168,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'detailPart.hidden'
         ],
         '$.data.sharing.notInOrg': [
-            'orgOpen.hidden'
+            'orgOpen.hidden',
+            'teamDefaults.hidden',
+            'defaultsNotePart.hidden'
         ],
         '$.data.app.noNotice': [
             'noticePart.hidden'

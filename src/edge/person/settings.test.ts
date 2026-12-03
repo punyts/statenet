@@ -1,4 +1,4 @@
-import { changedSettings, isSettingsAddress, languageOf, lookOf, NO_SETTINGS, personSettingsModel, personSettingsOf, settingsAddress, settingsInUse, settingsProblem, settingsState } from './settings.js';
+import { changedSettings, personaEditChange, personaEditOf, isSettingsAddress, languageOf, lookOf, NO_SETTINGS, personSettingsModel, personSettingsOf, settingsAddress, settingsInUse, settingsProblem, settingsState } from './settings.js';
 
 describe("a person's settings", () => {
     it('should read the system seed\'s model, whose persona stays on the device', () => {
@@ -73,5 +73,31 @@ describe("a person's settings", () => {
         expect(isSettingsAddress(address)).toBe(true);
         expect(isSettingsAddress('4242/instance/app')).toBe(false);
         expect(languageOf('pt-BR, fr;q=0.5')).toBe('fr');
+    });
+
+    it('should read an edit of one persona by value: a new one, a rename, a removal, and refuse names the route refuses', () => {
+        // Arrange
+        const settings = personSettingsOf({ personas: { work: { mode: 'light' }, home: {} } });
+
+        // Act
+        const made = personaEditOf({ was: '', name: 'travel', mode: 'dark', motion: '', language: null }, settings);
+        const renamed = personaEditOf({ was: 'work', name: 'office', mode: 'light' }, settings);
+        const removed = personaEditOf({ was: 'home', name: '' }, settings);
+        const refused = [
+            personaEditOf({ was: '', name: '12' }, settings),
+            personaEditOf({ was: '', name: 'my work' }, settings),
+            personaEditOf({ was: '', name: 'home' }, settings),
+            personaEditOf({ was: 'gone', name: 'gone' }, settings),
+            personaEditOf({ was: '', name: '' }, settings),
+            personaEditOf({ was: '', name: 'x', mode: 3 }, settings),
+            personaEditOf('travel', settings)
+        ];
+
+        // Assert
+        expect(made).toEqual({ was: '', name: 'travel', set: { mode: 'dark' } });
+        expect(personaEditChange(made as Exclude<typeof made, string>)).toEqual({ travel: { mode: 'dark' } });
+        expect(personaEditChange(renamed as Exclude<typeof renamed, string>)).toEqual({ work: null, office: { mode: 'light' } });
+        expect(personaEditChange(removed as Exclude<typeof removed, string>)).toEqual({ home: null });
+        expect(refused.every((problem) => typeof problem === 'string')).toBe(true);
     });
 });

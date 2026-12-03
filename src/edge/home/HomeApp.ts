@@ -1,6 +1,8 @@
 import { fill, textsOf } from '../http/text.js';
 import type { UiInstanceRepository } from '../../stateui/index.js';
 import type { PageLook } from '../http/pages.js';
+import { isLanguage, LANGUAGE_NAMES, SETTING_KEYS } from '../person/settings.js';
+import type { SettingKey, SettingsSet } from '../person/settings.js';
 
 /** The system seed's app of "Your apps" (stateui-mcp's `scripts/system/home.mjs`), served at `/` */
 export const HOME_PAGE = 'magnetic-home';
@@ -81,11 +83,35 @@ export interface HomeData {
     /** How many changes people asked for wait for this person's decision (docs/design/statenet-requests.md, R3c) */
     readonly requests?: number;
     /**
-     * The person's personas by name, and the one this device uses ('' for the base settings): the Profile tab's persona
-     * menu shows while there is one (docs/design/person-settings.md)
+     * The person's personas, each a sparse set by name, and the one this device uses ('' for the base settings): the
+     * Profile tab lists them to edit, and its persona menu shows while there is one (docs/design/person-settings.md)
      */
-    readonly personas?: readonly string[];
+    readonly personas?: Readonly<Record<string, SettingsSet>>;
     readonly persona?: string;
+}
+
+/**
+ * A persona as the Profile tab's cards and form read it: what it sets in words, and each setting, or '-' where it
+ * leaves it to the base
+ */
+export type PersonaCard = { readonly id: string; readonly name: string; readonly note: string } & Readonly<Record<SettingKey, string>>;
+
+/** What a persona sets, in words ("Appearance: Dark · Motion: Reduced · Deutsch") */
+export function personaNote(set: SettingsSet, language: PageLook['language']): string {
+    const t = textsOf(language);
+    const words = (key: string): string => (t as unknown as Record<string, string | undefined>)[key] ?? key;
+    const parts = [
+        ...(set.mode === undefined ? [] : [`${t['prefs.mode']}: ${words(`prefs.${set.mode}`)}`]),
+        ...(set.motion === undefined ? [] : [`${t['prefs.motion']}: ${words(`prefs.${set.motion}`)}`]),
+        ...(set.language === undefined ? [] : [isLanguage(set.language) ? LANGUAGE_NAMES[set.language] : set.language])
+    ];
+    return parts.length === 0 ? t['prefs.personaEmpty'] : parts.join(' · ');
+}
+
+/** A persona's card: its name, its note and its settings, '-' for one it leaves to the base */
+function personaCard(name: string, set: SettingsSet, language: PageLook['language']): PersonaCard {
+    const settings = Object.fromEntries(SETTING_KEYS.map((key) => [key, set[key] ?? BASE_PERSONA])) as Record<SettingKey, string>;
+    return { id: name, name, note: personaNote(set, language), ...settings };
 }
 
 /** The cards of a list, keyed by id in their order, as a record grid reads them */
@@ -100,7 +126,8 @@ function byId(cards: readonly HomeCard[]): Record<string, HomeCard> {
  * `$.locale`), and its Profile tab's menus write the person's settings (`/assets/app-page.js`)
  */
 export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB): Record<string, unknown> {
-    const personas = data.personas ?? [];
+    const sets = data.personas ?? {};
+    const personas = Object.keys(sets);
     const usage = data.usage ?? { line: '', today: '', usedCents: 0, totalCents: 1, tone: 'accent' };
     const requests = data.requests ?? 0;
     return {
@@ -118,6 +145,7 @@ export function homeData(data: HomeData, look: PageLook, tab: string = FIRST_TAB
             persona: data.persona === undefined || data.persona === '' ? BASE_PERSONA : data.persona,
             personas: Object.fromEntries([[BASE_PERSONA, { _label: textsOf(look.language)['prefs.basePersona'] }], ...personas.map((name) => [name, { _label: name }])]),
             noPersonas: personas.length === 0,
+            personaSets: Object.fromEntries(Object.entries(sets).map(([name, set]) => [name, personaCard(name, set, look.language)])),
             usageLine: usage.line,
             usageToday: usage.today,
             usedCents: usage.usedCents,

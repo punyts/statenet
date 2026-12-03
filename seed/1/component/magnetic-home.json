@@ -521,6 +521,24 @@
                                 },
                                 "@id": "settingsMode"
                               },
+                              "motion": {
+                                "component": "selectField",
+                                "size": "sm",
+                                "_label": "Motion",
+                                "value": "{{ $.theme.active.motion }}",
+                                "options": {
+                                  "system": {
+                                    "_label": "Match the system"
+                                  },
+                                  "reduced": {
+                                    "_label": "Reduced"
+                                  },
+                                  "full": {
+                                    "_label": "Full"
+                                  }
+                                },
+                                "@id": "settingsMotion"
+                              },
                               "language": {
                                 "component": "selectField",
                                 "size": "sm",
@@ -541,18 +559,14 @@
                                   }
                                 },
                                 "@id": "settingsLanguage"
-                              },
-                              "persona": {
-                                "component": "selectField",
-                                "size": "sm",
-                                "_label": "Persona",
-                                "<-value": "$.data.home.persona",
-                                "options": {},
-                                "<-options": "$.data.home.personas",
-                                "<-hidden": "$.data.home.noPersonas",
-                                "@id": "settingsPersona"
                               }
                             }
+                          },
+                          "inUse": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "_text": "This device uses a persona: what it sets wins over these settings.",
+                            "hidden": true
                           },
                           "settings": {
                             "component": "panel",
@@ -599,6 +613,76 @@
                                 "variant": "ghost",
                                 "size": "sm",
                                 "_title": "Sign out"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "personas": {
+                        "component": "panel",
+                        "bordered": true,
+                        "_title": "Personas",
+                        "_description": "A persona is a named set of these settings, such as work or home. Each device uses one persona, or the base settings.",
+                        "layout": {
+                          "type": "column",
+                          "gap": "md"
+                        },
+                        "children": {
+                          "head": {
+                            "component": "panel",
+                            "padding": "none",
+                            "layout": {
+                              "type": "row",
+                              "align": "end",
+                              "gap": "sm",
+                              "wrap": true
+                            },
+                            "children": {
+                              "device": {
+                                "component": "selectField",
+                                "size": "sm",
+                                "_label": "This device uses",
+                                "<-value": "$.data.home.persona",
+                                "options": {},
+                                "<-options": "$.data.home.personas",
+                                "<-hidden": "$.data.home.noPersonas",
+                                "@id": "settingsPersona"
+                              },
+                              "new": {
+                                "component": "button",
+                                "variant": "soft",
+                                "size": "sm",
+                                "_title": "New persona",
+                                "icon": "plus"
+                              }
+                            }
+                          },
+                          "none": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "_text": "No personas yet.",
+                            "hidden": true
+                          },
+                          "list": {
+                            "component": "recordGrid",
+                            "theme": {
+                              "recordgrid": {
+                                "itemheight": "calc({size.control.md} * 2)"
+                              }
+                            },
+                            "<-records": "$.data.home.personaSets",
+                            "row": {
+                              "component": "card",
+                              "elevation": "flat",
+                              "interactive": true,
+                              "<-_title": "$row.name",
+                              "<-_subtitle": "$row.note",
+                              "on": {
+                                "press": {
+                                  "command": "set",
+                                  "target": "$.data.home.editing",
+                                  "value": "$row.id"
+                                }
                               }
                             }
                           }
@@ -742,6 +826,132 @@
                       "component": "button",
                       "tone": "danger",
                       "_title": "Reset Your apps"
+                    }
+                  }
+                }
+              },
+              "personaEdit": {
+                "component": "modal",
+                "width": "sm",
+                "_title": "Persona",
+                "body": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "column",
+                    "gap": "md"
+                  },
+                  "children": {
+                    "name": {
+                      "component": "textField",
+                      "required": true,
+                      "maxLength": 40,
+                      "_label": "Name",
+                      "_help": "Start with a letter, then letters, digits, - or _.",
+                      "<-value": "$.data.home.personaName"
+                    },
+                    "mode": {
+                      "component": "selectField",
+                      "size": "sm",
+                      "_label": "Appearance",
+                      "<-value": "$.data.home.personaMode",
+                      "options": {
+                        "-": {
+                          "_label": "As in the base settings"
+                        },
+                        "system": {
+                          "_label": "Match the system"
+                        },
+                        "light": {
+                          "_label": "Light"
+                        },
+                        "dark": {
+                          "_label": "Dark"
+                        }
+                      }
+                    },
+                    "motion": {
+                      "component": "selectField",
+                      "size": "sm",
+                      "_label": "Motion",
+                      "<-value": "$.data.home.personaMotion",
+                      "options": {
+                        "-": {
+                          "_label": "As in the base settings"
+                        },
+                        "system": {
+                          "_label": "Match the system"
+                        },
+                        "reduced": {
+                          "_label": "Reduced"
+                        },
+                        "full": {
+                          "_label": "Full"
+                        }
+                      }
+                    },
+                    "language": {
+                      "component": "selectField",
+                      "size": "sm",
+                      "_label": "Language",
+                      "<-value": "$.data.home.personaLanguage",
+                      "options": {
+                        "-": {
+                          "_label": "As in the base settings"
+                        },
+                        "en": {
+                          "_label": "English"
+                        },
+                        "de": {
+                          "_label": "Deutsch"
+                        },
+                        "fr": {
+                          "_label": "Français"
+                        },
+                        "es": {
+                          "_label": "Español"
+                        }
+                      }
+                    },
+                    "error": {
+                      "component": "alert",
+                      "tone": "danger",
+                      "<-_text": "$.data.home.personaError",
+                      "hidden": true
+                    }
+                  }
+                },
+                "footer": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center"
+                  },
+                  "children": {
+                    "delete": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "tone": "danger",
+                      "_title": "Delete",
+                      "hidden": true
+                    },
+                    "space": {
+                      "component": "panel",
+                      "padding": "none",
+                      "placement": {
+                        "grow": 1
+                      }
+                    },
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "save": {
+                      "component": "button",
+                      "_title": "Save"
                     }
                   }
                 }
@@ -908,6 +1118,20 @@
                                     }
                                   }
                                 },
+                                "motion": {
+                                  "_label": "Bewegung",
+                                  "options": {
+                                    "system": {
+                                      "_label": "Wie das System"
+                                    },
+                                    "reduced": {
+                                      "_label": "Reduziert"
+                                    },
+                                    "full": {
+                                      "_label": "Voll"
+                                    }
+                                  }
+                                },
                                 "language": {
                                   "_label": "Sprache",
                                   "options": {
@@ -924,11 +1148,11 @@
                                       "_label": "Español"
                                     }
                                   }
-                                },
-                                "persona": {
-                                  "_label": "Persona"
                                 }
                               }
+                            },
+                            "inUse": {
+                              "_text": "Dieses Gerät nutzt eine Persona: Was sie festlegt, gilt vor diesen Einstellungen."
                             },
                             "settings": {
                               "children": {
@@ -951,6 +1175,25 @@
                                   "_title": "Abmelden"
                                 }
                               }
+                            }
+                          }
+                        },
+                        "personas": {
+                          "_title": "Personas",
+                          "_description": "Eine Persona ist ein benannter Satz dieser Einstellungen, etwa Arbeit oder Zuhause. Jedes Gerät nutzt eine Persona oder die Grundeinstellungen.",
+                          "children": {
+                            "head": {
+                              "children": {
+                                "device": {
+                                  "_label": "Dieses Gerät nutzt"
+                                },
+                                "new": {
+                                  "_title": "Neue Persona"
+                                }
+                              }
+                            },
+                            "none": {
+                              "_text": "Noch keine Personas."
                             }
                           }
                         },
@@ -1024,6 +1267,84 @@
                       },
                       "go": {
                         "_title": "Deine Apps zurücksetzen"
+                      }
+                    }
+                  }
+                },
+                "personaEdit": {
+                  "_title": "Persona",
+                  "body": {
+                    "children": {
+                      "name": {
+                        "_label": "Name",
+                        "_help": "Beginne mit einem Buchstaben, dann Buchstaben, Ziffern, - oder _."
+                      },
+                      "mode": {
+                        "_label": "Darstellung",
+                        "options": {
+                          "-": {
+                            "_label": "Wie in den Grundeinstellungen"
+                          },
+                          "system": {
+                            "_label": "Wie das System"
+                          },
+                          "light": {
+                            "_label": "Hell"
+                          },
+                          "dark": {
+                            "_label": "Dunkel"
+                          }
+                        }
+                      },
+                      "motion": {
+                        "_label": "Bewegung",
+                        "options": {
+                          "-": {
+                            "_label": "Wie in den Grundeinstellungen"
+                          },
+                          "system": {
+                            "_label": "Wie das System"
+                          },
+                          "reduced": {
+                            "_label": "Reduziert"
+                          },
+                          "full": {
+                            "_label": "Voll"
+                          }
+                        }
+                      },
+                      "language": {
+                        "_label": "Sprache",
+                        "options": {
+                          "-": {
+                            "_label": "Wie in den Grundeinstellungen"
+                          },
+                          "en": {
+                            "_label": "English"
+                          },
+                          "de": {
+                            "_label": "Deutsch"
+                          },
+                          "fr": {
+                            "_label": "Français"
+                          },
+                          "es": {
+                            "_label": "Español"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "footer": {
+                    "children": {
+                      "delete": {
+                        "_title": "Löschen"
+                      },
+                      "cancel": {
+                        "_title": "Abbrechen"
+                      },
+                      "save": {
+                        "_title": "Speichern"
                       }
                     }
                   }
@@ -1189,6 +1510,20 @@
                                     }
                                   }
                                 },
+                                "motion": {
+                                  "_label": "Animations",
+                                  "options": {
+                                    "system": {
+                                      "_label": "Comme le système"
+                                    },
+                                    "reduced": {
+                                      "_label": "Réduites"
+                                    },
+                                    "full": {
+                                      "_label": "Complètes"
+                                    }
+                                  }
+                                },
                                 "language": {
                                   "_label": "Langue",
                                   "options": {
@@ -1205,11 +1540,11 @@
                                       "_label": "Español"
                                     }
                                   }
-                                },
-                                "persona": {
-                                  "_label": "Persona"
                                 }
                               }
+                            },
+                            "inUse": {
+                              "_text": "Cet appareil utilise une persona : ce qu’elle définit l’emporte sur ces réglages."
                             },
                             "settings": {
                               "children": {
@@ -1232,6 +1567,25 @@
                                   "_title": "Se déconnecter"
                                 }
                               }
+                            }
+                          }
+                        },
+                        "personas": {
+                          "_title": "Personas",
+                          "_description": "Une persona est un ensemble nommé de ces réglages, comme travail ou maison. Chaque appareil utilise une persona, ou les réglages de base.",
+                          "children": {
+                            "head": {
+                              "children": {
+                                "device": {
+                                  "_label": "Cet appareil utilise"
+                                },
+                                "new": {
+                                  "_title": "Nouvelle persona"
+                                }
+                              }
+                            },
+                            "none": {
+                              "_text": "Aucune persona pour l’instant."
                             }
                           }
                         },
@@ -1305,6 +1659,84 @@
                       },
                       "go": {
                         "_title": "Réinitialiser Vos applications"
+                      }
+                    }
+                  }
+                },
+                "personaEdit": {
+                  "_title": "Persona",
+                  "body": {
+                    "children": {
+                      "name": {
+                        "_label": "Nom",
+                        "_help": "Commencez par une lettre, puis des lettres, des chiffres, - ou _."
+                      },
+                      "mode": {
+                        "_label": "Apparence",
+                        "options": {
+                          "-": {
+                            "_label": "Comme dans les réglages de base"
+                          },
+                          "system": {
+                            "_label": "Comme le système"
+                          },
+                          "light": {
+                            "_label": "Clair"
+                          },
+                          "dark": {
+                            "_label": "Sombre"
+                          }
+                        }
+                      },
+                      "motion": {
+                        "_label": "Animations",
+                        "options": {
+                          "-": {
+                            "_label": "Comme dans les réglages de base"
+                          },
+                          "system": {
+                            "_label": "Comme le système"
+                          },
+                          "reduced": {
+                            "_label": "Réduites"
+                          },
+                          "full": {
+                            "_label": "Complètes"
+                          }
+                        }
+                      },
+                      "language": {
+                        "_label": "Langue",
+                        "options": {
+                          "-": {
+                            "_label": "Comme dans les réglages de base"
+                          },
+                          "en": {
+                            "_label": "English"
+                          },
+                          "de": {
+                            "_label": "Deutsch"
+                          },
+                          "fr": {
+                            "_label": "Français"
+                          },
+                          "es": {
+                            "_label": "Español"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "footer": {
+                    "children": {
+                      "delete": {
+                        "_title": "Supprimer"
+                      },
+                      "cancel": {
+                        "_title": "Annuler"
+                      },
+                      "save": {
+                        "_title": "Enregistrer"
                       }
                     }
                   }
@@ -1470,6 +1902,20 @@
                                     }
                                   }
                                 },
+                                "motion": {
+                                  "_label": "Movimiento",
+                                  "options": {
+                                    "system": {
+                                      "_label": "Como el sistema"
+                                    },
+                                    "reduced": {
+                                      "_label": "Reducido"
+                                    },
+                                    "full": {
+                                      "_label": "Completo"
+                                    }
+                                  }
+                                },
                                 "language": {
                                   "_label": "Idioma",
                                   "options": {
@@ -1486,11 +1932,11 @@
                                       "_label": "Español"
                                     }
                                   }
-                                },
-                                "persona": {
-                                  "_label": "Persona"
                                 }
                               }
+                            },
+                            "inUse": {
+                              "_text": "Este dispositivo usa una persona: lo que define prevalece sobre estos ajustes."
                             },
                             "settings": {
                               "children": {
@@ -1513,6 +1959,25 @@
                                   "_title": "Cerrar sesión"
                                 }
                               }
+                            }
+                          }
+                        },
+                        "personas": {
+                          "_title": "Personas",
+                          "_description": "Una persona es un conjunto con nombre de estos ajustes, como trabajo o casa. Cada dispositivo usa una persona o los ajustes básicos.",
+                          "children": {
+                            "head": {
+                              "children": {
+                                "device": {
+                                  "_label": "Este dispositivo usa"
+                                },
+                                "new": {
+                                  "_title": "Nueva persona"
+                                }
+                              }
+                            },
+                            "none": {
+                              "_text": "Aún no hay personas."
                             }
                           }
                         },
@@ -1586,6 +2051,84 @@
                       },
                       "go": {
                         "_title": "Restablecer Tus aplicaciones"
+                      }
+                    }
+                  }
+                },
+                "personaEdit": {
+                  "_title": "Persona",
+                  "body": {
+                    "children": {
+                      "name": {
+                        "_label": "Nombre",
+                        "_help": "Empieza con una letra y sigue con letras, dígitos, - o _."
+                      },
+                      "mode": {
+                        "_label": "Apariencia",
+                        "options": {
+                          "-": {
+                            "_label": "Como en los ajustes básicos"
+                          },
+                          "system": {
+                            "_label": "Como el sistema"
+                          },
+                          "light": {
+                            "_label": "Claro"
+                          },
+                          "dark": {
+                            "_label": "Oscuro"
+                          }
+                        }
+                      },
+                      "motion": {
+                        "_label": "Movimiento",
+                        "options": {
+                          "-": {
+                            "_label": "Como en los ajustes básicos"
+                          },
+                          "system": {
+                            "_label": "Como el sistema"
+                          },
+                          "reduced": {
+                            "_label": "Reducido"
+                          },
+                          "full": {
+                            "_label": "Completo"
+                          }
+                        }
+                      },
+                      "language": {
+                        "_label": "Idioma",
+                        "options": {
+                          "-": {
+                            "_label": "Como en los ajustes básicos"
+                          },
+                          "en": {
+                            "_label": "English"
+                          },
+                          "de": {
+                            "_label": "Deutsch"
+                          },
+                          "fr": {
+                            "_label": "Français"
+                          },
+                          "es": {
+                            "_label": "Español"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "footer": {
+                    "children": {
+                      "delete": {
+                        "_title": "Eliminar"
+                      },
+                      "cancel": {
+                        "_title": "Cancelar"
+                      },
+                      "save": {
+                        "_title": "Guardar"
                       }
                     }
                   }
@@ -2221,6 +2764,244 @@
           }
         ]
       },
+      "show-in-use": {
+        "when": {
+          "path": "$.data.home.persona"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.tabs.children.profile.children.who.children.inUse.hidden",
+            "value": "{{ $trigger == '-' }}"
+          }
+        ]
+      },
+      "show-no-personas": {
+        "when": {
+          "path": "$.data.home.noPersonas"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.tabs.children.profile.children.personas.children.none.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-persona-delete": {
+        "when": {
+          "path": "$.data.home.personaWas"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.personaEdit.footer.children.delete.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-persona-error": {
+        "when": {
+          "path": "$.data.home.personaError"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.personaEdit.body.children.error.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "persona-new": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.tabs.children.profile.children.personas.children.head.children.new.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.personaWas",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaName",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaMode",
+            "value": "-"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaMotion",
+            "value": "-"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaLanguage",
+            "value": "-"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaError",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.personaEdit.open",
+            "value": true
+          }
+        ]
+      },
+      "persona-edit": {
+        "when": {
+          "path": "$.data.home.editing",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.personaWas",
+            "value": "{{ $trigger }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaName",
+            "value": "{{ $trigger }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaMode",
+            "value": {
+              "record": "$.data.home.personaSets.{{ $trigger }}.mode"
+            }
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaMotion",
+            "value": {
+              "record": "$.data.home.personaSets.{{ $trigger }}.motion"
+            }
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaLanguage",
+            "value": {
+              "record": "$.data.home.personaSets.{{ $trigger }}.language"
+            }
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaError",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.editing",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.personaEdit.open",
+            "value": true
+          }
+        ]
+      },
+      "persona-save": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.personaEdit.footer.children.save.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.personaError",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaSave",
+            "value": {
+              "request": {
+                "edit": {
+                  "was": "{{ $.data.home.personaWas }}",
+                  "name": "{{ trim($.data.home.personaName) }}",
+                  "mode": "{{ $.data.home.personaMode == '-' ? '' : $.data.home.personaMode }}",
+                  "motion": "{{ $.data.home.personaMotion == '-' ? '' : $.data.home.personaMotion }}",
+                  "language": "{{ $.data.home.personaLanguage == '-' ? '' : $.data.home.personaLanguage }}"
+                },
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "persona-delete": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.personaEdit.footer.children.delete.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.personaError",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.home.personaSave",
+            "value": {
+              "request": {
+                "edit": {
+                  "was": "{{ $.data.home.personaWas }}",
+                  "name": ""
+                },
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "persona-cancel": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.personaEdit.footer.children.cancel.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.personaEdit.open",
+            "value": false
+          }
+        ]
+      },
+      "persona-saved": {
+        "when": {
+          "path": "$.data.home.personaSave.value",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/"
+          }
+        ]
+      },
+      "persona-refused": {
+        "when": {
+          "path": "$.data.home.personaSave.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.home.personaError",
+            "value": "{{ $trigger.reason }}"
+          }
+        ]
+      },
       "signout": {
         "when": {
           "path": "$.raised.screens.home.children.page.children.tabs.children.profile.children.who.children.settings.children.signout.press"
@@ -2558,6 +3339,14 @@
         "status": "$.data.home.homeReset.status",
         "value": "$.data.home.homeReset.value",
         "error": "$.data.home.homeReset.error"
+      },
+      "personaSave": {
+        "request": "$.data.home.personaSave.request",
+        "method": "POST",
+        "route": "/settings/person",
+        "status": "$.data.home.personaSave.status",
+        "value": "$.data.home.personaSave.value",
+        "error": "$.data.home.personaSave.error"
       },
       "signout": {
         "request": "$.data.home.signout.request",
