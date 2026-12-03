@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Allowing an agent goes to its own allow address.** Fix: the sign-in page's button for allowing stateui-mcp
+  navigated to `/agent/allow/{id}` unfilled (a `navigate` to a target read from state takes no params) and answered
+  "not found"; `startEdge.ts` now fills the id into `peopleGo`. Test: stateui-pg `agent.test.ts` ("should show the
+  person what the agent asks, and send the agent its code once they allow it").
 - **Branches are shared with a person on the editor's Share sheet** (docs/design/instance-layers-and-history.md,
   "Mounts"). `mountRoutes.ts`: `GET /edit/<id>/branches` answers the people of the app's org who can be chosen and
   the branches of the person's own instance shared now; `POST /edit/<id>/branches` `{ person, path, right }` shares

@@ -627,7 +627,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     providers: Object.fromEntries(providers.map((provider, index) => [`p${index}`, { id: provider.name, label: provider.label }])),
                     people: Object.fromEntries(people.map((person, index) => [`u${index}`, person])),
                     peopleKind,
-                    peopleGo: button?.go ?? '/',
+                    peopleGo: button?.go === undefined ? '/' : button.go.replace('{id}', encodeURIComponent(button.id)),
                     work,
                     none: providers.length === 0 && people.length === 0 && !work && !network,
                     next
