@@ -21,7 +21,7 @@ export const EDITOR_APP = 'magnetic-editor';
  * the agent) can move, restyle, add or drop any panel and the rest keeps working:
  *
  * - The page writes the editor's data, a record per namespace (`$.data.app`, `chat`, `inspector`, `sharing`,
- *   `appearance`, `feedback`, `canvas`, `rail`, `screensPanel`, `connectionsPanel`, `sharedPanel`: `RECORDS`), and the
+ *   `appearance`, `mounting`, `feedback`, `canvas`, `rail`, `screensPanel`, `connectionsPanel`, `sharedPanel`: `RECORDS`), and the
  *   lists `messages`, `calls`, `links`, `components`, `screens`, `connections`, `shared`, `paths` and `feed`.
  * - The page hears what the person does through the ids of the editor's nodes (`EDITOR_HEARING`) and acts on it.
  * - Two parts are found by their key wherever they are: `stage`, the full-window area whose children float (each is
@@ -61,6 +61,14 @@ export const EDITOR_HEARING: Hearing = {
     'linkCopy.press': { name: 'linkCopy', from: 'row.id' },
     'linkRevoke.press': { name: 'linkRevoke', from: 'row.id' },
     'mode.change': { name: 'mode' },
+    'motion.change': { name: 'motion' },
+    'persona.change': { name: 'persona' },
+    'mounts.press': { name: 'mounts' },
+    'mountsClose.press': { name: 'mountsClose' },
+    'mountUp.press': { name: 'mountUp', from: 'row.id' },
+    'mountDown.press': { name: 'mountDown', from: 'row.id' },
+    'mountRemove.press': { name: 'mountRemove', from: 'row.id' },
+    'mountAdd.press': { name: 'mountAdd', from: 'row.id' },
     'language.change': { name: 'language' },
     'feedbackKind.change': { name: 'feedbackKind' },
     'feedbackText.change': { name: 'feedbackText' },
@@ -135,7 +143,8 @@ export const EDITOR_HEARING: Hearing = {
 /** The fields of the editor's data that are true until the page says otherwise: what starts hidden */
 const HIDDEN_AT_FIRST = [
     'noSelection', 'noDetail', 'noFocus', 'noDataLine', 'noNotice', 'cannotRemove', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
-    'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn'
+    'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn',
+    'noPersonas', 'noPersonaNote'
 ];
 
 /**
@@ -144,7 +153,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['chat', 'inspector', 'share', 'prefs', 'hint', 'drawer', 'narrow', 'library', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'library', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -189,8 +198,16 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     // defaults of it (docs/design/instance-layers-and-history.md), and what the last change said
     sharing: [...texts('shareStatus'), { op: 'set', field: 'shareRight', type: 'string', default: 'use' }, ...flags('orgOpen', 'teamDefaults', 'notInOrg')],
     // The Appearance and language sheet: what the last choice said. The choices are the person's settings, which the
-    // editor shows as any app does (`$.theme.active.mode`, `$.locale`, docs/design/person-settings.md)
-    appearance: [...texts('prefsStatus')],
+    // editor shows as any app does (`$.theme.active.mode`, `.motion`, `$.locale`, docs/design/person-settings.md), and
+    // the persona this device uses ('-' for the base settings) among the person's personas, with the note shown while one is
+    appearance: [
+        ...texts('prefsStatus'),
+        { op: 'set', field: 'persona', type: 'string', default: '-' },
+        { op: 'set', field: 'personas', type: 'object', default: {} },
+        ...flags('noPersonas', 'noPersonaNote')
+    ],
+    // The Mounts sheet: what the last change said (docs/design/instance-layers-and-history.md, "Mounts")
+    mounting: [...texts('mountsStatus')],
     // The feedback sheet: what is being written, and what sending it said
     feedback: [...texts('feedbackText', 'feedbackStatus'), { op: 'set', field: 'feedbackKind', type: 'string', default: 'bug' }],
     // The canvas: the view it shows (Screens, Statenet, Theme, Logic, Locale), the frame's device and size, the zoom, and
@@ -250,7 +267,7 @@ export const EDITOR_FIELDS: Readonly<Record<string, string>> = (() => {
 /** The names of the models of the editor's data, a model per namespace and one per list: the inspector leaves them out */
 export const EDITOR_MODELS: readonly string[] = [
     ...Object.keys(RECORDS).map(modelOf),
-    ...['magnetic-message', 'magnetic-call', 'magnetic-link', 'magnetic-connection', 'magnetic-screen', 'inspector-component', 'inspector-path', 'inspector-change']
+    ...['magnetic-message', 'magnetic-call', 'magnetic-link', 'magnetic-mount', 'magnetic-connection', 'magnetic-screen', 'inspector-component', 'inspector-path', 'inspector-change']
 ];
 
 /** The choices of how many screens the canvas lays side by side in a row */

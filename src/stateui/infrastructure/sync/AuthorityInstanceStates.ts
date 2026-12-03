@@ -1,6 +1,8 @@
-import type { Access, Authority, AuthorityConnection, AuthoritySession } from '@punyts/state-sync/authority';
+import type { Access, Authority, AuthorityConnection, AuthoritySession, ServerWrite } from '@punyts/state-sync/authority';
 import type { InstancePlacement } from '../../application/ports/InstancePlacement.js';
 import type { DefaultsLayer } from './DefaultsLayer.js';
+import type { MountLayer } from './MountLayer.js';
+import { MOUNTS_PATH } from './AppAuthorities.js';
 import type { ExternalReads, ExternalUses } from './ExternalReads.js';
 import type { InstanceShape, InstanceStates, InstanceWriteOptions, InstanceWriteValue } from '../../application/ports/InstanceStates.js';
 import type { UiInstanceRepository } from '../../application/ports/UiInstanceRepository.js';
@@ -81,7 +83,9 @@ export class AuthorityInstanceStates implements InstanceStates {
         /** The owner's locale, laid under each app's own translations when an instance starts; absent: the app's own only */
         private readonly ownerLocale?: () => Promise<OwnerLocale | undefined>,
         /** The org's team defaults laid under every instance; absent outside an org's workspace, which has none */
-        private readonly defaults?: DefaultsLayer
+        private readonly defaults?: DefaultsLayer,
+        /** The branches others shared that a person mounted, laid over their instance; absent: no instance mounts any */
+        private readonly mounts?: MountLayer
     ) {
         this.tester = testPersonOf(ownerId);
         this.defaultsPerson = defaultsPersonOf(ownerId);
@@ -167,6 +171,26 @@ export class AuthorityInstanceStates implements InstanceStates {
         }
     }
 
+    /** A person's `$.mounts` of the app (docs/design/instance-layers-and-history.md, "Mounts"), as their instance holds it */
+    async mountsOf(app: UiPart<'apps'>, person: string): Promise<JsonValue | undefined> {
+        return (await this.authority(app, person)).get(MOUNTS_PATH) as JsonValue | undefined;
+    }
+
+    /** Replaces a person's `$.mounts` of the app, as a server write the app's logic does not hear; their mounts follow it */
+    async setMounts(app: UiPart<'apps'>, person: string, mounts: JsonObject): Promise<void> {
+        if (person === this.tester || person === this.defaultsPerson) throw new Error("Only a person's own use of an app mounts branches");
+        const authority = await this.authority(app, person);
+        // removed and set again in one batch: a set over the old mounts would keep their order
+        authority.writeAll([{ path: MOUNTS_PATH, op: 'delete' }, { path: MOUNTS_PATH, op: 'set', value: mounts as never }]);
+        await authority.whenDurable();
+    }
+
+    /** Gives writes to a person's instance of the app, started here when it is not running: a write through a mount */
+    async receive(app: UiPart<'apps'>, person: string, writes: readonly ServerWrite[]): Promise<void> {
+        const authority = await this.authority(app, person);
+        this.authorities.receiveInstance(this.key(app, person), authority, writes);
+    }
+
     /** The owner node let the namespace at an address go: its instance stops here, and its views connect again */
     async release(address: string): Promise<void> {
         const found = this.instanceAt(address);
@@ -209,6 +233,7 @@ export class AuthorityInstanceStates implements InstanceStates {
         this.hub?.detach(appNamespace(running.key));
         this.external?.detach(running.key);
         this.defaults?.detach(running.key);
+        this.mounts?.detach(running.key);
         await this.authorities.forgetInstance(running.key);
         this.running.delete(text);
     }
@@ -242,6 +267,8 @@ export class AuthorityInstanceStates implements InstanceStates {
             this.authorities.deriveInstance(start.key);
             this.external?.attach(start.key, authority, (start.document as { external?: ExternalUses }).external);
             this.defaults?.attach(start.key, authority);
+            // only a person's real use mounts branches: the test runs lay none
+            if (start.key.person !== this.tester) this.mounts?.attach(start.key, authority);
             return authority;
         });
         running.ready = ready;

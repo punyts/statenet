@@ -92,7 +92,8 @@
  */
 
 import { createMemoryLocalStore, createSyncClient, forgetNamespace, openIndexedDbLocalStore, randomId } from '@punyts/state-sync';
-import { isLanguageCode } from '@punyts/stateui-app/protocol';
+import { isLanguageCode, isMountPath, mountOf, OWN_MOUNT } from '@punyts/stateui-app/protocol';
+import type { MountLayer } from '@punyts/stateui-app/protocol';
 import { forgetListed } from './forgetListed.js';
 import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, isJson, isRecord, planDocumentUpdate } from './documentUpdate.js';
 import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
@@ -125,6 +126,97 @@ interface ViewState {
      * instance and the runtime lays between the definition and the instance (docs/design/instance-layers-and-history.md)
      */
     defaults?: Json;
+    /**
+     * The branches others shared that the person mounted, in order (`$.mounts`: `{ grant, owner, path, write }` by
+     * key, `own: true` where the instance goes), and what each of them holds now (`$.mounted.<key>`), which the
+     * runtime lays over the instance (docs/design/instance-layers-and-history.md, "Mounts")
+     */
+    mounts?: Json;
+    mounted?: Json;
+}
+
+/** The person's mounts in order as the runtime lays them, with the key and whether it takes writes of each */
+interface Mounts {
+    readonly layers: MountLayer[];
+    readonly keys: string[];
+    readonly writes: boolean[];
+}
+
+/** The mounts of a view state, in order; none outside an instance or when it mounts nothing */
+function mountsOf(state: ViewState): Mounts {
+    const layers: MountLayer[] = [];
+    const keys: string[] = [];
+    const writes: boolean[] = [];
+    if (!isRecord(state.mounts)) return { layers, keys, writes };
+    const mounted = isRecord(state.mounted) ? state.mounted : {};
+    for (const [key, entry] of Object.entries(state.mounts)) {
+        if (key === OWN_MOUNT) {
+            if (entry === true) {
+                layers.push({ own: true });
+                keys.push(OWN_MOUNT);
+                writes.push(true);
+            }
+            continue;
+        }
+        if (!isRecord(entry) || typeof entry['path'] !== 'string' || !isMountPath(entry['path'])) continue;
+        const value = mounted[key];
+        layers.push(value === undefined ? { path: entry['path'] } : { path: entry['path'], value: value as never });
+        keys.push(key);
+        // a mount that holds nothing now (not read yet, or its share ended) takes no writes
+        writes.push(entry['write'] === true && value !== undefined);
+    }
+    return layers.every((layer) => 'own' in layer) ? { layers: [], keys: [], writes: [] } : { layers, keys, writes };
+}
+
+/** `top` laid over `base`: objects key by key, anything else replaced */
+function layOver(base: Json | undefined, top: Json): Json {
+    if (!isRecord(base) || !isRecord(top)) return copy(top);
+    const laid: JsonRecord = { ...base };
+    for (const [key, value] of Object.entries(top)) laid[key] = layOver(base[key], value);
+    return laid;
+}
+
+/**
+ * What the frame shows of a view state: the instance with each mounted branch laid over it in mount order, where the
+ * instance's own place among them is `own` (first when the mounts do not name it)
+ */
+function composed(state: ViewState): ViewState {
+    const { layers } = mountsOf(state);
+    if (layers.length === 0) return state;
+    const view: ViewState = { ...state, app: {}, screens: {} };
+    const lay = (layer: MountLayer): void => {
+        if ('own' in layer) {
+            view.app = layOver(view.app, state.app) as JsonRecord;
+            view.screens = layOver(view.screens, state.screens) as JsonRecord;
+            return;
+        }
+        if (layer.value === undefined) return;
+        const [, root, ...steps] = layer.path.split('.') as [string, 'app' | 'screens', ...string[]];
+        const last = steps[steps.length - 1];
+        if (last === undefined) {
+            view[root] = layOver(view[root], layer.value as Json) as JsonRecord;
+            return;
+        }
+        view[root] = { ...view[root] };
+        let container = view[root];
+        for (const step of steps.slice(0, -1)) {
+            const next: JsonRecord = isRecord(container[step]) ? { ...(container[step] as JsonRecord) } : {};
+            container[step] = next;
+            container = next;
+        }
+        container[last] = layOver(container[last] as Json | undefined, layer.value as Json);
+    };
+    if (!layers.some((layer) => 'own' in layer)) lay({ own: true });
+    for (const layer of layers) lay(layer);
+    return view;
+}
+
+/** The value at a path of a view state's `app` or `screens` */
+function valueAt(state: ViewState, path: string): Json | undefined {
+    const [, root, ...steps] = path.split('.');
+    let value: Json | undefined = root === 'app' ? state.app : root === 'screens' ? state.screens : undefined;
+    for (const step of steps) value = isRecord(value) ? value[step] : undefined;
+    return value;
 }
 
 type ChangeOp = 'set' | 'replace' | 'merge' | 'delete';
@@ -146,11 +238,12 @@ type AppMessage = Extract<ServerMessage, { type: 'app' }>;
 
 /**
  * The `local`, `secret` and `ephemeral` path lists assembly writes into a document from its nodes' metadata, empty when
- * absent. `$.defaults` (an org's defaults, given again whenever the instance starts) is always ephemeral
+ * absent. `$.defaults` (an org's defaults) and `$.mounted` (the mounts' branches), given again whenever the instance
+ * starts, are always ephemeral
  */
 function markedPaths(document: JsonRecord | undefined): { local: string[]; secret: string[]; ephemeral: string[] } {
     const list = (value: unknown): string[] => (Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []);
-    return { local: list(document?.['local']), secret: list(document?.['secret']), ephemeral: [...list(document?.['ephemeral']), '$.defaults'] };
+    return { local: list(document?.['local']), secret: list(document?.['secret']), ephemeral: [...list(document?.['ephemeral']), '$.defaults', '$.mounted'] };
 }
 /** The report of a `raised` message of the runtime (validated there), without the protocol fields */
 function raisedOf(message: RuntimeMessage): RaisedReport | undefined {
@@ -269,16 +362,18 @@ function toSyncedChange(path: string, op: ChangeOp, value: Json | undefined, ins
 }
 
 /** The branches of the synced state that the frame shows */
-const VIEW_BRANCHES: readonly string[] = ['data', 'app', 'screens', 'route', 'theme', 'defaults'];
+const VIEW_BRANCHES: readonly string[] = ['data', 'app', 'screens', 'route', 'theme', 'defaults', 'mounts', 'mounted'];
+/** The branches a view state holds whole or not at all */
+const WHOLE_BRANCHES: readonly string[] = ['route', 'defaults', 'mounts', 'mounted'];
 
 /** Applies one change to a view state in place, as the sync client does: missing parents are created, a delete below one does nothing */
 function applyTo(state: ViewState, path: string, op: ChangeOp, value: Json | undefined): void {
     const [, branch, ...rest] = path.split('.') as [string, keyof ViewState, ...string[]];
     // The view holds what the frame shows; a synced branch it does not show (`$.raised`, the events) stays out of it
     if (!VIEW_BRANCHES.includes(branch)) return;
-    if ((branch === 'route' || branch === 'defaults') && rest.length === 0) {
+    if (WHOLE_BRANCHES.includes(branch) && rest.length === 0) {
         if (op === 'delete' || value === undefined) delete state[branch];
-        else state[branch] = copy(value);
+        else (state as unknown as Record<string, Json | undefined>)[branch] = copy(value);
         return;
     }
     if (rest.length === 0) {
@@ -289,7 +384,7 @@ function applyTo(state: ViewState, path: string, op: ChangeOp, value: Json | und
         if (op === 'delete') return;
         state.route = {};
     }
-    if ((branch === 'theme' || branch === 'defaults') && !isRecord(state[branch])) {
+    if ((branch === 'theme' || branch === 'defaults' || branch === 'mounts' || branch === 'mounted') && !isRecord(state[branch])) {
         if (op === 'delete') return;
         state[branch] = {};
     }
@@ -344,7 +439,10 @@ function viewState(state: SyncState): ViewState {
         app: isRecord(state['app']) ? copy(state['app']) : {},
         screens: isRecord(state['screens']) ? copy(state['screens']) : {},
         ...(route !== undefined && { route: copy(route) }),
-        ...(isRecord(state['theme']) && { theme: copy(state['theme']) })
+        ...(isRecord(state['theme']) && { theme: copy(state['theme']) }),
+        ...(isRecord(state['defaults']) && { defaults: copy(state['defaults']) }),
+        ...(isRecord(state['mounts']) && { mounts: copy(state['mounts']) }),
+        ...(isRecord(state['mounted']) && { mounted: copy(state['mounted']) })
     };
 }
 
@@ -421,6 +519,8 @@ export class LiveView {
     private synced: ViewState | undefined;
     /** The synced part of what the frame holds, as far as the host knows */
     private shown: ViewState = { data: {}, app: {}, screens: {} };
+    /** The `$.mounts` the frame was last loaded with: a change of them loads it again */
+    private mountsShown: Json | undefined;
     private readonly listeners = new Set<(changes: LocalChange[]) => void>();
     private syncStatus: { mode: 'full'; status: string; waiting: number };
     /** The requests the sync client knows, as the runtime's `$.runtime.requests` (docs/design/statenet-requests.md) */
@@ -775,9 +875,16 @@ export class LiveView {
     }
 
     /** Shows a synced state: as writes once the frame has a load, else it goes into the next load */
-    private showState(next: ViewState): void {
-        this.synced = next;
+    private showState(synced: ViewState): void {
+        this.synced = synced;
         if (!this.loaded || this.app === undefined) return;
+        // A change of the mounts themselves (added, removed, reordered) lays the app again; what they hold is shown as writes
+        // compared as text: the same mounts in a new order are a change
+        if (this.instance && JSON.stringify(this.mountsShown) !== JSON.stringify(synced.mounts)) {
+            this.sendLoad();
+            return;
+        }
+        const next = this.instance ? composed(synced) : synced;
         const writes: PathWrite[] = [];
         const ok =
             diffComplete('$.data', this.shown.data, next.data, writes) &&
@@ -818,7 +925,9 @@ export class LiveView {
         if (app === undefined || !this.frameLoaded) return;
         const icons = iconsMessage(app.icons, new Set());
         const documentData = app.document['data'];
-        this.shown = this.synced !== undefined ? copy(this.synced) : { data: isRecord(documentData) ? copy(documentData) : {}, app: {}, screens: {} };
+        this.shown = this.synced !== undefined ? copy(this.instance ? composed(this.synced) : this.synced) : { data: isRecord(documentData) ? copy(documentData) : {}, app: {}, screens: {} };
+        this.mountsShown = this.synced?.mounts === undefined ? undefined : copy(this.synced.mounts);
+        const mounts = this.synced !== undefined && this.instance ? mountsOf(this.synced).layers : [];
         this.ready = false;
         this.load++;
         this.setStatus('loading');
@@ -836,6 +945,7 @@ export class LiveView {
             mode: 'full',
             ...(this.synced !== undefined && (this.instance ? { instance: this.instanceOf(this.synced) } : { state: { data: this.synced.data, app: this.synced.app } })),
             ...(this.synced !== undefined && this.instance && isRecord(this.synced.defaults) && { defaults: defaultsLayer(this.synced.defaults) }),
+            ...(mounts.length > 0 && { mounts }),
             ...(icons !== undefined && { icons }),
             ...(this.chunk3d !== undefined && { chunks: { '3d': this.chunk3d } }),
             ...(this.hostKeys.length > 0 && { keys: this.hostKeys }),
@@ -1095,9 +1205,23 @@ export class LiveView {
         const value = change['value'];
         if (value !== undefined && !isJson(value)) return;
         if (this.isViewTheme(change['path'], value)) return;
-        const synced = toSyncedChange(change['path'], op, value, this.instance);
+        let synced = toSyncedChange(change['path'], op, value, this.instance);
         if (synced === undefined) return;
-        applyTo(this.shown, synced.path, synced.op, synced.value);
+        // A change goes to the layer that wins at its path: the instance, a mount that takes writes, or a read-only mount
+        const mounts = this.instance && this.synced !== undefined ? mountsOf(this.synced) : undefined;
+        const layer = mounts === undefined || mounts.layers.length === 0 ? OWN_MOUNT : mountOf(synced.path, mounts.layers);
+        if (layer !== OWN_MOUNT && mounts !== undefined) {
+            const mount = mounts.layers[layer] as { path: string };
+            if (mounts.writes[layer] !== true) {
+                // refused: the frame shows the mount's value again
+                const shown = valueAt(this.shown, synced.path);
+                if (shown === undefined) this.sendLoad();
+                else this.post({ type: 'write', writes: [{ path: synced.path, value: shown }] });
+                return;
+            }
+            applyTo(this.shown, synced.path, synced.op, synced.value);
+            synced = { ...synced, path: `$.mounted.${mounts.keys[layer] as string}${synced.path.slice(mount.path.length)}` };
+        } else applyTo(this.shown, synced.path, synced.op, synced.value);
         if (this.synced !== undefined) applyTo(this.synced, synced.path, synced.op, synced.value);
         const local: LocalChange = { id: randomId(), ...synced };
         for (const listener of [...this.listeners]) listener([local]);

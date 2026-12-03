@@ -1,3 +1,4 @@
+import { isMountPath } from '@punyts/stateui-app/core';
 import { addressPath, checkAccess, MAX_REQUEST_MS, ownerOfAddress, readGrant, signGrant } from '@punyts/state-sync/authority';
 import type { Access, GrantContext, GrantRight } from '@punyts/state-sync/authority';
 import type { OwnerNumbers } from '../../node/index.js';
@@ -295,6 +296,35 @@ export class StateGrants {
     async sharedBy(ownerId: string): Promise<Permission[]> {
         const number = await this.owners.nameOf(ownerId);
         return this.stores.permissions.sharedBy(number, ownerId);
+    }
+
+    /**
+     * The branches of other people's instances of an app shared with a person that hold now, newest first: the grants
+     * a person may mount (docs/design/instance-layers-and-history.md, "Mounts"), under `$.app` or `$.screens`
+     */
+    async branchesSharedWith(personId: string, appId: string, now: Date = new Date()): Promise<GrantRecord[]> {
+        const found = await this.table(now).held({ subject: ownerSubject(await this.owners.nameOf(personId)), kinds: ['share', 'passed'], holdingAt: now, newestFirst: true, limit: 500 });
+        const app = appId.toLowerCase();
+        const ofApp = found.filter((entry) => entry.pattern.toLowerCase().startsWith(`$.instance.${app}.`));
+        return (await this.records(ofApp)).filter((record) => appOf(record.address)?.toLowerCase() === app && !record.address.startsWith(`${personId}/`) && isMountPath(record.prefix));
+    }
+
+    /**
+     * What a grant lets a person do now at a path of another person's instance of an app, for a mount
+     * (`MountAccess`): nothing when the grant ended, was revoked or is not the person's
+     */
+    async mountRights(need: { readonly person: string; readonly grant: string; readonly owner: string; readonly appId: string; readonly path: string }, now: Date = new Date()): Promise<{ read: boolean; write: boolean }> {
+        let grant: string;
+        try {
+            grant = await this.tokenFor(need.grant, now);
+        } catch {
+            return { read: false, write: false };
+        }
+        const access = { subject: need.person, grant };
+        const address = `${need.owner}/instance/${need.appId}`;
+        const read = (await this.check(access, { address, path: need.path, right: 'read' }, now)).ok;
+        const write = read && (await this.check(access, { address, path: need.path, right: 'write' }, now)).ok;
+        return { read, write };
     }
 
     /** The shares of a workspace's datasets that hold now, newest first */

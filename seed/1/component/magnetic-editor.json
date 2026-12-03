@@ -30,6 +30,10 @@
         "model": "magnetic-editor-appearance",
         "scope": "person"
       },
+      "mounting": {
+        "model": "magnetic-editor-mounting",
+        "scope": "person"
+      },
       "feedback": {
         "model": "magnetic-editor-feedback",
         "scope": "person"
@@ -80,6 +84,14 @@
       },
       "shared": {
         "model": "magnetic-connection",
+        "scope": "person"
+      },
+      "mounts": {
+        "model": "magnetic-mount",
+        "scope": "person"
+      },
+      "mountable": {
+        "model": "magnetic-mount",
         "scope": "person"
       },
       "paths": {
@@ -245,7 +257,7 @@
                 "placement": {
                   "x": "12px",
                   "y": "12px",
-                  "maxWidth": "clamp(calc(100% - 176px), (100vw - 760px) * 1000, max(calc(50% - 32px), calc(100% - 120px)))"
+                  "maxWidth": "clamp(calc(100% - 212px), (100vw - 760px) * 1000, max(calc(50% - 32px), calc(100% - 120px)))"
                 },
                 "layout": {
                   "type": "column",
@@ -418,6 +430,17 @@
                         "_title": "Appearance and language",
                         "@id": "prefs",
                         "icon": "prefs",
+                        "iconPosition": "only",
+                        "corners": "pill",
+                        "tone": "neutral"
+                      },
+                      "mounts": {
+                        "component": "button",
+                        "size": "sm",
+                        "variant": "ghost",
+                        "_title": "Layers and mounts",
+                        "@id": "mounts",
+                        "icon": "mounts",
                         "iconPosition": "only",
                         "corners": "pill",
                         "tone": "neutral"
@@ -2418,6 +2441,24 @@
                     "value": "{{ $.theme.active.mode }}",
                     "@id": "mode"
                   },
+                  "motion": {
+                    "component": "selectField",
+                    "size": "sm",
+                    "_label": "Motion",
+                    "options": {
+                      "system": {
+                        "_label": "Match the system"
+                      },
+                      "reduced": {
+                        "_label": "Reduced"
+                      },
+                      "full": {
+                        "_label": "Full"
+                      }
+                    },
+                    "value": "{{ $.theme.active.motion }}",
+                    "@id": "motion"
+                  },
                   "language": {
                     "component": "selectField",
                     "size": "sm",
@@ -2439,6 +2480,23 @@
                     "value": "{{ $.locale }}",
                     "@id": "language"
                   },
+                  "persona": {
+                    "component": "selectField",
+                    "size": "sm",
+                    "_label": "This device uses",
+                    "<-options": "$.data.appearance.personas",
+                    "<-value": "$.data.appearance.persona",
+                    "hidden": true,
+                    "@id": "persona"
+                  },
+                  "inUse": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "This device uses a persona: what it sets wins over these settings.",
+                    "muted": true,
+                    "hidden": true,
+                    "@id": "inUsePart"
+                  },
                   "status": {
                     "component": "text",
                     "<-_text": "$.data.appearance.prefsStatus",
@@ -2447,6 +2505,208 @@
                 },
                 "hidden": true,
                 "@id": "prefsPane"
+              },
+              "mounts": {
+                "component": "panel",
+                "elevation": "raised",
+                "bordered": true,
+                "padding": "md",
+                "density": "compact",
+                "placement": {
+                  "right": "12px",
+                  "y": "clamp(64px, (760px - 100vw) * 1000, 116px)",
+                  "width": "min(352px, calc(100% - 24px))"
+                },
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "head": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": {
+                      "title": {
+                        "component": "text",
+                        "textRole": "label",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "_text": "Layers and mounts"
+                      },
+                      "close": {
+                        "component": "button",
+                        "size": "sm",
+                        "variant": "ghost",
+                        "_title": "Close",
+                        "@id": "mountsClose",
+                        "icon": "x",
+                        "iconPosition": "only",
+                        "corners": "pill",
+                        "tone": "neutral"
+                      }
+                    }
+                  },
+                  "note": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Your state of this app is laid over these layers, lowest first. A branch someone shares with you goes on top once you mount it.",
+                    "muted": true
+                  },
+                  "layers": {
+                    "component": "list",
+                    "<-items": "$.data.mounts",
+                    "divided": true,
+                    "rowHeight": "xl",
+                    "placement": {
+                      "height": "200px"
+                    },
+                    "row": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "center"
+                      },
+                      "children": {
+                        "text": {
+                          "component": "panel",
+                          "padding": "none",
+                          "placement": {
+                            "grow": 1
+                          },
+                          "layout": {
+                            "type": "column",
+                            "gap": "none"
+                          },
+                          "children": {
+                            "title": {
+                              "component": "text",
+                              "textRole": "label",
+                              "truncate": 1,
+                              "<-_text": "$row.title"
+                            },
+                            "note": {
+                              "component": "text",
+                              "textRole": "caption",
+                              "truncate": 1,
+                              "muted": true,
+                              "<-_text": "$row.note"
+                            }
+                          }
+                        },
+                        "up": {
+                          "component": "button",
+                          "size": "sm",
+                          "variant": "ghost",
+                          "_title": "Move up",
+                          "@id": "mountUp",
+                          "icon": "chevron-up",
+                          "iconPosition": "only",
+                          "corners": "pill",
+                          "tone": "neutral",
+                          "<-hidden": "$row.noUp"
+                        },
+                        "down": {
+                          "component": "button",
+                          "size": "sm",
+                          "variant": "ghost",
+                          "_title": "Move down",
+                          "@id": "mountDown",
+                          "icon": "chevron-down",
+                          "iconPosition": "only",
+                          "corners": "pill",
+                          "tone": "neutral",
+                          "<-hidden": "$row.noDown"
+                        },
+                        "remove": {
+                          "component": "button",
+                          "size": "sm",
+                          "variant": "ghost",
+                          "_title": "Remove",
+                          "@id": "mountRemove",
+                          "icon": "x",
+                          "iconPosition": "only",
+                          "corners": "pill",
+                          "tone": "danger",
+                          "<-hidden": "$row.noRemove"
+                        }
+                      }
+                    }
+                  },
+                  "sharedTitle": {
+                    "component": "text",
+                    "textRole": "label",
+                    "_text": "Shared with you"
+                  },
+                  "shared": {
+                    "component": "list",
+                    "<-items": "$.data.mountable",
+                    "divided": true,
+                    "rowHeight": "xl",
+                    "placement": {
+                      "height": "112px"
+                    },
+                    "_empty": "Nothing of this app is shared with you yet.",
+                    "row": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "center"
+                      },
+                      "children": {
+                        "text": {
+                          "component": "panel",
+                          "padding": "none",
+                          "placement": {
+                            "grow": 1
+                          },
+                          "layout": {
+                            "type": "column",
+                            "gap": "none"
+                          },
+                          "children": {
+                            "title": {
+                              "component": "text",
+                              "textRole": "label",
+                              "truncate": 1,
+                              "<-_text": "$row.title"
+                            },
+                            "note": {
+                              "component": "text",
+                              "textRole": "caption",
+                              "truncate": 1,
+                              "muted": true,
+                              "<-_text": "$row.note"
+                            }
+                          }
+                        },
+                        "mount": {
+                          "component": "button",
+                          "size": "sm",
+                          "variant": "soft",
+                          "_title": "Mount",
+                          "@id": "mountAdd"
+                        }
+                      }
+                    }
+                  },
+                  "status": {
+                    "component": "text",
+                    "<-_text": "$.data.mounting.mountsStatus",
+                    "textRole": "caption"
+                  }
+                },
+                "hidden": true,
+                "@id": "mountsPane"
               },
               "feedback": {
                 "component": "panel",
@@ -2671,6 +2931,9 @@
                         },
                         "prefs": {
                           "_title": "Darstellung und Sprache"
+                        },
+                        "mounts": {
+                          "_title": "Ebenen und Einbindungen"
                         },
                         "share": {
                           "_title": "Teilen"
@@ -3278,6 +3541,20 @@
                         }
                       }
                     },
+                    "motion": {
+                      "_label": "Bewegung",
+                      "options": {
+                        "system": {
+                          "_label": "Wie das System"
+                        },
+                        "reduced": {
+                          "_label": "Reduziert"
+                        },
+                        "full": {
+                          "_label": "Voll"
+                        }
+                      }
+                    },
                     "language": {
                       "_label": "Sprache",
                       "options": {
@@ -3292,6 +3569,57 @@
                         },
                         "es": {
                           "_label": "Español"
+                        }
+                      }
+                    },
+                    "persona": {
+                      "_label": "Dieses Gerät nutzt"
+                    },
+                    "inUse": {
+                      "_text": "Dieses Gerät nutzt eine Persona: Was sie festlegt, gilt vor diesen Einstellungen."
+                    }
+                  }
+                },
+                "mounts": {
+                  "children": {
+                    "head": {
+                      "children": {
+                        "title": {
+                          "_text": "Ebenen und Einbindungen"
+                        },
+                        "close": {
+                          "_title": "Schließen"
+                        }
+                      }
+                    },
+                    "note": {
+                      "_text": "Ihr Stand dieser App liegt über diesen Ebenen, die unterste zuerst. Ein Zweig, den jemand mit Ihnen teilt, kommt obenauf, sobald Sie ihn einbinden."
+                    },
+                    "layers": {
+                      "row": {
+                        "children": {
+                          "up": {
+                            "_title": "Nach oben"
+                          },
+                          "down": {
+                            "_title": "Nach unten"
+                          },
+                          "remove": {
+                            "_title": "Entfernen"
+                          }
+                        }
+                      }
+                    },
+                    "sharedTitle": {
+                      "_text": "Mit Ihnen geteilt"
+                    },
+                    "shared": {
+                      "_empty": "Von dieser App ist noch nichts mit Ihnen geteilt.",
+                      "row": {
+                        "children": {
+                          "mount": {
+                            "_title": "Einbinden"
+                          }
                         }
                       }
                     }
@@ -3425,6 +3753,9 @@
                         },
                         "prefs": {
                           "_title": "Apparence et langue"
+                        },
+                        "mounts": {
+                          "_title": "Couches et montages"
                         },
                         "share": {
                           "_title": "Partager"
@@ -4032,6 +4363,20 @@
                         }
                       }
                     },
+                    "motion": {
+                      "_label": "Animations",
+                      "options": {
+                        "system": {
+                          "_label": "Comme le système"
+                        },
+                        "reduced": {
+                          "_label": "Réduites"
+                        },
+                        "full": {
+                          "_label": "Complètes"
+                        }
+                      }
+                    },
                     "language": {
                       "_label": "Langue",
                       "options": {
@@ -4046,6 +4391,57 @@
                         },
                         "es": {
                           "_label": "Español"
+                        }
+                      }
+                    },
+                    "persona": {
+                      "_label": "Cet appareil utilise"
+                    },
+                    "inUse": {
+                      "_text": "Cet appareil utilise une persona : ce qu’elle définit l’emporte sur ces réglages."
+                    }
+                  }
+                },
+                "mounts": {
+                  "children": {
+                    "head": {
+                      "children": {
+                        "title": {
+                          "_text": "Couches et montages"
+                        },
+                        "close": {
+                          "_title": "Fermer"
+                        }
+                      }
+                    },
+                    "note": {
+                      "_text": "Votre état de cette app est posé sur ces couches, la plus basse d’abord. Une branche qu’on partage avec vous passe dessus une fois montée."
+                    },
+                    "layers": {
+                      "row": {
+                        "children": {
+                          "up": {
+                            "_title": "Vers le haut"
+                          },
+                          "down": {
+                            "_title": "Vers le bas"
+                          },
+                          "remove": {
+                            "_title": "Retirer"
+                          }
+                        }
+                      }
+                    },
+                    "sharedTitle": {
+                      "_text": "Partagé avec vous"
+                    },
+                    "shared": {
+                      "_empty": "Rien de cette app n’est encore partagé avec vous.",
+                      "row": {
+                        "children": {
+                          "mount": {
+                            "_title": "Monter"
+                          }
                         }
                       }
                     }
@@ -4179,6 +4575,9 @@
                         },
                         "prefs": {
                           "_title": "Apariencia e idioma"
+                        },
+                        "mounts": {
+                          "_title": "Capas y montajes"
                         },
                         "share": {
                           "_title": "Compartir"
@@ -4786,6 +5185,20 @@
                         }
                       }
                     },
+                    "motion": {
+                      "_label": "Movimiento",
+                      "options": {
+                        "system": {
+                          "_label": "Como el sistema"
+                        },
+                        "reduced": {
+                          "_label": "Reducido"
+                        },
+                        "full": {
+                          "_label": "Completo"
+                        }
+                      }
+                    },
                     "language": {
                       "_label": "Idioma",
                       "options": {
@@ -4800,6 +5213,57 @@
                         },
                         "es": {
                           "_label": "Español"
+                        }
+                      }
+                    },
+                    "persona": {
+                      "_label": "Este dispositivo usa"
+                    },
+                    "inUse": {
+                      "_text": "Este dispositivo usa una persona: lo que define prevalece sobre estos ajustes."
+                    }
+                  }
+                },
+                "mounts": {
+                  "children": {
+                    "head": {
+                      "children": {
+                        "title": {
+                          "_text": "Capas y montajes"
+                        },
+                        "close": {
+                          "_title": "Cerrar"
+                        }
+                      }
+                    },
+                    "note": {
+                      "_text": "Su estado de esta app se coloca sobre estas capas, la más baja primero. Una rama que alguien comparte con usted va encima en cuanto la monta."
+                    },
+                    "layers": {
+                      "row": {
+                        "children": {
+                          "up": {
+                            "_title": "Subir"
+                          },
+                          "down": {
+                            "_title": "Bajar"
+                          },
+                          "remove": {
+                            "_title": "Quitar"
+                          }
+                        }
+                      }
+                    },
+                    "sharedTitle": {
+                      "_text": "Compartido con usted"
+                    },
+                    "shared": {
+                      "_empty": "Todavía no se ha compartido nada de esta app con usted.",
+                      "row": {
+                        "children": {
+                          "mount": {
+                            "_title": "Montar"
+                          }
                         }
                       }
                     }
@@ -4933,6 +5397,13 @@
           "d": "M12 4a8 8 0 0 0 0 16z",
           "fill": true
         }
+      ]
+    },
+    "mounts": {
+      "outline": [
+        "M12 3l9 5-9 5-9-5z",
+        "M3 12.5l9 5 9-5",
+        "M3 17l9 5 9-5"
       ]
     }
   }

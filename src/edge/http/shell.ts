@@ -712,19 +712,67 @@ function libraryAtFirst() {
     return kept === null ? !NARROW.matches : kept === '1';
 }
 
-/** The Share, choices and feedback sheets open under their buttons, one at a time */
+/** The Share, choices, mounts and feedback sheets open under their buttons, one at a time */
 let sheet = null;
 function showSheet(name, open) {
     const before = openStart();
     sheet = open ? name : sheet === name ? null : sheet;
-    ed({ shareHidden: name === 'share' ? !open : true, prefsHidden: name === 'prefs' ? !open : true, feedbackHidden: name === 'feedback' ? !open : true });
+    ed({ shareHidden: name === 'share' ? !open : true, prefsHidden: name === 'prefs' ? !open : true, mountsHidden: name === 'mounts' ? !open : true, feedbackHidden: name === 'feedback' ? !open : true });
     openEnd(before);
+}
+
+/**
+ * The Mounts sheet (docs/design/instance-layers-and-history.md, "Mounts"): what the person's own state of the app is
+ * laid over, lowest first, and the shares of it they may mount. The person's state and the mounts move up and down
+ * among themselves; the layers under them stay where they are
+ */
+let movable = [];
+const LAYER_TITLES = { definition: 'mounts.definition', defaults: 'mounts.defaults', settings: 'mounts.settings', own: 'mounts.own' };
+const LAYER_NOTES = { definition: 'mounts.definitionNote', defaults: 'mounts.defaultsNote', settings: 'mounts.settingsNote', own: 'mounts.ownNote' };
+function showMounts(body) {
+    const layers = Array.isArray(body.layers) ? body.layers : [];
+    movable = layers.filter((layer) => layer.kind === 'own' || layer.kind === 'mount').map((layer) => layer.id);
+    list('mounts', layers.map((layer) => {
+        const at = movable.indexOf(layer.id);
+        const mount = layer.kind === 'mount';
+        const right = layer.ended ? T['mounts.ended'] : layer.write ? T['mounts.write'] : T['mounts.read'];
+        return {
+            id: layer.id,
+            title: mount ? fill(T['mounts.from'], { name: layer.ownerName || T['mounts.someone'] }) : T[LAYER_TITLES[layer.kind]],
+            note: mount ? layer.path + ' · ' + right : LAYER_NOTES[layer.kind] ? T[LAYER_NOTES[layer.kind]] : '',
+            noUp: at <= 0,
+            noDown: at < 0 || at === movable.length - 1,
+            noRemove: !mount
+        };
+    }));
+    list('mountable', (Array.isArray(body.mountable) ? body.mountable : []).map((share) => ({
+        id: share.grant,
+        title: fill(T['mounts.from'], { name: share.ownerName || T['mounts.someone'] }),
+        note: share.path + ' · ' + (share.write ? T['mounts.write'] : T['mounts.read'])
+    })));
+}
+async function loadMounts() {
+    try {
+        const response = await fetch(base + '/mounts');
+        if (!response.ok) throw new Error('refused');
+        showMounts(await response.json());
+    } catch { ed({ mountsStatus: T['mounts.loadFailed'] }); }
+}
+async function mountChange(path, body, said) {
+    try {
+        const response = await fetch(base + '/mounts' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok) { ed({ mountsStatus: answer.message || T['chat.requestRefused'] }); return; }
+        showMounts(answer);
+        ed({ mountsStatus: said });
+    } catch { ed({ mountsStatus: T['chat.requestRefused'] }); }
 }
 /** Opens or closes a sheet or a panel the address names, as its button would */
 function openNamed(name, open) {
     switch (name) {
         case 'share': showSheet('share', open); if (open) { shareSays(''); void loadLinks(); } return;
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', open); return;
+        case 'mounts': ed({ mountsStatus: '' }); showSheet('mounts', open); if (open) void loadMounts(); return;
         case 'feedback': ed({ feedbackStatus: '' }); showSheet('feedback', open); return;
         case 'screens': showScreensPanel(open); return;
         case 'connections': showConnectionsPanel(open); return;
@@ -740,12 +788,12 @@ function openNamed(name, open) {
  *   chosen pushes an entry, the board following the view replaces it (screens.js);
  * - the board's view in the editor: #x,y,zoom while it is the person's own and not the board's fit, replaced as it rests;
  * - what is open in the editor: ?open= with the panel beside the rail (screens, connections, shared) and the sheet
- *   (share, prefs, feedback). Opening one pushes an entry; closing it right after goes back to the entry before it.
+ *   (share, prefs, mounts, feedback). Opening one pushes an entry; closing it right after goes back to the entry before it.
  * The library, the inspector and the views are not in it: the library is a layout kept in this browser, the
  * inspector follows the selection, and a view is kept per app.
  */
 const SCREEN_NAME = /^[a-z][a-z0-9-]*$/;
-const OPEN_NAMES = ['screens', 'connections', 'shared', 'share', 'prefs', 'feedback'];
+const OPEN_NAMES = ['screens', 'connections', 'shared', 'share', 'prefs', 'mounts', 'feedback'];
 /** The address read: { editing, screen, view, open } */
 function addressNow() {
     const parts = location.pathname.split('/');
@@ -866,13 +914,22 @@ async function choose(change) {
         ed({ prefsStatus: '' });
     } catch {
         ed({ prefsStatus: T['prefs.failed'] });
-        if (panel) panel.view({ mode: document.documentElement.dataset.mode || 'system', locale: document.documentElement.lang || 'en' });
+        if (panel) panel.view({ mode: document.documentElement.dataset.mode || 'system', motion: document.documentElement.dataset.motion || 'system', locale: document.documentElement.lang || 'en' });
+        if (change.persona !== undefined) ed({ persona: personaNow });
     }
 }
 
-// The person's settings changed (here, on another page or another device): the editor and the app show the new look
+// The person's settings changed (here, on another page or another device): the editor and the app show the new look,
+// and the Appearance sheet the persona this device uses among the person's personas ('-' for the base settings)
+let personaNow = '-';
 window.addEventListener('magnetic:settings', (event) => {
-    const changed = event.detail.changed;
+    const detail = event.detail;
+    if (Array.isArray(detail.personas)) {
+        const names = detail.personas.filter((name) => typeof name === 'string');
+        personaNow = typeof detail.persona === 'string' && detail.persona !== '' ? detail.persona : '-';
+        ed({ personas: Object.fromEntries([['-', { _label: T['prefs.basePersona'] }], ...names.map((name) => [name, { _label: name }])]), persona: personaNow, noPersonas: names.length === 0, noPersonaNote: personaNow === '-' });
+    }
+    const changed = detail.changed;
     if (Object.keys(changed).length === 0) return;
     if (panel) panel.view(changed);
     host.view(changed);
@@ -921,6 +978,20 @@ heardListeners.push((name, payload) => {
         })(); return;
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', editorState.prefsHidden !== false); return;
         case 'prefsClose': showSheet('prefs', false); return;
+        case 'mounts': { const open = editorState.mountsHidden !== false; ed({ mountsStatus: '' }); showSheet('mounts', open); if (open) void loadMounts(); return; }
+        case 'mountsClose': showSheet('mounts', false); return;
+        case 'mountAdd': void mountChange('', { grant: String(value) }, T['mounts.added']); return;
+        case 'mountRemove': void mountChange('/' + encodeURIComponent(String(value)) + '/remove', {}, T['mounts.removed']); return;
+        case 'mountUp': case 'mountDown': {
+            const at = movable.indexOf(String(value));
+            const to = name === 'mountUp' ? at - 1 : at + 1;
+            if (at < 0 || to < 0 || to >= movable.length) return;
+            const keys = movable.slice();
+            keys[at] = movable[to];
+            keys[to] = movable[at];
+            void mountChange('/order', { keys }, T['mounts.moved']);
+            return;
+        }
         case 'feedback': ed({ feedbackStatus: '' }); showSheet('feedback', editorState.feedbackHidden !== false); return;
         case 'feedbackClose': showSheet('feedback', false); return;
         case 'feedbackKind': if (typeof value === 'string') { feedbackKind = value; ed({ feedbackKind: value }); } return;
@@ -928,6 +999,9 @@ heardListeners.push((name, payload) => {
         case 'feedbackText': feedbackText = String(value || ''); ed({ feedbackText }); return;
         case 'feedbackSend': void sendFeedback(); return;
         case 'mode': if (typeof value === 'string' && value !== document.documentElement.dataset.mode) void choose({ mode: value }); return;
+        case 'motion': if (typeof value === 'string' && value !== (document.documentElement.dataset.motion || 'system')) void choose({ motion: value }); return;
+        // The persona this device uses: '-' is the base settings. The page's own write of the menu is heard too, and changes nothing
+        case 'persona': if (typeof value === 'string' && value !== personaNow) void choose({ persona: value === '-' ? '' : value }); return;
         case 'language': if (typeof value === 'string' && value !== document.documentElement.lang) void choose({ language: value }); return;
         case 'chat.send': void sendRequest(value); return;
         case 'chatToggle': showChat(!chatOpen); return;

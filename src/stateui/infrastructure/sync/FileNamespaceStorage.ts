@@ -175,6 +175,8 @@ export class InstanceNamespaceStorage implements NamespaceStorage {
         };
         if (laid.route !== undefined) state['route'] = laid.route as unknown as SyncValue;
         if (Object.keys(laid.active).length > 0) state['theme'] = { active: laid.active };
+        // the person's mounts, in their order (MountLayer); what each mount hears is given again when the instance starts
+        if (!this.values && isJsonObject(diff['mounts'])) state['mounts'] = diff['mounts'] as SyncValue;
         return whole === undefined ? { state, revision: this.now(), log: [], applied: [] } : { state, revision: Math.max(this.now(), whole.value.revision + 1), log: [], applied: [...whole.value.applied], ...(whole.value.history !== undefined && { history: [...whole.value.history] }) };
     }
 

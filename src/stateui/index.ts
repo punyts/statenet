@@ -176,6 +176,7 @@ export * from './infrastructure/sync/DatasetNamespaces.js';
 export * from './infrastructure/sync/DatasetSession.js';
 export * from './infrastructure/sync/DatasetSessions.js';
 export * from './infrastructure/sync/ExternalReads.js';
+export * from './infrastructure/sync/MountLayer.js';
 export * from './infrastructure/sync/FileNamespaceStorage.js';
 export * from './infrastructure/sync/InstanceStart.js';
 export * from './infrastructure/sync/PeerShares.js';

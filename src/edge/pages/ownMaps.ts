@@ -172,6 +172,12 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'teamDefaults.hidden',
             'defaultsNotePart.hidden'
         ],
+        '$.data.appearance.noPersonas': [
+            'persona.hidden'
+        ],
+        '$.data.appearance.noPersonaNote': [
+            'inUsePart.hidden'
+        ],
         '$.data.app.noNotice': [
             'noticePart.hidden'
         ],
@@ -186,6 +192,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.prefsHidden': [
             'prefsPane.hidden'
+        ],
+        '$.data.panes.mountsHidden': [
+            'mountsPane.hidden'
         ],
         '$.data.panes.hintHidden': [
             'hintPane.hidden'

@@ -48,6 +48,12 @@ function secretOf(document: UiDocument): string[] {
 /** Where a member's instance holds the org's team defaults of the app (`DefaultsLayer`): read only, never stored */
 export const DEFAULTS_PATH = '$.defaults';
 
+/** Where an instance keeps the branches others shared that the person mounted, in order (`MountLayer`): written only by the server */
+export const MOUNTS_PATH = '$.mounts';
+
+/** Where an instance holds what each mount hears (`MountLayer`): never stored */
+export const MOUNTED_PATH = '$.mounted';
+
 /** The paths a definition marks `@local` or `@secret`: values only a person holds, which an org's defaults never set */
 function localOf(document: UiDocument): string[] {
     const local = (document as { local?: unknown }).local;
@@ -244,11 +250,12 @@ export class AppAuthorities {
                 // A person's instance keeps its newest changes to undo (docs/design/state-definitions-and-instances.md)
                 history: INSTANCE_HISTORY,
                 logLength: INSTANCE_HISTORY,
-                ...(noHistoryOf(document).length > 0 && { noHistory: noHistoryOf(document) }),
+                // the mounts are the mount routes' to change, never undone with the app's own changes
+                noHistory: [...noHistoryOf(document), MOUNTS_PATH],
                 ...(this.serverKey !== undefined && { serverKey: this.serverKey }),
                 // The app's ephemeral paths are shared like any change but never saved, and never hold up a durable save;
-                // so is the org's defaults layer, which the defaults give again when the instance starts
-                ephemeral: [...ephemeralOf(document), DEFAULTS_PATH],
+                // so are the org's defaults layer and the mounts' branches, which are given again when the instance starts
+                ephemeral: [...ephemeralOf(document), DEFAULTS_PATH, MOUNTED_PATH],
                 ...(secretOf(document).length > 0 && { secret: secretOf(document) })
             }).then((created) => {
                 created.onEmit((name, value, clientId) => this.onEmit(appId, name, value as JsonValue | undefined, clientId));

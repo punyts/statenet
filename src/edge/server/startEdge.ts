@@ -111,6 +111,7 @@ import { createOrgApp, orgRoutes } from './orgRoutes.js';
 import { orgSettingsRoutes } from './orgSettingsRoutes.js';
 import { StateGrants } from '../grants/StateGrants.js';
 import { grantRoutes } from './grantRoutes.js';
+import { mountRoutes } from './mountRoutes.js';
 import type { WorkspacesOptions } from '../workspaces/Workspaces.js';
 
 /** The bounds on each app's logic when no others are given: other people's logic runs on this server */
@@ -808,7 +809,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     ...(isOrg && { teamDefaults: true }),
                     // Who may write the workspace's datasets: each binding connects as its person (docs/design/statenet-requests.md, R3b)
                     ...(stateGrants !== undefined && {
-                        datasetAccess: { context: () => stateGrants.accessContext(), accessFor: (person: string, dataset: string) => stateGrants.boundAccess(person, workspaceId, dataset) }
+                        datasetAccess: { context: () => stateGrants.accessContext(), accessFor: (person: string, dataset: string) => stateGrants.boundAccess(person, workspaceId, dataset) },
+                        // the grants of the branches people mounted, checked again while they are mounted (docs/design/instance-layers-and-history.md)
+                        mountAccess: { rights: (need) => stateGrants.mountRights(need) }
                     })
                 });
                 made = services;
@@ -1123,6 +1126,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const handleOrgRoute = orgRoutes(orgContext);
     const handleScim = scimRoutes({ access, workspaces, closeOrgViews, orgs, scim, directory: scimDirectory, origin: () => publicOrigin ?? origin });
     const handleGrants = grantRoutes({ stores, grants: stateGrants, keys, owners, revoked: (revoked) => sharedData?.revoked(revoked), orgs, signedIn, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), readForm, sendJson, sendPage, redirect: (response, location) => redirect(response, location), lookOf });
+    const handleMounts = mountRoutes({ grants: stateGrants, directory: stores.directory, owners, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), sendJson });
     const handleOrgSettings = orgSettingsRoutes({ ...orgContext, lookOf, readForm, sendPage, redirect: (response, location) => redirect(response, location), models: () => turns.models });
     const handleConnections = connectionRoutes({
         connections,
@@ -2155,7 +2159,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             redirect(response, `/apps/${encodeURIComponent(decodeURIComponent(own[1] as string))}?screen=${own[2].slice('/screens/'.length)}`);
             return true;
         }
-        const edit = /^\/edit\/([^/]+)(?:\/screens\/[a-z][a-z0-9-]*|(\/events|\/turns|\/stop|\/share|\/share\/org|\/share\/[^/]+\/revoke|\/node|\/scope|\/nodes|\/components|\/state|\/trace|\/screens|\/connections|\/shared-data|\/feedback|\/budget|\/views\/[a-z]+))?$/.exec(path);
+        const edit = /^\/edit\/([^/]+)(?:\/screens\/[a-z][a-z0-9-]*|(\/events|\/turns|\/stop|\/share|\/share\/org|\/share\/[^/]+\/revoke|\/node|\/scope|\/nodes|\/components|\/state|\/trace|\/screens|\/connections|\/shared-data|\/feedback|\/budget|\/views\/[a-z]+|\/mounts|\/mounts\/order|\/mounts\/m[0-9a-f]{8}\/remove))?$/.exec(path);
         if (edit !== null) {
             await editRoute(request, response, method, decodeURIComponent(edit[1] as string), edit[2]);
             return true;
@@ -2270,6 +2274,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
         const { services, app, workspaceId } = place;
         const userId = who.user.id;
+        // The Mounts sheet: the person's own instance of the app and the branches others shared that they mount over it
+        if (what !== undefined && (await handleMounts(request, response, method, what, { services, app, userId, ...(place.orgId !== undefined && { orgId: place.orgId }) }))) return;
         if (what === undefined && method === 'GET') {
             // An org's app opens over the org's team defaults when asked (`?defaults=1`)
             const defaults = place.orgId !== undefined && defaultsRun(request);

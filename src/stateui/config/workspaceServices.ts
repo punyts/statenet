@@ -39,6 +39,8 @@ import { instanceOfAddress, isPeersAddress, OWNER_IDS, peersStateAddress } from 
 import { PeerMeetings, SyncPeerMeeting } from '../infrastructure/sync/PeerMeeting.js';
 import type { OwnerNames } from '../domain/StateAddress.js';
 import { DefaultsLayer } from '../infrastructure/sync/DefaultsLayer.js';
+import { MountLayer } from '../infrastructure/sync/MountLayer.js';
+import type { MountAccess } from '../infrastructure/sync/MountLayer.js';
 import { ExternalReads } from '../infrastructure/sync/ExternalReads.js';
 import type { SharedData } from '../infrastructure/sync/ExternalReads.js';
 import { AppAuthorities } from '../infrastructure/sync/AppAuthorities.js';
@@ -178,6 +180,11 @@ export interface WorkspaceServicesOptions {
      * are not checked
      */
     readonly datasetAccess?: DatasetAccess;
+    /**
+     * Checks the grants of the branches people mounted (docs/design/instance-layers-and-history.md, "Mounts"); absent,
+     * no instance lays a mount
+     */
+    readonly mountAccess?: MountAccess;
     /**
      * The locale of the owner (docs/design/magnetic-boards.md, Locale in layers): its languages and the texts several of
      * its apps show, laid under each app's own translations when an instance starts (`applyOwnerLocale`). Absent, an
@@ -410,7 +417,22 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     authorities.onClose(() => external.detachAll());
     const defaults = options.teamDefaults === true ? new DefaultsLayer(relay, (key, authority, writes) => authorities.receiveInstance(key, authority, writes), { owners, report: (message, fields) => options.report.info(message, fields) }) : undefined;
     if (defaults !== undefined) authorities.onClose(() => defaults.detachAll());
-    const instanceStates = new AuthorityInstanceStates(parts, instances, authorities, ownerId, (message, fields) => options.report.info(message, fields), datasets, instancesOf, external, options.placement, owners, options.ownerLocale, defaults);
+    const mounts =
+        options.mountAccess === undefined
+            ? undefined
+            : new MountLayer(
+                  relay,
+                  (key, authority, writes) => authorities.receiveInstance(key, authority, writes),
+                  options.mountAccess,
+                  async (person, appId, writes) => {
+                      const app = await parts.findById('apps', appId);
+                      if (app === undefined || states === undefined) throw new Error('The app is not there any more');
+                      await states.receive(app, person, writes);
+                  },
+                  { owners, report: (message, fields) => options.report.info(message, fields) }
+              );
+    if (mounts !== undefined) authorities.onClose(() => mounts.detachAll());
+    const instanceStates = new AuthorityInstanceStates(parts, instances, authorities, ownerId, (message, fields) => options.report.info(message, fields), datasets, instancesOf, external, options.placement, owners, options.ownerLocale, defaults, mounts);
     states = instanceStates;
     instanceHost = (address) => instanceStates.hosted(address);
     instanceRelease = (address) => instanceStates.release(address);

@@ -1,6 +1,23 @@
 # Changelog
 
 ## Unreleased
+- **Mounts** (docs/design/instance-layers-and-history.md, "Mounts"). A person mounts a branch of another person's
+  instance of the same app that was shared with them by a grant. `$.mounts` in their instance lists the mounts in
+  order (`m<8 hex>` keys, `own` for the instance), written only by the server and kept out of history;
+  `MountLayer` follows each mount through the relay into `$.mounted.<key>` (ephemeral), checks its grant on attach
+  and every 10 seconds (`MountAccess`, from `StateGrants.mountRights`), and passes a committed write under a write
+  mount to the sharer's instance. `StateGrants.branchesSharedWith` lists the shares of an app a person may mount.
+  The host lays the mounts over the instance (`composed`), sends them in `load`, loads again when `$.mounts`
+  changes, and routes the app's writes by `mountOf`: a write under a read-only mount is put back. Routes:
+  `GET /edit/<id>/mounts`, `POST /edit/<id>/mounts` `{ grant }`, `POST /edit/<id>/mounts/order` `{ keys }`,
+  `POST /edit/<id>/mounts/<key>/remove` (`mountRoutes.ts`). The editor's Mounts sheet (the layers button) lists the
+  layers lowest first with Up, Down and Remove, and the shares with Mount, in en, de, fr and es. Tests:
+  `MountLayer.test.ts`; stateui-pg `mounts.test.ts`; e2e `mounts.spec.ts`.
+- **Motion and persona menus on the editor's Appearance sheet** (docs/design/person-settings.md). The page script
+  writes `motion` and `persona` through `window.magneticSettings`, fills the persona menu from `magnetic:settings`
+  (`persona`, `personas`) and shows the note while a persona is in use; `EditorApp`'s `appearance` record gains
+  `persona`, `personas`, `noPersonas` and `noPersonaNote`. Test: e2e `personas.spec.ts` ("The editor's Appearance
+  sheet").
 - **Personas are edited by value** (docs/design/person-settings.md). `POST /settings/person` takes `edit`:
   `{ was, name, mode, motion, language }`, `was` '' for a new persona and `name` '' to delete one, a setting '' or
   null left to the base. The route checks the names (`personaEditOf`), that the persona edited exists and that a new

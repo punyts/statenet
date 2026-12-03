@@ -209,7 +209,10 @@ Their storage is behind interfaces declared here (`NodeDirectory`, `AuthorityKey
 and the part index, the people's instances and their views, the preview hub, datasets and their sessions, the stream
 edge and library releases over a `ServicesStorage`. It takes the component library, the icon catalog and the
 component functions from its caller, so statenet depends on stateui-app (the logic engine) but not on
-stateui-components. `workspaceNode` is the server's owner node as one workspace's services see it. The use cases and the tools
+stateui-components. A person's instance is laid over their org's team defaults (`DefaultsLayer`, at `$.defaults`) and under
+the branches others shared that they mounted (`MountLayer`: `$.mounts` in order, each followed through the relay into
+`$.mounted.<key>` while its grant holds, a write under a write mount passed to the sharer; docs/design/
+instance-layers-and-history.md). `workspaceNode` is the server's owner node as one workspace's services see it. The use cases and the tools
 that need no browser (`createWorkspaceTools`, `createAgentTools`, `createBrowserTools` over a preview), the guide, the
 server instructions, the seeds, `installStarters`, `copyAppParts` and the HTTP server (`startHttpServer`) are here too;
 stateui-mcp builds its MCP server and live views on top of them.
