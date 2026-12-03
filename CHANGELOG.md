@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- **A reconnected view says ready again, so `ui_screenshot` on the agent's page renders.** Fix: after a definition
+  write or an instance move restarted the authority, the headless page's socket reconnected and the hub attached it
+  again as not ready; the page then reported only `rendered`, never `ready`, unless it loaded the app again, so
+  `ui_screenshot` without `screen` answered `not-rendered` until a `goto`. `renderedReport.ts`: a view whose runtime is
+  mounted reports `ready` with the revision it shows (the attach after a reconnect, a document written in place);
+  `host.ts` uses it. Test: `renderedReport.test.ts`.
+- **A part another server holds is waited for, not answered busy at once.** Fix: `partNodeOf` gave up on the first
+  refused claim (the other server handing the namespace over, or a device holding its write token), so a call right
+  after a write or a screenshot on the other server answered "The part is busy on another server; try again". The
+  claim is now tried again with a growing wait (50 ms to 1 s) for up to `PART_CLAIM_WAIT_MS` (5 s) before it answers
+  busy. Test: `partNode.test.ts`.
 - **Your apps' tiles show the app's initials beside its name.** `seed/1/component/magnetic-home.json`: each tile of
   the apps grid is an initials avatar (square), the name (up to two lines) with its note under it, and the Shared badge
   at the row's end; the card no longer carries `_title` and `_subtitle`, and the badge's translations moved with it.

@@ -100,6 +100,7 @@ import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
 import { streamsSource } from './streamRead.js';
 import { BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
+import { renderedReport } from './renderedReport.js';
 import type { ServerMessage, ViewChannel } from './viewChannel.js';
 import type { ViewRun } from './fileExport.js';
 import type { LocalChange, LocalStore, StoreBridge, SyncClient, SyncRequest, SyncState, SyncStatusReport } from '@punyts/state-sync';
@@ -976,7 +977,8 @@ export class LiveView {
     private markRendered(revision: number): void {
         this.revision = revision;
         this.body.dataset['revision'] = String(revision);
-        this.report({ type: 'rendered', revision, load: this.load });
+        // a view the server attached again after a reconnect counts as rendered only once it says ready
+        this.report({ ...renderedReport(this.ready, revision, this.load) });
     }
 
     private onCommand(command: Extract<ServerMessage, { type: 'command' }>): void {
