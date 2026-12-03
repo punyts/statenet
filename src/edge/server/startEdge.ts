@@ -1316,12 +1316,15 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         sendJson,
         redirect: (response, location) => redirect(response, location),
         report: (message, fields) => options.report.info(message, fields),
-        workspace: async (userId) => {
-            const refused = await personalRefusal(userId);
-            if (refused !== undefined) return { refused };
-            const release = workspaces.retain(userId);
+        places: async (userId) => {
+            const own = (await personalRefusal(userId)) === undefined ? [{ id: userId, kind: 'own' as const, name: 'Your own workspace' }] : [];
+            const built = (await orgs.of(userId)).filter((org) => atLeast(org.role, 'builder')).map((org) => ({ id: org.workspaceId, kind: 'org' as const, name: org.name, slug: org.slug, role: org.role }));
+            return [...own, ...built];
+        },
+        workspace: async (_userId, workspaceId) => {
+            const release = workspaces.retain(workspaceId);
             try {
-                const services = await workspaces.get(userId);
+                const services = await workspaces.get(workspaceId);
                 return {
                     tools: toolsOf(services).filter((tool) => !withheldTools(agentBrowser).has(tool.name)),
                     instructions: buildServerInstructions(services.categoryIndex, (services.presets ?? []).map((preset) => preset.name)),

@@ -1,6 +1,7 @@
 import type { AgentTokenStore } from '../stores/index.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { HttpError } from '../../stateui/index.js';
+import { fail, succeed } from '../../stateui/index.js';
 import type { ToolOutcome, UiToolDefinition } from '../../stateui/index.js';
 import { isAgentAsk, sessionKeyOf } from '../stores/accounts.js';
 import { languageOf } from '../person/settings.js';
@@ -20,6 +21,30 @@ export interface SignInButton {
     readonly notice?: string;
 }
 
+/** A workspace an agent may work in for a person: their own, or an org's they build in */
+export interface AgentPlace {
+    /** The workspace id */
+    readonly id: string;
+    readonly kind: 'own' | 'org';
+    /** The org's name, or "Your own workspace" */
+    readonly name: string;
+    /** The org's slug; absent for the person's own */
+    readonly slug?: string;
+    /** The person's role in the org; absent for their own */
+    readonly role?: string;
+}
+
+/** The tool that lists the workspaces an agent may work in and chooses one; the agent sends the chosen id with each call */
+export const WORKSPACE_TOOL = 'ui_workspace';
+
+const WORKSPACE_TOOL_DEFINITION = {
+    name: WORKSPACE_TOOL,
+    description:
+        'Lists the workspaces you may work in for the person: their own (when their orgs allow it) and each org where they are a builder or above. Without workspace it answers { current, workspaces }. With workspace (an id, an org slug, or "own") it chooses that workspace for every later call and answers { workspace, workspaces }. Every other tool works in the current workspace.',
+    inputSchema: { type: 'object', properties: { workspace: { type: 'string', description: 'The workspace to work in: its id, the org slug, or "own" for the person\'s own' } }, additionalProperties: false },
+    annotations: { readOnlyHint: false, idempotentHint: true }
+} as const;
+
 /** The tools an agent works with in a person's workspace, and the instructions that go with them */
 export interface AgentWorkspace {
     readonly tools: readonly UiToolDefinition[];
@@ -37,8 +62,10 @@ export interface AgentRouteContext {
     readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
     readonly redirect: (response: ServerResponse, location: string) => void;
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
-    /** Opens the person's own workspace for an agent, or says why it may not work there */
-    readonly workspace: (userId: string) => Promise<AgentWorkspace | { readonly refused: string }>;
+    /** The workspaces an agent may work in for the person, their own first when they may keep apps there */
+    readonly places: (userId: string) => Promise<readonly AgentPlace[]>;
+    /** Opens a workspace of the person's places for an agent */
+    readonly workspace: (userId: string, workspaceId: string) => Promise<AgentWorkspace>;
 }
 
 /** A bearer token in `Authorization`: an agent's access token */
@@ -49,7 +76,8 @@ export function bearerOf(request: IncomingMessage): string | undefined {
 
 /**
  * An agent signed in as a person (docs/design/statenet-network.md, S10b): a standalone stateui-mcp asks in the
- * person's browser and then runs the StateUI tools here, in the person's own workspace, as them.
+ * person's browser and then runs the StateUI tools here, as them, in one of their workspaces: their own, or an org's
+ * where they are a builder or above (`ui_workspace` lists them and chooses one; the agent sends the chosen id).
  *
  * - `GET /agent/authorize`: the authorization code flow's ask (`response_type=code`, `code_challenge` with
  *   `code_challenge_method=S256`, a loopback `redirect_uri`, `state`). Signed in, the person sees what the agent asks
@@ -58,7 +86,7 @@ export function bearerOf(request: IncomingMessage): string | undefined {
  *   navigation, not a post: the page's policy lets its script reach only this server. The id is secret, made for
  *   this page and this session, so no other page can allow it.
  * - `POST /agent/token`: trades a code (with `code_verifier`) or a refresh token for an access token and a refresh token.
- * - `GET /agent/tools` and `POST /agent/call` (`{ name, arguments }`), with `Authorization: Bearer <access token>`.
+ * - `GET /agent/tools?workspace=<id>` and `POST /agent/call` (`{ name, arguments, workspace? }`), with `Authorization: Bearer <access token>`.
  *
  * Answers true when it handled the request
  */
@@ -119,12 +147,42 @@ export function agentRoutes(context: AgentRouteContext) {
     }
 
     /** Runs one tool in the person's workspace, as their own agent's tools run there, with the agent as the actor of its writes */
+    /**
+     * The place an agent works in: the one it names, checked against the person's places at every call (a role taken
+     * away ends it), else their own, else their only org. Or why there is none
+     */
+    async function placeOf(userId: string, asked: string | undefined): Promise<{ readonly place: AgentPlace; readonly places: readonly AgentPlace[] } | { readonly refused: string; readonly places: readonly AgentPlace[] }> {
+        const places = await context.places(userId);
+        if (asked !== undefined) {
+            const place = places.find((entry) => entry.id === asked);
+            return place === undefined ? { refused: 'The person no longer builds in that workspace: choose another with ui_workspace', places } : { place, places };
+        }
+        const own = places.find((entry) => entry.kind === 'own');
+        if (own !== undefined) return { place: own, places };
+        if (places.length === 1) return { place: places[0] as AgentPlace, places };
+        return { refused: places.length === 0 ? 'The person has no workspace to build in: their orgs keep apps in the org, and they are a builder in none' : 'Choose the workspace to work in with ui_workspace', places };
+    }
+
+    /** `ui_workspace`: lists the person's places, or chooses one by id, slug or "own" */
+    function chooseWorkspace(args: Record<string, unknown>, found: Awaited<ReturnType<typeof placeOf>>): ToolOutcome {
+        const { places } = found;
+        const wanted = args['workspace'];
+        if (wanted === undefined) return succeed({ current: 'place' in found ? found.place : null, workspaces: places });
+        if (typeof wanted !== 'string') return fail('invalid-argument', 'workspace is an id, an org slug or "own"', { argument: 'workspace' });
+        const place = places.find((entry) => (wanted === 'own' ? entry.kind === 'own' : entry.id === wanted || entry.slug === wanted));
+        if (place === undefined) return fail('not-found', `No workspace "${wanted}" the person builds in; workspaces lists them`, { workspaces: places });
+        return succeed({ workspace: place, workspaces: places });
+    }
+
     async function call({ userId, agentId }: { readonly userId: string; readonly agentId: string }, body: unknown): Promise<{ status: number; outcome: ToolOutcome }> {
         const name = typeof body === 'object' && body !== null ? (body as { name?: unknown }).name : undefined;
         const args = typeof body === 'object' && body !== null ? ((body as { arguments?: unknown }).arguments ?? {}) : undefined;
-        if (typeof name !== 'string' || typeof args !== 'object' || args === null || Array.isArray(args)) return { status: 400, outcome: { isError: true, body: { error: 'bad-request', message: 'Send { name, arguments }' } } };
-        const workspace = await context.workspace(userId);
-        if ('refused' in workspace) return { status: 403, outcome: { isError: true, body: { error: 'forbidden', message: workspace.refused } } };
+        const asked = typeof body === 'object' && body !== null ? (body as { workspace?: unknown }).workspace : undefined;
+        if (typeof name !== 'string' || typeof args !== 'object' || args === null || Array.isArray(args) || (asked !== undefined && typeof asked !== 'string')) return { status: 400, outcome: { isError: true, body: { error: 'bad-request', message: 'Send { name, arguments, workspace? }' } } };
+        const found = await placeOf(userId, asked);
+        if (name === WORKSPACE_TOOL) return { status: 200, outcome: chooseWorkspace(args as Record<string, unknown>, found) };
+        if ('refused' in found) return { status: 403, outcome: { isError: true, body: { error: 'forbidden', message: found.refused, workspaces: found.places } } };
+        const workspace = await context.workspace(userId, found.place.id);
         try {
             const tool = workspace.tools.find((entry) => entry.name === name);
             if (tool === undefined) return { status: 200, outcome: { isError: true, body: { error: 'unknown-tool', message: `Unknown tool: ${name}` } } };
@@ -135,7 +193,7 @@ export function agentRoutes(context: AgentRouteContext) {
                 outcome = { isError: true, body: { error: 'internal-error', message: error instanceof Error ? error.message : String(error) } };
             }
             // the person's agent, by tool and outcome: never the arguments or the answer
-            context.report('Agent tool call', { userId, tool: name, ok: !outcome.isError });
+            context.report('Agent tool call', { userId, tool: name, workspace: found.place.kind, ok: !outcome.isError });
             return { status: 200, outcome };
         } finally {
             workspace.release();
@@ -161,13 +219,17 @@ export function agentRoutes(context: AgentRouteContext) {
         if (method === 'GET' && path === '/agent/tools') {
             const userId = (await agentOf(request, response))?.userId;
             if (userId === undefined) return true;
-            const workspace = await context.workspace(userId);
-            if ('refused' in workspace) {
-                context.sendJson(response, 403, { error: 'forbidden', message: workspace.refused });
+            // the tools are the same in every workspace: read from the one asked for, the default, or any of the person's
+            const found = await placeOf(userId, url.searchParams.get('workspace') ?? undefined);
+            const place = 'place' in found ? found.place : found.places[0];
+            if (place === undefined) {
+                context.sendJson(response, 403, { error: 'forbidden', message: 'refused' in found ? found.refused : '' });
                 return true;
             }
+            const workspace = await context.workspace(userId, place.id);
             try {
-                context.sendJson(response, 200, { instructions: workspace.instructions, tools: workspace.tools.map((tool) => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema, annotations: tool.annotations })) });
+                const tools = [WORKSPACE_TOOL_DEFINITION, ...workspace.tools.map((tool) => ({ name: tool.name, description: tool.description, inputSchema: tool.inputSchema, annotations: tool.annotations }))];
+                context.sendJson(response, 200, { instructions: `${workspace.instructions}\n\nWorkspaces: the tools work in one workspace of the person's, their own or an org's they build in. ui_workspace lists them and chooses one.`, tools });
             } finally {
                 workspace.release();
             }

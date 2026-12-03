@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **A signed-in agent works in any workspace the person builds in.** `agentRoutes.ts`: `ui_workspace` lists the
+  person's places (their own unless an org of theirs keeps apps in the org, and each org where they are a builder or
+  above) and chooses one by id, slug or `own`; `/agent/tools?workspace=` and `/agent/call` `{ workspace }` run there,
+  checked at every call, else the default (own, else the only org). `startEdge.ts` gives `places` and opens any of
+  them. Breaking: `AgentRouteContext.workspace` takes the workspace id. Test: stateui-pg `agent.test.ts` ("should work
+  in the org where the person builds, list their workspaces, and refuse a member and a role taken away").
 - **Allowing an agent goes to its own allow address.** Fix: the sign-in page's button for allowing stateui-mcp
   navigated to `/agent/allow/{id}` unfilled (a `navigate` to a target read from state takes no params) and answered
   "not found"; `startEdge.ts` now fills the id into `peopleGo`. Test: stateui-pg `agent.test.ts` ("should show the
