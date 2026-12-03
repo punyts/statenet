@@ -15,6 +15,8 @@ import { heldContent, logicDataProblems, scopePartsFor } from '../inspector/edit
 import type { Shapes } from '../inspector/editInfo.js';
 import { DEFAULT_LOCALE, isLanguageCode } from '@punyts/stateui-app/core';
 import { APP_TREE, localeInfo, overlayPaths } from '../locale/localeInfo.js';
+import { resolveModel } from '@punyts/stateui-app/core';
+import { CodeRefusal, MOST_OPERATIONS, batches, codePath, componentsOf, logicOperations as logicCodeOperations, modelOperations, sameJson, themeOperations, treeOperations } from './codeDiff.js';
 import type { LocaleLibrary } from '../locale/localeInfo.js';
 
 type JsonRecord = Record<string, unknown>;
@@ -37,6 +39,8 @@ function isRecord(value: unknown): value is JsonRecord {
 export interface ViewRouteContext {
     readonly toolsOf: (services: StateUiServices) => readonly UiToolDefinition[];
     readonly readJson: (request: IncomingMessage) => Promise<unknown>;
+    /** Reads a Code pane write, which may be a whole part: a larger body than the views' other writes */
+    readonly readCode: (request: IncomingMessage) => Promise<unknown>;
     readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
     readonly connections: ConnectionStore;
     /** The ConnectionStore page's own change, from a form's fields (`do`, `w`, `id`, …) */
@@ -115,6 +119,8 @@ class Refused extends Error {
  *   `appRevision`): translations of one tree set or removed, a language removed, the translations whose text is gone
  *   removed, or the app's default language set (`changeLocale`).
  * - `GET kept?view=statenet` and `POST kept`: where the person left the view of this app (`EditorViews`).
+ * - `GET code`: the parts the Code pane lists; `GET code?kind=&name=`: one part's JSON, revision and Expanded;
+ *   `POST code`: a part written as edited, through the tool that writes it (docs/design/magnetic-code-mode.md).
  */
 export function viewRoutes(context: ViewRouteContext) {
     async function call(services: StateUiServices, name: string, args: JsonRecord): Promise<JsonRecord> {
@@ -642,6 +648,253 @@ export function viewRoutes(context: ViewRouteContext) {
         return operations;
     }
 
+    /** The kinds of part the Code pane shows: the app's screens, its app node and own logic, and the modules, themes and models it uses */
+    type CodeKind = 'screen' | 'app' | 'appLogic' | 'module' | 'theme' | 'model';
+    const CODE_KINDS: readonly CodeKind[] = ['screen', 'app', 'appLogic', 'module', 'theme', 'model'];
+    const PART_KIND: Partial<Record<CodeKind, string>> = { module: 'logic', theme: 'themes', model: 'models' };
+
+    /** The models the app's data bindings use, by a model named or a dataset's */
+    async function modelsOf(place: ViewPlace, app: AppPart): Promise<string[]> {
+        const data = usesOf(app)['data'];
+        const bindings = isRecord(data) ? Object.values(data).filter(isRecord) : [];
+        const names = new Set<string>();
+        for (const use of bindings) {
+            if (typeof use['model'] === 'string') names.add(use['model']);
+            else if (typeof use['dataset'] === 'string') {
+                const model = (await bodyOf(place, 'data', use['dataset']))['model'];
+                if (typeof model === 'string') names.add(model);
+            }
+        }
+        return [...names];
+    }
+
+    /** `GET views/code`: the parts the Code pane lists, with the app's revision */
+    async function codeParts(place: ViewPlace): Promise<JsonRecord> {
+        const app = await appNow(place);
+        const body = app.body as unknown as JsonRecord;
+        const screens = isRecord(body['screens']) ? Object.keys(body['screens']) : [];
+        const logic = usesOf(app)['logic'];
+        const modules = isRecord(logic) ? Object.keys(logic) : [];
+        return {
+            revision: app.revision,
+            parts: [
+                ...screens.map((name) => ({ kind: 'screen', name })),
+                ...(isRecord(body['app']) ? [{ kind: 'app', name: 'app' }] : []),
+                { kind: 'appLogic', name: 'logic' },
+                ...modules.map((name) => ({ kind: 'module', name })),
+                ...themesOf(app).map((name) => ({ kind: 'theme', name })),
+                ...(await modelsOf(place, app)).map((name) => ({ kind: 'model', name }))
+            ]
+        };
+    }
+
+    function codeKindOf(kind: unknown): CodeKind {
+        if (!CODE_KINDS.includes(kind as CodeKind)) throw new Refused(400, `kind is one of ${CODE_KINDS.join(', ')}.`);
+        return kind as CodeKind;
+    }
+
+    /** A screen as the Code pane shows it: its title, params and root, without its translations (the Locale view's) */
+    function screenCode(screen: unknown): JsonRecord {
+        if (!isRecord(screen)) return {};
+        const { locales: _locales, ...rest } = screen;
+        return rest;
+    }
+
+    /** The part's stored JSON and its revision: the app's for what is part of the app, the part's own otherwise */
+    async function storedCode(place: ViewPlace, kind: CodeKind, name: string): Promise<{ revision: number; body: JsonRecord }> {
+        const app = await appNow(place);
+        const body = app.body as unknown as JsonRecord;
+        if (kind === 'screen') {
+            const screens = isRecord(body['screens']) ? body['screens'] : {};
+            if (!Object.hasOwn(screens, name)) throw new Refused(404, 'No such screen.');
+            return { revision: app.revision, body: screenCode(screens[name]) };
+        }
+        if (kind === 'app') return { revision: app.revision, body: isRecord(body['app']) ? body['app'] : {} };
+        if (kind === 'appLogic') return { revision: app.revision, body: isRecord(body['logic']) ? body['logic'] : {} };
+        const found = await place.services.parts.findByName(PART_KIND[kind] as never, name);
+        if (found === undefined) throw new Refused(404, 'No such part.');
+        const { '@part': _part, '@version': _version, ...rest } = found.body as unknown as JsonRecord;
+        return { revision: found.revision, body: rest };
+    }
+
+    /** What the app runs of a part, from the assembled app: the Code pane's read-only Expanded */
+    async function expandedCode(place: ViewPlace, kind: CodeKind, name: string): Promise<JsonRecord | null> {
+        if (kind === 'model') return expandedModel(place, name);
+        const document = await documentOf(place);
+        const withComposed = (tree: unknown, shown: JsonRecord): JsonRecord => {
+            const composed = isRecord(document['composed']) ? document['composed'] : {};
+            const used = Object.fromEntries([...componentsOf(tree)].filter((component) => Object.hasOwn(composed, component)).map((component) => [component, composed[component]]));
+            return Object.keys(used).length > 0 ? { ...shown, composed: used } : shown;
+        };
+        switch (kind) {
+            case 'screen': {
+                const screen = isRecord(document['screens']) ? document['screens'][name] : undefined;
+                return isRecord(screen) ? withComposed(screen['root'], screenCode(screen)) : null;
+            }
+            case 'app':
+                return isRecord(document['app']) ? withComposed(document['app'], document['app']) : null;
+            case 'theme': {
+                const theme = isRecord(document['appThemes']) ? document['appThemes'][name] : undefined;
+                if (!isRecord(theme)) return null;
+                const { '@part': _part, '@version': _version, ...rest } = theme;
+                return rest;
+            }
+            default:
+                return isRecord(document['logic']) ? document['logic'] : {};
+        }
+    }
+
+    /** A model with every base along its `extends` chain applied, or null when the chain does not resolve */
+    async function expandedModel(place: ViewPlace, name: string): Promise<JsonRecord | null> {
+        const models: Record<string, JsonRecord> = {};
+        for (let current: string | undefined = name; current !== undefined && !Object.hasOwn(models, current) && Object.keys(models).length < 16; ) {
+            const found = await place.services.parts.findByName('models' as never, current);
+            if (found === undefined) break;
+            const body = found.body as unknown as JsonRecord;
+            models[current] = body;
+            current = typeof body['extends'] === 'string' ? body['extends'] : undefined;
+        }
+        const first = models[name];
+        if (first === undefined) return null;
+        const resolved = resolveModel(first as never, (target) => models[target] as never);
+        if (resolved.model === undefined) return null;
+        const { '@part': _part, '@version': _version, ...rest } = resolved.model as unknown as JsonRecord;
+        return rest;
+    }
+
+    /** `GET views/code?kind=&name=`: one part's stored JSON, revision and Expanded */
+    async function codePart(place: ViewPlace, kindParam: string, name: string): Promise<JsonRecord> {
+        const kind = codeKindOf(kindParam);
+        const stored = await storedCode(place, kind, name);
+        return { kind, name, revision: stored.revision, body: stored.body, expanded: await expandedCode(place, kind, name) };
+    }
+
+    /** The state path prefixes a tool's errors of this part start with */
+    function errorPrefixes(kind: CodeKind, name: string): string[] {
+        switch (kind) {
+            case 'screen':
+                return [`$.screens.${name}`];
+            case 'app':
+                return ['$.app'];
+            case 'appLogic':
+                return ['$.logic'];
+            default:
+                return ['$'];
+        }
+    }
+
+    /** Writes a screen or the app node: its tree by node operations, a screen's title through the app's configuration */
+    async function writeTree(place: ViewPlace, kind: 'screen' | 'app', name: string, stored: JsonRecord, after: JsonRecord, revision: number): Promise<number | undefined> {
+        let now: number | undefined;
+        if (kind === 'screen') {
+            const extra = Object.keys(after).find((key) => !['title', 'params', 'root'].includes(key));
+            if (extra !== undefined) throw new CodeRefusal(`A screen has no key "${extra}"; its keys are title, params and root`, `$.${extra}`);
+            if (!sameJson(stored['params'] ?? null, after['params'] ?? null)) throw new CodeRefusal('A screen\'s params are set when it is made: make a new screen for other params', '$.params');
+            if (after['title'] !== undefined && typeof after['title'] !== 'string') throw new CodeRefusal('A screen\'s title is text', '$.title');
+        }
+        const operations = kind === 'screen' ? treeOperations(stored['root'], (after['root'] ?? null) as never) : treeOperations(stored, after as never);
+        if (operations.length > 0) {
+            const written = await call(place.services, 'ui_nodes_write', { app: place.app.name, screen: kind === 'screen' ? name : 'app', expectedRevision: revision, operations });
+            now = written['revision'] as number;
+        }
+        if (kind === 'screen' && (stored['title'] ?? '') !== (after['title'] ?? '')) {
+            const app = await appNow(place);
+            const screens = Object.entries((app.body as unknown as JsonRecord)['screens'] as JsonRecord).map(([screen, value]) => ({
+                name: screen,
+                title: screen === name ? ((after['title'] as string | undefined) ?? '') : isRecord(value) && typeof value['title'] === 'string' ? value['title'] : ''
+            }));
+            const configured = await call(place.services, 'ui_app_configure', { name: place.app.name, expectedRevision: now ?? revision, screens });
+            now = configured['revision'] as number;
+        }
+        return now;
+    }
+
+    /**
+     * A save's operations as the one write of the tool it goes through: more than the tool takes at once is refused, so a
+     * save is written whole or not at all
+     */
+    function oneWrite<T>(items: readonly T[]): T[][] {
+        const writes = batches(items);
+        if (writes.length > 1) throw new CodeRefusal(`This save changes ${items.length} entries; save at most ${MOST_OPERATIONS} at a time`, '$');
+        return writes;
+    }
+
+    /** Writes logic, the app's own or a module's, unit by unit */
+    async function writeLogicCode(place: ViewPlace, kind: 'appLogic' | 'module', name: string, stored: JsonRecord, after: JsonRecord, revision: number): Promise<number | undefined> {
+        const items = logicCodeOperations(stored, after, kind === 'module' ? ['needs', 'params'] : []);
+        const needs = kind === 'module' && !sameJson(stored['needs'], after['needs']) ? { needs: after['needs'] ?? {} } : {};
+        const params = kind === 'module' && !sameJson(stored['params'], after['params']) ? { params: after['params'] ?? {} } : {};
+        const writes = oneWrite(items);
+        if (writes.length === 0 && Object.keys({ ...needs, ...params }).length > 0) writes.push([]);
+        let now: number | undefined;
+        for (const [index, operations] of writes.entries()) {
+            const target = kind === 'appLogic' ? { app: place.app.name } : { module: name };
+            const written = await call(place.services, 'ui_logic_write', { ...target, expectedRevision: now ?? revision, operations, ...(index === 0 && { ...needs, ...params }) });
+            now = written['revision'] as number;
+        }
+        return now;
+    }
+
+    /** Writes a theme token by token, or a model field by field with its header keys */
+    async function writePartCode(place: ViewPlace, kind: 'theme' | 'model', name: string, stored: JsonRecord, after: JsonRecord, revision: number): Promise<number | undefined> {
+        let now: number | undefined;
+        if (kind === 'theme') {
+            for (const operations of oneWrite(themeOperations(stored, after))) {
+                const written = await call(place.services, 'ui_theme_write', { theme: name, expectedRevision: now ?? revision, operations });
+                now = written['revision'] as number;
+            }
+            return now;
+        }
+        const { operations, header } = modelOperations(stored, after);
+        const writes = oneWrite(operations);
+        if (writes.length === 0 && Object.keys(header).length > 0) writes.push([]);
+        for (const [index, batch] of writes.entries()) {
+            const written = await call(place.services, 'ui_model_write', { model: name, expectedRevision: now ?? revision, ...(batch.length > 0 && { operations: batch }), ...(index === 0 && header) });
+            now = written['revision'] as number;
+        }
+        return now;
+    }
+
+    /**
+     * `POST views/code` `{ kind, name, revision, body }`: the part written as edited, through the tool that writes it,
+     * the difference as its operations (`codeDiff.ts`). Answers `{ revision }`, the part's revision after the write (the
+     * app's for a screen, the app node and its own logic, which it also answers as `appRevision`), and `unchanged`
+     * when there was nothing to write. A refusal answers its problems as `errors` with paths into the part's JSON
+     */
+    async function changeCode(place: ViewPlace, request: JsonRecord): Promise<JsonRecord> {
+        const kind = codeKindOf(request['kind']);
+        const name = typeof request['name'] === 'string' ? request['name'] : '';
+        const revision = request['revision'];
+        if (typeof revision !== 'number' || !Number.isInteger(revision)) throw new Refused(400, 'The revision the code was read at is needed.');
+        const after = request['body'];
+        if (!isRecord(after)) throw new Refused(400, 'The code must be a JSON object.', [{ path: '$', message: 'The code must be a JSON object' }]);
+        const stored = await storedCode(place, kind, name);
+        // A revision moved by a write of another part of the app (or of this one that left it as it was read) is no conflict
+        const base = request['base'];
+        if (stored.revision !== revision && !(isRecord(base) && sameJson(stored.body, base))) throw new Refused(409, 'This part was changed elsewhere since you opened it.');
+        const at = stored.revision;
+        let now: number | undefined;
+        try {
+            if (kind === 'screen' || kind === 'app') now = await writeTree(place, kind, name, stored.body, after, at);
+            else if (kind === 'appLogic' || kind === 'module') now = await writeLogicCode(place, kind, name, stored.body, after, at);
+            else now = await writePartCode(place, kind, name, stored.body, after, at);
+        } catch (error) {
+            if (error instanceof CodeRefusal) throw new Refused(400, error.message, [{ path: error.path, message: error.message }]);
+            if (!(error instanceof Refused)) throw error;
+            const prefixes = errorPrefixes(kind, name);
+            const problems = (Array.isArray(error.errors) ? error.errors : []).filter(isRecord).map((problem) => ({
+                path: codePath(typeof problem['statePath'] === 'string' ? problem['statePath'] : undefined, prefixes, kind === 'screen') ?? '$',
+                message: typeof problem['message'] === 'string' ? problem['message'] : error.message
+            }));
+            context.report('Code write refused', { kind, status: error.status, problems: problems.length });
+            throw new Refused(error.status, error.message, problems.length > 0 ? problems : [{ path: '$', message: error.message }], error.why);
+        }
+        context.report('Code written', { kind, wrote: now !== undefined });
+        const ofApp = kind === 'screen' || kind === 'app' || kind === 'appLogic';
+        const settled = now ?? at;
+        return { revision: settled, ...(ofApp && { appRevision: settled }), ...(now === undefined && { unchanged: true }) };
+    }
+
     async function changeLogic(place: ViewPlace, body: JsonRecord): Promise<JsonRecord> {
         const app = await appNow(place);
         const operations = logicOperations(body);
@@ -771,6 +1024,16 @@ export function viewRoutes(context: ViewRouteContext) {
                 case 'POST theme':
                     answer = await changeTheme(place, await body());
                     break;
+                case 'GET code': {
+                    const kind = url.searchParams.get('kind');
+                    answer = kind === null ? await codeParts(place) : await codePart(place, kind, url.searchParams.get('name') ?? '');
+                    break;
+                }
+                case 'POST code': {
+                    const read = await context.readCode(request);
+                    answer = await changeCode(place, isRecord(read) ? read : {});
+                    break;
+                }
                 case 'GET logic':
                     answer = await logic(place);
                     break;

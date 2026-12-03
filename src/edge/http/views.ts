@@ -2415,6 +2415,6 @@ editor.onReady(() => showSelector());
 takeNetPage();
 takeViewPages();
 setTimeout(() => setView(view), 0);
-window.magneticViews = { setView, view: () => view, drawLayers };
+window.magneticViews = { setView, view: () => view, theme: () => chosenTheme, drawLayers };
 })();
 `;

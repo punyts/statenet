@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **The editor's Code mode: every part of an app as JSON, edited and saved through the agent's tools.**
+  `viewRoutes.ts`: `GET /edit/<id>/views/code` lists the app's screens, app node, logic, and the modules, themes and
+  models it uses; `?kind=&name=` reads one part with its revision and its Expanded (what the app runs, read only);
+  `POST` writes a part as edited: `codeDiff.ts` turns the difference into `ui_nodes_write`, `ui_logic_write`,
+  `ui_theme_write` or `ui_model_write` operations (a screen's title and params through `ui_app_configure`), a stale
+  revision answers 409, and a refusal answers its problems at their paths in the part. `/assets/code.js`
+  (`http/code.ts`) runs the pane: drafts per part, Stored and Expanded, Format, Reload, Save, and the inspector's
+  selection followed both ways. Reports carry kinds and counts only. Tests: `codeDiff.test.ts`, stateui-pg
+  `viewRoutes.test.ts` (the Code pane's four).
 - **A signed-in agent works in any workspace the person builds in.** `agentRoutes.ts`: `ui_workspace` lists the
   person's places (their own unless an org of theirs keeps apps in the org, and each org where they are a builder or
   above) and chooses one by id, slug or `own`; `/agent/tools?workspace=` and `/agent/call` `{ workspace }` run there,

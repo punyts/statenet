@@ -42,6 +42,10 @@
         "model": "magnetic-editor-canvas",
         "scope": "person"
       },
+      "code": {
+        "model": "magnetic-editor-code",
+        "scope": "person"
+      },
       "rail": {
         "model": "magnetic-editor-rail",
         "scope": "person"
@@ -391,6 +395,22 @@
                       "align": "center"
                     },
                     "children": {
+                      "codeMode": {
+                        "component": "segmented",
+                        "size": "sm",
+                        "_label": "Mode",
+                        "options": {
+                          "preview": {
+                            "_label": "Preview"
+                          },
+                          "code": {
+                            "_label": "Code"
+                          }
+                        },
+                        "<-value": "$.data.code.codeMode",
+                        "hidden": false,
+                        "@id": "codeMode"
+                      },
                       "views": {
                         "component": "segmented",
                         "size": "sm",
@@ -2198,6 +2218,116 @@
                 "hidden": true,
                 "@id": "inspectorPane"
               },
+              "code": {
+                "component": "panel",
+                "elevation": "raised",
+                "bordered": true,
+                "padding": "sm",
+                "density": "compact",
+                "placement": {
+                  "x": "clamp(12px, (100vw - 760px) * 1000, 96px)",
+                  "y": "clamp(76px, (760px - 100vw) * 1000, 116px)",
+                  "right": "12px",
+                  "bottom": "clamp(96px, (760px - 100vw) * 1000, 132px)"
+                },
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "head": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center",
+                      "wrap": true
+                    },
+                    "children": {
+                      "part": {
+                        "component": "selectField",
+                        "size": "sm",
+                        "variant": "soft",
+                        "width": 24,
+                        "titlePosition": "hidden",
+                        "_label": "Part",
+                        "<-options": "$.data.code.codeParts",
+                        "<-value": "$.data.code.codePart",
+                        "@id": "codePart"
+                      },
+                      "shown": {
+                        "component": "segmented",
+                        "size": "sm",
+                        "_label": "Shown",
+                        "options": {
+                          "stored": {
+                            "_label": "Stored"
+                          },
+                          "expanded": {
+                            "_label": "Expanded"
+                          }
+                        },
+                        "<-value": "$.data.code.codeShown",
+                        "@id": "codeShown"
+                      },
+                      "gap": {
+                        "component": "panel",
+                        "padding": "none",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "children": {}
+                      },
+                      "format": {
+                        "component": "button",
+                        "size": "sm",
+                        "variant": "ghost",
+                        "_title": "Format",
+                        "@id": "codeFormat"
+                      },
+                      "reload": {
+                        "component": "button",
+                        "size": "sm",
+                        "variant": "ghost",
+                        "_title": "Reload",
+                        "@id": "codeReload"
+                      },
+                      "save": {
+                        "component": "button",
+                        "size": "sm",
+                        "variant": "solid",
+                        "_title": "Save",
+                        "@id": "codeSave",
+                        "tone": "accent",
+                        "<-disabled": "$.data.code.codeReadonly"
+                      }
+                    }
+                  },
+                  "status": {
+                    "component": "text",
+                    "<-_text": "$.data.code.codeStatus",
+                    "textRole": "caption",
+                    "hidden": true,
+                    "@id": "codeStatusPart"
+                  },
+                  "codeEditor": {
+                    "component": "codeEditor",
+                    "fill": true,
+                    "_label": "JSON of the part",
+                    "<-value": "$.data.code.codeText",
+                    "<-path": "$.data.code.codePath",
+                    "<-problems": "$.data.code.codeProblems",
+                    "<-readonly": "$.data.code.codeReadonly",
+                    "placement": {
+                      "grow": 1
+                    },
+                    "@id": "codeEditor"
+                  }
+                },
+                "hidden": true,
+                "@id": "codePane"
+              },
               "share": {
                 "component": "panel",
                 "elevation": "raised",
@@ -3067,6 +3197,17 @@
                   "children": {
                     "bar": {
                       "children": {
+                        "codeMode": {
+                          "_label": "Modus",
+                          "options": {
+                            "preview": {
+                              "_label": "Vorschau"
+                            },
+                            "code": {
+                              "_label": "Code"
+                            }
+                          }
+                        },
                         "views": {
                           "_label": "Ansicht",
                           "options": {
@@ -3616,6 +3757,40 @@
                     }
                   }
                 },
+                "code": {
+                  "children": {
+                    "head": {
+                      "children": {
+                        "part": {
+                          "_label": "Teil"
+                        },
+                        "shown": {
+                          "_label": "Anzeige",
+                          "options": {
+                            "stored": {
+                              "_label": "Gespeichert"
+                            },
+                            "expanded": {
+                              "_label": "Erweitert"
+                            }
+                          }
+                        },
+                        "format": {
+                          "_title": "Formatieren"
+                        },
+                        "reload": {
+                          "_title": "Neu laden"
+                        },
+                        "save": {
+                          "_title": "Speichern"
+                        }
+                      }
+                    },
+                    "codeEditor": {
+                      "_label": "JSON des Teils"
+                    }
+                  }
+                },
                 "share": {
                   "children": {
                     "head": {
@@ -3950,6 +4125,17 @@
                   "children": {
                     "bar": {
                       "children": {
+                        "codeMode": {
+                          "_label": "Mode",
+                          "options": {
+                            "preview": {
+                              "_label": "Aperçu"
+                            },
+                            "code": {
+                              "_label": "Code"
+                            }
+                          }
+                        },
                         "views": {
                           "_label": "Vue",
                           "options": {
@@ -4499,6 +4685,40 @@
                     }
                   }
                 },
+                "code": {
+                  "children": {
+                    "head": {
+                      "children": {
+                        "part": {
+                          "_label": "Partie"
+                        },
+                        "shown": {
+                          "_label": "Affichage",
+                          "options": {
+                            "stored": {
+                              "_label": "Enregistré"
+                            },
+                            "expanded": {
+                              "_label": "Développé"
+                            }
+                          }
+                        },
+                        "format": {
+                          "_title": "Mettre en forme"
+                        },
+                        "reload": {
+                          "_title": "Recharger"
+                        },
+                        "save": {
+                          "_title": "Enregistrer"
+                        }
+                      }
+                    },
+                    "codeEditor": {
+                      "_label": "JSON de la partie"
+                    }
+                  }
+                },
                 "share": {
                   "children": {
                     "head": {
@@ -4833,6 +5053,17 @@
                   "children": {
                     "bar": {
                       "children": {
+                        "codeMode": {
+                          "_label": "Modo",
+                          "options": {
+                            "preview": {
+                              "_label": "Vista previa"
+                            },
+                            "code": {
+                              "_label": "Código"
+                            }
+                          }
+                        },
                         "views": {
                           "_label": "Vista",
                           "options": {
@@ -5379,6 +5610,40 @@
                           }
                         }
                       }
+                    }
+                  }
+                },
+                "code": {
+                  "children": {
+                    "head": {
+                      "children": {
+                        "part": {
+                          "_label": "Parte"
+                        },
+                        "shown": {
+                          "_label": "Mostrar",
+                          "options": {
+                            "stored": {
+                              "_label": "Guardado"
+                            },
+                            "expanded": {
+                              "_label": "Expandido"
+                            }
+                          }
+                        },
+                        "format": {
+                          "_title": "Formatear"
+                        },
+                        "reload": {
+                          "_title": "Recargar"
+                        },
+                        "save": {
+                          "_title": "Guardar"
+                        }
+                      }
+                    },
+                    "codeEditor": {
+                      "_label": "JSON de la parte"
                     }
                   }
                 },

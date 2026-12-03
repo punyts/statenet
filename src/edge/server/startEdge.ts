@@ -44,6 +44,7 @@ import { fill, textsOf } from '../http/text.js';
 import { INSPECT_JS } from '../http/inspect.js';
 import { SCREENS_JS } from '../http/screens.js';
 import { VIEWS_JS, VIEWS_LAYERS_CSS } from '../http/views.js';
+import { CODE_JS } from '../http/code.js';
 import type { Mailer } from '../mail/Mailer.js';
 import { connectionFacts, paramsOf } from '../connections/facts.js';
 import type { GuardOptions } from '../connections/guard.js';
@@ -139,6 +140,8 @@ const MAX_REQUEST_CHARS = 4000;
 const INSPECT_ROUTES = new Set(['/node', '/scope', '/nodes', '/components', '/state', '/trace', '/screens']);
 /** The largest node write the inspector sends; its most operations are the tool's (`MAX_NODE_OPERATIONS`) */
 const MAX_NODE_WRITE_BYTES = 65_536;
+/** The largest Code pane write: a whole part as JSON (docs/design/magnetic-code-mode.md) */
+const MAX_CODE_BYTES = 1024 * 1024;
 /** What a write of the app without the revision it was made at is told: a write is never made at whatever the app is at now */
 const REVISION_NEEDED = 'Send "revision": the revision of the app the change was made at, a whole number.';
 /** A state or node path a person points the agent at ("Ask the agent" in the State tab), and how many a turn takes */
@@ -1148,6 +1151,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         pageModels: new Set([...EDITOR_MODELS, ...HOME_MODELS]),
         toolsOf: (services) => toolsOf(services),
         readJson: (request) => readJsonBody(request, MAX_FORM_BYTES),
+        readCode: (request) => readJsonBody(request, MAX_CODE_BYTES),
         sendJson,
         connections,
         changeConnection: (user, form) => handleConnections.change(user, form),
@@ -1969,6 +1973,10 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
         if (method === 'GET' && path === '/assets/views.js') {
             sendAsset(response, 'text/javascript', VIEWS_JS);
+            return true;
+        }
+        if (method === 'GET' && path === '/assets/code.js') {
+            sendAsset(response, 'text/javascript', CODE_JS);
             return true;
         }
         if (method === 'GET' && path === '/assets/inspect.js') {

@@ -3243,6 +3243,8 @@ document.addEventListener('keydown', (event) => {
     shell.keepLogicStep = (step, revision) => { keepStep(step, revision); showUndo(); };
     // The part an inspector-made rule is about, selected from the Logic view
     shell.inspectPart = (path) => { void select(path); };
+    /** The state path of the part selected, or null: the Code pane opens it (/assets/code.js) */
+    shell.selectedPath = () => (selected ? selected.path : null);
     // The editor writes again what it shows each time it (re)loads
     editor.onReady(() => { showLibrary(); showFeed(); if (selected) showProperties(selected.info); else clearProperties(); });
     try {

@@ -10,6 +10,7 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'size.hidden',
             'frame.hidden',
             'turn.hidden',
+            'codeMode.hidden',
             'views.hidden'
         ],
         '$.data.rail.toolLook.use': [
@@ -148,6 +149,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.connectionsPanel.noConnectionsStatus': [
             'connectionsStatusPart.hidden'
         ],
+        '$.data.code.noCodeStatus': [
+            'codeStatusPart.hidden'
+        ],
         '$.data.connectionsPanel.cannotManage': [
             'connectionsManage.hidden'
         ],
@@ -191,6 +195,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.chatHidden': [
             'chatPane.hidden'
+        ],
+        '$.data.panes.codeHidden': [
+            'codePane.hidden'
         ],
         '$.data.panes.inspectorHidden': [
             'inspectorPane.hidden'

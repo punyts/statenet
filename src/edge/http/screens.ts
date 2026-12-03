@@ -922,7 +922,7 @@ function panBy(dx, dy) {
 }
 
 /** What /assets/views.js and /assets/inspect.js ask of the screens */
-window.magneticScreens = { choose: (name) => choose(name), liveApp, cards, panBy };
+window.magneticScreens = { choose: (name) => choose(name), current: () => current, liveApp, cards, panBy };
 
 if (shell && editor && host) {
     editor.onHeard((name, payload) => void onHeard(name, payload));

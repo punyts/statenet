@@ -82,6 +82,15 @@ export const EDITOR_HEARING: Hearing = {
     'frame.change': { name: 'frame' },
     'frameTop.change': { name: 'frame' },
     'views.change': { name: 'view' },
+    'codeMode.change': { name: 'codeMode' },
+    'codePart.change': { name: 'codePart' },
+    'codeShown.change': { name: 'codeShown' },
+    'codeFormat.press': { name: 'codeFormat' },
+    'codeReload.press': { name: 'codeReload' },
+    'codeSave.press': { name: 'codeSave' },
+    'codeEditor.save': { name: 'codeSave' },
+    'codeEditor.input': { name: 'codeInput' },
+    'codeEditor.pathChange': { name: 'codeCursor' },
     'viewMenu.change': { name: 'view' },
     'toolUse.press': { name: 'tool', send: 'use' },
     'toolMove.press': { name: 'tool', send: 'move' },
@@ -149,7 +158,7 @@ export const EDITOR_HEARING: Hearing = {
 const HIDDEN_AT_FIRST = [
     'noSelection', 'noDetail', 'noFocus', 'noDataLine', 'noNotice', 'cannotRemove', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
     'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn',
-    'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople'
+    'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople', 'noCodeStatus'
 ];
 
 /**
@@ -158,7 +167,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'library', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'library', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -239,6 +248,18 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
         { op: 'set', field: 'frame', type: 'string', default: '1280x800' },
         { op: 'set', field: 'frames', type: 'object', default: {} },
         ...flags('notScreensView', 'noBoard', 'noShownIn')
+    ],
+    // Code mode (docs/design/magnetic-code-mode.md): Preview or Code, the part shown ("<kind>:<name>") among the app's
+    // parts, Stored or Expanded, the text, the path at the cursor, the problems of the last refused write, and what the
+    // pane says
+    code: [
+        ...texts('codeText', 'codePath', 'codeStatus'),
+        { op: 'set', field: 'codeMode', type: 'string', default: 'preview' },
+        { op: 'set', field: 'codePart', type: 'string', default: '' },
+        { op: 'set', field: 'codeParts', type: 'object', default: {} },
+        { op: 'set', field: 'codeShown', type: 'string', default: 'stored' },
+        { op: 'set', field: 'codeProblems', type: 'object', default: {} },
+        ...flags('codeReadonly', 'noCodeStatus')
     ],
     // The rail: the pointer tool, the layers on the screen tiles, and how its buttons look: solid while on, ghost while
     // off, the accent while on, the ink while off (the page writes the looks with the tool, the layers and the panels)
