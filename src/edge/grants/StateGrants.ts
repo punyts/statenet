@@ -310,6 +310,18 @@ export class StateGrants {
     }
 
     /**
+     * The branches of a person's own instance of an app they shared that hold now, newest first: what the editor's
+     * Share sheet lists and revokes (docs/design/instance-layers-and-history.md, "Mounts"), under `$.app` or `$.screens`
+     */
+    async branchesSharedBy(personId: string, appId: string, now: Date = new Date()): Promise<GrantRecord[]> {
+        const number = await this.owners.nameOf(personId);
+        const app = appId.toLowerCase();
+        const holding = (entry: Permission): boolean => entry.revokedAt === undefined && (entry.until === undefined || Date.parse(entry.until) > now.getTime());
+        const found = (await this.stores.permissions.sharedBy(number, personId)).filter((entry) => entry.owner === number && entry.kind === 'share' && holding(entry) && entry.pattern.toLowerCase().startsWith(`$.instance.${app}.`));
+        return (await this.records(found)).filter((record) => appOf(record.address)?.toLowerCase() === app && isMountPath(record.prefix));
+    }
+
+    /**
      * What a grant lets a person do now at a path of another person's instance of an app, for a mount
      * (`MountAccess`): nothing when the grant ended, was revoked or is not the person's
      */

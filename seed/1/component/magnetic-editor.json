@@ -94,6 +94,10 @@
         "model": "magnetic-mount",
         "scope": "person"
       },
+      "branches": {
+        "model": "magnetic-link",
+        "scope": "person"
+      },
       "paths": {
         "model": "inspector-path",
         "scope": "person"
@@ -2263,115 +2267,272 @@
                     "hidden": true,
                     "@id": "defaultsNotePart"
                   },
-                  "make": {
-                    "component": "panel",
-                    "padding": "none",
-                    "layout": {
-                      "type": "row",
-                      "gap": "sm",
-                      "align": "end"
-                    },
+                  "shareTabs": {
+                    "component": "tabs",
                     "children": {
-                      "right": {
-                        "component": "selectField",
-                        "size": "sm",
+                      "linksTab": {
+                        "component": "panel",
                         "placement": {
-                          "grow": 1
+                          "_tab": "Links"
                         },
-                        "_label": "People with the link can",
-                        "options": {
-                          "use": {
-                            "_label": "use it, with their own data"
+                        "padding": "none",
+                        "layout": {
+                          "type": "column",
+                          "gap": "sm"
+                        },
+                        "children": {
+                          "make": {
+                            "component": "panel",
+                            "padding": "none",
+                            "layout": {
+                              "type": "row",
+                              "gap": "sm",
+                              "align": "end"
+                            },
+                            "children": {
+                              "right": {
+                                "component": "selectField",
+                                "size": "sm",
+                                "placement": {
+                                  "grow": 1
+                                },
+                                "_label": "People with the link can",
+                                "options": {
+                                  "use": {
+                                    "_label": "use it, with their own data"
+                                  },
+                                  "view": {
+                                    "_label": "look at it, live and read only"
+                                  },
+                                  "remix": {
+                                    "_label": "copy it, to change their copy"
+                                  }
+                                },
+                                "<-value": "$.data.sharing.shareRight",
+                                "@id": "shareRight"
+                              },
+                              "make": {
+                                "component": "button",
+                                "size": "sm",
+                                "_title": "Make link",
+                                "@id": "shareMake"
+                              }
+                            }
                           },
-                          "view": {
-                            "_label": "look at it, live and read only"
+                          "note": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "_text": "Everyone signs in to open a link. Revoking a link takes the app back from everyone who opened it, and their browsers delete what they kept of it. A remix is a copy: revoking stops new remixes, but the copies already made belong to the people who made them. A use link calls the outside APIs the app calls with your connections."
                           },
-                          "remix": {
-                            "_label": "copy it, to change their copy"
+                          "links": {
+                            "component": "list",
+                            "<-items": "$.data.links",
+                            "divided": true,
+                            "rowHeight": "xl",
+                            "placement": {
+                              "height": "200px"
+                            },
+                            "_empty": "No links yet.",
+                            "row": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "center"
+                              },
+                              "children": {
+                                "text": {
+                                  "component": "panel",
+                                  "padding": "none",
+                                  "placement": {
+                                    "grow": 1
+                                  },
+                                  "layout": {
+                                    "type": "column",
+                                    "gap": "none"
+                                  },
+                                  "children": {
+                                    "title": {
+                                      "component": "text",
+                                      "textRole": "label",
+                                      "<-_text": "$row.title"
+                                    },
+                                    "note": {
+                                      "component": "text",
+                                      "textRole": "caption",
+                                      "truncate": 1,
+                                      "<-_text": "$row.note"
+                                    }
+                                  }
+                                },
+                                "copy": {
+                                  "component": "button",
+                                  "size": "sm",
+                                  "variant": "soft",
+                                  "_title": "Copy",
+                                  "<-hidden": "$row.revoked",
+                                  "@id": "linkCopy"
+                                },
+                                "revoke": {
+                                  "component": "button",
+                                  "size": "sm",
+                                  "variant": "ghost",
+                                  "tone": "danger",
+                                  "_title": "Revoke",
+                                  "<-hidden": "$row.revoked",
+                                  "@id": "linkRevoke"
+                                }
+                              }
+                            }
                           }
-                        },
-                        "<-value": "$.data.sharing.shareRight",
-                        "@id": "shareRight"
+                        }
                       },
-                      "make": {
-                        "component": "button",
-                        "size": "sm",
-                        "_title": "Make link",
-                        "@id": "shareMake"
+                      "peopleTab": {
+                        "component": "panel",
+                        "placement": {
+                          "_tab": "People"
+                        },
+                        "padding": "none",
+                        "layout": {
+                          "type": "column",
+                          "gap": "sm"
+                        },
+                        "children": {
+                          "branchTitle": {
+                            "component": "text",
+                            "textRole": "label",
+                            "_text": "Share part of your state with a person"
+                          },
+                          "branchNote": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "_text": "What you set in this app, from the path down, shows to the person when they mount it on their Mounts sheet. Read and write lets them change it in your state.",
+                            "muted": true
+                          },
+                          "branchNone": {
+                            "component": "text",
+                            "textRole": "caption",
+                            "_text": "A branch is shared with the other people of the app’s org. There is no one to choose.",
+                            "muted": true,
+                            "hidden": true,
+                            "@id": "branchNonePart"
+                          },
+                          "branchPerson": {
+                            "component": "selectField",
+                            "size": "sm",
+                            "_label": "Person",
+                            "<-options": "$.data.sharing.branchPeople",
+                            "<-value": "$.data.sharing.branchPerson",
+                            "hidden": true,
+                            "@id": "branchPerson"
+                          },
+                          "branchPath": {
+                            "component": "textField",
+                            "size": "sm",
+                            "_label": "Path",
+                            "<-value": "$.data.sharing.branchPath",
+                            "hidden": true,
+                            "@id": "branchPath"
+                          },
+                          "branchMake": {
+                            "component": "panel",
+                            "padding": "none",
+                            "layout": {
+                              "type": "row",
+                              "gap": "sm",
+                              "align": "end"
+                            },
+                            "hidden": true,
+                            "children": {
+                              "right": {
+                                "component": "selectField",
+                                "size": "sm",
+                                "placement": {
+                                  "grow": 1
+                                },
+                                "_label": "They can",
+                                "options": {
+                                  "read": {
+                                    "_label": "Read"
+                                  },
+                                  "write": {
+                                    "_label": "Read and write"
+                                  }
+                                },
+                                "<-value": "$.data.sharing.branchRight",
+                                "@id": "branchRight"
+                              },
+                              "share": {
+                                "component": "button",
+                                "size": "sm",
+                                "_title": "Share the branch",
+                                "@id": "branchShare"
+                              }
+                            },
+                            "@id": "branchMakePart"
+                          },
+                          "branches": {
+                            "component": "list",
+                            "<-items": "$.data.branches",
+                            "divided": true,
+                            "rowHeight": "xl",
+                            "placement": {
+                              "height": "112px"
+                            },
+                            "_empty": "No branches shared yet.",
+                            "row": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "row",
+                                "gap": "sm",
+                                "align": "center"
+                              },
+                              "children": {
+                                "text": {
+                                  "component": "panel",
+                                  "padding": "none",
+                                  "placement": {
+                                    "grow": 1
+                                  },
+                                  "layout": {
+                                    "type": "column",
+                                    "gap": "none"
+                                  },
+                                  "children": {
+                                    "title": {
+                                      "component": "text",
+                                      "textRole": "label",
+                                      "<-_text": "$row.title"
+                                    },
+                                    "note": {
+                                      "component": "text",
+                                      "textRole": "caption",
+                                      "truncate": 1,
+                                      "<-_text": "$row.note"
+                                    }
+                                  }
+                                },
+                                "revoke": {
+                                  "component": "button",
+                                  "size": "sm",
+                                  "variant": "ghost",
+                                  "tone": "danger",
+                                  "_title": "Revoke",
+                                  "@id": "branchRevoke"
+                                }
+                              }
+                            }
+                          }
+                        }
                       }
                     }
-                  },
-                  "note": {
-                    "component": "text",
-                    "textRole": "caption",
-                    "_text": "Everyone signs in to open a link. Revoking a link takes the app back from everyone who opened it, and their browsers delete what they kept of it. A remix is a copy: revoking stops new remixes, but the copies already made belong to the people who made them. A use link calls the outside APIs the app calls with your connections."
                   },
                   "status": {
                     "component": "text",
                     "<-_text": "$.data.sharing.shareStatus",
                     "textRole": "caption"
-                  },
-                  "links": {
-                    "component": "list",
-                    "<-items": "$.data.links",
-                    "divided": true,
-                    "rowHeight": "xl",
-                    "placement": {
-                      "height": "200px"
-                    },
-                    "_empty": "No links yet.",
-                    "row": {
-                      "component": "panel",
-                      "padding": "none",
-                      "layout": {
-                        "type": "row",
-                        "gap": "sm",
-                        "align": "center"
-                      },
-                      "children": {
-                        "text": {
-                          "component": "panel",
-                          "padding": "none",
-                          "placement": {
-                            "grow": 1
-                          },
-                          "layout": {
-                            "type": "column",
-                            "gap": "none"
-                          },
-                          "children": {
-                            "title": {
-                              "component": "text",
-                              "textRole": "label",
-                              "<-_text": "$row.title"
-                            },
-                            "note": {
-                              "component": "text",
-                              "textRole": "caption",
-                              "truncate": 1,
-                              "<-_text": "$row.note"
-                            }
-                          }
-                        },
-                        "copy": {
-                          "component": "button",
-                          "size": "sm",
-                          "variant": "soft",
-                          "_title": "Copy",
-                          "<-hidden": "$row.revoked",
-                          "@id": "linkCopy"
-                        },
-                        "revoke": {
-                          "component": "button",
-                          "size": "sm",
-                          "variant": "ghost",
-                          "tone": "danger",
-                          "_title": "Revoke",
-                          "<-hidden": "$row.revoked",
-                          "@id": "linkRevoke"
-                        }
-                      }
-                    }
                   }
                 },
                 "hidden": true,
@@ -2438,7 +2599,7 @@
                         "_label": "Dark"
                       }
                     },
-                    "value": "{{ $.theme.active.mode }}",
+                    "<-value": "$.data.appearance.lookMode",
                     "@id": "mode"
                   },
                   "motion": {
@@ -2456,7 +2617,7 @@
                         "_label": "Full"
                       }
                     },
-                    "value": "{{ $.theme.active.motion }}",
+                    "<-value": "$.data.appearance.lookMotion",
                     "@id": "motion"
                   },
                   "language": {
@@ -2477,7 +2638,7 @@
                         "_label": "Español"
                       }
                     },
-                    "value": "{{ $.locale }}",
+                    "<-value": "$.data.appearance.lookLanguage",
                     "@id": "language"
                   },
                   "persona": {
@@ -3476,39 +3637,100 @@
                     "defaultsNote": {
                       "_text": "In diesem Modus wird, was du in der App änderst, zum Startwert aller Mitglieder. Was Mitglieder selbst geändert haben, bleibt."
                     },
-                    "make": {
+                    "shareTabs": {
                       "children": {
-                        "right": {
-                          "_label": "Wer den Link hat, kann",
-                          "options": {
-                            "use": {
-                              "_label": "sie benutzen, mit eigenen Daten"
+                        "linksTab": {
+                          "placement": {
+                            "_tab": "Links"
+                          },
+                          "children": {
+                            "make": {
+                              "children": {
+                                "right": {
+                                  "_label": "Wer den Link hat, kann",
+                                  "options": {
+                                    "use": {
+                                      "_label": "sie benutzen, mit eigenen Daten"
+                                    },
+                                    "view": {
+                                      "_label": "sie ansehen, live und nur lesend"
+                                    },
+                                    "remix": {
+                                      "_label": "sie kopieren, um die Kopie zu ändern"
+                                    }
+                                  }
+                                },
+                                "make": {
+                                  "_title": "Link erstellen"
+                                }
+                              }
                             },
-                            "view": {
-                              "_label": "sie ansehen, live und nur lesend"
+                            "note": {
+                              "_text": "Zum Öffnen eines Links meldet sich jeder an. Ein widerrufener Link nimmt die App allen wieder weg, die ihn geöffnet haben, und ihre Browser löschen, was sie davon behalten haben. Ein Remix ist eine Kopie: Widerrufen verhindert neue Remixe, aber die schon erstellten Kopien gehören denen, die sie erstellt haben. Ein Link zum Benutzen ruft die externen APIs der App mit deinen Verbindungen auf."
                             },
-                            "remix": {
-                              "_label": "sie kopieren, um die Kopie zu ändern"
+                            "links": {
+                              "_empty": "Noch keine Links.",
+                              "row": {
+                                "children": {
+                                  "copy": {
+                                    "_title": "Kopieren"
+                                  },
+                                  "revoke": {
+                                    "_title": "Widerrufen"
+                                  }
+                                }
+                              }
                             }
                           }
                         },
-                        "make": {
-                          "_title": "Link erstellen"
-                        }
-                      }
-                    },
-                    "note": {
-                      "_text": "Zum Öffnen eines Links meldet sich jeder an. Ein widerrufener Link nimmt die App allen wieder weg, die ihn geöffnet haben, und ihre Browser löschen, was sie davon behalten haben. Ein Remix ist eine Kopie: Widerrufen verhindert neue Remixe, aber die schon erstellten Kopien gehören denen, die sie erstellt haben. Ein Link zum Benutzen ruft die externen APIs der App mit deinen Verbindungen auf."
-                    },
-                    "links": {
-                      "_empty": "Noch keine Links.",
-                      "row": {
-                        "children": {
-                          "copy": {
-                            "_title": "Kopieren"
+                        "peopleTab": {
+                          "placement": {
+                            "_tab": "Personen"
                           },
-                          "revoke": {
-                            "_title": "Widerrufen"
+                          "children": {
+                            "branchTitle": {
+                              "_text": "Einen Teil Ihres Zustands mit einer Person teilen"
+                            },
+                            "branchNote": {
+                              "_text": "Was Sie in dieser App ab dem Pfad abwärts festlegen, sieht die Person, wenn sie es in ihrem Blatt Ebenen und Einbindungen einbindet. Mit Lesen und schreiben kann sie es in Ihrem Zustand ändern."
+                            },
+                            "branchNone": {
+                              "_text": "Ein Zweig wird mit den anderen Personen der Organisation der App geteilt. Es gibt niemanden zur Auswahl."
+                            },
+                            "branchPerson": {
+                              "_label": "Person"
+                            },
+                            "branchPath": {
+                              "_label": "Pfad"
+                            },
+                            "branchMake": {
+                              "children": {
+                                "right": {
+                                  "_label": "Die Person kann",
+                                  "options": {
+                                    "read": {
+                                      "_label": "Lesen"
+                                    },
+                                    "write": {
+                                      "_label": "Lesen und schreiben"
+                                    }
+                                  }
+                                },
+                                "share": {
+                                  "_title": "Zweig teilen"
+                                }
+                              }
+                            },
+                            "branches": {
+                              "_empty": "Noch keine Zweige geteilt.",
+                              "row": {
+                                "children": {
+                                  "revoke": {
+                                    "_title": "Widerrufen"
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -4298,39 +4520,100 @@
                     "defaultsNote": {
                       "_text": "Dans ce mode, ce que vous changez dans l’app devient la valeur de départ de chaque membre. Les membres gardent ce qu’ils ont changé eux-mêmes."
                     },
-                    "make": {
+                    "shareTabs": {
                       "children": {
-                        "right": {
-                          "_label": "Les personnes ayant le lien peuvent",
-                          "options": {
-                            "use": {
-                              "_label": "l’utiliser, avec leurs propres données"
+                        "linksTab": {
+                          "placement": {
+                            "_tab": "Liens"
+                          },
+                          "children": {
+                            "make": {
+                              "children": {
+                                "right": {
+                                  "_label": "Les personnes ayant le lien peuvent",
+                                  "options": {
+                                    "use": {
+                                      "_label": "l’utiliser, avec leurs propres données"
+                                    },
+                                    "view": {
+                                      "_label": "la regarder, en direct et en lecture seule"
+                                    },
+                                    "remix": {
+                                      "_label": "la copier, pour modifier leur copie"
+                                    }
+                                  }
+                                },
+                                "make": {
+                                  "_title": "Créer le lien"
+                                }
+                              }
                             },
-                            "view": {
-                              "_label": "la regarder, en direct et en lecture seule"
+                            "note": {
+                              "_text": "Tout le monde se connecte pour ouvrir un lien. Révoquer un lien retire l’application à tous ceux qui l’ont ouvert, et leurs navigateurs effacent ce qu’ils en avaient gardé. Un remix est une copie : révoquer empêche de nouveaux remix, mais les copies déjà faites appartiennent à ceux qui les ont faites. Un lien d’utilisation appelle les API externes de l’application avec vos connexions."
                             },
-                            "remix": {
-                              "_label": "la copier, pour modifier leur copie"
+                            "links": {
+                              "_empty": "Aucun lien pour l’instant.",
+                              "row": {
+                                "children": {
+                                  "copy": {
+                                    "_title": "Copier"
+                                  },
+                                  "revoke": {
+                                    "_title": "Révoquer"
+                                  }
+                                }
+                              }
                             }
                           }
                         },
-                        "make": {
-                          "_title": "Créer le lien"
-                        }
-                      }
-                    },
-                    "note": {
-                      "_text": "Tout le monde se connecte pour ouvrir un lien. Révoquer un lien retire l’application à tous ceux qui l’ont ouvert, et leurs navigateurs effacent ce qu’ils en avaient gardé. Un remix est une copie : révoquer empêche de nouveaux remix, mais les copies déjà faites appartiennent à ceux qui les ont faites. Un lien d’utilisation appelle les API externes de l’application avec vos connexions."
-                    },
-                    "links": {
-                      "_empty": "Aucun lien pour l’instant.",
-                      "row": {
-                        "children": {
-                          "copy": {
-                            "_title": "Copier"
+                        "peopleTab": {
+                          "placement": {
+                            "_tab": "Personnes"
                           },
-                          "revoke": {
-                            "_title": "Révoquer"
+                          "children": {
+                            "branchTitle": {
+                              "_text": "Partager une partie de votre état avec une personne"
+                            },
+                            "branchNote": {
+                              "_text": "Ce que vous réglez dans cette app, à partir du chemin, apparaît à la personne quand elle le monte depuis sa feuille Couches et montages. Lecture et écriture lui permet de le modifier dans votre état."
+                            },
+                            "branchNone": {
+                              "_text": "Une branche se partage avec les autres personnes de l’organisation de l’app. Il n’y a personne à choisir."
+                            },
+                            "branchPerson": {
+                              "_label": "Personne"
+                            },
+                            "branchPath": {
+                              "_label": "Chemin"
+                            },
+                            "branchMake": {
+                              "children": {
+                                "right": {
+                                  "_label": "Elle peut",
+                                  "options": {
+                                    "read": {
+                                      "_label": "Lire"
+                                    },
+                                    "write": {
+                                      "_label": "Lire et écrire"
+                                    }
+                                  }
+                                },
+                                "share": {
+                                  "_title": "Partager la branche"
+                                }
+                              }
+                            },
+                            "branches": {
+                              "_empty": "Aucune branche partagée pour l’instant.",
+                              "row": {
+                                "children": {
+                                  "revoke": {
+                                    "_title": "Révoquer"
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       }
@@ -5120,39 +5403,100 @@
                     "defaultsNote": {
                       "_text": "En este modo, lo que cambias en la app pasa a ser el valor inicial de cada miembro. Los miembros conservan lo que cambiaron ellos mismos."
                     },
-                    "make": {
+                    "shareTabs": {
                       "children": {
-                        "right": {
-                          "_label": "Quienes tengan el enlace pueden",
-                          "options": {
-                            "use": {
-                              "_label": "usarla, con sus propios datos"
+                        "linksTab": {
+                          "placement": {
+                            "_tab": "Enlaces"
+                          },
+                          "children": {
+                            "make": {
+                              "children": {
+                                "right": {
+                                  "_label": "Quienes tengan el enlace pueden",
+                                  "options": {
+                                    "use": {
+                                      "_label": "usarla, con sus propios datos"
+                                    },
+                                    "view": {
+                                      "_label": "verla, en directo y solo lectura"
+                                    },
+                                    "remix": {
+                                      "_label": "copiarla, para cambiar su copia"
+                                    }
+                                  }
+                                },
+                                "make": {
+                                  "_title": "Crear enlace"
+                                }
+                              }
                             },
-                            "view": {
-                              "_label": "verla, en directo y solo lectura"
+                            "note": {
+                              "_text": "Todo el mundo inicia sesión para abrir un enlace. Revocar un enlace retira la aplicación a todos los que lo abrieron, y sus navegadores borran lo que guardaron de ella. Una remezcla es una copia: revocar impide nuevas remezclas, pero las copias ya hechas pertenecen a quienes las hicieron. Un enlace de uso llama a las API externas de la aplicación con tus conexiones."
                             },
-                            "remix": {
-                              "_label": "copiarla, para cambiar su copia"
+                            "links": {
+                              "_empty": "Todavía no hay enlaces.",
+                              "row": {
+                                "children": {
+                                  "copy": {
+                                    "_title": "Copiar"
+                                  },
+                                  "revoke": {
+                                    "_title": "Revocar"
+                                  }
+                                }
+                              }
                             }
                           }
                         },
-                        "make": {
-                          "_title": "Crear enlace"
-                        }
-                      }
-                    },
-                    "note": {
-                      "_text": "Todo el mundo inicia sesión para abrir un enlace. Revocar un enlace retira la aplicación a todos los que lo abrieron, y sus navegadores borran lo que guardaron de ella. Una remezcla es una copia: revocar impide nuevas remezclas, pero las copias ya hechas pertenecen a quienes las hicieron. Un enlace de uso llama a las API externas de la aplicación con tus conexiones."
-                    },
-                    "links": {
-                      "_empty": "Todavía no hay enlaces.",
-                      "row": {
-                        "children": {
-                          "copy": {
-                            "_title": "Copiar"
+                        "peopleTab": {
+                          "placement": {
+                            "_tab": "Personas"
                           },
-                          "revoke": {
-                            "_title": "Revocar"
+                          "children": {
+                            "branchTitle": {
+                              "_text": "Compartir parte de su estado con una persona"
+                            },
+                            "branchNote": {
+                              "_text": "Lo que usted fija en esta app, desde la ruta hacia abajo, lo ve la persona cuando lo monta en su hoja Capas y montajes. Lectura y escritura le permite cambiarlo en su estado."
+                            },
+                            "branchNone": {
+                              "_text": "Una rama se comparte con las demás personas de la organización de la app. No hay nadie para elegir."
+                            },
+                            "branchPerson": {
+                              "_label": "Persona"
+                            },
+                            "branchPath": {
+                              "_label": "Ruta"
+                            },
+                            "branchMake": {
+                              "children": {
+                                "right": {
+                                  "_label": "Puede",
+                                  "options": {
+                                    "read": {
+                                      "_label": "Leer"
+                                    },
+                                    "write": {
+                                      "_label": "Leer y escribir"
+                                    }
+                                  }
+                                },
+                                "share": {
+                                  "_title": "Compartir la rama"
+                                }
+                              }
+                            },
+                            "branches": {
+                              "_empty": "Todavía no hay ramas compartidas.",
+                              "row": {
+                                "children": {
+                                  "revoke": {
+                                    "_title": "Revocar"
+                                  }
+                                }
+                              }
+                            }
                           }
                         }
                       }

@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { MAX_MOUNTS, OWN_MOUNT } from '@punyts/stateui-app/core';
+import { isMountPath, MAX_MOUNTS, OWN_MOUNT } from '@punyts/stateui-app/core';
 import type { UiPart } from '../../stateui/domain/UiPart.js';
 import type { JsonObject } from '../../stateui/domain/JsonValue.js';
 import { mountEntries, MOUNT_KEY } from '../../stateui/infrastructure/sync/MountLayer.js';
@@ -9,12 +9,17 @@ import type { StateUiServices } from '../../stateui/config/stateUiServices.js';
 import type { OwnerNumbers } from '../../node/index.js';
 import type { StateGrants } from '../grants/StateGrants.js';
 import type { EdgeStores } from '../stores/index.js';
+import { OrgError } from '../stores/orgs.js';
 
 export interface MountRouteContext {
     /** Absent when the server cannot sign (no `EDGE_SECRET_KEY`): nothing can be shared, so nothing mounted */
     readonly grants: StateGrants | undefined;
     readonly directory: EdgeStores['directory'];
     readonly owners: OwnerNumbers;
+    /** The people of an org, whom a person may share a branch of their state of the org's app with */
+    readonly members: (userId: string, orgId: string) => Promise<ReadonlyArray<{ readonly userId: string; readonly name: string }>>;
+    /** Tells the relays of revoked grants, as `POST /grants/<id>/revoke` does */
+    readonly revoked?: (revoked: Array<{ id: string; expires: number }>) => void;
     readonly readJson: (request: IncomingMessage) => Promise<unknown>;
     readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
 }
@@ -41,7 +46,37 @@ export interface Mountable {
     readonly write: boolean;
 }
 
+/** A branch of the person's own state of the app shared with someone, as the Share sheet lists it */
+export interface BranchShare {
+    readonly id: string;
+    readonly person: string;
+    readonly personName: string;
+    readonly path: string;
+    readonly write: boolean;
+}
+
 const REMOVE = /^\/mounts\/(m[0-9a-f]{8})\/remove$/;
+const BRANCH_REVOKE = /^\/branches\/([0-9a-fA-F-]{36})\/revoke$/;
+
+/**
+ * Runs the work of one key one after another: a mount route reads `$.mounts`, changes it and writes it whole, so two
+ * changes of a person's mounts of an app at the same moment would otherwise lose one. The queue is this server's, where
+ * the person's instance of the app is claimed
+ */
+export class KeyedQueue {
+    private readonly tails = new Map<string, Promise<unknown>>();
+
+    run<T>(key: string, work: () => Promise<T>): Promise<T> {
+        const before = this.tails.get(key) ?? Promise.resolve();
+        const result = before.then(work, work);
+        const tail = result.catch(() => undefined);
+        this.tails.set(key, tail);
+        void tail.then(() => {
+            if (this.tails.get(key) === tail) this.tails.delete(key);
+        });
+        return result;
+    }
+}
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
@@ -71,10 +106,81 @@ function mountsIn(order: readonly string[], entries: ReadonlyMap<string, MountEn
  * the shares that can be mounted), `POST /edit/<id>/mounts` `{ grant }` (mounts a share on top),
  * `POST /edit/<id>/mounts/order` `{ keys }` (the mounts and `own` in a new order) and
  * `POST /edit/<id>/mounts/<key>/remove`. Each answers as `GET` does. The routes write `$.mounts` and the instance's
- * `MountLayer` follows it
+ * `MountLayer` follows it; the changes of one person's mounts of one app run one at a time (`KeyedQueue`).
+ *
+ * The Share sheet's branch shares, of the same instance: `GET /edit/<id>/branches` (the people of the app's org who
+ * can be chosen, and the branches shared now), `POST /edit/<id>/branches` `{ person, path, right }` (`read` or
+ * `write`, which is read and write) and `POST /edit/<id>/branches/<grant>/revoke`, each answering as `GET` does
  */
 export function mountRoutes(context: MountRouteContext): (request: IncomingMessage, response: ServerResponse, method: string, what: string, place: MountPlace) => Promise<boolean> {
     const { grants } = context;
+    const queue = new KeyedQueue();
+
+    /** The people a branch can be shared with: the app's org's, without the person */
+    async function peopleOf(place: MountPlace): Promise<Array<{ readonly id: string; readonly name: string }>> {
+        if (place.orgId === undefined) return [];
+        return (await context.members(place.userId, place.orgId)).filter((member) => member.userId !== place.userId).map((member) => ({ id: member.userId, name: member.name }));
+    }
+
+    async function branches(response: ServerResponse, place: MountPlace, status = 200): Promise<void> {
+        const people = await peopleOf(place);
+        const shared = grants === undefined ? [] : await grants.branchesSharedBy(place.userId, place.app.id);
+        const names = await namesOf(shared.map((share) => share.subject));
+        const rows: BranchShare[] = shared.map((share) => ({ id: share.id, person: share.subject, personName: names.get(share.subject) ?? '', path: share.prefix, write: share.rights.includes('write') }));
+        context.sendJson(response, status, { available: grants !== undefined, people, branches: rows });
+    }
+
+    async function branchRoute(request: IncomingMessage, response: ServerResponse, method: string, what: string, place: MountPlace): Promise<boolean> {
+        if (what === '/branches' && method === 'GET') {
+            await branches(response, place);
+            return true;
+        }
+        if (method !== 'POST') return false;
+        if (grants === undefined) {
+            context.sendJson(response, 409, { message: 'This server cannot share state: it has no signing key.' });
+            return true;
+        }
+        if (what === '/branches') {
+            const body = await context.readJson(request);
+            const person = isRecord(body) && typeof body['person'] === 'string' ? body['person'] : '';
+            const path = isRecord(body) && typeof body['path'] === 'string' ? body['path'].trim() : '';
+            const right = isRecord(body) ? body['right'] : undefined;
+            if (!(await peopleOf(place)).some((each) => each.id === person)) {
+                context.sendJson(response, 400, { message: 'Choose a person of the app’s org.' });
+                return true;
+            }
+            if (!isMountPath(path)) {
+                context.sendJson(response, 400, { message: 'A branch is a path under $.screens or $.app, such as $.screens.home.' });
+                return true;
+            }
+            if (right !== 'read' && right !== 'write') {
+                context.sendJson(response, 400, { message: 'Choose read, or read and write.' });
+                return true;
+            }
+            try {
+                await grants.issue({ issuer: place.userId, subject: person, address: `${place.userId}/instance/${place.app.id}`, prefix: path, rights: right === 'write' ? ['read', 'write'] : ['read'] });
+            } catch (error) {
+                // the org's policy, or a refusal of the grant itself
+                if (!(error instanceof OrgError)) throw error;
+                context.sendJson(response, error.status, { message: error.message });
+                return true;
+            }
+            await branches(response, place, 201);
+            return true;
+        }
+        const revoking = BRANCH_REVOKE.exec(what);
+        if (revoking !== null) {
+            const id = (revoking[1] as string).toLowerCase();
+            if (!(await grants.branchesSharedBy(place.userId, place.app.id)).some((share) => share.id === id)) {
+                context.sendJson(response, 404, { message: 'That share is not there any more.' });
+                return true;
+            }
+            context.revoked?.(await grants.revoke(place.userId, id));
+            await branches(response, place);
+            return true;
+        }
+        return false;
+    }
 
     /** People's names by their ids, for the sheet */
     async function namesOf(ids: readonly string[]): Promise<Map<string, string>> {
@@ -115,13 +221,8 @@ export function mountRoutes(context: MountRouteContext): (request: IncomingMessa
         context.sendJson(response, status, { layers, mountable: shares.map((share) => ({ ...share, ownerName: names.get(share.owner) ?? '' })), max: MAX_MOUNTS });
     }
 
-    return async (request, response, method, what, place) => {
-        if (what !== '/mounts' && !what.startsWith('/mounts/')) return false;
-        if (what === '/mounts' && method === 'GET') {
-            await answer(response, place);
-            return true;
-        }
-        if (method !== 'POST') return false;
+    /** A change of the mounts: reads `$.mounts`, changes it and writes it whole */
+    async function change(request: IncomingMessage, response: ServerResponse, what: string, place: MountPlace): Promise<boolean> {
         const value = await place.services.instanceStates.mountsOf(place.app, place.userId);
         const entries = new Map(mountEntries(value));
         const order = orderOf(value);
@@ -173,5 +274,17 @@ export function mountRoutes(context: MountRouteContext): (request: IncomingMessa
             return true;
         }
         return false;
+    }
+
+    return async (request, response, method, what, place) => {
+        if (what === '/branches' || what.startsWith('/branches/')) return branchRoute(request, response, method, what, place);
+        if (what !== '/mounts' && !what.startsWith('/mounts/')) return false;
+        if (what === '/mounts' && method === 'GET') {
+            await answer(response, place);
+            return true;
+        }
+        if (method !== 'POST') return false;
+        // one change of a person's mounts of an app at a time
+        return queue.run(`${place.userId}/${place.app.id}`, () => change(request, response, what, place));
     };
 }

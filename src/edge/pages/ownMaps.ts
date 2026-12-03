@@ -172,6 +172,14 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'teamDefaults.hidden',
             'defaultsNotePart.hidden'
         ],
+        '$.data.sharing.noBranchPeople': [
+            'branchPerson.hidden',
+            'branchPath.hidden',
+            'branchMakePart.hidden'
+        ],
+        '$.data.sharing.hasBranchPeople': [
+            'branchNonePart.hidden'
+        ],
         '$.data.appearance.noPersonas': [
             'persona.hidden'
         ],

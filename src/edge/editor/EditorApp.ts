@@ -69,6 +69,11 @@ export const EDITOR_HEARING: Hearing = {
     'mountDown.press': { name: 'mountDown', from: 'row.id' },
     'mountRemove.press': { name: 'mountRemove', from: 'row.id' },
     'mountAdd.press': { name: 'mountAdd', from: 'row.id' },
+    'branchPerson.change': { name: 'branchPerson' },
+    'branchPath.change': { name: 'branchPath', from: 'value.value' },
+    'branchRight.change': { name: 'branchRight' },
+    'branchShare.press': { name: 'branchShare' },
+    'branchRevoke.press': { name: 'branchRevoke', from: 'row.id' },
     'language.change': { name: 'language' },
     'feedbackKind.change': { name: 'feedbackKind' },
     'feedbackText.change': { name: 'feedbackText' },
@@ -144,7 +149,7 @@ export const EDITOR_HEARING: Hearing = {
 const HIDDEN_AT_FIRST = [
     'noSelection', 'noDetail', 'noFocus', 'noDataLine', 'noNotice', 'cannotRemove', 'notWorking', 'notBlank', 'noStatus', 'noModels', 'noMessages', 'noContinue',
     'isHome', 'notHome', 'noScreensStatus', 'notInOrg', 'noConnectionsStatus', 'cannotManage', 'noSharedStatus', 'cannotManageData', 'noBudget', 'noShownIn',
-    'noPersonas', 'noPersonaNote'
+    'noPersonas', 'noPersonaNote', 'noBranchPeople', 'hasBranchPeople'
 ];
 
 /**
@@ -196,12 +201,26 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     ],
     // The Share sheet: what a new link allows, whether the org may open the app, whether the editor runs the org's team
     // defaults of it (docs/design/instance-layers-and-history.md), and what the last change said
-    sharing: [...texts('shareStatus'), { op: 'set', field: 'shareRight', type: 'string', default: 'use' }, ...flags('orgOpen', 'teamDefaults', 'notInOrg')],
-    // The Appearance and language sheet: what the last choice said. The choices are the person's settings, which the
-    // editor shows as any app does (`$.theme.active.mode`, `.motion`, `$.locale`, docs/design/person-settings.md), and
-    // the persona this device uses ('-' for the base settings) among the person's personas, with the note shown while one is
+    sharing: [
+        ...texts('shareStatus', 'branchPerson'),
+        { op: 'set', field: 'shareRight', type: 'string', default: 'use' },
+        ...flags('orgOpen', 'teamDefaults', 'notInOrg'),
+        // A branch of the person's own state shared with a person of the app's org: who, the path and the right, and
+        // the people to choose from (docs/design/instance-layers-and-history.md, "Mounts")
+        { op: 'set', field: 'branchPeople', type: 'object', default: {} },
+        { op: 'set', field: 'branchPath', type: 'string', default: '$.screens.home' },
+        { op: 'set', field: 'branchRight', type: 'string', default: 'read' },
+        ...flags('noBranchPeople', 'hasBranchPeople')
+    ],
+    // The Appearance and language sheet: what the last choice said, the look in use that its menus show (the person's
+    // settings, docs/design/person-settings.md; the shell writes it, since the editor's own `$.theme.active` and
+    // `$.locale` are not set while a setting is the system's), and the persona this device uses ('-' for the base
+    // settings) among the person's personas, with the note shown while one is
     appearance: [
         ...texts('prefsStatus'),
+        { op: 'set', field: 'lookMode', type: 'string', default: 'system' },
+        { op: 'set', field: 'lookMotion', type: 'string', default: 'system' },
+        { op: 'set', field: 'lookLanguage', type: 'string', default: 'en' },
         { op: 'set', field: 'persona', type: 'string', default: '-' },
         { op: 'set', field: 'personas', type: 'object', default: {} },
         ...flags('noPersonas', 'noPersonaNote')

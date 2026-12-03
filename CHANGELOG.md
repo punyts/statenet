@@ -1,6 +1,24 @@
 # Changelog
 
 ## Unreleased
+- **Branches are shared with a person on the editor's Share sheet** (docs/design/instance-layers-and-history.md,
+  "Mounts"). `mountRoutes.ts`: `GET /edit/<id>/branches` answers the people of the app's org who can be chosen and
+  the branches of the person's own instance shared now; `POST /edit/<id>/branches` `{ person, path, right }` shares
+  one (a person of the org, a mount path, `read` or `write`) and `POST /edit/<id>/branches/<grant>/revoke` revokes
+  one and tells the relays; each answers as `GET` does. `StateGrants.branchesSharedBy` lists the live shares of a
+  person's instance of an app. `shell.ts` and `text.ts` (en, de, fr, es): the sheet loads them when it opens, shares
+  and revokes (with a confirmation); `EditorApp.ts` adds the `sharing` record's `branchPerson`, `branchPeople`,
+  `branchPath`, `branchRight`, `noBranchPeople`, `hasBranchPeople` and the `branch*` events; `ownMaps.ts` their
+  places. Test: stateui-pg `mounts.test.ts` ("should share a branch of the person's own state with a person of the
+  org, list it and revoke it", "should refuse a branch share with someone outside the org, at a path that is no
+  branch, or with no right"), e2e `mounts.spec.ts`.
+- **Fix: the mount routes serialize their changes per person and app.** `KeyedQueue` in `mountRoutes.ts` runs the
+  `POST` routes of one person's mounts of one app one at a time, so two changes at the same moment no longer lose
+  one. Test: stateui-pg `mounts.test.ts` ("should keep both of two mounts asked for at the same moment").
+- **Fix: the editor's Appearance sheet shows the look in use.** The `appearance` record has `lookMode`, `lookMotion`
+  and `lookLanguage`, which `shell.ts` writes from the page (`lookNow`) when the editor is ready, after each change
+  of the settings and after a choice that was not saved; the menus no longer show empty while a setting is the
+  system's (docs/design/person-settings.md). Test: e2e `personas.spec.ts`.
 - **Mounts** (docs/design/instance-layers-and-history.md, "Mounts"). A person mounts a branch of another person's
   instance of the same app that was shared with them by a grant. `$.mounts` in their instance lists the mounts in
   order (`m<8 hex>` keys, `own` for the instance), written only by the server and kept out of history;

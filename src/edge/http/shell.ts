@@ -604,6 +604,35 @@ async function loadLinks() {
     } catch { shareSays(T['share.loadFailed']); }
 }
 /**
+ * The Share sheet's branch shares (docs/design/instance-layers-and-history.md, "Mounts"): a branch of the person's own
+ * state of the app, shared with a person of the app's org, who mounts it; the shares now, each revoked on its row
+ */
+let branchPerson = '';
+let branchPath = '$.screens.home';
+let branchRight = 'read';
+function showBranches(body) {
+    const people = Array.isArray(body.people) ? body.people : [];
+    if (!people.some((person) => person.id === branchPerson)) branchPerson = people.length > 0 ? people[0].id : '';
+    ed({ branchPeople: Object.fromEntries(people.map((person) => [person.id, { _label: person.name || person.id }])), branchPerson, noBranchPeople: people.length === 0, hasBranchPeople: people.length > 0 });
+    list('branches', (Array.isArray(body.branches) ? body.branches : []).map((share) => ({ id: share.id, title: share.personName || T['mounts.someone'], note: share.path + ' · ' + (share.write ? T['mounts.write'] : T['mounts.read']) })));
+}
+async function loadBranches() {
+    try {
+        const response = await fetch(base + '/branches');
+        if (!response.ok) throw new Error('refused');
+        showBranches(await response.json());
+    } catch { shareSays(T['branch.loadFailed']); }
+}
+async function branchChange(path, body, said) {
+    try {
+        const response = await fetch(base + '/branches' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok) { shareSays(answer.message || T['chat.requestRefused']); return; }
+        showBranches(answer);
+        shareSays(said);
+    } catch { shareSays(T['chat.requestRefused']); }
+}
+/**
  * The component library beside the rail: shown when the editor opens on a wide window, and after that as the person
  * last left it in this browser. The rail's button is soft while it shows. A fitted board fits again around it (screens.js)
  */
@@ -770,7 +799,7 @@ async function mountChange(path, body, said) {
 /** Opens or closes a sheet or a panel the address names, as its button would */
 function openNamed(name, open) {
     switch (name) {
-        case 'share': showSheet('share', open); if (open) { shareSays(''); void loadLinks(); } return;
+        case 'share': showSheet('share', open); if (open) { shareSays(''); void loadLinks(); void loadBranches(); } return;
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', open); return;
         case 'mounts': ed({ mountsStatus: '' }); showSheet('mounts', open); if (open) void loadMounts(); return;
         case 'feedback': ed({ feedbackStatus: '' }); showSheet('feedback', open); return;
@@ -913,8 +942,7 @@ async function choose(change) {
         await window.magneticSettings.write(change);
         ed({ prefsStatus: '' });
     } catch {
-        ed({ prefsStatus: T['prefs.failed'] });
-        if (panel) panel.view({ mode: document.documentElement.dataset.mode || 'system', motion: document.documentElement.dataset.motion || 'system', locale: document.documentElement.lang || 'en' });
+        ed({ prefsStatus: T['prefs.failed'], ...lookNow() });
         if (change.persona !== undefined) ed({ persona: personaNow });
     }
 }
@@ -922,6 +950,15 @@ async function choose(change) {
 // The person's settings changed (here, on another page or another device): the editor and the app show the new look,
 // and the Appearance sheet the persona this device uses among the person's personas ('-' for the base settings)
 let personaNow = '-';
+/**
+ * The look in use, which the Appearance sheet's menus show (the appearance record): the editor's own $.theme.active
+ * and $.locale are not set while a setting is the system's, and the editor runs in the app's language
+ */
+function lookNow() {
+    const root = document.documentElement;
+    return { lookMode: root.dataset.mode || 'system', lookMotion: root.dataset.motion || 'system', lookLanguage: root.lang || 'en' };
+}
+readyListeners.push(() => ed(lookNow()));
 window.addEventListener('magnetic:settings', (event) => {
     const detail = event.detail;
     if (Array.isArray(detail.personas)) {
@@ -929,6 +966,7 @@ window.addEventListener('magnetic:settings', (event) => {
         personaNow = typeof detail.persona === 'string' && detail.persona !== '' ? detail.persona : '-';
         ed({ personas: Object.fromEntries([['-', { _label: T['prefs.basePersona'] }], ...names.map((name) => [name, { _label: name }])]), persona: personaNow, noPersonas: names.length === 0, noPersonaNote: personaNow === '-' });
     }
+    ed(lookNow());
     const changed = detail.changed;
     if (Object.keys(changed).length === 0) return;
     if (panel) panel.view(changed);
@@ -945,7 +983,7 @@ heardListeners.push((name, payload) => {
         case 'turn': turned = !turned; setSize(size); return;
         case 'zoomIn': case 'zoomOut': case 'zoomReset': case 'zoomFit': zoom(name); return;
         case 'tool': if (typeof value === 'string' && value) setTool(value); return;
-        case 'share': if (editorState.shareHidden === false) { showSheet('share', false); return; } showSheet('share', true); shareSays(''); void loadLinks(); return;
+        case 'share': if (editorState.shareHidden === false) { showSheet('share', false); return; } showSheet('share', true); shareSays(''); void loadLinks(); void loadBranches(); return;
         case 'shareClose': showSheet('share', false); return;
         case 'shareRight': if (typeof value === 'string') shareRight = value; return;
         case 'shareMake': void (async () => {
@@ -976,6 +1014,12 @@ heardListeners.push((name, payload) => {
             shareSays(T['share.revokedDone']);
             await loadLinks();
         })(); return;
+        // The menus write the sharing record themselves: kept here too, so what the page writes next is compared with it
+        case 'branchPerson': if (typeof value === 'string') { branchPerson = value; editorState.branchPerson = value; } return;
+        case 'branchPath': branchPath = typeof value === 'string' ? value : ''; editorState.branchPath = branchPath; return;
+        case 'branchRight': if (value === 'read' || value === 'write') { branchRight = value; editorState.branchRight = value; } return;
+        case 'branchShare': void branchChange('', { person: branchPerson, path: branchPath, right: branchRight }, T['branch.shared']); return;
+        case 'branchRevoke': if (confirm(T['branch.revokeConfirm'])) void branchChange('/' + encodeURIComponent(String(value)) + '/revoke', {}, T['branch.revoked']); return;
         case 'prefs': ed({ prefsStatus: '' }); showSheet('prefs', editorState.prefsHidden !== false); return;
         case 'prefsClose': showSheet('prefs', false); return;
         case 'mounts': { const open = editorState.mountsHidden !== false; ed({ mountsStatus: '' }); showSheet('mounts', open); if (open) void loadMounts(); return; }
@@ -998,11 +1042,12 @@ heardListeners.push((name, payload) => {
         // Kept in the editor's data too, so clearing it after sending clears the field
         case 'feedbackText': feedbackText = String(value || ''); ed({ feedbackText }); return;
         case 'feedbackSend': void sendFeedback(); return;
-        case 'mode': if (typeof value === 'string' && value !== document.documentElement.dataset.mode) void choose({ mode: value }); return;
-        case 'motion': if (typeof value === 'string' && value !== (document.documentElement.dataset.motion || 'system')) void choose({ motion: value }); return;
+        // The menus write the appearance record themselves: kept here too, so a choice not saved is written back
+        case 'mode': if (typeof value === 'string' && value !== document.documentElement.dataset.mode) { editorState.lookMode = value; void choose({ mode: value }); } return;
+        case 'motion': if (typeof value === 'string' && value !== (document.documentElement.dataset.motion || 'system')) { editorState.lookMotion = value; void choose({ motion: value }); } return;
         // The persona this device uses: '-' is the base settings. The page's own write of the menu is heard too, and changes nothing
         case 'persona': if (typeof value === 'string' && value !== personaNow) void choose({ persona: value === '-' ? '' : value }); return;
-        case 'language': if (typeof value === 'string' && value !== document.documentElement.lang) void choose({ language: value }); return;
+        case 'language': if (typeof value === 'string' && value !== document.documentElement.lang) { editorState.lookLanguage = value; void choose({ language: value }); } return;
         case 'chat.send': void sendRequest(value); return;
         case 'chatToggle': showChat(!chatOpen); return;
         case 'chatClose': showChat(false); return;
