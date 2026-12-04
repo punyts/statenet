@@ -91,7 +91,7 @@ export interface BrowserToolDependencies {
     readonly useCases: Pick<UiBuilderUseCases, 'findPartApp' | 'getPartState'>;
     readonly browser: Pick<PreviewBrowser, 'open' | 'screenshot' | 'interact'>;
     readonly instanceViews: RunTargetDependencies['instanceViews'];
-    /** The URL a person opens for an app, such as `http://127.0.0.1:4100/apps/<id>` */
+    /** The URL a person opens for an app, such as `https://magnetic.example/apps/<id>` behind a proxy */
     readonly viewUrl: (appId: string) => string;
 }
 

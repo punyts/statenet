@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **`ui_preview` gives the public address of the app behind a proxy.** Fix: the agent tools were given the address
+  the headless page opens, built from the server's loopback origin, so the hosted MCP answered
+  `http://127.0.0.1:4300/apps/<id>`, which no one outside the host can open. The tools now get
+  `<publicOrigin>/apps/<id>` (the loopback origin without one); the headless page still loads over loopback. Covered
+  by stateui-pg's `agentBrowser.browser.test.ts`.
 - **The system seed's editor rail stays clear of the top corners and the chat bar on a short window.** Fix:
   `seed/1/component/magnetic-editor.json` regenerated from stateui-mcp: the centred rail gets a maximum height and
   scrolls. Covered by stateui-mcp's `test/systemSeed.test.ts`.

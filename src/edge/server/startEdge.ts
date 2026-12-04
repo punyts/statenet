@@ -765,8 +765,10 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const agentSessions = new AgentSessions();
     /** The agent's headless browsers, one engine with a context per workspace, when the backend has them */
     const agentBrowsers = agentBrowser && options.browser === undefined ? backend.agentBrowsers : undefined;
-    /** The address a person opens for an app */
+    /** The address the agent's headless page opens for an app: the server itself, over loopback */
     const viewUrl = (appId: string): string => `${origin}/apps/${appId}`;
+    /** The address a person opens for an app, which ui_preview gives: behind a proxy, the public origin */
+    const personUrl = (appId: string): string => `${publicOrigin ?? origin}/apps/${appId}`;
     const workspaces = new Workspaces(
         {
             open: async (workspaceId) => {
@@ -861,7 +863,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const toolsOf = (services: StateUiServices): readonly UiToolDefinition[] => {
         let found = tools.get(services);
         if (found === undefined) {
-            found = createAgentTools({ ...services, viewUrl });
+            found = createAgentTools({ ...services, viewUrl: personUrl });
             tools.set(services, found);
         }
         return found;
