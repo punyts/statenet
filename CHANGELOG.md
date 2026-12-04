@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **The system seed's editor rail stays clear of the top corners and the chat bar on a short window.** Fix:
+  `seed/1/component/magnetic-editor.json` regenerated from stateui-mcp: the centred rail gets a maximum height and
+  scrolls. Covered by stateui-mcp's `test/systemSeed.test.ts`.
 - **A reconnected view says ready again, so `ui_screenshot` on the agent's page renders.** Fix: after a definition
   write or an instance move restarted the authority, the headless page's socket reconnected and the hub attached it
   again as not ready; the page then reported only `rendered`, never `ready`, unless it loaded the app again, so
