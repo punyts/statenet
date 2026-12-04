@@ -63,6 +63,7 @@ function sectionsText({ index, presets }: GuideContext): string {
             '7. Logic: ui_logic_write for the machines, rules and tables of the app or of a logic module.',
             '8. Check: ui_validate, then ui_preview, ui_screenshot with fullPage: true and again with width: 375 (a phone), and ui_interact to try what the user will do.'
         ].join('\n'),
+        'The live view: once the app exists, call ui_preview and open its url in a browser for the user if you can, so they watch every write land.',
         'A weak search result means nothing fitted well: say the need another way, narrow a component search with a category from the index below, or build from components.',
         ...(presets.length > 0 ? [`Theme presets for ui_theme_create (preset): ${presets.join(', ')}.`] : []),
         categoryIndexText(index)

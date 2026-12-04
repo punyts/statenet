@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The build steps tell an MCP client to open the live view for the person.** After step 8 the server instructions
+  now say: once the app exists, call `ui_preview` and open its url in a browser for the user if you can, so they
+  watch every write land. Magnetic's own agent is told the person already watches the app beside the chat and not to
+  open one. Covered by `src/edge/agent/AgentSessions.test.ts` and stateui-mcp's `test/toolSet.test.ts`.
 - **`ui_preview` gives the public address of the app behind a proxy.** Fix: the agent tools were given the address
   the headless page opens, built from the server's loopback origin, so the hosted MCP answered
   `http://127.0.0.1:4300/apps/<id>`, which no one outside the host can open. The tools now get

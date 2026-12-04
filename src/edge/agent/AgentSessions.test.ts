@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AgentSessions } from './AgentSessions.js';
 import { BROWSER_TOOLS, withheldTools } from './AgentTurns.js';
-import { magneticInstructions } from './instructions.js';
+import { agentSystemPrompt, magneticInstructions } from './instructions.js';
 
 describe('AgentSessions', () => {
     it('should keep one session per workspace, ending the one before', () => {
@@ -57,6 +57,15 @@ describe("The agent's browser tools", () => {
         expect(withBrowser).toContain('then ui_screenshot each screen you changed');
         expect(withBrowser).not.toContain('are not available here');
         expect(without).toContain('ui_preview, ui_screenshot and ui_interact are not available here');
+    });
+
+    it('should tell the agent that the person already watches the live view, which an MCP client is told to open', () => {
+        // Act
+        const instructions = agentSystemPrompt({ categoryIndex: [], presets: [] }, true, 40);
+
+        // Assert
+        expect(instructions).toContain('open its url in a browser for the user');
+        expect(instructions).toContain('which the person already watches: do not open one for them');
     });
 
     it('should tell the agent the tool-call limit of a turn from the limits', () => {
