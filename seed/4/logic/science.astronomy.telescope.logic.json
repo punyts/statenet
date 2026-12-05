@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "beda42a5-025a-58cb-b4c6-4a2dad955815",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "telescopes": {
+      "model": "science.astronomy.telescope.telescope"
+    },
+    "instrumentConfigs": {
+      "model": "science.astronomy.telescope.instrumentConfig"
+    }
+  },
+  "params": {},
+  "rules": {
+    "telescopeFlow": {
+      "when": {
+        "path": "$.data.telescopes.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['operational>engineering', 'engineering>operational', 'operational>shutdown', 'shutdown>operational', 'shutdown>decommissioned', 'engineering>decommissioned']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "telescopes.status: not a transition of its machine"
+        }
+      ]
+    },
+    "nameUnique": {
+      "when": {
+        "path": "$.data.telescopes.{id}.name",
+        "if": "$trigger && count($.data.telescopes, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "telescopes: a telescope of that name exists"
+        }
+      ]
+    },
+    "decommissionedMountsNothing": {
+      "when": {
+        "path": "$.data.instrumentConfigs.{id}.active",
+        "if": "$trigger === true && at(at($.data.telescopes, $.data.instrumentConfigs.{id}.telescope), 'status') === 'decommissioned'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "instrumentConfigs: a decommissioned telescope mounts nothing"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5b19d7236dfa4818a8b56c87f2520833c45af92f0047912774f12dd4d00df459"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "85136ca9-384e-5fbe-baa8-d70d3693a52b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A sequence record: its alphabet, length, organism, accession and source sample",
+  "purposes": [
+    "sequence register",
+    "sequences submitted to GenBank",
+    "DNA and protein sequences",
+    "accession numbers of our sequences"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "accession": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[A-Z]{1,6}_?[0-9]{5,9}(\\.[0-9]+)?$"
+      },
+      "label": "Accession"
+    },
+    "alphabet": {
+      "type": "code",
+      "required": true,
+      "label": "Alphabet",
+      "reference": "science.biology.sequence.alphabet"
+    },
+    "length": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Length"
+    },
+    "circular": {
+      "type": "boolean",
+      "default": false,
+      "label": "Circular"
+    },
+    "organism": {
+      "type": "reference",
+      "label": "Organism",
+      "model": "science.taxon.taxonName"
+    },
+    "organismName": {
+      "type": "string",
+      "label": "Organism"
+    },
+    "definition": {
+      "type": "string",
+      "label": "Definition"
+    },
+    "gcContent": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "GC %"
+    },
+    "residues": {
+      "type": "string",
+      "label": "Residues"
+    },
+    "sample": {
+      "type": "reference",
+      "label": "Source sample",
+      "model": "science.sample.sample"
+    },
+    "submittedOn": {
+      "type": "date",
+      "label": "Submitted on"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "science.biology.sequence.sequenceStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:98929cb820298497755a42f2964e865912a3089d0b0088245bd9fc6af218f5e2"
+  }
+}

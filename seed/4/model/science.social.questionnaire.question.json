@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "73f154fa-6af1-5f0f-b6cf-a5f902a8e6a0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A question of a questionnaire: its variable name, wording, type and order",
+  "purposes": [
+    "survey questions",
+    "question wording",
+    "variable names",
+    "question order and routing"
+  ],
+  "fields": {
+    "questionnaire": {
+      "type": "reference",
+      "required": true,
+      "label": "Questionnaire",
+      "model": "science.social.questionnaire.questionnaire"
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Order"
+    },
+    "variable": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[a-z][a-zA-Z0-9]*$"
+      },
+      "label": "Variable"
+    },
+    "text": {
+      "type": "string",
+      "required": true,
+      "label": "Wording"
+    },
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "science.social.questionnaire.questionType"
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "label": "Required"
+    },
+    "routing": {
+      "type": "string",
+      "label": "Routing"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:77a4f1c4b7cbe7f0f0cb4a457d038aee725e4c06a189c273e52049190396f099"
+  }
+}

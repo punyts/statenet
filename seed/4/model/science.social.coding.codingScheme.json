@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "9a73d700-cfc7-55dc-b451-4740014013cf",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A coding scheme for open answers: its name, version and status",
+  "purposes": [
+    "codebook",
+    "coding frame for open questions",
+    "coding scheme versions"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "survey": {
+      "type": "reference",
+      "label": "Survey",
+      "model": "science.social.socialSurvey.survey"
+    },
+    "question": {
+      "type": "reference",
+      "label": "Question",
+      "model": "science.social.questionnaire.question"
+    },
+    "version": {
+      "type": "string",
+      "label": "Version"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "science.social.coding.schemeStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35680138dc922f1c59139cd90c9da4e89e2ec7d51f92942befed79a1d91a678e"
+  }
+}

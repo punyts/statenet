@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "196afc84-170e-5264-b348-c3f2a8a6d236",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Cover of each plot visit as bars, with the average cover",
+  "purposes": [
+    "vegetation cover chart",
+    "compare plots by cover",
+    "bare ground by plot"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Ground cover",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "vegetation": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Average vegetation",
+                "value": 56.5,
+                "format": "percent"
+              }
+            }
+          },
+          "bare": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Average bare ground",
+                "value": 16.8,
+                "format": "percent"
+              }
+            }
+          },
+          "plots": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Plots recorded",
+                "value": 4
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.plotVisits",
+        "x": "plotCode",
+        "series": {
+          "vegetationCover": {
+            "field": "vegetationCover",
+            "_label": "Vegetation"
+          },
+          "bareGround": {
+            "field": "bareGround",
+            "_label": "Bare ground"
+          },
+          "litter": {
+            "field": "litter",
+            "_label": "Litter"
+          }
+        },
+        "_title": "Cover (%)"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Ground cover",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "visits": {
+      "type": "path",
+      "default": "$.data.plotVisits",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The plot visits"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4e25d808838f8ce301f0a885789281e4ed2bd3453d2686b1ff9fbe8348ac0f0c"
+  }
+}

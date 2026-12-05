@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "9f5a9c39-f0c4-504a-b654-bf44329f0d87",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "runs": {
+      "model": "science.physics.run.run"
+    },
+    "runPeriods": {
+      "model": "science.physics.run.runPeriod"
+    }
+  },
+  "params": {},
+  "rules": {
+    "runFlow": {
+      "when": {
+        "path": "$.data.runs.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['configuring>running', 'running>ended', 'configuring>aborted', 'running>aborted']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "runs.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.runs.{id}.number",
+        "if": "$trigger && count($.data.runs, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "runs: the run number is taken"
+        }
+      ]
+    },
+    "runsThruAfterFrom": {
+      "when": {
+        "path": "$.data.runs.{id}.end",
+        "if": "$trigger && $.data.runs.{id}.start && $trigger < $.data.runs.{id}.start"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "runs: end before start"
+        }
+      ]
+    },
+    "runsFromBeforeThru": {
+      "when": {
+        "path": "$.data.runs.{id}.start",
+        "if": "$trigger && $.data.runs.{id}.end && $trigger > $.data.runs.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "runs: start after end"
+        }
+      ]
+    },
+    "runPeriodsThruAfterFrom": {
+      "when": {
+        "path": "$.data.runPeriods.{id}.endsOn",
+        "if": "$trigger && $.data.runPeriods.{id}.startsOn && $trigger < $.data.runPeriods.{id}.startsOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "runPeriods: endsOn before startsOn"
+        }
+      ]
+    },
+    "runPeriodsFromBeforeThru": {
+      "when": {
+        "path": "$.data.runPeriods.{id}.startsOn",
+        "if": "$trigger && $.data.runPeriods.{id}.endsOn && $trigger > $.data.runPeriods.{id}.endsOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "runPeriods: startsOn after endsOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f89c43cce74c4bc5b1f7170a6ada12e75e57d7c08de74eaeea33efa37f18e155"
+  }
+}

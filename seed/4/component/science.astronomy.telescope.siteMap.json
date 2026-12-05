@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "58e436e5-adce-5923-8cd1-4991f1d0a80a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Telescopes as pins on a map at their sites, beside the list",
+  "purposes": [
+    "observatory map",
+    "where our telescopes are",
+    "sites of the network"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sites",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Telescopes",
+        "lat": 0,
+        "lng": -60,
+        "zoom": 2,
+        "<-markers": "$.data.telescopes",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Telescopes",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.telescopes",
+            "columns": {
+              "name": {
+                "_title": "Telescope",
+                "field": "name",
+                "minWidth": 120
+              },
+              "siteName": {
+                "_title": "Site",
+                "field": "siteName"
+              },
+              "aperture": {
+                "_title": "Aperture (m)",
+                "field": "aperture",
+                "align": "end"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sites",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "telescopes": {
+      "type": "path",
+      "default": "$.data.telescopes",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.children.table.<-items"
+      ],
+      "description": "The telescopes with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3ba7f3e3a5cb60a7816538824924eabd37a5b18eb11b92789e3522adcfda73ca"
+  }
+}

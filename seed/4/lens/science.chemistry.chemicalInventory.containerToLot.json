@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "e4342bfc-9126-5364-bf8f-02818a68eaac",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A chemical container as a material lot: its compound as the material, its amount, place and dates",
+  "from": "science.chemistry.chemicalInventory.container",
+  "to": "science.material.lot",
+  "operations": {
+    "asMaterial": {
+      "op": "rename",
+      "field": "compound",
+      "to": "material"
+    },
+    "asAmount": {
+      "op": "rename",
+      "field": "volume",
+      "to": "amount"
+    },
+    "asReceived": {
+      "op": "rename",
+      "field": "receivedOn",
+      "to": "received"
+    },
+    "expired": {
+      "op": "compute",
+      "field": "expired",
+      "expression": "$.status === 'disposed'"
+    },
+    "asExpires": {
+      "op": "rename",
+      "field": "expiresOn",
+      "to": "expires"
+    },
+    "dropBarcode": {
+      "op": "remove",
+      "field": "barcode"
+    },
+    "dropLot": {
+      "op": "remove",
+      "field": "lot"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "dropHazard": {
+      "op": "remove",
+      "field": "hazard"
+    },
+    "dropCabinet": {
+      "op": "remove",
+      "field": "cabinet"
+    },
+    "dropOpened": {
+      "op": "remove",
+      "field": "openedOn"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropKeeper": {
+      "op": "remove",
+      "field": "keeper"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:55b171842f4de6778f4936205a7a8f42b549da8e335b4ecb4e2b264860396a1f"
+  }
+}

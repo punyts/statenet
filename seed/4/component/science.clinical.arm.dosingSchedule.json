@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "510ddaed-f2ea-582d-8313-fe31b3ea2377",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The interventions of each arm with dose, route and schedule",
+  "purposes": [
+    "dosing schedule",
+    "what each arm receives",
+    "study drug regimen table"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Dosing",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Arm",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.trialArms.colchicine",
+            "items": {
+              "label": {
+                "_term": "Label",
+                "field": "label"
+              },
+              "type": {
+                "_term": "Type",
+                "field": "type",
+                "options": {
+                  "experimental": {
+                    "_label": "Experimental"
+                  },
+                  "activeComparator": {
+                    "_label": "Active comparator"
+                  },
+                  "placeboComparator": {
+                    "_label": "Placebo comparator"
+                  },
+                  "shamComparator": {
+                    "_label": "Sham comparator"
+                  },
+                  "noIntervention": {
+                    "_label": "No intervention"
+                  }
+                }
+              },
+              "plannedSize": {
+                "_term": "Planned size",
+                "field": "plannedSize"
+              },
+              "description": {
+                "_term": "Description",
+                "field": "description"
+              }
+            }
+          }
+        }
+      },
+      "schedule": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Interventions",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.interventions",
+            "columns": {
+              "armLabel": {
+                "_title": "Arm",
+                "field": "armLabel",
+                "minWidth": 120
+              },
+              "name": {
+                "_title": "Intervention",
+                "field": "name"
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "options": {
+                  "drug": {
+                    "_label": "Drug"
+                  },
+                  "biological": {
+                    "_label": "Biological"
+                  },
+                  "device": {
+                    "_label": "Device"
+                  },
+                  "procedure": {
+                    "_label": "Procedure"
+                  },
+                  "behavioural": {
+                    "_label": "Behavioural"
+                  }
+                }
+              },
+              "doseLabel": {
+                "_title": "Dose",
+                "field": "doseLabel"
+              },
+              "route": {
+                "_title": "Route",
+                "field": "route",
+                "hideBelow": "sm"
+              },
+              "schedule": {
+                "_title": "Schedule",
+                "field": "schedule"
+              },
+              "durationWeeks": {
+                "_title": "Weeks",
+                "field": "durationWeeks",
+                "align": "end",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Dosing",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "arm": {
+      "type": "path",
+      "default": "$.data.trialArms.colchicine",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The arm shown"
+    },
+    "interventions": {
+      "type": "path",
+      "default": "$.data.interventions",
+      "paths": [
+        "children.schedule.children.table.<-items"
+      ],
+      "description": "The interventions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e9ea4ab31fb9f08a40259995457c724430fb2121f7f4c7ff6439d35faf6760b5"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "fe711d2d-4312-57d8-a578-c2431e2cb17f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Hours a proposal was allocated on a telescope in a semester, and how many are used",
+  "purposes": [
+    "time allocation per semester",
+    "hours used of an allocation",
+    "allocated against used time"
+  ],
+  "fields": {
+    "proposal": {
+      "type": "reference",
+      "required": true,
+      "label": "Proposal",
+      "model": "science.astronomy.proposal.proposal"
+    },
+    "proposalCode": {
+      "type": "string",
+      "label": "Proposal"
+    },
+    "semester": {
+      "type": "code",
+      "required": true,
+      "label": "Semester",
+      "reference": "science.astronomy.proposal.semester"
+    },
+    "telescope": {
+      "type": "reference",
+      "label": "Telescope",
+      "model": "science.astronomy.telescope.telescope"
+    },
+    "telescopeName": {
+      "type": "string",
+      "label": "Telescope"
+    },
+    "grade": {
+      "type": "code",
+      "label": "Grade",
+      "reference": "science.astronomy.proposal.grade"
+    },
+    "allocatedHours": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Allocated hours"
+    },
+    "usedHours": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Used hours"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f4e598adff7c55d64e90044ec128102e4c4c1aedb963ef2580424549bbcb31ec"
+  }
+}

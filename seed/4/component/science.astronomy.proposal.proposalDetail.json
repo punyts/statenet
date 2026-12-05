@@ -1,0 +1,144 @@
+{
+  "@part": {
+    "id": "ebc949d3-d8f6-5e29-9a9a-eff22c7a4f75",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One proposal: its PI and hours beside its abstract and allocations",
+  "purposes": [
+    "proposal page",
+    "science case of a proposal",
+    "allocations of a program"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.proposals.p26b014.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Proposal",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.proposals.p26b014",
+            "items": {
+              "code": {
+                "_term": "Code",
+                "field": "code"
+              },
+              "piName": {
+                "_term": "PI",
+                "field": "piName"
+              },
+              "coInvestigators": {
+                "_term": "Co-investigators",
+                "field": "coInvestigators"
+              },
+              "semester": {
+                "_term": "Semester",
+                "field": "semester",
+                "options": {
+                  "s2026a": {
+                    "_label": "2026A"
+                  },
+                  "s2026b": {
+                    "_label": "2026B"
+                  },
+                  "s2027a": {
+                    "_label": "2027A"
+                  }
+                }
+              },
+              "requestedHours": {
+                "_term": "Requested hours",
+                "field": "requestedHours"
+              },
+              "submittedOn": {
+                "_term": "Submitted",
+                "field": "submittedOn"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "underReview": {
+                    "_label": "Under review"
+                  },
+                  "accepted": {
+                    "_label": "Accepted"
+                  },
+                  "rejected": {
+                    "_label": "Rejected"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "time": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Allocations",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.allocations",
+            "columns": {
+              "telescopeName": {
+                "_title": "Telescope",
+                "field": "telescopeName",
+                "minWidth": 120
+              },
+              "allocatedHours": {
+                "_title": "Allocated",
+                "field": "allocatedHours",
+                "align": "end"
+              },
+              "usedHours": {
+                "_title": "Used",
+                "field": "usedHours",
+                "align": "end"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "proposal": {
+      "type": "path",
+      "default": "$.data.proposals.p26b014",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The proposal shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:368a09970098d30f5a54ae052902d3eb3a1e2a34f8519324a97bf6d99072ab3b"
+  }
+}

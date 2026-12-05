@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "bfb47ed2-7fb3-5171-8587-b4444cd86dda",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One compound: its identifiers beside its names and hazards",
+  "purposes": [
+    "compound detail",
+    "identifiers of a chemical",
+    "synonyms of a compound"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.compounds.benzaldehyde.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Identifiers",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.compounds.benzaldehyde",
+            "items": {
+              "formula": {
+                "_term": "Formula",
+                "field": "formula"
+              },
+              "molarMass": {
+                "_term": "Molar mass (g/mol)",
+                "field": "molarMass",
+                "format": "number"
+              },
+              "casNumber": {
+                "_term": "CAS number",
+                "field": "casNumber"
+              },
+              "inchiKey": {
+                "_term": "InChIKey",
+                "field": "inchiKey"
+              },
+              "smiles": {
+                "_term": "SMILES",
+                "field": "smiles"
+              },
+              "compoundClass": {
+                "_term": "Class",
+                "field": "compoundClass",
+                "options": {
+                  "organic": {
+                    "_label": "Organic"
+                  },
+                  "inorganic": {
+                    "_label": "Inorganic"
+                  },
+                  "organometallic": {
+                    "_label": "Organometallic"
+                  },
+                  "salt": {
+                    "_label": "Salt"
+                  },
+                  "polymer": {
+                    "_label": "Polymer"
+                  },
+                  "solventClass": {
+                    "_label": "Solvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "names",
+        "children": {
+          "names": {
+            "component": "table",
+            "<-items": "$.data.compoundSynonyms",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "minWidth": 120
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "options": {
+                  "iupac": {
+                    "_label": "IUPAC name"
+                  },
+                  "common": {
+                    "_label": "Common name"
+                  },
+                  "trade": {
+                    "_label": "Trade name"
+                  },
+                  "abbreviation": {
+                    "_label": "Abbreviation"
+                  }
+                }
+              },
+              "language": {
+                "_title": "Language",
+                "field": "language",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Names"
+            }
+          },
+          "hazards": {
+            "component": "panel",
+            "placement": {
+              "_tab": "Hazards"
+            },
+            "children": {
+              "alert": {
+                "component": "alert",
+                "tone": "warning",
+                "_text": "Harmful if swallowed."
+              },
+              "main": {
+                "component": "descriptionList",
+                "<-record": "$.data.compounds.benzaldehyde",
+                "items": {
+                  "mainHazard": {
+                    "_term": "Main hazard",
+                    "field": "mainHazard",
+                    "options": {
+                      "flammable": {
+                        "_label": "Flammable"
+                      },
+                      "oxidizer": {
+                        "_label": "Oxidizer"
+                      },
+                      "explosive": {
+                        "_label": "Explosive"
+                      },
+                      "compressedGas": {
+                        "_label": "Gas under pressure"
+                      },
+                      "corrosive": {
+                        "_label": "Corrosive"
+                      },
+                      "toxic": {
+                        "_label": "Acute toxicity"
+                      },
+                      "healthHazard": {
+                        "_label": "Health hazard"
+                      },
+                      "irritant": {
+                        "_label": "Irritant"
+                      },
+                      "environmental": {
+                        "_label": "Hazardous to the environment"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: spectra, containers"
+    }
+  },
+  "params": {
+    "compound": {
+      "type": "path",
+      "default": "$.data.compounds.benzaldehyde",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The compound shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4d694409aecfc4ea998ab5de1a9c4aca0d8f5437bc6f15d618fbc76c6e351ff2"
+  }
+}

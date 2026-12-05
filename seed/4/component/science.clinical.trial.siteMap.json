@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "56de6a1f-756f-50c1-a2b4-ad9041793f4a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Trial sites as pins on a map beside their status and enrolment",
+  "purposes": [
+    "map of trial sites",
+    "where a trial runs",
+    "sites near a participant"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sites",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Sites",
+        "lat": 53.4,
+        "lng": -2.4,
+        "zoom": 6,
+        "<-markers": "$.data.trialSites",
+        "placement": {
+          "span": 2
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.trialSites",
+        "columns": {
+          "name": {
+            "_title": "Site",
+            "field": "name",
+            "minWidth": 120
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "options": {
+              "pending": {
+                "_label": "Pending activation"
+              },
+              "open": {
+                "_label": "Open"
+              },
+              "onHold": {
+                "_label": "On hold"
+              },
+              "closed": {
+                "_label": "Closed"
+              }
+            }
+          },
+          "enrolled": {
+            "_title": "Enrolled",
+            "field": "enrolled",
+            "align": "end"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sites",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sites": {
+      "type": "path",
+      "default": "$.data.trialSites",
+      "paths": [
+        "children.map.<-markers",
+        "children.table.<-items"
+      ],
+      "description": "The sites with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7bd7f97d9a12c6c2274731fa41055b6b8ef0883afcfd5d8bcc9803171dac6853"
+  }
+}

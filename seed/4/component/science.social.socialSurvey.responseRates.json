@@ -1,0 +1,150 @@
+{
+  "@part": {
+    "id": "a7c80941-774d-5e28-829d-7b2a2df69f41",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Response rate of each wave as bars, with the totals",
+  "purposes": [
+    "response rate chart",
+    "attrition across waves",
+    "fieldwork progress"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Response rates",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "issued": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Issued, wave 1",
+                "value": 4200,
+                "format": "number"
+              }
+            }
+          },
+          "completes": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Completes, all waves",
+                "value": 6230,
+                "format": "number"
+              }
+            }
+          },
+          "rate": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Latest closed wave",
+                "value": 82,
+                "format": "percent"
+              }
+            }
+          },
+          "waves": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Waves",
+                "value": 4
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.surveyWaves",
+        "x": "label",
+        "series": {
+          "responseRate": {
+            "field": "responseRate",
+            "_label": "Response rate %"
+          }
+        },
+        "_title": "Response rate by wave",
+        "legend": "none"
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.surveyWaves",
+        "columns": {
+          "label": {
+            "_title": "Wave",
+            "field": "label",
+            "minWidth": 120
+          },
+          "issued": {
+            "_title": "Issued",
+            "field": "issued",
+            "align": "end"
+          },
+          "completes": {
+            "_title": "Completes",
+            "field": "completes",
+            "align": "end"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "options": {
+              "planned": {
+                "_label": "Planned"
+              },
+              "inField": {
+                "_label": "In the field"
+              },
+              "closed": {
+                "_label": "Closed"
+              }
+            },
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Response rates",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "waves": {
+      "type": "path",
+      "default": "$.data.surveyWaves",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The waves"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3f832404ef7a30673b10427060ca26c76f0d7c6cab084d995d6d33712cea1f16"
+  }
+}

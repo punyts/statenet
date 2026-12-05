@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "ea6ce906-5d33-5796-b1b4-9965b29014be",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A visit of a participant’s schedule: its window, the day it happened and status",
+  "purposes": [
+    "visit schedule",
+    "visits due this week",
+    "missed and late visits",
+    "visit window"
+  ],
+  "fields": {
+    "participant": {
+      "type": "reference",
+      "required": true,
+      "label": "Participant",
+      "model": "science.clinical.enrolment.participant"
+    },
+    "studyId": {
+      "type": "string",
+      "label": "Study id"
+    },
+    "visit": {
+      "type": "string",
+      "required": true,
+      "label": "Visit"
+    },
+    "plannedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Planned"
+    },
+    "windowStart": {
+      "type": "date",
+      "label": "Window opens"
+    },
+    "windowEnd": {
+      "type": "date",
+      "label": "Window closes"
+    },
+    "actualOn": {
+      "type": "date",
+      "label": "Took place"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "science.clinical.enrolment.visitStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a4d09bca6fcbbe0bc2e3f82dd93a72af7b1d7d1f803c99a2b2b7f81c548dd71b"
+  }
+}

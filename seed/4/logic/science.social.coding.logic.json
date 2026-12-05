@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "2d002e46-8813-5704-8b8b-698f23d6b243",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "codingSchemes": {
+      "model": "science.social.coding.codingScheme"
+    },
+    "codebookCodes": {
+      "model": "science.social.coding.code"
+    },
+    "codedSegments": {
+      "model": "science.social.coding.codedSegment"
+    }
+  },
+  "params": {},
+  "rules": {
+    "schemeFlow": {
+      "when": {
+        "path": "$.data.codingSchemes.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>inUse', 'inUse>frozen', 'inUse>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "codingSchemes.status: not a transition of its machine"
+        }
+      ]
+    },
+    "segmentFlow": {
+      "when": {
+        "path": "$.data.codedSegments.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['proposed>agreed', 'proposed>disputed', 'disputed>agreed', 'disputed>proposed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "codedSegments.status: not a transition of its machine"
+        }
+      ]
+    },
+    "labelUnique": {
+      "when": {
+        "path": "$.data.codebookCodes.{id}.label",
+        "if": "$trigger && count($.data.codebookCodes, 'label', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "codebookCodes: a code with that label exists"
+        }
+      ]
+    },
+    "startNotAboveEnd": {
+      "when": {
+        "path": "$.data.codedSegments.{id}.startChar",
+        "if": "$trigger !== undefined && $.data.codedSegments.{id}.endChar !== undefined && $trigger > $.data.codedSegments.{id}.endChar"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "codedSegments: a segment starts before it ends"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:56375c20bd7fe2e4efe3b2ac81f104b76ee9b0046c75add66b12b767536afff0"
+  }
+}

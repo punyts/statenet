@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "5d33bb40-700e-53d3-8a3b-fa30ce7a81f7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One questionnaire: its version beside questions and options",
+  "purposes": [
+    "questionnaire detail",
+    "answer options of each question",
+    "instrument record"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.questionnaires.clW4.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Questionnaire",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.questionnaires.clW4",
+            "items": {
+              "version": {
+                "_term": "Version",
+                "field": "version"
+              },
+              "language": {
+                "_term": "Language",
+                "field": "language"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "piloting": {
+                    "_label": "Piloting"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                }
+              },
+              "approvedOn": {
+                "_term": "Approved",
+                "field": "approvedOn"
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "questions",
+        "children": {
+          "questions": {
+            "component": "table",
+            "<-items": "$.data.questions",
+            "columns": {
+              "variable": {
+                "_title": "Variable",
+                "field": "variable",
+                "minWidth": 120
+              },
+              "text": {
+                "_title": "Wording",
+                "field": "text"
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "options": {
+                  "singleChoice": {
+                    "_label": "Single choice"
+                  },
+                  "multipleChoice": {
+                    "_label": "Multiple choice"
+                  },
+                  "scale": {
+                    "_label": "Rating scale"
+                  },
+                  "numeric": {
+                    "_label": "Number"
+                  },
+                  "openText": {
+                    "_label": "Open text"
+                  }
+                },
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Questions"
+            }
+          },
+          "options": {
+            "component": "table",
+            "<-items": "$.data.responseOptions",
+            "columns": {
+              "variable": {
+                "_title": "Variable",
+                "field": "variable",
+                "minWidth": 120
+              },
+              "label": {
+                "_title": "Label",
+                "field": "label"
+              },
+              "value": {
+                "_title": "Value",
+                "field": "value",
+                "align": "end"
+              }
+            },
+            "placement": {
+              "_tab": "Options"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "questionnaire": {
+      "type": "path",
+      "default": "$.data.questionnaires.clW4",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The questionnaire shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a942f276249473983240be0f8aebaf70e0332df781cade9f26db80548a67df28"
+  }
+}

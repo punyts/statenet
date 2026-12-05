@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "664c3bb4-4b20-5c25-aab4-cee56d6c2fac",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "clinicalTrials": {
+      "model": "science.clinical.trial.trial"
+    },
+    "trialSites": {
+      "model": "science.clinical.trial.trialSite"
+    }
+  },
+  "params": {},
+  "rules": {
+    "trialFlow": {
+      "when": {
+        "path": "$.data.clinicalTrials.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>recruiting', 'recruiting>activeNotRecruiting', 'activeNotRecruiting>completed', 'planned>withdrawn', 'recruiting>suspended', 'recruiting>terminated', 'suspended>recruiting', 'suspended>terminated', 'activeNotRecruiting>terminated']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "clinicalTrials.status: not a transition of its machine"
+        }
+      ]
+    },
+    "siteFlow": {
+      "when": {
+        "path": "$.data.trialSites.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['pending>open', 'open>closed', 'open>onHold', 'onHold>open', 'onHold>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "trialSites.status: not a transition of its machine"
+        }
+      ]
+    },
+    "registryUnique": {
+      "when": {
+        "path": "$.data.clinicalTrials.{id}.registryId",
+        "if": "$trigger && count($.data.clinicalTrials, 'registryId', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "clinicalTrials: a trial with that registry id exists"
+        }
+      ]
+    },
+    "activatedOn": {
+      "when": {
+        "path": "$.data.trialSites.{id}.status",
+        "is": "open",
+        "if": "!$.data.trialSites.{id}.activatedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.trialSites.{id}.activatedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "clinicalTrialsThruAfterFrom": {
+      "when": {
+        "path": "$.data.clinicalTrials.{id}.endDate",
+        "if": "$trigger && $.data.clinicalTrials.{id}.startDate && $trigger < $.data.clinicalTrials.{id}.startDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "clinicalTrials: endDate before startDate"
+        }
+      ]
+    },
+    "clinicalTrialsFromBeforeThru": {
+      "when": {
+        "path": "$.data.clinicalTrials.{id}.startDate",
+        "if": "$trigger && $.data.clinicalTrials.{id}.endDate && $trigger > $.data.clinicalTrials.{id}.endDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "clinicalTrials: startDate after endDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1141b3bef03d369405c61861f39e3b3b106e21eaa668d36b685ca2ffd88f8f7e"
+  }
+}

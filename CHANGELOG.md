@@ -6,6 +6,9 @@
 - **The theme org's themes set spacing and fonts.** `seed/5` releases 22 themes at 1.1.0: the platform and shadcn/ui
   themes with their own `space.*` tokens, every theme with a sans and a mono font family; `seed/3`'s showcase themes
   and `seed/2`'s Tide & Timber theme are rebuilt from them. Tests: stateui-mcp `test/themePresets.test.ts`.
+- **The library seed holds the science verticals.** `seed/4` gains 368 parts released at 1.0.0 under
+  `science.<vertical>.<subject>`, from stateui-mcp's `scripts/library/science/`; no earlier part changed. Tests:
+  stateui-mcp `test/library.test.ts`.
 - **`ui_component_get` returns property descriptions** and says that properties set behaviour (overflow, truncate,
   widths) and tokens set the look; the spacing guide topic covers sizing a row or column child, `justify` and
   `overflow`. The seeds use the renamed component properties (docs/design/component-behaviour-vocabulary.md). Tests:

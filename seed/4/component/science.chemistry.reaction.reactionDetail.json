@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "88617c90-9aab-5cd6-985c-0a8b66a1cbe4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A reaction: its conditions and yield beside its components",
+  "purposes": [
+    "reaction detail with components",
+    "stoichiometry of a reaction",
+    "conditions and yield"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.reactions.rx101.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Conditions",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.reactions.rx101",
+            "items": {
+              "scheme": {
+                "_term": "Scheme",
+                "field": "scheme"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "running": {
+                    "_label": "Running"
+                  },
+                  "workup": {
+                    "_label": "Work-up"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "failed": {
+                    "_label": "Failed"
+                  }
+                }
+              },
+              "chemistName": {
+                "_term": "Chemist",
+                "field": "chemistName"
+              },
+              "notebookPage": {
+                "_term": "Page",
+                "field": "notebookPage"
+              },
+              "conditions": {
+                "_term": "Conditions",
+                "field": "conditions"
+              },
+              "atmosphere": {
+                "_term": "Atmosphere",
+                "field": "atmosphere"
+              },
+              "durationHours": {
+                "_term": "Duration (h)",
+                "field": "durationHours",
+                "format": "number"
+              },
+              "yieldPercent": {
+                "_term": "Yield",
+                "field": "yieldPercent",
+                "format": "percent"
+              }
+            }
+          }
+        }
+      },
+      "components": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Components",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.reactionComponents",
+            "columns": {
+              "name": {
+                "_title": "Substance",
+                "field": "name",
+                "minWidth": 120
+              },
+              "role": {
+                "_title": "Role",
+                "field": "role",
+                "options": {
+                  "reactant": {
+                    "_label": "Reactant"
+                  },
+                  "reagent": {
+                    "_label": "Reagent"
+                  },
+                  "catalyst": {
+                    "_label": "Catalyst"
+                  },
+                  "solvent": {
+                    "_label": "Solvent"
+                  },
+                  "product": {
+                    "_label": "Product"
+                  }
+                }
+              },
+              "millimoles": {
+                "_title": "mmol",
+                "field": "millimoles",
+                "align": "end"
+              },
+              "equivalents": {
+                "_title": "Equiv.",
+                "field": "equivalents",
+                "align": "end",
+                "hideBelow": "sm"
+              }
+            },
+            "groupBy": "role"
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {
+    "components": {
+      "path": "children.components.children",
+      "description": "More views of the components"
+    }
+  },
+  "params": {
+    "reaction": {
+      "type": "path",
+      "default": "$.data.reactions.rx101",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The reaction shown"
+    },
+    "components": {
+      "type": "path",
+      "default": "$.data.reactionComponents",
+      "paths": [
+        "children.components.children.table.<-items"
+      ],
+      "description": "The components of the reaction"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:88030b598f3671c2fa0efe6dcf0c4c915b6d87a68cbb7453c169721dff5c5e92"
+  }
+}

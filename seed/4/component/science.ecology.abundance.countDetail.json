@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "1b1ebab2-65ee-5519-a8ea-3a719d5acfee",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One species count: what, where and how it was counted",
+  "purposes": [
+    "species count detail",
+    "check a count",
+    "count record"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.speciesCounts.sc1.scientificName",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "what": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Count",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.speciesCounts.sc1",
+            "items": {
+              "count": {
+                "_term": "Count",
+                "field": "count"
+              },
+              "lifeStage": {
+                "_term": "Life stage",
+                "field": "lifeStage",
+                "options": {
+                  "egg": {
+                    "_label": "Egg"
+                  },
+                  "larva": {
+                    "_label": "Larva"
+                  },
+                  "juvenile": {
+                    "_label": "Juvenile"
+                  },
+                  "adult": {
+                    "_label": "Adult"
+                  },
+                  "unknown": {
+                    "_label": "Unknown"
+                  }
+                }
+              },
+              "method": {
+                "_term": "Method",
+                "field": "method",
+                "options": {
+                  "direct": {
+                    "_label": "Direct count"
+                  },
+                  "estimate": {
+                    "_label": "Estimate"
+                  },
+                  "removal": {
+                    "_label": "Removal pass"
+                  },
+                  "index": {
+                    "_label": "Index count"
+                  }
+                }
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "provisional": {
+                    "_label": "Provisional"
+                  },
+                  "verified": {
+                    "_label": "Verified"
+                  },
+                  "rejected": {
+                    "_label": "Rejected"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "where": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Where and when",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.speciesCounts.sc1",
+            "items": {
+              "date": {
+                "_term": "Date",
+                "field": "date"
+              },
+              "locality": {
+                "_term": "Locality",
+                "field": "locality"
+              },
+              "lat": {
+                "_term": "Latitude",
+                "field": "lat"
+              },
+              "lng": {
+                "_term": "Longitude",
+                "field": "lng"
+              },
+              "recorder": {
+                "_term": "Recorder",
+                "field": "recorder"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "count": {
+      "type": "path",
+      "default": "$.data.speciesCounts.sc1",
+      "paths": [
+        "children.what.children.terms.<-record",
+        "children.where.children.terms.<-record"
+      ],
+      "description": "The count shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2cdfc7d46ac82387142b8069c17fcff85d340344246f0fe9757756f410eaa837"
+  }
+}

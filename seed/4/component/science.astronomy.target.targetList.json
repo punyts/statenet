@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "f078c037-c9a1-566f-9eaa-460c7e3679c9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every target with its coordinates, magnitude, type and priority",
+  "purposes": [
+    "target list",
+    "targets by magnitude",
+    "coordinates of our targets"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Targets",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "targetsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add target"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.targets",
+        "columns": {
+          "name": {
+            "_title": "Target",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type",
+            "sortable": true,
+            "options": {
+              "star": {
+                "_label": "Star"
+              },
+              "variableStar": {
+                "_label": "Variable star"
+              },
+              "exoplanetHost": {
+                "_label": "Exoplanet host"
+              },
+              "galaxy": {
+                "_label": "Galaxy"
+              },
+              "nebula": {
+                "_label": "Nebula"
+              },
+              "cluster": {
+                "_label": "Star cluster"
+              },
+              "quasar": {
+                "_label": "Quasar"
+              },
+              "minorBody": {
+                "_label": "Minor body"
+              }
+            }
+          },
+          "raText": {
+            "_title": "RA",
+            "field": "raText",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "decText": {
+            "_title": "Dec",
+            "field": "decText",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "magnitude": {
+            "_title": "Mag",
+            "field": "magnitude",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "priority": {
+            "_title": "Priority",
+            "field": "priority",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#targetsSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "list"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Targets",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.targets",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5d6d1640405406fa2e40ad88cf1592b1991620ddb2e7a83f51a24b104de35513"
+  }
+}

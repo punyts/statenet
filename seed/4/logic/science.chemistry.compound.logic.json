@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "bdfaef62-f1cd-5a31-9697-3c07dfcff65b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "compounds": {
+      "model": "science.chemistry.compound.compound"
+    }
+  },
+  "params": {},
+  "rules": {
+    "casUnique": {
+      "when": {
+        "path": "$.data.compounds.{id}.casNumber",
+        "if": "$trigger && count($.data.compounds, 'casNumber', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "compounds: the CAS number is registered already"
+        }
+      ]
+    },
+    "inchiKeyUnique": {
+      "when": {
+        "path": "$.data.compounds.{id}.inchiKey",
+        "if": "$trigger && count($.data.compounds, 'inchiKey', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "compounds: the InChIKey is registered already"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:52023bb5d96d00c014f5426c24bafb00debcda062ceeb73ca7fe218f2c2fef8c"
+  }
+}

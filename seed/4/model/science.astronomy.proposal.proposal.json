@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "967a1d66-8d5b-589a-8ec9-acced781874a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An observing proposal: its PI, science case, requested hours and semester",
+  "purposes": [
+    "observing proposals",
+    "proposals under review",
+    "hours requested by semester",
+    "who is the PI of a program"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "pi": {
+      "type": "reference",
+      "label": "PI",
+      "model": "common.party.party"
+    },
+    "piName": {
+      "type": "string",
+      "label": "PI"
+    },
+    "piEmail": {
+      "type": "string",
+      "label": "PI email",
+      "description": "Personal contact: kept on the authority",
+      "sensitive": true
+    },
+    "coInvestigators": {
+      "type": "string",
+      "label": "Co-investigators"
+    },
+    "abstract": {
+      "type": "string",
+      "label": "Abstract"
+    },
+    "semester": {
+      "type": "code",
+      "required": true,
+      "label": "Semester",
+      "reference": "science.astronomy.proposal.semester"
+    },
+    "telescope": {
+      "type": "reference",
+      "label": "Telescope",
+      "model": "science.astronomy.telescope.telescope"
+    },
+    "requestedHours": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Requested hours"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "submittedOn": {
+      "type": "date",
+      "label": "Submitted on"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "science.astronomy.proposal.proposalStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3b684e43fe8fb76d90a4a924aed4bf23b8882bd68eba9dffa9c2d7d5367932f7"
+  }
+}

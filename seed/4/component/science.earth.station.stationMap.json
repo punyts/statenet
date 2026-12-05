@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "f3ea7cfd-baa3-58bf-90a9-0c3c564fec29",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Stations as pins on a map beside their codes and kinds",
+  "purposes": [
+    "map of stations",
+    "where the gauges are",
+    "monitoring network on a map"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Station map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Stations",
+        "lat": 54.07,
+        "lng": -2.7,
+        "zoom": 11,
+        "<-markers": "$.data.stations",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "table",
+        "<-items": "$.data.stations",
+        "columns": {
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "minWidth": 120
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "options": {
+              "weather": {
+                "_label": "Weather station"
+              },
+              "riverGauge": {
+                "_label": "River gauge"
+              },
+              "groundwater": {
+                "_label": "Groundwater well"
+              },
+              "waterQuality": {
+                "_label": "Water quality sonde"
+              },
+              "seismic": {
+                "_label": "Seismometer"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Station map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "stations": {
+      "type": "path",
+      "default": "$.data.stations",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The stations with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3c05fc526fb74a0d19e60d5c2d7bca482aedc333b7a6d161ac253bb7be79ec26"
+  }
+}

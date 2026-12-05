@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "a0ef2605-6c5d-5e2f-b49c-f685d15b8f64",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A telescope as a platform in the instrument registry: its name, maker, aperture and site kept",
+  "from": "science.astronomy.telescope.telescope",
+  "to": "science.instrument.instrument",
+  "operations": {
+    "make": {
+      "op": "rename",
+      "field": "maker",
+      "to": "make"
+    },
+    "place": {
+      "op": "rename",
+      "field": "site",
+      "to": "place"
+    },
+    "room": {
+      "op": "rename",
+      "field": "siteName",
+      "to": "room"
+    },
+    "range": {
+      "op": "compute",
+      "field": "range",
+      "expression": "'Aperture ' + $.aperture + ' m'"
+    },
+    "status": {
+      "op": "compute",
+      "field": "status",
+      "expression": "$.status === 'operational' ? 'available' : $.status === 'decommissioned' ? 'retired' : 'maintenance'"
+    },
+    "dropAperture": {
+      "op": "remove",
+      "field": "aperture"
+    },
+    "dropFocalRatio": {
+      "op": "remove",
+      "field": "focalRatio"
+    },
+    "dropMount": {
+      "op": "remove",
+      "field": "mount"
+    },
+    "dropElevation": {
+      "op": "remove",
+      "field": "elevation"
+    },
+    "dropLat": {
+      "op": "remove",
+      "field": "lat"
+    },
+    "dropLng": {
+      "op": "remove",
+      "field": "lng"
+    },
+    "asPlatform": {
+      "op": "add",
+      "field": "subtype",
+      "default": "platform"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74dcb6bbbd2dd3c43217ddb33bf83c630ea83ba5a639810af344ffb9512eb7f9"
+  }
+}

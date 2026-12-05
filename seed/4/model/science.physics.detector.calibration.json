@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "0d978dd8-eccc-5018-82fd-50a5b6d8b142",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A calibration constant of a detector valid for a range of runs",
+  "purposes": [
+    "calibration constants by run range",
+    "conditions of a subsystem",
+    "which calibration applies"
+  ],
+  "fields": {
+    "detector": {
+      "type": "reference",
+      "required": true,
+      "label": "Detector",
+      "model": "science.physics.detector.detector"
+    },
+    "constant": {
+      "type": "string",
+      "required": true,
+      "label": "Constant"
+    },
+    "value": {
+      "type": "number",
+      "required": true,
+      "label": "Value"
+    },
+    "uncertainty": {
+      "type": "number",
+      "label": "Uncertainty"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unit"
+    },
+    "firstRun": {
+      "type": "integer",
+      "required": true,
+      "label": "First run"
+    },
+    "lastRun": {
+      "type": "integer",
+      "label": "Last run"
+    },
+    "tag": {
+      "type": "string",
+      "label": "Tag"
+    },
+    "madeOn": {
+      "type": "date",
+      "label": "Made on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:abb66c71e92731ea3741640141c7fb7eee3f81e9f83ad75cba9b174e52b31fb2"
+  }
+}

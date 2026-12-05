@@ -1,0 +1,141 @@
+{
+  "@part": {
+    "id": "15a6a3b9-a4e7-5bb7-a0dc-2258f41e3b1b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The abundance index of each species as bars, with the totals",
+  "purposes": [
+    "abundance chart",
+    "compare species by abundance",
+    "seasonal index by species"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Abundance",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "species": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Species",
+                "value": 4
+              }
+            }
+          },
+          "counted": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Individuals counted",
+                "value": 41,
+                "format": "number"
+              }
+            }
+          },
+          "visits": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Visits",
+                "value": 3
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.abundanceIndices",
+        "x": "scientificName",
+        "series": {
+          "index": {
+            "field": "index",
+            "_label": "Mean per visit"
+          }
+        },
+        "_title": "Abundance index, autumn 2026",
+        "legend": "none"
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.abundanceIndices",
+        "columns": {
+          "scientificName": {
+            "_title": "Species",
+            "field": "scientificName",
+            "minWidth": 120
+          },
+          "season": {
+            "_title": "Season",
+            "field": "season",
+            "options": {
+              "spring": {
+                "_label": "Spring"
+              },
+              "summer": {
+                "_label": "Summer"
+              },
+              "autumn": {
+                "_label": "Autumn"
+              },
+              "winter": {
+                "_label": "Winter"
+              }
+            }
+          },
+          "totalCount": {
+            "_title": "Total",
+            "field": "totalCount",
+            "align": "end"
+          },
+          "change": {
+            "_title": "Change %",
+            "field": "change",
+            "align": "end",
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Abundance",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "indices": {
+      "type": "path",
+      "default": "$.data.abundanceIndices",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The abundance indices"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e7c2564fd1d1c9183e9a366287636aa7eeead58c5b3eb594f957f59c813ee3ab"
+  }
+}

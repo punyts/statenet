@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "ff1e43d1-bc88-533f-8e63-041f075f9904",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One target: its coordinates and type beside its list",
+  "purposes": [
+    "target page",
+    "coordinates of an object",
+    "finder facts for a target"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.targets.hd209458.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Target",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.targets.hd209458",
+            "items": {
+              "catalogId": {
+                "_term": "Catalog ID",
+                "field": "catalogId"
+              },
+              "type": {
+                "_term": "Type",
+                "field": "type",
+                "options": {
+                  "star": {
+                    "_label": "Star"
+                  },
+                  "variableStar": {
+                    "_label": "Variable star"
+                  },
+                  "exoplanetHost": {
+                    "_label": "Exoplanet host"
+                  },
+                  "galaxy": {
+                    "_label": "Galaxy"
+                  },
+                  "nebula": {
+                    "_label": "Nebula"
+                  },
+                  "cluster": {
+                    "_label": "Star cluster"
+                  },
+                  "quasar": {
+                    "_label": "Quasar"
+                  },
+                  "minorBody": {
+                    "_label": "Minor body"
+                  }
+                }
+              },
+              "raText": {
+                "_term": "RA",
+                "field": "raText"
+              },
+              "decText": {
+                "_term": "Dec",
+                "field": "decText"
+              },
+              "equinox": {
+                "_term": "Equinox",
+                "field": "equinox"
+              },
+              "magnitude": {
+                "_term": "Magnitude",
+                "field": "magnitude"
+              },
+              "priority": {
+                "_term": "Priority",
+                "field": "priority"
+              }
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Transit hosts 2026B",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.targets",
+            "columns": {
+              "name": {
+                "_title": "Target",
+                "field": "name",
+                "minWidth": 120
+              },
+              "raText": {
+                "_title": "RA",
+                "field": "raText"
+              },
+              "decText": {
+                "_title": "Dec",
+                "field": "decText"
+              },
+              "magnitude": {
+                "_title": "Mag",
+                "field": "magnitude",
+                "align": "end"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "target": {
+      "type": "path",
+      "default": "$.data.targets.hd209458",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The target shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:38f7b0e47004925eef9a4241c17e5d38d42e2e55e3f815d912dc3c7ae8404602"
+  }
+}

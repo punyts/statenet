@@ -1,0 +1,118 @@
+{
+  "@part": {
+    "id": "cc2d1883-73c8-58e2-a041-4035ab7b8a1d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The beam log as a timeline of a fill beside the list of entries",
+  "purposes": [
+    "beam log",
+    "what happened in a fill",
+    "beam dumps and faults"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Beam log",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "fill": {
+        "component": "timeline",
+        "_label": "Fill 10342",
+        "entries": {
+          "inject": {
+            "title": "Injection",
+            "time": "2026-11-29T04:40:00Z",
+            "text": "2460 bunches"
+          },
+          "stable": {
+            "title": "Stable beams",
+            "time": "2026-11-29T05:10:00Z",
+            "text": "Run 412305 starts",
+            "tone": "success"
+          },
+          "dump": {
+            "title": "Beam dump",
+            "time": "2026-11-29T21:35:00Z",
+            "text": "Programmed dump"
+          }
+        }
+      },
+      "entries": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Entries",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.beamLog",
+            "columns": {
+              "at": {
+                "_title": "At",
+                "field": "at",
+                "minWidth": 120
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "options": {
+                  "injection": {
+                    "_label": "Injection"
+                  },
+                  "stableBeams": {
+                    "_label": "Stable beams"
+                  },
+                  "dump": {
+                    "_label": "Beam dump"
+                  },
+                  "fault": {
+                    "_label": "Fault"
+                  },
+                  "note": {
+                    "_label": "Note"
+                  }
+                }
+              },
+              "text": {
+                "_title": "Entry",
+                "field": "text",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Beam log",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "entries": {
+      "type": "path",
+      "default": "$.data.beamLog",
+      "paths": [
+        "children.entries.children.table.<-items"
+      ],
+      "description": "The log entries"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aca647dc0a20b145c1cde4362953a9357a54a978512929d2357b975154f56b17"
+  }
+}

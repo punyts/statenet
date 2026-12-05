@@ -1,0 +1,125 @@
+{
+  "@part": {
+    "id": "af3943b7-6f57-56b0-b984-9a1e99ff74b4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every telescope with its aperture, site, mount and status",
+  "purposes": [
+    "telescope list",
+    "telescopes by aperture",
+    "which telescopes are operational"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Telescopes",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "telescopesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add telescope"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.telescopes",
+        "columns": {
+          "name": {
+            "_title": "Telescope",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "operational": {
+                "_label": "Operational"
+              },
+              "engineering": {
+                "_label": "Engineering"
+              },
+              "shutdown": {
+                "_label": "Shut down"
+              },
+              "decommissioned": {
+                "_label": "Decommissioned"
+              }
+            }
+          },
+          "aperture": {
+            "_title": "Aperture (m)",
+            "field": "aperture",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "siteName": {
+            "_title": "Site",
+            "field": "siteName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "mount": {
+            "_title": "Mount",
+            "field": "mount",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "focalRatio": {
+            "_title": "f/",
+            "field": "focalRatio",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#telescopesSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Telescopes",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.telescopes",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:14c996ea50f2c3f72a28b93101753c21cd4a0166517efd2546a2f159451ff3ac"
+  }
+}

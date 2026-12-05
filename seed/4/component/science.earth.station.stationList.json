@@ -1,0 +1,141 @@
+{
+  "@part": {
+    "id": "37214dee-20cc-59d1-8362-657f7fc98946",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every station with its code, kind, elevation and status",
+  "purposes": [
+    "list of monitoring stations",
+    "stations by kind",
+    "station register"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Stations",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "stationsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New station"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.stations",
+        "columns": {
+          "name": {
+            "_title": "Station",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "planned": {
+                "_label": "Planned"
+              },
+              "active": {
+                "_label": "Active"
+              },
+              "suspended": {
+                "_label": "Suspended"
+              },
+              "decommissioned": {
+                "_label": "Decommissioned"
+              }
+            }
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "weather": {
+                "_label": "Weather station"
+              },
+              "riverGauge": {
+                "_label": "River gauge"
+              },
+              "groundwater": {
+                "_label": "Groundwater well"
+              },
+              "waterQuality": {
+                "_label": "Water quality sonde"
+              },
+              "seismic": {
+                "_label": "Seismometer"
+              }
+            }
+          },
+          "elevation": {
+            "_title": "Elevation (m)",
+            "field": "elevation",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "operatorName": {
+            "_title": "Operator",
+            "field": "operatorName",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#stationsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Stations",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.stations",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1b22c738bedb2f7a5a540ccba4fbe8ac4219797fac446f9770a87875b904a177"
+  }
+}

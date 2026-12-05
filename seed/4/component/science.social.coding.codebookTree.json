@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "8a317530-0285-57ef-88ac-ced74b199c0c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A scheme’s codes as a tree beside the selected code’s definition",
+  "purposes": [
+    "codebook tree",
+    "themes and sub-themes",
+    "browse a coding frame"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Codebook",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Codes",
+        "children": {
+          "tree": {
+            "component": "tree",
+            "<-records": "$.data.codebookCodes",
+            "parentField": "parent",
+            "labelField": "label",
+            "selectable": "single",
+            "expanded": [
+              "transport"
+            ]
+          }
+        }
+      },
+      "code": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Code",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.codebookCodes.buses",
+            "items": {
+              "label": {
+                "_term": "Label",
+                "field": "label"
+              },
+              "definition": {
+                "_term": "Definition",
+                "field": "definition"
+              },
+              "example": {
+                "_term": "Example",
+                "field": "example"
+              },
+              "segments": {
+                "_term": "Segments",
+                "field": "segments"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Codebook",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "codes": {
+      "type": "path",
+      "default": "$.data.codebookCodes",
+      "paths": [
+        "children.tree.children.tree.<-records"
+      ],
+      "description": "The codes, each naming the one it is under"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7dec0393ae07b06c14a20c62efdae20ef2fa485c3fd9b4fe5cea8f94175c5258"
+  }
+}

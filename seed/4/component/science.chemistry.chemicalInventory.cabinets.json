@@ -1,0 +1,147 @@
+{
+  "@part": {
+    "id": "e6924640-5613-5982-8279-1106088a6c0a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Storage cabinets as cards with their hazard and how full they are",
+  "purposes": [
+    "storage cabinets",
+    "how full is the flammables cabinet",
+    "cabinets by hazard class"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Storage cabinets",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "containers": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Containers held",
+                "value": 58
+              }
+            }
+          },
+          "cabinets": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Cabinets",
+                "value": 4
+              }
+            }
+          },
+          "expiring": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Expiring in 30 days",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.storageCabinets",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.room",
+          "children": {
+            "full": {
+              "component": "meter",
+              "_label": "Containers",
+              "<-value": "$row.containers",
+              "<-max": "$row.capacity",
+              "format": "number"
+            },
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "hazard": {
+                  "_term": "Hazard class",
+                  "field": "hazard",
+                  "options": {
+                    "flammable": {
+                      "_label": "Flammable"
+                    },
+                    "oxidizer": {
+                      "_label": "Oxidizer"
+                    },
+                    "explosive": {
+                      "_label": "Explosive"
+                    },
+                    "compressedGas": {
+                      "_label": "Gas under pressure"
+                    },
+                    "corrosive": {
+                      "_label": "Corrosive"
+                    },
+                    "toxic": {
+                      "_label": "Acute toxicity"
+                    },
+                    "healthHazard": {
+                      "_label": "Health hazard"
+                    },
+                    "irritant": {
+                      "_label": "Irritant"
+                    },
+                    "environmental": {
+                      "_label": "Hazardous to the environment"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Storage cabinets",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "cabinets": {
+      "type": "path",
+      "default": "$.data.storageCabinets",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The cabinets"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:20b1dd3f90e7e96213a924308ae1e066ca34c22235b0a8a9f9cfbe549f0d5584"
+  }
+}

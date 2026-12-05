@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "3686c4c7-2b07-5907-86a8-b29662c7570b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A list of targets for a program, with its owner and status",
+  "purposes": [
+    "target lists of a program",
+    "what we observe this semester",
+    "targets grouped for a run"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "proposal": {
+      "type": "reference",
+      "label": "Proposal",
+      "model": "science.astronomy.proposal.proposal"
+    },
+    "owner": {
+      "type": "string",
+      "label": "Owner"
+    },
+    "purpose": {
+      "type": "string",
+      "label": "Purpose"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "science.astronomy.target.listStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4ecc036336681027843afe4fdc8686952fefa5e681d3de99b813097f4a07a7bb"
+  }
+}

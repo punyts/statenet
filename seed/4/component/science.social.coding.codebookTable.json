@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "06529d96-9a04-5118-b0f7-caa51601d0fe",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every code of a scheme with its parent, definition and use",
+  "purposes": [
+    "codebook table",
+    "code definitions",
+    "how often each code is used"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Codebook",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "codebookCodesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New code"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.codebookCodes",
+        "columns": {
+          "label": {
+            "_title": "Code",
+            "field": "label",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "segments": {
+            "_title": "Segments",
+            "field": "segments",
+            "sortable": true,
+            "align": "end"
+          },
+          "definition": {
+            "_title": "Definition",
+            "field": "definition",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "example": {
+            "_title": "Example",
+            "field": "example",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#codebookCodesSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Codebook",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.codebookCodes",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:94eef804de4dcf67481eb8bf6a4e9b02ae39f48801b2c951cfe31c8d6c91d205"
+  }
+}

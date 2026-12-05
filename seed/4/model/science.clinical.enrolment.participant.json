@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "bd343dd8-b679-5fc8-a615-2c44dc969e8b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A participant by pseudonymous study id: site and demographics, identity kept apart",
+  "purposes": [
+    "trial participants",
+    "study ids by site",
+    "participant demographics",
+    "subject list"
+  ],
+  "fields": {
+    "studyId": {
+      "type": "string",
+      "required": true,
+      "label": "Study id"
+    },
+    "trial": {
+      "type": "reference",
+      "required": true,
+      "label": "Trial",
+      "model": "science.clinical.trial.trial"
+    },
+    "site": {
+      "type": "reference",
+      "label": "Site",
+      "model": "science.clinical.trial.trialSite"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "sex": {
+      "type": "code",
+      "label": "Sex",
+      "reference": "science.clinical.enrolment.sex"
+    },
+    "ageAtConsent": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 120
+        }
+      },
+      "label": "Age at consent"
+    },
+    "fullName": {
+      "type": "string",
+      "label": "Full name",
+      "description": "Identity of a participant: kept on the authority, never in the trial data",
+      "sensitive": true
+    },
+    "birthDate": {
+      "type": "date",
+      "label": "Birth date",
+      "description": "Identity of a participant: kept on the authority, never in the trial data",
+      "sensitive": true
+    },
+    "phone": {
+      "type": "string",
+      "label": "Phone",
+      "description": "Identity of a participant: kept on the authority, never in the trial data",
+      "sensitive": true
+    },
+    "medicalHistory": {
+      "type": "string",
+      "label": "Medical history",
+      "description": "Health detail of a participant: kept on the authority",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:227821f704b9d3b904551c6ffe6fec0e6ad8492605d4dae869c14ba1be965f26"
+  }
+}

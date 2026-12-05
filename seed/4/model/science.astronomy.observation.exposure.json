@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "9e8b4d51-083c-5475-80a7-9608307034a0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An exposure of a target in a band: its time, airmass, seeing and quality",
+  "purposes": [
+    "exposures by band",
+    "seeing of each exposure",
+    "frames taken of a target",
+    "exposure log"
+  ],
+  "fields": {
+    "night": {
+      "type": "reference",
+      "required": true,
+      "label": "Night",
+      "model": "science.astronomy.observation.observingNight"
+    },
+    "target": {
+      "type": "reference",
+      "required": true,
+      "label": "Target",
+      "model": "science.astronomy.target.target"
+    },
+    "targetName": {
+      "type": "string",
+      "label": "Target"
+    },
+    "band": {
+      "type": "code",
+      "required": true,
+      "label": "Band",
+      "reference": "science.astronomy.telescope.filter"
+    },
+    "startAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Start"
+    },
+    "exposureTime": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Exposure (s)"
+    },
+    "airmass": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "label": "Airmass"
+    },
+    "seeing": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Seeing (arcsec)"
+    },
+    "quality": {
+      "type": "code",
+      "default": "unchecked",
+      "label": "Quality",
+      "reference": "science.astronomy.observation.exposureQuality"
+    },
+    "observation": {
+      "type": "reference",
+      "label": "Observation",
+      "model": "science.observation.observation"
+    },
+    "fileName": {
+      "type": "string",
+      "label": "FITS file"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:555c88eab46f32e9f2fc627155a985253cc0472fc13dee745956311b3f998063"
+  }
+}

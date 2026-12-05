@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "d02a1951-d9c7-56d5-9e4a-1427eade9ca8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every core with its borehole, depth range, recovery and status",
+  "purposes": [
+    "list of cores",
+    "core recovery by run",
+    "cores in the repository"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Cores",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "coresSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New core"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.cores",
+        "columns": {
+          "name": {
+            "_title": "Core",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "drilled": {
+                "_label": "Drilled"
+              },
+              "logged": {
+                "_label": "Logged"
+              },
+              "sampled": {
+                "_label": "Sampled"
+              },
+              "archived": {
+                "_label": "Archived"
+              },
+              "discarded": {
+                "_label": "Discarded"
+              }
+            }
+          },
+          "boreholeName": {
+            "_title": "Borehole",
+            "field": "boreholeName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "topDepth": {
+            "_title": "Top (m)",
+            "field": "topDepth",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "bottomDepth": {
+            "_title": "Bottom (m)",
+            "field": "bottomDepth",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "recovery": {
+            "_title": "Recovery %",
+            "field": "recovery",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "repository": {
+            "_title": "Repository",
+            "field": "repository",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#coresSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Cores",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.cores",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4ccc7bb5781d49ea5e07aee35606b63a76ba24d7a33d48a92aa424268adc377e"
+  }
+}

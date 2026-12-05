@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "859ea45c-cc91-5a95-8d57-38c36865f9d7",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "reactions": {
+      "model": "science.chemistry.reaction.reaction"
+    }
+  },
+  "params": {},
+  "rules": {
+    "reactionFlow": {
+      "when": {
+        "path": "$.data.reactions.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>running', 'running>workup', 'workup>completed', 'running>failed', 'workup>failed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reactions.status: not a transition of its machine"
+        }
+      ]
+    },
+    "completedOn": {
+      "when": {
+        "path": "$.data.reactions.{id}.status",
+        "is": "completed",
+        "if": "!$.data.reactions.{id}.completedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.reactions.{id}.completedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "reactionsThruAfterFrom": {
+      "when": {
+        "path": "$.data.reactions.{id}.completedOn",
+        "if": "$trigger && $.data.reactions.{id}.startedOn && $trigger < $.data.reactions.{id}.startedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reactions: completedOn before startedOn"
+        }
+      ]
+    },
+    "reactionsFromBeforeThru": {
+      "when": {
+        "path": "$.data.reactions.{id}.startedOn",
+        "if": "$trigger && $.data.reactions.{id}.completedOn && $trigger > $.data.reactions.{id}.completedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reactions: startedOn after completedOn"
+        }
+      ]
+    },
+    "yieldPercentOnActualYield": {
+      "when": {
+        "path": "$.data.reactions.{id}.actualYield",
+        "if": "$.data.reactions.{id}.theoreticalYield > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.reactions.{id}.yieldPercent",
+          "value": "{{ round($.data.reactions.{id}.actualYield / $.data.reactions.{id}.theoreticalYield * 100, 1) }}"
+        }
+      ]
+    },
+    "yieldPercentOnTheoreticalYield": {
+      "when": {
+        "path": "$.data.reactions.{id}.theoreticalYield",
+        "if": "$.data.reactions.{id}.theoreticalYield > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.reactions.{id}.yieldPercent",
+          "value": "{{ round($.data.reactions.{id}.actualYield / $.data.reactions.{id}.theoreticalYield * 100, 1) }}"
+        }
+      ]
+    },
+    "actualNotAboveTheoretical": {
+      "when": {
+        "path": "$.data.reactions.{id}.actualYield",
+        "if": "$trigger !== undefined && $.data.reactions.{id}.theoreticalYield !== undefined && $trigger > $.data.reactions.{id}.theoreticalYield"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reactions: the actual yield is above the theoretical yield"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f0f94c7805200d6a52c31bddc300e0fc65ffa179aee6a7f095cb7678522453cc"
+  }
+}

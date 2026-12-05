@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "fea60c29-b0b6-5005-b788-9e0de0cb1475",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An object to observe: its coordinates, magnitude, type and list",
+  "purposes": [
+    "targets to observe",
+    "right ascension and declination",
+    "bright targets by magnitude",
+    "sky positions of a target list"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "catalogId": {
+      "type": "string",
+      "label": "Catalog ID"
+    },
+    "type": {
+      "type": "code",
+      "label": "Type",
+      "reference": "science.astronomy.target.targetType"
+    },
+    "ra": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 360
+        }
+      },
+      "label": "RA (deg)"
+    },
+    "dec": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "Dec (deg)"
+    },
+    "raText": {
+      "type": "string",
+      "label": "RA (h:m:s)"
+    },
+    "decText": {
+      "type": "string",
+      "label": "Dec (d:m:s)"
+    },
+    "equinox": {
+      "type": "string",
+      "default": "J2000",
+      "label": "Equinox"
+    },
+    "magnitude": {
+      "type": "number",
+      "label": "Magnitude"
+    },
+    "band": {
+      "type": "code",
+      "label": "Magnitude band",
+      "reference": "science.astronomy.telescope.filter"
+    },
+    "list": {
+      "type": "reference",
+      "label": "List",
+      "model": "science.astronomy.target.targetList"
+    },
+    "priority": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "label": "Priority"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:62cebfd4c12092f24c4d1e8004e5dfb09b1cab19739920c39183cc33d67936ed"
+  }
+}

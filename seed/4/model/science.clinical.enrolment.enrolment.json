@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "a829fb17-73fc-5bbe-807d-e33bb0678492",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A participant’s enrolment in a trial: consent, arm and status",
+  "purposes": [
+    "enrolment log",
+    "consent dates",
+    "randomised to which arm",
+    "withdrawals from a trial"
+  ],
+  "fields": {
+    "participant": {
+      "type": "reference",
+      "required": true,
+      "label": "Participant",
+      "model": "science.clinical.enrolment.participant"
+    },
+    "studyId": {
+      "type": "string",
+      "label": "Study id"
+    },
+    "trial": {
+      "type": "reference",
+      "label": "Trial",
+      "model": "science.clinical.trial.trial"
+    },
+    "site": {
+      "type": "reference",
+      "label": "Site",
+      "model": "science.clinical.trial.trialSite"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "arm": {
+      "type": "reference",
+      "label": "Arm",
+      "model": "science.clinical.arm.arm"
+    },
+    "armLabel": {
+      "type": "string",
+      "label": "Arm"
+    },
+    "consentDate": {
+      "type": "date",
+      "required": true,
+      "label": "Consented"
+    },
+    "consentVersion": {
+      "type": "string",
+      "label": "Consent form version"
+    },
+    "enrolledOn": {
+      "type": "date",
+      "label": "Enrolled"
+    },
+    "status": {
+      "type": "code",
+      "default": "screening",
+      "label": "Status",
+      "reference": "science.clinical.enrolment.enrolmentStatus"
+    },
+    "withdrawnOn": {
+      "type": "date",
+      "label": "Withdrawn"
+    },
+    "withdrawalReason": {
+      "type": "string",
+      "label": "Withdrawal reason",
+      "description": "Health detail of a participant: kept on the authority",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f90c3bd42b9c5492a2858c7bc132888b917c2f6494082aa763d45b712be530b1"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "15b56501-e0a7-55d6-af33-473177889a82",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A site that runs a trial: its institution, investigator, status and enrolment",
+  "purposes": [
+    "trial sites",
+    "sites open for enrolment",
+    "enrolment by site",
+    "principal investigator of a site"
+  ],
+  "fields": {
+    "trial": {
+      "type": "reference",
+      "required": true,
+      "label": "Trial",
+      "model": "science.clinical.trial.trial"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Site"
+    },
+    "institution": {
+      "type": "string",
+      "label": "Institution"
+    },
+    "principalInvestigator": {
+      "type": "string",
+      "label": "Principal investigator"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "address": {
+      "type": "string",
+      "label": "Address"
+    },
+    "status": {
+      "type": "code",
+      "default": "pending",
+      "label": "Status",
+      "reference": "science.clinical.trial.siteStatus"
+    },
+    "activatedOn": {
+      "type": "date",
+      "label": "Activated"
+    },
+    "targetEnrolment": {
+      "type": "integer",
+      "default": 0,
+      "label": "Target enrolment"
+    },
+    "enrolled": {
+      "type": "integer",
+      "default": 0,
+      "label": "Enrolled"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d4b58bca192a8128a5a8b63e73e01c08de6c347ad914a0720170b81d4c47364"
+  }
+}

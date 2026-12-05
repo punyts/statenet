@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "054e7a37-f2ab-5751-956f-20fffa508299",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A wave of a survey: its field dates, cases issued, completes and response rate",
+  "purposes": [
+    "survey waves",
+    "fieldwork dates",
+    "response rate by wave",
+    "completes per wave"
+  ],
+  "fields": {
+    "survey": {
+      "type": "reference",
+      "required": true,
+      "label": "Survey",
+      "model": "science.social.socialSurvey.survey"
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Wave"
+    },
+    "fieldStart": {
+      "type": "date",
+      "label": "Field opens"
+    },
+    "fieldEnd": {
+      "type": "date",
+      "label": "Field closes"
+    },
+    "issued": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Cases issued"
+    },
+    "completes": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Completes"
+    },
+    "responseRate": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Response rate %",
+      "description": "Completes over cases issued, kept by the logic"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science.social.socialSurvey.waveStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d540f9a2239e1afa97d9fdda7bb837b39eaba062e3fde4d4aea114e655409c2b"
+  }
+}

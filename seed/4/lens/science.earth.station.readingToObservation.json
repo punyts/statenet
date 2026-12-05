@@ -1,0 +1,35 @@
+{
+  "@part": {
+    "id": "851eaf6c-8024-536c-8636-4098a3c16a0e",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A station reading as a measurement observation of the station",
+  "from": "science.earth.station.reading",
+  "to": "science.observation.observation",
+  "operations": {
+    "feature": {
+      "op": "rename",
+      "field": "stationName",
+      "to": "featureOfInterest"
+    },
+    "time": {
+      "op": "rename",
+      "field": "observedAt",
+      "to": "phenomenonTime"
+    },
+    "asMeasurement": {
+      "op": "add",
+      "field": "subtype",
+      "default": "measurement"
+    },
+    "dropStation": {
+      "op": "remove",
+      "field": "station"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a45457c79bb800220002030c77c14e7f7226b92fad10401c235623241685d00a"
+  }
+}

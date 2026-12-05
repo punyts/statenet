@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "ed9425cc-b4a3-51e9-ae22-fd39d6d4357f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A clinical trial: its registry id, phase, sponsor, status and target enrolment",
+  "purposes": [
+    "clinical trials we run",
+    "trial registry ids",
+    "trials by phase and status",
+    "trial sponsor"
+  ],
+  "fields": {
+    "registryId": {
+      "type": "string",
+      "required": true,
+      "label": "Registry id"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "shortTitle": {
+      "type": "string",
+      "label": "Short title"
+    },
+    "phase": {
+      "type": "code",
+      "required": true,
+      "label": "Phase",
+      "reference": "science.clinical.trial.phase"
+    },
+    "sponsor": {
+      "type": "reference",
+      "label": "Sponsor",
+      "model": "common.party.party"
+    },
+    "sponsorName": {
+      "type": "string",
+      "label": "Sponsor"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "protocol": {
+      "type": "reference",
+      "label": "Protocol",
+      "model": "science.protocol.protocol"
+    },
+    "condition": {
+      "type": "string",
+      "label": "Condition studied"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science.clinical.trial.trialStatus"
+    },
+    "targetEnrolment": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Target enrolment"
+    },
+    "enrolled": {
+      "type": "integer",
+      "default": 0,
+      "label": "Enrolled"
+    },
+    "startDate": {
+      "type": "date",
+      "label": "Start"
+    },
+    "endDate": {
+      "type": "date",
+      "label": "End"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:15d7ae49bd307d27fa65d5e7400e76f084c93b99c54412b4c31349edcdaaa996"
+  }
+}

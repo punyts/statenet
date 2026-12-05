@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "a9081724-c0ca-596f-b12c-2dcfb18a4887",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "socialSurveys": {
+      "model": "science.social.socialSurvey.survey"
+    },
+    "surveyWaves": {
+      "model": "science.social.socialSurvey.wave"
+    }
+  },
+  "params": {},
+  "rules": {
+    "surveyFlow": {
+      "when": {
+        "path": "$.data.socialSurveys.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['design>fielding', 'fielding>closed', 'closed>archived']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "socialSurveys.status: not a transition of its machine"
+        }
+      ]
+    },
+    "waveFlow": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>inField', 'inField>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyWaves.status: not a transition of its machine"
+        }
+      ]
+    },
+    "surveyWavesThruAfterFrom": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.fieldEnd",
+        "if": "$trigger && $.data.surveyWaves.{id}.fieldStart && $trigger < $.data.surveyWaves.{id}.fieldStart"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyWaves: fieldEnd before fieldStart"
+        }
+      ]
+    },
+    "surveyWavesFromBeforeThru": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.fieldStart",
+        "if": "$trigger && $.data.surveyWaves.{id}.fieldEnd && $trigger > $.data.surveyWaves.{id}.fieldEnd"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyWaves: fieldStart after fieldEnd"
+        }
+      ]
+    },
+    "responseRateOnCompletes": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.completes",
+        "if": "$.data.surveyWaves.{id}.issued > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.surveyWaves.{id}.responseRate",
+          "value": "{{ round($.data.surveyWaves.{id}.completes / $.data.surveyWaves.{id}.issued * 100, 1) }}"
+        }
+      ]
+    },
+    "responseRateOnIssued": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.issued",
+        "if": "$.data.surveyWaves.{id}.issued > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.surveyWaves.{id}.responseRate",
+          "value": "{{ round($.data.surveyWaves.{id}.completes / $.data.surveyWaves.{id}.issued * 100, 1) }}"
+        }
+      ]
+    },
+    "completesNotAboveIssued": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.completes",
+        "if": "$trigger !== undefined && $.data.surveyWaves.{id}.issued !== undefined && $trigger > $.data.surveyWaves.{id}.issued"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyWaves: completes are not more than the cases issued"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3c835d19b9a8270ea98e236983a3d6d81555f751c7c527c3e9712c1341c13d20"
+  }
+}

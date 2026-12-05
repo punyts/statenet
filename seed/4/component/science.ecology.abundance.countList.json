@@ -1,0 +1,141 @@
+{
+  "@part": {
+    "id": "bda08c25-2774-54c0-812e-afd2fd7b23df",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every species count with its taxon, visit date, count and status",
+  "purposes": [
+    "species counts",
+    "tally of a survey",
+    "counts to verify"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Species counts",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "speciesCountsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add count"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.speciesCounts",
+        "columns": {
+          "scientificName": {
+            "_title": "Species",
+            "field": "scientificName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "sortable": true,
+            "align": "end"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "provisional": {
+                "_label": "Provisional"
+              },
+              "verified": {
+                "_label": "Verified"
+              },
+              "rejected": {
+                "_label": "Rejected"
+              }
+            }
+          },
+          "locality": {
+            "_title": "Locality",
+            "field": "locality",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "method": {
+            "_title": "Method",
+            "field": "method",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "direct": {
+                "_label": "Direct count"
+              },
+              "estimate": {
+                "_label": "Estimate"
+              },
+              "removal": {
+                "_label": "Removal pass"
+              },
+              "index": {
+                "_label": "Index count"
+              }
+            }
+          },
+          "recorder": {
+            "_title": "Recorder",
+            "field": "recorder",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#speciesCountsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Species counts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.speciesCounts",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35a87ad4c50260a6c638e45d145a61e2873c4d8296ba644cb43327538a476539"
+  }
+}

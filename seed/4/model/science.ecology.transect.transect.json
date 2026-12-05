@@ -1,0 +1,105 @@
+{
+  "@part": {
+    "id": "206a3ee7-0a5c-5560-95a5-da01323c0a18",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A fixed line walked on every visit: its start and end coordinates and length",
+  "purposes": [
+    "survey transects of a site",
+    "transect start and end points",
+    "transects on a map",
+    "length of each transect"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "campaign": {
+      "type": "reference",
+      "label": "Campaign",
+      "model": "science.ecology.survey.campaign"
+    },
+    "startLat": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "Start latitude"
+    },
+    "startLng": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -180,
+          "max": 180
+        }
+      },
+      "label": "Start longitude"
+    },
+    "endLat": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "End latitude"
+    },
+    "endLng": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -180,
+          "max": 180
+        }
+      },
+      "label": "End longitude"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude",
+      "description": "Where the transect is pinned on a map: its start"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude",
+      "description": "Where the transect is pinned on a map: its start"
+    },
+    "lengthM": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Length (m)"
+    },
+    "habitat": {
+      "type": "code",
+      "label": "Habitat",
+      "reference": "science.ecology.transect.habitat"
+    },
+    "status": {
+      "type": "code",
+      "default": "active",
+      "label": "Status",
+      "reference": "science.ecology.transect.transectStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8eb8a697025505616a8211c5c0140655573a57310ba9dc9b07ebcb08e5d65636"
+  }
+}

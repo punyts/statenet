@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "0c208939-ffb8-5e6c-bf8c-7afcbfea78f6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Reactions in a column per status, from planned to completed",
+  "purposes": [
+    "reaction board",
+    "what is running in the lab",
+    "reactions by stage"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Bench",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.reactions",
+        "columnField": "status",
+        "columns": {
+          "planned": {
+            "_title": "Planned"
+          },
+          "running": {
+            "_title": "Running"
+          },
+          "workup": {
+            "_title": "Work-up"
+          },
+          "completed": {
+            "_title": "Completed"
+          },
+          "failed": {
+            "_title": "Failed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.chemistName"
+        },
+        "labelField": "title"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Bench",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "reactions": {
+      "type": "path",
+      "default": "$.data.reactions",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The reactions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:14c6e2534b991a8b0210b9a3528e0a75996aea51d0030c7ee71582fa2a1b56fd"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "e6cbf76f-efd0-5178-8a9a-de810285588d",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A respondent as a party known only by its pseudonymous id, with no personal values",
+  "from": "science.social.respondent.respondent",
+  "to": "common.party.party",
+  "operations": {
+    "name": {
+      "op": "rename",
+      "field": "respondentCode",
+      "to": "displayName"
+    },
+    "note": {
+      "op": "add",
+      "field": "note",
+      "default": "Survey respondent"
+    },
+    "dropSurvey": {
+      "op": "remove",
+      "field": "survey"
+    },
+    "dropWave": {
+      "op": "remove",
+      "field": "wave"
+    },
+    "dropAge": {
+      "op": "remove",
+      "field": "ageBand"
+    },
+    "dropGender": {
+      "op": "remove",
+      "field": "gender"
+    },
+    "dropRegion": {
+      "op": "remove",
+      "field": "region"
+    },
+    "dropWeight": {
+      "op": "remove",
+      "field": "weight"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropCompleted": {
+      "op": "remove",
+      "field": "completedOn"
+    },
+    "dropName": {
+      "op": "remove",
+      "field": "fullName"
+    },
+    "dropEmail": {
+      "op": "remove",
+      "field": "email"
+    },
+    "dropAddress": {
+      "op": "remove",
+      "field": "address"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cc7d6091579e71e76be7d9614151c92d9dc8a5bb414a7b7bfce0de0c0c2c4696"
+  }
+}

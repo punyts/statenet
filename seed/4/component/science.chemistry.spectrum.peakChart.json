@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "daab486d-461d-5c7a-aacf-8ea93dc4f9cf",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A spectrum’s peaks as a chart of intensity by position, with totals",
+  "purposes": [
+    "spectrum chart of peaks",
+    "plot a peak list",
+    "intensities by chemical shift"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Benzyl alcohol, 1H NMR",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "peaks": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Peaks",
+                "value": 4
+              }
+            }
+          },
+          "protons": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Protons",
+                "value": 8
+              }
+            }
+          },
+          "field": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Field (MHz)",
+                "value": 400
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.peaks",
+        "x": "position",
+        "series": {
+          "intensity": {
+            "field": "intensity",
+            "_label": "Intensity"
+          }
+        },
+        "_title": "Peaks (ppm)",
+        "xFormat": "number",
+        "sortBy": "position",
+        "sortDir": "desc",
+        "legend": "none"
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.peaks",
+        "columns": {
+          "position": {
+            "_title": "δ (ppm)",
+            "field": "position",
+            "minWidth": 120,
+            "align": "end"
+          },
+          "multiplicity": {
+            "_title": "Mult.",
+            "field": "multiplicity"
+          },
+          "integration": {
+            "_title": "Integration",
+            "field": "integration",
+            "align": "end"
+          },
+          "assignment": {
+            "_title": "Assignment",
+            "field": "assignment",
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Benzyl alcohol, 1H NMR",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "peaks": {
+      "type": "path",
+      "default": "$.data.peaks",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The peaks"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:effa4fcc50abe9258d4884d5a0d0abeedefa4fb94b94486ef169901d196558fd"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "3c0c75be-7d7c-547e-9f47-7d9b8d0a2e91",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "targetLists": {
+      "model": "science.astronomy.target.targetList"
+    },
+    "targets": {
+      "model": "science.astronomy.target.target"
+    }
+  },
+  "params": {},
+  "rules": {
+    "listFlow": {
+      "when": {
+        "path": "$.data.targetLists.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>active', 'active>closed', 'closed>active']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "targetLists.status: not a transition of its machine"
+        }
+      ]
+    },
+    "nameUnique": {
+      "when": {
+        "path": "$.data.targets.{id}.name",
+        "if": "$trigger && count($.data.targets, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "targets: a target of that name exists"
+        }
+      ]
+    },
+    "closedListTakesNoTargets": {
+      "when": {
+        "path": "$.data.targets.{id}.list",
+        "if": "$trigger && at(at($.data.targetLists, $trigger), 'status') === 'closed'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "targets: the list is closed"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e368ca6bde3dea81e7e83094e6019b0efa58eeb348685463404dbcf4d5ea4c1"
+  }
+}

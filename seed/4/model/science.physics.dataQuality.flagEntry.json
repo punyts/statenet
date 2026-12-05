@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "6d9ff80f-c27e-5ab4-a1a1-e40b244ad2bb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A data-quality flag of one subsystem in one run, with who set it",
+  "purposes": [
+    "data-quality flags per run",
+    "bad runs of a subsystem",
+    "data certification"
+  ],
+  "fields": {
+    "run": {
+      "type": "reference",
+      "required": true,
+      "label": "Run",
+      "model": "science.physics.run.run"
+    },
+    "runNumber": {
+      "type": "string",
+      "label": "Run number"
+    },
+    "subsystem": {
+      "type": "reference",
+      "required": true,
+      "label": "Subsystem",
+      "model": "science.physics.detector.detector"
+    },
+    "subsystemName": {
+      "type": "string",
+      "label": "Subsystem name"
+    },
+    "flag": {
+      "type": "code",
+      "default": "notChecked",
+      "label": "Flag",
+      "reference": "science.physics.dataQuality.flag"
+    },
+    "comment": {
+      "type": "string",
+      "label": "Comment"
+    },
+    "checkedBy": {
+      "type": "string",
+      "label": "Checked by"
+    },
+    "checkedOn": {
+      "type": "date",
+      "label": "Checked on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:733c21d485051b08ac57e8aad065cbd2d7fc75d2247ecaa15b03751493a6c98a"
+  }
+}

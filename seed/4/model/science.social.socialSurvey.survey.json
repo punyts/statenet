@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "6ecf3067-db8b-5957-8374-cd4314902b83",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A social survey: the population it studies, its mode and its waves",
+  "purposes": [
+    "surveys we run",
+    "panel survey with waves",
+    "survey population and mode",
+    "longitudinal study"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "population": {
+      "type": "string",
+      "required": true,
+      "label": "Population"
+    },
+    "sampleFrame": {
+      "type": "string",
+      "label": "Sample frame"
+    },
+    "mode": {
+      "type": "code",
+      "label": "Mode",
+      "reference": "science.social.socialSurvey.surveyMode"
+    },
+    "plannedWaves": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Planned waves"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "lead": {
+      "type": "string",
+      "label": "Lead"
+    },
+    "status": {
+      "type": "code",
+      "default": "design",
+      "label": "Status",
+      "reference": "science.social.socialSurvey.surveyStatus"
+    },
+    "startDate": {
+      "type": "date",
+      "label": "Start"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:534e87345be3476b8493cc1c80509ee873a91b553a81aab6fcdd0c26e69b1c8f"
+  }
+}

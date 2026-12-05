@@ -1,0 +1,123 @@
+{
+  "@part": {
+    "id": "0c878cee-a921-5d30-85c0-ef509a2b0649",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every arm with its trial, type, planned size and ratio",
+  "purposes": [
+    "list of trial arms",
+    "arms by type",
+    "planned size per arm"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Arms",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "trialArmsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New arm"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.trialArms",
+        "columns": {
+          "label": {
+            "_title": "Arm",
+            "field": "label",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type",
+            "sortable": true,
+            "options": {
+              "experimental": {
+                "_label": "Experimental"
+              },
+              "activeComparator": {
+                "_label": "Active comparator"
+              },
+              "placeboComparator": {
+                "_label": "Placebo comparator"
+              },
+              "shamComparator": {
+                "_label": "Sham comparator"
+              },
+              "noIntervention": {
+                "_label": "No intervention"
+              }
+            }
+          },
+          "plannedSize": {
+            "_title": "Planned",
+            "field": "plannedSize",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "total": "sum"
+          },
+          "allocationRatio": {
+            "_title": "Ratio",
+            "field": "allocationRatio",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "description": {
+            "_title": "Description",
+            "field": "description",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#trialArmsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Arms",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.trialArms",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a5f5832d55a02ce747a5541c25175dd7ce341abe03f327b19098667fbce3a236"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "@part": {
+    "id": "10c6ab0b-d1df-5360-a8f9-804ec6cd66e0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every trial with its registry id, phase, status and enrolment",
+  "purposes": [
+    "list of clinical trials",
+    "trials by phase",
+    "trials recruiting now"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Trials",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "clinicalTrialsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New trial"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.clinicalTrials",
+        "columns": {
+          "shortTitle": {
+            "_title": "Trial",
+            "field": "shortTitle",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "planned": {
+                "_label": "Planned"
+              },
+              "recruiting": {
+                "_label": "Recruiting"
+              },
+              "activeNotRecruiting": {
+                "_label": "Active, not recruiting"
+              },
+              "completed": {
+                "_label": "Completed"
+              },
+              "suspended": {
+                "_label": "Suspended"
+              },
+              "terminated": {
+                "_label": "Terminated"
+              },
+              "withdrawn": {
+                "_label": "Withdrawn"
+              }
+            }
+          },
+          "registryId": {
+            "_title": "Registry id",
+            "field": "registryId",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "phase": {
+            "_title": "Phase",
+            "field": "phase",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "phase1": {
+                "_label": "Phase 1"
+              },
+              "phase2": {
+                "_label": "Phase 2"
+              },
+              "phase3": {
+                "_label": "Phase 3"
+              },
+              "phase4": {
+                "_label": "Phase 4"
+              },
+              "notApplicable": {
+                "_label": "Not applicable"
+              }
+            }
+          },
+          "sponsorName": {
+            "_title": "Sponsor",
+            "field": "sponsorName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "enrolled": {
+            "_title": "Enrolled",
+            "field": "enrolled",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "targetEnrolment": {
+            "_title": "Target",
+            "field": "targetEnrolment",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#clinicalTrialsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Trials",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.clinicalTrials",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bd9ec1ce2d5464d6d5b2f6d2ea1096cee83967486ea434dc27a76391eedb98b1"
+  }
+}

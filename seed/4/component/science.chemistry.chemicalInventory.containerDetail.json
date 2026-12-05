@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "b90e1876-6699-580b-a55e-b005a899f7b8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One container: its chemical, amount, place and dates",
+  "purposes": [
+    "container detail",
+    "scan a chemical barcode",
+    "where a bottle is and when it expires"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.chemicalContainers.c0412.name",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Container",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.chemicalContainers.c0412",
+            "items": {
+              "barcode": {
+                "_term": "Barcode",
+                "field": "barcode"
+              },
+              "kind": {
+                "_term": "Kind",
+                "field": "kind",
+                "options": {
+                  "bottle": {
+                    "_label": "Bottle"
+                  },
+                  "vial": {
+                    "_label": "Vial"
+                  },
+                  "ampoule": {
+                    "_label": "Ampoule"
+                  },
+                  "cylinder": {
+                    "_label": "Gas cylinder"
+                  },
+                  "drum": {
+                    "_label": "Drum"
+                  }
+                }
+              },
+              "lotNumber": {
+                "_term": "Lot",
+                "field": "lotNumber"
+              },
+              "supplier": {
+                "_term": "Supplier",
+                "field": "supplier"
+              },
+              "hazard": {
+                "_term": "Hazard class",
+                "field": "hazard",
+                "options": {
+                  "flammable": {
+                    "_label": "Flammable"
+                  },
+                  "oxidizer": {
+                    "_label": "Oxidizer"
+                  },
+                  "explosive": {
+                    "_label": "Explosive"
+                  },
+                  "compressedGas": {
+                    "_label": "Gas under pressure"
+                  },
+                  "corrosive": {
+                    "_label": "Corrosive"
+                  },
+                  "toxic": {
+                    "_label": "Acute toxicity"
+                  },
+                  "healthHazard": {
+                    "_label": "Health hazard"
+                  },
+                  "irritant": {
+                    "_label": "Irritant"
+                  },
+                  "environmental": {
+                    "_label": "Hazardous to the environment"
+                  }
+                }
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "sealed": {
+                    "_label": "Sealed"
+                  },
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "empty": {
+                    "_label": "Empty"
+                  },
+                  "disposed": {
+                    "_label": "Disposed"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "place": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Place and dates",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.chemicalContainers.c0412",
+            "items": {
+              "location": {
+                "_term": "Location",
+                "field": "location"
+              },
+              "keeper": {
+                "_term": "Keeper",
+                "field": "keeper"
+              },
+              "receivedOn": {
+                "_term": "Received",
+                "field": "receivedOn"
+              },
+              "openedOn": {
+                "_term": "Opened",
+                "field": "openedOn"
+              },
+              "expiresOn": {
+                "_term": "Expires",
+                "field": "expiresOn"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "container": {
+      "type": "path",
+      "default": "$.data.chemicalContainers.c0412",
+      "paths": [
+        "children.about.children.terms.<-record",
+        "children.place.children.terms.<-record"
+      ],
+      "description": "The container shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8d35ca1d1c90c989ee949ca5266e82ab22e07b35dd53bb0469aaf2ea2f59f104"
+  }
+}

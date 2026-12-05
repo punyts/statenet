@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "46e0217e-0d0c-506b-9591-afc4baab75db",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A freezer box of strain stocks as a grid of positions with each vial",
+  "purposes": [
+    "freezer box of glycerol stocks",
+    "where a strain vial is",
+    "free places in a strain box"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Strain box 1",
+    "_description": "Freezer 1, rack B, −80 °C",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "stocked": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Stocked",
+                "value": 5
+              }
+            }
+          },
+          "thawed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Thawed",
+                "value": 1
+              }
+            }
+          },
+          "free": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Free places",
+                "value": 75
+              }
+            }
+          }
+        }
+      },
+      "grid": {
+        "component": "recordGrid",
+        "<-records": "$.data.stockVials",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 3.5)",
+            "itemheight": "calc({size.control.md} * 2.5)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.position",
+          "<-_subtitle": "$row.code"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Strain box 1",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "vials": {
+      "type": "path",
+      "default": "$.data.stockVials",
+      "paths": [
+        "children.grid.<-records"
+      ],
+      "description": "The vials of the box"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3035d11b87b2abf2208005b0a6c55d769699dad8113bfd7fd52d8c5242023fac"
+  }
+}

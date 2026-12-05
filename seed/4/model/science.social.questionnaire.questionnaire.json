@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "22c36cdf-02ef-51b0-ad72-a19c1a35e366",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A questionnaire of a survey: its version, language and status",
+  "purposes": [
+    "questionnaires of a survey",
+    "questionnaire versions",
+    "approved instrument"
+  ],
+  "fields": {
+    "survey": {
+      "type": "reference",
+      "label": "Survey",
+      "model": "science.social.socialSurvey.survey"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "version": {
+      "type": "string",
+      "label": "Version"
+    },
+    "language": {
+      "type": "string",
+      "default": "en",
+      "label": "Language"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "science.social.questionnaire.questionnaireStatus"
+    },
+    "approvedOn": {
+      "type": "date",
+      "label": "Approved"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d8cff13dacfad911e3ede67b2a4f7fb9780e6153e82f80ccbd16a08756ff2b3e"
+  }
+}

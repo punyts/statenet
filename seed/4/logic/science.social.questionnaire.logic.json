@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "852c04ff-8cf1-5374-868f-9243889e9d5e",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "questionnaires": {
+      "model": "science.social.questionnaire.questionnaire"
+    },
+    "questions": {
+      "model": "science.social.questionnaire.question"
+    }
+  },
+  "params": {},
+  "rules": {
+    "questionnaireFlow": {
+      "when": {
+        "path": "$.data.questionnaires.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>piloting', 'piloting>approved', 'approved>retired', 'piloting>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "questionnaires.status: not a transition of its machine"
+        }
+      ]
+    },
+    "approvedOn": {
+      "when": {
+        "path": "$.data.questionnaires.{id}.status",
+        "is": "approved",
+        "if": "!$.data.questionnaires.{id}.approvedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.questionnaires.{id}.approvedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "variableUnique": {
+      "when": {
+        "path": "$.data.questions.{id}.variable",
+        "if": "$trigger && count($.data.questions, 'variable', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "questions: a question with that variable name exists"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af2da4711a1c9be41b74fd095d421809da1861f4a2ec0f7e40ceda916ba9ae78"
+  }
+}

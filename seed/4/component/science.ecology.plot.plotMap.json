@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "443033e9-3b10-5bf9-96db-e743b8f99d96",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Plots as pins on a map beside their codes and areas",
+  "purposes": [
+    "map of plots",
+    "find a quadrat in the field",
+    "where the plots lie"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Plot map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Plots",
+        "lat": 54.09,
+        "lng": -2.73,
+        "zoom": 11,
+        "<-markers": "$.data.plots",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "table",
+        "<-items": "$.data.plots",
+        "columns": {
+          "code": {
+            "_title": "Plot",
+            "field": "code",
+            "minWidth": 120
+          },
+          "areaM2": {
+            "_title": "Area (m²)",
+            "field": "areaM2",
+            "align": "end"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Plot map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "plots": {
+      "type": "path",
+      "default": "$.data.plots",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The plots with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ffae114817bddea59bc8736912d1739d5f68cdf6cd044b04236ff3bdfbeac3f7"
+  }
+}

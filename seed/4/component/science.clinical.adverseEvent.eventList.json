@@ -1,0 +1,171 @@
+{
+  "@part": {
+    "id": "774ab8f7-7a36-5951-879e-4e788627018c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every adverse event with study id, term, severity and status",
+  "purposes": [
+    "adverse event log",
+    "serious adverse events",
+    "events by participant"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Adverse events",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "adverseEventsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Report event"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.adverseEvents",
+        "columns": {
+          "term": {
+            "_title": "Term",
+            "field": "term",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "reported": {
+                "_label": "Reported"
+              },
+              "underReview": {
+                "_label": "Under review"
+              },
+              "followUp": {
+                "_label": "Follow-up"
+              },
+              "resolved": {
+                "_label": "Resolved"
+              },
+              "closed": {
+                "_label": "Closed"
+              }
+            }
+          },
+          "studyId": {
+            "_title": "Study id",
+            "field": "studyId",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "severity": {
+            "_title": "Severity",
+            "field": "severity",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "mild": {
+                "_label": "Mild"
+              },
+              "moderate": {
+                "_label": "Moderate"
+              },
+              "severe": {
+                "_label": "Severe"
+              }
+            }
+          },
+          "seriousness": {
+            "_title": "Seriousness",
+            "field": "seriousness",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "nonSerious": {
+                "_label": "Not serious"
+              },
+              "serious": {
+                "_label": "Serious"
+              },
+              "lifeThreatening": {
+                "_label": "Fatal or life-threatening"
+              }
+            }
+          },
+          "relatedness": {
+            "_title": "Relatedness",
+            "field": "relatedness",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "notRelated": {
+                "_label": "Not related"
+              },
+              "unlikely": {
+                "_label": "Unlikely"
+              },
+              "possible": {
+                "_label": "Possible"
+              },
+              "probable": {
+                "_label": "Probable"
+              },
+              "related": {
+                "_label": "Related"
+              }
+            }
+          },
+          "onsetOn": {
+            "_title": "Onset",
+            "field": "onsetOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#adverseEventsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Adverse events",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.adverseEvents",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3dd4fe704ed57a5f100adafd88adf0e4f54ab30270206cc0cf9313967dfe59ec"
+  }
+}

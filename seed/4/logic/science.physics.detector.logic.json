@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "2083e6ca-fbdd-5a8e-a78a-219d93ab50b7",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "detectors": {
+      "model": "science.physics.detector.detector"
+    },
+    "calibrations": {
+      "model": "science.physics.detector.calibration"
+    }
+  },
+  "params": {},
+  "rules": {
+    "detectorFlow": {
+      "when": {
+        "path": "$.data.detectors.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['commissioning>operational', 'operational>degraded', 'degraded>operational', 'operational>off', 'degraded>off', 'off>commissioning']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "detectors.status: not a transition of its machine"
+        }
+      ]
+    },
+    "deadNotAboveChannels": {
+      "when": {
+        "path": "$.data.detectors.{id}.deadChannels",
+        "if": "$trigger !== undefined && $.data.detectors.{id}.channels !== undefined && $trigger > $.data.detectors.{id}.channels"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "detectors: more dead channels than there are channels"
+        }
+      ]
+    },
+    "firstRunNotAboveLast": {
+      "when": {
+        "path": "$.data.calibrations.{id}.firstRun",
+        "if": "$trigger !== undefined && $.data.calibrations.{id}.lastRun !== undefined && $trigger > $.data.calibrations.{id}.lastRun"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "calibrations: the first run comes after the last run"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a0c2aced52e4683ef896ab38bd43fab369d0d62d919d092dc7c4b43c414b6506"
+  }
+}

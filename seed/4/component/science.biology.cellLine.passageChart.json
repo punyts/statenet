@@ -1,0 +1,131 @@
+{
+  "@part": {
+    "id": "008c6507-9e90-5c54-bba0-3306bc8369ed",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Viability and cell count of a line over its passages",
+  "purposes": [
+    "viability over passages",
+    "growth of a culture",
+    "passage chart of a cell line"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "HEK293 passages",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "passage": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Passage",
+                "value": 17
+              }
+            }
+          },
+          "viability": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Last viability",
+                "value": 94,
+                "format": "percent"
+              }
+            }
+          },
+          "low": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Low viability",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "<-records": "$.data.passages",
+        "x": "date",
+        "series": {
+          "viability": {
+            "field": "viability",
+            "_label": "Viability %"
+          }
+        },
+        "_title": "Viability by passage",
+        "legend": "none"
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.passages",
+        "columns": {
+          "number": {
+            "_title": "Passage",
+            "field": "number",
+            "minWidth": 120,
+            "align": "end"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "splitRatio": {
+            "_title": "Split",
+            "field": "splitRatio"
+          },
+          "viability": {
+            "_title": "Viability %",
+            "field": "viability",
+            "align": "end"
+          },
+          "by": {
+            "_title": "By",
+            "field": "by",
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "HEK293 passages",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "passages": {
+      "type": "path",
+      "default": "$.data.passages",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The passages"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:affdfc382249c4072f48ea52e34169e810cec8f1a59cb10445583990e6da08e5"
+  }
+}

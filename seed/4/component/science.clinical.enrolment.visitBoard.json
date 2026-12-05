@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "5f55356d-7b7b-5404-9d82-859a2741d835",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Study visits in a column per status",
+  "purposes": [
+    "visit tracker",
+    "visits to chase",
+    "completed and missed visits"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Visit tracker",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.studyVisits",
+        "columnField": "status",
+        "columns": {
+          "scheduled": {
+            "_title": "Scheduled"
+          },
+          "completed": {
+            "_title": "Completed"
+          },
+          "outOfWindow": {
+            "_title": "Out of window"
+          },
+          "missed": {
+            "_title": "Missed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.studyId",
+          "<-_subtitle": "$row.visit"
+        },
+        "labelField": "studyId"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Visit tracker",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "visits": {
+      "type": "path",
+      "default": "$.data.studyVisits",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The study visits"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:25b3c68746891e5589fa49b07ff9208256ad578e0b65cf4dd3f61be6fb8c2b84"
+  }
+}

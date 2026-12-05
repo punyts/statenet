@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "75a9e0bc-8de8-5822-8320-e3a8e9f99429",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A container of a chemical: its amount, place, cabinet, and opened and expiry dates",
+  "purposes": [
+    "chemical inventory by container",
+    "where is a chemical kept",
+    "expired chemicals",
+    "containers by hazard"
+  ],
+  "fields": {
+    "barcode": {
+      "type": "string",
+      "required": true,
+      "label": "Barcode"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "compound": {
+      "type": "reference",
+      "required": true,
+      "label": "Compound",
+      "model": "science.chemistry.compound.compound"
+    },
+    "lot": {
+      "type": "reference",
+      "label": "Lot",
+      "model": "science.material.lot"
+    },
+    "lotNumber": {
+      "type": "string",
+      "label": "Lot number"
+    },
+    "supplier": {
+      "type": "string",
+      "label": "Supplier"
+    },
+    "kind": {
+      "type": "code",
+      "default": "bottle",
+      "label": "Kind",
+      "reference": "science.chemistry.chemicalInventory.containerKind"
+    },
+    "mass": {
+      "type": "quantity",
+      "label": "Mass",
+      "units": "universal.quantity.massUnit"
+    },
+    "volume": {
+      "type": "quantity",
+      "label": "Volume",
+      "units": "universal.quantity.volumeUnit"
+    },
+    "hazard": {
+      "type": "code",
+      "label": "Hazard class",
+      "reference": "science.material.hazardClass"
+    },
+    "cabinet": {
+      "type": "reference",
+      "label": "Cabinet",
+      "model": "science.chemistry.chemicalInventory.storageCabinet"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "location": {
+      "type": "string",
+      "label": "Location"
+    },
+    "receivedOn": {
+      "type": "date",
+      "label": "Received"
+    },
+    "openedOn": {
+      "type": "date",
+      "label": "Opened"
+    },
+    "expiresOn": {
+      "type": "date",
+      "label": "Expires"
+    },
+    "status": {
+      "type": "code",
+      "default": "sealed",
+      "label": "Status",
+      "reference": "science.chemistry.chemicalInventory.containerStatus"
+    },
+    "keeper": {
+      "type": "string",
+      "label": "Keeper"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c89d448983817494194d4ed47de34c78ac0f64e0b2e18f0e1b2fe02245bbf00"
+  }
+}

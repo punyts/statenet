@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "9fd6c8b4-f485-5dc2-8e18-77f028c990c4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Readings of a station drawn over time, with the range and latest",
+  "purposes": [
+    "time series of a station",
+    "plot readings over a day",
+    "trend at a gauge"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Water temperature, Lune at Caton",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "latest": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Latest (°C)",
+                "value": 6.6
+              }
+            }
+          },
+          "max": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Maximum (°C)",
+                "value": 7.2
+              }
+            }
+          },
+          "min": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Minimum (°C)",
+                "value": 5.8
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "<-records": "$.data.stationReadings",
+        "x": "observedAt",
+        "series": {
+          "value": {
+            "field": "value",
+            "_label": "Value"
+          }
+        },
+        "legend": "none",
+        "fractionDigits": 1
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.stationReadings",
+        "columns": {
+          "observedAt": {
+            "_title": "Observed at",
+            "field": "observedAt",
+            "minWidth": 120
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "align": "end",
+            "format": "number"
+          },
+          "quality": {
+            "_title": "Quality",
+            "field": "quality",
+            "options": {
+              "unchecked": {
+                "_label": "Unchecked"
+              },
+              "good": {
+                "_label": "Good"
+              },
+              "suspect": {
+                "_label": "Suspect"
+              },
+              "bad": {
+                "_label": "Bad"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Water temperature, Lune at Caton",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "readings": {
+      "type": "path",
+      "default": "$.data.stationReadings",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The readings of one property at one station"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:28c365418b668fe0f611dcdaaff37f94cd84f8e19aeb07fc5740d8c62630826c"
+  }
+}

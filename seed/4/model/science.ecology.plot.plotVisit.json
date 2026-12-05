@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "e1a56c61-d82d-53fa-9f3b-ccc77798b9fb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A plot recorded on a survey visit: cover of vegetation, bare ground and litter",
+  "purposes": [
+    "cover estimates per plot",
+    "plot recording sheet",
+    "vegetation cover over time"
+  ],
+  "fields": {
+    "plot": {
+      "type": "reference",
+      "required": true,
+      "label": "Plot",
+      "model": "science.ecology.plot.plot"
+    },
+    "plotCode": {
+      "type": "string",
+      "label": "Plot"
+    },
+    "visit": {
+      "type": "reference",
+      "label": "Visit",
+      "model": "science.ecology.survey.visit"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "recorder": {
+      "type": "string",
+      "label": "Recorder"
+    },
+    "vegetationCover": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Vegetation %"
+    },
+    "bareGround": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Bare ground %"
+    },
+    "litter": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Litter %"
+    },
+    "canopyCover": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Canopy %"
+    },
+    "coverClass": {
+      "type": "code",
+      "label": "Cover class",
+      "reference": "science.ecology.plot.coverClass"
+    },
+    "heightCm": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Sward height (cm)"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2a0addee34ee72a915de7c55041f34017b304b07c446eec95c823650759ff68f"
+  }
+}

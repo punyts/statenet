@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "777961e3-013b-57d5-8645-1e852cb5c841",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "dqFlags": {
+      "model": "science.physics.dataQuality.flagEntry"
+    },
+    "goodRunLists": {
+      "model": "science.physics.dataQuality.goodRunList"
+    }
+  },
+  "params": {},
+  "rules": {
+    "listFlow": {
+      "when": {
+        "path": "$.data.goodRunLists.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>released', 'released>superseded']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "goodRunLists.status: not a transition of its machine"
+        }
+      ]
+    },
+    "releasedOn": {
+      "when": {
+        "path": "$.data.goodRunLists.{id}.status",
+        "is": "released",
+        "if": "!$.data.goodRunLists.{id}.releasedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.goodRunLists.{id}.releasedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "checkedOn": {
+      "when": {
+        "path": "$.data.dqFlags.{id}.flag",
+        "if": "$trigger !== 'notChecked'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.dqFlags.{id}.checkedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8235281dd5df21fd94e20971e725c6754f6ef6d161e412b54c2e06f0f6b2ed47"
+  }
+}

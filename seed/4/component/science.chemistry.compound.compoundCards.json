@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "c021e9bd-b50d-5a45-9c19-d4e969f454bf",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Compounds as cards with their formula, class and molar mass",
+  "purposes": [
+    "browse compounds as cards",
+    "compound library",
+    "chemicals by class"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Compound library",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.compounds",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.formula",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "compoundClass": {
+                  "_term": "Class",
+                  "field": "compoundClass",
+                  "options": {
+                    "organic": {
+                      "_label": "Organic"
+                    },
+                    "inorganic": {
+                      "_label": "Inorganic"
+                    },
+                    "organometallic": {
+                      "_label": "Organometallic"
+                    },
+                    "salt": {
+                      "_label": "Salt"
+                    },
+                    "polymer": {
+                      "_label": "Polymer"
+                    },
+                    "solventClass": {
+                      "_label": "Solvent"
+                    }
+                  }
+                },
+                "molarMass": {
+                  "_term": "Molar mass",
+                  "field": "molarMass",
+                  "format": "number"
+                },
+                "casNumber": {
+                  "_term": "CAS",
+                  "field": "casNumber"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Compound library",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "compounds": {
+      "type": "path",
+      "default": "$.data.compounds",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The compounds"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:79dd1002581e24eafa0b804f63733b2d14a3a763ea5710ab40e12ba5d23e5e89"
+  }
+}

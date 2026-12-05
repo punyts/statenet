@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "ed07d733-e6bf-5893-9d32-0a5d4b671521",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "cores": {
+      "model": "science.earth.core.core"
+    },
+    "coreSections": {
+      "model": "science.earth.core.coreSection"
+    }
+  },
+  "params": {},
+  "rules": {
+    "coreFlow": {
+      "when": {
+        "path": "$.data.cores.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['drilled>logged', 'logged>sampled', 'sampled>archived', 'drilled>discarded', 'logged>archived', 'logged>discarded', 'sampled>discarded']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "cores.status: not a transition of its machine"
+        }
+      ]
+    },
+    "sectionFlow": {
+      "when": {
+        "path": "$.data.coreSections.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['whole>split', 'split>sampled', 'sampled>consumed', 'whole>sampled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "coreSections.status: not a transition of its machine"
+        }
+      ]
+    },
+    "labelUnique": {
+      "when": {
+        "path": "$.data.coreSections.{id}.label",
+        "if": "$trigger && count($.data.coreSections, 'label', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "coreSections: a section of that label exists"
+        }
+      ]
+    },
+    "topAboveBottom": {
+      "when": {
+        "path": "$.data.coreSections.{id}.topDepth",
+        "if": "$trigger !== undefined && $.data.coreSections.{id}.bottomDepth !== undefined && $trigger > $.data.coreSections.{id}.bottomDepth"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "coreSections: a section’s top is above its bottom"
+        }
+      ]
+    },
+    "lengthMOnTopDepth": {
+      "when": {
+        "path": "$.data.coreSections.{id}.topDepth"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.coreSections.{id}.lengthM",
+          "value": "{{ round($.data.coreSections.{id}.bottomDepth - $.data.coreSections.{id}.topDepth, 2) }}"
+        }
+      ]
+    },
+    "lengthMOnBottomDepth": {
+      "when": {
+        "path": "$.data.coreSections.{id}.bottomDepth"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.coreSections.{id}.lengthM",
+          "value": "{{ round($.data.coreSections.{id}.bottomDepth - $.data.coreSections.{id}.topDepth, 2) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:27649dd7c70043b8af85b3f06f9291bb687082e6202b029d01932af78a535a18"
+  }
+}

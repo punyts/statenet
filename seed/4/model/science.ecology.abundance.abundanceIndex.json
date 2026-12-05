@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "3da98b60-b574-568d-9199-901dc372e74b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An abundance index of a taxon for a season: counts per visit across a campaign",
+  "purposes": [
+    "abundance index by species",
+    "seasonal abundance",
+    "population trend",
+    "mean count per visit"
+  ],
+  "fields": {
+    "taxon": {
+      "type": "code",
+      "required": true,
+      "label": "Taxon",
+      "reference": "science.taxon.taxon"
+    },
+    "scientificName": {
+      "type": "string",
+      "label": "Scientific name"
+    },
+    "campaign": {
+      "type": "reference",
+      "label": "Campaign",
+      "model": "science.ecology.survey.campaign"
+    },
+    "season": {
+      "type": "code",
+      "required": true,
+      "label": "Season",
+      "reference": "science.ecology.abundance.season"
+    },
+    "year": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-9]{4}$"
+      },
+      "label": "Year"
+    },
+    "visits": {
+      "type": "integer",
+      "default": 0,
+      "label": "Visits"
+    },
+    "totalCount": {
+      "type": "integer",
+      "default": 0,
+      "label": "Total count"
+    },
+    "index": {
+      "type": "number",
+      "label": "Index",
+      "description": "The mean count per visit, kept by the logic"
+    },
+    "change": {
+      "type": "number",
+      "label": "Change on last year %"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6d05d5c553eb1b854b3b1cf1cdef7e8fd69dc66bddd75e5597871d9c0ed2bc11"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "@part": {
+    "id": "16218367-d3bd-5deb-b689-c3f8619de232",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Respondents of a wave in a column per status",
+  "purposes": [
+    "fieldwork progress board",
+    "respondents to chase",
+    "cases by disposition"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Fieldwork",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "completed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Completed",
+                "value": 2
+              }
+            }
+          },
+          "started": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Started",
+                "value": 1
+              }
+            }
+          },
+          "invited": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Invited",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.respondents",
+        "columnField": "status",
+        "columns": {
+          "invited": {
+            "_title": "Invited"
+          },
+          "started": {
+            "_title": "Started"
+          },
+          "completed": {
+            "_title": "Completed"
+          },
+          "refused": {
+            "_title": "Refused"
+          },
+          "ineligible": {
+            "_title": "Ineligible"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.respondentCode",
+          "<-_subtitle": "$row.region"
+        },
+        "labelField": "respondentCode"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Fieldwork",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "respondents": {
+      "type": "path",
+      "default": "$.data.respondents",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The respondents"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:090ab28bfbc4d5dff8db952911151229d9f95517590083b92f8a30793609a76e"
+  }
+}

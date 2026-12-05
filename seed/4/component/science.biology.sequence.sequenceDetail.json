@@ -1,0 +1,174 @@
+{
+  "@part": {
+    "id": "5f3b8cb4-5861-5290-8b81-c9c697a568d1",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One sequence: its record beside its annotations and residues",
+  "purposes": [
+    "sequence record view",
+    "annotations of a sequence",
+    "GenBank style record"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.sequences.pGfpSeq.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Record",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.sequences.pGfpSeq",
+            "items": {
+              "definition": {
+                "_term": "Definition",
+                "field": "definition"
+              },
+              "alphabet": {
+                "_term": "Alphabet",
+                "field": "alphabet",
+                "options": {
+                  "dna": {
+                    "_label": "DNA"
+                  },
+                  "rna": {
+                    "_label": "RNA"
+                  },
+                  "protein": {
+                    "_label": "Protein"
+                  }
+                }
+              },
+              "length": {
+                "_term": "Length",
+                "field": "length",
+                "format": "number"
+              },
+              "organismName": {
+                "_term": "Organism",
+                "field": "organismName"
+              },
+              "gcContent": {
+                "_term": "GC %",
+                "field": "gcContent"
+              },
+              "accession": {
+                "_term": "Accession",
+                "field": "accession"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "released": {
+                    "_label": "Released"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "annotations",
+        "children": {
+          "annotations": {
+            "component": "table",
+            "<-items": "$.data.annotations",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "minWidth": 120
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "options": {
+                  "gene": {
+                    "_label": "Gene"
+                  },
+                  "cds": {
+                    "_label": "CDS"
+                  },
+                  "promoter": {
+                    "_label": "Promoter"
+                  },
+                  "domain": {
+                    "_label": "Domain"
+                  }
+                }
+              },
+              "start": {
+                "_title": "Start",
+                "field": "start",
+                "align": "end"
+              },
+              "end": {
+                "_title": "End",
+                "field": "end",
+                "align": "end"
+              },
+              "product": {
+                "_title": "Product",
+                "field": "product",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Annotations"
+            }
+          },
+          "residues": {
+            "component": "codeBlock",
+            "placement": {
+              "_tab": "Residues"
+            },
+            "language": "Protein",
+            "<-code": "$.data.sequences.gfpProt.residues"
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: references, submissions"
+    }
+  },
+  "params": {
+    "sequence": {
+      "type": "path",
+      "default": "$.data.sequences.pGfpSeq",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The sequence shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f6a7cafbb49401f7231367d3e45ae0a8286e5f6ec9b1c186f1b93143f13524b6"
+  }
+}

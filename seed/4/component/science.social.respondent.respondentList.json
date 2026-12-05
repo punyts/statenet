@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "7ef5650e-86ff-5ded-a99f-17f31e28f1c1",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every respondent by id with demographics and status",
+  "purposes": [
+    "respondent list",
+    "sample by demographics",
+    "who has completed"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Respondents",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "respondentsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add respondent"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.respondents",
+        "columns": {
+          "respondentCode": {
+            "_title": "Respondent id",
+            "field": "respondentCode",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "invited": {
+                "_label": "Invited"
+              },
+              "started": {
+                "_label": "Started"
+              },
+              "completed": {
+                "_label": "Completed"
+              },
+              "refused": {
+                "_label": "Refused"
+              },
+              "ineligible": {
+                "_label": "Ineligible"
+              }
+            }
+          },
+          "ageBand": {
+            "_title": "Age",
+            "field": "ageBand",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "age16to24": {
+                "_label": "16 to 24"
+              },
+              "age25to44": {
+                "_label": "25 to 44"
+              },
+              "age45to64": {
+                "_label": "45 to 64"
+              },
+              "age65plus": {
+                "_label": "65 and over"
+              }
+            }
+          },
+          "gender": {
+            "_title": "Gender",
+            "field": "gender",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "woman": {
+                "_label": "Woman"
+              },
+              "man": {
+                "_label": "Man"
+              },
+              "nonBinary": {
+                "_label": "Non-binary"
+              },
+              "selfDescribed": {
+                "_label": "Self-described"
+              },
+              "preferNot": {
+                "_label": "Prefer not to say"
+              }
+            }
+          },
+          "region": {
+            "_title": "Region",
+            "field": "region",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "weight": {
+            "_title": "Weight",
+            "field": "weight",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#respondentsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Respondents",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.respondents",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:12286abbeadd6429ca626d722e6defd89f63ccdc9b4af684266a0d2596b0333e"
+  }
+}

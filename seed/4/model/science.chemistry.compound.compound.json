@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "14225191-7359-58ca-b690-5ddfb61ba7a6",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A chemical compound: its formula, molar mass, identifiers and hazards",
+  "purposes": [
+    "chemical compound registry",
+    "look up a compound by CAS number",
+    "molar mass and formula",
+    "hazards of a compound"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "formula": {
+      "type": "string",
+      "required": true,
+      "label": "Formula"
+    },
+    "molarMass": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Molar mass (g/mol)"
+    },
+    "inchiKey": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[A-Z]{14}-[A-Z]{10}-[A-Z]$"
+      },
+      "label": "InChIKey"
+    },
+    "casNumber": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-9]{2,7}-[0-9]{2}-[0-9]$"
+      },
+      "label": "CAS number"
+    },
+    "smiles": {
+      "type": "string",
+      "label": "SMILES"
+    },
+    "compoundClass": {
+      "type": "code",
+      "label": "Class",
+      "reference": "science.chemistry.compound.compoundClass"
+    },
+    "mainHazard": {
+      "type": "code",
+      "label": "Main hazard",
+      "reference": "science.material.hazardClass"
+    },
+    "hazards": {
+      "type": "array",
+      "label": "Hazards",
+      "description": "Hazard class codes of science.material.hazard-class"
+    },
+    "material": {
+      "type": "reference",
+      "label": "Material",
+      "model": "science.material.material"
+    },
+    "structure": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Structure image",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5b288f54511b97bc425d3f2e13a8d0c96b4a2fe734ecba569fa167331cc163cf"
+  }
+}

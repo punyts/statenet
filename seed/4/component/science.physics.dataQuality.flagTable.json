@@ -1,0 +1,113 @@
+{
+  "@part": {
+    "id": "a7dcb146-7d27-5abe-a3ab-7f3800ad6dd6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Data-quality flags grouped by run, one row per subsystem",
+  "purposes": [
+    "data-quality flags by run",
+    "bad subsystems",
+    "runs waiting for a check"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Data quality",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "dqFlagTableSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.dqFlags",
+        "columns": {
+          "subsystemName": {
+            "_title": "Subsystem",
+            "field": "subsystemName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "flag": {
+            "_title": "Flag",
+            "field": "flag",
+            "sortable": true,
+            "options": {
+              "good": {
+                "_label": "Good"
+              },
+              "questionable": {
+                "_label": "Questionable"
+              },
+              "bad": {
+                "_label": "Bad"
+              },
+              "notChecked": {
+                "_label": "Not checked"
+              }
+            }
+          },
+          "runNumber": {
+            "_title": "Run",
+            "field": "runNumber",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "checkedBy": {
+            "_title": "Checked by",
+            "field": "checkedBy",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "comment": {
+            "_title": "Comment",
+            "field": "comment",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#dqFlagTableSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "runNumber"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Data quality",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.dqFlags",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8609fae9c41c391605c7da781d707d0ccf729f464fd3f1fad277f5fd69b75259"
+  }
+}

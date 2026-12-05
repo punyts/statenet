@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "6bd62be4-1d0e-52bd-9bdb-acdb4bcd3f20",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every plot with its code, area, shape, habitat and status",
+  "purposes": [
+    "list of plots",
+    "quadrats by habitat",
+    "plot register"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Plots",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "plotsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New plot"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.plots",
+        "columns": {
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "active": {
+                "_label": "Active"
+              },
+              "resting": {
+                "_label": "Resting"
+              },
+              "lost": {
+                "_label": "Lost"
+              }
+            }
+          },
+          "areaM2": {
+            "_title": "Area (m²)",
+            "field": "areaM2",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "shape": {
+            "_title": "Shape",
+            "field": "shape",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "square": {
+                "_label": "Square"
+              },
+              "rectangle": {
+                "_label": "Rectangle"
+              },
+              "circle": {
+                "_label": "Circle"
+              }
+            }
+          },
+          "habitat": {
+            "_title": "Habitat",
+            "field": "habitat",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "river": {
+                "_label": "River channel"
+              },
+              "riparian": {
+                "_label": "Riparian strip"
+              },
+              "woodland": {
+                "_label": "Broadleaf woodland"
+              },
+              "grassland": {
+                "_label": "Grassland"
+              },
+              "heath": {
+                "_label": "Heath"
+              },
+              "wetland": {
+                "_label": "Wetland"
+              }
+            }
+          },
+          "markedBy": {
+            "_title": "Marked by",
+            "field": "markedBy",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#plotsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Plots",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.plots",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:86997f69eebb02422765bff04bccb546fedb266f45669c8616f3548728a2e021"
+  }
+}

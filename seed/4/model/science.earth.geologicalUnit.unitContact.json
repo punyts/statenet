@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "7b542dba-7526-5e7d-9703-0d7d07eb74f5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A contact between two units: which lies above, which below, and its kind",
+  "purposes": [
+    "contacts between formations",
+    "unconformities",
+    "unit boundaries"
+  ],
+  "fields": {
+    "upper": {
+      "type": "reference",
+      "required": true,
+      "label": "Upper unit",
+      "model": "science.earth.geologicalUnit.geologicalUnit"
+    },
+    "upperName": {
+      "type": "string",
+      "label": "Upper unit"
+    },
+    "lower": {
+      "type": "reference",
+      "required": true,
+      "label": "Lower unit",
+      "model": "science.earth.geologicalUnit.geologicalUnit"
+    },
+    "lowerName": {
+      "type": "string",
+      "label": "Lower unit"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "science.earth.geologicalUnit.contactKind"
+    },
+    "seenIn": {
+      "type": "string",
+      "label": "Seen in",
+      "description": "A borehole, outcrop or section where the contact is seen"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:409aaf6597a0dd236bafb4826bc1527bc117790593cd4f23bfaf621ff4b11665"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "@part": {
+    "id": "61223bee-7597-5d84-8aeb-95e31304c6d9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Contacts between units with their kind and where seen",
+  "purposes": [
+    "unit contacts",
+    "unconformities in a section",
+    "boundaries between formations"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Contacts",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "unitContactsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add contact"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.unitContacts",
+        "columns": {
+          "upperName": {
+            "_title": "Upper unit",
+            "field": "upperName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "lowerName": {
+            "_title": "Lower unit",
+            "field": "lowerName",
+            "sortable": true
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "conformable": {
+                "_label": "Conformable"
+              },
+              "unconformable": {
+                "_label": "Unconformity"
+              },
+              "faulted": {
+                "_label": "Faulted"
+              },
+              "intrusive": {
+                "_label": "Intrusive"
+              },
+              "gradational": {
+                "_label": "Gradational"
+              }
+            }
+          },
+          "seenIn": {
+            "_title": "Seen in",
+            "field": "seenIn",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#unitContactsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Contacts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.unitContacts",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d685352f693f80129d281a04c4ff4b4623395259cf3599f43534d68af415806c"
+  }
+}

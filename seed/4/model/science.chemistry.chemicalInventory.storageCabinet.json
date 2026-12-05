@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "20d90a51-d732-521b-80bf-2ebb937ddd63",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A storage cabinet for one hazard class, with its room and how many containers it holds",
+  "purposes": [
+    "storage cabinets by hazard class",
+    "flammables cabinet capacity",
+    "where to store an acid"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "hazard": {
+      "type": "code",
+      "required": true,
+      "label": "Hazard class",
+      "reference": "science.material.hazardClass"
+    },
+    "room": {
+      "type": "string",
+      "label": "Room"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "capacity": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Capacity"
+    },
+    "containers": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Containers"
+    },
+    "ventilated": {
+      "type": "boolean",
+      "default": false,
+      "label": "Ventilated"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:628d8ccf5ba3c2387d96d3c91febbaf96a94a588fb6059b9617f47aabcaa464b"
+  }
+}

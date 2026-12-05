@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "c5697785-c2f3-5d24-bf91-2c2611833c89",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A borehole: where it is, its ground level, total depth, method and dates",
+  "purposes": [
+    "boreholes of a site",
+    "drilling records",
+    "borehole depth and location",
+    "boreholes on a map"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "site": {
+      "type": "reference",
+      "label": "Site",
+      "model": "common.place.place"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "lat": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -180,
+          "max": 180
+        }
+      },
+      "label": "Longitude"
+    },
+    "groundLevel": {
+      "type": "number",
+      "label": "Ground level (m)"
+    },
+    "totalDepth": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total depth (m)"
+    },
+    "method": {
+      "type": "code",
+      "label": "Method",
+      "reference": "science.earth.borehole.drillingMethod"
+    },
+    "drilledBy": {
+      "type": "string",
+      "label": "Drilled by"
+    },
+    "startedOn": {
+      "type": "date",
+      "label": "Started"
+    },
+    "completedOn": {
+      "type": "date",
+      "label": "Completed"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science.earth.borehole.boreholeStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b6490be755632b80506cc33e08527f3ab22eca49cfd289ff7eb9f247883cff09"
+  }
+}

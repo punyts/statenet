@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "d7004b81-575b-5939-8393-1c87b814e9e6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Sequences as cards with their alphabet, length and GC content",
+  "purposes": [
+    "browse sequences",
+    "sequence overview",
+    "lengths of our sequences"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sequences",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "all": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Sequences",
+                "value": 4
+              }
+            }
+          },
+          "released": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Released",
+                "value": 1
+              }
+            }
+          },
+          "submitted": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Submitted",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.sequences",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.organismName",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "alphabet": {
+                  "_term": "Alphabet",
+                  "field": "alphabet",
+                  "options": {
+                    "dna": {
+                      "_label": "DNA"
+                    },
+                    "rna": {
+                      "_label": "RNA"
+                    },
+                    "protein": {
+                      "_label": "Protein"
+                    }
+                  }
+                },
+                "length": {
+                  "_term": "Length",
+                  "field": "length",
+                  "format": "number"
+                },
+                "gcContent": {
+                  "_term": "GC %",
+                  "field": "gcContent"
+                },
+                "status": {
+                  "_term": "Status",
+                  "field": "status",
+                  "options": {
+                    "draft": {
+                      "_label": "Draft"
+                    },
+                    "submitted": {
+                      "_label": "Submitted"
+                    },
+                    "released": {
+                      "_label": "Released"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sequences",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sequences": {
+      "type": "path",
+      "default": "$.data.sequences",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The sequences"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e9a14de99f7b9af887f889621c51464e8aa2ceabb5c31a98dcb0c862b4417b9c"
+  }
+}

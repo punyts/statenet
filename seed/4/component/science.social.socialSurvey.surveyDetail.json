@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "d594dd16-d19c-5174-bc68-9898f1b1c7ff",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One survey: its design beside its waves",
+  "purposes": [
+    "survey detail",
+    "waves of a survey",
+    "survey design record"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.socialSurveys.commLife.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Survey",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.socialSurveys.commLife",
+            "items": {
+              "population": {
+                "_term": "Population",
+                "field": "population"
+              },
+              "sampleFrame": {
+                "_term": "Sample frame",
+                "field": "sampleFrame"
+              },
+              "mode": {
+                "_term": "Mode",
+                "field": "mode",
+                "options": {
+                  "online": {
+                    "_label": "Online"
+                  },
+                  "telephone": {
+                    "_label": "Telephone"
+                  },
+                  "faceToFace": {
+                    "_label": "Face to face"
+                  },
+                  "postal": {
+                    "_label": "Postal"
+                  },
+                  "mixed": {
+                    "_label": "Mixed mode"
+                  }
+                }
+              },
+              "plannedWaves": {
+                "_term": "Planned waves",
+                "field": "plannedWaves"
+              },
+              "lead": {
+                "_term": "Lead",
+                "field": "lead"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "design": {
+                    "_label": "Design"
+                  },
+                  "fielding": {
+                    "_label": "In the field"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  },
+                  "archived": {
+                    "_label": "Archived"
+                  }
+                }
+              },
+              "startDate": {
+                "_term": "Start",
+                "field": "startDate"
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "waves",
+        "children": {
+          "waves": {
+            "component": "table",
+            "<-items": "$.data.surveyWaves",
+            "columns": {
+              "label": {
+                "_title": "Wave",
+                "field": "label",
+                "minWidth": 120
+              },
+              "fieldStart": {
+                "_title": "Opens",
+                "field": "fieldStart"
+              },
+              "fieldEnd": {
+                "_title": "Closes",
+                "field": "fieldEnd"
+              },
+              "completes": {
+                "_title": "Completes",
+                "field": "completes",
+                "align": "end"
+              },
+              "responseRate": {
+                "_title": "Rate %",
+                "field": "responseRate",
+                "align": "end"
+              }
+            },
+            "placement": {
+              "_tab": "Waves"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: questionnaires, codebooks"
+    }
+  },
+  "params": {
+    "survey": {
+      "type": "path",
+      "default": "$.data.socialSurveys.commLife",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The survey shown"
+    },
+    "waves": {
+      "type": "path",
+      "default": "$.data.surveyWaves",
+      "paths": [
+        "children.tabs.children.waves.<-items"
+      ],
+      "description": "Its waves"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d921173ddaa54274da19fc4e28b43f43dbe4fb8eb0f05e5effcfcf46e4b90c26"
+  }
+}

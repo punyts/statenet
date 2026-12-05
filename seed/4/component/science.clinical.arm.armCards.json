@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "666969a6-d5a3-5929-adba-1f57a4527ab8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A trial’s arms as cards with their type, size and description",
+  "purposes": [
+    "arms overview",
+    "compare arms of a trial",
+    "treatment groups"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Arms",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.trialArms",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.label",
+          "<-_subtitle": "$row.description",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "type": {
+                  "_term": "Type",
+                  "field": "type",
+                  "options": {
+                    "experimental": {
+                      "_label": "Experimental"
+                    },
+                    "activeComparator": {
+                      "_label": "Active comparator"
+                    },
+                    "placeboComparator": {
+                      "_label": "Placebo comparator"
+                    },
+                    "shamComparator": {
+                      "_label": "Sham comparator"
+                    },
+                    "noIntervention": {
+                      "_label": "No intervention"
+                    }
+                  }
+                },
+                "plannedSize": {
+                  "_term": "Planned size",
+                  "field": "plannedSize"
+                },
+                "allocationRatio": {
+                  "_term": "Allocation ratio",
+                  "field": "allocationRatio"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Arms",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "arms": {
+      "type": "path",
+      "default": "$.data.trialArms",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The arms"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1af798a62998d6b4d4160c2e0939ff3b159218f00be11993b4a0e9fa760d9e0a"
+  }
+}

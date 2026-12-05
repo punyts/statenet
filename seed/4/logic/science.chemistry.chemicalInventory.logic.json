@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "e244f455-21c1-59db-97fe-70c439cc881c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "chemicalContainers": {
+      "model": "science.chemistry.chemicalInventory.container"
+    },
+    "storageCabinets": {
+      "model": "science.chemistry.chemicalInventory.storageCabinet"
+    }
+  },
+  "params": {},
+  "rules": {
+    "containerFlow": {
+      "when": {
+        "path": "$.data.chemicalContainers.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['sealed>open', 'open>empty', 'empty>disposed', 'sealed>disposed', 'open>disposed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "chemicalContainers.status: not a transition of its machine"
+        }
+      ]
+    },
+    "barcodeUnique": {
+      "when": {
+        "path": "$.data.chemicalContainers.{id}.barcode",
+        "if": "$trigger && count($.data.chemicalContainers, 'barcode', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "chemicalContainers: the barcode is in use"
+        }
+      ]
+    },
+    "openedOn": {
+      "when": {
+        "path": "$.data.chemicalContainers.{id}.status",
+        "is": "open",
+        "if": "!$.data.chemicalContainers.{id}.openedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.chemicalContainers.{id}.openedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "chemicalContainersThruAfterFrom": {
+      "when": {
+        "path": "$.data.chemicalContainers.{id}.expiresOn",
+        "if": "$trigger && $.data.chemicalContainers.{id}.receivedOn && $trigger < $.data.chemicalContainers.{id}.receivedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "chemicalContainers: expiresOn before receivedOn"
+        }
+      ]
+    },
+    "chemicalContainersFromBeforeThru": {
+      "when": {
+        "path": "$.data.chemicalContainers.{id}.receivedOn",
+        "if": "$trigger && $.data.chemicalContainers.{id}.expiresOn && $trigger > $.data.chemicalContainers.{id}.expiresOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "chemicalContainers: receivedOn after expiresOn"
+        }
+      ]
+    },
+    "cabinetNotOverfull": {
+      "when": {
+        "path": "$.data.storageCabinets.{id}.containers",
+        "if": "$trigger !== undefined && $.data.storageCabinets.{id}.capacity !== undefined && $trigger > $.data.storageCabinets.{id}.capacity"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "storageCabinets: more containers than the cabinet holds"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ee84150cce8a5a6d36cdf273465f087127fed659a5a696fdce2decae5d8079ad"
+  }
+}

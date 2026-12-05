@@ -1,0 +1,137 @@
+{
+  "@part": {
+    "id": "f254d23e-7890-5eda-a7b1-bbcff3b86198",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A questionnaire’s questions beside a form to add one",
+  "purposes": [
+    "questionnaire builder",
+    "write survey questions",
+    "add a question to a questionnaire"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Builder",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "questions": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Questions",
+        "children": {
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.questions",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.text"
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "add": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "New question",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "variable": {
+                "component": "textField",
+                "_label": "Variable",
+                "required": true
+              },
+              "text": {
+                "component": "textField",
+                "_label": "Wording",
+                "required": true
+              },
+              "type": {
+                "component": "selectField",
+                "_label": "Type",
+                "value": "singleChoice",
+                "options": {
+                  "singleChoice": {
+                    "_label": "Single choice"
+                  },
+                  "multipleChoice": {
+                    "_label": "Multiple choice"
+                  },
+                  "scale": {
+                    "_label": "Rating scale"
+                  },
+                  "numeric": {
+                    "_label": "Number"
+                  },
+                  "openText": {
+                    "_label": "Open text"
+                  }
+                }
+              },
+              "required": {
+                "component": "switchField",
+                "_label": "Required"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Add question",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Builder",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "questions": {
+      "type": "path",
+      "default": "$.data.questions",
+      "paths": [
+        "children.questions.children.list.<-items"
+      ],
+      "description": "The questions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e20d91cff24360b9ed5fb2f21117b5f413b7449ffc081c7a65f0442c84e071d1"
+  }
+}

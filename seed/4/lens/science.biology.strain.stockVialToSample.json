@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "c9191319-f4fa-5c80-a882-79c275ec6778",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A strain stock vial as a stored sample: its code, box position, volume and keeper kept",
+  "from": "science.biology.strain.stockVial",
+  "to": "science.sample.sample",
+  "operations": {
+    "identifier": {
+      "op": "rename",
+      "field": "code",
+      "to": "identifier"
+    },
+    "feature": {
+      "op": "compute",
+      "field": "sampledFeature",
+      "expression": "'Strain ' + $.strainName"
+    },
+    "amount": {
+      "op": "rename",
+      "field": "volume",
+      "to": "amount"
+    },
+    "collectedOn": {
+      "op": "rename",
+      "field": "frozenOn",
+      "to": "collectedOn"
+    },
+    "collector": {
+      "op": "rename",
+      "field": "frozenBy",
+      "to": "collector"
+    },
+    "status": {
+      "op": "compute",
+      "field": "status",
+      "expression": "$.status === 'discarded' ? 'disposed' : $.status === 'thawed' ? 'consumed' : 'stored'"
+    },
+    "dropStrain": {
+      "op": "remove",
+      "field": "strain"
+    },
+    "dropStrainName": {
+      "op": "remove",
+      "field": "strainName"
+    },
+    "dropMedium": {
+      "op": "remove",
+      "field": "medium"
+    },
+    "dropThawed": {
+      "op": "remove",
+      "field": "thawedOn"
+    },
+    "asMaterialSample": {
+      "op": "add",
+      "field": "subtype",
+      "default": "materialSample"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:28db77081aef3e363d577cad64c44fd080fe4808282eb6c30d6c5e894370ea35"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "7d083291-bdb4-5a31-b948-08035c8e7963",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A passage of a cell line: its number, date, split ratio, count and viability",
+  "purposes": [
+    "passage log",
+    "passage number of a culture",
+    "viability over passages"
+  ],
+  "fields": {
+    "cellLine": {
+      "type": "reference",
+      "required": true,
+      "label": "Cell line",
+      "model": "science.biology.cellLine.cellLine"
+    },
+    "cellLineName": {
+      "type": "string",
+      "label": "Cell line"
+    },
+    "number": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Passage"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "splitRatio": {
+      "type": "string",
+      "validators": {
+        "pattern": "^1:[0-9]+$"
+      },
+      "label": "Split ratio"
+    },
+    "cellCount": {
+      "type": "number",
+      "label": "Cells per mL"
+    },
+    "viability": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Viability %"
+    },
+    "flask": {
+      "type": "string",
+      "label": "Flask"
+    },
+    "by": {
+      "type": "string",
+      "label": "By"
+    },
+    "lowViability": {
+      "type": "boolean",
+      "default": false,
+      "label": "Low viability"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f27057f1e01e937e8bc3528470771e6a009c8b1e1ef8bd18173ff3600172fc67"
+  }
+}

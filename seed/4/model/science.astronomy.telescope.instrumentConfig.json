@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "0e9756b0-7d9c-59d7-96b7-9442c824cde7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An instrument configuration on a telescope: its detector, pixel scale and filters",
+  "purposes": [
+    "instruments on a telescope",
+    "filters available",
+    "pixel scale and field of view"
+  ],
+  "fields": {
+    "telescope": {
+      "type": "reference",
+      "required": true,
+      "label": "Telescope",
+      "model": "science.astronomy.telescope.telescope"
+    },
+    "telescopeName": {
+      "type": "string",
+      "label": "Telescope"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "instrument": {
+      "type": "reference",
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    },
+    "detector": {
+      "type": "string",
+      "label": "Detector"
+    },
+    "detectorKind": {
+      "type": "code",
+      "label": "Detector kind",
+      "reference": "science.astronomy.telescope.detectorKind"
+    },
+    "pixelScale": {
+      "type": "number",
+      "label": "Pixel scale (arcsec/px)"
+    },
+    "fieldOfView": {
+      "type": "string",
+      "label": "Field of view"
+    },
+    "filters": {
+      "type": "array",
+      "label": "Filters",
+      "description": "Filter codes of the filter wheel"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "label": "Mounted"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:43dcfe7ab5a9a608a6d025f7a891412bac16459bea11b999babe238c5d3c4508"
+  }
+}

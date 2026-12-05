@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "432fb2df-5ad9-55f6-a386-20f215270693",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A stretch of a transect from one distance to another, with its habitat",
+  "purposes": [
+    "transect sections",
+    "habitat along a transect",
+    "segments by distance"
+  ],
+  "fields": {
+    "transect": {
+      "type": "reference",
+      "required": true,
+      "label": "Transect",
+      "model": "science.ecology.transect.transect"
+    },
+    "transectCode": {
+      "type": "string",
+      "label": "Transect"
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Label"
+    },
+    "fromM": {
+      "type": "number",
+      "required": true,
+      "label": "From (m)"
+    },
+    "toM": {
+      "type": "number",
+      "required": true,
+      "label": "To (m)"
+    },
+    "lengthM": {
+      "type": "number",
+      "label": "Length (m)"
+    },
+    "habitat": {
+      "type": "code",
+      "label": "Habitat",
+      "reference": "science.ecology.transect.habitat"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9681f807e2c5b4611ea3e6cde9090753dbbfa982830a9b8771e44b257b300e70"
+  }
+}

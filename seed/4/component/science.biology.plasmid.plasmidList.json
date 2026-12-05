@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "b8d313a3-9d3d-5a05-847c-25bdef6b4362",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every plasmid with its backbone, resistance, size and status",
+  "purposes": [
+    "plasmid collection list",
+    "plasmids by resistance",
+    "constructs to verify"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Plasmids",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "plasmidsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New plasmid"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.plasmids",
+        "columns": {
+          "name": {
+            "_title": "Plasmid",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "designed": {
+                "_label": "Designed"
+              },
+              "cloned": {
+                "_label": "Cloned"
+              },
+              "verified": {
+                "_label": "Sequence verified"
+              },
+              "archived": {
+                "_label": "Archived"
+              }
+            }
+          },
+          "backbone": {
+            "_title": "Backbone",
+            "field": "backbone",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "resistance": {
+            "_title": "Resistance",
+            "field": "resistance",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "ampicillin": {
+                "_label": "Ampicillin"
+              },
+              "kanamycin": {
+                "_label": "Kanamycin"
+              },
+              "chloramphenicol": {
+                "_label": "Chloramphenicol"
+              },
+              "spectinomycin": {
+                "_label": "Spectinomycin"
+              },
+              "tetracycline": {
+                "_label": "Tetracycline"
+              }
+            }
+          },
+          "sizeBp": {
+            "_title": "Size (bp)",
+            "field": "sizeBp",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "number"
+          },
+          "hostName": {
+            "_title": "Host",
+            "field": "hostName",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#plasmidsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Plasmids",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.plasmids",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cf6e80975010ef27141c4f231850f1c2758a72edab950479dddee81e7010c144"
+  }
+}

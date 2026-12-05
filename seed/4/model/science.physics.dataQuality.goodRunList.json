@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "be1c7033-f085-5f05-a766-c2fc9fa7cf71",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A good-run list: the runs of a period fit for analysis, released as a version",
+  "purposes": [
+    "good-run list",
+    "runs fit for physics analysis",
+    "release a run list"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "version": {
+      "type": "string",
+      "label": "Version"
+    },
+    "period": {
+      "type": "reference",
+      "label": "Period",
+      "model": "science.physics.run.runPeriod"
+    },
+    "runs": {
+      "type": "array",
+      "label": "Runs",
+      "description": "Run keys in the list"
+    },
+    "luminosity": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Luminosity (pb⁻¹)"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "science.physics.dataQuality.listStatus"
+    },
+    "releasedOn": {
+      "type": "date",
+      "label": "Released"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f9265606d53ccfc84022d1fc3c5de9f0bcf390359cfca213cefb12e8bd9d7f6e"
+  }
+}

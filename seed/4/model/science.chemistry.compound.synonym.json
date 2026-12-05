@@ -1,0 +1,41 @@
+{
+  "@part": {
+    "id": "7942e7dc-6558-53f1-a0b7-ba060e5ad838",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Another name of a compound: IUPAC, common, trade or abbreviation",
+  "purposes": [
+    "other names of a chemical",
+    "find a compound by trade name",
+    "IUPAC name of a compound"
+  ],
+  "fields": {
+    "compound": {
+      "type": "reference",
+      "required": true,
+      "label": "Compound",
+      "model": "science.chemistry.compound.compound"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "kind": {
+      "type": "code",
+      "default": "common",
+      "label": "Kind",
+      "reference": "science.chemistry.compound.synonymKind"
+    },
+    "language": {
+      "type": "string",
+      "default": "en",
+      "label": "Language"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:87e89a238202cb44d8e5cbe7917c8496be565589d4c43db6b243fc1cb3443160"
+  }
+}

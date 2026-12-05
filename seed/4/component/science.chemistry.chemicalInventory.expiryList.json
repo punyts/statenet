@@ -1,0 +1,105 @@
+{
+  "@part": {
+    "id": "f329e34f-0853-5555-abe3-d13cb672194f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Containers by expiry date with when they were opened",
+  "purposes": [
+    "chemicals expiring soon",
+    "expired containers to dispose of",
+    "opened and expiry dates"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Expiry",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "containerExpirySearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.chemicalContainers",
+        "columns": {
+          "name": {
+            "_title": "Chemical",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "expiresOn": {
+            "_title": "Expires",
+            "field": "expiresOn",
+            "sortable": true
+          },
+          "openedOn": {
+            "_title": "Opened",
+            "field": "openedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "barcode": {
+            "_title": "Barcode",
+            "field": "barcode",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "location": {
+            "_title": "Location",
+            "field": "location",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "keeper": {
+            "_title": "Keeper",
+            "field": "keeper",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#containerExpirySearch.value",
+        "_empty": "Nothing here yet",
+        "sortBy": "expiresOn"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Expiry",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.chemicalContainers",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ea00b3f22d21f65c650b59d405f4846e6bacdc5586a7b0833a726fd0922732b"
+  }
+}

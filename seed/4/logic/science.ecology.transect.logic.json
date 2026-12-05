@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "3a273f98-4f67-5daa-97ba-3f6e0063b5ab",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "transects": {
+      "model": "science.ecology.transect.transect"
+    },
+    "transectSegments": {
+      "model": "science.ecology.transect.segment"
+    }
+  },
+  "params": {},
+  "rules": {
+    "transectFlow": {
+      "when": {
+        "path": "$.data.transects.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['active>suspended', 'suspended>active', 'active>retired', 'suspended>retired']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "transects.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.transects.{id}.code",
+        "if": "$trigger && count($.data.transects, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "transects: a transect of that code exists"
+        }
+      ]
+    },
+    "fromNotPastTo": {
+      "when": {
+        "path": "$.data.transectSegments.{id}.fromM",
+        "if": "$trigger !== undefined && $.data.transectSegments.{id}.toM !== undefined && $trigger > $.data.transectSegments.{id}.toM"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "transectSegments: a segment starts before it ends"
+        }
+      ]
+    },
+    "lengthMOnFromM": {
+      "when": {
+        "path": "$.data.transectSegments.{id}.fromM"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.transectSegments.{id}.lengthM",
+          "value": "{{ round($.data.transectSegments.{id}.toM - $.data.transectSegments.{id}.fromM, 1) }}"
+        }
+      ]
+    },
+    "lengthMOnToM": {
+      "when": {
+        "path": "$.data.transectSegments.{id}.toM"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.transectSegments.{id}.lengthM",
+          "value": "{{ round($.data.transectSegments.{id}.toM - $.data.transectSegments.{id}.fromM, 1) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f39d6552532d92642324375f973818519c95f13ee245d3e4d4aabd785314909"
+  }
+}

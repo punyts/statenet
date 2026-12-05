@@ -1,0 +1,68 @@
+{
+  "@part": {
+    "id": "324abd93-58ff-5895-ac09-e07d19960803",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A geological unit: its rank, the unit it belongs to, its age and main lithology",
+  "purposes": [
+    "stratigraphy of an area",
+    "geological formations",
+    "rock units by age",
+    "lithostratigraphic lexicon"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "rank": {
+      "type": "code",
+      "required": true,
+      "label": "Rank",
+      "reference": "science.earth.geologicalUnit.unitRank"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Part of",
+      "model": "science.earth.geologicalUnit.geologicalUnit"
+    },
+    "age": {
+      "type": "code",
+      "label": "Age",
+      "reference": "science.earth.geologicalUnit.geologicAge"
+    },
+    "youngestMa": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Youngest (Ma)"
+    },
+    "oldestMa": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Oldest (Ma)"
+    },
+    "lithology": {
+      "type": "code",
+      "label": "Main lithology",
+      "reference": "science.earth.borehole.lithology"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1516ba5d5e5b65dc59ff317bc5933cc2847bba2d3aa4f593c9bdb24815d1e5fd"
+  }
+}

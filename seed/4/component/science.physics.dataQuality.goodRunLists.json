@@ -1,0 +1,115 @@
+{
+  "@part": {
+    "id": "d9f668c1-923d-5038-b828-2b695d16b5b3",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every good-run list with its version, status and luminosity",
+  "purposes": [
+    "good-run lists",
+    "released run lists",
+    "luminosity per run list"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Good-run lists",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "goodRunListTableSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New list"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.goodRunLists",
+        "columns": {
+          "name": {
+            "_title": "List",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "draft": {
+                "_label": "Draft"
+              },
+              "released": {
+                "_label": "Released"
+              },
+              "superseded": {
+                "_label": "Superseded"
+              }
+            }
+          },
+          "version": {
+            "_title": "Version",
+            "field": "version",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "luminosity": {
+            "_title": "Luminosity",
+            "field": "luminosity",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "releasedOn": {
+            "_title": "Released",
+            "field": "releasedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#goodRunListTableSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Good-run lists",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.goodRunLists",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7c0a96c37d867b4a8f99d49ec817168b6dbea6d2629c1feacdc1e1f0dc7b7387"
+  }
+}

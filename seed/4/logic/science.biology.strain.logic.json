@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "88043d03-c10a-538c-917a-b711f5b52294",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "strains": {
+      "model": "science.biology.strain.strain"
+    },
+    "stockVials": {
+      "model": "science.biology.strain.stockVial"
+    }
+  },
+  "params": {},
+  "rules": {
+    "strainFlow": {
+      "when": {
+        "path": "$.data.strains.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['active>archived', 'archived>retired', 'archived>active']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "strains.status: not a transition of its machine"
+        }
+      ]
+    },
+    "vialFlow": {
+      "when": {
+        "path": "$.data.stockVials.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['stocked>thawed', 'thawed>discarded', 'stocked>discarded']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stockVials.status: not a transition of its machine"
+        }
+      ]
+    },
+    "designationUnique": {
+      "when": {
+        "path": "$.data.strains.{id}.designation",
+        "if": "$trigger && count($.data.strains, 'designation', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "strains: the designation is taken"
+        }
+      ]
+    },
+    "vialCodeUnique": {
+      "when": {
+        "path": "$.data.stockVials.{id}.code",
+        "if": "$trigger && count($.data.stockVials, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stockVials: the vial code is taken"
+        }
+      ]
+    },
+    "thawedOn": {
+      "when": {
+        "path": "$.data.stockVials.{id}.status",
+        "is": "thawed",
+        "if": "!$.data.stockVials.{id}.thawedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stockVials.{id}.thawedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2a25bdab3e5a7b4daa4d9d1ea4412a5f6529677f9d969e33c4f676acde9b9159"
+  }
+}

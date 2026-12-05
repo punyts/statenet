@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "5f3b7fba-2ca0-53dd-ada3-30305ed79184",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A detector or one of its subsystems: its kind, channels, dead channels and status",
+  "purposes": [
+    "detector subsystems",
+    "dead channels of a detector",
+    "detector status",
+    "channels per subsystem"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "science.physics.detector.detectorKind"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Part of",
+      "model": "science.physics.detector.detector"
+    },
+    "make": {
+      "type": "string",
+      "label": "Built by"
+    },
+    "serial": {
+      "type": "string",
+      "label": "Serial number"
+    },
+    "location": {
+      "type": "string",
+      "label": "Location"
+    },
+    "channels": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Channels"
+    },
+    "deadChannels": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Dead channels"
+    },
+    "liveFraction": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Live (%)"
+    },
+    "status": {
+      "type": "code",
+      "default": "commissioning",
+      "label": "Status",
+      "reference": "science.physics.detector.detectorStatus"
+    },
+    "instrument": {
+      "type": "reference",
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:24e7e2f30603918a340986d4125e9d9040e3da959ba32391f1470f9402e6daa0"
+  }
+}

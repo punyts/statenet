@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "f9304cdb-97a9-57b4-b330-9fb33019f495",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Safety reports by due date with the ones still to send",
+  "purposes": [
+    "reporting deadlines",
+    "safety reports due this week",
+    "overdue expedited reports"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Reports due",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "due": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "To send",
+                "value": 2
+              }
+            }
+          },
+          "sent": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Sent",
+                "value": 1
+              }
+            }
+          },
+          "late": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Late",
+                "value": 0
+              }
+            }
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "dueOn",
+        "titleField": "recipient",
+        "<-records": "$.data.aeReports"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Reports due",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "reports": {
+      "type": "path",
+      "default": "$.data.aeReports",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The event reports"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2fc2676a401e77991338f68292e686e110a1d59f2b8ef811f0ff6450d0079666"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "c44ea7b7-4429-5ed2-b9a4-a9755c58ebd6",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A species count as a Darwin Core occurrence seen by a person on the visit date",
+  "from": "science.ecology.abundance.speciesCount",
+  "to": "science.occurrence.occurrence",
+  "operations": {
+    "eventDate": {
+      "op": "rename",
+      "field": "date",
+      "to": "eventDate"
+    },
+    "recordedBy": {
+      "op": "rename",
+      "field": "recorder",
+      "to": "recordedBy"
+    },
+    "basis": {
+      "op": "add",
+      "field": "basisOfRecord",
+      "default": "humanObservation"
+    },
+    "dropVisit": {
+      "op": "remove",
+      "field": "visit"
+    },
+    "dropPlot": {
+      "op": "remove",
+      "field": "plot"
+    },
+    "dropTransect": {
+      "op": "remove",
+      "field": "transect"
+    },
+    "dropMethod": {
+      "op": "remove",
+      "field": "method"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e2509287459047c44a338e9af5f803b77b10ad2a139e18923faf15703b90fd74"
+  }
+}

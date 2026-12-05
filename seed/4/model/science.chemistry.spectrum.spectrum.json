@@ -1,0 +1,92 @@
+{
+  "@part": {
+    "id": "fc8886d6-9cc2-5c97-9c34-434bf02bfd8b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A spectrum of a sample by a technique on an instrument, with its raw data file",
+  "purposes": [
+    "NMR and IR spectra of a sample",
+    "spectra by technique",
+    "spectroscopy data files"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "technique": {
+      "type": "code",
+      "required": true,
+      "label": "Technique",
+      "reference": "science.chemistry.spectrum.technique"
+    },
+    "sample": {
+      "type": "reference",
+      "label": "Sample",
+      "model": "science.sample.sample"
+    },
+    "compound": {
+      "type": "reference",
+      "label": "Compound",
+      "model": "science.chemistry.compound.compound"
+    },
+    "instrument": {
+      "type": "reference",
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    },
+    "acquiredAt": {
+      "type": "dateTime",
+      "label": "Acquired"
+    },
+    "solvent": {
+      "type": "string",
+      "label": "Solvent"
+    },
+    "frequencyMHz": {
+      "type": "number",
+      "label": "Frequency (MHz)"
+    },
+    "xUnit": {
+      "type": "string",
+      "label": "X unit"
+    },
+    "operator": {
+      "type": "string",
+      "label": "Operator"
+    },
+    "status": {
+      "type": "code",
+      "default": "acquired",
+      "label": "Status",
+      "reference": "science.chemistry.spectrum.spectrumStatus"
+    },
+    "file": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Data file (JCAMP-DX)",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:033f361116d25fd772c4cfae3b9b655965145c8d2e05275395ce8d073c25ab64"
+  }
+}

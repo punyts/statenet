@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "76f3e81e-8840-5bd7-8b6f-f7d8f0a87b9e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Survey visits on a month calendar by campaign",
+  "purposes": [
+    "survey calendar",
+    "when the next visit is",
+    "field days this month"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Survey calendar",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-11-01",
+        "startField": "date",
+        "titleField": "campaignName",
+        "<-records": "$.data.surveyVisits"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Survey calendar",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "visits": {
+      "type": "path",
+      "default": "$.data.surveyVisits",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The survey visits"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c84239518b3819e867a0f6ad68e2c8c38ec970cdcd98d696100045d215efe3b"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "@part": {
+    "id": "8302cf26-c5c9-5fb6-99e8-0032ea365a78",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One plot: its area and habitat beside its recorded visits",
+  "purposes": [
+    "plot detail",
+    "cover history of a plot",
+    "plot record card"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.plots.bankQ1.code",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Plot",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.plots.bankQ1",
+            "items": {
+              "areaM2": {
+                "_term": "Area (m²)",
+                "field": "areaM2"
+              },
+              "shape": {
+                "_term": "Shape",
+                "field": "shape",
+                "options": {
+                  "square": {
+                    "_label": "Square"
+                  },
+                  "rectangle": {
+                    "_label": "Rectangle"
+                  },
+                  "circle": {
+                    "_label": "Circle"
+                  }
+                }
+              },
+              "habitat": {
+                "_term": "Habitat",
+                "field": "habitat",
+                "options": {
+                  "river": {
+                    "_label": "River channel"
+                  },
+                  "riparian": {
+                    "_label": "Riparian strip"
+                  },
+                  "woodland": {
+                    "_label": "Broadleaf woodland"
+                  },
+                  "grassland": {
+                    "_label": "Grassland"
+                  },
+                  "heath": {
+                    "_label": "Heath"
+                  },
+                  "wetland": {
+                    "_label": "Wetland"
+                  }
+                }
+              },
+              "markedBy": {
+                "_term": "Marked by",
+                "field": "markedBy"
+              },
+              "lat": {
+                "_term": "Latitude",
+                "field": "lat"
+              },
+              "lng": {
+                "_term": "Longitude",
+                "field": "lng"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "resting": {
+                    "_label": "Resting"
+                  },
+                  "lost": {
+                    "_label": "Lost"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "visits",
+        "children": {
+          "visits": {
+            "component": "table",
+            "<-items": "$.data.plotVisits",
+            "columns": {
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "minWidth": 120
+              },
+              "vegetationCover": {
+                "_title": "Vegetation %",
+                "field": "vegetationCover",
+                "align": "end"
+              },
+              "bareGround": {
+                "_title": "Bare %",
+                "field": "bareGround",
+                "align": "end"
+              },
+              "canopyCover": {
+                "_title": "Canopy %",
+                "field": "canopyCover",
+                "align": "end",
+                "hideBelow": "sm"
+              },
+              "recorder": {
+                "_title": "Recorder",
+                "field": "recorder",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Visits"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: species counts, photos"
+    }
+  },
+  "params": {
+    "plot": {
+      "type": "path",
+      "default": "$.data.plots.bankQ1",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The plot shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:260e39de563cd1d68230533d01ff454e0e0507061bfdfb81c02c8d52b807869f"
+  }
+}

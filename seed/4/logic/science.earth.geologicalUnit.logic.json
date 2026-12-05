@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "f14f7231-53b1-536b-9f36-efbb65e4a13a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "geologicalUnits": {
+      "model": "science.earth.geologicalUnit.geologicalUnit"
+    },
+    "unitContacts": {
+      "model": "science.earth.geologicalUnit.unitContact"
+    }
+  },
+  "params": {},
+  "rules": {
+    "nameUnique": {
+      "when": {
+        "path": "$.data.geologicalUnits.{id}.name",
+        "if": "$trigger && count($.data.geologicalUnits, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "geologicalUnits: a unit of that name exists"
+        }
+      ]
+    },
+    "youngestNotOlder": {
+      "when": {
+        "path": "$.data.geologicalUnits.{id}.youngestMa",
+        "if": "$trigger !== undefined && $.data.geologicalUnits.{id}.oldestMa !== undefined && $trigger > $.data.geologicalUnits.{id}.oldestMa"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "geologicalUnits: the youngest age is not older than the oldest"
+        }
+      ]
+    },
+    "notOwnParent": {
+      "when": {
+        "path": "$.data.geologicalUnits.{id}.parent",
+        "if": "$trigger === '{id}'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "geologicalUnits: a unit is not part of itself"
+        }
+      ]
+    },
+    "twoUnits": {
+      "when": {
+        "path": "$.data.unitContacts.{id}.lower",
+        "if": "$trigger && $trigger === $.data.unitContacts.{id}.upper"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "unitContacts: a contact is between two units"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:17aa754de8dc82bd0bfb0b9e070faeb5464bb697f258ffe6f9db3d81d05a2961"
+  }
+}

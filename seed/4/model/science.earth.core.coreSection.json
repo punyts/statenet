@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "4cdf8ff2-c2b6-5b89-b4b1-60ab972c2a13",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A section of a core: its depth range, where it is stored and the sample it became",
+  "purposes": [
+    "core section register",
+    "where a core section is stored",
+    "sections sampled",
+    "core boxes"
+  ],
+  "fields": {
+    "core": {
+      "type": "reference",
+      "required": true,
+      "label": "Core",
+      "model": "science.earth.core.core"
+    },
+    "coreName": {
+      "type": "string",
+      "label": "Core"
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Label"
+    },
+    "topDepth": {
+      "type": "number",
+      "required": true,
+      "label": "Top (m)"
+    },
+    "bottomDepth": {
+      "type": "number",
+      "required": true,
+      "label": "Bottom (m)"
+    },
+    "lengthM": {
+      "type": "number",
+      "label": "Length (m)"
+    },
+    "storage": {
+      "type": "code",
+      "default": "roomTemperature",
+      "label": "Storage",
+      "reference": "science.sample.storageCondition"
+    },
+    "box": {
+      "type": "string",
+      "label": "Box"
+    },
+    "shelf": {
+      "type": "string",
+      "label": "Shelf"
+    },
+    "sample": {
+      "type": "reference",
+      "label": "Became sample",
+      "model": "science.sample.sample"
+    },
+    "sampleId": {
+      "type": "string",
+      "label": "Sample ID"
+    },
+    "status": {
+      "type": "code",
+      "default": "whole",
+      "label": "Status",
+      "reference": "science.earth.core.sectionStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1e98fbb66cb71d62d0b272fa74ac3019d1cb96bc1d4cdd854fcc02f3a1f518a2"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "3b8b3a12-ec0e-59bd-a3f4-6d29b424511f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every subsystem as a card with its status and live channels",
+  "purposes": [
+    "detector status grid",
+    "which subsystems are degraded",
+    "live channels per subsystem"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Detector status",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "live": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Live channels",
+                "value": 98.4,
+                "format": "percent"
+              }
+            }
+          },
+          "subsystems": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Subsystems",
+                "value": 5
+              }
+            }
+          },
+          "degraded": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Degraded",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.detectors",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "status": {
+                  "_term": "Status",
+                  "field": "status",
+                  "options": {
+                    "operational": {
+                      "_label": "Operational"
+                    },
+                    "degraded": {
+                      "_label": "Degraded"
+                    },
+                    "off": {
+                      "_label": "Off"
+                    },
+                    "commissioning": {
+                      "_label": "Commissioning"
+                    }
+                  }
+                },
+                "kind": {
+                  "_term": "Kind",
+                  "field": "kind",
+                  "options": {
+                    "tracker": {
+                      "_label": "Tracker"
+                    },
+                    "calorimeter": {
+                      "_label": "Calorimeter"
+                    },
+                    "muon": {
+                      "_label": "Muon system"
+                    },
+                    "trigger": {
+                      "_label": "Trigger"
+                    },
+                    "timing": {
+                      "_label": "Timing"
+                    },
+                    "luminometer": {
+                      "_label": "Luminometer"
+                    }
+                  }
+                }
+              }
+            },
+            "live": {
+              "component": "meter",
+              "_label": "Live",
+              "<-value": "$row.liveFraction",
+              "max": 100,
+              "format": "percent"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Detector status",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "detectors": {
+      "type": "path",
+      "default": "$.data.detectors",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The detectors"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ef94ea4afc0b4355faa9433a7688681711200c92483dfa4d873597790282e772"
+  }
+}

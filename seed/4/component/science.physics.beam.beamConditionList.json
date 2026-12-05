@@ -1,0 +1,118 @@
+{
+  "@part": {
+    "id": "1a116e30-a6d6-5afe-a120-510f985c9a4d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The beam conditions of every run: particle, energy, bunches",
+  "purposes": [
+    "beam conditions table",
+    "beam energy per run",
+    "bunches and intensity"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Beam conditions",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "beamConditionListSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.beamConditions",
+        "columns": {
+          "runNumber": {
+            "_title": "Run",
+            "field": "runNumber",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "energyGeV": {
+            "_title": "Energy (GeV)",
+            "field": "energyGeV",
+            "sortable": true,
+            "align": "end"
+          },
+          "particle": {
+            "_title": "Particle",
+            "field": "particle",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "proton": {
+                "_label": "Proton"
+              },
+              "electron": {
+                "_label": "Electron"
+              },
+              "positron": {
+                "_label": "Positron"
+              },
+              "lead": {
+                "_label": "Lead ion"
+              },
+              "muon": {
+                "_label": "Muon"
+              }
+            }
+          },
+          "bunches": {
+            "_title": "Bunches",
+            "field": "bunches",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "intensity": {
+            "_title": "Intensity",
+            "field": "intensity",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#beamConditionListSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Beam conditions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.beamConditions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de10e7e56cbe00466419e0b2bfbba3b11b63b779f26a96f409c71ecc5fe09d0a"
+  }
+}

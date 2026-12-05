@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "82531416-ca9f-5b05-859f-eaf3d0178159",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Coded segments in a column per agreement status",
+  "purposes": [
+    "coding board",
+    "segments to agree",
+    "intercoder review"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Coding review",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "agreed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Agreed",
+                "value": 1
+              }
+            }
+          },
+          "proposed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Proposed",
+                "value": 1
+              }
+            }
+          },
+          "disputed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Disputed",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.codedSegments",
+        "columnField": "status",
+        "columns": {
+          "proposed": {
+            "_title": "Proposed"
+          },
+          "agreed": {
+            "_title": "Agreed"
+          },
+          "disputed": {
+            "_title": "Disputed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.codeLabel",
+          "<-_subtitle": "$row.respondentCode"
+        },
+        "labelField": "codeLabel"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Coding review",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "segments": {
+      "type": "path",
+      "default": "$.data.codedSegments",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The coded segments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:886040e342931a6e64f66a2d003f06c52c69798653a1dbfcc62fbac2093fc28a"
+  }
+}

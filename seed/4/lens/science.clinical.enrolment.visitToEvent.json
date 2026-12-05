@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "33d8a2e6-ea10-581c-a1d1-bce6d7cb1c20",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A study visit as an all-day event on a calendar",
+  "from": "science.clinical.enrolment.studyVisit",
+  "to": "common.event.event",
+  "operations": {
+    "title": {
+      "op": "compute",
+      "field": "title",
+      "expression": "$.studyId + ' ' + $.visit"
+    },
+    "start": {
+      "op": "compute",
+      "field": "start",
+      "expression": "$.plannedOn + 'T09:00:00Z'"
+    },
+    "allDay": {
+      "op": "add",
+      "field": "allDay",
+      "default": true
+    },
+    "dropParticipant": {
+      "op": "remove",
+      "field": "participant"
+    },
+    "dropStudyId": {
+      "op": "remove",
+      "field": "studyId"
+    },
+    "dropVisit": {
+      "op": "remove",
+      "field": "visit"
+    },
+    "dropPlanned": {
+      "op": "remove",
+      "field": "plannedOn"
+    },
+    "dropWindowStart": {
+      "op": "remove",
+      "field": "windowStart"
+    },
+    "dropWindowEnd": {
+      "op": "remove",
+      "field": "windowEnd"
+    },
+    "dropActual": {
+      "op": "remove",
+      "field": "actualOn"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bae3d2991afe5c18c46d333b3c124df9aa246959bc9616c74c542454516793dd"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "4ae6c958-e51d-5816-820a-dc97a655f577",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "plasmids": {
+      "model": "science.biology.plasmid.plasmid"
+    },
+    "plasmidFeatures": {
+      "model": "science.biology.plasmid.plasmidFeature"
+    }
+  },
+  "params": {},
+  "rules": {
+    "plasmidFlow": {
+      "when": {
+        "path": "$.data.plasmids.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['designed>cloned', 'cloned>verified', 'verified>archived', 'cloned>designed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plasmids.status: not a transition of its machine"
+        }
+      ]
+    },
+    "nameUnique": {
+      "when": {
+        "path": "$.data.plasmids.{id}.name",
+        "if": "$trigger && count($.data.plasmids, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plasmids: a plasmid of that name exists"
+        }
+      ]
+    },
+    "verifiedOn": {
+      "when": {
+        "path": "$.data.plasmids.{id}.status",
+        "is": "verified",
+        "if": "!$.data.plasmids.{id}.verifiedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.plasmids.{id}.verifiedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "startNotAfterEnd": {
+      "when": {
+        "path": "$.data.plasmidFeatures.{id}.start",
+        "if": "$trigger !== undefined && $.data.plasmidFeatures.{id}.end !== undefined && $trigger > $.data.plasmidFeatures.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plasmidFeatures: the start is after the end"
+        }
+      ]
+    },
+    "lengthOnStart": {
+      "when": {
+        "path": "$.data.plasmidFeatures.{id}.start"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.plasmidFeatures.{id}.length",
+          "value": "{{ $.data.plasmidFeatures.{id}.end - $.data.plasmidFeatures.{id}.start + 1 }}"
+        }
+      ]
+    },
+    "lengthOnEnd": {
+      "when": {
+        "path": "$.data.plasmidFeatures.{id}.end"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.plasmidFeatures.{id}.length",
+          "value": "{{ $.data.plasmidFeatures.{id}.end - $.data.plasmidFeatures.{id}.start + 1 }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5d4a22c1c99ea0c41bd77160f7d335db1a91d300d003689cf615afe518e629cd"
+  }
+}

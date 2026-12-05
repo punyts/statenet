@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "c75c7daa-2d60-5379-8f42-8aeb43bdfe03",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Boreholes as pins on a map beside their depths",
+  "purposes": [
+    "boreholes on a map",
+    "where we drilled",
+    "site investigation layout"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Borehole map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Boreholes",
+        "lat": 54.05,
+        "lng": -2.715,
+        "zoom": 12,
+        "<-markers": "$.data.boreholes",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "table",
+        "<-items": "$.data.boreholes",
+        "columns": {
+          "name": {
+            "_title": "Borehole",
+            "field": "name",
+            "minWidth": 120
+          },
+          "totalDepth": {
+            "_title": "Depth (m)",
+            "field": "totalDepth",
+            "align": "end"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Borehole map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "boreholes": {
+      "type": "path",
+      "default": "$.data.boreholes",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The boreholes with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68a7b8a94f0ca60a4c621860126ce6b9c6fc6bc7691f3ed76b160a1b44ee0783"
+  }
+}

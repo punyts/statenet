@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "00d0ed38-e47b-55f8-9f18-68e7f6d81c6b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A borehole log: its intervals by depth with their lithology",
+  "purposes": [
+    "borehole log",
+    "strata by depth",
+    "lithology column of a borehole"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "QRN-BH1 log",
+    "_description": "Ground level 118 m, rotary",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "depth": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Total depth (m)",
+                "value": 32.5
+              }
+            }
+          },
+          "intervals": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Intervals",
+                "value": 5
+              }
+            }
+          },
+          "water": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Water strike (m)",
+                "value": 6.2
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.logIntervals",
+        "x": "lithology",
+        "series": {
+          "thickness": {
+            "field": "thickness",
+            "_label": "Thickness (m)"
+          }
+        },
+        "_title": "Thickness by interval",
+        "legend": "none"
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.logIntervals",
+        "columns": {
+          "fromDepth": {
+            "_title": "From (m)",
+            "field": "fromDepth",
+            "minWidth": 120,
+            "align": "end"
+          },
+          "toDepth": {
+            "_title": "To (m)",
+            "field": "toDepth",
+            "align": "end"
+          },
+          "lithology": {
+            "_title": "Lithology",
+            "field": "lithology",
+            "options": {
+              "topsoil": {
+                "_label": "Topsoil"
+              },
+              "clay": {
+                "_label": "Clay"
+              },
+              "silt": {
+                "_label": "Silt"
+              },
+              "sand": {
+                "_label": "Sand"
+              },
+              "gravel": {
+                "_label": "Gravel"
+              },
+              "till": {
+                "_label": "Glacial till"
+              },
+              "mudstone": {
+                "_label": "Mudstone"
+              },
+              "sandstone": {
+                "_label": "Sandstone"
+              },
+              "limestone": {
+                "_label": "Limestone"
+              },
+              "granite": {
+                "_label": "Granite"
+              }
+            }
+          },
+          "unitName": {
+            "_title": "Unit",
+            "field": "unitName",
+            "hideBelow": "sm"
+          },
+          "description": {
+            "_title": "Description",
+            "field": "description",
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "QRN-BH1 log",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "intervals": {
+      "type": "path",
+      "default": "$.data.logIntervals",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The log intervals of one borehole, top down"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ca09b5ff3735f4fe750bf7062d2a825f04d00bd3cb517a3ff8e9a6d25553d861"
+  }
+}

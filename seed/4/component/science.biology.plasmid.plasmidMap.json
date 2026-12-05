@@ -1,0 +1,208 @@
+{
+  "@part": {
+    "id": "66138177-473a-57d1-970c-d18ed6b8a448",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A plasmid’s facts beside its feature table and feature lengths",
+  "purposes": [
+    "plasmid map and features",
+    "feature table of a plasmid",
+    "where each part sits on a construct"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.plasmids.pGfp.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Plasmid",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.plasmids.pGfp",
+            "items": {
+              "backbone": {
+                "_term": "Backbone",
+                "field": "backbone"
+              },
+              "insert": {
+                "_term": "Insert",
+                "field": "insert"
+              },
+              "resistance": {
+                "_term": "Resistance",
+                "field": "resistance",
+                "options": {
+                  "ampicillin": {
+                    "_label": "Ampicillin"
+                  },
+                  "kanamycin": {
+                    "_label": "Kanamycin"
+                  },
+                  "chloramphenicol": {
+                    "_label": "Chloramphenicol"
+                  },
+                  "spectinomycin": {
+                    "_label": "Spectinomycin"
+                  },
+                  "tetracycline": {
+                    "_label": "Tetracycline"
+                  }
+                }
+              },
+              "sizeBp": {
+                "_term": "Size (bp)",
+                "field": "sizeBp",
+                "format": "number"
+              },
+              "origin": {
+                "_term": "Origin",
+                "field": "origin"
+              },
+              "hostName": {
+                "_term": "Host",
+                "field": "hostName"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "designed": {
+                    "_label": "Designed"
+                  },
+                  "cloned": {
+                    "_label": "Cloned"
+                  },
+                  "verified": {
+                    "_label": "Sequence verified"
+                  },
+                  "archived": {
+                    "_label": "Archived"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "features": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Features",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.plasmidFeatures",
+            "columns": {
+              "name": {
+                "_title": "Feature",
+                "field": "name",
+                "minWidth": 120
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "options": {
+                  "promoter": {
+                    "_label": "Promoter"
+                  },
+                  "rbs": {
+                    "_label": "RBS"
+                  },
+                  "cds": {
+                    "_label": "CDS"
+                  },
+                  "terminator": {
+                    "_label": "Terminator"
+                  },
+                  "origin": {
+                    "_label": "Origin"
+                  },
+                  "marker": {
+                    "_label": "Marker"
+                  },
+                  "tag": {
+                    "_label": "Tag"
+                  }
+                }
+              },
+              "start": {
+                "_title": "Start",
+                "field": "start",
+                "align": "end"
+              },
+              "end": {
+                "_title": "End",
+                "field": "end",
+                "align": "end"
+              },
+              "strand": {
+                "_title": "Strand",
+                "field": "strand",
+                "hideBelow": "sm",
+                "options": {
+                  "forward": {
+                    "_label": "Forward"
+                  },
+                  "reverse": {
+                    "_label": "Reverse"
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.plasmidFeatures",
+            "x": "name",
+            "series": {
+              "length": {
+                "field": "length",
+                "_label": "Length (bp)"
+              }
+            },
+            "_title": "Feature lengths",
+            "legend": "none"
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "plasmid": {
+      "type": "path",
+      "default": "$.data.plasmids.pGfp",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The plasmid"
+    },
+    "features": {
+      "type": "path",
+      "default": "$.data.plasmidFeatures",
+      "paths": [
+        "children.features.children.table.<-items",
+        "children.features.children.chart.<-records"
+      ],
+      "description": "The features of the plasmid"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bf8cdc59c72b9e17faef2b99d7ed3dd6981a65ace7e8dce5bc013d90551e3790"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "44865293-7685-5c46-b9fb-62b37aa90380",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Each species as a card with its season, index and change",
+  "purposes": [
+    "species overview",
+    "which species are declining",
+    "abundance by species"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Species",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.abundanceIndices",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.scientificName",
+          "<-_subtitle": "$row.year",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "season": {
+                  "_term": "Season",
+                  "field": "season",
+                  "options": {
+                    "spring": {
+                      "_label": "Spring"
+                    },
+                    "summer": {
+                      "_label": "Summer"
+                    },
+                    "autumn": {
+                      "_label": "Autumn"
+                    },
+                    "winter": {
+                      "_label": "Winter"
+                    }
+                  }
+                },
+                "index": {
+                  "_term": "Index",
+                  "field": "index"
+                },
+                "totalCount": {
+                  "_term": "Total count",
+                  "field": "totalCount"
+                },
+                "change": {
+                  "_term": "Change %",
+                  "field": "change"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Species",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "indices": {
+      "type": "path",
+      "default": "$.data.abundanceIndices",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The abundance indices"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ea6e8e838cf830955bc97fe777e97a1cc51a3821fb698b6fc18e635c247a501e"
+  }
+}

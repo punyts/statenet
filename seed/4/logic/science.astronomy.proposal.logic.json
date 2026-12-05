@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "0ead88c0-248f-5942-afab-68e0c42dfb3d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "proposals": {
+      "model": "science.astronomy.proposal.proposal"
+    },
+    "allocations": {
+      "model": "science.astronomy.proposal.timeAllocation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "proposalFlow": {
+      "when": {
+        "path": "$.data.proposals.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>underReview', 'underReview>accepted', 'accepted>completed', 'underReview>rejected', 'submitted>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "proposals.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.proposals.{id}.code",
+        "if": "$trigger && count($.data.proposals, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "proposals: the code is taken"
+        }
+      ]
+    },
+    "submittedOn": {
+      "when": {
+        "path": "$.data.proposals.{id}.status",
+        "is": "submitted",
+        "if": "!$.data.proposals.{id}.submittedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.proposals.{id}.submittedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "usedWithinAllocation": {
+      "when": {
+        "path": "$.data.allocations.{id}.usedHours",
+        "if": "$trigger !== undefined && $.data.allocations.{id}.allocatedHours !== undefined && $trigger > $.data.allocations.{id}.allocatedHours"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "allocations: more hours used than allocated"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e0b9a68f68765b17cccf02b9c10c8c2f63ffb406c1fc7032d6363edfccbb5b0d"
+  }
+}

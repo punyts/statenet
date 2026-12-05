@@ -1,0 +1,89 @@
+{
+  "@part": {
+    "id": "9373cc2c-a7df-52de-b82b-27e0b9e41b2d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The beam during a run: particle, energy, intensity and luminosity",
+  "purposes": [
+    "beam conditions per run",
+    "luminosity delivered",
+    "beam energy and intensity"
+  ],
+  "fields": {
+    "run": {
+      "type": "reference",
+      "required": true,
+      "label": "Run",
+      "model": "science.physics.run.run"
+    },
+    "runNumber": {
+      "type": "string",
+      "label": "Run number"
+    },
+    "particle": {
+      "type": "code",
+      "default": "proton",
+      "label": "Particle",
+      "reference": "science.physics.beam.particle"
+    },
+    "energyGeV": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Energy per beam (GeV)"
+    },
+    "intensity": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Intensity (10¹¹ per bunch)"
+    },
+    "bunches": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Bunches"
+    },
+    "peakLuminosity": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Peak luminosity (10³⁴ cm⁻²s⁻¹)"
+    },
+    "integratedLuminosity": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Delivered (pb⁻¹)"
+    },
+    "recordedLuminosity": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Recorded (pb⁻¹)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eae7addbdc3438cdc277f9042f82d14b5a41747225b44f4bd0b41e4e6957b41d"
+  }
+}

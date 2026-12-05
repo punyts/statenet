@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "5026ec6d-6711-55b4-b640-9cd73befaeb9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A stretch of an open answer linked to a code by a coder",
+  "purposes": [
+    "coded segments",
+    "answers coded to a theme",
+    "intercoder disagreements"
+  ],
+  "fields": {
+    "response": {
+      "type": "reference",
+      "required": true,
+      "label": "Response",
+      "model": "science.social.respondent.response"
+    },
+    "respondentCode": {
+      "type": "string",
+      "label": "Respondent id"
+    },
+    "code": {
+      "type": "reference",
+      "required": true,
+      "label": "Code",
+      "model": "science.social.coding.code"
+    },
+    "codeLabel": {
+      "type": "string",
+      "label": "Code"
+    },
+    "excerpt": {
+      "type": "string",
+      "label": "Excerpt",
+      "description": "Free text that may name people: kept on the authority",
+      "sensitive": true
+    },
+    "startChar": {
+      "type": "integer",
+      "default": 0,
+      "label": "From character"
+    },
+    "endChar": {
+      "type": "integer",
+      "label": "To character"
+    },
+    "coder": {
+      "type": "string",
+      "label": "Coder"
+    },
+    "status": {
+      "type": "code",
+      "default": "proposed",
+      "label": "Status",
+      "reference": "science.social.coding.segmentStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:810d1b9e1fc1c7410fdfde0b0c6c77b7311c72476dcd75e9e4e364f77a0d09d6"
+  }
+}

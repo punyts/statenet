@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "3dea0e9c-a7e8-5479-b0e4-68acb3c327f6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Waves on a timeline from field opening to closing",
+  "purposes": [
+    "fieldwork calendar",
+    "when each wave is in the field",
+    "survey timeline"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Fieldwork",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "date": "2025-05-01",
+        "startField": "fieldStart",
+        "titleField": "label",
+        "<-records": "$.data.surveyWaves",
+        "scale": "month",
+        "endField": "fieldEnd"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Fieldwork",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "waves": {
+      "type": "path",
+      "default": "$.data.surveyWaves",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The waves"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3b6d98913a07616ef86a70514776cfc1ad958825db92fa4810f025b6580bd78b"
+  }
+}

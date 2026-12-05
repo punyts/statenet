@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "9f8d86cd-7ee2-5ae2-80a5-0f7993e7b162",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A permanent plot or quadrat: its area, shape, habitat and where it lies",
+  "purposes": [
+    "vegetation plots",
+    "quadrats of a survey",
+    "plots on a map",
+    "plot area and habitat"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "campaign": {
+      "type": "reference",
+      "label": "Campaign",
+      "model": "science.ecology.survey.campaign"
+    },
+    "transect": {
+      "type": "reference",
+      "label": "On transect",
+      "model": "science.ecology.transect.transect"
+    },
+    "areaM2": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Area (m²)"
+    },
+    "shape": {
+      "type": "code",
+      "default": "square",
+      "label": "Shape",
+      "reference": "science.ecology.plot.plotShape"
+    },
+    "habitat": {
+      "type": "code",
+      "label": "Habitat",
+      "reference": "science.ecology.transect.habitat"
+    },
+    "lat": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -90,
+          "max": 90
+        }
+      },
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": -180,
+          "max": 180
+        }
+      },
+      "label": "Longitude"
+    },
+    "markedBy": {
+      "type": "string",
+      "label": "Marked by",
+      "description": "The corner post or tag that finds the plot again"
+    },
+    "status": {
+      "type": "code",
+      "default": "active",
+      "label": "Status",
+      "reference": "science.ecology.plot.plotStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a88c51e900c836e4f6781b9e3d7ea545b0ce7c30b5291a5a61b14f1895e9e22"
+  }
+}

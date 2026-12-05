@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "83f1608a-bfef-51c1-983e-03c991e5ffd9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A peak of a spectrum: its position, intensity and assignment",
+  "purposes": [
+    "peak list of a spectrum",
+    "assign NMR peaks",
+    "chemical shifts and intensities"
+  ],
+  "fields": {
+    "spectrum": {
+      "type": "reference",
+      "required": true,
+      "label": "Spectrum",
+      "model": "science.chemistry.spectrum.spectrum"
+    },
+    "position": {
+      "type": "number",
+      "required": true,
+      "label": "Position"
+    },
+    "intensity": {
+      "type": "number",
+      "label": "Intensity"
+    },
+    "multiplicity": {
+      "type": "string",
+      "label": "Multiplicity"
+    },
+    "integration": {
+      "type": "number",
+      "label": "Integration"
+    },
+    "assignment": {
+      "type": "string",
+      "label": "Assignment"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1976283f39f501feab48883e2c5e392e174ebd713a41ac6211263cd80fb5ac98"
+  }
+}

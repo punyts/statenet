@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "2dac29f9-a5db-53c7-8b3d-37abcca64c58",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The instrument configurations as cards with detector and scale",
+  "purposes": [
+    "instruments of the observatory",
+    "which camera is mounted",
+    "detectors and pixel scales"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Instruments",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.instrumentConfigs",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.telescopeName",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "detector": {
+                  "_term": "Detector",
+                  "field": "detector"
+                },
+                "detectorKind": {
+                  "_term": "Kind",
+                  "field": "detectorKind",
+                  "options": {
+                    "ccd": {
+                      "_label": "CCD"
+                    },
+                    "cmos": {
+                      "_label": "CMOS"
+                    },
+                    "infrared": {
+                      "_label": "Infrared array"
+                    },
+                    "spectrograph": {
+                      "_label": "Spectrograph"
+                    }
+                  }
+                },
+                "pixelScale": {
+                  "_term": "Pixel scale",
+                  "field": "pixelScale"
+                },
+                "fieldOfView": {
+                  "_term": "Field",
+                  "field": "fieldOfView"
+                },
+                "active": {
+                  "_term": "Mounted",
+                  "field": "active"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Instruments",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "configs": {
+      "type": "path",
+      "default": "$.data.instrumentConfigs",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The instrument configurations"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3c570907733f90be1ed0b3db46ea5d501ce91a5bb67f380608fce0e5b1ff7ce6"
+  }
+}

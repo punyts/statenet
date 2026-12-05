@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "9dde2ec4-6071-5126-9bba-53edb4872882",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A trial site as a place on the map, holding its target as capacity",
+  "from": "science.clinical.trial.trialSite",
+  "to": "common.place.place",
+  "operations": {
+    "kind": {
+      "op": "add",
+      "field": "placeType",
+      "default": "site"
+    },
+    "capacity": {
+      "op": "rename",
+      "field": "targetEnrolment",
+      "to": "capacity"
+    },
+    "dropTrial": {
+      "op": "remove",
+      "field": "trial"
+    },
+    "dropInstitution": {
+      "op": "remove",
+      "field": "institution"
+    },
+    "dropInvestigator": {
+      "op": "remove",
+      "field": "principalInvestigator"
+    },
+    "dropPlace": {
+      "op": "remove",
+      "field": "place"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropActivated": {
+      "op": "remove",
+      "field": "activatedOn"
+    },
+    "dropEnrolled": {
+      "op": "remove",
+      "field": "enrolled"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:43b93c9f4645e7455ab5db642654c87bcff64979bacdd870cef44d91a71fad30"
+  }
+}

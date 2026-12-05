@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "0add3f80-cc75-57a8-aeab-b4eaea080adc",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A code of a scheme, under a parent code or not, with its definition",
+  "purposes": [
+    "codes of a codebook",
+    "code hierarchy",
+    "code definitions",
+    "themes and sub-themes"
+  ],
+  "fields": {
+    "scheme": {
+      "type": "reference",
+      "required": true,
+      "label": "Scheme",
+      "model": "science.social.coding.codingScheme"
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Label"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Under",
+      "model": "science.social.coding.code"
+    },
+    "definition": {
+      "type": "string",
+      "label": "Definition"
+    },
+    "example": {
+      "type": "string",
+      "label": "Example"
+    },
+    "segments": {
+      "type": "integer",
+      "default": 0,
+      "label": "Segments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0b15cf67444861b629ed377610a76400c28d5baefe0b30176abe0d8e4b7177c1"
+  }
+}

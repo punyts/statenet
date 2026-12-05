@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "25c3cf9d-07a2-568d-a2e0-049137485875",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A strain of an organism: its genotype, parent, source and biosafety level",
+  "purposes": [
+    "strain collection of a lab",
+    "genotypes of our strains",
+    "which strains need BSL-2",
+    "where a strain came from"
+  ],
+  "fields": {
+    "designation": {
+      "type": "string",
+      "required": true,
+      "label": "Designation"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "organism": {
+      "type": "reference",
+      "label": "Organism",
+      "model": "science.taxon.taxonName"
+    },
+    "organismName": {
+      "type": "string",
+      "label": "Organism"
+    },
+    "genotype": {
+      "type": "string",
+      "label": "Genotype"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Derived from",
+      "model": "science.biology.strain.strain"
+    },
+    "source": {
+      "type": "code",
+      "label": "Source",
+      "reference": "science.biology.strain.strainSource"
+    },
+    "sourceDetail": {
+      "type": "string",
+      "label": "Source detail"
+    },
+    "biosafetyLevel": {
+      "type": "code",
+      "default": "bsl1",
+      "label": "Biosafety level",
+      "reference": "science.biology.strain.biosafetyLevel"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "receivedOn": {
+      "type": "date",
+      "label": "Received"
+    },
+    "status": {
+      "type": "code",
+      "default": "active",
+      "label": "Status",
+      "reference": "science.biology.strain.strainStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:58b27eaf46d72500613f70896c52592a562b790fb999410a8bbab660ecb509da"
+  }
+}

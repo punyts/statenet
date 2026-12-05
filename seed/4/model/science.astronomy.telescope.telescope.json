@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "2bb1ba15-7ef8-515a-907a-2f47081e3e20",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A telescope: its aperture, focal ratio, mount and the site it stands at",
+  "purposes": [
+    "telescopes of an observatory",
+    "aperture and site of a telescope",
+    "which telescopes are open",
+    "observatory sites on a map"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "maker": {
+      "type": "string",
+      "label": "Maker"
+    },
+    "aperture": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Aperture (m)"
+    },
+    "focalRatio": {
+      "type": "number",
+      "label": "Focal ratio"
+    },
+    "mount": {
+      "type": "string",
+      "label": "Mount"
+    },
+    "site": {
+      "type": "reference",
+      "label": "Site",
+      "model": "common.place.place"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "elevation": {
+      "type": "number",
+      "label": "Elevation (m)"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "status": {
+      "type": "code",
+      "default": "operational",
+      "label": "Status",
+      "reference": "science.astronomy.telescope.telescopeStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fa3f11c509fd8773147b69a17e34b0f970d4cc7671aa03376ebace480f94ef0d"
+  }
+}

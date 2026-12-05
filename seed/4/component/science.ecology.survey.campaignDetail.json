@@ -1,0 +1,171 @@
+{
+  "@part": {
+    "id": "970000a2-842d-56a7-96de-1448b3e4220c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One campaign: its method and dates beside its visits",
+  "purposes": [
+    "campaign detail",
+    "visits of a campaign",
+    "survey campaign record"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.surveyCampaigns.luneFish.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Campaign",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.surveyCampaigns.luneFish",
+            "items": {
+              "siteName": {
+                "_term": "Site",
+                "field": "siteName"
+              },
+              "method": {
+                "_term": "Method",
+                "field": "method",
+                "options": {
+                  "pointCount": {
+                    "_label": "Point count"
+                  },
+                  "transectWalk": {
+                    "_label": "Transect walk"
+                  },
+                  "quadrat": {
+                    "_label": "Quadrat"
+                  },
+                  "electrofishing": {
+                    "_label": "Electrofishing"
+                  },
+                  "cameraTrap": {
+                    "_label": "Camera trap"
+                  }
+                }
+              },
+              "lead": {
+                "_term": "Lead",
+                "field": "lead"
+              },
+              "startOn": {
+                "_term": "Starts",
+                "field": "startOn"
+              },
+              "endOn": {
+                "_term": "Ends",
+                "field": "endOn"
+              },
+              "plannedVisits": {
+                "_term": "Planned visits",
+                "field": "plannedVisits"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "visits",
+        "children": {
+          "visits": {
+            "component": "table",
+            "<-items": "$.data.surveyVisits",
+            "columns": {
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "minWidth": 120
+              },
+              "observers": {
+                "_title": "Observers",
+                "field": "observers"
+              },
+              "weather": {
+                "_title": "Weather",
+                "field": "weather",
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "inField": {
+                    "_label": "In the field"
+                  },
+                  "recorded": {
+                    "_label": "Recorded"
+                  },
+                  "verified": {
+                    "_label": "Verified"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "_tab": "Visits"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: counts, plots, transects"
+    }
+  },
+  "params": {
+    "campaign": {
+      "type": "path",
+      "default": "$.data.surveyCampaigns.luneFish",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The campaign shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7412efd79e36a848dc090ef3a240e5d8960eb5f65235562d0ebd4ab85ecfc4ba"
+  }
+}

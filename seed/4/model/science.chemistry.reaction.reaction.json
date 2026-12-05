@@ -1,0 +1,116 @@
+{
+  "@part": {
+    "id": "74e7e880-1f86-5fc7-9568-722386de9e29",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A reaction run in a notebook: its scheme, conditions, chemist and yield",
+  "purposes": [
+    "electronic lab notebook reactions",
+    "yield of a synthesis",
+    "reaction conditions",
+    "reactions in progress"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "scheme": {
+      "type": "string",
+      "label": "Scheme"
+    },
+    "notebookPage": {
+      "type": "string",
+      "label": "Notebook page"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "chemist": {
+      "type": "reference",
+      "label": "Chemist",
+      "model": "common.party.party"
+    },
+    "chemistName": {
+      "type": "string",
+      "label": "Chemist name"
+    },
+    "protocol": {
+      "type": "reference",
+      "label": "Protocol",
+      "model": "science.protocol.protocol"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science.chemistry.reaction.reactionStatus"
+    },
+    "startedOn": {
+      "type": "date",
+      "label": "Started"
+    },
+    "completedOn": {
+      "type": "date",
+      "label": "Completed"
+    },
+    "temperature": {
+      "type": "quantity",
+      "label": "Temperature",
+      "units": "universal.quantity.temperatureUnit"
+    },
+    "durationHours": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Duration (h)"
+    },
+    "atmosphere": {
+      "type": "string",
+      "label": "Atmosphere"
+    },
+    "conditions": {
+      "type": "string",
+      "label": "Conditions"
+    },
+    "theoreticalYield": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Theoretical yield (g)"
+    },
+    "actualYield": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Actual yield (g)"
+    },
+    "yieldPercent": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Yield (%)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f09b6714c64fe32542c700ec99c77fcce2b38b86b6bee0dcff3fbd1207109ce7"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "233f047a-e387-5575-a757-b47c4ff01eda",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "trialArms": {
+      "model": "science.clinical.arm.arm"
+    },
+    "interventions": {
+      "model": "science.clinical.arm.intervention"
+    }
+  },
+  "params": {},
+  "rules": {
+    "labelUnique": {
+      "when": {
+        "path": "$.data.trialArms.{id}.label",
+        "if": "$trigger && count($.data.trialArms, 'label', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "trialArms: an arm with that label exists"
+        }
+      ]
+    },
+    "doseLabelOnDose": {
+      "when": {
+        "path": "$.data.interventions.{id}.dose",
+        "if": "$.data.interventions.{id}.dose !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.interventions.{id}.doseLabel",
+          "value": "{{ $.data.interventions.{id}.dose + ' ' + $.data.interventions.{id}.doseUnit }}"
+        }
+      ]
+    },
+    "doseLabelOnDoseUnit": {
+      "when": {
+        "path": "$.data.interventions.{id}.doseUnit",
+        "if": "$.data.interventions.{id}.dose !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.interventions.{id}.doseLabel",
+          "value": "{{ $.data.interventions.{id}.dose + ' ' + $.data.interventions.{id}.doseUnit }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:926313214d21ee484cb7283385c7136687face19523ac5a17b1ce9b5daa0aa81"
+  }
+}

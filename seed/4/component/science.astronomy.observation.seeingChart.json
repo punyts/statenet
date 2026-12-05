@@ -1,0 +1,117 @@
+{
+  "@part": {
+    "id": "c7a39f5a-c786-5600-b3b3-52e8e554c3b8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Seeing and airmass of each exposure through the night, with totals",
+  "purposes": [
+    "seeing through the night",
+    "conditions chart",
+    "exposure time by band"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Conditions",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "open": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Hours open",
+                "value": 12.5
+              }
+            }
+          },
+          "exposures": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Exposures",
+                "value": 6
+              }
+            }
+          },
+          "seeing": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Median seeing (\")",
+                "value": 1.55
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "<-records": "$.data.exposures",
+        "x": "startAt",
+        "series": {
+          "seeing": {
+            "field": "seeing",
+            "_label": "Seeing (arcsec)"
+          },
+          "airmass": {
+            "field": "airmass",
+            "_label": "Airmass"
+          }
+        },
+        "_title": "Seeing and airmass"
+      },
+      "time": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.exposures",
+        "x": "band",
+        "series": {
+          "exposureTime": {
+            "field": "exposureTime",
+            "_label": "Exposure (s)"
+          }
+        },
+        "_title": "Exposure time by band",
+        "legend": "none"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Conditions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "exposures": {
+      "type": "path",
+      "default": "$.data.exposures",
+      "paths": [
+        "children.chart.<-records",
+        "children.time.<-records"
+      ],
+      "description": "The exposures"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35d4f2ae32ac4a0584a5d01b4a22941b136854ad8fffc75e206d09eedfba436d"
+  }
+}

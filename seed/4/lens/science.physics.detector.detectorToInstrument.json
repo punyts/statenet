@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "30b66c87-7021-588d-93a1-914aa78ee207",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A detector subsystem as an instrument of the registry: its name, serial and place, its status mapped",
+  "from": "science.physics.detector.detector",
+  "to": "science.instrument.instrument",
+  "operations": {
+    "asRoom": {
+      "op": "rename",
+      "field": "location",
+      "to": "room"
+    },
+    "status": {
+      "op": "compute",
+      "field": "status",
+      "expression": "$.status === 'operational' ? 'inUse' : $.status === 'off' ? 'retired' : $.status === 'degraded' ? 'maintenance' : 'available'"
+    },
+    "range": {
+      "op": "compute",
+      "field": "range",
+      "expression": "$.channels ? $.channels + ' channels' : ''"
+    },
+    "asSensor": {
+      "op": "add",
+      "field": "subtype",
+      "default": "sensor"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "dropParent": {
+      "op": "remove",
+      "field": "parent"
+    },
+    "dropChannels": {
+      "op": "remove",
+      "field": "channels"
+    },
+    "dropDead": {
+      "op": "remove",
+      "field": "deadChannels"
+    },
+    "dropLive": {
+      "op": "remove",
+      "field": "liveFraction"
+    },
+    "dropInstrument": {
+      "op": "remove",
+      "field": "instrument"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a17797d152b1a216f12e2e9ac165d823f1eae0a5bbbff77222f61e0fdac4a98c"
+  }
+}

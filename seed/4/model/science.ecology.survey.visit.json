@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "a7ac1281-a76d-5559-a9d2-bae89d67db12",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A visit of a campaign to its site on a date: who went, the weather and what was done",
+  "purposes": [
+    "survey visits by date",
+    "who surveyed when",
+    "field visit log",
+    "visits still to verify"
+  ],
+  "fields": {
+    "campaign": {
+      "type": "reference",
+      "required": true,
+      "label": "Campaign",
+      "model": "science.ecology.survey.campaign"
+    },
+    "campaignName": {
+      "type": "string",
+      "label": "Campaign"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "startTime": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "label": "Start"
+    },
+    "observers": {
+      "type": "string",
+      "label": "Observers"
+    },
+    "observerCount": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Observers"
+    },
+    "weather": {
+      "type": "string",
+      "label": "Weather"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science.ecology.survey.visitStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b5ec67da3d7d07824c0c7fad3bb9cd29b5cace19cc4668c9ededaf1029a65b35"
+  }
+}

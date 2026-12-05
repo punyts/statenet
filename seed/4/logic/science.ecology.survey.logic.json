@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "b58c1336-5b69-5284-9ca7-43db201a5956",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "surveyCampaigns": {
+      "model": "science.ecology.survey.campaign"
+    },
+    "surveyVisits": {
+      "model": "science.ecology.survey.visit"
+    }
+  },
+  "params": {},
+  "rules": {
+    "campaignFlow": {
+      "when": {
+        "path": "$.data.surveyCampaigns.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>active', 'active>completed', 'planned>cancelled', 'active>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyCampaigns.status: not a transition of its machine"
+        }
+      ]
+    },
+    "visitFlow": {
+      "when": {
+        "path": "$.data.surveyVisits.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>inField', 'inField>recorded', 'recorded>verified', 'planned>cancelled', 'recorded>inField']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyVisits.status: not a transition of its machine"
+        }
+      ]
+    },
+    "surveyCampaignsThruAfterFrom": {
+      "when": {
+        "path": "$.data.surveyCampaigns.{id}.endOn",
+        "if": "$trigger && $.data.surveyCampaigns.{id}.startOn && $trigger < $.data.surveyCampaigns.{id}.startOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyCampaigns: endOn before startOn"
+        }
+      ]
+    },
+    "surveyCampaignsFromBeforeThru": {
+      "when": {
+        "path": "$.data.surveyCampaigns.{id}.startOn",
+        "if": "$trigger && $.data.surveyCampaigns.{id}.endOn && $trigger > $.data.surveyCampaigns.{id}.endOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyCampaigns: startOn after endOn"
+        }
+      ]
+    },
+    "nameUnique": {
+      "when": {
+        "path": "$.data.surveyCampaigns.{id}.name",
+        "if": "$trigger && count($.data.surveyCampaigns, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "surveyCampaigns: a campaign of that name exists"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bb39c3b45a5971bd40367e48a03bd8b38ddb99f9ea3de4f87eb74a0bd02e9ae9"
+  }
+}

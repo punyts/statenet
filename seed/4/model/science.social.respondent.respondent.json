@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "03ada02e-9f2e-5d98-92d3-866ba17b3501",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A respondent by pseudonymous id: demographics as codes, identity kept apart",
+  "purposes": [
+    "survey respondents",
+    "sample by age and gender",
+    "who completed the survey",
+    "panel members"
+  ],
+  "fields": {
+    "respondentCode": {
+      "type": "string",
+      "required": true,
+      "label": "Respondent id"
+    },
+    "survey": {
+      "type": "reference",
+      "required": true,
+      "label": "Survey",
+      "model": "science.social.socialSurvey.survey"
+    },
+    "wave": {
+      "type": "reference",
+      "label": "Wave",
+      "model": "science.social.socialSurvey.wave"
+    },
+    "ageBand": {
+      "type": "code",
+      "label": "Age band",
+      "reference": "science.social.respondent.ageBand"
+    },
+    "gender": {
+      "type": "code",
+      "label": "Gender",
+      "reference": "science.social.respondent.gender"
+    },
+    "region": {
+      "type": "string",
+      "label": "Region"
+    },
+    "weight": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Weight"
+    },
+    "status": {
+      "type": "code",
+      "default": "invited",
+      "label": "Status",
+      "reference": "science.social.respondent.respondentStatus"
+    },
+    "completedOn": {
+      "type": "date",
+      "label": "Completed"
+    },
+    "fullName": {
+      "type": "string",
+      "label": "Full name",
+      "description": "Identity of a respondent: kept on the authority, never in the survey data",
+      "sensitive": true
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Identity of a respondent: kept on the authority, never in the survey data",
+      "sensitive": true
+    },
+    "address": {
+      "type": "string",
+      "label": "Address",
+      "description": "Identity of a respondent: kept on the authority, never in the survey data",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e99487fbb3ca53f22d9cfa2c797ed7458df3a4b4968c6b5ac6b8be6f98d68890"
+  }
+}

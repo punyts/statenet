@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "2722fcdf-1e90-596d-85e9-403efd0bcd2f",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "respondents": {
+      "model": "science.social.respondent.respondent"
+    }
+  },
+  "params": {},
+  "rules": {
+    "respondentFlow": {
+      "when": {
+        "path": "$.data.respondents.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['invited>started', 'started>completed', 'invited>refused', 'invited>ineligible', 'started>refused']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "respondents.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.respondents.{id}.respondentCode",
+        "if": "$trigger && count($.data.respondents, 'respondentCode', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "respondents: the respondent id is taken"
+        }
+      ]
+    },
+    "completedOn": {
+      "when": {
+        "path": "$.data.respondents.{id}.status",
+        "is": "completed",
+        "if": "!$.data.respondents.{id}.completedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.respondents.{id}.completedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:468014bc6a9207d487f4ac28e746a39e77d9aa02ae8ac754d6f903cffb057c66"
+  }
+}

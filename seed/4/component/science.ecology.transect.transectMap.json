@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "02e5e96f-ffd6-5e76-8bd7-b2c8fa0cd196",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Transects pinned at their start on a map beside their lengths",
+  "purposes": [
+    "transects on a map",
+    "where each transect starts",
+    "survey layout of a site"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Transect map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Transects",
+        "lat": 54.1,
+        "lng": -2.72,
+        "zoom": 10,
+        "<-markers": "$.data.transects",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "table",
+        "<-items": "$.data.transects",
+        "columns": {
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "minWidth": 120
+          },
+          "lengthM": {
+            "_title": "Length (m)",
+            "field": "lengthM",
+            "align": "end"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Transect map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "transects": {
+      "type": "path",
+      "default": "$.data.transects",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The transects with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ad95ae34b2835c5187ee94a0f33987b750d49f61588c4516da148a8262d88897"
+  }
+}

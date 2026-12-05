@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "cc3e2a28-8d98-569f-b842-bce4146c403d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An answer a closed question offers, with its value",
+  "purposes": [
+    "response options",
+    "answer categories and values",
+    "code list of a question"
+  ],
+  "fields": {
+    "question": {
+      "type": "reference",
+      "required": true,
+      "label": "Question",
+      "model": "science.social.questionnaire.question"
+    },
+    "variable": {
+      "type": "string",
+      "label": "Variable"
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "label": "Order"
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Label"
+    },
+    "value": {
+      "type": "integer",
+      "label": "Value"
+    },
+    "missing": {
+      "type": "boolean",
+      "default": false,
+      "label": "Missing value"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:97d720ddfc5d67d0362ecc0665e1875646abd8b573726a856af265170fd85be8"
+  }
+}

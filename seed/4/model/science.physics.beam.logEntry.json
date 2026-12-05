@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "2db0a295-3cf2-594c-818a-e0997f074b15",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An entry of the beam log: injection, stable beams, a dump or a note",
+  "purposes": [
+    "beam log",
+    "when were stable beams declared",
+    "beam dumps and faults"
+  ],
+  "fields": {
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "kind": {
+      "type": "code",
+      "default": "note",
+      "label": "Kind",
+      "reference": "science.physics.beam.logKind"
+    },
+    "text": {
+      "type": "string",
+      "required": true,
+      "label": "Entry"
+    },
+    "run": {
+      "type": "reference",
+      "label": "Run",
+      "model": "science.physics.run.run"
+    },
+    "by": {
+      "type": "string",
+      "label": "By"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1515d22e14cb110f8555f30252d142ca0815461cfb0974780d2aa2753fcfc3df"
+  }
+}

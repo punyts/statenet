@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "bd021cb5-6986-5894-911f-76e3c6cb6c39",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Targets placed by right ascension and declination, with the counts",
+  "purposes": [
+    "sky chart of targets",
+    "where targets are on the sky",
+    "spread of a target list"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sky",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "targets": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Targets",
+                "value": 6
+              }
+            }
+          },
+          "lists": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Lists",
+                "value": 2
+              }
+            }
+          },
+          "bright": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Brighter than mag 6",
+                "value": 4
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "scatter",
+        "<-records": "$.data.targets",
+        "x": "ra",
+        "series": {
+          "dec": {
+            "field": "dec",
+            "_label": "Dec (deg)"
+          }
+        },
+        "_title": "Declination against right ascension (deg)",
+        "legend": "none"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sky",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "targets": {
+      "type": "path",
+      "default": "$.data.targets",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The targets with ra and dec"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ef27017ec5e2e490f3940f710d47adfaa95cb979508838204f7d058ba3dea9c2"
+  }
+}

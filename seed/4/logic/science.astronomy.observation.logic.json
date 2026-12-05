@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "33c6f585-9a78-5c12-98eb-d8812e2af5b3",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "nights": {
+      "model": "science.astronomy.observation.observingNight"
+    },
+    "exposures": {
+      "model": "science.astronomy.observation.exposure"
+    }
+  },
+  "params": {},
+  "rules": {
+    "nightFlow": {
+      "when": {
+        "path": "$.data.nights.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>observing', 'observing>completed', 'scheduled>weatheredOut', 'observing>weatheredOut']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "nights.status: not a transition of its machine"
+        }
+      ]
+    },
+    "poorSeeing": {
+      "when": {
+        "path": "$.data.exposures.{id}.seeing",
+        "if": "$trigger > 2.5 && $.data.exposures.{id}.quality === 'unchecked'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.exposures.{id}.quality",
+          "value": "poor"
+        }
+      ]
+    },
+    "weatheredHasNoHours": {
+      "when": {
+        "path": "$.data.nights.{id}.status",
+        "is": "weatheredOut"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.nights.{id}.hoursOpen",
+          "value": 0
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50d49ed506624c2371cedca4e9b5da8e21337d8892e2d89b254e3437471c1fd1"
+  }
+}

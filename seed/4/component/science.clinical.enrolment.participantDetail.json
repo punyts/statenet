@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "2c753bec-be49-5dc1-8a27-c2e74c01bae6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One participant by study id: demographics beside visits",
+  "purposes": [
+    "participant record",
+    "visits of a participant",
+    "subject profile"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.participants.hw0102.studyId",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Participant",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.participants.hw0102",
+            "items": {
+              "siteName": {
+                "_term": "Site",
+                "field": "siteName"
+              },
+              "sex": {
+                "_term": "Sex",
+                "field": "sex",
+                "options": {
+                  "female": {
+                    "_label": "Female"
+                  },
+                  "male": {
+                    "_label": "Male"
+                  },
+                  "intersex": {
+                    "_label": "Intersex"
+                  },
+                  "notReported": {
+                    "_label": "Not reported"
+                  }
+                }
+              },
+              "ageAtConsent": {
+                "_term": "Age at consent",
+                "field": "ageAtConsent"
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "visits",
+        "children": {
+          "visits": {
+            "component": "table",
+            "<-items": "$.data.studyVisits",
+            "columns": {
+              "visit": {
+                "_title": "Visit",
+                "field": "visit",
+                "minWidth": 120
+              },
+              "plannedOn": {
+                "_title": "Planned",
+                "field": "plannedOn"
+              },
+              "actualOn": {
+                "_title": "Took place",
+                "field": "actualOn"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "options": {
+                  "scheduled": {
+                    "_label": "Scheduled"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "outOfWindow": {
+                    "_label": "Out of window"
+                  },
+                  "missed": {
+                    "_label": "Missed"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "_tab": "Visits"
+            }
+          },
+          "history": {
+            "component": "timeline",
+            "_label": "Enrolment",
+            "entries": {
+              "consent": {
+                "title": "Consented",
+                "time": "Oct 14",
+                "text": "Consent form v3.1."
+              },
+              "enrolled": {
+                "title": "Randomised",
+                "time": "Oct 16",
+                "text": "Allocated to an arm."
+              },
+              "late": {
+                "title": "Week 4 out of window",
+                "time": "Nov 19",
+                "text": "Three days after the window closed.",
+                "tone": "warning"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: adverse events, samples"
+    }
+  },
+  "params": {
+    "participant": {
+      "type": "path",
+      "default": "$.data.participants.hw0102",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The participant shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:081d3acf59f5452c56f4af62d80af62dbcd504a2f6b85eb00c64148ce57fc83b"
+  }
+}

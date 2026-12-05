@@ -1,0 +1,114 @@
+{
+  "@part": {
+    "id": "76622589-d9e0-5f8c-aa62-9c817dd72504",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Adverse events in a column per review status",
+  "purposes": [
+    "safety review board",
+    "events awaiting review",
+    "adverse events by status"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Safety review",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "open": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Open",
+                "value": 3
+              }
+            }
+          },
+          "serious": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Serious",
+                "value": 1
+              }
+            }
+          },
+          "related": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Possibly related",
+                "value": 3
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.adverseEvents",
+        "columnField": "status",
+        "columns": {
+          "reported": {
+            "_title": "Reported"
+          },
+          "underReview": {
+            "_title": "Under review"
+          },
+          "followUp": {
+            "_title": "Follow-up"
+          },
+          "resolved": {
+            "_title": "Resolved"
+          },
+          "closed": {
+            "_title": "Closed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.term",
+          "<-_subtitle": "$row.studyId"
+        },
+        "labelField": "term"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Safety review",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "events": {
+      "type": "path",
+      "default": "$.data.adverseEvents",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The adverse events"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6c5b784f194d400e7cfc7b56576ffcb6907c554c4ffa72f43a47bf02b7491cae"
+  }
+}

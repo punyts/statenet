@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "007dda1c-f603-569f-b152-1b7a25385b7f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An observing night on a telescope: the observer, conditions, hours open and status",
+  "purposes": [
+    "observing calendar",
+    "night log",
+    "nights lost to weather",
+    "who observes when"
+  ],
+  "fields": {
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Night of"
+    },
+    "telescope": {
+      "type": "reference",
+      "required": true,
+      "label": "Telescope",
+      "model": "science.astronomy.telescope.telescope"
+    },
+    "telescopeName": {
+      "type": "string",
+      "label": "Telescope"
+    },
+    "observer": {
+      "type": "string",
+      "label": "Observer"
+    },
+    "proposal": {
+      "type": "reference",
+      "label": "Proposal",
+      "model": "science.astronomy.proposal.proposal"
+    },
+    "title": {
+      "type": "string",
+      "label": "Title"
+    },
+    "moonIllumination": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Moon %"
+    },
+    "weather": {
+      "type": "string",
+      "label": "Weather"
+    },
+    "hoursOpen": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 14
+        }
+      },
+      "label": "Hours open"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "science.astronomy.observation.nightStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2d32161c13dcc616b13aac7a57a88d2c57bd7fb4d9c81a03f983dbe3175823b5"
+  }
+}

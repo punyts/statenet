@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "69bdaf33-61cf-5b89-bdb1-fa278be25fad",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Proposals in a column per status from draft to accepted",
+  "purposes": [
+    "proposal review board",
+    "proposals by status",
+    "time allocation committee"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Proposals",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.proposals",
+        "columnField": "status",
+        "columns": {
+          "draft": {
+            "_title": "Draft"
+          },
+          "submitted": {
+            "_title": "Submitted"
+          },
+          "underReview": {
+            "_title": "Under review"
+          },
+          "accepted": {
+            "_title": "Accepted"
+          },
+          "rejected": {
+            "_title": "Rejected"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.code",
+          "<-_subtitle": "$row.title"
+        },
+        "labelField": "code"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Proposals",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "proposals": {
+      "type": "path",
+      "default": "$.data.proposals",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The proposals"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ff0bc7d91a17aef483711a05e1e1d31de6667632581464d0e4231b9a14ab4dd8"
+  }
+}

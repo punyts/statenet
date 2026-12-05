@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "9794afe9-38f4-5721-97d4-fad1252d52ee",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "boreholes": {
+      "model": "science.earth.borehole.borehole"
+    },
+    "logIntervals": {
+      "model": "science.earth.borehole.logInterval"
+    }
+  },
+  "params": {},
+  "rules": {
+    "boreholeFlow": {
+      "when": {
+        "path": "$.data.boreholes.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>drilling', 'drilling>completed', 'planned>abandoned', 'drilling>abandoned']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "boreholes.status: not a transition of its machine"
+        }
+      ]
+    },
+    "boreholesThruAfterFrom": {
+      "when": {
+        "path": "$.data.boreholes.{id}.completedOn",
+        "if": "$trigger && $.data.boreholes.{id}.startedOn && $trigger < $.data.boreholes.{id}.startedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "boreholes: completedOn before startedOn"
+        }
+      ]
+    },
+    "boreholesFromBeforeThru": {
+      "when": {
+        "path": "$.data.boreholes.{id}.startedOn",
+        "if": "$trigger && $.data.boreholes.{id}.completedOn && $trigger > $.data.boreholes.{id}.completedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "boreholes: startedOn after completedOn"
+        }
+      ]
+    },
+    "fromAboveTo": {
+      "when": {
+        "path": "$.data.logIntervals.{id}.fromDepth",
+        "if": "$trigger !== undefined && $.data.logIntervals.{id}.toDepth !== undefined && $trigger > $.data.logIntervals.{id}.toDepth"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "logIntervals: an interval starts above its base"
+        }
+      ]
+    },
+    "thicknessOnFromDepth": {
+      "when": {
+        "path": "$.data.logIntervals.{id}.fromDepth"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.logIntervals.{id}.thickness",
+          "value": "{{ round($.data.logIntervals.{id}.toDepth - $.data.logIntervals.{id}.fromDepth, 2) }}"
+        }
+      ]
+    },
+    "thicknessOnToDepth": {
+      "when": {
+        "path": "$.data.logIntervals.{id}.toDepth"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.logIntervals.{id}.thickness",
+          "value": "{{ round($.data.logIntervals.{id}.toDepth - $.data.logIntervals.{id}.fromDepth, 2) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:62168cb2428e4214b3308845ef5025a8ac9531a3807c57520f2f6e64f1f12562"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "b22a3475-9fa3-59cd-b5f9-3d322cff9130",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "sequences": {
+      "model": "science.biology.sequence.sequenceRecord"
+    },
+    "annotations": {
+      "model": "science.biology.sequence.annotation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "sequenceFlow": {
+      "when": {
+        "path": "$.data.sequences.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>released', 'submitted>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "sequences.status: not a transition of its machine"
+        }
+      ]
+    },
+    "accessionUnique": {
+      "when": {
+        "path": "$.data.sequences.{id}.accession",
+        "if": "$trigger && count($.data.sequences, 'accession', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "sequences: the accession is taken"
+        }
+      ]
+    },
+    "submittedOn": {
+      "when": {
+        "path": "$.data.sequences.{id}.status",
+        "is": "submitted",
+        "if": "!$.data.sequences.{id}.submittedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.sequences.{id}.submittedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "startNotAfterEnd": {
+      "when": {
+        "path": "$.data.annotations.{id}.start",
+        "if": "$trigger !== undefined && $.data.annotations.{id}.end !== undefined && $trigger > $.data.annotations.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "annotations: the start is after the end"
+        }
+      ]
+    },
+    "lengthOnStart": {
+      "when": {
+        "path": "$.data.annotations.{id}.start"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.annotations.{id}.length",
+          "value": "{{ $.data.annotations.{id}.end - $.data.annotations.{id}.start + 1 }}"
+        }
+      ]
+    },
+    "lengthOnEnd": {
+      "when": {
+        "path": "$.data.annotations.{id}.end"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.annotations.{id}.length",
+          "value": "{{ $.data.annotations.{id}.end - $.data.annotations.{id}.start + 1 }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7f6a0f90b2d35edc650f37b9b1b2e9894229bbd11d7a4145eb8cff1b3662d92e"
+  }
+}

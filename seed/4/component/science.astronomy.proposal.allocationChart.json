@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "eb690b20-5e5f-5add-a56e-893d72adf766",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Hours allocated against hours used per allocation, with totals",
+  "purposes": [
+    "allocated and used time",
+    "time allocation by semester",
+    "programs behind on their hours"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Time allocation 2026B",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "allocated": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Allocated hours",
+                "value": 56
+              }
+            }
+          },
+          "used": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Used hours",
+                "value": 23.5
+              }
+            }
+          },
+          "programs": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Programs",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.allocations",
+        "x": "proposalCode",
+        "series": {
+          "allocatedHours": {
+            "field": "allocatedHours",
+            "_label": "Allocated"
+          },
+          "usedHours": {
+            "field": "usedHours",
+            "_label": "Used"
+          }
+        },
+        "_title": "Hours by allocation"
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.allocations",
+        "columns": {
+          "proposalCode": {
+            "_title": "Proposal",
+            "field": "proposalCode",
+            "minWidth": 120
+          },
+          "telescopeName": {
+            "_title": "Telescope",
+            "field": "telescopeName"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade",
+            "options": {
+              "gradeA": {
+                "_label": "A"
+              },
+              "gradeB": {
+                "_label": "B"
+              },
+              "gradeC": {
+                "_label": "C"
+              }
+            }
+          },
+          "allocatedHours": {
+            "_title": "Allocated",
+            "field": "allocatedHours",
+            "align": "end"
+          },
+          "usedHours": {
+            "_title": "Used",
+            "field": "usedHours",
+            "align": "end"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Time allocation 2026B",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "allocations": {
+      "type": "path",
+      "default": "$.data.allocations",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The time allocations"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:485539f3896702c862d9ab029897ced18d222e47b20bea2f4b5c214302c4bc61"
+  }
+}

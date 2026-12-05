@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "c911fe49-e477-58b1-bd68-a3e551ad6734",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An arm of a trial: its label, type, planned size and allocation ratio",
+  "purposes": [
+    "arms of a trial",
+    "placebo and experimental groups",
+    "randomisation ratio",
+    "planned arm size"
+  ],
+  "fields": {
+    "trial": {
+      "type": "reference",
+      "required": true,
+      "label": "Trial",
+      "model": "science.clinical.trial.trial"
+    },
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Label"
+    },
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "science.clinical.arm.armType"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "plannedSize": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Planned size"
+    },
+    "allocationRatio": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Allocation ratio"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dbe347e024114554da42d9cb632c6358052e6e7b12526df07db07a9db26f9353"
+  }
+}

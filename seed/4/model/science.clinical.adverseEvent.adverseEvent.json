@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "af14621e-075b-52de-a6d0-94c3c8e7e5f4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An adverse event of a participant: term, severity, seriousness and dates",
+  "purposes": [
+    "adverse events of a trial",
+    "serious adverse events",
+    "safety events by severity",
+    "events related to the study drug"
+  ],
+  "fields": {
+    "participant": {
+      "type": "reference",
+      "required": true,
+      "label": "Participant",
+      "model": "science.clinical.enrolment.participant"
+    },
+    "studyId": {
+      "type": "string",
+      "label": "Study id"
+    },
+    "trial": {
+      "type": "reference",
+      "label": "Trial",
+      "model": "science.clinical.trial.trial"
+    },
+    "term": {
+      "type": "string",
+      "required": true,
+      "label": "Term"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description",
+      "description": "Health detail of a participant: kept on the authority",
+      "sensitive": true
+    },
+    "severity": {
+      "type": "code",
+      "required": true,
+      "label": "Severity",
+      "reference": "science.clinical.adverseEvent.severity"
+    },
+    "seriousness": {
+      "type": "code",
+      "default": "nonSerious",
+      "label": "Seriousness",
+      "reference": "science.clinical.adverseEvent.seriousness"
+    },
+    "relatedness": {
+      "type": "code",
+      "label": "Relatedness",
+      "reference": "science.clinical.adverseEvent.relatedness"
+    },
+    "onsetOn": {
+      "type": "date",
+      "required": true,
+      "label": "Onset"
+    },
+    "resolvedOn": {
+      "type": "date",
+      "label": "Resolved"
+    },
+    "action": {
+      "type": "string",
+      "label": "Action taken"
+    },
+    "status": {
+      "type": "code",
+      "default": "reported",
+      "label": "Status",
+      "reference": "science.clinical.adverseEvent.eventStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:589ab4c63d9c36964b7464b31bd661cfae0d36810ba88ed0ab85e3b665b19a0f"
+  }
+}

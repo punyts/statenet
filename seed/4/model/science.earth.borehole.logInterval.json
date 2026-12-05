@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "007d2282-cf3f-559c-b681-08dbefa295f0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An interval of a borehole log from one depth to another, with its lithology",
+  "purposes": [
+    "borehole log",
+    "lithology by depth",
+    "strata of a borehole"
+  ],
+  "fields": {
+    "borehole": {
+      "type": "reference",
+      "required": true,
+      "label": "Borehole",
+      "model": "science.earth.borehole.borehole"
+    },
+    "boreholeName": {
+      "type": "string",
+      "label": "Borehole"
+    },
+    "fromDepth": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "From (m)"
+    },
+    "toDepth": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "To (m)"
+    },
+    "thickness": {
+      "type": "number",
+      "label": "Thickness (m)"
+    },
+    "lithology": {
+      "type": "code",
+      "required": true,
+      "label": "Lithology",
+      "reference": "science.earth.borehole.lithology"
+    },
+    "unitName": {
+      "type": "string",
+      "label": "Unit"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ee0d978bafc3327652686eb2cf0cfba95e67095d43663c3fc93f66b2b66364fa"
+  }
+}

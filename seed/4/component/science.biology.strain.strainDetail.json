@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "b2b8bc2f-fc3c-58e9-8823-ceb3598028c1",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One strain: its organism and genotype beside its stock vials",
+  "purposes": [
+    "strain record",
+    "stocks of a strain",
+    "genotype and lineage of a strain"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.strains.mgGfp.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Strain",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.strains.mgGfp",
+            "items": {
+              "designation": {
+                "_term": "Designation",
+                "field": "designation"
+              },
+              "organismName": {
+                "_term": "Organism",
+                "field": "organismName"
+              },
+              "genotype": {
+                "_term": "Genotype",
+                "field": "genotype"
+              },
+              "source": {
+                "_term": "Source",
+                "field": "source",
+                "options": {
+                  "repository": {
+                    "_label": "Culture collection"
+                  },
+                  "collaborator": {
+                    "_label": "Collaborator"
+                  },
+                  "inHouse": {
+                    "_label": "Made in house"
+                  },
+                  "isolate": {
+                    "_label": "Environmental isolate"
+                  }
+                }
+              },
+              "biosafetyLevel": {
+                "_term": "Biosafety level",
+                "field": "biosafetyLevel",
+                "options": {
+                  "bsl1": {
+                    "_label": "BSL-1"
+                  },
+                  "bsl2": {
+                    "_label": "BSL-2"
+                  },
+                  "bsl3": {
+                    "_label": "BSL-3"
+                  },
+                  "bsl4": {
+                    "_label": "BSL-4"
+                  }
+                }
+              },
+              "receivedOn": {
+                "_term": "Received",
+                "field": "receivedOn"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "archived": {
+                    "_label": "Archived"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "vials",
+        "children": {
+          "vials": {
+            "component": "table",
+            "<-items": "$.data.stockVials",
+            "columns": {
+              "code": {
+                "_title": "Vial",
+                "field": "code",
+                "minWidth": 120
+              },
+              "position": {
+                "_title": "Position",
+                "field": "position"
+              },
+              "frozenOn": {
+                "_title": "Frozen",
+                "field": "frozenOn"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "options": {
+                  "stocked": {
+                    "_label": "Stocked"
+                  },
+                  "thawed": {
+                    "_label": "Thawed"
+                  },
+                  "discarded": {
+                    "_label": "Discarded"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "_tab": "Stock vials"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: plasmids, experiments"
+    }
+  },
+  "params": {
+    "strain": {
+      "type": "path",
+      "default": "$.data.strains.mgGfp",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The strain shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a9a7add1c2127b16b752cb4c76ffbee66caeaeff770368555ef6880b53652c0d"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "1c07b4a5-a0f0-586a-bcd3-06c52fe833a3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A frozen stock vial of a strain at a box position, with its volume and status",
+  "purposes": [
+    "glycerol stocks in the freezer",
+    "freezer box of strain stocks",
+    "find a vial of a strain"
+  ],
+  "fields": {
+    "strain": {
+      "type": "reference",
+      "required": true,
+      "label": "Strain",
+      "model": "science.biology.strain.strain"
+    },
+    "strainName": {
+      "type": "string",
+      "label": "Strain"
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Vial code"
+    },
+    "box": {
+      "type": "string",
+      "required": true,
+      "label": "Box"
+    },
+    "position": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[a-h][0-9]{2}$"
+      },
+      "label": "Position"
+    },
+    "storage": {
+      "type": "code",
+      "default": "minus80",
+      "label": "Storage",
+      "reference": "science.sample.storageCondition"
+    },
+    "volume": {
+      "type": "quantity",
+      "label": "Volume",
+      "units": "universal.quantity.volumeUnit"
+    },
+    "medium": {
+      "type": "string",
+      "label": "Medium"
+    },
+    "frozenOn": {
+      "type": "date",
+      "label": "Frozen on"
+    },
+    "frozenBy": {
+      "type": "string",
+      "label": "Frozen by"
+    },
+    "thawedOn": {
+      "type": "date",
+      "label": "Thawed on"
+    },
+    "status": {
+      "type": "code",
+      "default": "stocked",
+      "label": "Status",
+      "reference": "science.biology.strain.vialStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bae6003cdb21895ff7cd29c995ec789a1ea7155bd1cae029c3a29d87e53c35b6"
+  }
+}

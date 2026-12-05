@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "a1e8282c-db0e-57fb-9265-51fef4701612",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A survey campaign: its site, method, season, lead and the investigation it serves",
+  "purposes": [
+    "survey campaigns of a site",
+    "monitoring programme",
+    "field season plan",
+    "surveys by method"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Investigation",
+      "model": "science.investigation.investigation"
+    },
+    "site": {
+      "type": "reference",
+      "label": "Site",
+      "model": "common.place.place"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "method": {
+      "type": "code",
+      "required": true,
+      "label": "Method",
+      "reference": "science.ecology.survey.surveyMethod"
+    },
+    "protocol": {
+      "type": "reference",
+      "label": "Protocol",
+      "model": "science.protocol.protocol"
+    },
+    "lead": {
+      "type": "string",
+      "label": "Lead"
+    },
+    "startOn": {
+      "type": "date",
+      "label": "Starts"
+    },
+    "endOn": {
+      "type": "date",
+      "label": "Ends"
+    },
+    "plannedVisits": {
+      "type": "integer",
+      "default": 0,
+      "label": "Planned visits"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science.ecology.survey.campaignStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dbd3b88e5ee8a55a3f5627d817a6d7240cfac3442c847d4ae23e6c2f9ce2bf8d"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "4c00de1f-fe42-5f46-b39e-d261687abba2",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "stations": {
+      "model": "science.earth.station.station"
+    },
+    "stationReadings": {
+      "model": "science.earth.station.reading"
+    }
+  },
+  "params": {},
+  "rules": {
+    "stationFlow": {
+      "when": {
+        "path": "$.data.stations.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>active', 'active>suspended', 'suspended>active', 'active>decommissioned', 'suspended>decommissioned']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stations.status: not a transition of its machine"
+        }
+      ]
+    },
+    "readingFlow": {
+      "when": {
+        "path": "$.data.stationReadings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['preliminary>final', 'final>amended', 'preliminary>cancelled', 'final>cancelled', 'amended>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stationReadings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.stations.{id}.code",
+        "if": "$trigger && count($.data.stations, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stations: a station of that code exists"
+        }
+      ]
+    },
+    "installedOn": {
+      "when": {
+        "path": "$.data.stations.{id}.status",
+        "is": "active",
+        "if": "!$.data.stations.{id}.installedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stations.{id}.installedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a4c618a9f20375a2ccb73167f52cb8d9603b75db063af12b9ab4e9fcfc1b40d8"
+  }
+}

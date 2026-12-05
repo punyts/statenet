@@ -1,0 +1,111 @@
+{
+  "@part": {
+    "id": "42c51921-9210-5fe9-9437-e49b4ded52f2",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Calibration constants by detector with the runs they cover",
+  "purposes": [
+    "calibration constants",
+    "run ranges of a calibration",
+    "conditions tags"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Calibrations",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "calibrationTableSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add constant"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.calibrations",
+        "columns": {
+          "constant": {
+            "_title": "Constant",
+            "field": "constant",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "sortable": true,
+            "align": "end"
+          },
+          "firstRun": {
+            "_title": "First run",
+            "field": "firstRun",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "lastRun": {
+            "_title": "Last run",
+            "field": "lastRun",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "tag": {
+            "_title": "Tag",
+            "field": "tag",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "madeOn": {
+            "_title": "Made on",
+            "field": "madeOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#calibrationTableSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "detector"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Calibrations",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.calibrations",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:843ec88c40c89ed6bd15047649e1d41a6609bf4904ef96adacb0f86da6099224"
+  }
+}

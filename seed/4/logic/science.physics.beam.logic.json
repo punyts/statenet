@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "dd43d631-cac8-50ec-9d8a-3d787cb2a968",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "beamConditions": {
+      "model": "science.physics.beam.beamCondition"
+    }
+  },
+  "params": {},
+  "rules": {
+    "oneConditionPerRun": {
+      "when": {
+        "path": "$.data.beamConditions.{id}.run",
+        "if": "$trigger && count($.data.beamConditions, 'run', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "beamConditions: the run has a beam condition already"
+        }
+      ]
+    },
+    "recordedNotAboveDelivered": {
+      "when": {
+        "path": "$.data.beamConditions.{id}.recordedLuminosity",
+        "if": "$trigger !== undefined && $.data.beamConditions.{id}.integratedLuminosity !== undefined && $trigger > $.data.beamConditions.{id}.integratedLuminosity"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "beamConditions: more luminosity recorded than delivered"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fe5d7f3fb0f0dcc260387bab4d025851a343fece3d84c1661175a1418b3abb61"
+  }
+}

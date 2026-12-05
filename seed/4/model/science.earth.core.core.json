@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "344bc3a0-352e-5ca5-9a94-a8b0c109658e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A core drilled from a borehole: its depth range, diameter, recovery and repository",
+  "purposes": [
+    "drill cores",
+    "core recovery",
+    "cores of a borehole",
+    "core repository"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Core"
+    },
+    "borehole": {
+      "type": "reference",
+      "required": true,
+      "label": "Borehole",
+      "model": "science.earth.borehole.borehole"
+    },
+    "boreholeName": {
+      "type": "string",
+      "label": "Borehole"
+    },
+    "topDepth": {
+      "type": "number",
+      "required": true,
+      "label": "Top (m)"
+    },
+    "bottomDepth": {
+      "type": "number",
+      "required": true,
+      "label": "Bottom (m)"
+    },
+    "diameterMm": {
+      "type": "number",
+      "label": "Diameter (mm)"
+    },
+    "recovery": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Recovery %"
+    },
+    "drilledOn": {
+      "type": "date",
+      "label": "Drilled"
+    },
+    "repository": {
+      "type": "string",
+      "label": "Repository"
+    },
+    "status": {
+      "type": "code",
+      "default": "drilled",
+      "label": "Status",
+      "reference": "science.earth.core.coreStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d39ff2439a527be1a18b3bda3a0add638316864c450a227c62b3d01028a5a9ec"
+  }
+}

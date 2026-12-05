@@ -1,0 +1,137 @@
+{
+  "@part": {
+    "id": "2dedb917-6918-5292-b50a-174d26da02db",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "participants": {
+      "model": "science.clinical.enrolment.participant"
+    },
+    "enrolments": {
+      "model": "science.clinical.enrolment.enrolment"
+    },
+    "studyVisits": {
+      "model": "science.clinical.enrolment.studyVisit"
+    }
+  },
+  "params": {},
+  "rules": {
+    "enrolmentFlow": {
+      "when": {
+        "path": "$.data.enrolments.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['screening>enrolled', 'enrolled>onTreatment', 'onTreatment>followUp', 'followUp>completed', 'screening>screenFailed', 'enrolled>withdrawn', 'onTreatment>withdrawn', 'followUp>withdrawn']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "enrolments.status: not a transition of its machine"
+        }
+      ]
+    },
+    "visitFlow": {
+      "when": {
+        "path": "$.data.studyVisits.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>completed', 'scheduled>outOfWindow', 'scheduled>missed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "studyVisits.status: not a transition of its machine"
+        }
+      ]
+    },
+    "studyIdUnique": {
+      "when": {
+        "path": "$.data.participants.{id}.studyId",
+        "if": "$trigger && count($.data.participants, 'studyId', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "participants: the study id is taken"
+        }
+      ]
+    },
+    "enrolledOn": {
+      "when": {
+        "path": "$.data.enrolments.{id}.status",
+        "is": "enrolled",
+        "if": "!$.data.enrolments.{id}.enrolledOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.enrolments.{id}.enrolledOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "withdrawnOn": {
+      "when": {
+        "path": "$.data.enrolments.{id}.status",
+        "is": "withdrawn",
+        "if": "!$.data.enrolments.{id}.withdrawnOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.enrolments.{id}.withdrawnOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "enrolmentsThruAfterFrom": {
+      "when": {
+        "path": "$.data.enrolments.{id}.enrolledOn",
+        "if": "$trigger && $.data.enrolments.{id}.consentDate && $trigger < $.data.enrolments.{id}.consentDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "enrolments: enrolledOn before consentDate"
+        }
+      ]
+    },
+    "enrolmentsFromBeforeThru": {
+      "when": {
+        "path": "$.data.enrolments.{id}.consentDate",
+        "if": "$trigger && $.data.enrolments.{id}.enrolledOn && $trigger > $.data.enrolments.{id}.enrolledOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "enrolments: consentDate after enrolledOn"
+        }
+      ]
+    },
+    "studyVisitsThruAfterFrom": {
+      "when": {
+        "path": "$.data.studyVisits.{id}.windowEnd",
+        "if": "$trigger && $.data.studyVisits.{id}.windowStart && $trigger < $.data.studyVisits.{id}.windowStart"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "studyVisits: windowEnd before windowStart"
+        }
+      ]
+    },
+    "studyVisitsFromBeforeThru": {
+      "when": {
+        "path": "$.data.studyVisits.{id}.windowStart",
+        "if": "$trigger && $.data.studyVisits.{id}.windowEnd && $trigger > $.data.studyVisits.{id}.windowEnd"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "studyVisits: windowStart after windowEnd"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8dfecc28cf62e4b5697de5d14167668ddcdc80d239c7db73cc8c5cbd79153282"
+  }
+}

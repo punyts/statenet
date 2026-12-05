@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "19dea1a2-6ae7-5359-9a84-abbbca437343",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "spectra": {
+      "model": "science.chemistry.spectrum.spectrum"
+    }
+  },
+  "params": {},
+  "rules": {
+    "spectrumFlow": {
+      "when": {
+        "path": "$.data.spectra.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['acquired>processed', 'processed>assigned', 'assigned>archived', 'acquired>archived', 'processed>archived']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "spectra.status: not a transition of its machine"
+        }
+      ]
+    },
+    "nmrNeedsSolvent": {
+      "when": {
+        "path": "$.data.spectra.{id}.status",
+        "is": "assigned",
+        "if": "($.data.spectra.{id}.technique === 'nmrProton' || $.data.spectra.{id}.technique === 'nmrCarbon') && !$.data.spectra.{id}.solvent"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "spectra: an NMR spectrum names its solvent before it is assigned"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8911af0723f040db1892e00cdca5cdb0eb10f373d682f1680954576cd1d5bd72"
+  }
+}

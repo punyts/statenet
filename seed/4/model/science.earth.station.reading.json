@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "47f8b919-cf9d-556a-a7f4-bcf3b90b199b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A reading of an observable property at a station: the value, its unit and quality",
+  "purposes": [
+    "station readings over time",
+    "water level and temperature readings",
+    "sensor data of a station"
+  ],
+  "fields": {
+    "station": {
+      "type": "reference",
+      "required": true,
+      "label": "Station",
+      "model": "science.earth.station.station"
+    },
+    "stationName": {
+      "type": "string",
+      "required": true,
+      "label": "Station"
+    },
+    "property": {
+      "type": "code",
+      "required": true,
+      "label": "Property",
+      "reference": "science.observation.observableProperty"
+    },
+    "observedAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Observed at"
+    },
+    "value": {
+      "type": "number",
+      "required": true,
+      "label": "Value"
+    },
+    "unit": {
+      "type": "code",
+      "required": true,
+      "label": "Unit",
+      "reference": "science.observation.measurementUnit"
+    },
+    "quality": {
+      "type": "code",
+      "default": "unchecked",
+      "label": "Quality",
+      "reference": "science.observation.resultQuality"
+    },
+    "status": {
+      "type": "code",
+      "default": "preliminary",
+      "label": "Status",
+      "reference": "science.observation.observationStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:556273c59a494b7c13023577e444ee9810d99f3a4f0d725eec019dd63bb9b3eb"
+  }
+}

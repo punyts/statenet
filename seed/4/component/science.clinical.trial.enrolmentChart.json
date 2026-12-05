@@ -1,0 +1,113 @@
+{
+  "@part": {
+    "id": "27a1874e-94c6-52e6-ad41-2562545e2983",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Enrolment of each site against its target as bars, with the totals",
+  "purposes": [
+    "enrolment against target",
+    "recruitment progress by site",
+    "how many participants enrolled"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Enrolment",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "enrolled": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Enrolled",
+                "value": 157
+              }
+            }
+          },
+          "target": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Target",
+                "value": 240
+              }
+            }
+          },
+          "progress": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Of target",
+                "value": 65,
+                "format": "percent"
+              }
+            }
+          },
+          "sites": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Sites open",
+                "value": 3
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.trialSites",
+        "x": "name",
+        "series": {
+          "enrolled": {
+            "field": "enrolled",
+            "_label": "Enrolled"
+          },
+          "targetEnrolment": {
+            "field": "targetEnrolment",
+            "_label": "Target"
+          }
+        },
+        "_title": "Participants by site"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Enrolment",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sites": {
+      "type": "path",
+      "default": "$.data.trialSites",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The sites with enrolled and target"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:601f11de5ad318fab7ad96a0c8f02e6fcfdcc8bcfd51b38810030c2fda2ec9fb"
+  }
+}

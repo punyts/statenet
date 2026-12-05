@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "d22c8275-ef9f-5bc7-b56d-cf6fd8e5e2a0",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "plots": {
+      "model": "science.ecology.plot.plot"
+    },
+    "plotVisits": {
+      "model": "science.ecology.plot.plotVisit"
+    }
+  },
+  "params": {},
+  "rules": {
+    "plotFlow": {
+      "when": {
+        "path": "$.data.plots.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['active>resting', 'resting>active', 'active>lost', 'resting>lost']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plots.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.plots.{id}.code",
+        "if": "$trigger && count($.data.plots, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plots: a plot of that code exists"
+        }
+      ]
+    },
+    "coverWithinPlot": {
+      "when": {
+        "path": "$.data.plotVisits.{id}.bareGround",
+        "if": "$trigger !== undefined && $.data.plotVisits.{id}.vegetationCover !== undefined && $trigger + $.data.plotVisits.{id}.vegetationCover > 100"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plotVisits: vegetation and bare ground cover no more than the plot"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bff78812205a1cd647b5d70274acbb6ffc1bdf72bbef2ab30ddd04b6c43a83b4"
+  }
+}

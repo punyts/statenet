@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "c9c03302-6bd1-5c94-9d01-fcd4b108c263",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A monitoring station: a place with its code, kind, elevation, operator, instrument and status",
+  "purposes": [
+    "monitoring stations on a map",
+    "gauging and weather stations",
+    "which stations are active",
+    "station network"
+  ],
+  "extends": "common.place.place",
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Station code"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "science.earth.station.stationKind"
+    },
+    "elevation": {
+      "type": "number",
+      "label": "Elevation (m)"
+    },
+    "operator": {
+      "type": "reference",
+      "label": "Operator",
+      "model": "common.party.party"
+    },
+    "operatorName": {
+      "type": "string",
+      "label": "Operator"
+    },
+    "instrument": {
+      "type": "reference",
+      "label": "Instrument",
+      "model": "science.instrument.instrument"
+    },
+    "installedOn": {
+      "type": "date",
+      "label": "Installed"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "science.earth.station.stationStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d5f42777dba2b44202468201844147572762a418108577ae24399682719c9107"
+  }
+}

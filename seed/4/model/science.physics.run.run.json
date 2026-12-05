@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "09d15daa-3a14-5a66-b878-275039032981",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A data-taking run: its start and end, trigger configuration, events recorded and status",
+  "purposes": [
+    "run registry",
+    "data-taking runs of a detector",
+    "events recorded per run",
+    "which runs are going"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[0-9]+$"
+      },
+      "label": "Run number"
+    },
+    "period": {
+      "type": "reference",
+      "label": "Period",
+      "model": "science.physics.run.runPeriod"
+    },
+    "runType": {
+      "type": "code",
+      "default": "physics",
+      "label": "Type",
+      "reference": "science.physics.run.runType"
+    },
+    "start": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Start"
+    },
+    "end": {
+      "type": "dateTime",
+      "label": "End"
+    },
+    "triggerConfig": {
+      "type": "string",
+      "label": "Trigger configuration"
+    },
+    "triggerRateHz": {
+      "type": "number",
+      "label": "Trigger rate (Hz)"
+    },
+    "eventsRecorded": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Events recorded"
+    },
+    "status": {
+      "type": "code",
+      "default": "configuring",
+      "label": "Status",
+      "reference": "science.physics.run.runStatus"
+    },
+    "shifter": {
+      "type": "string",
+      "label": "Shift leader"
+    },
+    "investigation": {
+      "type": "reference",
+      "label": "Experiment",
+      "model": "science.investigation.investigation"
+    },
+    "comment": {
+      "type": "string",
+      "label": "Comment"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0660f9f1edf9992a4a21bfe6fd42779773b0579b9bcd82123a675c81520390e0"
+  }
+}

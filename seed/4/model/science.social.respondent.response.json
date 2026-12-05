@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "57900a68-c10f-5869-aa0e-67b3ba5133d4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A respondent’s answer to a question: the option, number or words given",
+  "purposes": [
+    "survey answers",
+    "responses to a question",
+    "open answers to code"
+  ],
+  "fields": {
+    "respondent": {
+      "type": "reference",
+      "required": true,
+      "label": "Respondent",
+      "model": "science.social.respondent.respondent"
+    },
+    "respondentCode": {
+      "type": "string",
+      "label": "Respondent id"
+    },
+    "question": {
+      "type": "reference",
+      "required": true,
+      "label": "Question",
+      "model": "science.social.questionnaire.question"
+    },
+    "variable": {
+      "type": "string",
+      "label": "Variable"
+    },
+    "option": {
+      "type": "reference",
+      "label": "Option",
+      "model": "science.social.questionnaire.responseOption"
+    },
+    "value": {
+      "type": "number",
+      "label": "Value"
+    },
+    "text": {
+      "type": "string",
+      "label": "Answer in words",
+      "description": "Free text that may name people: kept on the authority",
+      "sensitive": true
+    },
+    "answeredAt": {
+      "type": "dateTime",
+      "label": "Answered"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e46baf28d9bd21301a400e3560dfd00c75fe230a54a747d285b1e6f8609a48e7"
+  }
+}

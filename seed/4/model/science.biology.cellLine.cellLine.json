@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "4428f0bb-7c98-5a94-b725-00bdef5f0721",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A cell line: its species, tissue, culture, authentication and status",
+  "purposes": [
+    "cell lines of a lab",
+    "authenticated cell lines",
+    "which lines are in culture",
+    "mycoplasma test dates"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "cellosaurusId": {
+      "type": "string",
+      "validators": {
+        "pattern": "^CVCL_[0-9A-Z]{4}$"
+      },
+      "label": "Cellosaurus ID"
+    },
+    "species": {
+      "type": "reference",
+      "label": "Species",
+      "model": "science.taxon.taxonName"
+    },
+    "speciesName": {
+      "type": "string",
+      "label": "Species"
+    },
+    "tissue": {
+      "type": "string",
+      "label": "Tissue"
+    },
+    "disease": {
+      "type": "string",
+      "label": "Disease"
+    },
+    "cultureType": {
+      "type": "code",
+      "label": "Culture",
+      "reference": "science.biology.cellLine.cultureType"
+    },
+    "medium": {
+      "type": "string",
+      "label": "Medium"
+    },
+    "authentication": {
+      "type": "code",
+      "default": "pending",
+      "label": "Authentication",
+      "reference": "science.biology.cellLine.authentication"
+    },
+    "authenticatedOn": {
+      "type": "date",
+      "label": "Authenticated on"
+    },
+    "mycoplasmaTestedOn": {
+      "type": "date",
+      "label": "Mycoplasma tested"
+    },
+    "status": {
+      "type": "code",
+      "default": "growing",
+      "label": "Status",
+      "reference": "science.biology.cellLine.lineStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7bbab3de8f99f79ff14fb02d49a0dbe68563c6e794c7663b4b2ee84f16f7d68e"
+  }
+}

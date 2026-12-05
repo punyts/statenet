@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "15386acb-4291-5fcf-921a-d938a49d168f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "What an arm receives: the intervention, its dose and its schedule",
+  "purposes": [
+    "interventions of a trial",
+    "dose and schedule by arm",
+    "study drug regimen"
+  ],
+  "fields": {
+    "arm": {
+      "type": "reference",
+      "required": true,
+      "label": "Arm",
+      "model": "science.clinical.arm.arm"
+    },
+    "armLabel": {
+      "type": "string",
+      "label": "Arm"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Intervention"
+    },
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "science.clinical.arm.interventionType"
+    },
+    "dose": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Dose"
+    },
+    "doseUnit": {
+      "type": "code",
+      "label": "Unit",
+      "reference": "science.clinical.arm.doseUnit"
+    },
+    "doseLabel": {
+      "type": "string",
+      "label": "Dose",
+      "description": "The dose and its unit, kept by the logic"
+    },
+    "route": {
+      "type": "string",
+      "label": "Route"
+    },
+    "schedule": {
+      "type": "string",
+      "label": "Schedule"
+    },
+    "durationWeeks": {
+      "type": "integer",
+      "label": "Weeks"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:59b2a8e19a00e5b87e3890600aec3077df2430f33db396c5c26a7249267afe41"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "192140ab-f019-5697-9524-4aca5412cbd7",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "speciesCounts": {
+      "model": "science.ecology.abundance.speciesCount"
+    },
+    "abundanceIndices": {
+      "model": "science.ecology.abundance.abundanceIndex"
+    }
+  },
+  "params": {},
+  "rules": {
+    "countFlow": {
+      "when": {
+        "path": "$.data.speciesCounts.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['provisional>verified', 'provisional>rejected', 'rejected>provisional']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "speciesCounts.status: not a transition of its machine"
+        }
+      ]
+    },
+    "countNotAhead": {
+      "when": {
+        "path": "$.data.speciesCounts.{id}.date",
+        "if": "$trigger && $trigger > today()"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "speciesCounts: a count is not made in the future"
+        }
+      ]
+    },
+    "indexOnTotalCount": {
+      "when": {
+        "path": "$.data.abundanceIndices.{id}.totalCount",
+        "if": "$.data.abundanceIndices.{id}.visits > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.abundanceIndices.{id}.index",
+          "value": "{{ round($.data.abundanceIndices.{id}.totalCount / $.data.abundanceIndices.{id}.visits, 2) }}"
+        }
+      ]
+    },
+    "indexOnVisits": {
+      "when": {
+        "path": "$.data.abundanceIndices.{id}.visits",
+        "if": "$.data.abundanceIndices.{id}.visits > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.abundanceIndices.{id}.index",
+          "value": "{{ round($.data.abundanceIndices.{id}.totalCount / $.data.abundanceIndices.{id}.visits, 2) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d4c1de8b4040a6ffeeabedc6e0d4e43cae7c76fd80058f5707de8e69fd07b679"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "cce289f1-e7e0-5d11-80c3-c796fffe3f44",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Study visits on a month calendar by planned day",
+  "purposes": [
+    "visit calendar",
+    "visits due this month",
+    "clinic schedule of a trial"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Visits",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "due": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Due this month",
+                "value": 2
+              }
+            }
+          },
+          "late": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Out of window",
+                "value": 1
+              }
+            }
+          },
+          "missed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Missed",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "plannedOn",
+        "titleField": "studyId",
+        "<-records": "$.data.studyVisits"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Visits",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "visits": {
+      "type": "path",
+      "default": "$.data.studyVisits",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The study visits"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a5d2b1320e42be0f804ef3e05abca8265684fce2418a7dac667926046629c275"
+  }
+}

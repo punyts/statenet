@@ -1,0 +1,110 @@
+{
+  "@part": {
+    "id": "9954a277-166d-543b-8387-be792c7cb6f5",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "adverseEvents": {
+      "model": "science.clinical.adverseEvent.adverseEvent"
+    },
+    "aeReports": {
+      "model": "science.clinical.adverseEvent.eventReport"
+    }
+  },
+  "params": {},
+  "rules": {
+    "eventFlow": {
+      "when": {
+        "path": "$.data.adverseEvents.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['reported>underReview', 'underReview>followUp', 'followUp>resolved', 'resolved>closed', 'underReview>resolved', 'followUp>underReview']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "adverseEvents.status: not a transition of its machine"
+        }
+      ]
+    },
+    "resolvedOn": {
+      "when": {
+        "path": "$.data.adverseEvents.{id}.status",
+        "is": "resolved",
+        "if": "!$.data.adverseEvents.{id}.resolvedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.adverseEvents.{id}.resolvedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "adverseEventsThruAfterFrom": {
+      "when": {
+        "path": "$.data.adverseEvents.{id}.resolvedOn",
+        "if": "$trigger && $.data.adverseEvents.{id}.onsetOn && $trigger < $.data.adverseEvents.{id}.onsetOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "adverseEvents: resolvedOn before onsetOn"
+        }
+      ]
+    },
+    "adverseEventsFromBeforeThru": {
+      "when": {
+        "path": "$.data.adverseEvents.{id}.onsetOn",
+        "if": "$trigger && $.data.adverseEvents.{id}.resolvedOn && $trigger > $.data.adverseEvents.{id}.resolvedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "adverseEvents: onsetOn after resolvedOn"
+        }
+      ]
+    },
+    "daysAllowedOnSeriousness": {
+      "when": {
+        "path": "$.data.aeReports.{id}.seriousness"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.aeReports.{id}.daysAllowed",
+          "value": "{{ $.data.aeReports.{id}.seriousness === 'lifeThreatening' ? 7 : ($.data.aeReports.{id}.seriousness === 'serious' ? 15 : 90) }}"
+        }
+      ]
+    },
+    "daysLateOnSubmittedOn": {
+      "when": {
+        "path": "$.data.aeReports.{id}.submittedOn",
+        "if": "$.data.aeReports.{id}.submittedOn && $.data.aeReports.{id}.dueOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.aeReports.{id}.daysLate",
+          "value": "{{ (floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) + 9) % 12) + 2) / 5) + number(slice($.data.aeReports.{id}.submittedOn, 8, 10)) - 1) - 719468) - (floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice($.data.aeReports.{id}.dueOn, 5, 7)) + 9) % 12) + 2) / 5) + number(slice($.data.aeReports.{id}.dueOn, 8, 10)) - 1) - 719468) }}"
+        }
+      ]
+    },
+    "daysLateOnDueOn": {
+      "when": {
+        "path": "$.data.aeReports.{id}.dueOn",
+        "if": "$.data.aeReports.{id}.submittedOn && $.data.aeReports.{id}.dueOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.aeReports.{id}.daysLate",
+          "value": "{{ (floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.submittedOn, 0, 4)) - (number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice($.data.aeReports.{id}.submittedOn, 5, 7)) + 9) % 12) + 2) / 5) + number(slice($.data.aeReports.{id}.submittedOn, 8, 10)) - 1) - 719468) - (floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 146097 + ((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) * 365 + floor(((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 4) - floor(((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) - floor((number(slice($.data.aeReports.{id}.dueOn, 0, 4)) - (number(slice($.data.aeReports.{id}.dueOn, 5, 7)) <= 2 ? 1 : 0)) / 400) * 400) / 100) + (floor((153 * ((number(slice($.data.aeReports.{id}.dueOn, 5, 7)) + 9) % 12) + 2) / 5) + number(slice($.data.aeReports.{id}.dueOn, 8, 10)) - 1) - 719468) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec315588ef2c0bc10eab1d9d28abff7afca77793e6de0fd4f1a2d45ad4eb4770"
+  }
+}

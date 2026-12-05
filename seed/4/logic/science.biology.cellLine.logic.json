@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "4ed8f819-bb73-5b03-ab81-729bda527011",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "cellLines": {
+      "model": "science.biology.cellLine.cellLine"
+    },
+    "passages": {
+      "model": "science.biology.cellLine.passage"
+    }
+  },
+  "params": {},
+  "rules": {
+    "lineFlow": {
+      "when": {
+        "path": "$.data.cellLines.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['quarantined>growing', 'growing>frozen', 'frozen>growing', 'growing>discarded', 'growing>quarantined', 'frozen>discarded', 'quarantined>discarded']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "cellLines.status: not a transition of its machine"
+        }
+      ]
+    },
+    "authenticatedOn": {
+      "when": {
+        "path": "$.data.cellLines.{id}.authentication",
+        "is": "verified",
+        "if": "!$.data.cellLines.{id}.authenticatedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cellLines.{id}.authenticatedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "lowViability": {
+      "when": {
+        "path": "$.data.passages.{id}.viability"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.passages.{id}.lowViability",
+          "value": "{{ $trigger !== undefined && $trigger < 80 }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d2b803c7b4e76aa29fecca84c47491725c508fcd62af121b3c0816abd4007c93"
+  }
+}

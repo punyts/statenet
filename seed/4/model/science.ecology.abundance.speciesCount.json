@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "a180a44c-60d4-5a80-a584-6ae6540d8b4a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How many of a taxon were counted on a visit, on a plot or transect",
+  "purposes": [
+    "species counts per visit",
+    "how many were seen",
+    "counts by taxon",
+    "survey tallies"
+  ],
+  "fields": {
+    "visit": {
+      "type": "reference",
+      "required": true,
+      "label": "Visit",
+      "model": "science.ecology.survey.visit"
+    },
+    "plot": {
+      "type": "reference",
+      "label": "Plot",
+      "model": "science.ecology.plot.plot"
+    },
+    "transect": {
+      "type": "reference",
+      "label": "Transect",
+      "model": "science.ecology.transect.transect"
+    },
+    "taxon": {
+      "type": "code",
+      "required": true,
+      "label": "Taxon",
+      "reference": "science.taxon.taxon"
+    },
+    "scientificName": {
+      "type": "string",
+      "required": true,
+      "label": "Scientific name"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "locality": {
+      "type": "string",
+      "label": "Locality"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "count": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Count"
+    },
+    "lifeStage": {
+      "type": "code",
+      "label": "Life stage",
+      "reference": "science.occurrence.lifeStage"
+    },
+    "method": {
+      "type": "code",
+      "default": "direct",
+      "label": "Method",
+      "reference": "science.ecology.abundance.countMethod"
+    },
+    "recorder": {
+      "type": "string",
+      "label": "Recorder"
+    },
+    "status": {
+      "type": "code",
+      "default": "provisional",
+      "label": "Status",
+      "reference": "science.ecology.abundance.countStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a33e119fc66bf11f6437de01a067b0b846a42c9877872360dda01ad9cc241842"
+  }
+}

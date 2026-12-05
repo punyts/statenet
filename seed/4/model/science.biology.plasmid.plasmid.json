@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "a879b0e7-dee1-54b7-a89e-d9708b7bb25c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A plasmid: its backbone, insert, resistance marker, size and host strain",
+  "purposes": [
+    "plasmid collection",
+    "plasmids with kanamycin resistance",
+    "which backbone a plasmid uses",
+    "verified constructs"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "backbone": {
+      "type": "string",
+      "label": "Backbone"
+    },
+    "insert": {
+      "type": "string",
+      "label": "Insert"
+    },
+    "resistance": {
+      "type": "code",
+      "required": true,
+      "label": "Resistance",
+      "reference": "science.biology.plasmid.resistanceMarker"
+    },
+    "sizeBp": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Size (bp)"
+    },
+    "origin": {
+      "type": "string",
+      "label": "Origin"
+    },
+    "host": {
+      "type": "reference",
+      "label": "Host strain",
+      "model": "science.biology.strain.strain"
+    },
+    "hostName": {
+      "type": "string",
+      "label": "Host"
+    },
+    "sequence": {
+      "type": "reference",
+      "label": "Sequence",
+      "model": "science.biology.sequence.sequenceRecord"
+    },
+    "madeBy": {
+      "type": "string",
+      "label": "Made by"
+    },
+    "verifiedOn": {
+      "type": "date",
+      "label": "Verified on"
+    },
+    "status": {
+      "type": "code",
+      "default": "designed",
+      "label": "Status",
+      "reference": "science.biology.plasmid.plasmidStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:939a610cc17c6733947c1cdc6191dd01fe834da3f15b78662f2ff76313f107cf"
+  }
+}

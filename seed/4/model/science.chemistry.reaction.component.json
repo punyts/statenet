@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "9c7c8174-3173-5c89-aad0-a50a0f07443b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A reactant, reagent, catalyst, solvent or product of a reaction",
+  "purposes": [
+    "reactants of a reaction",
+    "stoichiometry table",
+    "amounts and equivalents"
+  ],
+  "fields": {
+    "reaction": {
+      "type": "reference",
+      "required": true,
+      "label": "Reaction",
+      "model": "science.chemistry.reaction.reaction"
+    },
+    "compound": {
+      "type": "reference",
+      "label": "Compound",
+      "model": "science.chemistry.compound.compound"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "role": {
+      "type": "code",
+      "required": true,
+      "label": "Role",
+      "reference": "science.chemistry.reaction.componentRole"
+    },
+    "mass": {
+      "type": "quantity",
+      "label": "Mass",
+      "units": "universal.quantity.massUnit"
+    },
+    "volume": {
+      "type": "quantity",
+      "label": "Volume",
+      "units": "universal.quantity.volumeUnit"
+    },
+    "millimoles": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount (mmol)"
+    },
+    "equivalents": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Equivalents"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce6dfba4a7a40a2fcb3aa7b5f91c7c4f2bac35fac90df372bec4360de16ee319"
+  }
+}

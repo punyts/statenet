@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "fdfeeb68-26ed-578c-bddf-b04d60348033",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An annotation of a sequence: its type, start, end and strand",
+  "purposes": [
+    "annotations of a sequence",
+    "genes and coding sequences",
+    "feature positions"
+  ],
+  "fields": {
+    "sequence": {
+      "type": "reference",
+      "required": true,
+      "label": "Sequence",
+      "model": "science.biology.sequence.sequenceRecord"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "science.biology.sequence.annotationType"
+    },
+    "start": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Start"
+    },
+    "end": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "End"
+    },
+    "strand": {
+      "type": "code",
+      "default": "forward",
+      "label": "Strand",
+      "reference": "science.biology.plasmid.strand"
+    },
+    "length": {
+      "type": "integer",
+      "label": "Length"
+    },
+    "product": {
+      "type": "string",
+      "label": "Product"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e8751fd621eca25c5244ccd4251e8dc7ef12804d6530be371b86159c681858c"
+  }
+}

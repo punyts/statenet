@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "2ff99143-7595-5fc0-b7c9-e24f915698c5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A feature of a plasmid: its kind, start, end and strand",
+  "purposes": [
+    "plasmid map features",
+    "where the promoter is",
+    "feature table of a construct"
+  ],
+  "fields": {
+    "plasmid": {
+      "type": "reference",
+      "required": true,
+      "label": "Plasmid",
+      "model": "science.biology.plasmid.plasmid"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "science.biology.plasmid.featureType"
+    },
+    "start": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Start"
+    },
+    "end": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "End"
+    },
+    "strand": {
+      "type": "code",
+      "default": "forward",
+      "label": "Strand",
+      "reference": "science.biology.plasmid.strand"
+    },
+    "length": {
+      "type": "integer",
+      "label": "Length (bp)"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:86e2df9583a4971e1b13916938f63a9183b7429068e1a3babbd97673229f8b6c"
+  }
+}

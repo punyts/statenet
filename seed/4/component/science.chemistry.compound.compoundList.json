@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "8853ca91-6045-51fe-bb30-5c9d10d28060",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every compound with its formula, molar mass, CAS number and hazard",
+  "purposes": [
+    "compound list",
+    "search compounds by name or CAS",
+    "registered chemicals"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Compounds",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "compoundListSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Register compound"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.compounds",
+        "columns": {
+          "name": {
+            "_title": "Name",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "formula": {
+            "_title": "Formula",
+            "field": "formula",
+            "sortable": true
+          },
+          "molarMass": {
+            "_title": "Molar mass",
+            "field": "molarMass",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "casNumber": {
+            "_title": "CAS number",
+            "field": "casNumber",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "mainHazard": {
+            "_title": "Main hazard",
+            "field": "mainHazard",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "flammable": {
+                "_label": "Flammable"
+              },
+              "oxidizer": {
+                "_label": "Oxidizer"
+              },
+              "explosive": {
+                "_label": "Explosive"
+              },
+              "compressedGas": {
+                "_label": "Gas under pressure"
+              },
+              "corrosive": {
+                "_label": "Corrosive"
+              },
+              "toxic": {
+                "_label": "Acute toxicity"
+              },
+              "healthHazard": {
+                "_label": "Health hazard"
+              },
+              "irritant": {
+                "_label": "Irritant"
+              },
+              "environmental": {
+                "_label": "Hazardous to the environment"
+              }
+            }
+          }
+        },
+        "<-filter": "#compoundListSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Compounds",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.compounds",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bfd789302614056588461b5b03a0bfe2e86e5251ce3c41d564361b6c469ae0ce"
+  }
+}

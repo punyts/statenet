@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "bed90be9-f2e2-557a-be97-c325366cc3fa",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Observing nights on a month calendar by telescope",
+  "purposes": [
+    "observing calendar",
+    "who observes which night",
+    "scheduled nights this month"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Nights",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "date",
+        "titleField": "title",
+        "<-records": "$.data.nights"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Nights",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "nights": {
+      "type": "path",
+      "default": "$.data.nights",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The observing nights"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:08b3fe45c2f0745a01ae50674f415c71a84b4316a256cfdd4441a063db3376cb"
+  }
+}

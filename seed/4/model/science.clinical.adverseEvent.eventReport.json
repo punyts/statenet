@@ -1,0 +1,68 @@
+{
+  "@part": {
+    "id": "6d8b9288-469a-5589-af34-25c0dade6e1c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A report an adverse event owes: to whom, due by its seriousness, and when sent",
+  "purposes": [
+    "safety reports due",
+    "expedited reporting deadlines",
+    "late safety reports"
+  ],
+  "fields": {
+    "event": {
+      "type": "reference",
+      "required": true,
+      "label": "Adverse event",
+      "model": "science.clinical.adverseEvent.adverseEvent"
+    },
+    "term": {
+      "type": "string",
+      "label": "Term"
+    },
+    "recipient": {
+      "type": "string",
+      "required": true,
+      "label": "Sent to"
+    },
+    "seriousness": {
+      "type": "code",
+      "required": true,
+      "label": "Seriousness",
+      "reference": "science.clinical.adverseEvent.seriousness"
+    },
+    "awareOn": {
+      "type": "date",
+      "required": true,
+      "label": "Sponsor aware"
+    },
+    "daysAllowed": {
+      "type": "integer",
+      "label": "Days allowed",
+      "description": "Kept by the logic from the seriousness"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due"
+    },
+    "submittedOn": {
+      "type": "date",
+      "label": "Submitted"
+    },
+    "daysLate": {
+      "type": "integer",
+      "label": "Days late",
+      "description": "Kept by the logic once submitted"
+    },
+    "acknowledged": {
+      "type": "boolean",
+      "default": false,
+      "label": "Acknowledged"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:150cf32ebe473a2525f11ee48dbaa0431ac53838cc60f2270fbdcb11e6c5a9f7"
+  }
+}
