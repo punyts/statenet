@@ -164,8 +164,8 @@ Postgres code.
 - `EdgeBackend` (`src/edge/server/backend.ts`): what the composer passes: the stores (`src/edge/stores/`: accounts,
   orgs, permissions, grants, billing, agent, connections, feedback, beta, admin, pages, apps, state,
   storage, directory), the node's storage pieces, the component library, search with its tools and procedures, and
-  the agent's browsers (`AgentBrowsers`). `@punyts/statenet-pg/edge` implements the stores; `@punyts/stateui-pg/serve`
-  composes the whole over Postgres and runs it (`stateui-pg serve`).
+  the agent's browsers (`AgentBrowsers`). `@punyts/statenet-pg/edge` implements the stores; `@punyts/magnetic`
+  composes the whole over Postgres and runs it (`magnetic serve`).
 - a person's settings (`src/edge/person/`, docs/design/person-settings.md): `mode`, `motion` and `language` at
   `<person>/settings`, checked against the system seed's `personSettings` model, with personas as sparse named sets
   laid over the base. The edge's node hosts them (`PersonSettingsNamespaces`) and saves them in the person's

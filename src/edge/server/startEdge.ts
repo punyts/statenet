@@ -226,7 +226,7 @@ export interface EdgeAgentOptions {
 }
 
 export interface EdgeOptions {
-    /** The stores, storage, search and component library the server runs on (stateui-pg's `pgEdgeBackend`) */
+    /** The stores, storage, search and component library the server runs on (magnetic's `pgEdgeBackend`) */
     readonly backend: EdgeBackend;
     readonly host: string;
     /**
