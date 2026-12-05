@@ -134,6 +134,9 @@ export class PartNamespaces {
             if (this.pending.has(address)) return;
             this.pending.add(address);
             this.deriving = this.deriving
+                // a turn of the event loop before each: a seed lands thousands of parts at once, and their derives
+                // would otherwise run as one chain of microtasks, so the node answered no link and no socket meanwhile
+                .then(() => new Promise<void>((done) => setImmediate(done)))
                 .then(() => {
                     this.pending.delete(address);
                     return this.deriveWithRetries(address, authority);
@@ -272,15 +275,15 @@ export class PartNamespaces {
         const parsed = parseAddress(address);
         if (node === undefined || parsed === undefined) return true;
         const index = await node.authority(this.indexAddress());
-        const entries = partIndexOf(index.state());
         const header = partHeaderOf(state);
         if (header !== undefined) {
-            const was = entries.get(header.id);
+            // the part's own entry only: copying the whole index for each part made a seed's install quadratic
+            const was = partIndexOf({ [header.id]: index.get(`$.${header.id}`) ?? null }).get(header.id);
             if (was !== undefined && was.kind === header.kind && was.name === parsed.key && was.revision >= revision) return true;
             return this.writeIndex(node, { path: `$.${header.id}`, op: 'set', value: this.entryOf(header, parsed.key, revision) as unknown as SyncValue }, index.revision());
         }
         // the part went from here (deleted, or renamed away): its entry goes, unless it names the part's new place
-        for (const [id, entry] of entries) {
+        for (const [id, entry] of partIndexOf(index.state())) {
             if (PART_KEYS[entry.kind] === parsed.branch && entry.name === parsed.key && !(await this.writeIndex(node, { path: `$.${id}`, op: 'delete' }, index.revision()))) return false;
         }
         return true;

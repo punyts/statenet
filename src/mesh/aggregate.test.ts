@@ -224,6 +224,46 @@ describe('the aggregate', () => {
     });
 });
 
+describe('a batch', () => {
+    it('should make a batch and a save of its namespaces wait for a batch under way, then land them, without stalling the event loop', async () => {
+        // Arrange: a storage whose first batch is held back, as a large seed's is while Postgres writes it
+        const memory = createMemoryEpochStorage();
+        const batches: string[][] = [];
+        let open: (() => void) | undefined;
+        let gate: Promise<void> | undefined = new Promise((resolve) => (open = resolve));
+        const storage = {
+            load: (address: string) => memory.load(address),
+            save: (address: string, value: StoredNamespace, epoch: number) => memory.save(address, value, epoch),
+            saveBatch: async (saves: readonly { address: string; stored: StoredNamespace; epoch: number }[]) => {
+                const held = gate;
+                gate = undefined;
+                await held;
+                for (const save of saves) await memory.save(save.address, save.stored, save.epoch);
+                batches.push(saves.map((save) => `${save.address}@${save.stored.revision}`));
+            }
+        };
+        const aggregate = createAggregate(storage);
+        const other = 'alice/notes/other';
+        const first = aggregate.persistBatch([{ address: ADDRESS, stored: stored(1), epoch: 1 }, { address: other, stored: stored(1), epoch: 1 }]);
+        await new Promise((resolve) => setImmediate(resolve));
+
+        // Act: a second batch and a single save arrive while the first is under way; a timer must still fire
+        const second = aggregate.persistBatch([{ address: ADDRESS, stored: stored(2), epoch: 1 }, { address: other, stored: stored(2), epoch: 1 }]);
+        const single = aggregate.persist(other, stored(3), 1);
+        const timerFired = await new Promise<boolean>((resolve) => setTimeout(() => resolve(true), 20));
+        open?.();
+
+        // Assert
+        expect(timerFired).toBe(true);
+        expect(await first).toEqual({ result: 'saved' });
+        expect(await second).toEqual({ result: 'saved' });
+        expect(await single).toEqual({ result: 'saved', revision: 3 });
+        expect(batches[0]).toEqual([`${ADDRESS}@1`, `${other}@1`]);
+        expect((await memory.load(other))?.revision).toBe(3);
+        expect((await memory.load(ADDRESS))?.revision).toBe(2);
+    });
+});
+
 describe('removing a namespace', () => {
     it('should remove it after the saves that came before, refuse an older epoch, and take a save again after', async () => {
         // Arrange

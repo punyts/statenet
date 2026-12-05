@@ -63,7 +63,10 @@ interface Lane {
     /** The save that goes next, with everyone waiting on it: a later save of the namespace replaces it */
     next?: { stored: StoredNamespace; epoch: number; waiters: Waiter[] };
     running: boolean;
-    /** The saves under way, for a removal to wait out */
+    /**
+     * The saves under way, the lane's runner or the batch that holds it, for a removal or a batch to wait out. It
+     * settles only when the lane is free: a wait on a settled one while the lane runs would spin without end
+     */
     work?: Promise<void>;
 }
 
@@ -88,7 +91,8 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
     };
 
     const run = async (address: string, lane: Lane): Promise<void> => {
-        if (lane.running) return;
+        // a lane already running keeps its work: the runner takes this save next, or the batch's end starts one
+        if (lane.running) return lane.work;
         lane.running = true;
         try {
             for (let batch = lane.next; batch !== undefined; batch = lane.next) {
@@ -181,6 +185,10 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
             // after the batch of each namespace that came before it, and before those after it: the lanes are taken whole
             while (held.some((lane) => lane.running || lane.next !== undefined)) await Promise.all(held.map((lane) => lane.work));
             for (const lane of held) lane.running = true;
+            // what waits on these lanes waits for this batch to end, not on work that has already settled
+            let release = (): void => undefined;
+            const releasing = new Promise<void>((done) => (release = done));
+            for (const lane of held) lane.work = releasing;
             const start = performance.now();
             try {
                 const fencedBy = batch.findIndex((save, index) => {
@@ -225,6 +233,7 @@ export function createAggregate(storage: AggregateStorageBackend, options: Aggre
                     lane.running = false;
                     if (lane.next !== undefined) lane.work = run((batch[index] as BatchSave).address, lane);
                 }
+                release();
             }
         },
         remove: async (address, epoch, node) => {

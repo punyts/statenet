@@ -1,6 +1,17 @@
 # Changelog
 
 ## Unreleased
+- **Fix: a batch holds its namespaces' lanes until it ends.** A second batch, a save or a removal of a namespace a
+  batch was saving waited on work that had already settled and spun in microtasks, so the aggregate read no more
+  database replies and answered no link: the hosted aggregate held the library seed's transaction open and the relay
+  dropped it. The lanes now wait on the batch itself (`aggregate.test.ts`, "a batch").
+- **Fix: a relay follows the directory only to relays and aggregates.** A relay whose aggregate went silent fell back to
+  a node it read in the directory, which keeps nothing for it, and every save and load of the nodes below it failed.
+  Its configured parents may still be of any role. Covered by the mesh tests.
+- **Fix: the part index derives one entry without copying the index.** Each part's derive read the whole index (a
+  copy of every entry) for its own entry, and the derives of a seed ran as one chain of microtasks: installing the
+  library seed blocked the event loop for about ten seconds. It reads the part's entry alone and yields a turn before
+  each derive. Covered by the stateui tests.
 - **The local ownership store renews leases in a batch** (state-sync's `OwnershipStore.renew(node, leases, leaseMs)`).
   Breaking for an `OwnershipStore` written against the old call. Covered by the mesh tests.
 - **The library seed has bundles and previews.** `seed/4` holds 165 bundle parts (`seed/4/bundle/`), a preview app per

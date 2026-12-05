@@ -268,8 +268,12 @@ export function createMeshUpstream(options: MeshUpstreamOptions): MeshUpstream {
         });
     };
 
-    /** The parents to try, in order: the configured ones, then any other node the directory names */
-    const candidates = (): string[] => [...new Set([...options.parents, ...(options.followDirectory === false ? [] : directory?.nodes ?? []).filter((node) => node.endpoint !== '' && node.id !== options.nodeId).map((node) => node.endpoint)])];
+    /**
+     * The parents to try, in order: the configured ones, then any other node the directory names. A relay follows the
+     * directory only to relays and aggregates: a node keeps nothing for it, so a relay that fell back to one while its
+     * aggregate was busy failed every save and load of the nodes below it
+     */
+    const candidates = (): string[] => [...new Set([...options.parents, ...(options.followDirectory === false ? [] : directory?.nodes ?? []).filter((node) => node.endpoint !== '' && node.id !== options.nodeId && (options.role !== 'relay' || node.role !== 'owner')).map((node) => node.endpoint)])];
 
     const subscribeMessage = (sid: number, want: Wanted): MeshMessage => ({ type: 'subscribe', sid, address: want.address, prefix: want.prefix, ...(want.revision === undefined ? {} : { revision: want.revision }), ...(want.access === undefined ? {} : { access: want.access }), ...(want.to === undefined ? {} : { to: want.to }) });
 
