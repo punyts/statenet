@@ -18,7 +18,7 @@ const NUMBER_FIELD: RootComponentEntry = Object.freeze({
         summary: 'A labelled number field',
         properties: Object.freeze({
             step: Object.freeze({ ...FILLER, type: 'number', default: 0, validators: Object.freeze({ range: Object.freeze({ min: 0 }) }) }),
-            format: Object.freeze({ ...FILLER, type: 'string', default: 'number', values: Object.freeze(['number', 'currency']) }),
+            format: Object.freeze({ ...FILLER, type: 'string', description: 'How the value is shown', default: 'number', values: Object.freeze(['number', 'currency']) }),
             currency: Object.freeze({ ...FILLER, type: 'string', requiredWhen: Object.freeze({ property: 'format', equals: 'currency' }) }),
             stepper: Object.freeze({ ...FILLER, type: 'boolean', default: true, reflect: true }),
             error: Object.freeze({ ...FILLER, type: 'string', default: '', runtime: true }),
@@ -50,14 +50,14 @@ const CONFIRM_DIALOG: ComposedComponentEntry = Object.freeze({
 });
 
 describe('toComponentView', () => {
-    it('should keep only the property keys that say something', () => {
+    it('should keep only the property keys that say something, the description among them', () => {
         // Act
         const view = toComponentView(NUMBER_FIELD);
 
         // Assert
         expect(view['properties']).toEqual({
             step: { type: 'number', default: 0, validators: { range: { min: 0 } } },
-            format: { type: 'string', default: 'number', values: ['number', 'currency'] },
+            format: { type: 'string', description: 'How the value is shown', default: 'number', values: ['number', 'currency'] },
             currency: { type: 'string', requiredWhen: { property: 'format', equals: 'currency' } },
             stepper: { type: 'boolean', default: true },
             error: { type: 'string', runtime: true, default: '' },

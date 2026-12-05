@@ -221,7 +221,7 @@ function functionsText({ functions = [] }: GuideContext): string {
 }
 
 const SPACING =
-    'Leave spacing to the components. Put content in a padded panel and it gets one inset; plain panels, forms, toolbars and navs inside it sit flush on its edge, so do not set padding on nested panels. Use padding: none only on a panel that just arranges others. Give a group its own inset by making it a surface: bordered: true, a card, or elevation: raised. Use the layout gap for space between children: md (the default) inside a section, lg between the sections of a screen. Do not add spacer nodes or empty texts. Check every screen at full width and at 375 px: text should start on one vertical line down the screen, and nothing should touch the screen edge.';
+    'Leave spacing to the components. Put content in a padded panel and it gets one inset; plain panels, forms, toolbars and navs inside it sit flush on its edge, so do not set padding on nested panels. Use padding: none only on a panel that just arranges others. Give a group its own inset by making it a surface: bordered: true, a card, or elevation: raised. Use the layout gap for space between children: md (the default) inside a section, lg between the sections of a screen. Do not add spacer nodes or empty texts. Check every screen at full width and at 375 px: text should start on one vertical line down the screen, and nothing should touch the screen edge. In a row or column, size a child with placement: grow takes the free room, shrink (0 keeps it at its width) gives room up, basis, minWidth and maxWidth are sizes such as 12rem. A row spreads its children with justify (start, center, end, between). A row or column with overflow: scroll scrolls instead of squeezing its children. Wrapping, scrolling and truncating are component properties too (overflow on strips and boxes, truncate on labels, width on fields and buttons): read them with ui_component_get, not the tokens.';
 
 /** A topic whose text depends on nothing */
 function fixed(text: string): (context: GuideContext) => string {
@@ -240,7 +240,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'parts', when: 'you plan the parts of an app (what a part is, how apps share them, build time and run time)', text: fixed(PARTS), alwaysOn: false },
     { name: 'paths', when: 'you write a node, screen or route path, or look at a running app with ui_tree', text: fixed(PATHS), alwaysOn: false },
     { name: 'revisions', when: 'you change a part that exists', text: fixed(REVISIONS), alwaysOn: false },
-    { name: 'spacing', when: 'you lay out a screen (padding, gaps and insets)', text: fixed(SPACING), alwaysOn: false },
+    { name: 'spacing', when: 'you lay out a screen (padding, gaps, insets, sizing children and overflow)', text: fixed(SPACING), alwaysOn: false },
     { name: 'keys', when: 'you name an icon or token, give a record key or set a value under a path', text: fixed(KEYS), alwaysOn: true },
     { name: 'modules', when: 'a logic module or the params of a screen', text: fixed(MODULES), alwaysOn: false },
     { name: 'logic', when: 'a machine or rule', text: fixed(LOGIC), alwaysOn: false },

@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **`ui_component_get` returns property descriptions** and says that properties set behaviour (overflow, truncate,
+  widths) and tokens set the look; the spacing guide topic covers sizing a row or column child, `justify` and
+  `overflow`. The seeds use the renamed component properties (docs/design/component-behaviour-vocabulary.md). Tests:
+  `src/stateui/application/componentView.test.ts`, stateui-mcp's seed checks.
 - **The library seed holds the industry verticals.** `seed/4` gains 699 parts released at 1.0.0 under
   `industry.<vertical>.<subject>`, from stateui-mcp's `scripts/library/industry/`; no earlier part changed. Tests:
   stateui-mcp `test/library.test.ts`.
