@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The seeds' vectors.** `seed/<owner>.embeddings.json` holds the vectors of every seed part in all-MiniLM-L6-v2,
+  written by `magnetic seed-embeddings` and loaded by `magnetic migrate`. Regenerate them after rebuilding a seed.
 - **Fix: a batch holds its namespaces' lanes until it ends.** A second batch, a save or a removal of a namespace a
   batch was saving waited on work that had already settled and spun in microtasks, so the aggregate read no more
   database replies and answered no link: the hosted aggregate held the library seed's transaction open and the relay
