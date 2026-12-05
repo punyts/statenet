@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Fix: the part index is read without copying it.** `PartNamespaces` keeps the index's entries and follows each
+  applied change of one entry; it reads the index whole only when it is new or changed otherwise. Every part lookup
+  copied the whole index, so the lookups after the library seed's install (2,525 parts) took a hosted server past
+  800 MB and the OOM killer. `index()` answers a `ReadonlyMap`. Covered by `StatenetPartRepository.test.ts`
+  ("should follow creates, renames and deletes in the part index without reading the whole index again").
 - **The seeds' vectors.** `seed/<owner>.embeddings.json` holds the vectors of every seed part in all-MiniLM-L6-v2,
   written by `magnetic seed-embeddings` and loaded by `magnetic migrate`. Regenerate them after rebuilding a seed.
 - **Fix: a batch holds its namespaces' lanes until it ends.** A second batch, a save or a removal of a namespace a

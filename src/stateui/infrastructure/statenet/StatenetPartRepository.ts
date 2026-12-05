@@ -431,7 +431,7 @@ export class StatenetPartRepository implements UiPartRepository {
         return nestedNameProblem(name, [...names, ...others]);
     }
 
-    private async index(): Promise<Map<string, PartIndexEntry>> {
+    private async index(): Promise<ReadonlyMap<string, PartIndexEntry>> {
         await this.namespaces.settled();
         return this.namespaces.index();
     }

@@ -60,6 +60,11 @@ export class PartNamespaces {
     /** The ids of the index changes this node made, until the index took them */
     private readonly own = new Set<string>();
     private rebuilt: Promise<void> | undefined;
+    /**
+     * The index's entries as its authority holds them, kept up to date from its applied changes, and the revision they
+     * are at: copying the whole index for every read made the reads after a seed's install quadratic
+     */
+    private entries: { readonly authority: Authority; readonly map: Map<string, PartIndexEntry>; revision: number } | undefined;
     private closed = false;
     private readonly owners: OwnerNames;
     private node: PartNode | undefined;
@@ -204,7 +209,7 @@ export class PartNamespaces {
     }
 
     /** The index entries now, by id; the first read rebuilds the index from the stored parts */
-    async index(): Promise<Map<string, PartIndexEntry>> {
+    async index(): Promise<ReadonlyMap<string, PartIndexEntry>> {
         const node = this.node;
         if (node === undefined) return new Map();
         this.rebuilt ??= this.rebuild(node).catch((error: unknown) => {
@@ -212,7 +217,35 @@ export class PartNamespaces {
             report(INDEX_CATEGORY, 'Part index not rebuilt', { error: error instanceof Error ? error.name : typeof error });
         });
         await this.rebuilt;
-        return partIndexOf((await node.authority(this.indexAddress())).state());
+        return this.entriesOf(await node.authority(this.indexAddress()));
+    }
+
+    /** The entries of the index authority given, read whole only when it is new or changed in a way not followed */
+    private entriesOf(authority: Authority): ReadonlyMap<string, PartIndexEntry> {
+        const kept = this.entries;
+        if (kept?.authority === authority && kept.revision === authority.revision()) return kept.map;
+        const map = partIndexOf(authority.state());
+        if (kept?.authority === authority) {
+            kept.map.clear();
+            for (const [id, entry] of map) kept.map.set(id, entry);
+            kept.revision = authority.revision();
+            return kept.map;
+        }
+        const entries = { authority, map, revision: authority.revision() };
+        this.entries = entries;
+        authority.onChanges((changes) => {
+            if (this.entries !== entries) return;
+            for (const change of changes) {
+                const id = /^\$\.[^.[\]]+$/.test(change.path) ? change.path.slice(2) : undefined;
+                // a change of anything but one whole entry is read whole at the next read
+                if (id === undefined || (change.op !== 'set' && change.op !== 'delete')) return;
+                const entry = change.op === 'set' ? partIndexOf({ [id]: change.value ?? null }).get(id) : undefined;
+                if (entry === undefined) entries.map.delete(id);
+                else entries.map.set(id, entry);
+                entries.revision = change.revision;
+            }
+        });
+        return map;
     }
 
     private guardIndex(authority: Authority): void {
@@ -283,7 +316,7 @@ export class PartNamespaces {
             return this.writeIndex(node, { path: `$.${header.id}`, op: 'set', value: this.entryOf(header, parsed.key, revision) as unknown as SyncValue }, index.revision());
         }
         // the part went from here (deleted, or renamed away): its entry goes, unless it names the part's new place
-        for (const [id, entry] of partIndexOf(index.state())) {
+        for (const [id, entry] of [...this.entriesOf(index)]) {
             if (PART_KEYS[entry.kind] === parsed.branch && entry.name === parsed.key && !(await this.writeIndex(node, { path: `$.${id}`, op: 'delete' }, index.revision()))) return false;
         }
         return true;

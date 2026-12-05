@@ -76,6 +76,28 @@ describe('StatenetPartRepository', () => {
         expect(themes.map((part) => part.name)).toEqual(['night']);
     });
 
+    it('should follow creates, renames and deletes in the part index without reading the whole index again', async () => {
+        // Arrange
+        const made = parts();
+        await made.parts.create({ kind: 'models', name: 'product', body: MODEL });
+        await made.parts.create({ kind: 'models', name: 'order', body: MODEL });
+        await made.parts.list('models');
+        const index = await made.node.authority(made.namespaces.indexAddress());
+        const state = index.state;
+        let wholeReads = 0;
+        index.state = () => (wholeReads++, state());
+
+        // Act
+        await made.parts.create({ kind: 'models', name: 'invoice', body: MODEL });
+        await made.parts.rename('models', 'order', 'purchase');
+        await made.parts.delete('models', 'product', 1);
+        const names = (await made.parts.list('models')).map((part) => part.name).sort();
+
+        // Assert
+        expect(names).toEqual(['invoice', 'purchase']);
+        expect(wholeReads).toBe(0);
+    });
+
     it('should create every part of a batch or none, and keep the stored @version whole on a rename', async () => {
         // Arrange
         const made = parts();
