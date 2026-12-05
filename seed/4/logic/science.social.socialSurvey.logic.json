@@ -88,6 +88,58 @@
         }
       ]
     },
+    "completesOfSocialSurveysOnCompletes": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.completes",
+        "if": "!!$.data.surveyWaves.{id}.survey && !!at($.data.socialSurveys, $.data.surveyWaves.{id}.survey)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.socialSurveys.{{ $.data.surveyWaves.{id}.survey }}.completes",
+          "value": "{{ sumWhere($.data.surveyWaves, 'completes', { survey: $.data.surveyWaves.{id}.survey }) }}"
+        }
+      ]
+    },
+    "completesOfSocialSurveysOnJoin": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.survey",
+        "if": "!!$trigger && !!at($.data.socialSurveys, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.socialSurveys.{{ $trigger }}.completes",
+          "value": "{{ sumWhere($.data.surveyWaves, 'completes', { survey: $trigger }) }}"
+        }
+      ]
+    },
+    "completesOfSocialSurveysOnLeave": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}.survey",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.socialSurveys, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.socialSurveys.{{ $previous }}.completes",
+          "value": "{{ sumWhere($.data.surveyWaves, 'completes', { survey: $previous }) }}"
+        }
+      ]
+    },
+    "completesOfSocialSurveysOnRemove": {
+      "when": {
+        "path": "$.data.surveyWaves.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.survey && !!at($.data.socialSurveys, $previous.survey)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.socialSurveys.{{ $previous.survey }}.completes",
+          "value": "{{ sumWhere($.data.surveyWaves, 'completes', { survey: $previous.survey }) }}"
+        }
+      ]
+    },
     "completesNotAboveIssued": {
       "when": {
         "path": "$.data.surveyWaves.{id}.completes",
@@ -102,7 +154,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:3c835d19b9a8270ea98e236983a3d6d81555f751c7c527c3e9712c1341c13d20"
+    "version": "2.0.0",
+    "hash": "sha256:c34b6a137fdc924baafcf577d0c6b1d2e7dd2d889006aaa6eb3117a9ab413a0c"
   }
 }

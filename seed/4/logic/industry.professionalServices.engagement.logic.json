@@ -81,6 +81,58 @@
         }
       ]
     },
+    "amountOfEngagementsOnValue": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}.value",
+        "if": "!!$.data.statementsOfWork.{id}.engagement && !!at($.data.engagements, $.data.statementsOfWork.{id}.engagement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.engagements.{{ $.data.statementsOfWork.{id}.engagement }}.amount",
+          "value": "{{ sumWhere($.data.statementsOfWork, 'value', { engagement: $.data.statementsOfWork.{id}.engagement }) }}"
+        }
+      ]
+    },
+    "amountOfEngagementsOnJoin": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}.engagement",
+        "if": "!!$trigger && !!at($.data.engagements, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.engagements.{{ $trigger }}.amount",
+          "value": "{{ sumWhere($.data.statementsOfWork, 'value', { engagement: $trigger }) }}"
+        }
+      ]
+    },
+    "amountOfEngagementsOnLeave": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}.engagement",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.engagements, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.engagements.{{ $previous }}.amount",
+          "value": "{{ sumWhere($.data.statementsOfWork, 'value', { engagement: $previous }) }}"
+        }
+      ]
+    },
+    "amountOfEngagementsOnRemove": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.engagement && !!at($.data.engagements, $previous.engagement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.engagements.{{ $previous.engagement }}.amount",
+          "value": "{{ sumWhere($.data.statementsOfWork, 'value', { engagement: $previous.engagement }) }}"
+        }
+      ]
+    },
     "statementsOfWorkThruAfterFrom": {
       "when": {
         "path": "$.data.statementsOfWork.{id}.thruDate",
@@ -107,7 +159,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:bbc1db005b46747d06d63a492c3532051722f4fd0f8bf2987361a0a705f3c928"
+    "version": "2.0.0",
+    "hash": "sha256:c321b2187d02d14bafd0089861630a2611ef757a412b04ae6ff7999a930655ea"
   }
 }

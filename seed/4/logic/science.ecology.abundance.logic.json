@@ -14,6 +14,58 @@
   },
   "params": {},
   "rules": {
+    "totalCountOfAbundanceIndicesOnCount": {
+      "when": {
+        "path": "$.data.speciesCounts.{id}.count",
+        "if": "!!$.data.speciesCounts.{id}.abundanceIndex && !!at($.data.abundanceIndices, $.data.speciesCounts.{id}.abundanceIndex)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.abundanceIndices.{{ $.data.speciesCounts.{id}.abundanceIndex }}.totalCount",
+          "value": "{{ sumWhere($.data.speciesCounts, 'count', { abundanceIndex: $.data.speciesCounts.{id}.abundanceIndex }) }}"
+        }
+      ]
+    },
+    "totalCountOfAbundanceIndicesOnJoin": {
+      "when": {
+        "path": "$.data.speciesCounts.{id}.abundanceIndex",
+        "if": "!!$trigger && !!at($.data.abundanceIndices, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.abundanceIndices.{{ $trigger }}.totalCount",
+          "value": "{{ sumWhere($.data.speciesCounts, 'count', { abundanceIndex: $trigger }) }}"
+        }
+      ]
+    },
+    "totalCountOfAbundanceIndicesOnLeave": {
+      "when": {
+        "path": "$.data.speciesCounts.{id}.abundanceIndex",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.abundanceIndices, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.abundanceIndices.{{ $previous }}.totalCount",
+          "value": "{{ sumWhere($.data.speciesCounts, 'count', { abundanceIndex: $previous }) }}"
+        }
+      ]
+    },
+    "totalCountOfAbundanceIndicesOnRemove": {
+      "when": {
+        "path": "$.data.speciesCounts.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.abundanceIndex && !!at($.data.abundanceIndices, $previous.abundanceIndex)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.abundanceIndices.{{ $previous.abundanceIndex }}.totalCount",
+          "value": "{{ sumWhere($.data.speciesCounts, 'count', { abundanceIndex: $previous.abundanceIndex }) }}"
+        }
+      ]
+    },
     "countFlow": {
       "when": {
         "path": "$.data.speciesCounts.{id}.status",
@@ -66,7 +118,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:d4c1de8b4040a6ffeeabedc6e0d4e43cae7c76fd80058f5707de8e69fd07b679"
+    "version": "2.0.0",
+    "hash": "sha256:94d7d5a8cac830d44921f3a74d7c7c272e1caffb045f07239e9b4a3ceefabd47"
   }
 }

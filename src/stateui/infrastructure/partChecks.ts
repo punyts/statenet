@@ -1,4 +1,4 @@
-import { APP_COMPONENT, buildError, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
+import { APP_COMPONENT, buildError, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
 import type { AppBlueprint, ComponentLibrary, JsonObject as LibraryJsonObject, FunctionLookup, JsonValue as LibraryJsonValue, LibraryEntry, Node, PartSource, PatternKind } from '@punyts/stateui-app/core';
 import type { UiPartError } from '../application/ports/UiAppValidator.js';
 import { PART_KIND_WORDS } from '../domain/partReferences.js';
@@ -199,7 +199,8 @@ function patternErrors(name: string, body: UiPartBodies['patterns'], parts: Part
  * The errors of one part on its own. Apps, logic modules, models, reference sets and lenses have readers in the library
  * (a model or a lens also warns of the parts it names that the owner lacks); a theme and a
  * component are checked as a probe app that uses them would be, keeping only the errors the part holds; a dataset's
- * records are checked against its model, each error at `$.records.{key}`; a pattern as the library build checks one
+ * records are checked against its model, each error at `$.records.{key}`; a pattern as the library build checks one; a
+ * bundle by its reader (the parts it names are the write's check)
  */
 export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPartBodies[K], parts: PartSource, context: PartCheckContext): UiBuildError[] {
     switch (kind) {
@@ -219,7 +220,12 @@ export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPa
             return datasetErrors(name, body as UiPartBodies['data'], parts);
         case 'components':
             return componentErrors(name, body as UiPartBodies['components'], parts, context);
-        default:
+        case 'bundles':
+            // whether the owner has the parts it names is checked by the write, which lists every kind
+            return readBundle(body as unknown as LibraryJsonValue).errors;
+        case 'patterns':
             return patternErrors(name, body as UiPartBodies['patterns'], parts, context);
+        default:
+            return [shapeError(kind, name, '$', 'its kind has no check')];
     }
 }

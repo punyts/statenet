@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "a202ff1b-09c1-5b96-8052-8c4af65dbde6",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Number series",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "series": {
+        "dataset": "universal.numbering.sampleSeries"
+      }
+    },
+    "logic": {
+      "universal.numbering.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Number series",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Number series",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add series"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.series",
+            "columns": {
+              "name": {
+                "_title": "Series",
+                "field": "name",
+                "sortable": true
+              },
+              "prefix": {
+                "_title": "Prefix",
+                "field": "prefix",
+                "sortable": true,
+                "edit": "text"
+              },
+              "next": {
+                "_title": "Next",
+                "field": "next",
+                "sortable": true,
+                "align": "end",
+                "edit": "number"
+              },
+              "padding": {
+                "_title": "Digits",
+                "field": "padding",
+                "sortable": true,
+                "align": "end"
+              },
+              "resetsOn": {
+                "_title": "Restarts",
+                "field": "resetsOn",
+                "sortable": true
+              },
+              "gapless": {
+                "_title": "Gapless",
+                "field": "gapless",
+                "sortable": true,
+                "edit": "check"
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:da15241d5c5933ae1556dcdaddfd23eca8b46875133abf265d82b38fbfaa3c0c"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "d6d87f4c-3572-5e42-b882-88aa1b1b4803",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A support case with its customer’s name, tier and account manager, read-only for views",
+  "purposes": [
+    "cases with their customer",
+    "cases of gold customers",
+    "who to tell about a case"
+  ],
+  "composes": {
+    "case": {
+      "model": "business.support.supportCase",
+      "dataset": "business.support.sampleCases"
+    },
+    "customer": {
+      "model": "business.customerRelationship.customer",
+      "dataset": "business.customerRelationship.sampleCustomers",
+      "join": "case.customer"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Number",
+      "from": "case.number"
+    },
+    "subject": {
+      "type": "string",
+      "label": "Subject",
+      "from": "case.subject"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer",
+      "from": "customer.name"
+    },
+    "tier": {
+      "type": "code",
+      "label": "Tier",
+      "reference": "business.customerRelationship.customerTier",
+      "from": "customer.tier"
+    },
+    "accountManager": {
+      "type": "string",
+      "label": "Account manager",
+      "from": "customer.accountManager"
+    },
+    "priority": {
+      "type": "code",
+      "label": "Priority",
+      "reference": "business.support.casePriority",
+      "from": "case.priority"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.support.caseStatus",
+      "from": "case.status"
+    },
+    "assignee": {
+      "type": "string",
+      "label": "Assignee",
+      "from": "case.assignee"
+    },
+    "slaBreached": {
+      "type": "boolean",
+      "label": "Past its service level",
+      "from": "case.slaBreached"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f4b0f6b93f40d3732c3a576d5e3d7321ca60b54262ef5a1b315cefc6c65072cc"
+  }
+}

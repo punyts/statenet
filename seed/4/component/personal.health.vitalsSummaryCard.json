@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "2aa5107d-b75c-5d88-898e-96aa547a4cb2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Vitals",
+    "_subtitle": "29 November 2026",
+    "children": {
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "sm",
+          "gap": "sm"
+        },
+        "children": {
+          "weight": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Weight",
+            "value": 76.2,
+            "_unit": "kg",
+            "fractionDigits": 1
+          },
+          "pressure": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Blood pressure",
+            "value": "122/79",
+            "_unit": "mmHg"
+          },
+          "heart": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Heart rate",
+            "value": 62,
+            "_unit": "bpm"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_subtitle",
+      "description": "When they were measured"
+    },
+    {
+      "path": "children.figures.children.weight.value",
+      "description": "The weight"
+    },
+    {
+      "path": "children.figures.children.pressure.value",
+      "description": "The blood pressure, systolic over diastolic"
+    },
+    {
+      "path": "children.figures.children.heart.value",
+      "description": "The heart rate"
+    }
+  ],
+  "summary": "The latest vitals on a card: weight with its BMI, blood pressure and heart rate",
+  "category": "content",
+  "purposes": [
+    "latest vitals card",
+    "my weight and blood pressure now",
+    "health numbers at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af7c0972e52ec82a075c13f8ddd4e2d80847de2d97711aa65202991bf34445f8"
+  }
+}

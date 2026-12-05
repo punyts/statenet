@@ -1,0 +1,325 @@
+{
+  "@part": {
+    "id": "51069368-3c60-5143-a87c-31fa9ee6547d",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Inspections",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "inspections": {
+        "dataset": "industry.publicSector.inspection.sampleInspections"
+      },
+      "violations": {
+        "dataset": "industry.publicSector.inspection.sampleViolations"
+      }
+    },
+    "logic": {
+      "industry.publicSector.inspection.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Inspections",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Inspections",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "scheduledAt",
+            "titleField": "siteAddress",
+            "<-records": "$.data.inspections"
+          }
+        }
+      }
+    },
+    "inspection-map": {
+      "title": "Inspections as pins on a map beside the day’s list",
+      "root": {
+        "component": "panel",
+        "_title": "Route",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "_label": "Inspections",
+            "lat": 44.478,
+            "lng": -73.215,
+            "zoom": 14,
+            "<-markers": "$.data.inspections",
+            "placement": {
+              "span": 2
+            }
+          },
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.inspections",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.siteAddress",
+              "truncate": 1
+            }
+          }
+        }
+      }
+    },
+    "inspection-detail": {
+      "title": "One inspection: its site and result beside its violations",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.inspections.tavern.siteAddress",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Inspection",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.inspections.tavern",
+                "items": {
+                  "type": {
+                    "_term": "Type",
+                    "field": "type",
+                    "options": {
+                      "building": {
+                        "_label": "Building"
+                      },
+                      "fire": {
+                        "_label": "Fire safety"
+                      },
+                      "health": {
+                        "_label": "Food and health"
+                      },
+                      "electrical": {
+                        "_label": "Electrical"
+                      },
+                      "housing": {
+                        "_label": "Housing"
+                      }
+                    }
+                  },
+                  "inspector": {
+                    "_term": "Inspector",
+                    "field": "inspector"
+                  },
+                  "scheduledAt": {
+                    "_term": "Scheduled",
+                    "field": "scheduledAt"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "scheduled": {
+                        "_label": "Scheduled"
+                      },
+                      "inProgress": {
+                        "_label": "In progress"
+                      },
+                      "passed": {
+                        "_label": "Passed"
+                      },
+                      "partial": {
+                        "_label": "Partial pass"
+                      },
+                      "failed": {
+                        "_label": "Failed"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
+                  },
+                  "fines": {
+                    "_term": "Fines",
+                    "field": "fines",
+                    "format": "currency"
+                  },
+                  "notes": {
+                    "_term": "Notes",
+                    "field": "notes"
+                  }
+                }
+              }
+            }
+          },
+          "violations": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Violations",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.violations",
+                "columns": {
+                  "code": {
+                    "_title": "Code",
+                    "field": "code",
+                    "minWidth": 120
+                  },
+                  "description": {
+                    "_title": "Violation",
+                    "field": "description"
+                  },
+                  "severity": {
+                    "_title": "Severity",
+                    "field": "severity",
+                    "options": {
+                      "minor": {
+                        "_label": "Minor"
+                      },
+                      "major": {
+                        "_label": "Major"
+                      },
+                      "critical": {
+                        "_label": "Critical"
+                      }
+                    }
+                  },
+                  "correctBy": {
+                    "_title": "Correct by",
+                    "field": "correctBy",
+                    "hideBelow": "sm"
+                  },
+                  "fine": {
+                    "_title": "Fine",
+                    "field": "fine",
+                    "align": "end",
+                    "format": "currency",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "inspection": "tavern"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "violation-list": {
+      "title": "Every violation with its site, severity and correction date",
+      "root": {
+        "component": "panel",
+        "_title": "Violations",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "violationsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.violations",
+            "columns": {
+              "description": {
+                "_title": "Violation",
+                "field": "description",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "severity": {
+                "_title": "Severity",
+                "field": "severity",
+                "sortable": true,
+                "options": {
+                  "minor": {
+                    "_label": "Minor"
+                  },
+                  "major": {
+                    "_label": "Major"
+                  },
+                  "critical": {
+                    "_label": "Critical"
+                  }
+                }
+              },
+              "siteAddress": {
+                "_title": "Site",
+                "field": "siteAddress",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "correctBy": {
+                "_title": "Correct by",
+                "field": "correctBy",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "corrected": {
+                    "_label": "Corrected"
+                  },
+                  "cited": {
+                    "_label": "Cited"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                }
+              }
+            },
+            "<-filter": "#violationsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a3b7bb06b31a390f2021747570d2baabcb00c1f8a6c624940f0c65bc2ad41ae0"
+  }
+}

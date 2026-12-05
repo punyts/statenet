@@ -75,10 +75,62 @@
           "reason": "inspections: scheduledAt after completedAt"
         }
       ]
+    },
+    "finesOfInspectionsOnFine": {
+      "when": {
+        "path": "$.data.violations.{id}.fine",
+        "if": "!!$.data.violations.{id}.inspection && !!at($.data.inspections, $.data.violations.{id}.inspection)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.inspections.{{ $.data.violations.{id}.inspection }}.fines",
+          "value": "{{ sumWhere($.data.violations, 'fine', { inspection: $.data.violations.{id}.inspection }) }}"
+        }
+      ]
+    },
+    "finesOfInspectionsOnJoin": {
+      "when": {
+        "path": "$.data.violations.{id}.inspection",
+        "if": "!!$trigger && !!at($.data.inspections, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.inspections.{{ $trigger }}.fines",
+          "value": "{{ sumWhere($.data.violations, 'fine', { inspection: $trigger }) }}"
+        }
+      ]
+    },
+    "finesOfInspectionsOnLeave": {
+      "when": {
+        "path": "$.data.violations.{id}.inspection",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.inspections, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.inspections.{{ $previous }}.fines",
+          "value": "{{ sumWhere($.data.violations, 'fine', { inspection: $previous }) }}"
+        }
+      ]
+    },
+    "finesOfInspectionsOnRemove": {
+      "when": {
+        "path": "$.data.violations.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.inspection && !!at($.data.inspections, $previous.inspection)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.inspections.{{ $previous.inspection }}.fines",
+          "value": "{{ sumWhere($.data.violations, 'fine', { inspection: $previous.inspection }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:b56bf61879ba08dd23464e2c8d1f7983d50c138a019dba85eb906598d3a6c635"
+    "version": "2.0.0",
+    "hash": "sha256:5782208d98ee929bcaf1b54317f1698235a36a17050912ab41bb9ccc4a3d76d6"
   }
 }

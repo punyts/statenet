@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "b9570155-d847-5c4b-903b-b4ae54f95007",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "SO-1041",
+    "_subtitle": "Acme Corporation",
+    "children": {
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "sm"
+        },
+        "children": {
+          "items": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Items",
+            "value": 6
+          },
+          "total": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Total",
+            "format": "currency",
+            "currency": "USD",
+            "value": 1555.2
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The order number"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The customer or supplier"
+    },
+    {
+      "path": "children.figures.children.items.value",
+      "description": "How many items"
+    },
+    {
+      "path": "children.figures.children.total.value",
+      "description": "The total"
+    },
+    {
+      "path": "children.figures.children.total.currency",
+      "description": "The currency of the total"
+    }
+  ],
+  "summary": "An order on a card: its number and customer, how many items and the total",
+  "category": "content",
+  "purposes": [
+    "order summary card",
+    "show an order and its total",
+    "order at a glance on a board"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e1efcf997e710b5621387a14941f5ca971bcb60b8817ef2544d1f96fd9d6584c"
+  }
+}

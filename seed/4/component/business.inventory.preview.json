@@ -1,0 +1,253 @@
+{
+  "@part": {
+    "id": "3fd00561-df57-5a18-a085-8df9355668ac",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Inventory",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "stock": {
+        "dataset": "business.inventory.sampleStock"
+      },
+      "binStock": {
+        "dataset": "business.inventory.sampleBinStock"
+      },
+      "stockMovements": {
+        "dataset": "business.inventory.sampleMovements"
+      },
+      "stockCounts": {
+        "dataset": "business.inventory.sampleCounts"
+      }
+    },
+    "logic": {
+      "business.inventory.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Inventory",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Stock",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "stockListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add item"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.stock",
+            "columns": {
+              "name": {
+                "_title": "Item",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "onHand": {
+                "_title": "On hand",
+                "field": "onHand",
+                "sortable": true,
+                "align": "end"
+              },
+              "reorderPoint": {
+                "_title": "Reorder at",
+                "field": "reorderPoint",
+                "sortable": true,
+                "align": "end"
+              },
+              "sku": {
+                "_title": "SKU",
+                "field": "sku",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#stockListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "warehouse-floor": {
+      "title": "The bins of a warehouse as tiles with what each holds",
+      "root": {
+        "component": "panel",
+        "_title": "Warehouse",
+        "children": {
+          "bins": {
+            "component": "recordGrid",
+            "<-records": "$.data.binStock",
+            "row": {
+              "component": "business.inventory.stockTile",
+              "<-_title": "$row.bin",
+              "<-_subtitle": "$row.name",
+              "children": {
+                "onHand": {
+                  "<-value": "$row.onHand"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "movement-ledger": {
+      "title": "Every stock movement in and out, with its reason",
+      "root": {
+        "component": "panel",
+        "_title": "Movements",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "movementLedgerSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.stockMovements",
+            "columns": {
+              "itemName": {
+                "_title": "Item",
+                "field": "itemName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "quantity": {
+                "_title": "Qty",
+                "field": "quantity",
+                "sortable": true,
+                "align": "end"
+              },
+              "reason": {
+                "_title": "Reason",
+                "field": "reason",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "receipt": {
+                    "_label": "Receipt"
+                  },
+                  "sale": {
+                    "_label": "Sale"
+                  },
+                  "adjustment": {
+                    "_label": "Adjustment"
+                  },
+                  "transfer": {
+                    "_label": "Transfer"
+                  },
+                  "return": {
+                    "_label": "Return"
+                  },
+                  "writeOff": {
+                    "_label": "Write-off"
+                  }
+                }
+              },
+              "at": {
+                "_title": "At",
+                "field": "at",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#movementLedgerSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "count-sheet": {
+      "title": "Count each bin: expected against counted, and the difference",
+      "root": {
+        "component": "panel",
+        "_title": "Stock count",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.stockCounts",
+            "columns": {
+              "name": {
+                "_title": "Item",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "expected": {
+                "_title": "Expected",
+                "field": "expected",
+                "sortable": true,
+                "align": "end"
+              },
+              "counted": {
+                "_title": "Counted",
+                "field": "counted",
+                "sortable": true,
+                "align": "end",
+                "edit": "number"
+              },
+              "bin": {
+                "_title": "Bin",
+                "field": "bin",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "difference": {
+                "_title": "Difference",
+                "field": "difference",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9b52e694ca618ca8834565844b2b7945867cda29a469f39f89a886f68e1428fe"
+  }
+}

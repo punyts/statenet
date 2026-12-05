@@ -1,0 +1,588 @@
+{
+  "@part": {
+    "id": "f7a6c3e5-f456-5523-9e88-aec6b665ac63",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Orders",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "orders": {
+        "dataset": "business.order.sampleOrders"
+      },
+      "orderItems": {
+        "dataset": "business.order.sampleOrderItems"
+      },
+      "orderAdjustments": {
+        "dataset": "business.order.sampleAdjustments"
+      },
+      "returnRequests": {
+        "dataset": "business.order.sampleReturns"
+      }
+    },
+    "logic": {
+      "business.order.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Orders",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Your bag",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Items",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.orderItems",
+                "where": {
+                  "order": "so1044"
+                },
+                "columns": {
+                  "description": {
+                    "_title": "Item",
+                    "field": "description",
+                    "minWidth": 140
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end",
+                    "edit": "number"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "align": "end",
+                    "format": "number"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "summary": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Summary",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.orders.so1044",
+                "items": {
+                  "itemCount": {
+                    "_term": "Items",
+                    "field": "itemCount"
+                  },
+                  "subtotal": {
+                    "_term": "Subtotal",
+                    "field": "subtotal",
+                    "format": "number"
+                  },
+                  "adjustments": {
+                    "_term": "Adjustments",
+                    "field": "adjustments",
+                    "format": "number"
+                  }
+                }
+              },
+              "total": {
+                "component": "stat",
+                "_label": "Total",
+                "format": "currency",
+                "currency": "USD",
+                "<-value": "$.data.orders.so1044.total"
+              },
+              "go": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "checkout": {
+                    "component": "button",
+                    "_title": "Check out"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "checkout-wizard": {
+      "title": "Check out in steps: address, delivery, payment and review",
+      "root": {
+        "component": "panel",
+        "_title": "Checkout",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "address",
+            "steps": {
+              "address": {
+                "_label": "Address"
+              },
+              "delivery": {
+                "_label": "Delivery"
+              },
+              "payment": {
+                "_label": "Payment"
+              },
+              "review": {
+                "_label": "Review"
+              }
+            }
+          },
+          "form": {
+            "component": "form",
+            "placement": {
+              "span": 2
+            },
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "name": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Full name",
+                "required": true
+              },
+              "street": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Street and number",
+                "required": true
+              },
+              "postalCode": {
+                "component": "textField",
+                "_label": "Postal code",
+                "required": true
+              },
+              "city": {
+                "component": "textField",
+                "_label": "City",
+                "required": true
+              },
+              "email": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Email",
+                "inputType": "email"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Continue",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "confirmation": {
+      "title": "The order is placed: its number, total and what happens next",
+      "root": {
+        "component": "panel",
+        "_title": "Thank you",
+        "children": {
+          "done": {
+            "component": "alert",
+            "tone": "success",
+            "_text": "Your order is placed. We will email you when it ships."
+          },
+          "order": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Order",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.orders.so1043",
+                "items": {
+                  "number": {
+                    "_term": "Number",
+                    "field": "number"
+                  },
+                  "itemCount": {
+                    "_term": "Items",
+                    "field": "itemCount"
+                  },
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "number"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "placed": {
+                        "_label": "Placed"
+                      },
+                      "paid": {
+                        "_label": "Paid"
+                      },
+                      "packed": {
+                        "_label": "Packed"
+                      },
+                      "shipped": {
+                        "_label": "Shipped"
+                      },
+                      "delivered": {
+                        "_label": "Delivered"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      },
+                      "returned": {
+                        "_label": "Returned"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "sent": {
+                        "_label": "Sent"
+                      },
+                      "received": {
+                        "_label": "Received"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "next": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "shop": {
+                "component": "button",
+                "variant": "ghost",
+                "_title": "Keep shopping"
+              },
+              "orders": {
+                "component": "button",
+                "_title": "See my orders"
+              }
+            }
+          }
+        }
+      }
+    },
+    "order-timeline": {
+      "title": "One order: what happened to it, in order, beside its totals",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.orders.so1041.number",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "history": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "History",
+            "children": {
+              "timeline": {
+                "component": "timeline",
+                "_label": "Order history",
+                "entries": {
+                  "placed": {
+                    "title": "Placed",
+                    "time": "Nov 24, 15:02",
+                    "text": "Six oak chairs.",
+                    "icon": "check"
+                  },
+                  "paid": {
+                    "title": "Paid",
+                    "time": "Nov 24, 15:03",
+                    "text": "By card.",
+                    "icon": "check"
+                  },
+                  "packed": {
+                    "title": "Packed",
+                    "time": "Nov 25, 11:20",
+                    "icon": "check"
+                  },
+                  "shipped": {
+                    "title": "Shipped",
+                    "time": "Nov 26, 08:45",
+                    "text": "Tracking 1Z 999 AA1 0123 4567",
+                    "tone": "accent"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "totals": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Totals",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.orders.so1041",
+                "items": {
+                  "partyName": {
+                    "_term": "Customer",
+                    "field": "partyName"
+                  },
+                  "subtotal": {
+                    "_term": "Subtotal",
+                    "field": "subtotal",
+                    "format": "number"
+                  },
+                  "adjustments": {
+                    "_term": "Tax",
+                    "field": "adjustments",
+                    "format": "number"
+                  },
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "number"
+                  }
+                }
+              }
+            }
+          },
+          "items": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Items",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.orderItems",
+                "where": {
+                  "order": "so1041"
+                },
+                "columns": {
+                  "description": {
+                    "_title": "Item",
+                    "field": "description",
+                    "minWidth": 140
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "align": "end",
+                    "format": "number",
+                    "total": "sum"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 3
+            }
+          }
+        }
+      }
+    },
+    "orders-board": {
+      "title": "Orders in a column per status, from placed to delivered",
+      "root": {
+        "component": "panel",
+        "_title": "Orders",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.orders",
+            "columnField": "status",
+            "labelField": "number",
+            "columns": {
+              "placed": {
+                "_title": "Placed"
+              },
+              "paid": {
+                "_title": "Paid"
+              },
+              "shipped": {
+                "_title": "Shipped"
+              },
+              "delivered": {
+                "_title": "Delivered"
+              }
+            },
+            "card": {
+              "component": "business.order.orderSummaryCard",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.partyName",
+              "children": {
+                "figures": {
+                  "children": {
+                    "items": {
+                      "<-value": "$row.itemCount"
+                    },
+                    "total": {
+                      "<-value": "$row.total"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "returns-form": {
+      "title": "Return items of an order: which, how many and why",
+      "root": {
+        "component": "panel",
+        "_title": "Return items",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "item": {
+                "component": "selectField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Item",
+                "value": "i3",
+                "options": {
+                  "i3": {
+                    "_label": "Oak chair (6)"
+                  }
+                }
+              },
+              "quantity": {
+                "component": "numberField",
+                "_label": "How many",
+                "min": 1,
+                "max": 6,
+                "<-value": "$.data.returnRequests.r1.quantity"
+              },
+              "reason": {
+                "component": "selectField",
+                "_label": "Why",
+                "value": "damaged",
+                "options": {
+                  "damaged": {
+                    "_label": "Arrived damaged"
+                  },
+                  "wrong": {
+                    "_label": "Wrong item"
+                  },
+                  "unwanted": {
+                    "_label": "No longer wanted"
+                  }
+                }
+              },
+              "note": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Anything else?",
+                "rows": 3
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Request return",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d7bc629b2cd50a6e9d022fa1d884b897e9f3bb02bd1704cd7b1bb29c7be52e53"
+  }
+}

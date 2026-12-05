@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "772d74ce-2b55-51c5-8fc9-84d1afe1c45d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A court deadline joined with its matter and the filing that meets it",
+  "purposes": [
+    "deadlines with their matter",
+    "what is due in which case",
+    "deadline and filing at a glance"
+  ],
+  "composes": {
+    "deadline": {
+      "model": "industry.legal.filing.courtDeadline",
+      "dataset": "industry.legal.filing.sampleCourtDeadlines"
+    },
+    "matter": {
+      "model": "industry.legal.matter.matter",
+      "dataset": "industry.legal.matter.sampleMatters",
+      "join": "deadline.matter"
+    },
+    "filing": {
+      "model": "industry.legal.filing.filing",
+      "dataset": "industry.legal.filing.sampleFilings",
+      "join": "deadline.filing"
+    }
+  },
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Deadline",
+      "from": "deadline.title"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due",
+      "from": "deadline.dueOn"
+    },
+    "matterTitle": {
+      "type": "string",
+      "label": "Matter",
+      "from": "matter.title"
+    },
+    "responsible": {
+      "type": "string",
+      "label": "Responsible",
+      "from": "deadline.responsible"
+    },
+    "filingTitle": {
+      "type": "string",
+      "label": "Filing",
+      "from": "filing.title"
+    },
+    "filingStatus": {
+      "type": "string",
+      "label": "Filing status",
+      "from": "filing.status"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "deadline.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7cca7a87bacd8609b5eb430e6a646ce23fcb83fba55aba7ffdaf233773edfcff"
+  }
+}

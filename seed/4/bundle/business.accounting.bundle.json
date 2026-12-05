@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "039aa9c2-ed93-5b63-b5df-f067e35b68e0",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Accounting",
+  "summary": "Accounting: cashEntry, ledgerAccount, accountingPeriod, journalEntry, journalLine, bankStatementLine, fund, fundLine, release, statementRow",
+  "sources": [
+    "Silverston accounting (ideas)",
+    "Fowler accounts and posting rules (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "household",
+      "smallBusiness",
+      "enterprise",
+      "government",
+      "nonProfit"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "business.accounting.accountType",
+      "business.accounting.entryStatus",
+      "business.accounting.cashCategory",
+      "business.accounting.cashAccount",
+      "business.accounting.cashDirection",
+      "business.accounting.fundRestriction",
+      "business.accounting.usSmallBusinessAccounts"
+    ],
+    "models": [
+      "business.accounting.cashEntry",
+      "business.accounting.ledgerAccount",
+      "business.accounting.accountingPeriod",
+      "business.accounting.journalEntry",
+      "business.accounting.journalLine",
+      "business.accounting.bankStatementLine",
+      "business.accounting.fund",
+      "business.accounting.fundLine",
+      "business.accounting.release",
+      "business.accounting.statementRow"
+    ],
+    "lenses": [
+      "business.accounting.cashEntryToJournalEntry",
+      "business.accounting.journalLineToFundLine"
+    ],
+    "data": [
+      "business.accounting.sampleCashEntries",
+      "business.accounting.sampleLedgerAccounts",
+      "business.accounting.sampleAccountingPeriods",
+      "business.accounting.sampleJournalEntries",
+      "business.accounting.sampleJournalLines",
+      "business.accounting.sampleBankLines",
+      "business.accounting.sampleStatementRows"
+    ],
+    "logic": [
+      "business.accounting.logic"
+    ],
+    "patterns": [
+      "business.accounting.cashBook",
+      "business.accounting.ledger",
+      "business.accounting.entryForm",
+      "business.accounting.chartOfAccounts",
+      "business.accounting.trialBalance",
+      "business.accounting.incomeStatement",
+      "business.accounting.bankReconciliation"
+    ],
+    "apps": [
+      "business.accounting.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:41bc5beff316c7521de582df39c2ce170c0d8f4cad492774830d14f9d1bd350a"
+  }
+}

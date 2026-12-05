@@ -1,0 +1,483 @@
+{
+  "@part": {
+    "id": "160fe3e5-2c96-5b75-b5e8-afa90533504b",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Permits",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "permitApplications": {
+        "dataset": "industry.publicSector.permit.sampleApplications"
+      },
+      "reviewSteps": {
+        "dataset": "industry.publicSector.permit.sampleReviewSteps"
+      },
+      "permitFees": {
+        "dataset": "industry.publicSector.permit.samplePermitFees"
+      }
+    },
+    "logic": {
+      "industry.publicSector.permit.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Permits",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Permit applications",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "permitApplicationsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New application"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.permitApplications",
+            "columns": {
+              "number": {
+                "_title": "Number",
+                "field": "number",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "inReview": {
+                    "_label": "In review"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "issued": {
+                    "_label": "Issued"
+                  },
+                  "denied": {
+                    "_label": "Denied"
+                  },
+                  "expired": {
+                    "_label": "Expired"
+                  },
+                  "withdrawn": {
+                    "_label": "Withdrawn"
+                  }
+                }
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "building": {
+                    "_label": "Building"
+                  },
+                  "electrical": {
+                    "_label": "Electrical"
+                  },
+                  "plumbing": {
+                    "_label": "Plumbing"
+                  },
+                  "demolition": {
+                    "_label": "Demolition"
+                  },
+                  "sign": {
+                    "_label": "Sign"
+                  },
+                  "event": {
+                    "_label": "Special event"
+                  }
+                }
+              },
+              "siteAddress": {
+                "_title": "Site",
+                "field": "siteAddress",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "applicantName": {
+                "_title": "Applicant",
+                "field": "applicantName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "submittedOn": {
+                "_title": "Submitted",
+                "field": "submittedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#permitApplicationsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "application-detail": {
+      "title": "One application: its work and site beside its review and fees",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.permitApplications.bp2611.number",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Application",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.permitApplications.bp2611",
+                "items": {
+                  "type": {
+                    "_term": "Type",
+                    "field": "type",
+                    "options": {
+                      "building": {
+                        "_label": "Building"
+                      },
+                      "electrical": {
+                        "_label": "Electrical"
+                      },
+                      "plumbing": {
+                        "_label": "Plumbing"
+                      },
+                      "demolition": {
+                        "_label": "Demolition"
+                      },
+                      "sign": {
+                        "_label": "Sign"
+                      },
+                      "event": {
+                        "_label": "Special event"
+                      }
+                    }
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "submitted": {
+                        "_label": "Submitted"
+                      },
+                      "inReview": {
+                        "_label": "In review"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "issued": {
+                        "_label": "Issued"
+                      },
+                      "denied": {
+                        "_label": "Denied"
+                      },
+                      "expired": {
+                        "_label": "Expired"
+                      },
+                      "withdrawn": {
+                        "_label": "Withdrawn"
+                      }
+                    }
+                  },
+                  "applicantName": {
+                    "_term": "Applicant",
+                    "field": "applicantName"
+                  },
+                  "siteAddress": {
+                    "_term": "Site",
+                    "field": "siteAddress"
+                  },
+                  "description": {
+                    "_term": "Work",
+                    "field": "description"
+                  },
+                  "valuation": {
+                    "_term": "Valuation",
+                    "field": "valuation",
+                    "format": "currency"
+                  },
+                  "fees": {
+                    "_term": "Fees",
+                    "field": "fees",
+                    "format": "currency"
+                  },
+                  "submittedOn": {
+                    "_term": "Submitted",
+                    "field": "submittedOn"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "review",
+            "children": {
+              "review": {
+                "component": "table",
+                "<-items": "$.data.reviewSteps",
+                "columns": {
+                  "discipline": {
+                    "_title": "Discipline",
+                    "field": "discipline",
+                    "minWidth": 120
+                  },
+                  "reviewer": {
+                    "_title": "Reviewer",
+                    "field": "reviewer"
+                  },
+                  "outcome": {
+                    "_title": "Outcome",
+                    "field": "outcome",
+                    "options": {
+                      "pending": {
+                        "_label": "Pending"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "changesRequested": {
+                        "_label": "Changes requested"
+                      },
+                      "rejected": {
+                        "_label": "Rejected"
+                      }
+                    }
+                  },
+                  "dueOn": {
+                    "_title": "Due",
+                    "field": "dueOn",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "application": "bp2611"
+                },
+                "placement": {
+                  "_tab": "Review"
+                }
+              },
+              "fees": {
+                "component": "table",
+                "<-items": "$.data.permitFees",
+                "columns": {
+                  "description": {
+                    "_title": "Fee",
+                    "field": "description",
+                    "minWidth": 120
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "total": "sum"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "due": {
+                        "_label": "Due"
+                      },
+                      "paid": {
+                        "_label": "Paid"
+                      },
+                      "waived": {
+                        "_label": "Waived"
+                      },
+                      "refunded": {
+                        "_label": "Refunded"
+                      }
+                    }
+                  }
+                },
+                "where": {
+                  "application": "bp2611"
+                },
+                "placement": {
+                  "_tab": "Fees"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "review-progress": {
+      "title": "A permit’s plan review as steps beside the reviewers’ comments",
+      "root": {
+        "component": "panel",
+        "_title": "Plan review",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "steps": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Steps",
+            "children": {
+              "steps": {
+                "component": "stepper",
+                "orientation": "vertical",
+                "active": "structural",
+                "completed": [
+                  "intake",
+                  "zoning"
+                ],
+                "steps": {
+                  "intake": {
+                    "_label": "Intake"
+                  },
+                  "zoning": {
+                    "_label": "Zoning"
+                  },
+                  "structural": {
+                    "_label": "Structural"
+                  },
+                  "fire": {
+                    "_label": "Fire"
+                  },
+                  "issue": {
+                    "_label": "Issue"
+                  }
+                }
+              }
+            }
+          },
+          "comments": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Reviews",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.reviewSteps",
+                "columns": {
+                  "discipline": {
+                    "_title": "Discipline",
+                    "field": "discipline",
+                    "minWidth": 120
+                  },
+                  "outcome": {
+                    "_title": "Outcome",
+                    "field": "outcome",
+                    "options": {
+                      "pending": {
+                        "_label": "Pending"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "changesRequested": {
+                        "_label": "Changes requested"
+                      },
+                      "rejected": {
+                        "_label": "Rejected"
+                      }
+                    }
+                  },
+                  "comments": {
+                    "_title": "Comments",
+                    "field": "comments",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "application": "bp2611"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "permit-board": {
+      "title": "Permit applications in a column per status",
+      "root": {
+        "component": "panel",
+        "_title": "Permits",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.permitApplications",
+            "columnField": "status",
+            "columns": {
+              "submitted": {
+                "_title": "Submitted"
+              },
+              "inReview": {
+                "_title": "In review"
+              },
+              "approved": {
+                "_title": "Approved"
+              },
+              "issued": {
+                "_title": "Issued"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.siteAddress"
+            },
+            "labelField": "number"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dc2f06bd3543652f14f548382d4a42c3f1f696cf76eabf8c9b01c42ca47c507e"
+  }
+}

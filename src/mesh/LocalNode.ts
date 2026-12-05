@@ -28,12 +28,12 @@ export function createLocalOwnershipStore(epochOf: (address: string) => Promise<
             records.set(address, next);
             return next;
         },
-        renew: async (address, node, epoch, leaseMs) => {
+        renew: async (node, leases, leaseMs) => leases.flatMap(({ address, epoch }) => {
             const current = records.get(address);
-            if (current === undefined || current.node !== node || current.epoch !== epoch) return false;
+            if (current === undefined || current.node !== node || current.epoch !== epoch) return [];
             records.set(address, { ...current, leaseUntil: now() + leaseMs });
-            return true;
-        }
+            return [address];
+        })
     };
 }
 

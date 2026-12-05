@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "7916c5cf-e24d-5d5a-bd1d-d056af388c06",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "INV-1042",
+    "_subtitle": "Globex",
+    "children": {
+      "balance": {
+        "component": "stat",
+        "size": "sm",
+        "_label": "Balance",
+        "format": "currency",
+        "currency": "USD",
+        "value": 5600
+      },
+      "due": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm"
+        },
+        "children": {
+          "status": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "Overdue"
+          },
+          "date": {
+            "component": "text",
+            "muted": true,
+            "_text": "Due Oct 31"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The invoice number"
+    },
+    {
+      "path": "_subtitle",
+      "description": "Who it bills"
+    },
+    {
+      "path": "children.balance.value",
+      "description": "What is left to pay"
+    },
+    {
+      "path": "children.balance.currency",
+      "description": "The currency code"
+    },
+    {
+      "path": "children.due.children.status._text",
+      "description": "Its status"
+    },
+    {
+      "path": "children.due.children.status.tone",
+      "description": "The color of the status"
+    },
+    {
+      "path": "children.due.children.date._text",
+      "description": "When it is due"
+    }
+  ],
+  "summary": "An invoice on a card: its number, who it bills, the balance and the status",
+  "category": "content",
+  "purposes": [
+    "invoice card",
+    "invoice at a glance",
+    "what an invoice still owes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:93d249109e465f8b39c06b7b2ef7cbde9c69f497c1e61e4e4f160d4ae941ec13"
+  }
+}

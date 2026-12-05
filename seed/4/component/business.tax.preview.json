@@ -1,0 +1,253 @@
+{
+  "@part": {
+    "id": "78837c81-c406-5b1b-a227-1832bc8dcf52",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Tax",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "taxRates": {
+        "dataset": "business.tax.sampleTaxRates"
+      },
+      "taxExemptions": {
+        "dataset": "business.tax.sampleTaxExemptions"
+      },
+      "taxTotals": {
+        "dataset": "business.tax.sampleTaxTotals"
+      }
+    },
+    "logic": {
+      "business.tax.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Tax",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Tax rates",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "taxRateTableSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add rate"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.taxRates",
+            "columns": {
+              "jurisdiction": {
+                "_title": "Jurisdiction",
+                "field": "jurisdiction",
+                "sortable": true,
+                "minWidth": 140,
+                "options": {
+                  "us": {
+                    "_label": "United States"
+                  },
+                  "usNy": {
+                    "_label": "New York"
+                  },
+                  "usCa": {
+                    "_label": "California"
+                  },
+                  "de": {
+                    "_label": "Germany"
+                  }
+                }
+              },
+              "rate": {
+                "_title": "Rate (%)",
+                "field": "rate",
+                "sortable": true,
+                "align": "end"
+              },
+              "taxType": {
+                "_title": "Tax",
+                "field": "taxType",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "salesTax": {
+                    "_label": "Sales tax"
+                  },
+                  "vat": {
+                    "_label": "VAT"
+                  },
+                  "gst": {
+                    "_label": "GST"
+                  },
+                  "withholding": {
+                    "_label": "Withholding"
+                  }
+                }
+              },
+              "taxCategory": {
+                "_title": "Category",
+                "field": "taxCategory",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "standard": {
+                    "_label": "Standard"
+                  },
+                  "reduced": {
+                    "_label": "Reduced"
+                  },
+                  "zero": {
+                    "_label": "Zero rated"
+                  },
+                  "exempt": {
+                    "_label": "Exempt"
+                  }
+                }
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#taxRateTableSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "tax-summary": {
+      "title": "Taxable sales and tax due by period, as a chart and a table",
+      "root": {
+        "component": "panel",
+        "_title": "Tax summary",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "_title": "Tax due",
+            "x": "period",
+            "legend": "none",
+            "format": "currency",
+            "currency": "USD",
+            "<-records": "$.data.taxTotals",
+            "series": {
+              "tax": {
+                "field": "tax",
+                "_label": "Tax"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.taxTotals",
+            "columns": {
+              "period": {
+                "_title": "Period",
+                "field": "period",
+                "minWidth": 110
+              },
+              "taxable": {
+                "_title": "Taxable",
+                "field": "taxable",
+                "align": "end",
+                "format": "number"
+              },
+              "tax": {
+                "_title": "Tax",
+                "field": "tax",
+                "align": "end",
+                "format": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "exemptions": {
+      "title": "Parties exempt from a tax, with their certificates",
+      "root": {
+        "component": "panel",
+        "_title": "Exemptions",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "taxExemptionListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add exemption"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.taxExemptions",
+            "columns": {
+              "name": {
+                "_title": "Party",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "certificateNumber": {
+                "_title": "Certificate",
+                "field": "certificateNumber",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#taxExemptionListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6339768886f55bf3f7913aa5daf4ea485570a6df131a57cb4bc9e9a2d7a7e712"
+  }
+}

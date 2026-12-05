@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "b23dd4a9-07b6-570a-b06c-b10755f90568",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Identifiers",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "identifiers": {
+        "dataset": "universal.identifier.sampleIdentifiers"
+      }
+    },
+    "logic": {
+      "universal.identifier.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Identifiers",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Identifiers",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "identifiersPanelSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add identifier"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.identifiers",
+            "columns": {
+              "scheme": {
+                "_title": "Scheme",
+                "field": "scheme",
+                "sortable": true
+              },
+              "value": {
+                "_title": "Value",
+                "field": "value",
+                "sortable": true
+              },
+              "subject": {
+                "_title": "Of",
+                "field": "subject",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              }
+            },
+            "<-filter": "#identifiersPanelSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8b6488313f16545ede4d22f992b82f560d3b230dd199479cf6e980f59d131b28"
+  }
+}

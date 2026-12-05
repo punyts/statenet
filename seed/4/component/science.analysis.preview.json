@@ -1,0 +1,288 @@
+{
+  "@part": {
+    "id": "d900c6c8-4eef-529e-a06d-6f7bcc62203e",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Analysis",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "analyses": {
+        "dataset": "science.analysis.sampleAnalyses"
+      },
+      "results": {
+        "dataset": "science.analysis.sampleResults"
+      },
+      "notebooks": {
+        "dataset": "science.analysis.sampleNotebooks"
+      }
+    },
+    "logic": {
+      "science.analysis.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Analysis",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Results",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "resultTableSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.results",
+            "columns": {
+              "group": {
+                "_title": "Group",
+                "field": "group",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "value": {
+                "_title": "Value",
+                "field": "value",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "pValue": {
+                "_title": "p",
+                "field": "pValue",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "statistic": {
+                "_title": "Statistic",
+                "field": "statistic",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "mean": {
+                    "_label": "Mean"
+                  },
+                  "median": {
+                    "_label": "Median"
+                  },
+                  "standardDeviation": {
+                    "_label": "Standard deviation"
+                  },
+                  "correlation": {
+                    "_label": "Correlation"
+                  },
+                  "slope": {
+                    "_label": "Slope"
+                  },
+                  "difference": {
+                    "_label": "Difference"
+                  }
+                }
+              },
+              "lower": {
+                "_title": "Lower",
+                "field": "lower",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "upper": {
+                "_title": "Upper",
+                "field": "upper",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#resultTableSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "chart-builder": {
+      "title": "Pick a chart type and fields and see the chart",
+      "root": {
+        "component": "panel",
+        "_title": "Chart",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "settings": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Settings",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "type": {
+                    "component": "selectField",
+                    "_label": "Type",
+                    "value": "bar",
+                    "options": {
+                      "bar": {
+                        "_label": "Bar"
+                      },
+                      "line": {
+                        "_label": "Line"
+                      },
+                      "scatter": {
+                        "_label": "Scatter"
+                      }
+                    }
+                  },
+                  "x": {
+                    "component": "selectField",
+                    "_label": "Across",
+                    "value": "group",
+                    "options": {
+                      "group": {
+                        "_label": "Group"
+                      },
+                      "statistic": {
+                        "_label": "Statistic"
+                      }
+                    }
+                  },
+                  "y": {
+                    "component": "selectField",
+                    "_label": "Value",
+                    "value": "value",
+                    "options": {
+                      "value": {
+                        "_label": "Value"
+                      },
+                      "lower": {
+                        "_label": "Lower"
+                      },
+                      "upper": {
+                        "_label": "Upper"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Growth by group",
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "group",
+                "legend": "bottom",
+                "fractionDigits": 1,
+                "<-records": "$.data.results",
+                "series": {
+                  "lower": {
+                    "field": "lower",
+                    "_label": "Lower"
+                  },
+                  "value": {
+                    "field": "value",
+                    "_label": "Value"
+                  },
+                  "upper": {
+                    "field": "upper",
+                    "_label": "Upper"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "notebook-view": {
+      "title": "A notebook: text, a query and a chart in order",
+      "root": {
+        "component": "panel",
+        "_title": "Growth under warming",
+        "children": {
+          "intro": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Notes",
+            "children": {
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.notebooks.growth.cells.intro.text"
+              }
+            }
+          },
+          "query": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Query",
+            "children": {
+              "code": {
+                "component": "codeBlock",
+                "language": "text",
+                "wrap": true,
+                "code": "results where analysis = treatment"
+              }
+            }
+          },
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Mean growth by group",
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "group",
+                "legend": "none",
+                "fractionDigits": 1,
+                "<-records": "$.data.results",
+                "series": {
+                  "value": {
+                    "field": "value",
+                    "_label": "Growth (g)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c0eeb38575524e94dcb2cb5a8acc4e7cdd9e52dcccb29d2e75c896ff6aa32dae"
+  }
+}

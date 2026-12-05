@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "3600b9e1-3a44-590d-b102-df2eaa414d33",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "PAY-5501",
+    "_subtitle": "Acme Corporation",
+    "children": {
+      "amount": {
+        "component": "stat",
+        "size": "sm",
+        "_label": "Amount",
+        "format": "currency",
+        "currency": "USD",
+        "value": 1555.2
+      },
+      "tags": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm"
+        },
+        "children": {
+          "method": {
+            "component": "badge",
+            "_text": "Card"
+          },
+          "status": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Settled"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The payment number"
+    },
+    {
+      "path": "_subtitle",
+      "description": "Who paid or was paid"
+    },
+    {
+      "path": "children.amount.value",
+      "description": "The amount"
+    },
+    {
+      "path": "children.amount.currency",
+      "description": "The currency code"
+    },
+    {
+      "path": "children.tags.children.method._text",
+      "description": "How it was paid"
+    },
+    {
+      "path": "children.tags.children.status._text",
+      "description": "Its status"
+    },
+    {
+      "path": "children.tags.children.status.tone",
+      "description": "The color of the status"
+    }
+  ],
+  "summary": "A payment on a card: its amount, who paid, the method and the status",
+  "category": "content",
+  "purposes": [
+    "payment card",
+    "payment at a glance",
+    "receipt summary card"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a51468cf12812cf7f17a1d7bce7638f2912c1bf24a35259efd57fe7310ef6ea6"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "f026f8a6-d1c4-510d-99a9-785a32ef7a2e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Lisbon in spring",
+    "_subtitle": "10 to 17 April 2027, Lisbon and Sintra",
+    "children": {
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "sm"
+        },
+        "children": {
+          "cost": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Cost",
+            "format": "currency",
+            "currency": "EUR",
+            "value": 1440
+          },
+          "nights": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Nights",
+            "value": 7
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The trip’s name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "Its dates and destinations"
+    },
+    {
+      "path": "children.figures.children.cost.value",
+      "description": "What it costs, the sum of its bookings"
+    },
+    {
+      "path": "children.figures.children.cost.currency",
+      "description": "The currency of the cost"
+    },
+    {
+      "path": "children.figures.children.nights.value",
+      "description": "How many nights it lasts"
+    }
+  ],
+  "summary": "A trip on a card: its name, dates and destinations, what it costs and how many days are left",
+  "category": "content",
+  "purposes": [
+    "trip summary card",
+    "next trip at a glance",
+    "cost and dates of a trip"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a82012eeb4f12309ab40f5a0ef32deeb8d94ec71108d133719a661c6bbf5183d"
+  }
+}

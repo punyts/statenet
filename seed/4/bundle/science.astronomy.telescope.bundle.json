@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "2f466bb7-a8c2-5c36-b1be-006809b13b58",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Telescopes",
+  "summary": "Telescopes: telescope, instrumentConfig",
+  "sources": [
+    "IVOA ObsCore (ideas: facility_name, instrument_name)",
+    "FITS TELESCOP, INSTRUME, FILTER keywords",
+    "SVO filter profile service (filter names)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "science.astronomy.telescope.telescopeStatus",
+      "science.astronomy.telescope.filter",
+      "science.astronomy.telescope.detectorKind"
+    ],
+    "models": [
+      "science.astronomy.telescope.telescope",
+      "science.astronomy.telescope.instrumentConfig"
+    ],
+    "lenses": [
+      "science.astronomy.telescope.telescopeToInstrument"
+    ],
+    "data": [
+      "science.astronomy.telescope.sampleTelescopes",
+      "science.astronomy.telescope.sampleInstrumentConfigs"
+    ],
+    "logic": [
+      "science.astronomy.telescope.logic"
+    ],
+    "patterns": [
+      "science.astronomy.telescope.telescopeList",
+      "science.astronomy.telescope.siteMap",
+      "science.astronomy.telescope.instrumentCards"
+    ],
+    "apps": [
+      "science.astronomy.telescope.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1c5eba6acf632479bbd7a8e0134ffdc5b1906e746ebf87bdef16d0a61f96f6f"
+  }
+}

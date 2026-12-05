@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "add3e323-d46e-53c2-99ac-025786e299b4",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Payroll",
+  "summary": "Payroll: payRun, payslip, deduction, payslipSummary",
+  "sources": [
+    "Silverston payroll (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "us",
+      "de"
+    ]
+  },
+  "parts": {
+    "references": [
+      "business.payroll.payRunStatus",
+      "business.payroll.deductionType"
+    ],
+    "models": [
+      "business.payroll.payRun",
+      "business.payroll.payslip",
+      "business.payroll.deduction",
+      "business.payroll.payslipSummary"
+    ],
+    "lenses": [
+      "business.payroll.payRunToJournalEntry"
+    ],
+    "data": [
+      "business.payroll.samplePayRuns",
+      "business.payroll.samplePayslips"
+    ],
+    "logic": [
+      "business.payroll.logic"
+    ],
+    "patterns": [
+      "business.payroll.payRunWizard",
+      "business.payroll.payslipView",
+      "business.payroll.payRunsList"
+    ],
+    "apps": [
+      "business.payroll.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0d09ae02174bdcff998c480541d113493698c8a7185a7901c7ad901e2c82d5db"
+  }
+}

@@ -62,6 +62,110 @@
         }
       ]
     },
+    "subtotalOfCartsOnLineTotal": {
+      "when": {
+        "path": "$.data.cartLines.{id}.lineTotal",
+        "if": "!!$.data.cartLines.{id}.cart && !!at($.data.carts, $.data.cartLines.{id}.cart)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $.data.cartLines.{id}.cart }}.subtotal",
+          "value": "{{ sumWhere($.data.cartLines, 'lineTotal', { cart: $.data.cartLines.{id}.cart }) }}"
+        }
+      ]
+    },
+    "subtotalOfCartsOnJoin": {
+      "when": {
+        "path": "$.data.cartLines.{id}.cart",
+        "if": "!!$trigger && !!at($.data.carts, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $trigger }}.subtotal",
+          "value": "{{ sumWhere($.data.cartLines, 'lineTotal', { cart: $trigger }) }}"
+        }
+      ]
+    },
+    "subtotalOfCartsOnLeave": {
+      "when": {
+        "path": "$.data.cartLines.{id}.cart",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.carts, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $previous }}.subtotal",
+          "value": "{{ sumWhere($.data.cartLines, 'lineTotal', { cart: $previous }) }}"
+        }
+      ]
+    },
+    "subtotalOfCartsOnRemove": {
+      "when": {
+        "path": "$.data.cartLines.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.cart && !!at($.data.carts, $previous.cart)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $previous.cart }}.subtotal",
+          "value": "{{ sumWhere($.data.cartLines, 'lineTotal', { cart: $previous.cart }) }}"
+        }
+      ]
+    },
+    "itemCountOfCartsOnQuantity": {
+      "when": {
+        "path": "$.data.cartLines.{id}.quantity",
+        "if": "!!$.data.cartLines.{id}.cart && !!at($.data.carts, $.data.cartLines.{id}.cart)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $.data.cartLines.{id}.cart }}.itemCount",
+          "value": "{{ sumWhere($.data.cartLines, 'quantity', { cart: $.data.cartLines.{id}.cart }) }}"
+        }
+      ]
+    },
+    "itemCountOfCartsOnJoin": {
+      "when": {
+        "path": "$.data.cartLines.{id}.cart",
+        "if": "!!$trigger && !!at($.data.carts, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $trigger }}.itemCount",
+          "value": "{{ sumWhere($.data.cartLines, 'quantity', { cart: $trigger }) }}"
+        }
+      ]
+    },
+    "itemCountOfCartsOnLeave": {
+      "when": {
+        "path": "$.data.cartLines.{id}.cart",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.carts, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $previous }}.itemCount",
+          "value": "{{ sumWhere($.data.cartLines, 'quantity', { cart: $previous }) }}"
+        }
+      ]
+    },
+    "itemCountOfCartsOnRemove": {
+      "when": {
+        "path": "$.data.cartLines.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.cart && !!at($.data.carts, $previous.cart)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.carts.{{ $previous.cart }}.itemCount",
+          "value": "{{ sumWhere($.data.cartLines, 'quantity', { cart: $previous.cart }) }}"
+        }
+      ]
+    },
     "emptyNotCheckedOut": {
       "when": {
         "path": "$.data.carts.{id}.status",
@@ -77,7 +181,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:ca8cc58619f0017e27886a62b77a618e808dc1d979332b188c3f66ff24d5092a"
+    "version": "2.0.0",
+    "hash": "sha256:3fdd6728828c142f82a22c271c7c6fb2c3fc527a5c276b87518115b3fe05293f"
   }
 }

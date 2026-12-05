@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "33c7d894-2271-5c5f-ad2c-260df53d2249",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "CNC router 2",
+    "_subtitle": "Machining",
+    "children": {
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "rate": {
+            "component": "stat",
+            "_label": "Units per hour",
+            "value": 12
+          },
+          "efficiency": {
+            "component": "stat",
+            "_label": "Efficiency",
+            "value": 71,
+            "format": "percent"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The work center name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The area"
+    },
+    {
+      "path": "children.figures.children.rate.value",
+      "description": "The units per hour"
+    },
+    {
+      "path": "children.figures.children.efficiency.value",
+      "description": "The efficiency"
+    }
+  ],
+  "summary": "A work center on a card: name, area, rate and efficiency",
+  "category": "content",
+  "purposes": [
+    "work center card",
+    "machine status at a glance",
+    "line efficiency tile"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d2aa052c3f9e90f3ddecc05660090f3189edb6d404518e0568dc88b2f65245c4"
+  }
+}

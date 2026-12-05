@@ -1,0 +1,345 @@
+{
+  "@part": {
+    "id": "98f11b11-11e9-5c5c-9e60-f028420f763b",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Underwriting",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "submissions": {
+        "dataset": "industry.insurance.underwriting.sampleSubmissions"
+      },
+      "riskAssessments": {
+        "dataset": "industry.insurance.underwriting.sampleRiskAssessments"
+      }
+    },
+    "logic": {
+      "industry.insurance.underwriting.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Underwriting",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Submissions",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.submissions",
+            "columnField": "status",
+            "columns": {
+              "received": {
+                "_title": "Received"
+              },
+              "inReview": {
+                "_title": "In review"
+              },
+              "quoted": {
+                "_title": "Quoted"
+              },
+              "bound": {
+                "_title": "Bound"
+              },
+              "declined": {
+                "_title": "Declined"
+              },
+              "withdrawn": {
+                "_title": "Withdrawn"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.applicantName",
+              "<-_subtitle": "$row.reference"
+            },
+            "labelField": "applicantName"
+          }
+        }
+      }
+    },
+    "risk-decision": {
+      "title": "A submission’s risk score on a meter beside the decision form",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.submissions.sub81.applicantName",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "risk": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Risk",
+            "children": {
+              "score": {
+                "component": "meter",
+                "_label": "Risk score",
+                "<-value": "$.data.riskAssessments.ra81.score",
+                "max": 100,
+                "high": 70,
+                "format": "number"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.submissions.sub81",
+                "items": {
+                  "reference": {
+                    "_term": "Reference",
+                    "field": "reference"
+                  },
+                  "line": {
+                    "_term": "Line",
+                    "field": "line",
+                    "options": {
+                      "personalAuto": {
+                        "_label": "Personal auto"
+                      },
+                      "homeowners": {
+                        "_label": "Homeowners"
+                      },
+                      "commercialProperty": {
+                        "_label": "Commercial property"
+                      },
+                      "generalLiability": {
+                        "_label": "General liability"
+                      },
+                      "workersComp": {
+                        "_label": "Workers’ compensation"
+                      },
+                      "termLife": {
+                        "_label": "Term life"
+                      }
+                    }
+                  },
+                  "requestedLimit": {
+                    "_term": "Limit asked",
+                    "field": "requestedLimit",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "broker": {
+                    "_term": "Broker",
+                    "field": "broker"
+                  }
+                }
+              },
+              "factors": {
+                "component": "text",
+                "<-_text": "$.data.riskAssessments.ra81.factors"
+              }
+            }
+          },
+          "decide": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Decision",
+            "children": {
+              "form": {
+                "component": "form",
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "collapseBelow": "sm",
+                  "gap": "md"
+                },
+                "children": {
+                  "decision": {
+                    "component": "selectField",
+                    "_label": "Decision",
+                    "options": {
+                      "accept": {
+                        "_label": "Accept"
+                      },
+                      "acceptWithConditions": {
+                        "_label": "Accept with conditions"
+                      },
+                      "refer": {
+                        "_label": "Refer"
+                      },
+                      "decline": {
+                        "_label": "Decline"
+                      }
+                    },
+                    "<-value": "$.data.riskAssessments.ra81.decision"
+                  },
+                  "premium": {
+                    "component": "numberField",
+                    "_label": "Premium",
+                    "<-value": "$.data.riskAssessments.ra81.premium"
+                  },
+                  "conditions": {
+                    "component": "textareaField",
+                    "placement": {
+                      "span": 2
+                    },
+                    "_label": "Conditions",
+                    "rows": 3,
+                    "<-value": "$.data.riskAssessments.ra81.conditions"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "refer": {
+                      "component": "button",
+                      "variant": "soft",
+                      "_title": "Refer"
+                    },
+                    "save": {
+                      "component": "button",
+                      "icon": "check",
+                      "_title": "Decide",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "submission-list": {
+      "title": "Every submission with its applicant, line, limit and status",
+      "root": {
+        "component": "panel",
+        "_title": "Submissions",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "submissionsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New submission"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.submissions",
+            "columns": {
+              "applicantName": {
+                "_title": "Applicant",
+                "field": "applicantName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "received": {
+                    "_label": "Received"
+                  },
+                  "inReview": {
+                    "_label": "In review"
+                  },
+                  "quoted": {
+                    "_label": "Quoted"
+                  },
+                  "bound": {
+                    "_label": "Bound"
+                  },
+                  "declined": {
+                    "_label": "Declined"
+                  },
+                  "withdrawn": {
+                    "_label": "Withdrawn"
+                  }
+                }
+              },
+              "line": {
+                "_title": "Line",
+                "field": "line",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "personalAuto": {
+                    "_label": "Personal auto"
+                  },
+                  "homeowners": {
+                    "_label": "Homeowners"
+                  },
+                  "commercialProperty": {
+                    "_label": "Commercial property"
+                  },
+                  "generalLiability": {
+                    "_label": "General liability"
+                  },
+                  "workersComp": {
+                    "_label": "Workers’ compensation"
+                  },
+                  "termLife": {
+                    "_label": "Term life"
+                  }
+                }
+              },
+              "broker": {
+                "_title": "Broker",
+                "field": "broker",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "requestedLimit": {
+                "_title": "Limit",
+                "field": "requestedLimit",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "receivedOn": {
+                "_title": "Received",
+                "field": "receivedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#submissionsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4390aad2c7e73fb5f2740c5c5d6ea1e9c024f93388f0281f22eb5553097043f8"
+  }
+}

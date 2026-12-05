@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "a9d79e0c-8db1-5eb4-bef3-6245739338c7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A bid package joined with its site: the package, bidder, site, superintendent and total",
+  "purposes": [
+    "bid packages with their site",
+    "bids by job and superintendent",
+    "bid summary"
+  ],
+  "composes": {
+    "package": {
+      "model": "industry.construction.bid.bidPackage",
+      "dataset": "industry.construction.bid.sampleBidPackages"
+    },
+    "site": {
+      "model": "industry.construction.site.jobSite",
+      "dataset": "industry.construction.site.sampleSites",
+      "join": "package.site"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Number",
+      "from": "package.number"
+    },
+    "name": {
+      "type": "string",
+      "label": "Package",
+      "from": "package.name"
+    },
+    "bidder": {
+      "type": "string",
+      "label": "Bidder",
+      "from": "package.bidder"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site",
+      "from": "site.name"
+    },
+    "superintendent": {
+      "type": "string",
+      "label": "Superintendent",
+      "from": "site.superintendent"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due",
+      "from": "package.dueOn"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "package.status"
+    },
+    "total": {
+      "type": "number",
+      "label": "Total",
+      "from": "package.total"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:082571db77b777682ff2faa16402bf44e09c38a3568e3c8c0997628d139ee2ea"
+  }
+}

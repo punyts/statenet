@@ -1,0 +1,64 @@
+{
+  "@part": {
+    "id": "ee2fe9c6-cd47-5bf8-b063-2159c022184a",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Monitoring stations",
+  "summary": "Monitoring stations: station, reading",
+  "sources": [
+    "OGC SensorThings API Thing and Location (ideas)",
+    "WMO OSCAR/Surface station metadata (ideas)",
+    "W3C SOSA-SSN (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "science.earth.station.stationKind",
+      "science.earth.station.stationStatus"
+    ],
+    "models": [
+      "science.earth.station.station",
+      "science.earth.station.reading"
+    ],
+    "lenses": [
+      "science.earth.station.readingToObservation"
+    ],
+    "data": [
+      "science.earth.station.sampleStations",
+      "science.earth.station.sampleReadings"
+    ],
+    "logic": [
+      "science.earth.station.logic"
+    ],
+    "patterns": [
+      "science.earth.station.stationList",
+      "science.earth.station.stationMap",
+      "science.earth.station.readingChart",
+      "science.earth.station.stationDetail"
+    ],
+    "apps": [
+      "science.earth.station.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:75fe603af1400fb43dd3fe4dffeb853c6c31009d2028b80aa290152fe2b8516b"
+  }
+}

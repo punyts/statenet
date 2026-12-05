@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "8d60ee22-f6e1-595e-b1bd-ac55fb1db705",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Orders",
+  "summary": "Orders: order, enterpriseOrder, orderItem, adjustment, orderRole, returnRequest, orderLine",
+  "sources": [
+    "Silverston order (ideas)",
+    "schema.org Order (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "business.order.orderStatus",
+      "business.order.adjustmentType",
+      "business.order.orderRoleType",
+      "business.order.returnStatus"
+    ],
+    "models": [
+      "business.order.order",
+      "business.order.enterpriseOrder",
+      "business.order.orderItem",
+      "business.order.adjustment",
+      "business.order.orderRole",
+      "business.order.returnRequest",
+      "business.order.orderLine"
+    ],
+    "lenses": [
+      "business.order.orderItemToShipmentItem"
+    ],
+    "data": [
+      "business.order.sampleOrders",
+      "business.order.sampleOrderItems",
+      "business.order.sampleAdjustments",
+      "business.order.sampleReturns"
+    ],
+    "logic": [
+      "business.order.logic"
+    ],
+    "components": [
+      "business.order.orderSummaryCard"
+    ],
+    "patterns": [
+      "business.order.bag",
+      "business.order.checkoutWizard",
+      "business.order.confirmation",
+      "business.order.orderTimeline",
+      "business.order.ordersBoard",
+      "business.order.returnsForm"
+    ],
+    "apps": [
+      "business.order.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:839ae83e5f081c3b3c39f5b5abd0efa73c984ee2048787ae6a01a6bf3a6f67c1"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "ba0aebc6-7a7f-5155-8235-30abc8a31743",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A section joined with its document: the document’s title, status and version beside the section",
+  "purposes": [
+    "sections with their document",
+    "which document a section is in",
+    "sections of documents in review"
+  ],
+  "composes": {
+    "section": {
+      "model": "common.document.section",
+      "dataset": "common.document.sampleSections"
+    },
+    "document": {
+      "model": "common.document.document",
+      "dataset": "common.document.sampleDocuments",
+      "join": "section.document"
+    }
+  },
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Section",
+      "from": "section.title"
+    },
+    "documentTitle": {
+      "type": "string",
+      "label": "Document",
+      "from": "document.title"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "common.document.documentStatus",
+      "from": "document.status"
+    },
+    "version": {
+      "type": "integer",
+      "label": "Version",
+      "from": "document.version"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:017afd08afa2cd48d6d277396d27f0f3b07a10d69b248e6f5415e547cb0fc98f"
+  }
+}

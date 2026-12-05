@@ -1,0 +1,253 @@
+{
+  "@part": {
+    "id": "0f0265ca-a37b-5d59-9bf5-245b42250e67",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Occurrences",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "occurrences": {
+        "dataset": "science.occurrence.sampleOccurrences"
+      },
+      "identifications": {
+        "dataset": "science.occurrence.sampleIdentifications"
+      },
+      "specimens": {
+        "dataset": "science.occurrence.sampleSpecimens"
+      }
+    },
+    "logic": {
+      "science.occurrence.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Occurrences",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Occurrences",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Occurrences",
+            "lat": 54.1,
+            "lng": -2.7,
+            "zoom": 9,
+            "<-markers": "$.data.occurrences"
+          },
+          "list": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Records",
+            "children": {
+              "list": {
+                "component": "table",
+                "<-items": "$.data.occurrences",
+                "columns": {
+                  "scientificName": {
+                    "_title": "Species",
+                    "field": "scientificName",
+                    "sortable": true
+                  },
+                  "count": {
+                    "_title": "Count",
+                    "field": "count",
+                    "sortable": true,
+                    "align": "end"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "species-checklist": {
+      "title": "The species recorded, how many and when",
+      "root": {
+        "component": "panel",
+        "_title": "Species checklist",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "checklistSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add record"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.occurrences",
+            "columns": {
+              "scientificName": {
+                "_title": "Species",
+                "field": "scientificName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "count": {
+                "_title": "Count",
+                "field": "count",
+                "sortable": true,
+                "align": "end"
+              },
+              "eventDate": {
+                "_title": "Date",
+                "field": "eventDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "locality": {
+                "_title": "Locality",
+                "field": "locality",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "lifeStage": {
+                "_title": "Life stage",
+                "field": "lifeStage",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "egg": {
+                    "_label": "Egg"
+                  },
+                  "larva": {
+                    "_label": "Larva"
+                  },
+                  "juvenile": {
+                    "_label": "Juvenile"
+                  },
+                  "adult": {
+                    "_label": "Adult"
+                  },
+                  "unknown": {
+                    "_label": "Unknown"
+                  }
+                }
+              },
+              "recordedBy": {
+                "_title": "Recorded by",
+                "field": "recordedBy",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#checklistSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "specimen-label": {
+      "title": "A specimen label: the name, place, date, collector and catalogue number, with a ",
+      "root": {
+        "component": "panel",
+        "_title": "Specimen label",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "label": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Label",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.specimens.sp1",
+                "items": {
+                  "scientificName": {
+                    "_term": "Name",
+                    "field": "scientificName"
+                  },
+                  "locality": {
+                    "_term": "Locality",
+                    "field": "locality"
+                  },
+                  "eventDate": {
+                    "_term": "Date",
+                    "field": "eventDate"
+                  },
+                  "recordedBy": {
+                    "_term": "Collector",
+                    "field": "recordedBy"
+                  },
+                  "catalogNumber": {
+                    "_term": "Catalogue number",
+                    "field": "catalogNumber"
+                  },
+                  "institutionName": {
+                    "_term": "Institution",
+                    "field": "institutionName"
+                  }
+                }
+              }
+            }
+          },
+          "code": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Code",
+            "children": {
+              "qr": {
+                "component": "qrCode",
+                "value": "FL-H-00412",
+                "_label": "FL-H-00412"
+              },
+              "print": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "print": {
+                    "component": "button",
+                    "icon": "printer",
+                    "_title": "Print"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:deb1278d469d6b7b122b04da851890910d5067b4f0e167be2cdbaa30fc28cb04"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "532f38b0-4f22-51d5-8f52-32bac7d7101d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A quote with its supplier’s rating, on-time rate and usual lead time, read-only for views",
+  "purposes": [
+    "quotes with supplier ratings",
+    "price against reliability",
+    "which quote to accept"
+  ],
+  "composes": {
+    "quote": {
+      "model": "business.procurement.quote",
+      "dataset": "business.procurement.sampleQuotes"
+    },
+    "supplier": {
+      "model": "business.procurement.supplier",
+      "dataset": "business.procurement.sampleSuppliers",
+      "join": "quote.supplier"
+    }
+  },
+  "fields": {
+    "supplierName": {
+      "type": "string",
+      "label": "Supplier",
+      "from": "quote.supplierName"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount",
+      "from": "quote.amount"
+    },
+    "leadTimeDays": {
+      "type": "integer",
+      "label": "Lead time (days)",
+      "from": "quote.leadTimeDays"
+    },
+    "validUntil": {
+      "type": "date",
+      "label": "Valid until",
+      "from": "quote.validUntil"
+    },
+    "best": {
+      "type": "boolean",
+      "label": "Best price",
+      "from": "quote.best"
+    },
+    "rating": {
+      "type": "number",
+      "label": "Supplier rating",
+      "from": "supplier.rating"
+    },
+    "onTime": {
+      "type": "number",
+      "label": "On time (%)",
+      "from": "supplier.onTime"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c4fafdb2b650d9eac81e6979c6106e074c1ec489afa97394d02c0691dfaa4219"
+  }
+}

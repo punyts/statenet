@@ -64,6 +64,110 @@
         }
       ]
     },
+    "enrolledOfClinicalTrialsOnEnrolled": {
+      "when": {
+        "path": "$.data.trialSites.{id}.enrolled",
+        "if": "!!$.data.trialSites.{id}.trial && !!at($.data.clinicalTrials, $.data.trialSites.{id}.trial)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $.data.trialSites.{id}.trial }}.enrolled",
+          "value": "{{ sumWhere($.data.trialSites, 'enrolled', { trial: $.data.trialSites.{id}.trial }) }}"
+        }
+      ]
+    },
+    "enrolledOfClinicalTrialsOnJoin": {
+      "when": {
+        "path": "$.data.trialSites.{id}.trial",
+        "if": "!!$trigger && !!at($.data.clinicalTrials, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $trigger }}.enrolled",
+          "value": "{{ sumWhere($.data.trialSites, 'enrolled', { trial: $trigger }) }}"
+        }
+      ]
+    },
+    "enrolledOfClinicalTrialsOnLeave": {
+      "when": {
+        "path": "$.data.trialSites.{id}.trial",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.clinicalTrials, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $previous }}.enrolled",
+          "value": "{{ sumWhere($.data.trialSites, 'enrolled', { trial: $previous }) }}"
+        }
+      ]
+    },
+    "enrolledOfClinicalTrialsOnRemove": {
+      "when": {
+        "path": "$.data.trialSites.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.trial && !!at($.data.clinicalTrials, $previous.trial)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $previous.trial }}.enrolled",
+          "value": "{{ sumWhere($.data.trialSites, 'enrolled', { trial: $previous.trial }) }}"
+        }
+      ]
+    },
+    "targetEnrolmentOfClinicalTrialsOnTargetEnrolment": {
+      "when": {
+        "path": "$.data.trialSites.{id}.targetEnrolment",
+        "if": "!!$.data.trialSites.{id}.trial && !!at($.data.clinicalTrials, $.data.trialSites.{id}.trial)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $.data.trialSites.{id}.trial }}.targetEnrolment",
+          "value": "{{ sumWhere($.data.trialSites, 'targetEnrolment', { trial: $.data.trialSites.{id}.trial }) }}"
+        }
+      ]
+    },
+    "targetEnrolmentOfClinicalTrialsOnJoin": {
+      "when": {
+        "path": "$.data.trialSites.{id}.trial",
+        "if": "!!$trigger && !!at($.data.clinicalTrials, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $trigger }}.targetEnrolment",
+          "value": "{{ sumWhere($.data.trialSites, 'targetEnrolment', { trial: $trigger }) }}"
+        }
+      ]
+    },
+    "targetEnrolmentOfClinicalTrialsOnLeave": {
+      "when": {
+        "path": "$.data.trialSites.{id}.trial",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.clinicalTrials, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $previous }}.targetEnrolment",
+          "value": "{{ sumWhere($.data.trialSites, 'targetEnrolment', { trial: $previous }) }}"
+        }
+      ]
+    },
+    "targetEnrolmentOfClinicalTrialsOnRemove": {
+      "when": {
+        "path": "$.data.trialSites.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.trial && !!at($.data.clinicalTrials, $previous.trial)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.clinicalTrials.{{ $previous.trial }}.targetEnrolment",
+          "value": "{{ sumWhere($.data.trialSites, 'targetEnrolment', { trial: $previous.trial }) }}"
+        }
+      ]
+    },
     "clinicalTrialsThruAfterFrom": {
       "when": {
         "path": "$.data.clinicalTrials.{id}.endDate",
@@ -90,7 +194,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:1141b3bef03d369405c61861f39e3b3b106e21eaa668d36b685ca2ffd88f8f7e"
+    "version": "2.0.0",
+    "hash": "sha256:211d9c69d6160714880dce8b34bf3c8ce05e295d3e4800e9567764ecea5b1ad2"
   }
 }

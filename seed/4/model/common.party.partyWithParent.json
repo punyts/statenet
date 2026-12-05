@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "66aa71c7-c13d-5fc4-8741-b2f302bfe047",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party joined with the organization it is part of: a person with their organization, a unit with its company",
+  "purposes": [
+    "people with their organization",
+    "which company a contact works for",
+    "units of an organization"
+  ],
+  "composes": {
+    "party": {
+      "model": "common.party.party",
+      "dataset": "common.party.sampleParties"
+    },
+    "organization": {
+      "model": "common.party.party",
+      "dataset": "common.party.sampleParties",
+      "join": "party.parent"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name",
+      "from": "party.displayName"
+    },
+    "kind": {
+      "type": "string",
+      "label": "Kind",
+      "expression": "coalesce($.party.subtype, 'party')"
+    },
+    "jobTitle": {
+      "type": "string",
+      "label": "Job title",
+      "from": "party.jobTitle"
+    },
+    "organization": {
+      "type": "string",
+      "label": "Organization",
+      "from": "organization.displayName"
+    },
+    "headline": {
+      "type": "string",
+      "label": "Headline",
+      "expression": "$.organization ? coalesce($.party.jobTitle, 'Member') + ', ' + $.organization.displayName : coalesce($.party.jobTitle, $.party.legalName, $.party.displayName)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:21a53c690cc486114ad90c1e83862a1d7efe981eb821f47aba162f40bf3d2975"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "ad5c8555-3bae-513b-bba3-da468c60201a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Chair arrived damaged",
+    "_subtitle": "CS-1042 · Acme Corporation",
+    "children": {
+      "badges": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm"
+        },
+        "children": {
+          "priority": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "High"
+          },
+          "status": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "Open"
+          }
+        }
+      },
+      "assignee": {
+        "component": "text",
+        "muted": true,
+        "_text": "Chen Li"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The subject"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The number and customer"
+    },
+    {
+      "path": "children.badges.children.priority._text",
+      "description": "The priority"
+    },
+    {
+      "path": "children.badges.children.priority.tone",
+      "description": "The color of the priority"
+    },
+    {
+      "path": "children.badges.children.status._text",
+      "description": "The status"
+    },
+    {
+      "path": "children.assignee._text",
+      "description": "Who has the case"
+    }
+  ],
+  "summary": "A support case on a card: number and subject, its priority and who has it",
+  "category": "content",
+  "purposes": [
+    "ticket card",
+    "support case at a glance",
+    "case priority and assignee"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:67018814dd829b10a29a47936bfe3eb590f49770b83d338a799c9f70a1546556"
+  }
+}

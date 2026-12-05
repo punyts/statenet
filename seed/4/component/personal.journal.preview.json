@@ -1,0 +1,243 @@
+{
+  "@part": {
+    "id": "5df35317-ee50-5e18-b75b-601d1c6162a5",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Journal",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "journalEntries": {
+        "dataset": "personal.journal.sampleEntries"
+      }
+    },
+    "logic": {
+      "personal.journal.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Journal",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Journal",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.journalEntries",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.date",
+              "children": {
+                "text": {
+                  "component": "text",
+                  "<-_text": "$row.text"
+                },
+                "mood": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "mood": {
+                      "_term": "Mood",
+                      "field": "mood",
+                      "options": {
+                        "great": {
+                          "_label": "Great"
+                        },
+                        "good": {
+                          "_label": "Good"
+                        },
+                        "okay": {
+                          "_label": "Okay"
+                        },
+                        "low": {
+                          "_label": "Low"
+                        },
+                        "bad": {
+                          "_label": "Bad"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mood-calendar": {
+      "title": "Entries on a month calendar with a chart of mood over the days",
+      "root": {
+        "component": "panel",
+        "_title": "Mood",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-11-01",
+            "startField": "date",
+            "titleField": "title",
+            "<-records": "$.data.journalEntries"
+          },
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "line",
+                "<-records": "$.data.journalEntries",
+                "x": "date",
+                "series": {
+                  "moodScore": {
+                    "field": "moodScore",
+                    "_label": "Mood"
+                  }
+                },
+                "_title": "Mood score"
+              }
+            }
+          }
+        }
+      }
+    },
+    "editor": {
+      "title": "Write a journal entry: title, date, mood and the text",
+      "root": {
+        "component": "panel",
+        "_title": "New entry",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "title": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Title",
+                "required": true,
+                "<-value": "$.data.journalEntries.j3.title"
+              },
+              "date": {
+                "component": "dateField",
+                "_label": "Date",
+                "<-value": "$.data.journalEntries.j3.date"
+              },
+              "mood": {
+                "component": "selectField",
+                "_label": "Mood",
+                "<-value": "$.data.journalEntries.j3.mood",
+                "options": {
+                  "great": {
+                    "_label": "Great"
+                  },
+                  "good": {
+                    "_label": "Good"
+                  },
+                  "okay": {
+                    "_label": "Okay"
+                  },
+                  "low": {
+                    "_label": "Low"
+                  },
+                  "bad": {
+                    "_label": "Bad"
+                  }
+                }
+              },
+              "text": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Text",
+                "rows": 6,
+                "<-value": "$.data.journalEntries.j3.text"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save entry",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "on-this-day": {
+      "title": "What was written on this day in earlier years",
+      "root": {
+        "component": "panel",
+        "_title": "On this day",
+        "children": {
+          "note": {
+            "component": "text",
+            "muted": true,
+            "_text": "29 November in earlier years"
+          },
+          "entry": {
+            "component": "card",
+            "<-_title": "$.data.journalEntries.j0.title",
+            "<-_subtitle": "$.data.journalEntries.j0.date",
+            "children": {
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.journalEntries.j0.text"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:23d08f70670f0e9727efa7be8f04d15ed1d662f49857fa419ba133043095be37"
+  }
+}

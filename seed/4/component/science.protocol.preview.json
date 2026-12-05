@@ -1,0 +1,313 @@
+{
+  "@part": {
+    "id": "654783f6-f785-59b1-97ec-c8bac546580d",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Protocols",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "protocols": {
+        "dataset": "science.protocol.sampleProtocols"
+      },
+      "protocolSteps": {
+        "dataset": "science.protocol.sampleSteps"
+      },
+      "protocolParameters": {
+        "dataset": "science.protocol.sampleParameters"
+      }
+    },
+    "logic": {
+      "science.protocol.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Protocols",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Protocols",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "protocolListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New protocol"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.protocols",
+            "columns": {
+              "title": {
+                "_title": "Title",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "review": {
+                    "_label": "In review"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                }
+              },
+              "version": {
+                "_title": "Version",
+                "field": "version",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "author": {
+                "_title": "Author",
+                "field": "author",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "approvedBy": {
+                "_title": "Approved by",
+                "field": "approvedBy",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#protocolListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "step-editor": {
+      "title": "Edit the steps of a protocol in place, with their durations",
+      "root": {
+        "component": "panel",
+        "_title": "Steps",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add step"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.protocolSteps",
+            "columns": {
+              "text": {
+                "_title": "Step",
+                "field": "text",
+                "sortable": true,
+                "minWidth": 220,
+                "edit": "text"
+              },
+              "minutes": {
+                "_title": "Minutes",
+                "field": "minutes",
+                "sortable": true,
+                "edit": "number",
+                "align": "end"
+              },
+              "inputs": {
+                "_title": "Inputs",
+                "field": "inputs",
+                "sortable": true,
+                "hideBelow": "sm",
+                "edit": "text"
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "run-checklist": {
+      "title": "Run a protocol step by step, ticking each off",
+      "root": {
+        "component": "panel",
+        "_title": "eDNA filtration",
+        "_description": "Version 3, approved",
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "fold",
+            "completed": [
+              "mix",
+              "filter"
+            ],
+            "steps": {
+              "mix": {
+                "_label": "Mix",
+                "_description": "Invert the bottle ten times"
+              },
+              "filter": {
+                "_label": "Filter",
+                "_description": "Filter 500 mL through a 0.45 µm membrane"
+              },
+              "fold": {
+                "_label": "Fold",
+                "_description": "Fold the membrane into a tube with buffer"
+              },
+              "store": {
+                "_label": "Store",
+                "_description": "Freeze at −80 °C"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "back": {
+                "component": "button",
+                "variant": "ghost",
+                "_title": "Back"
+              },
+              "done": {
+                "component": "button",
+                "_title": "Step done"
+              }
+            }
+          }
+        }
+      }
+    },
+    "protocol-compare": {
+      "title": "Two versions of a protocol side by side",
+      "root": {
+        "component": "panel",
+        "_title": "Compare versions",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "left": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Version 3",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.protocols.filtration",
+                "items": {
+                  "purpose": {
+                    "_term": "Purpose",
+                    "field": "purpose"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "review": {
+                        "_label": "In review"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "retired": {
+                        "_label": "Retired"
+                      }
+                    }
+                  },
+                  "author": {
+                    "_term": "Author",
+                    "field": "author"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Version 4",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.protocols.filtrationDraft",
+                "items": {
+                  "purpose": {
+                    "_term": "Purpose",
+                    "field": "purpose"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "review": {
+                        "_label": "In review"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "retired": {
+                        "_label": "Retired"
+                      }
+                    }
+                  },
+                  "author": {
+                    "_term": "Author",
+                    "field": "author"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5e6257e015a50f087060856087e579a0a6d4ae836904ba9d6e7cbedcc547caf7"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "72e2e5d2-c7f2-51c7-b55d-cf2a5a4781e0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A patient joined with their primary care practitioner, without sensitive details",
+  "purposes": [
+    "patient banner",
+    "who the patient is and who cares for them",
+    "patient header on a chart"
+  ],
+  "composes": {
+    "patient": {
+      "model": "industry.healthcare.patient.patient",
+      "dataset": "industry.healthcare.patient.samplePatients"
+    },
+    "primaryCare": {
+      "model": "industry.healthcare.encounter.practitionerRole",
+      "dataset": "industry.healthcare.encounter.samplePractitionerRoles",
+      "join": "patient.primaryCare"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name",
+      "expression": "$.patient.givenName + ' ' + $.patient.familyName"
+    },
+    "gender": {
+      "type": "string",
+      "label": "Gender",
+      "from": "patient.gender"
+    },
+    "active": {
+      "type": "boolean",
+      "label": "Active",
+      "from": "patient.active"
+    },
+    "primaryCareName": {
+      "type": "string",
+      "label": "Primary care",
+      "from": "primaryCare.name"
+    },
+    "clinic": {
+      "type": "string",
+      "label": "Clinic",
+      "from": "primaryCare.organizationName"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:821bad4e150879b02d744b80dad274055902b9e847485dfae170245f3af48642"
+  }
+}

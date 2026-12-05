@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "2354b147-ef39-51a4-bae8-2a4ffa98053d",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Roles",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "roles": {
+        "dataset": "universal.role.sampleRoles"
+      }
+    },
+    "logic": {
+      "universal.role.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Roles",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Roles",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "rolesPanelSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add role"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.roles",
+            "columns": {
+              "roleType": {
+                "_title": "Role",
+                "field": "roleType",
+                "sortable": true
+              },
+              "player": {
+                "_title": "Player",
+                "field": "player",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "sortable": true
+              }
+            },
+            "<-filter": "#rolesPanelSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "roles-by-player": {
+      "title": "Roles grouped by the player that holds them, each with its dates",
+      "root": {
+        "component": "panel",
+        "_title": "Roles by player",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "rolesByPlayerSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.roles",
+            "columns": {
+              "roleType": {
+                "_title": "Role",
+                "field": "roleType",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "sortable": true
+              }
+            },
+            "<-filter": "#rolesByPlayerSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "player"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68d0d8b681cfb1c7ca5005e23b3a28fa321315b90b5f29cbc4c5a4a78e923cb1"
+  }
+}

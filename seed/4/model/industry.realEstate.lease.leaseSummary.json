@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "86f1208d-b9ae-565d-b73f-03b757f6129d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A lease joined with its tenant, unit and building: who rents what, until when, for how much",
+  "purposes": [
+    "rent roll with tenants and units",
+    "lease with tenant and unit",
+    "who rents which unit"
+  ],
+  "composes": {
+    "lease": {
+      "model": "industry.realEstate.lease.lease",
+      "dataset": "industry.realEstate.lease.sampleLeases"
+    },
+    "tenant": {
+      "model": "industry.realEstate.lease.tenant",
+      "dataset": "industry.realEstate.lease.sampleTenants",
+      "join": "lease.tenant"
+    },
+    "unit": {
+      "model": "industry.realEstate.property.unit",
+      "dataset": "industry.realEstate.property.sampleUnits",
+      "join": "lease.unit"
+    },
+    "building": {
+      "model": "industry.realEstate.property.building",
+      "dataset": "industry.realEstate.property.sampleBuildings",
+      "join": "unit.building"
+    }
+  },
+  "fields": {
+    "tenantName": {
+      "type": "string",
+      "label": "Tenant",
+      "from": "tenant.name"
+    },
+    "buildingName": {
+      "type": "string",
+      "label": "Building",
+      "from": "building.name"
+    },
+    "unitNumber": {
+      "type": "string",
+      "label": "Unit",
+      "from": "unit.number"
+    },
+    "bedrooms": {
+      "type": "integer",
+      "label": "Bedrooms",
+      "from": "unit.bedrooms"
+    },
+    "fromDate": {
+      "type": "date",
+      "label": "Starts",
+      "from": "lease.fromDate"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Ends",
+      "from": "lease.thruDate"
+    },
+    "rent": {
+      "type": "number",
+      "label": "Monthly rent",
+      "from": "lease.rent"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "lease.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2a50f45c794d92e23dd3fd6030bef7b0c80972d11844b085a10060c3d8a4cead"
+  }
+}

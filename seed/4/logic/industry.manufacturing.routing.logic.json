@@ -7,6 +7,9 @@
   "needs": {
     "routings": {
       "model": "industry.manufacturing.routing.routing"
+    },
+    "operationSteps": {
+      "model": "industry.manufacturing.routing.operationStep"
     }
   },
   "params": {},
@@ -48,10 +51,62 @@
           "value": "{{ today() }}"
         }
       ]
+    },
+    "totalMinutesOfRoutingsOnRunMinutes": {
+      "when": {
+        "path": "$.data.operationSteps.{id}.runMinutes",
+        "if": "!!$.data.operationSteps.{id}.routing && !!at($.data.routings, $.data.operationSteps.{id}.routing)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.routings.{{ $.data.operationSteps.{id}.routing }}.totalMinutes",
+          "value": "{{ sumWhere($.data.operationSteps, 'runMinutes', { routing: $.data.operationSteps.{id}.routing }) }}"
+        }
+      ]
+    },
+    "totalMinutesOfRoutingsOnJoin": {
+      "when": {
+        "path": "$.data.operationSteps.{id}.routing",
+        "if": "!!$trigger && !!at($.data.routings, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.routings.{{ $trigger }}.totalMinutes",
+          "value": "{{ sumWhere($.data.operationSteps, 'runMinutes', { routing: $trigger }) }}"
+        }
+      ]
+    },
+    "totalMinutesOfRoutingsOnLeave": {
+      "when": {
+        "path": "$.data.operationSteps.{id}.routing",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.routings, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.routings.{{ $previous }}.totalMinutes",
+          "value": "{{ sumWhere($.data.operationSteps, 'runMinutes', { routing: $previous }) }}"
+        }
+      ]
+    },
+    "totalMinutesOfRoutingsOnRemove": {
+      "when": {
+        "path": "$.data.operationSteps.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.routing && !!at($.data.routings, $previous.routing)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.routings.{{ $previous.routing }}.totalMinutes",
+          "value": "{{ sumWhere($.data.operationSteps, 'runMinutes', { routing: $previous.routing }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:aec502a89e019d892ccc9bafcabcfa7f65c7ef1ac3d546d46d2a4bce2cfead7e"
+    "version": "2.0.0",
+    "hash": "sha256:3e1126a5a9eff90f9a69f41c0abed1a1869e5beeddfbf9be96a2a7742fdb483c"
   }
 }

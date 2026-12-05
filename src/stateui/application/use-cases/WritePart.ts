@@ -1,5 +1,5 @@
-import { applyLens, buildError, checkRecord, resolveModel, VERSION_KEY } from '@punyts/stateui-app/core';
-import type { LensPart, ModelPart } from '@punyts/stateui-app/core';
+import { applyLens, buildError, bundlePartProblems, checkRecord, readBundle, resolveModel, VERSION_KEY } from '@punyts/stateui-app/core';
+import type { BundledKind, JsonValue as LibraryJsonValue, LensPart, ModelPart } from '@punyts/stateui-app/core';
 import { LINKED_PART_PROBLEM, partWriteError } from '../../domain/partLink.js';
 import { isBlockingError, isValid } from '../../domain/UiBuildError.js';
 import { loadPartSource } from '../partSource.js';
@@ -70,7 +70,8 @@ function recordKey(error: UiBuildError): string | undefined {
 /**
  * Writes one part: checks it on its own (the reader of its kind) and refuses it with its errors; writes it with
  * `expectedRevision`, or creates it when there is none; then checks every app that reaches it (`appsUsing`) and returns
- * the ones it breaks as warnings. A model write also checks the records of each dataset of that model
+ * the ones it breaks as warnings. A model write also checks the records of each dataset of that model; a bundle write
+ * that every part it names is the owner's
  */
 export class WritePart {
     constructor(
@@ -96,7 +97,7 @@ export class WritePart {
         // an extension's check looks for a lens from it to its base, which its body cannot name
         const lenses = kind === 'models' && (body as UiPartBodies['models']).extends !== undefined ? (await this.parts.list('lenses')).map((lens) => ({ kind: 'lenses' as const, name: lens.name })) : [];
         const own = await loadPartSource(this.parts, [...partReferences(kind, body), ...lenses]);
-        const errors = this.validator.validatePart(kind, name, body, own);
+        const errors = [...this.validator.validatePart(kind, name, body, own), ...(kind === 'bundles' ? await this.bundleErrors(body as UiPartBodies['bundles']) : [])];
         if (!isValid(errors)) {
             this.report.info('Part write', { kind, name, outcome: 'invalid', errorCount: errors.filter(isBlockingError).length });
             return { kind: 'invalid', errors };
@@ -126,6 +127,15 @@ export class WritePart {
         });
         const partWarnings = [...errors.filter((error) => !isBlockingError(error)), ...(kind === 'lenses' ? await this.lensSamples(name, body as LensPart) : [])];
         return { kind: 'written', revision: written.revision, warnings, moreApps: broken.length - warnings.length, datasetWarnings, partWarnings };
+    }
+
+    /** `SUI-BUNDLE-PART` for each part a bundle names that the owner has none of; nothing for a bundle that does not read */
+    private async bundleErrors(body: UiPartBodies['bundles']): Promise<UiBuildError[]> {
+        const bundle = readBundle(body as unknown as LibraryJsonValue).bundle;
+        if (bundle === undefined) return [];
+        const names = new Map<BundledKind, ReadonlySet<string>>();
+        for (const kind of Object.keys(bundle.parts) as BundledKind[]) names.set(kind, new Set((await this.parts.list(kind)).map((summary) => summary.name)));
+        return bundlePartProblems(bundle, (kind, name) => names.get(kind)?.has(name) === true);
     }
 
     /**

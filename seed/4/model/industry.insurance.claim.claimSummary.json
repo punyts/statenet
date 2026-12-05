@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "4dcb065b-3244-57c2-81b2-30c627981ed5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A claim joined with its policy: the loss, the line and insured, and what is still to pay",
+  "purposes": [
+    "claims with their policy",
+    "outstanding reserve of a claim",
+    "claim summary"
+  ],
+  "composes": {
+    "claim": {
+      "model": "industry.insurance.claim.claim",
+      "dataset": "industry.insurance.claim.sampleClaims"
+    },
+    "policy": {
+      "model": "industry.insurance.policy.policy",
+      "dataset": "industry.insurance.policy.samplePolicies",
+      "join": "claim.policy"
+    }
+  },
+  "fields": {
+    "claimNumber": {
+      "type": "string",
+      "label": "Claim",
+      "from": "claim.claimNumber"
+    },
+    "policyNumber": {
+      "type": "string",
+      "label": "Policy",
+      "from": "policy.policyNumber"
+    },
+    "line": {
+      "type": "string",
+      "label": "Line",
+      "from": "policy.line"
+    },
+    "insuredName": {
+      "type": "string",
+      "label": "Insured",
+      "from": "policy.insuredName"
+    },
+    "lossDate": {
+      "type": "date",
+      "label": "Loss date",
+      "from": "claim.lossDate"
+    },
+    "cause": {
+      "type": "string",
+      "label": "Cause",
+      "from": "claim.cause"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "claim.status"
+    },
+    "reserved": {
+      "type": "number",
+      "label": "Reserved",
+      "from": "claim.reserved"
+    },
+    "paid": {
+      "type": "number",
+      "label": "Paid",
+      "from": "claim.paid"
+    },
+    "outstanding": {
+      "type": "number",
+      "label": "Outstanding",
+      "expression": "round($.claim.reserved - $.claim.paid, 2)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e22e3a76948812cacd8e20213012594dc9906700fc4d99ce78243f4aa789c610"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "29177eaa-a8ac-5d7d-a239-701e36cef287",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Travel reservations",
+  "summary": "Travel reservations: booking, passenger, segment, itineraryLeg",
+  "sources": [
+    "IATA PNR and NDC Order (ideas)",
+    "IATA passenger type codes (ADT, CHD, INF)",
+    "ICAO Doc 9303 travel documents (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "industry.travel.reservation.bookingStatus",
+      "industry.travel.reservation.passengerType"
+    ],
+    "models": [
+      "industry.travel.reservation.booking",
+      "industry.travel.reservation.passenger",
+      "industry.travel.reservation.segment",
+      "industry.travel.reservation.itineraryLeg"
+    ],
+    "lenses": [
+      "industry.travel.reservation.bookingToOrder"
+    ],
+    "data": [
+      "industry.travel.reservation.sampleBookings",
+      "industry.travel.reservation.samplePassengers",
+      "industry.travel.reservation.sampleSegments"
+    ],
+    "logic": [
+      "industry.travel.reservation.logic"
+    ],
+    "components": [
+      "industry.travel.reservation.bookingCard"
+    ],
+    "patterns": [
+      "industry.travel.reservation.bookingList",
+      "industry.travel.reservation.trip",
+      "industry.travel.reservation.bookTrip",
+      "industry.travel.reservation.bookingBoard"
+    ],
+    "apps": [
+      "industry.travel.reservation.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7fd6ee46e452fc6b14d889866bb2bbdb9cc636486f6088581fffcc40459d684c"
+  }
+}

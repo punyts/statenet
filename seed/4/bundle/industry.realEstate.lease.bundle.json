@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "6840d430-31de-5fed-9206-a8818115b5c6",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Leases",
+  "summary": "Leases: tenant, lease, rentCharge, leaseSummary",
+  "sources": [
+    "OSCRE lease abstract (ideas)",
+    "IFRS 16 leases (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "industry.realEstate.lease.leaseStatus",
+      "industry.realEstate.lease.chargeKind",
+      "industry.realEstate.lease.chargeStatus"
+    ],
+    "models": [
+      "industry.realEstate.lease.tenant",
+      "industry.realEstate.lease.lease",
+      "industry.realEstate.lease.rentCharge",
+      "industry.realEstate.lease.leaseSummary"
+    ],
+    "lenses": [
+      "industry.realEstate.lease.rentChargeToInvoiceItem"
+    ],
+    "data": [
+      "industry.realEstate.lease.sampleTenants",
+      "industry.realEstate.lease.sampleLeases",
+      "industry.realEstate.lease.sampleRentCharges"
+    ],
+    "logic": [
+      "industry.realEstate.lease.logic"
+    ],
+    "components": [
+      "industry.realEstate.lease.leaseCard"
+    ],
+    "patterns": [
+      "industry.realEstate.lease.leaseList",
+      "industry.realEstate.lease.leaseDetail",
+      "industry.realEstate.lease.rentCalendar",
+      "industry.realEstate.lease.tenantList"
+    ],
+    "apps": [
+      "industry.realEstate.lease.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:71c32a13fb5274b9f0a1f147d2327399271d765b769f630891ce4a67428cc225"
+  }
+}

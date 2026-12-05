@@ -1,0 +1,249 @@
+{
+  "@part": {
+    "id": "242773fb-0c04-5ef7-82a0-6cfe293e86ec",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Pets",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "pets": {
+        "dataset": "personal.pets.samplePets"
+      },
+      "petCare": {
+        "dataset": "personal.pets.sampleCare"
+      }
+    },
+    "logic": {
+      "personal.pets.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Pets",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Pets",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.pets",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "children": {
+                "who": {
+                  "component": "toolbar",
+                  "children": {
+                    "avatar": {
+                      "component": "avatar",
+                      "<-_name": "$row.name"
+                    },
+                    "name": {
+                      "component": "text",
+                      "textRole": "title",
+                      "<-_text": "$row.name"
+                    }
+                  }
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "species": {
+                      "_term": "Species",
+                      "field": "species",
+                      "options": {
+                        "dog": {
+                          "_label": "Dog"
+                        },
+                        "cat": {
+                          "_label": "Cat"
+                        },
+                        "rabbit": {
+                          "_label": "Rabbit"
+                        },
+                        "bird": {
+                          "_label": "Bird"
+                        },
+                        "fish": {
+                          "_label": "Fish"
+                        },
+                        "horse": {
+                          "_label": "Horse"
+                        },
+                        "reptile": {
+                          "_label": "Reptile"
+                        }
+                      }
+                    },
+                    "breed": {
+                      "_term": "Breed",
+                      "field": "breed"
+                    },
+                    "born": {
+                      "_term": "Born",
+                      "field": "born"
+                    },
+                    "vet": {
+                      "_term": "Vet",
+                      "field": "vet"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "care-calendar": {
+      "title": "Vaccinations, vet visits and care on a month calendar",
+      "root": {
+        "component": "panel",
+        "_title": "Pet care",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "placement": {
+              "span": 2
+            },
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "date",
+            "titleField": "title",
+            "<-records": "$.data.petCare"
+          },
+          "next": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Coming up",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.petCare",
+                "sortBy": "date",
+                "columns": {
+                  "title": {
+                    "_title": "What",
+                    "field": "title",
+                    "minWidth": 120
+                  },
+                  "date": {
+                    "_title": "On",
+                    "field": "date"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "care-log": {
+      "title": "Every care event of the pets with its kind and next due date",
+      "root": {
+        "component": "panel",
+        "_title": "Care log",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "petCareSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add care"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.petCare",
+            "columns": {
+              "title": {
+                "_title": "What",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "date": {
+                "_title": "On",
+                "field": "date",
+                "sortable": true
+              },
+              "petName": {
+                "_title": "Pet",
+                "field": "petName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "vaccination": {
+                    "_label": "Vaccination"
+                  },
+                  "medication": {
+                    "_label": "Medication"
+                  },
+                  "vetVisit": {
+                    "_label": "Vet visit"
+                  },
+                  "grooming": {
+                    "_label": "Grooming"
+                  },
+                  "worming": {
+                    "_label": "Worming"
+                  }
+                }
+              },
+              "nextDue": {
+                "_title": "Next due",
+                "field": "nextDue",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#petCareSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b5de4f2e5892614ea8a7ce6da46d37e5460692179c9b5b0952f87320d1f70a92"
+  }
+}

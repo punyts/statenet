@@ -10,6 +10,9 @@
     },
     "valuations": {
       "model": "industry.finance.position.valuation"
+    },
+    "financialAccounts": {
+      "model": "industry.finance.account.account"
     }
   },
   "params": {},
@@ -62,6 +65,58 @@
         }
       ]
     },
+    "balanceOfFinancialAccountsOnMarketValue": {
+      "when": {
+        "path": "$.data.positions.{id}.marketValue",
+        "if": "!!$.data.positions.{id}.account && !!at($.data.financialAccounts, $.data.positions.{id}.account)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.financialAccounts.{{ $.data.positions.{id}.account }}.balance",
+          "value": "{{ sumWhere($.data.positions, 'marketValue', { account: $.data.positions.{id}.account }) }}"
+        }
+      ]
+    },
+    "balanceOfFinancialAccountsOnJoin": {
+      "when": {
+        "path": "$.data.positions.{id}.account",
+        "if": "!!$trigger && !!at($.data.financialAccounts, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.financialAccounts.{{ $trigger }}.balance",
+          "value": "{{ sumWhere($.data.positions, 'marketValue', { account: $trigger }) }}"
+        }
+      ]
+    },
+    "balanceOfFinancialAccountsOnLeave": {
+      "when": {
+        "path": "$.data.positions.{id}.account",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.financialAccounts, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.financialAccounts.{{ $previous }}.balance",
+          "value": "{{ sumWhere($.data.positions, 'marketValue', { account: $previous }) }}"
+        }
+      ]
+    },
+    "balanceOfFinancialAccountsOnRemove": {
+      "when": {
+        "path": "$.data.positions.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.account && !!at($.data.financialAccounts, $previous.account)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.financialAccounts.{{ $previous.account }}.balance",
+          "value": "{{ sumWhere($.data.positions, 'marketValue', { account: $previous.account }) }}"
+        }
+      ]
+    },
     "asOfNotAhead": {
       "when": {
         "path": "$.data.positions.{id}.asOf",
@@ -76,7 +131,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:b5fd301fad62248fefd5f9ae038c56ef627df3cc3789715cf5bd70685345c49f"
+    "version": "2.0.0",
+    "hash": "sha256:1dcfb4e88b4c57f3c04e9e99e8404e7ee601952ee20e74d9072d4910b5d4958e"
   }
 }

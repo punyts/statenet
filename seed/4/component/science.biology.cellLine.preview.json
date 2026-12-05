@@ -1,0 +1,351 @@
+{
+  "@part": {
+    "id": "bd7e00e5-05be-5b28-8fc6-ff8a56a9df95",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Cell lines",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "cellLines": {
+        "dataset": "science.biology.cellLine.sampleCellLines"
+      },
+      "passages": {
+        "dataset": "science.biology.cellLine.samplePassages"
+      }
+    },
+    "logic": {
+      "science.biology.cellLine.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Cell lines",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Cell lines",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "cellLinesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New cell line"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.cellLines",
+            "columns": {
+              "name": {
+                "_title": "Cell line",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "growing": {
+                    "_label": "Growing"
+                  },
+                  "frozen": {
+                    "_label": "Frozen"
+                  },
+                  "quarantined": {
+                    "_label": "Quarantined"
+                  },
+                  "discarded": {
+                    "_label": "Discarded"
+                  }
+                }
+              },
+              "speciesName": {
+                "_title": "Species",
+                "field": "speciesName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "tissue": {
+                "_title": "Tissue",
+                "field": "tissue",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "authentication": {
+                "_title": "Authentication",
+                "field": "authentication",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "pending": {
+                    "_label": "Pending"
+                  },
+                  "strProfiled": {
+                    "_label": "STR profiled"
+                  },
+                  "verified": {
+                    "_label": "Verified"
+                  },
+                  "failed": {
+                    "_label": "Failed"
+                  }
+                }
+              },
+              "mycoplasmaTestedOn": {
+                "_title": "Mycoplasma tested",
+                "field": "mycoplasmaTestedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#cellLinesSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "passage-chart": {
+      "title": "Viability and cell count of a line over its passages",
+      "root": {
+        "component": "panel",
+        "_title": "HEK293 passages",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "passage": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Passage",
+                    "value": 17
+                  }
+                }
+              },
+              "viability": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Last viability",
+                    "value": 94,
+                    "format": "percent"
+                  }
+                }
+              },
+              "low": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Low viability",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "line",
+            "<-records": "$.data.passages",
+            "x": "date",
+            "series": {
+              "viability": {
+                "field": "viability",
+                "_label": "Viability %"
+              }
+            },
+            "_title": "Viability by passage",
+            "legend": "none"
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.passages",
+            "columns": {
+              "number": {
+                "_title": "Passage",
+                "field": "number",
+                "minWidth": 120,
+                "align": "end"
+              },
+              "date": {
+                "_title": "Date",
+                "field": "date"
+              },
+              "splitRatio": {
+                "_title": "Split",
+                "field": "splitRatio"
+              },
+              "viability": {
+                "_title": "Viability %",
+                "field": "viability",
+                "align": "end"
+              },
+              "by": {
+                "_title": "By",
+                "field": "by",
+                "hideBelow": "sm"
+              }
+            },
+            "where": {
+              "cellLine": "hek293"
+            }
+          }
+        }
+      }
+    },
+    "cell-line-detail": {
+      "title": "One cell line: its identity and checks beside its passage history",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.cellLines.hek293.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Cell line",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.cellLines.hek293",
+                "items": {
+                  "cellosaurusId": {
+                    "_term": "Cellosaurus",
+                    "field": "cellosaurusId"
+                  },
+                  "speciesName": {
+                    "_term": "Species",
+                    "field": "speciesName"
+                  },
+                  "tissue": {
+                    "_term": "Tissue",
+                    "field": "tissue"
+                  },
+                  "cultureType": {
+                    "_term": "Culture",
+                    "field": "cultureType",
+                    "options": {
+                      "adherent": {
+                        "_label": "Adherent"
+                      },
+                      "suspension": {
+                        "_label": "Suspension"
+                      },
+                      "mixed": {
+                        "_label": "Mixed"
+                      }
+                    }
+                  },
+                  "medium": {
+                    "_term": "Medium",
+                    "field": "medium"
+                  },
+                  "authentication": {
+                    "_term": "Authentication",
+                    "field": "authentication",
+                    "options": {
+                      "pending": {
+                        "_label": "Pending"
+                      },
+                      "strProfiled": {
+                        "_label": "STR profiled"
+                      },
+                      "verified": {
+                        "_label": "Verified"
+                      },
+                      "failed": {
+                        "_label": "Failed"
+                      }
+                    }
+                  },
+                  "authenticatedOn": {
+                    "_term": "Authenticated",
+                    "field": "authenticatedOn"
+                  },
+                  "mycoplasmaTestedOn": {
+                    "_term": "Mycoplasma tested",
+                    "field": "mycoplasmaTestedOn"
+                  }
+                }
+              }
+            }
+          },
+          "history": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "History",
+            "children": {
+              "timeline": {
+                "component": "timeline",
+                "_label": "Passages",
+                "entries": {
+                  "p14": {
+                    "title": "Passage 14",
+                    "time": "Nov 16",
+                    "text": "Split 1:10 into a new flask; 95 % viable."
+                  },
+                  "p16": {
+                    "title": "Passage 16",
+                    "time": "Nov 23",
+                    "text": "Viability 78 %; split 1:6.",
+                    "tone": "warning"
+                  },
+                  "p17": {
+                    "title": "Passage 17",
+                    "time": "Nov 26",
+                    "text": "Recovered to 94 % viable."
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ba24cab8f7ba8f544a1f8557b6ec1c526fd80ea1f549d2ba1f9cb218d8d46e6f"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "@part": {
+    "id": "09895aaa-7a7e-5efa-8ccc-54da1c1f6a98",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Fundraising",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "donorParties": {
+        "dataset": "business.fundraising.sampleParties"
+      },
+      "donors": {
+        "dataset": "business.fundraising.sampleDonors"
+      },
+      "campaigns": {
+        "dataset": "business.fundraising.sampleCampaigns"
+      },
+      "donations": {
+        "dataset": "business.fundraising.sampleDonations"
+      }
+    },
+    "logic": {
+      "business.fundraising.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Fundraising",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Campaigns",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.campaigns",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "business.fundraising.campaignCard",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.thruDate",
+              "children": {
+                "bar": {
+                  "<-value": "$row.progress"
+                },
+                "figures": {
+                  "children": {
+                    "raised": {
+                      "<-value": "$row.raised"
+                    },
+                    "goal": {
+                      "<-value": "$row.goal"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "donor-overview": {
+      "title": "One donor: what they gave, their segment and their gifts",
+      "root": {
+        "component": "panel",
+        "_title": "Maria Rivera",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "facts": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Donor",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.donors.rivera",
+                "items": {
+                  "segment": {
+                    "_term": "Segment",
+                    "field": "segment",
+                    "options": {
+                      "major": {
+                        "_label": "Major donor"
+                      },
+                      "regular": {
+                        "_label": "Regular giver"
+                      },
+                      "lapsed": {
+                        "_label": "Lapsed"
+                      },
+                      "first": {
+                        "_label": "First gift"
+                      }
+                    }
+                  },
+                  "totalGiven": {
+                    "_term": "Given in total",
+                    "field": "totalGiven",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "lastGift": {
+                    "_term": "Last gift",
+                    "field": "lastGift"
+                  },
+                  "fromDate": {
+                    "_term": "Donor since",
+                    "field": "fromDate"
+                  }
+                }
+              }
+            }
+          },
+          "gifts": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Gifts",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.donations",
+                "where": {
+                  "donor": "rivera"
+                },
+                "columns": {
+                  "receivedOn": {
+                    "_title": "Received",
+                    "field": "receivedOn"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "campaignName": {
+                    "_title": "Campaign",
+                    "field": "campaignName",
+                    "hideBelow": "sm"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "acknowledgements": {
+      "title": "Gifts still to be thanked, with a letter to send for each",
+      "root": {
+        "component": "panel",
+        "_title": "Thank-you letters",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Send letters"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.donations",
+            "columns": {
+              "donorName": {
+                "_title": "Donor",
+                "field": "donorName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "receivedOn": {
+                "_title": "Received",
+                "field": "receivedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "campaignName": {
+                "_title": "Campaign",
+                "field": "campaignName",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "_empty": "Nothing here yet",
+            "where": {
+              "acknowledgementDue": "true"
+            }
+          }
+        }
+      }
+    },
+    "donations-list": {
+      "title": "Every donation with its donor, amount and campaign",
+      "root": {
+        "component": "panel",
+        "_title": "Donations",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "donationsListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Record gift"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.donations",
+            "columns": {
+              "donorName": {
+                "_title": "Donor",
+                "field": "donorName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD",
+                "total": "sum"
+              },
+              "receivedOn": {
+                "_title": "Received",
+                "field": "receivedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "campaignName": {
+                "_title": "Campaign",
+                "field": "campaignName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "acknowledgedAt": {
+                "_title": "Thanked",
+                "field": "acknowledgedAt",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#donationsListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1d6e7a1696a60562ef7fd643eb1add2687add996ebe76de828a775c060a8d6aa"
+  }
+}

@@ -97,10 +97,140 @@
           "value": "{{ round(coalesce($.data.statements.{id}.openingBalance, 0) + coalesce($.data.statements.{id}.credits, 0) - coalesce($.data.statements.{id}.debits, 0), 2) }}"
         }
       ]
+    },
+    "creditsOfStatementsOnAmount": {
+      "when": {
+        "path": "$.data.transactions.{id}.amount",
+        "if": "!!$.data.transactions.{id}.statement && !!at($.data.statements, $.data.transactions.{id}.statement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $.data.transactions.{id}.statement }}.credits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $.data.transactions.{id}.statement, creditDebit: 'credit' }) }}"
+        }
+      ]
+    },
+    "creditsOfStatementsOnCreditDebit": {
+      "when": {
+        "path": "$.data.transactions.{id}.creditDebit",
+        "if": "!!$.data.transactions.{id}.statement && !!at($.data.statements, $.data.transactions.{id}.statement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $.data.transactions.{id}.statement }}.credits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $.data.transactions.{id}.statement, creditDebit: 'credit' }) }}"
+        }
+      ]
+    },
+    "creditsOfStatementsOnJoin": {
+      "when": {
+        "path": "$.data.transactions.{id}.statement",
+        "if": "!!$trigger && !!at($.data.statements, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $trigger }}.credits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $trigger, creditDebit: 'credit' }) }}"
+        }
+      ]
+    },
+    "creditsOfStatementsOnLeave": {
+      "when": {
+        "path": "$.data.transactions.{id}.statement",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.statements, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $previous }}.credits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $previous, creditDebit: 'credit' }) }}"
+        }
+      ]
+    },
+    "creditsOfStatementsOnRemove": {
+      "when": {
+        "path": "$.data.transactions.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.statement && !!at($.data.statements, $previous.statement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $previous.statement }}.credits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $previous.statement, creditDebit: 'credit' }) }}"
+        }
+      ]
+    },
+    "debitsOfStatementsOnAmount": {
+      "when": {
+        "path": "$.data.transactions.{id}.amount",
+        "if": "!!$.data.transactions.{id}.statement && !!at($.data.statements, $.data.transactions.{id}.statement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $.data.transactions.{id}.statement }}.debits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $.data.transactions.{id}.statement, creditDebit: 'debit' }) }}"
+        }
+      ]
+    },
+    "debitsOfStatementsOnCreditDebit": {
+      "when": {
+        "path": "$.data.transactions.{id}.creditDebit",
+        "if": "!!$.data.transactions.{id}.statement && !!at($.data.statements, $.data.transactions.{id}.statement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $.data.transactions.{id}.statement }}.debits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $.data.transactions.{id}.statement, creditDebit: 'debit' }) }}"
+        }
+      ]
+    },
+    "debitsOfStatementsOnJoin": {
+      "when": {
+        "path": "$.data.transactions.{id}.statement",
+        "if": "!!$trigger && !!at($.data.statements, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $trigger }}.debits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $trigger, creditDebit: 'debit' }) }}"
+        }
+      ]
+    },
+    "debitsOfStatementsOnLeave": {
+      "when": {
+        "path": "$.data.transactions.{id}.statement",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.statements, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $previous }}.debits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $previous, creditDebit: 'debit' }) }}"
+        }
+      ]
+    },
+    "debitsOfStatementsOnRemove": {
+      "when": {
+        "path": "$.data.transactions.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.statement && !!at($.data.statements, $previous.statement)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{{ $previous.statement }}.debits",
+          "value": "{{ sumWhere($.data.transactions, 'amount', { statement: $previous.statement, creditDebit: 'debit' }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:c38a771e621e64a7febb53faaf010deb269335f7d111f64215e3b4a27544dc9a"
+    "version": "2.0.0",
+    "hash": "sha256:f8505127b0005ba460f70d284c2b11eceeca15e9cce7cbe8840deeefb664e929"
   }
 }

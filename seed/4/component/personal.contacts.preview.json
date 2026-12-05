@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "cf3beac1-c6c5-5bd5-a76a-89de4c32152c",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Contacts",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "contacts": {
+        "dataset": "personal.contacts.sampleContacts"
+      },
+      "connections": {
+        "dataset": "personal.contacts.sampleConnections"
+      }
+    },
+    "logic": {
+      "personal.contacts.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Contacts",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Contacts",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add contact"
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.contacts",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "children": {
+                "who": {
+                  "component": "toolbar",
+                  "children": {
+                    "avatar": {
+                      "component": "avatar",
+                      "<-_name": "$row.name"
+                    },
+                    "name": {
+                      "component": "text",
+                      "textRole": "title",
+                      "<-_text": "$row.name"
+                    }
+                  }
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "phone": {
+                      "_term": "Phone",
+                      "field": "phone"
+                    },
+                    "email": {
+                      "_term": "Email",
+                      "field": "email"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contact-card": {
+      "title": "One contact’s details and the people they are connected to",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.contacts.maya.name",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Details",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.contacts.maya",
+                "items": {
+                  "phone": {
+                    "_term": "Phone",
+                    "field": "phone"
+                  },
+                  "email": {
+                    "_term": "Email",
+                    "field": "email"
+                  },
+                  "birthday": {
+                    "_term": "Birthday",
+                    "field": "birthday"
+                  },
+                  "howWeMet": {
+                    "_term": "How we met",
+                    "field": "howWeMet"
+                  }
+                }
+              }
+            }
+          },
+          "connections": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Connections",
+            "children": {
+              "list": {
+                "component": "table",
+                "<-items": "$.data.connections",
+                "where": {
+                  "from": "maya"
+                },
+                "columns": {
+                  "toName": {
+                    "_title": "Contact",
+                    "field": "toName",
+                    "minWidth": 140
+                  },
+                  "kind": {
+                    "_title": "Kind",
+                    "field": "kind",
+                    "options": {
+                      "family": {
+                        "_label": "Family"
+                      },
+                      "friend": {
+                        "_label": "Friend"
+                      },
+                      "colleague": {
+                        "_label": "Colleague"
+                      },
+                      "neighbour": {
+                        "_label": "Neighbour"
+                      },
+                      "acquaintance": {
+                        "_label": "Acquaintance"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "birthday-calendar": {
+      "title": "Contacts’ birthdays on a month calendar",
+      "root": {
+        "component": "panel",
+        "_title": "Birthdays",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "nextBirthday",
+            "titleField": "name",
+            "<-records": "$.data.contacts"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5a1b0a5688fa2d8f2421ff02d047af78819ba551eb4b607a64c1216706893627"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "b6fa7bf9-0adb-5263-8816-2bb165defd15",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An enrolment joined with its student, section and course: who takes which course, with whom, when",
+  "purposes": [
+    "enrolments with student and course names",
+    "class list with teachers",
+    "who takes which course"
+  ],
+  "composes": {
+    "enrolment": {
+      "model": "industry.education.enrolment.enrolment",
+      "dataset": "industry.education.enrolment.sampleEnrolments"
+    },
+    "student": {
+      "model": "industry.education.student.student",
+      "dataset": "industry.education.student.sampleStudents",
+      "join": "enrolment.student"
+    },
+    "section": {
+      "model": "industry.education.course.classSection",
+      "dataset": "industry.education.course.sampleClassSections",
+      "join": "enrolment.section"
+    },
+    "course": {
+      "model": "industry.education.course.course",
+      "dataset": "industry.education.course.sampleCourses",
+      "join": "section.course"
+    }
+  },
+  "fields": {
+    "studentName": {
+      "type": "string",
+      "label": "Student",
+      "expression": "$.student.givenName + ' ' + $.student.familyName"
+    },
+    "gradeLevel": {
+      "type": "string",
+      "label": "Grade level",
+      "from": "student.gradeLevel"
+    },
+    "courseTitle": {
+      "type": "string",
+      "label": "Course",
+      "from": "course.title"
+    },
+    "sectionCode": {
+      "type": "string",
+      "label": "Section",
+      "from": "section.sectionCode"
+    },
+    "term": {
+      "type": "string",
+      "label": "Term",
+      "from": "section.term"
+    },
+    "teacherName": {
+      "type": "string",
+      "label": "Teacher",
+      "from": "section.teacherName"
+    },
+    "credits": {
+      "type": "number",
+      "label": "Credits",
+      "from": "course.credits"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "enrolment.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:54b3b7a3f8a29db4c94b8af1037499095ba02cb96cc99575d8c6538d12dcf3e6"
+  }
+}

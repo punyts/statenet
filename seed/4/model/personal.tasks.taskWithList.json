@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "981d4477-9efd-523c-bebc-4433f35cd49b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A task joined with its list: the list’s name and color beside the task",
+  "purposes": [
+    "tasks with their list",
+    "open tasks across lists",
+    "color tasks by list"
+  ],
+  "composes": {
+    "task": {
+      "model": "personal.tasks.task",
+      "dataset": "personal.tasks.sampleTasks"
+    },
+    "list": {
+      "model": "personal.tasks.taskList",
+      "dataset": "personal.tasks.sampleTaskLists",
+      "join": "task.list"
+    }
+  },
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Task",
+      "from": "task.title"
+    },
+    "due": {
+      "type": "date",
+      "label": "Due",
+      "from": "task.due"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "task.status"
+    },
+    "listName": {
+      "type": "string",
+      "label": "List",
+      "from": "list.name"
+    },
+    "color": {
+      "type": "string",
+      "label": "Color",
+      "from": "list.color"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:987b248b41dcd6a5f293bd6ffe6fc764a97784b7fa754ea10ae214789720f6fa"
+  }
+}

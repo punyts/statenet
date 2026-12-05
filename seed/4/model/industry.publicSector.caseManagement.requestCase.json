@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "5034d18f-ea83-5a88-b504-d16d8145b330",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A service request joined with the case it opened, without the resident’s contact details",
+  "purposes": [
+    "service requests with their case",
+    "which case handles a request",
+    "request and case status"
+  ],
+  "composes": {
+    "request": {
+      "model": "industry.publicSector.caseManagement.serviceRequest",
+      "dataset": "industry.publicSector.caseManagement.sampleServiceRequests"
+    },
+    "case": {
+      "model": "industry.publicSector.caseManagement.case",
+      "dataset": "industry.publicSector.caseManagement.sampleCases",
+      "join": "request.case"
+    }
+  },
+  "fields": {
+    "category": {
+      "type": "string",
+      "label": "Category",
+      "from": "request.category"
+    },
+    "address": {
+      "type": "string",
+      "label": "Address",
+      "from": "request.address"
+    },
+    "channel": {
+      "type": "string",
+      "label": "Channel",
+      "from": "request.channel"
+    },
+    "reportedAt": {
+      "type": "dateTime",
+      "label": "Reported",
+      "from": "request.reportedAt"
+    },
+    "requestStatus": {
+      "type": "string",
+      "label": "Request status",
+      "from": "request.status"
+    },
+    "caseNumber": {
+      "type": "string",
+      "label": "Case",
+      "from": "case.number"
+    },
+    "assigneeName": {
+      "type": "string",
+      "label": "Assigned to",
+      "from": "case.assigneeName"
+    },
+    "priority": {
+      "type": "string",
+      "label": "Priority",
+      "from": "case.priority"
+    },
+    "caseStatus": {
+      "type": "string",
+      "label": "Case status",
+      "from": "case.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35aaf56a4e4dcee46d0240390d9a83fb108bc8aa7786c4700407ecf40a50ae11"
+  }
+}

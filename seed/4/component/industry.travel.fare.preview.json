@@ -1,0 +1,314 @@
+{
+  "@part": {
+    "id": "44bed434-164b-529a-ae82-a9ef7428faad",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Fares",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "fareClasses": {
+        "dataset": "industry.travel.fare.sampleFareClasses"
+      },
+      "fares": {
+        "dataset": "industry.travel.fare.sampleFares"
+      }
+    },
+    "logic": {
+      "industry.travel.fare.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Fares",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Fares",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "faresSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New fare"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.fares",
+            "columns": {
+              "basis": {
+                "_title": "Fare basis",
+                "field": "basis",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "total": {
+                "_title": "Total",
+                "field": "total",
+                "sortable": true,
+                "format": "currency",
+                "currency": "CAD",
+                "align": "end"
+              },
+              "base": {
+                "_title": "Base",
+                "field": "base",
+                "sortable": true,
+                "hideBelow": "sm",
+                "edit": "number",
+                "format": "currency",
+                "currency": "CAD",
+                "align": "end"
+              },
+              "taxes": {
+                "_title": "Taxes",
+                "field": "taxes",
+                "sortable": true,
+                "hideBelow": "sm",
+                "format": "currency",
+                "currency": "CAD",
+                "align": "end"
+              },
+              "validThru": {
+                "_title": "Valid until",
+                "field": "validThru",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "seatsLeft": {
+                "_title": "Seats left",
+                "field": "seatsLeft",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#faresSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "fare-compare": {
+      "title": "Fare classes side by side as cards: bags, refunds, change fee",
+      "root": {
+        "component": "panel",
+        "_title": "Choose a fare",
+        "children": {
+          "cabins": {
+            "component": "segmented",
+            "_label": "Cabin",
+            "value": "economy",
+            "options": {
+              "economy": {
+                "_label": "Economy"
+              },
+              "premiumEconomy": {
+                "_label": "Premium economy"
+              },
+              "business": {
+                "_label": "Business"
+              },
+              "first": {
+                "_label": "First"
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.fareClasses",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.code",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "cabin": {
+                      "_term": "Cabin",
+                      "field": "cabin",
+                      "options": {
+                        "economy": {
+                          "_label": "Economy"
+                        },
+                        "premiumEconomy": {
+                          "_label": "Premium economy"
+                        },
+                        "business": {
+                          "_label": "Business"
+                        },
+                        "first": {
+                          "_label": "First"
+                        }
+                      }
+                    },
+                    "bags": {
+                      "_term": "Checked bags",
+                      "field": "bags"
+                    },
+                    "refundable": {
+                      "_term": "Refundable",
+                      "field": "refundable"
+                    },
+                    "changeFee": {
+                      "_term": "Change fee",
+                      "field": "changeFee",
+                      "format": "currency",
+                      "currency": "CAD"
+                    },
+                    "earnsPercent": {
+                      "_term": "Miles earned (%)",
+                      "field": "earnsPercent"
+                    }
+                  }
+                },
+                "pick": {
+                  "component": "button",
+                  "variant": "soft",
+                  "_title": "Select"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fare-detail": {
+      "title": "One fare: its price and validity beside the rules of its class",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.fares.yulYyzM.basis",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "price": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Price",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.fares.yulYyzM",
+                "items": {
+                  "base": {
+                    "_term": "Base fare",
+                    "field": "base",
+                    "format": "currency",
+                    "currency": "CAD"
+                  },
+                  "taxes": {
+                    "_term": "Taxes",
+                    "field": "taxes",
+                    "format": "currency",
+                    "currency": "CAD"
+                  },
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "currency",
+                    "currency": "CAD"
+                  },
+                  "validFrom": {
+                    "_term": "Valid from",
+                    "field": "validFrom",
+                    "format": "date"
+                  },
+                  "validThru": {
+                    "_term": "Valid until",
+                    "field": "validThru",
+                    "format": "date"
+                  }
+                }
+              }
+            }
+          },
+          "rules": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Rules",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.fareClasses.standard",
+                "items": {
+                  "name": {
+                    "_term": "Class",
+                    "field": "name"
+                  },
+                  "cabin": {
+                    "_term": "Cabin",
+                    "field": "cabin",
+                    "options": {
+                      "economy": {
+                        "_label": "Economy"
+                      },
+                      "premiumEconomy": {
+                        "_label": "Premium economy"
+                      },
+                      "business": {
+                        "_label": "Business"
+                      },
+                      "first": {
+                        "_label": "First"
+                      }
+                    }
+                  },
+                  "refundable": {
+                    "_term": "Refundable",
+                    "field": "refundable"
+                  },
+                  "changeFee": {
+                    "_term": "Change fee",
+                    "field": "changeFee",
+                    "format": "currency",
+                    "currency": "CAD"
+                  },
+                  "bags": {
+                    "_term": "Checked bags",
+                    "field": "bags"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8f00098e403de76a5b316e1fb041d5fc57f5514118f42859c25f929731eabb60"
+  }
+}

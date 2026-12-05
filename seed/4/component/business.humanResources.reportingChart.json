@@ -22,10 +22,14 @@
         "parentField": "reportsTo",
         "edgeStyle": "bus",
         "card": {
-          "component": "card",
-          "padding": "sm",
+          "component": "business.humanResources.employeeCard",
           "<-_title": "$row.name",
-          "<-_subtitle": "$row.jobTitle"
+          "<-_subtitle": "$row.jobTitle",
+          "children": {
+            "department": {
+              "<-_text": "$row.department"
+            }
+          }
         }
       }
     }
@@ -50,7 +54,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:ae070cd3c505cfceb47c7424140f7823eae76e7fca975646b7f8b3777b18ba86"
+    "version": "2.0.0",
+    "hash": "sha256:e75f8ed0559a819325bef07e7ae0dca34b79020483bab09d368075a7220508bb"
   }
 }

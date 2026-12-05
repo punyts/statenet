@@ -1,0 +1,353 @@
+{
+  "@part": {
+    "id": "4a30d6f5-a643-5fe3-a5e8-b12861db0f67",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Spectra",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "spectra": {
+        "dataset": "science.chemistry.spectrum.sampleSpectra"
+      },
+      "peaks": {
+        "dataset": "science.chemistry.spectrum.samplePeaks"
+      }
+    },
+    "logic": {
+      "science.chemistry.spectrum.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Spectra",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Spectra",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "spectrumListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Upload spectrum"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.spectra",
+            "columns": {
+              "title": {
+                "_title": "Spectrum",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "technique": {
+                "_title": "Technique",
+                "field": "technique",
+                "sortable": true,
+                "options": {
+                  "nmrProton": {
+                    "_label": "1H NMR"
+                  },
+                  "nmrCarbon": {
+                    "_label": "13C NMR"
+                  },
+                  "ir": {
+                    "_label": "IR"
+                  },
+                  "massSpec": {
+                    "_label": "Mass spectrometry"
+                  },
+                  "uvVis": {
+                    "_label": "UV-Vis"
+                  },
+                  "raman": {
+                    "_label": "Raman"
+                  }
+                }
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "acquired": {
+                    "_label": "Acquired"
+                  },
+                  "processed": {
+                    "_label": "Processed"
+                  },
+                  "assigned": {
+                    "_label": "Assigned"
+                  },
+                  "archived": {
+                    "_label": "Archived"
+                  }
+                }
+              },
+              "operator": {
+                "_title": "Operator",
+                "field": "operator",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "acquiredAt": {
+                "_title": "Acquired",
+                "field": "acquiredAt",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#spectrumListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "peak-chart": {
+      "title": "A spectrum’s peaks as a chart of intensity by position, with totals",
+      "root": {
+        "component": "panel",
+        "_title": "Benzyl alcohol, 1H NMR",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "peaks": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Peaks",
+                    "value": 4
+                  }
+                }
+              },
+              "protons": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Protons",
+                    "value": 8
+                  }
+                }
+              },
+              "field": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Field (MHz)",
+                    "value": 400
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.peaks",
+            "x": "position",
+            "series": {
+              "intensity": {
+                "field": "intensity",
+                "_label": "Intensity"
+              }
+            },
+            "_title": "Peaks (ppm)",
+            "xFormat": "number",
+            "sortBy": "position",
+            "sortDir": "desc",
+            "legend": "none"
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.peaks",
+            "columns": {
+              "position": {
+                "_title": "δ (ppm)",
+                "field": "position",
+                "minWidth": 120,
+                "align": "end"
+              },
+              "multiplicity": {
+                "_title": "Mult.",
+                "field": "multiplicity"
+              },
+              "integration": {
+                "_title": "Integration",
+                "field": "integration",
+                "align": "end"
+              },
+              "assignment": {
+                "_title": "Assignment",
+                "field": "assignment",
+                "hideBelow": "sm"
+              }
+            },
+            "where": {
+              "spectrum": "hnmr"
+            }
+          }
+        }
+      }
+    },
+    "spectrum-detail": {
+      "title": "A spectrum: how it was acquired beside its peak list",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.spectra.hnmr.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Acquisition",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.spectra.hnmr",
+                "items": {
+                  "technique": {
+                    "_term": "Technique",
+                    "field": "technique",
+                    "options": {
+                      "nmrProton": {
+                        "_label": "1H NMR"
+                      },
+                      "nmrCarbon": {
+                        "_label": "13C NMR"
+                      },
+                      "ir": {
+                        "_label": "IR"
+                      },
+                      "massSpec": {
+                        "_label": "Mass spectrometry"
+                      },
+                      "uvVis": {
+                        "_label": "UV-Vis"
+                      },
+                      "raman": {
+                        "_label": "Raman"
+                      }
+                    }
+                  },
+                  "solvent": {
+                    "_term": "Solvent",
+                    "field": "solvent"
+                  },
+                  "frequencyMHz": {
+                    "_term": "Frequency (MHz)",
+                    "field": "frequencyMHz",
+                    "format": "number"
+                  },
+                  "operator": {
+                    "_term": "Operator",
+                    "field": "operator"
+                  },
+                  "acquiredAt": {
+                    "_term": "Acquired",
+                    "field": "acquiredAt"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "acquired": {
+                        "_label": "Acquired"
+                      },
+                      "processed": {
+                        "_label": "Processed"
+                      },
+                      "assigned": {
+                        "_label": "Assigned"
+                      },
+                      "archived": {
+                        "_label": "Archived"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "peaks": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Peaks",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.peaks",
+                "columns": {
+                  "position": {
+                    "_title": "Position",
+                    "field": "position",
+                    "minWidth": 120,
+                    "align": "end"
+                  },
+                  "intensity": {
+                    "_title": "Intensity",
+                    "field": "intensity",
+                    "align": "end"
+                  },
+                  "assignment": {
+                    "_title": "Assignment",
+                    "field": "assignment"
+                  }
+                },
+                "where": {
+                  "spectrum": "hnmr"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cf8faf07fd257b61a6e72cef9f8df5a31c4590bf362ab3df3f760729f50e76cb"
+  }
+}

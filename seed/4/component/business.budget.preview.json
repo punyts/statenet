@@ -1,0 +1,272 @@
+{
+  "@part": {
+    "id": "0db3c279-3c78-5c7c-8867-4d5c5ce98e2f",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Budgets",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "budgets": {
+        "dataset": "business.budget.sampleBudgets"
+      },
+      "budgetLines": {
+        "dataset": "business.budget.sampleBudgetLines"
+      }
+    },
+    "logic": {
+      "business.budget.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Budgets",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Operations 2027",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add line"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.budgetLines",
+            "columns": {
+              "category": {
+                "_title": "Category",
+                "field": "category",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "amount": {
+                "_title": "Year",
+                "field": "amount",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD",
+                "total": "sum"
+              },
+              "q1": {
+                "_title": "Q1",
+                "field": "q1",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "number",
+                "edit": "number",
+                "total": "sum"
+              },
+              "q2": {
+                "_title": "Q2",
+                "field": "q2",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "number",
+                "edit": "number",
+                "total": "sum"
+              },
+              "q3": {
+                "_title": "Q3",
+                "field": "q3",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "number",
+                "edit": "number",
+                "total": "sum"
+              },
+              "q4": {
+                "_title": "Q4",
+                "field": "q4",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "number",
+                "edit": "number",
+                "total": "sum"
+              }
+            },
+            "_empty": "Nothing here yet",
+            "where": {
+              "budget": "ops2027"
+            }
+          }
+        }
+      }
+    },
+    "variance-chart": {
+      "title": "Budget against actual per category, as bars and a table",
+      "root": {
+        "component": "panel",
+        "_title": "Budget and actual",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "category",
+                "format": "currency",
+                "currency": "USD",
+                "<-records": "$.data.budgetLines",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "Budget"
+                  },
+                  "actual": {
+                    "field": "actual",
+                    "_label": "Actual"
+                  }
+                },
+                "_title": "By category"
+              }
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Variance",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.budgetLines",
+                "columns": {
+                  "category": {
+                    "_title": "Category",
+                    "field": "category"
+                  },
+                  "variance": {
+                    "_title": "Variance",
+                    "field": "variance",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "budgets-list": {
+      "title": "Every budget with its period, owner, status and total",
+      "root": {
+        "component": "panel",
+        "_title": "Budgets",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "budgetsListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New budget"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.budgets",
+            "columns": {
+              "name": {
+                "_title": "Budget",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                }
+              },
+              "periodName": {
+                "_title": "Period",
+                "field": "periodName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "ownerName": {
+                "_title": "Owner",
+                "field": "ownerName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "total": {
+                "_title": "Total",
+                "field": "total",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            },
+            "<-filter": "#budgetsListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0a8e4f1b84b0bb2c005cc615a853e0af98905af54f9dd0a2dd901ce504efe863"
+  }
+}

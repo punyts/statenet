@@ -1,0 +1,402 @@
+{
+  "@part": {
+    "id": "af551dcd-b5e0-5b31-819b-47a93f796c41",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Customers and sales",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "customerParties": {
+        "dataset": "business.customerRelationship.sampleParties"
+      },
+      "customers": {
+        "dataset": "business.customerRelationship.sampleCustomers"
+      },
+      "leads": {
+        "dataset": "business.customerRelationship.sampleLeads"
+      },
+      "opportunities": {
+        "dataset": "business.customerRelationship.sampleOpportunities"
+      },
+      "pipelineStages": {
+        "dataset": "business.customerRelationship.samplePipeline"
+      }
+    },
+    "logic": {
+      "business.customerRelationship.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Customers and sales",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Pipeline",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.opportunities",
+            "columnField": "stage",
+            "labelField": "name",
+            "columns": {
+              "prospecting": {
+                "_title": "Prospecting"
+              },
+              "proposal": {
+                "_title": "Proposal"
+              },
+              "negotiation": {
+                "_title": "Negotiation"
+              },
+              "won": {
+                "_title": "Won"
+              }
+            },
+            "card": {
+              "component": "business.customerRelationship.dealCard",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.customerName",
+              "children": {
+                "amount": {
+                  "<-value": "$row.amount"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "customer-overview": {
+      "title": "One customer: their details beside their deals and leads in tabs",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.customers.acme.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Account",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.customers.acme",
+                "items": {
+                  "tier": {
+                    "_term": "Tier",
+                    "field": "tier",
+                    "options": {
+                      "standard": {
+                        "_label": "Standard"
+                      },
+                      "silver": {
+                        "_label": "Silver"
+                      },
+                      "gold": {
+                        "_label": "Gold"
+                      }
+                    }
+                  },
+                  "creditLimit": {
+                    "_term": "Credit limit",
+                    "field": "creditLimit",
+                    "format": "number"
+                  },
+                  "accountManager": {
+                    "_term": "Account manager",
+                    "field": "accountManager"
+                  },
+                  "fromDate": {
+                    "_term": "Customer since",
+                    "field": "fromDate"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "deals",
+            "children": {
+              "deals": {
+                "component": "table",
+                "placement": {
+                  "_tab": "Deals"
+                },
+                "<-items": "$.data.opportunities",
+                "where": {
+                  "customer": "acme"
+                },
+                "columns": {
+                  "name": {
+                    "_title": "Deal",
+                    "field": "name",
+                    "minWidth": 120
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "number"
+                  },
+                  "stage": {
+                    "_title": "Stage",
+                    "field": "stage",
+                    "hideBelow": "sm",
+                    "options": {
+                      "prospecting": {
+                        "_label": "Prospecting"
+                      },
+                      "proposal": {
+                        "_label": "Proposal"
+                      },
+                      "negotiation": {
+                        "_label": "Negotiation"
+                      },
+                      "won": {
+                        "_label": "Won"
+                      },
+                      "lost": {
+                        "_label": "Lost"
+                      }
+                    }
+                  }
+                }
+              },
+              "leads": {
+                "component": "table",
+                "placement": {
+                  "_tab": "Leads"
+                },
+                "<-items": "$.data.leads",
+                "columns": {
+                  "name": {
+                    "_title": "Lead",
+                    "field": "name",
+                    "minWidth": 120
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "new": {
+                        "_label": "New"
+                      },
+                      "contacted": {
+                        "_label": "Contacted"
+                      },
+                      "qualified": {
+                        "_label": "Qualified"
+                      },
+                      "converted": {
+                        "_label": "Converted"
+                      },
+                      "disqualified": {
+                        "_label": "Disqualified"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "funnel-chart": {
+      "title": "Deals and their value by stage, as a funnel of bars",
+      "root": {
+        "component": "panel",
+        "_title": "Sales funnel",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "deals": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Open deals",
+                    "value": 26
+                  }
+                }
+              },
+              "value": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Pipeline",
+                    "value": 456000,
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              },
+              "won": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Won this quarter",
+                    "value": 61000,
+                    "format": "currency",
+                    "currency": "USD",
+                    "trend": "up",
+                    "delta": 12
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "_title": "Value by stage",
+            "x": "stage",
+            "legend": "none",
+            "format": "currency",
+            "currency": "USD",
+            "<-records": "$.data.pipelineStages",
+            "series": {
+              "value": {
+                "field": "value",
+                "_label": "Value"
+              }
+            }
+          }
+        }
+      }
+    },
+    "lead-list": {
+      "title": "Every lead with its company, source, score and status",
+      "root": {
+        "component": "panel",
+        "_title": "Leads",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "leadListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add lead"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.leads",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "new": {
+                    "_label": "New"
+                  },
+                  "contacted": {
+                    "_label": "Contacted"
+                  },
+                  "qualified": {
+                    "_label": "Qualified"
+                  },
+                  "converted": {
+                    "_label": "Converted"
+                  },
+                  "disqualified": {
+                    "_label": "Disqualified"
+                  }
+                }
+              },
+              "company": {
+                "_title": "Company",
+                "field": "company",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "source": {
+                "_title": "Source",
+                "field": "source",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "website": {
+                    "_label": "Website"
+                  },
+                  "referral": {
+                    "_label": "Referral"
+                  },
+                  "event": {
+                    "_label": "Event"
+                  },
+                  "outbound": {
+                    "_label": "Outbound"
+                  },
+                  "partner": {
+                    "_label": "Partner"
+                  }
+                }
+              },
+              "score": {
+                "_title": "Score",
+                "field": "score",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#leadListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:db262976254f66d6cdcfb053056dcdc1c7738b5ded164082193ee2ecb3e24f1c"
+  }
+}

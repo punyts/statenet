@@ -10,6 +10,9 @@
     },
     "premiumInstallments": {
       "model": "industry.insurance.policy.premiumInstallment"
+    },
+    "coverages": {
+      "model": "industry.insurance.policy.coverage"
     }
   },
   "params": {},
@@ -87,10 +90,62 @@
           "value": "{{ today() }}"
         }
       ]
+    },
+    "premiumOfPoliciesOnPremium": {
+      "when": {
+        "path": "$.data.coverages.{id}.premium",
+        "if": "!!$.data.coverages.{id}.policy && !!at($.data.policies, $.data.coverages.{id}.policy)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.policies.{{ $.data.coverages.{id}.policy }}.premium",
+          "value": "{{ sumWhere($.data.coverages, 'premium', { policy: $.data.coverages.{id}.policy }) }}"
+        }
+      ]
+    },
+    "premiumOfPoliciesOnJoin": {
+      "when": {
+        "path": "$.data.coverages.{id}.policy",
+        "if": "!!$trigger && !!at($.data.policies, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.policies.{{ $trigger }}.premium",
+          "value": "{{ sumWhere($.data.coverages, 'premium', { policy: $trigger }) }}"
+        }
+      ]
+    },
+    "premiumOfPoliciesOnLeave": {
+      "when": {
+        "path": "$.data.coverages.{id}.policy",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.policies, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.policies.{{ $previous }}.premium",
+          "value": "{{ sumWhere($.data.coverages, 'premium', { policy: $previous }) }}"
+        }
+      ]
+    },
+    "premiumOfPoliciesOnRemove": {
+      "when": {
+        "path": "$.data.coverages.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.policy && !!at($.data.policies, $previous.policy)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.policies.{{ $previous.policy }}.premium",
+          "value": "{{ sumWhere($.data.coverages, 'premium', { policy: $previous.policy }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:9d45e2f7027d15b2b9e3634f102efcb7c74701027a461d4c9212cd3c21e99ae1"
+    "version": "2.0.0",
+    "hash": "sha256:afe77f382f57c57b72bc299072f427fac503804577d4e15b5d00a28368c6644b"
   }
 }

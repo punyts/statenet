@@ -1,0 +1,404 @@
+{
+  "@part": {
+    "id": "261932f9-32f7-5312-86e9-2c4f03735e44",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Engagements",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "engagements": {
+        "dataset": "industry.professionalServices.engagement.sampleEngagements"
+      },
+      "statementsOfWork": {
+        "dataset": "industry.professionalServices.engagement.sampleStatementsOfWork"
+      },
+      "deliverables": {
+        "dataset": "industry.professionalServices.engagement.sampleDeliverables"
+      }
+    },
+    "logic": {
+      "industry.professionalServices.engagement.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Engagements",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Engagements",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "engagementsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New engagement"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.engagements",
+            "columns": {
+              "title": {
+                "_title": "Engagement",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "negotiation": {
+                    "_label": "In negotiation"
+                  },
+                  "signed": {
+                    "_label": "Signed"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "expired": {
+                    "_label": "Expired"
+                  },
+                  "terminated": {
+                    "_label": "Terminated"
+                  }
+                }
+              },
+              "counterparty": {
+                "_title": "Client",
+                "field": "counterparty",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "partnerName": {
+                "_title": "Partner",
+                "field": "partnerName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "billingModel": {
+                "_title": "Billing",
+                "field": "billingModel",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "timeAndMaterials": {
+                    "_label": "Time and materials"
+                  },
+                  "fixedFee": {
+                    "_label": "Fixed fee"
+                  },
+                  "retainer": {
+                    "_label": "Retainer"
+                  },
+                  "milestone": {
+                    "_label": "Milestones"
+                  }
+                }
+              },
+              "amount": {
+                "_title": "Value",
+                "field": "amount",
+                "sortable": true,
+                "hideBelow": "sm",
+                "format": "currency",
+                "align": "end"
+              },
+              "thruDate": {
+                "_title": "Ends",
+                "field": "thruDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#engagementsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "engagement-detail": {
+      "title": "One engagement: its terms beside its SOWs and deliverables",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.engagements.globexPortal.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Engagement",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.engagements.globexPortal",
+                "items": {
+                  "counterparty": {
+                    "_term": "Client",
+                    "field": "counterparty"
+                  },
+                  "partnerName": {
+                    "_term": "Partner",
+                    "field": "partnerName"
+                  },
+                  "managerName": {
+                    "_term": "Manager",
+                    "field": "managerName"
+                  },
+                  "billingModel": {
+                    "_term": "Billing",
+                    "field": "billingModel",
+                    "options": {
+                      "timeAndMaterials": {
+                        "_label": "Time and materials"
+                      },
+                      "fixedFee": {
+                        "_label": "Fixed fee"
+                      },
+                      "retainer": {
+                        "_label": "Retainer"
+                      },
+                      "milestone": {
+                        "_label": "Milestones"
+                      }
+                    }
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "negotiation": {
+                        "_label": "In negotiation"
+                      },
+                      "signed": {
+                        "_label": "Signed"
+                      },
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "expired": {
+                        "_label": "Expired"
+                      },
+                      "terminated": {
+                        "_label": "Terminated"
+                      }
+                    }
+                  },
+                  "fromDate": {
+                    "_term": "Starts",
+                    "field": "fromDate"
+                  },
+                  "thruDate": {
+                    "_term": "Ends",
+                    "field": "thruDate"
+                  },
+                  "amount": {
+                    "_term": "Value",
+                    "field": "amount",
+                    "format": "currency"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "sows",
+            "children": {
+              "sows": {
+                "component": "table",
+                "<-items": "$.data.statementsOfWork",
+                "columns": {
+                  "title": {
+                    "_title": "Statement of work",
+                    "field": "title",
+                    "minWidth": 120
+                  },
+                  "number": {
+                    "_title": "Number",
+                    "field": "number"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "inReview": {
+                        "_label": "In review"
+                      },
+                      "signed": {
+                        "_label": "Signed"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    }
+                  },
+                  "value": {
+                    "_title": "Value",
+                    "field": "value",
+                    "format": "currency",
+                    "align": "end",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "engagement": "globexPortal"
+                },
+                "placement": {
+                  "_tab": "Statements of work"
+                }
+              },
+              "deliverables": {
+                "component": "table",
+                "<-items": "$.data.deliverables",
+                "columns": {
+                  "title": {
+                    "_title": "Deliverable",
+                    "field": "title",
+                    "minWidth": 120
+                  },
+                  "dueOn": {
+                    "_title": "Due",
+                    "field": "dueOn"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "inProgress": {
+                        "_label": "In progress"
+                      },
+                      "inReview": {
+                        "_label": "Client review"
+                      },
+                      "accepted": {
+                        "_label": "Accepted"
+                      },
+                      "rejected": {
+                        "_label": "Rejected"
+                      }
+                    }
+                  },
+                  "ownerName": {
+                    "_title": "Owner",
+                    "field": "ownerName",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "sow": "portalBuild"
+                },
+                "placement": {
+                  "_tab": "Deliverables"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "deliverable-board": {
+      "title": "Deliverables in a column per status up to acceptance",
+      "root": {
+        "component": "panel",
+        "_title": "Deliverables",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.deliverables",
+            "columnField": "status",
+            "columns": {
+              "planned": {
+                "_title": "Planned"
+              },
+              "inProgress": {
+                "_title": "In progress"
+              },
+              "inReview": {
+                "_title": "Client review"
+              },
+              "accepted": {
+                "_title": "Accepted"
+              },
+              "rejected": {
+                "_title": "Rejected"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.dueOn"
+            },
+            "labelField": "title"
+          }
+        }
+      }
+    },
+    "deliverable-calendar": {
+      "title": "Deliverables on a month calendar by due date",
+      "root": {
+        "component": "panel",
+        "_title": "Due dates",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "dueOn",
+            "titleField": "title",
+            "<-records": "$.data.deliverables"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:03efedde7823df0d3f1f38ea42317315fafdbd73d8f303b653254a3a86463ebe"
+  }
+}

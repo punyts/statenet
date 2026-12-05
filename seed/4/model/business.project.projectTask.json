@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "d475f9c1-a8ae-5acb-8d9e-a2d6ee6d8a74",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A piece of work with its project’s name, health and end date, read-only for views",
+  "purposes": [
+    "tasks across projects",
+    "work with its project",
+    "critical work of every project"
+  ],
+  "composes": {
+    "work": {
+      "model": "business.workEffort.workEffort",
+      "dataset": "business.workEffort.sampleWorkEfforts"
+    },
+    "project": {
+      "model": "business.project.project",
+      "dataset": "business.project.sampleProjects",
+      "join": "work.project"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Work",
+      "from": "work.name"
+    },
+    "assigneeName": {
+      "type": "string",
+      "label": "Assignee",
+      "from": "work.assigneeName"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.workEffort.workStatus",
+      "from": "work.status"
+    },
+    "duration": {
+      "type": "number",
+      "label": "Duration (days)",
+      "from": "work.duration"
+    },
+    "critical": {
+      "type": "boolean",
+      "label": "On the critical path",
+      "from": "work.critical"
+    },
+    "plannedEnd": {
+      "type": "date",
+      "label": "Ends",
+      "from": "work.plannedEnd"
+    },
+    "projectName": {
+      "type": "string",
+      "label": "Project",
+      "from": "project.name"
+    },
+    "health": {
+      "type": "code",
+      "label": "Health",
+      "reference": "business.project.health",
+      "from": "project.health"
+    },
+    "projectEnds": {
+      "type": "date",
+      "label": "Project ends",
+      "from": "project.thruDate"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ca83130d43e23c9a4bee1805239bae04b202b6554f30ed0f5c1ca1877f0a478e"
+  }
+}

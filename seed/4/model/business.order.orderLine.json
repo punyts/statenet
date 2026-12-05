@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "48fe0ce1-7c04-54a2-bf76-476146e17f08",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An order line with its order’s number, party and status and its product’s SKU and category, read-only for views",
+  "purposes": [
+    "order lines with their order",
+    "what was sold by category",
+    "lines of open orders"
+  ],
+  "composes": {
+    "line": {
+      "model": "business.order.orderItem",
+      "dataset": "business.order.sampleOrderItems"
+    },
+    "order": {
+      "model": "business.order.order",
+      "dataset": "business.order.sampleOrders",
+      "join": "line.order"
+    },
+    "product": {
+      "model": "business.product.product",
+      "dataset": "business.product.sampleProducts",
+      "join": "line.product"
+    }
+  },
+  "fields": {
+    "orderNumber": {
+      "type": "string",
+      "label": "Order",
+      "from": "order.number"
+    },
+    "partyName": {
+      "type": "string",
+      "label": "Customer",
+      "from": "order.partyName"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.order.orderStatus",
+      "from": "order.status"
+    },
+    "description": {
+      "type": "string",
+      "label": "Item",
+      "from": "line.description"
+    },
+    "sku": {
+      "type": "string",
+      "label": "SKU",
+      "from": "product.sku"
+    },
+    "category": {
+      "type": "code",
+      "label": "Category",
+      "reference": "business.product.productCategory",
+      "from": "product.category"
+    },
+    "quantity": {
+      "type": "number",
+      "label": "Quantity",
+      "from": "line.quantity"
+    },
+    "lineTotal": {
+      "type": "number",
+      "label": "Line total",
+      "from": "line.lineTotal"
+    },
+    "share": {
+      "type": "number",
+      "label": "Share of the order (%)",
+      "expression": "$.order.subtotal > 0 ? round($.line.lineTotal / $.order.subtotal * 100, 1) : 0"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e514e285346e373473eec4f8602f2247365556eda950b8c77149e25180357fd"
+  }
+}

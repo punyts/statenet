@@ -1,0 +1,304 @@
+{
+  "@part": {
+    "id": "a66cbc50-4c3d-5f62-9f82-dd36035fcbf0",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Documents",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "documents": {
+        "dataset": "common.document.sampleDocuments"
+      },
+      "sections": {
+        "dataset": "common.document.sampleSections"
+      }
+    },
+    "logic": {
+      "common.document.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Documents",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Edit document",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "title": {
+                "component": "textField",
+                "_label": "Title",
+                "required": true,
+                "<-value": "$.data.documents.d3.title"
+              },
+              "body": {
+                "component": "richTextField",
+                "_label": "Body",
+                "<-value": "$.data.documents.d3.body"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "outline": {
+      "title": "A document’s sections as a tree beside the section picked",
+      "root": {
+        "component": "panel",
+        "_title": "Outline",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "tree",
+            "placement": {
+              "span": 1
+            },
+            "<-records": "$.data.sections",
+            "parentField": "parent",
+            "labelField": "title",
+            "selectable": "single",
+            "expanded": [
+              "s2",
+              "s5"
+            ],
+            "row": {
+              "component": "text",
+              "truncate": 1,
+              "<-_text": "$row.title"
+            }
+          },
+          "body": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Section",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.sections.s3",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "text": {
+                    "_term": "Text",
+                    "field": "text"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "compare": {
+      "title": "Two versions of a document side by side",
+      "root": {
+        "component": "panel",
+        "_title": "Compare versions",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "left": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Version 3",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.documents.d1",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "summary": {
+                    "_term": "Summary",
+                    "field": "summary"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status"
+                  },
+                  "updated": {
+                    "_term": "Updated",
+                    "field": "updated"
+                  }
+                }
+              }
+            }
+          },
+          "right": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Version 4",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.documents.d2",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "summary": {
+                    "_term": "Summary",
+                    "field": "summary"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status"
+                  },
+                  "updated": {
+                    "_term": "Updated",
+                    "field": "updated"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reader": {
+      "title": "Read a document: its title, status and text in a narrow column",
+      "root": {
+        "component": "panel",
+        "_title": "Travel policy",
+        "children": {
+          "meta": {
+            "component": "toolbar",
+            "children": {
+              "status": {
+                "component": "badge",
+                "variant": "soft",
+                "tone": "success",
+                "_text": "Published"
+              },
+              "version": {
+                "component": "badge",
+                "variant": "outline",
+                "_text": "Version 3"
+              }
+            }
+          },
+          "text": {
+            "component": "text",
+            "<-_text": "$.data.documents.d1.summary"
+          }
+        }
+      }
+    },
+    "library": {
+      "title": "Every document with its kind, status and version",
+      "root": {
+        "component": "panel",
+        "_title": "Documents",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "documentLibrarySearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New document"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.documents",
+            "columns": {
+              "title": {
+                "_title": "Title",
+                "field": "title",
+                "sortable": true
+              },
+              "documentType": {
+                "_title": "Kind",
+                "field": "documentType",
+                "sortable": true
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true
+              },
+              "version": {
+                "_title": "Version",
+                "field": "version",
+                "sortable": true,
+                "align": "end"
+              },
+              "updated": {
+                "_title": "Updated",
+                "field": "updated",
+                "sortable": true
+              }
+            },
+            "<-filter": "#documentLibrarySearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a42352e390d4ef9aa5c5cd628a2468866306fe42970cdec379b1e8d05688999f"
+  }
+}

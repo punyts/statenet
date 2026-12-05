@@ -3,7 +3,7 @@ import type { PartKind } from '../domain/partName.js';
 import { partReferences } from '../domain/partReferences.js';
 import type { UiPartRepository } from './ports/UiPartRepository.js';
 
-/** The key of `PartSource` that holds parts of each kind; apps and patterns are never in a source */
+/** The key of `PartSource` that holds parts of each kind; apps, patterns and bundles are never in a source */
 const SOURCE_KEYS: Partial<Record<PartKind, keyof PartSource>> = {
     themes: 'themes',
     logic: 'modules',

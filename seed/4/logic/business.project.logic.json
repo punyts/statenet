@@ -10,10 +10,140 @@
     },
     "risks": {
       "model": "business.project.risk"
+    },
+    "workEfforts": {
+      "model": "business.workEffort.workEffort"
+    },
+    "workDependencies": {
+      "model": "business.workEffort.dependency"
     }
   },
   "params": {},
+  "tables": {
+    "criticalWork": {
+      "inputs": {
+        "project": {
+          "path": "$.data.workEfforts.{id}.project"
+        },
+        "path": {
+          "value": "{{ at(at($.data.projects, $.data.workEfforts.{id}.project), 'criticalPath') }}"
+        }
+      },
+      "outputs": {
+        "critical": "$.data.workEfforts.{id}.critical"
+      },
+      "rows": [
+        {
+          "critical": "{{ includes($path, '{id}') }}"
+        }
+      ]
+    }
+  },
   "rules": {
+    "criticalPathOnDuration": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.duration",
+        "if": "true && !!$.data.workEfforts.{id}.project && !!at($.data.projects, $.data.workEfforts.{id}.project)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ $.data.workEfforts.{id}.project }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: $.data.workEfforts.{id}.project }) }}"
+        }
+      ]
+    },
+    "criticalPathOnProject": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.project",
+        "if": "true && !!$trigger && !!at($.data.projects, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ $trigger }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: $trigger }) }}"
+        }
+      ]
+    },
+    "criticalPathOnProjectLeft": {
+      "when": {
+        "path": "$.data.workEfforts.{id}.project",
+        "if": "$previous !== $trigger && !!$previous && !!at($.data.projects, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ $previous }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: $previous }) }}"
+        }
+      ]
+    },
+    "criticalPathOnWorkRemoved": {
+      "when": {
+        "path": "$.data.workEfforts.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.project && !!at($.data.projects, $previous.project)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ $previous.project }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: $previous.project }) }}"
+        }
+      ]
+    },
+    "criticalPathOnDependencyFrom": {
+      "when": {
+        "path": "$.data.workDependencies.{id}.from",
+        "if": "true && !!at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') && !!at($.data.projects, at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project'))"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') }) }}"
+        }
+      ]
+    },
+    "criticalPathOnDependencyTo": {
+      "when": {
+        "path": "$.data.workDependencies.{id}.to",
+        "if": "true && !!at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') && !!at($.data.projects, at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project'))"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') }) }}"
+        }
+      ]
+    },
+    "criticalPathOnDependencyKind": {
+      "when": {
+        "path": "$.data.workDependencies.{id}.kind",
+        "if": "true && !!at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') && !!at($.data.projects, at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project'))"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: at(at($.data.workEfforts, $.data.workDependencies.{id}.from), 'project') }) }}"
+        }
+      ]
+    },
+    "criticalPathOnDependencyRemoved": {
+      "when": {
+        "path": "$.data.workDependencies.{id}",
+        "if": "!$trigger && !!$previous && !!at(at($.data.workEfforts, $previous.from), 'project') && !!at($.data.projects, at(at($.data.workEfforts, $previous.from), 'project'))"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.projects.{{ at(at($.data.workEfforts, $previous.from), 'project') }}.criticalPath",
+          "value": "{{ criticalPath($.data.workEfforts, 'duration', $.data.workDependencies, { project: at(at($.data.workEfforts, $previous.from), 'project') }) }}"
+        }
+      ]
+    },
     "projectFlow": {
       "when": {
         "path": "$.data.projects.{id}.status",
@@ -89,7 +219,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:cc90918310b6b9026bf7ed651c054cdb9f55b426168b44983c466b6124fe9804"
+    "version": "2.0.0",
+    "hash": "sha256:afd9421ed84a4d5bac85ead83191a49748780f9c860c8c05d241a5c9dd6c75e2"
   }
 }

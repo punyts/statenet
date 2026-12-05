@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "f392afa1-b328-5312-b915-2f8598ff6558",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "Okafor v. Lindell Logistics",
+    "_subtitle": "M-2026-0455, Employment",
+    "children": {
+      "terms": {
+        "component": "descriptionList",
+        "record": {
+          "clientName": "Ben Okafor",
+          "responsible": "Marcus Webb",
+          "budget": 45000
+        },
+        "items": {
+          "clientName": {
+            "_term": "Client",
+            "field": "clientName"
+          },
+          "responsible": {
+            "_term": "Responsible",
+            "field": "responsible"
+          },
+          "budget": {
+            "_term": "Budget",
+            "field": "budget",
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The matter title"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The matter number and practice area"
+    },
+    {
+      "path": "children.terms.record",
+      "description": "The matter: clientName, responsible and budget"
+    }
+  ],
+  "summary": "A matter on a card: number, title, client, lawyer and budget",
+  "category": "content",
+  "purposes": [
+    "matter summary card",
+    "case at a glance",
+    "matter header"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e0aaa1930548f2972c7649db8bd1ef97ebe73f4c9c09da3d212f37040ecaa5d"
+  }
+}

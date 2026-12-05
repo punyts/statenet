@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "8f642547-46b7-5a89-90cd-35f8861c0c44",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A leave request with the employee’s job, department and days left, read-only for views",
+  "purposes": [
+    "leave with the employee’s department",
+    "who is away from which team",
+    "leave against days left"
+  ],
+  "composes": {
+    "leave": {
+      "model": "business.humanResources.leaveRequest",
+      "dataset": "business.humanResources.sampleLeaveRequests"
+    },
+    "employee": {
+      "model": "business.humanResources.employee",
+      "dataset": "business.humanResources.sampleEmployees",
+      "join": "leave.employee"
+    }
+  },
+  "fields": {
+    "employeeName": {
+      "type": "string",
+      "label": "Name",
+      "from": "employee.name"
+    },
+    "jobTitle": {
+      "type": "string",
+      "label": "Job title",
+      "from": "employee.jobTitle"
+    },
+    "department": {
+      "type": "string",
+      "label": "Department",
+      "from": "employee.department"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "business.humanResources.leaveType",
+      "from": "leave.kind"
+    },
+    "fromDate": {
+      "type": "date",
+      "label": "From",
+      "from": "leave.fromDate"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "To",
+      "from": "leave.thruDate"
+    },
+    "days": {
+      "type": "number",
+      "label": "Days",
+      "from": "leave.days"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.humanResources.leaveStatus",
+      "from": "leave.status"
+    },
+    "daysLeft": {
+      "type": "number",
+      "label": "Leave days left",
+      "from": "employee.leaveBalance"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0dc35afd1524e14eb93615c4ea1f44f2905851be62f0e124e281e6016d12cc5d"
+  }
+}

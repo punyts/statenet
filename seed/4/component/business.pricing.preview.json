@@ -1,0 +1,280 @@
+{
+  "@part": {
+    "id": "b3acb81a-11f9-5b7a-a71e-5f806e0a4023",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Pricing",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "priceLists": {
+        "dataset": "business.pricing.samplePriceLists"
+      },
+      "priceComponents": {
+        "dataset": "business.pricing.samplePriceComponents"
+      },
+      "promotions": {
+        "dataset": "business.pricing.samplePromotions"
+      },
+      "priceQuotes": {
+        "dataset": "business.pricing.samplePriceQuotes"
+      }
+    },
+    "logic": {
+      "business.pricing.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Pricing",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Prices 2026",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "priceGridSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add price"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.priceComponents",
+            "columns": {
+              "label": {
+                "_title": "Price",
+                "field": "label",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true,
+                "edit": "number",
+                "align": "end",
+                "format": "number"
+              },
+              "percent": {
+                "_title": "Percent",
+                "field": "percent",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "customerClass": {
+                "_title": "Class",
+                "field": "customerClass",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "retail": {
+                    "_label": "Retail"
+                  },
+                  "trade": {
+                    "_label": "Trade"
+                  },
+                  "wholesale": {
+                    "_label": "Wholesale"
+                  }
+                }
+              },
+              "minQuantity": {
+                "_title": "From qty",
+                "field": "minQuantity",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#priceGridSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "promotion-editor": {
+      "title": "Edit a promotion: its code, discount and dates",
+      "root": {
+        "component": "panel",
+        "_title": "Promotion",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "code": {
+                "component": "textField",
+                "_label": "Code",
+                "required": true,
+                "<-value": "$.data.promotions.winter.code"
+              },
+              "percent": {
+                "component": "numberField",
+                "_label": "Percent off",
+                "min": 0,
+                "max": 100,
+                "<-value": "$.data.promotions.winter.percent"
+              },
+              "from": {
+                "component": "dateField",
+                "_label": "From",
+                "<-value": "$.data.promotions.winter.fromDate"
+              },
+              "thru": {
+                "component": "dateField",
+                "_label": "Thru",
+                "<-value": "$.data.promotions.winter.thruDate"
+              },
+              "description": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Description",
+                "rows": 2,
+                "<-value": "$.data.promotions.winter.description"
+              },
+              "active": {
+                "component": "switchField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Active",
+                "<-checked": "$.data.promotions.winter.active"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "price-simulator": {
+      "title": "Try a price: a product, class of customer and quantity, and the total it comes t",
+      "root": {
+        "component": "panel",
+        "_title": "Price simulator",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "inputs": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Inputs",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "customerClass": {
+                    "component": "selectField",
+                    "_label": "Customer class",
+                    "<-value": "$.data.priceQuotes.q1.customerClass",
+                    "options": {
+                      "retail": {
+                        "_label": "Retail"
+                      },
+                      "trade": {
+                        "_label": "Trade"
+                      },
+                      "wholesale": {
+                        "_label": "Wholesale"
+                      }
+                    }
+                  },
+                  "unitPrice": {
+                    "component": "numberField",
+                    "_label": "Unit price",
+                    "format": "currency",
+                    "currency": "USD",
+                    "<-value": "$.data.priceQuotes.q1.unitPrice"
+                  },
+                  "quantity": {
+                    "component": "numberField",
+                    "_label": "Quantity",
+                    "min": 1,
+                    "<-value": "$.data.priceQuotes.q1.quantity"
+                  }
+                }
+              }
+            }
+          },
+          "outcome": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Price",
+            "children": {
+              "discount": {
+                "component": "stat",
+                "_label": "Discount",
+                "_unit": "%",
+                "<-value": "$.data.priceQuotes.q1.discountPercent"
+              },
+              "total": {
+                "component": "stat",
+                "_label": "Total",
+                "format": "currency",
+                "currency": "USD",
+                "<-value": "$.data.priceQuotes.q1.total"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:53e421437d83ef157b29c87ac66802c02f96f601484ec2fcc4cb866e87fa46f6"
+  }
+}

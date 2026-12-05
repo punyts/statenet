@@ -1,0 +1,94 @@
+{
+  "@part": {
+    "id": "a45ef2ac-e183-576f-b974-a73cde73710b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A container joined with its compound and cabinet: formula, CAS number, hazard and where it is kept",
+  "purposes": [
+    "containers with their compound",
+    "hazard and cabinet of each container",
+    "chemical inventory with formulas"
+  ],
+  "composes": {
+    "container": {
+      "model": "science.chemistry.chemicalInventory.container",
+      "dataset": "science.chemistry.chemicalInventory.sampleContainers"
+    },
+    "compound": {
+      "model": "science.chemistry.compound.compound",
+      "dataset": "science.chemistry.compound.sampleCompounds",
+      "join": "container.compound"
+    },
+    "cabinet": {
+      "model": "science.chemistry.chemicalInventory.storageCabinet",
+      "dataset": "science.chemistry.chemicalInventory.sampleCabinets",
+      "join": "container.cabinet"
+    }
+  },
+  "fields": {
+    "barcode": {
+      "type": "string",
+      "label": "Barcode",
+      "from": "container.barcode"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name",
+      "from": "container.name"
+    },
+    "compoundName": {
+      "type": "string",
+      "label": "Compound",
+      "from": "compound.name"
+    },
+    "formula": {
+      "type": "string",
+      "label": "Formula",
+      "from": "compound.formula"
+    },
+    "casNumber": {
+      "type": "string",
+      "label": "CAS number",
+      "from": "compound.casNumber"
+    },
+    "hazard": {
+      "type": "code",
+      "label": "Hazard class",
+      "reference": "science.material.hazardClass",
+      "from": "container.hazard"
+    },
+    "mainHazard": {
+      "type": "code",
+      "label": "Compound’s main hazard",
+      "reference": "science.material.hazardClass",
+      "from": "compound.mainHazard"
+    },
+    "cabinetName": {
+      "type": "string",
+      "label": "Cabinet",
+      "from": "cabinet.name"
+    },
+    "cabinetHazard": {
+      "type": "code",
+      "label": "Cabinet hazard class",
+      "reference": "science.material.hazardClass",
+      "from": "cabinet.hazard"
+    },
+    "expiresOn": {
+      "type": "date",
+      "label": "Expires",
+      "from": "container.expiresOn"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "science.chemistry.chemicalInventory.containerStatus",
+      "from": "container.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0212ea16cc889b8c06b2e7869a3cc15633e03bf1cb85c217062d73b3040b6edb"
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "@part": {
+    "id": "32fa9793-777e-5299-b61b-b61735cbeedb",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Classification",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "classifications": {
+        "dataset": "universal.classification.sampleClassifications"
+      },
+      "codes": {
+        "dataset": "universal.classification.sampleCodeNodes"
+      }
+    },
+    "logic": {
+      "universal.classification.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Classification",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Category",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "code": {
+                "component": "treeSelectField",
+                "_label": "Category",
+                "<-options": "$.data.codes",
+                "parentField": "parent",
+                "labelField": "label",
+                "showPath": true,
+                "leafOnly": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "facet-filter": {
+      "title": "Narrow a list by codes, each with the number of records it holds",
+      "root": {
+        "component": "panel",
+        "_title": "Filter",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "facets": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 1
+            },
+            "_title": "Category",
+            "children": {
+              "codes": {
+                "component": "list",
+                "selectable": "multi",
+                "<-items": "$.data.codes",
+                "row": {
+                  "component": "chip",
+                  "<-_text": "$row.label",
+                  "<-count": "$row.count",
+                  "variant": "ghost"
+                }
+              }
+            }
+          },
+          "results": {
+            "component": "table",
+            "placement": {
+              "span": 3
+            },
+            "<-items": "$.data.classifications",
+            "columns": {
+              "subject": {
+                "_title": "Record",
+                "field": "subject",
+                "sortable": true
+              },
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "classification-history": {
+      "title": "The codes a record has had, newest first, with their dates",
+      "root": {
+        "component": "panel",
+        "_title": "Classification history",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "classHistorySearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.classifications",
+            "columns": {
+              "subject": {
+                "_title": "Record",
+                "field": "subject",
+                "sortable": true
+              },
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              }
+            },
+            "<-filter": "#classHistorySearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a65b708396a4210d5c6e2fe83fb39e488102c6eb15cf7beb77c56958899eb09f"
+  }
+}

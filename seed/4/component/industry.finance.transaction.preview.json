@@ -1,0 +1,324 @@
+{
+  "@part": {
+    "id": "5dd0def9-bbf1-5dfe-82c4-fe1a60477ef1",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Transactions",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "transactions": {
+        "dataset": "industry.finance.transaction.sampleTransactions"
+      },
+      "statements": {
+        "dataset": "industry.finance.transaction.sampleStatements"
+      }
+    },
+    "logic": {
+      "industry.finance.transaction.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Transactions",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Transactions",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "transactionsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.transactions",
+            "columns": {
+              "description": {
+                "_title": "Description",
+                "field": "description",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "bookedOn": {
+                "_title": "Booked",
+                "field": "bookedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "creditDebit": {
+                "_title": "Credit or debit",
+                "field": "creditDebit",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "credit": {
+                    "_label": "Credit"
+                  },
+                  "debit": {
+                    "_label": "Debit"
+                  }
+                }
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "deposit": {
+                    "_label": "Deposit"
+                  },
+                  "withdrawal": {
+                    "_label": "Withdrawal"
+                  },
+                  "transfer": {
+                    "_label": "Transfer"
+                  },
+                  "cardPayment": {
+                    "_label": "Card payment"
+                  },
+                  "fee": {
+                    "_label": "Fee"
+                  },
+                  "interest": {
+                    "_label": "Interest"
+                  },
+                  "dividend": {
+                    "_label": "Dividend"
+                  }
+                }
+              },
+              "counterpartyName": {
+                "_title": "Counterparty",
+                "field": "counterpartyName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "pending": {
+                    "_label": "Pending"
+                  },
+                  "booked": {
+                    "_label": "Booked"
+                  },
+                  "reversed": {
+                    "_label": "Reversed"
+                  }
+                }
+              }
+            },
+            "<-filter": "#transactionsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "statement-view": {
+      "title": "A statement: its period and balances beside the entries in it",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.statements.evNov.accountName",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "balances": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Statement",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.statements.evNov",
+                "items": {
+                  "periodStart": {
+                    "_term": "From",
+                    "field": "periodStart"
+                  },
+                  "periodEnd": {
+                    "_term": "To",
+                    "field": "periodEnd"
+                  },
+                  "openingBalance": {
+                    "_term": "Opening balance",
+                    "field": "openingBalance",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "credits": {
+                    "_term": "Credits",
+                    "field": "credits",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "debits": {
+                    "_term": "Debits",
+                    "field": "debits",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "closingBalance": {
+                    "_term": "Closing balance",
+                    "field": "closingBalance",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          },
+          "entries": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Entries",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.transactions",
+                "columns": {
+                  "bookedOn": {
+                    "_title": "Booked",
+                    "field": "bookedOn",
+                    "minWidth": 120
+                  },
+                  "description": {
+                    "_title": "Description",
+                    "field": "description"
+                  },
+                  "creditDebit": {
+                    "_title": "Type",
+                    "field": "creditDebit",
+                    "options": {
+                      "credit": {
+                        "_label": "Credit"
+                      },
+                      "debit": {
+                        "_label": "Debit"
+                      }
+                    },
+                    "hideBelow": "sm"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                },
+                "where": {
+                  "statement": "evNov"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "statement-trend": {
+      "title": "Credits and debits per statement as bars, with the closing balances",
+      "root": {
+        "component": "panel",
+        "_title": "Statements",
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "In and out",
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.statements",
+                "x": "periodEnd",
+                "series": {
+                  "credits": {
+                    "field": "credits",
+                    "_label": "Credits"
+                  },
+                  "debits": {
+                    "field": "debits",
+                    "_label": "Debits"
+                  }
+                },
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Statements",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.statements",
+                "columns": {
+                  "accountName": {
+                    "_title": "Account",
+                    "field": "accountName",
+                    "minWidth": 120
+                  },
+                  "periodEnd": {
+                    "_title": "Period end",
+                    "field": "periodEnd"
+                  },
+                  "closingBalance": {
+                    "_title": "Closing",
+                    "field": "closingBalance",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:02e2a9daec8b45ecb9387236b58ef2a39cc138b997c8400d06ccab3d4dd72728"
+  }
+}

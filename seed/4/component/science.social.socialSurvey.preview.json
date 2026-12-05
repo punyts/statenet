@@ -1,0 +1,409 @@
+{
+  "@part": {
+    "id": "c84a9155-9a67-5305-96cc-1bf8d6e9aa36",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Social surveys",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "socialSurveys": {
+        "dataset": "science.social.socialSurvey.sampleSurveys"
+      },
+      "surveyWaves": {
+        "dataset": "science.social.socialSurvey.sampleWaves"
+      }
+    },
+    "logic": {
+      "science.social.socialSurvey.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Social surveys",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Surveys",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "socialSurveysSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New survey"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.socialSurveys",
+            "columns": {
+              "title": {
+                "_title": "Survey",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "design": {
+                    "_label": "Design"
+                  },
+                  "fielding": {
+                    "_label": "In the field"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  },
+                  "archived": {
+                    "_label": "Archived"
+                  }
+                }
+              },
+              "population": {
+                "_title": "Population",
+                "field": "population",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "mode": {
+                "_title": "Mode",
+                "field": "mode",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "online": {
+                    "_label": "Online"
+                  },
+                  "telephone": {
+                    "_label": "Telephone"
+                  },
+                  "faceToFace": {
+                    "_label": "Face to face"
+                  },
+                  "postal": {
+                    "_label": "Postal"
+                  },
+                  "mixed": {
+                    "_label": "Mixed mode"
+                  }
+                }
+              },
+              "plannedWaves": {
+                "_title": "Waves",
+                "field": "plannedWaves",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "lead": {
+                "_title": "Lead",
+                "field": "lead",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#socialSurveysSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "survey-detail": {
+      "title": "One survey: its design beside its waves",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.socialSurveys.commLife.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Survey",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.socialSurveys.commLife",
+                "items": {
+                  "population": {
+                    "_term": "Population",
+                    "field": "population"
+                  },
+                  "sampleFrame": {
+                    "_term": "Sample frame",
+                    "field": "sampleFrame"
+                  },
+                  "mode": {
+                    "_term": "Mode",
+                    "field": "mode",
+                    "options": {
+                      "online": {
+                        "_label": "Online"
+                      },
+                      "telephone": {
+                        "_label": "Telephone"
+                      },
+                      "faceToFace": {
+                        "_label": "Face to face"
+                      },
+                      "postal": {
+                        "_label": "Postal"
+                      },
+                      "mixed": {
+                        "_label": "Mixed mode"
+                      }
+                    }
+                  },
+                  "plannedWaves": {
+                    "_term": "Planned waves",
+                    "field": "plannedWaves"
+                  },
+                  "lead": {
+                    "_term": "Lead",
+                    "field": "lead"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "design": {
+                        "_label": "Design"
+                      },
+                      "fielding": {
+                        "_label": "In the field"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      },
+                      "archived": {
+                        "_label": "Archived"
+                      }
+                    }
+                  },
+                  "startDate": {
+                    "_term": "Start",
+                    "field": "startDate"
+                  },
+                  "completes": {
+                    "_term": "Completes, all waves",
+                    "field": "completes",
+                    "format": "number"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "waves",
+            "children": {
+              "waves": {
+                "component": "table",
+                "<-items": "$.data.surveyWaves",
+                "columns": {
+                  "label": {
+                    "_title": "Wave",
+                    "field": "label",
+                    "minWidth": 120
+                  },
+                  "fieldStart": {
+                    "_title": "Opens",
+                    "field": "fieldStart"
+                  },
+                  "fieldEnd": {
+                    "_title": "Closes",
+                    "field": "fieldEnd"
+                  },
+                  "completes": {
+                    "_title": "Completes",
+                    "field": "completes",
+                    "align": "end"
+                  },
+                  "responseRate": {
+                    "_title": "Rate %",
+                    "field": "responseRate",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "survey": "commLife"
+                },
+                "placement": {
+                  "_tab": "Waves"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "response-rates": {
+      "title": "Response rate of each wave as bars, with the totals",
+      "root": {
+        "component": "panel",
+        "_title": "Response rates",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 4,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "issued": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Issued, wave 1",
+                    "value": 4200,
+                    "format": "number"
+                  }
+                }
+              },
+              "completes": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Completes, all waves",
+                    "value": 6230,
+                    "format": "number"
+                  }
+                }
+              },
+              "rate": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Latest closed wave",
+                    "value": 82,
+                    "format": "percent"
+                  }
+                }
+              },
+              "waves": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Waves",
+                    "value": 4
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.surveyWaves",
+            "x": "label",
+            "series": {
+              "responseRate": {
+                "field": "responseRate",
+                "_label": "Response rate %"
+              }
+            },
+            "_title": "Response rate by wave",
+            "legend": "none"
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.surveyWaves",
+            "columns": {
+              "label": {
+                "_title": "Wave",
+                "field": "label",
+                "minWidth": 120
+              },
+              "issued": {
+                "_title": "Issued",
+                "field": "issued",
+                "align": "end"
+              },
+              "completes": {
+                "_title": "Completes",
+                "field": "completes",
+                "align": "end"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "inField": {
+                    "_label": "In the field"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                },
+                "hideBelow": "sm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "fieldwork-calendar": {
+      "title": "Waves on a timeline from field opening to closing",
+      "root": {
+        "component": "panel",
+        "_title": "Fieldwork",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "timeline",
+            "date": "2025-05-01",
+            "startField": "fieldStart",
+            "titleField": "label",
+            "<-records": "$.data.surveyWaves",
+            "scale": "month",
+            "endField": "fieldEnd"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:966ccfc7c7534565fffb007894ef9757359dd25d1f637686408c9c596b666e81"
+  }
+}

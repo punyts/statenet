@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "5e5b6ca7-5a5b-58f7-a6e6-e6428d1e2e74",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An exposure joined with its target, night and telescope: what, where, when and how good",
+  "purposes": [
+    "exposures with their target and telescope",
+    "exposure log across telescopes",
+    "frames of a target by night"
+  ],
+  "composes": {
+    "exposure": {
+      "model": "science.astronomy.observation.exposure",
+      "dataset": "science.astronomy.observation.sampleExposures"
+    },
+    "target": {
+      "model": "science.astronomy.target.target",
+      "dataset": "science.astronomy.target.sampleTargets",
+      "join": "exposure.target"
+    },
+    "night": {
+      "model": "science.astronomy.observation.observingNight",
+      "dataset": "science.astronomy.observation.sampleNights",
+      "join": "exposure.night"
+    },
+    "telescope": {
+      "model": "science.astronomy.telescope.telescope",
+      "dataset": "science.astronomy.telescope.sampleTelescopes",
+      "join": "night.telescope"
+    }
+  },
+  "fields": {
+    "targetName": {
+      "type": "string",
+      "label": "Target",
+      "from": "target.name"
+    },
+    "targetType": {
+      "type": "code",
+      "label": "Type",
+      "reference": "science.astronomy.target.targetType",
+      "from": "target.type"
+    },
+    "telescopeName": {
+      "type": "string",
+      "label": "Telescope",
+      "from": "telescope.name"
+    },
+    "nightOf": {
+      "type": "date",
+      "label": "Night of",
+      "from": "night.date"
+    },
+    "observer": {
+      "type": "string",
+      "label": "Observer",
+      "from": "night.observer"
+    },
+    "band": {
+      "type": "code",
+      "label": "Band",
+      "reference": "science.astronomy.telescope.filter",
+      "from": "exposure.band"
+    },
+    "exposureTime": {
+      "type": "number",
+      "label": "Exposure (s)",
+      "from": "exposure.exposureTime"
+    },
+    "seeing": {
+      "type": "number",
+      "label": "Seeing (arcsec)",
+      "from": "exposure.seeing"
+    },
+    "quality": {
+      "type": "code",
+      "label": "Quality",
+      "reference": "science.astronomy.observation.exposureQuality",
+      "from": "exposure.quality"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8ae5a71aa540c7c28427006b3f6d8df71b610acb8fb2d05cb0f2dc72104dfff7"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "9c235684-3d90-5913-a75e-6eea952faabc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "avatar": {
+            "component": "avatar",
+            "_name": "Maria Lopez",
+            "size": "lg"
+          },
+          "who": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "span": 3
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Maria Lopez"
+              },
+              "care": {
+                "component": "text",
+                "muted": true,
+                "_text": "Female, primary care Dr. Grace Okafor"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.avatar._name",
+      "description": "The name the avatar draws initials from"
+    },
+    {
+      "path": "children.head.children.who.children.name._text",
+      "description": "The patient’s name"
+    },
+    {
+      "path": "children.head.children.who.children.care._text",
+      "description": "Gender and primary care"
+    }
+  ],
+  "summary": "A patient banner: name, gender and primary care, with no identifiers or health details",
+  "category": "content",
+  "purposes": [
+    "patient banner on a chart",
+    "which patient is open",
+    "patient name and doctor at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e3d551a88894484565316c65dbfcc3d92cd4bb15ef28e99ccb36c5dd253c389f"
+  }
+}

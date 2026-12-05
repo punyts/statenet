@@ -36,10 +36,15 @@
           }
         },
         "card": {
-          "component": "card",
-          "padding": "sm",
+          "component": "business.workEffort.taskCard",
           "<-_title": "$row.name",
-          "<-_subtitle": "$row.assigneeName"
+          "<-_subtitle": "$row.assigneeName",
+          "children": {
+            "hours": {
+              "<-value": "$row.hours",
+              "<-max": "$row.estimate"
+            }
+          }
         }
       }
     }
@@ -64,7 +69,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:3afab756a68b6d9a2d9f50ff541a75d97be7cf652e99d0c4362e141acd10315d"
+    "version": "2.0.0",
+    "hash": "sha256:d2fe0a9615f0dc7eb949fc068f48ada1d54b1175c6f61587cb2dcf43717d1d6a"
   }
 }

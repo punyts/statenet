@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "a9f57ab4-d03d-56d4-8ec4-e6faae9c3334",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "November",
+    "children": {
+      "meter": {
+        "component": "meter",
+        "_label": "Spent",
+        "value": 1989,
+        "max": 2370,
+        "format": "currency",
+        "currency": "USD",
+        "showValue": true
+      },
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "sm"
+        },
+        "children": {
+          "budgeted": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Budgeted",
+            "format": "currency",
+            "currency": "USD",
+            "value": 2370
+          },
+          "left": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Left",
+            "format": "currency",
+            "currency": "USD",
+            "value": 381
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The month"
+    },
+    {
+      "path": "children.meter.value",
+      "description": "What is spent"
+    },
+    {
+      "path": "children.meter.max",
+      "description": "What is budgeted, the meter’s end"
+    },
+    {
+      "path": "children.figures.children.budgeted.value",
+      "description": "What is budgeted"
+    },
+    {
+      "path": "children.figures.children.left.value",
+      "description": "What is left"
+    }
+  ],
+  "summary": "A month’s budget on a card: budgeted, spent and left, with a meter of what is spent",
+  "category": "content",
+  "purposes": [
+    "budget summary card",
+    "how much is left this month",
+    "spent against budgeted at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:045b8c50201b9cc079f0096e8e8c326c3dff619c4316d1fef7fcb2825d1030e5"
+  }
+}

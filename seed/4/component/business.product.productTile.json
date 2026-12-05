@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "d41c4f8e-6837-5c13-a731-e946c9a67f75",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "Wool rug",
+    "_subtitle": "Textiles",
+    "children": {
+      "price": {
+        "component": "stat",
+        "_label": "Price",
+        "format": "currency",
+        "currency": "USD",
+        "value": 380
+      },
+      "buy": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "add": {
+            "component": "button",
+            "size": "sm",
+            "variant": "soft",
+            "icon": "plus",
+            "_title": "Add to bag"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The product name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The category"
+    },
+    {
+      "path": "children.price.value",
+      "description": "The price"
+    },
+    {
+      "path": "children.price.currency",
+      "description": "The currency of the price"
+    },
+    {
+      "path": "children.buy.children.add._title",
+      "description": "The button text"
+    }
+  ],
+  "summary": "A product on a card: its photo, name, category and price",
+  "category": "content",
+  "purposes": [
+    "product tile in a shop grid",
+    "show a product with its price",
+    "product card with a photo"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d628656802bfd51a64737b68199dfe2ee1f2cb18bb6d5597d013bfaf9f5fdee0"
+  }
+}

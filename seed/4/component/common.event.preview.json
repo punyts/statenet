@@ -1,0 +1,247 @@
+{
+  "@part": {
+    "id": "c7688e6f-6f0e-5205-8b67-f47ac1398a79",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Events",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "events": {
+        "dataset": "common.event.sampleEvents"
+      },
+      "participations": {
+        "dataset": "common.event.sampleParticipations"
+      }
+    },
+    "logic": {
+      "common.event.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Events",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Calendar",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "start",
+            "endField": "end",
+            "titleField": "title",
+            "<-records": "$.data.events"
+          }
+        }
+      }
+    },
+    "agenda": {
+      "title": "The coming events as an agenda, day by day",
+      "root": {
+        "component": "panel",
+        "_title": "Agenda",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "agenda",
+            "date": "2026-12-01",
+            "startField": "start",
+            "endField": "end",
+            "titleField": "title",
+            "<-records": "$.data.events"
+          }
+        }
+      }
+    },
+    "invite": {
+      "title": "Invite people to an event: its title, time, place and guests",
+      "root": {
+        "component": "panel",
+        "_title": "Invite",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "title": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Title",
+                "required": true,
+                "<-value": "$.data.events.e3.title"
+              },
+              "start": {
+                "component": "textField",
+                "_label": "Starts",
+                "<-value": "$.data.events.e3.start"
+              },
+              "end": {
+                "component": "textField",
+                "_label": "Ends",
+                "<-value": "$.data.events.e3.end"
+              },
+              "room": {
+                "component": "textField",
+                "_label": "Where",
+                "<-value": "$.data.events.e3.room"
+              },
+              "guests": {
+                "component": "multiSelectField",
+                "_label": "Guests",
+                "allowCustom": true,
+                "options": {
+                  "ana": {
+                    "_label": "Ana Ruiz"
+                  },
+                  "ben": {
+                    "_label": "Ben Okafor"
+                  },
+                  "chen": {
+                    "_label": "Chen Li"
+                  }
+                }
+              },
+              "description": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Description",
+                "rows": 3
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Send invitations",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rsvp-card": {
+      "title": "The invitation a guest answers: the event and going, maybe or no",
+      "root": {
+        "component": "panel",
+        "_title": "Invitation",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "card": {
+            "component": "card",
+            "placement": {
+              "span": 2
+            },
+            "<-_title": "$.data.events.e3.title",
+            "_subtitle": "You are invited",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.events.e3",
+                "items": {
+                  "start": {
+                    "_term": "Starts",
+                    "field": "start"
+                  },
+                  "end": {
+                    "_term": "Ends",
+                    "field": "end"
+                  },
+                  "room": {
+                    "_term": "Where",
+                    "field": "room"
+                  }
+                }
+              },
+              "answer": {
+                "component": "segmented",
+                "_label": "Your answer",
+                "<-value": "$.data.participations.p2.rsvp",
+                "options": {
+                  "going": {
+                    "_label": "Going"
+                  },
+                  "maybe": {
+                    "_label": "Maybe"
+                  },
+                  "declined": {
+                    "_label": "No"
+                  }
+                }
+              }
+            }
+          },
+          "guests": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Guests",
+            "children": {
+              "list": {
+                "component": "table",
+                "<-items": "$.data.participations",
+                "where": {
+                  "from": "e3"
+                },
+                "columns": {
+                  "name": {
+                    "_title": "Name",
+                    "field": "name",
+                    "sortable": true
+                  },
+                  "rsvp": {
+                    "_title": "Answer",
+                    "field": "rsvp",
+                    "sortable": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:79332c3962096d66d2ab6d970b30158f83aaae70acbf0b8f17085051b6882330"
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "@part": {
+    "id": "b72808db-d456-514b-877a-b07e76547aa8",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Rules and approvals",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "requests": {
+        "dataset": "universal.rule.sampleRequests"
+      },
+      "decisionRows": {
+        "dataset": "universal.rule.sampleDecisionRows"
+      }
+    },
+    "logic": {
+      "universal.rule.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Rules and approvals",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Approval limits",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add row"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.decisionRows",
+            "columns": {
+              "minAmount": {
+                "_title": "From amount",
+                "field": "minAmount",
+                "sortable": true,
+                "edit": "number",
+                "align": "end",
+                "format": "number"
+              },
+              "maxAmount": {
+                "_title": "To amount",
+                "field": "maxAmount",
+                "sortable": true,
+                "edit": "number",
+                "align": "end",
+                "format": "number"
+              },
+              "level": {
+                "_title": "Approver",
+                "field": "level",
+                "sortable": true,
+                "edit": "select",
+                "options": {
+                  "team": {
+                    "_label": "Team lead"
+                  },
+                  "manager": {
+                    "_label": "Manager"
+                  },
+                  "director": {
+                    "_label": "Director"
+                  }
+                }
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "rule-tester": {
+      "title": "Try a rule: enter the inputs and see the outcome it gives",
+      "root": {
+        "component": "panel",
+        "_title": "Rule tester",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "inputs": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Inputs",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "amount": {
+                    "component": "numberField",
+                    "_label": "Amount",
+                    "format": "currency",
+                    "currency": "USD",
+                    "<-value": "$.data.requests.q1.amount"
+                  }
+                }
+              }
+            }
+          },
+          "outcome": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Outcome",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.requests.q1",
+                "items": {
+                  "level": {
+                    "_term": "Approver",
+                    "field": "level"
+                  },
+                  "overLimit": {
+                    "_term": "Over the alert threshold",
+                    "field": "overLimit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "approval-inbox": {
+      "title": "Requests waiting for a decision, each a row with approve and reject",
+      "root": {
+        "component": "panel",
+        "_title": "Approvals",
+        "children": {
+          "list": {
+            "component": "recordGrid",
+            "<-records": "$.data.requests",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.requestedBy",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "amount": {
+                      "_term": "Amount",
+                      "field": "amount",
+                      "format": "number"
+                    },
+                    "currency": {
+                      "_term": "Currency",
+                      "field": "currency"
+                    },
+                    "level": {
+                      "_term": "Approver",
+                      "field": "level"
+                    }
+                  }
+                },
+                "decide": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "reject": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "ghost",
+                      "tone": "danger",
+                      "_title": "Reject"
+                    },
+                    "approve": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "soft",
+                      "tone": "success",
+                      "_title": "Approve"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4bbb2ee5e3d8cf095a3a598d368b19ee172dd86833afffae21ea99c29b244c52"
+  }
+}

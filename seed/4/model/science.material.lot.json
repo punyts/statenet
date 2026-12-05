@@ -52,6 +52,7 @@
     "place": {
       "type": "reference",
       "label": "Place",
+      "description": "Where it is stored; lots with incompatible hazards are refused a shared place",
       "model": "common.place.place"
     },
     "location": {
@@ -62,10 +63,40 @@
       "type": "boolean",
       "default": false,
       "label": "Expired"
+    },
+    "hazardOxidizer": {
+      "type": "boolean",
+      "default": false,
+      "label": "Is oxidizer",
+      "description": "Kept by the logic from its material’s hazards"
+    },
+    "hazardFlammable": {
+      "type": "boolean",
+      "default": false,
+      "label": "Is flammable",
+      "description": "Kept by the logic from its material’s hazards"
+    },
+    "hazardCorrosive": {
+      "type": "boolean",
+      "default": false,
+      "label": "Is corrosive",
+      "description": "Kept by the logic from its material’s hazards"
+    },
+    "hazardExplosive": {
+      "type": "boolean",
+      "default": false,
+      "label": "Is explosive",
+      "description": "Kept by the logic from its material’s hazards"
+    },
+    "hazardCompressedGas": {
+      "type": "boolean",
+      "default": false,
+      "label": "Is compressedGas",
+      "description": "Kept by the logic from its material’s hazards"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:0919bdb4fd35d07e534677fcc2148cd47d135f9a83d63bbe24ead0b8da225abf"
+    "version": "1.1.0",
+    "hash": "sha256:a554ce034bbe5922dab9cf685eac1109a4a3abb48a30808ece999344f19018fd"
   }
 }

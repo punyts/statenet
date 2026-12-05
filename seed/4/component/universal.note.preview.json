@@ -1,0 +1,121 @@
+{
+  "@part": {
+    "id": "0ec4be1a-5f51-5eb5-a768-63a077904cb2",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Notes and attachments",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "notes": {
+        "dataset": "universal.note.sampleNotes"
+      },
+      "attachments": {
+        "dataset": "universal.note.sampleAttachments"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Notes and attachments",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Notes",
+        "children": {
+          "list": {
+            "component": "list",
+            "divided": true,
+            "rowHeight": "xl",
+            "<-items": "$.data.notes",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "children": {
+                "who": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.authorName"
+                },
+                "text": {
+                  "component": "text",
+                  "truncate": 1,
+                  "<-_text": "$row.text"
+                }
+              }
+            }
+          },
+          "add": {
+            "component": "form",
+            "children": {
+              "text": {
+                "component": "textareaField",
+                "_label": "Add a note",
+                "rows": 3
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "post": {
+                  "component": "button",
+                  "_title": "Add note",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "attachments": {
+      "title": "The files attached to a record as cards, with a drop zone to add more",
+      "root": {
+        "component": "panel",
+        "_title": "Attachments",
+        "children": {
+          "strip": {
+            "component": "recordGrid",
+            "<-records": "$.data.attachments",
+            "row": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.caption",
+              "children": {
+                "type": {
+                  "component": "badge",
+                  "variant": "soft",
+                  "<-_text": "$row.media.type"
+                }
+              }
+            }
+          },
+          "drop": {
+            "component": "fileField",
+            "_label": "Add files",
+            "maxFiles": 10
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:88c7814a0e2c9ee994d011dccbb4865c4abbdf4a1d0a4eaf3f83cc6bc4225273"
+  }
+}

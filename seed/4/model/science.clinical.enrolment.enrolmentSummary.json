@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "11716ef2-d00b-5184-99e9-6a587bbe76aa",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An enrolment joined with its participant, trial, site and arm: study id, arm, status and visit count",
+  "purposes": [
+    "enrolments with arm and site",
+    "participants by arm",
+    "visits per participant"
+  ],
+  "composes": {
+    "enrolment": {
+      "model": "science.clinical.enrolment.enrolment",
+      "dataset": "science.clinical.enrolment.sampleEnrolments"
+    },
+    "participant": {
+      "model": "science.clinical.enrolment.participant",
+      "dataset": "science.clinical.enrolment.sampleParticipants",
+      "join": "enrolment.participant"
+    },
+    "trial": {
+      "model": "science.clinical.trial.trial",
+      "dataset": "science.clinical.trial.sampleTrials",
+      "join": "enrolment.trial"
+    },
+    "site": {
+      "model": "science.clinical.trial.trialSite",
+      "dataset": "science.clinical.trial.sampleTrialSites",
+      "join": "enrolment.site"
+    },
+    "arm": {
+      "model": "science.clinical.arm.arm",
+      "dataset": "science.clinical.arm.sampleArms",
+      "join": "enrolment.arm"
+    }
+  },
+  "fields": {
+    "studyId": {
+      "type": "string",
+      "label": "Study id",
+      "from": "participant.studyId"
+    },
+    "trialName": {
+      "type": "string",
+      "label": "Trial",
+      "from": "trial.shortTitle"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site",
+      "from": "site.name"
+    },
+    "armLabel": {
+      "type": "string",
+      "label": "Arm",
+      "from": "arm.label"
+    },
+    "armType": {
+      "type": "code",
+      "label": "Arm type",
+      "reference": "science.clinical.arm.armType",
+      "from": "arm.type"
+    },
+    "consentDate": {
+      "type": "date",
+      "label": "Consented",
+      "from": "enrolment.consentDate"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "science.clinical.enrolment.enrolmentStatus",
+      "from": "enrolment.status"
+    },
+    "visitCount": {
+      "type": "integer",
+      "label": "Visits",
+      "from": "participant.visitCount"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bc983100ec14405c55006e7f03df2e335345df24d1a1bcb5f1abbed58aed99ab"
+  }
+}

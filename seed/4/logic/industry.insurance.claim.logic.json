@@ -7,6 +7,9 @@
   "needs": {
     "insuranceClaims": {
       "model": "industry.insurance.claim.claim"
+    },
+    "claimTransactions": {
+      "model": "industry.insurance.claim.claimTransaction"
     }
   },
   "params": {},
@@ -72,10 +75,140 @@
           "value": "{{ today() }}"
         }
       ]
+    },
+    "reservedOfInsuranceClaimsOnAmount": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.amount",
+        "if": "!!$.data.claimTransactions.{id}.claim && !!at($.data.insuranceClaims, $.data.claimTransactions.{id}.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $.data.claimTransactions.{id}.claim }}.reserved",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $.data.claimTransactions.{id}.claim, subtype: 'reserve' }) }}"
+        }
+      ]
+    },
+    "reservedOfInsuranceClaimsOnSubtype": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.subtype",
+        "if": "!!$.data.claimTransactions.{id}.claim && !!at($.data.insuranceClaims, $.data.claimTransactions.{id}.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $.data.claimTransactions.{id}.claim }}.reserved",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $.data.claimTransactions.{id}.claim, subtype: 'reserve' }) }}"
+        }
+      ]
+    },
+    "reservedOfInsuranceClaimsOnJoin": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.claim",
+        "if": "!!$trigger && !!at($.data.insuranceClaims, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $trigger }}.reserved",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $trigger, subtype: 'reserve' }) }}"
+        }
+      ]
+    },
+    "reservedOfInsuranceClaimsOnLeave": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.claim",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.insuranceClaims, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $previous }}.reserved",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $previous, subtype: 'reserve' }) }}"
+        }
+      ]
+    },
+    "reservedOfInsuranceClaimsOnRemove": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.claim && !!at($.data.insuranceClaims, $previous.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $previous.claim }}.reserved",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $previous.claim, subtype: 'reserve' }) }}"
+        }
+      ]
+    },
+    "paidOfInsuranceClaimsOnAmount": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.amount",
+        "if": "!!$.data.claimTransactions.{id}.claim && !!at($.data.insuranceClaims, $.data.claimTransactions.{id}.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $.data.claimTransactions.{id}.claim }}.paid",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $.data.claimTransactions.{id}.claim, subtype: 'payment' }) }}"
+        }
+      ]
+    },
+    "paidOfInsuranceClaimsOnSubtype": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.subtype",
+        "if": "!!$.data.claimTransactions.{id}.claim && !!at($.data.insuranceClaims, $.data.claimTransactions.{id}.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $.data.claimTransactions.{id}.claim }}.paid",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $.data.claimTransactions.{id}.claim, subtype: 'payment' }) }}"
+        }
+      ]
+    },
+    "paidOfInsuranceClaimsOnJoin": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.claim",
+        "if": "!!$trigger && !!at($.data.insuranceClaims, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $trigger }}.paid",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $trigger, subtype: 'payment' }) }}"
+        }
+      ]
+    },
+    "paidOfInsuranceClaimsOnLeave": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}.claim",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.insuranceClaims, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $previous }}.paid",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $previous, subtype: 'payment' }) }}"
+        }
+      ]
+    },
+    "paidOfInsuranceClaimsOnRemove": {
+      "when": {
+        "path": "$.data.claimTransactions.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.claim && !!at($.data.insuranceClaims, $previous.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{{ $previous.claim }}.paid",
+          "value": "{{ sumWhere($.data.claimTransactions, 'amount', { claim: $previous.claim, subtype: 'payment' }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:9f3de4b7047d15dc4a0ad72d475e6bfa8b653dbc218560b1cb40549a1ac7d9db"
+    "version": "2.0.0",
+    "hash": "sha256:0af49a72dcdc7b4f3f9e95a38f1810c9b0463267123ff39e1fb366d7cc00afc7"
   }
 }

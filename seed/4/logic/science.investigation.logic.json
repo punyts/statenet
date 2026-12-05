@@ -8,12 +8,54 @@
     "investigations": {
       "model": "science.investigation.investigation"
     },
+    "studies": {
+      "model": "science.investigation.study"
+    },
     "ethicsApprovals": {
       "model": "science.investigation.ethicsApproval"
     }
   },
   "params": {},
   "rules": {
+    "studiesOfInvestigationsOnJoin": {
+      "when": {
+        "path": "$.data.studies.{id}.investigation",
+        "if": "!!$trigger && !!at($.data.investigations, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.investigations.{{ $trigger }}.studies",
+          "value": "{{ countWhere($.data.studies, { investigation: $trigger }) }}"
+        }
+      ]
+    },
+    "studiesOfInvestigationsOnLeave": {
+      "when": {
+        "path": "$.data.studies.{id}.investigation",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.investigations, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.investigations.{{ $previous }}.studies",
+          "value": "{{ countWhere($.data.studies, { investigation: $previous }) }}"
+        }
+      ]
+    },
+    "studiesOfInvestigationsOnRemove": {
+      "when": {
+        "path": "$.data.studies.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.investigation && !!at($.data.investigations, $previous.investigation)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.investigations.{{ $previous.investigation }}.studies",
+          "value": "{{ countWhere($.data.studies, { investigation: $previous.investigation }) }}"
+        }
+      ]
+    },
     "investigationFlow": {
       "when": {
         "path": "$.data.investigations.{id}.status",
@@ -64,7 +106,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:2eef215e928386cb4997b37cbc4f80a32b36950275137256dbc620948bca3799"
+    "version": "1.2.0",
+    "hash": "sha256:7b63c9fd2c9b30c7e81bf68243149508445f5661648c8f276f7e8560e1b812bb"
   }
 }

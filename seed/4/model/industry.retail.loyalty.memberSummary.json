@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "7bfda7a7-5722-58f2-b670-ed5c78937cea",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A member joined with their tier: name, points, tier and its benefits",
+  "purposes": [
+    "member with tier benefits",
+    "loyalty member summary",
+    "what a member gets"
+  ],
+  "composes": {
+    "member": {
+      "model": "industry.retail.loyalty.member",
+      "dataset": "industry.retail.loyalty.sampleMembers"
+    },
+    "tier": {
+      "model": "industry.retail.loyalty.tier",
+      "dataset": "industry.retail.loyalty.sampleTiers",
+      "join": "member.tier"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Member",
+      "from": "member.name"
+    },
+    "balance": {
+      "type": "integer",
+      "label": "Points",
+      "from": "member.balance"
+    },
+    "tierName": {
+      "type": "string",
+      "label": "Tier",
+      "from": "tier.name"
+    },
+    "benefits": {
+      "type": "string",
+      "label": "Benefits",
+      "from": "tier.benefits"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "member.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3eb72e048d2c7672f092170ed29d854b21b4fc9c372ce9c7c825bb2e542ccc34"
+  }
+}

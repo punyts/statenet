@@ -1,0 +1,214 @@
+{
+  "@part": {
+    "id": "eef31b48-1fd6-551d-8a5f-267f966ef313",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Personal records",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "records": {
+        "dataset": "personal.records.sampleRecords"
+      }
+    },
+    "logic": {
+      "personal.records.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Personal records",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Records",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "vaultSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add record"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.records",
+            "columns": {
+              "title": {
+                "_title": "Record",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "expires": {
+                "_title": "Expires",
+                "field": "expires",
+                "sortable": true
+              },
+              "holder": {
+                "_title": "Holder",
+                "field": "holder",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "kept": {
+                "_title": "Kept at",
+                "field": "kept",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#vaultSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "group"
+          }
+        }
+      }
+    },
+    "expiry-calendar": {
+      "title": "Papers on a month calendar by the day they expire",
+      "root": {
+        "component": "panel",
+        "_title": "Expiry dates",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "placement": {
+              "span": 2
+            },
+            "view": "month",
+            "date": "2027-01-01",
+            "startField": "expires",
+            "titleField": "title",
+            "<-records": "$.data.records"
+          },
+          "soon": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Expires",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.records",
+                "sortBy": "expires",
+                "columns": {
+                  "title": {
+                    "_title": "Record",
+                    "field": "title",
+                    "minWidth": 120
+                  },
+                  "expires": {
+                    "_title": "Expires",
+                    "field": "expires"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "record-detail": {
+      "title": "One record’s details: who issued it, when, and where it is kept",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.records.rc2.title",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Details",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.records.rc2",
+                "items": {
+                  "holder": {
+                    "_term": "Holder",
+                    "field": "holder"
+                  },
+                  "issuer": {
+                    "_term": "Issued by",
+                    "field": "issuer"
+                  },
+                  "issuedOn": {
+                    "_term": "Issued on",
+                    "field": "issuedOn"
+                  },
+                  "expires": {
+                    "_term": "Expires",
+                    "field": "expires"
+                  },
+                  "kept": {
+                    "_term": "Kept at",
+                    "field": "kept"
+                  }
+                }
+              }
+            }
+          },
+          "note": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Renewal",
+            "children": {
+              "alert": {
+                "component": "alert",
+                "tone": "warning",
+                "_text": "This licence expires within three months."
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "remind": {
+                    "component": "button",
+                    "variant": "soft",
+                    "icon": "bell",
+                    "_title": "Remind me"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5138d270448929aa2f291bb6cb300c21a8439cc6f727c303c98b228f2fc4113"
+  }
+}

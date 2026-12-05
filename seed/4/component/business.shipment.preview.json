@@ -1,0 +1,258 @@
+{
+  "@part": {
+    "id": "be03fd8b-d59e-52d2-b543-fa5c516e4f1d",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Shipments",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "shipments": {
+        "dataset": "business.shipment.sampleShipments"
+      },
+      "shipmentItems": {
+        "dataset": "business.shipment.sampleShipmentItems"
+      }
+    },
+    "logic": {
+      "business.shipment.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Shipments",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Pick list",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.shipmentItems",
+            "columns": {
+              "description": {
+                "_title": "Item",
+                "field": "description",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "picked": {
+                "_title": "Picked",
+                "field": "picked",
+                "sortable": true,
+                "edit": "check",
+                "align": "center"
+              },
+              "quantity": {
+                "_title": "Qty",
+                "field": "quantity",
+                "sortable": true,
+                "align": "end"
+              },
+              "bin": {
+                "_title": "Bin",
+                "field": "bin",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "_empty": "Nothing here yet",
+            "where": {
+              "shipment": "sh2"
+            }
+          }
+        }
+      }
+    },
+    "tracking": {
+      "title": "Where a shipment is: its steps so far beside its details",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.shipments.sh1.number",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "steps": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Tracking",
+            "children": {
+              "timeline": {
+                "component": "timeline",
+                "_label": "Tracking",
+                "entries": {
+                  "picked": {
+                    "title": "Picked",
+                    "time": "Nov 25, 10:10",
+                    "icon": "check"
+                  },
+                  "shipped": {
+                    "title": "Shipped",
+                    "time": "Nov 26, 08:45",
+                    "text": "Left the Newark warehouse.",
+                    "icon": "check"
+                  },
+                  "hub": {
+                    "title": "At the hub",
+                    "time": "Nov 27, 22:13",
+                    "text": "Secaucus, NJ"
+                  },
+                  "out": {
+                    "title": "Out for delivery",
+                    "time": "Expected Dec 1",
+                    "tone": "accent"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Shipment",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.shipments.sh1",
+                "items": {
+                  "carrier": {
+                    "_term": "Carrier",
+                    "field": "carrier"
+                  },
+                  "tracking": {
+                    "_term": "Tracking",
+                    "field": "tracking"
+                  },
+                  "method": {
+                    "_term": "Method",
+                    "field": "method",
+                    "options": {
+                      "ground": {
+                        "_label": "Ground"
+                      },
+                      "express": {
+                        "_label": "Express"
+                      },
+                      "freight": {
+                        "_label": "Freight"
+                      },
+                      "pickup": {
+                        "_label": "Pickup"
+                      }
+                    }
+                  },
+                  "eta": {
+                    "_term": "Expected",
+                    "field": "eta"
+                  },
+                  "destination": {
+                    "_term": "Ship to",
+                    "field": "destination"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "delivery-map": {
+      "title": "Shipments as pins on a map beside a list of them",
+      "root": {
+        "component": "panel",
+        "_title": "Deliveries",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Deliveries",
+            "lat": 38,
+            "lng": -95,
+            "zoom": 3,
+            "<-markers": "$.data.shipments"
+          },
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.shipments",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.destination",
+              "truncate": 1
+            }
+          }
+        }
+      }
+    },
+    "dispatch-board": {
+      "title": "Shipments in a column per status, from scheduled to delivered",
+      "root": {
+        "component": "panel",
+        "_title": "Dispatch",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.shipments",
+            "columnField": "status",
+            "labelField": "number",
+            "columns": {
+              "scheduled": {
+                "_title": "Scheduled"
+              },
+              "packed": {
+                "_title": "Packed"
+              },
+              "inTransit": {
+                "_title": "In transit"
+              },
+              "delivered": {
+                "_title": "Delivered"
+              }
+            },
+            "card": {
+              "component": "business.shipment.trackingCard",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.carrier",
+              "children": {
+                "status": {
+                  "<-_text": "$row.status"
+                },
+                "eta": {
+                  "<-_text": "$row.eta"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:28452417f3a5312de14bac9cc7ea03dbad026497065b707e93448e19ba8460aa"
+  }
+}

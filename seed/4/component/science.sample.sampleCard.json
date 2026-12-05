@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "d192c295-14a0-55e9-aec3-c4b0ead04361",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "RL-A-001-a",
+    "_subtitle": "Aliquot of RL-A-001, River Lune, station A",
+    "children": {
+      "badges": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "children": {
+          "material": {
+            "component": "badge",
+            "variant": "outline",
+            "_text": "Water, 50 mL"
+          },
+          "storage": {
+            "component": "badge",
+            "variant": "soft",
+            "tone": "info",
+            "_text": "−80 °C, Box 7 a01"
+          },
+          "status": {
+            "component": "badge",
+            "variant": "soft",
+            "tone": "success",
+            "_text": "Stored"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The sample’s identifier"
+    },
+    {
+      "path": "_subtitle",
+      "description": "What it came from and where it was collected"
+    },
+    {
+      "path": "children.badges.children.material._text",
+      "description": "Its material and amount"
+    },
+    {
+      "path": "children.badges.children.storage._text",
+      "description": "Where it is stored: temperature, box and position"
+    },
+    {
+      "path": "children.badges.children.status._text",
+      "description": "Its status"
+    }
+  ],
+  "summary": "A sample on a card: its identifier, material and amount, where it is stored and what it came from",
+  "category": "content",
+  "purposes": [
+    "sample card",
+    "where a sample is stored",
+    "aliquot and its parent at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:066901a8e3a2d4766d6dfadcea95f0368add2a3cc758f0a7de26476336e8586f"
+  }
+}

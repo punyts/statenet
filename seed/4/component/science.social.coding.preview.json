@@ -1,0 +1,237 @@
+{
+  "@part": {
+    "id": "d1eda071-48cd-5448-911f-25d0f0265865",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Coding of open answers",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "codingSchemes": {
+        "dataset": "science.social.coding.sampleSchemes"
+      },
+      "codebookCodes": {
+        "dataset": "science.social.coding.sampleCodes"
+      },
+      "codedSegments": {
+        "dataset": "science.social.coding.sampleCodedSegments"
+      }
+    },
+    "logic": {
+      "science.social.coding.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Coding of open answers",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Codebook",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "codebookCodesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New code"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.codebookCodes",
+            "columns": {
+              "label": {
+                "_title": "Code",
+                "field": "label",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "segments": {
+                "_title": "Segments",
+                "field": "segments",
+                "sortable": true,
+                "align": "end"
+              },
+              "definition": {
+                "_title": "Definition",
+                "field": "definition",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "example": {
+                "_title": "Example",
+                "field": "example",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#codebookCodesSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "codebook-tree": {
+      "title": "A scheme’s codes as a tree beside the selected code’s definition",
+      "root": {
+        "component": "panel",
+        "_title": "Codebook",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Codes",
+            "children": {
+              "tree": {
+                "component": "tree",
+                "<-records": "$.data.codebookCodes",
+                "parentField": "parent",
+                "labelField": "label",
+                "selectable": "single",
+                "expanded": [
+                  "transport"
+                ]
+              }
+            }
+          },
+          "code": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Code",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.codebookCodes.buses",
+                "items": {
+                  "label": {
+                    "_term": "Label",
+                    "field": "label"
+                  },
+                  "definition": {
+                    "_term": "Definition",
+                    "field": "definition"
+                  },
+                  "example": {
+                    "_term": "Example",
+                    "field": "example"
+                  },
+                  "segments": {
+                    "_term": "Segments",
+                    "field": "segments"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "coding-board": {
+      "title": "Coded segments in a column per agreement status",
+      "root": {
+        "component": "panel",
+        "_title": "Coding review",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "agreed": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Agreed",
+                    "value": 1
+                  }
+                }
+              },
+              "proposed": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Proposed",
+                    "value": 1
+                  }
+                }
+              },
+              "disputed": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Disputed",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "board": {
+            "component": "board",
+            "<-records": "$.data.codedSegments",
+            "columnField": "status",
+            "columns": {
+              "proposed": {
+                "_title": "Proposed"
+              },
+              "agreed": {
+                "_title": "Agreed"
+              },
+              "disputed": {
+                "_title": "Disputed"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.codeLabel",
+              "<-_subtitle": "$row.respondentCode"
+            },
+            "labelField": "codeLabel"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8efac244327d3f0bd8afcf89a6b643d708b50ec7092e1e61520761bdc361ef85"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "2a1674d6-df2e-5041-a3fc-bc694e8d4d7b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An assay joined with its protocol and instrument: their names, version and room beside the run",
+  "purposes": [
+    "assays with protocol and instrument",
+    "which protocol a run followed",
+    "runs by instrument"
+  ],
+  "composes": {
+    "assay": {
+      "model": "science.assay.assay",
+      "dataset": "science.assay.sampleAssays"
+    },
+    "protocol": {
+      "model": "science.protocol.protocol",
+      "dataset": "science.protocol.sampleProtocols",
+      "join": "assay.protocol"
+    },
+    "instrument": {
+      "model": "science.instrument.instrument",
+      "dataset": "science.instrument.sampleInstruments",
+      "join": "assay.instrument"
+    }
+  },
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Assay",
+      "from": "assay.title"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "assay.status"
+    },
+    "operator": {
+      "type": "string",
+      "label": "Operator",
+      "from": "assay.operator"
+    },
+    "startedAt": {
+      "type": "dateTime",
+      "label": "Started",
+      "from": "assay.startedAt"
+    },
+    "protocolName": {
+      "type": "string",
+      "label": "Protocol",
+      "from": "protocol.title"
+    },
+    "protocolVersion": {
+      "type": "integer",
+      "label": "Protocol version",
+      "from": "protocol.version"
+    },
+    "instrumentName": {
+      "type": "string",
+      "label": "Instrument",
+      "from": "instrument.name"
+    },
+    "room": {
+      "type": "string",
+      "label": "Room",
+      "from": "instrument.room"
+    },
+    "sampleCount": {
+      "type": "integer",
+      "label": "Samples",
+      "expression": "size(coalesce($.assay.samples, []))"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c5f8d636feaff3949be466bcd594180b2e0323022410537e2bb9390e868977dd"
+  }
+}

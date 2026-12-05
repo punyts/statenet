@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "cd2245ec-5700-5b06-95e3-a1d6c1f6c598",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "How much do you trust the people in your neighbourhood?",
+    "_subtitle": "trustNeighbours",
+    "children": {
+      "terms": {
+        "component": "descriptionList",
+        "columns": 2,
+        "items": {
+          "type": {
+            "_term": "Type",
+            "field": "type",
+            "options": {
+              "singleChoice": {
+                "_label": "Single choice"
+              },
+              "multipleChoice": {
+                "_label": "Multiple choice"
+              },
+              "scale": {
+                "_label": "Rating scale"
+              },
+              "numeric": {
+                "_label": "Number"
+              },
+              "openText": {
+                "_label": "Open text"
+              }
+            }
+          },
+          "required": {
+            "_term": "Required",
+            "field": "required"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The wording"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The variable name"
+    },
+    {
+      "path": "children.terms.record",
+      "description": "The question the terms read"
+    }
+  ],
+  "summary": "A survey question on a card: its wording and variable name, with its type and whether it is required",
+  "category": "content",
+  "purposes": [
+    "survey question card",
+    "question wording at a glance",
+    "questionnaire item preview"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:419e63d2c2127665bc130899c91a14a61e4b7689afeff3c931e7d5f1305cda82"
+  }
+}

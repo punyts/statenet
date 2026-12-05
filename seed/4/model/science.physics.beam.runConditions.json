@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "0bf9bf60-e8c0-5ba9-a3dc-1579ab8d6ce5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A run joined with its beam condition and period: times, events, energy and luminosity of the run",
+  "purposes": [
+    "runs with their beam conditions",
+    "luminosity and events per run",
+    "run summary for analysis"
+  ],
+  "composes": {
+    "beam": {
+      "model": "science.physics.beam.beamCondition",
+      "dataset": "science.physics.beam.sampleBeamConditions"
+    },
+    "run": {
+      "model": "science.physics.run.run",
+      "dataset": "science.physics.run.sampleRuns",
+      "join": "beam.run"
+    },
+    "period": {
+      "model": "science.physics.run.runPeriod",
+      "dataset": "science.physics.run.sampleRunPeriods",
+      "join": "run.period"
+    }
+  },
+  "fields": {
+    "runNumber": {
+      "type": "string",
+      "label": "Run",
+      "from": "run.number"
+    },
+    "periodName": {
+      "type": "string",
+      "label": "Period",
+      "from": "period.name"
+    },
+    "runType": {
+      "type": "code",
+      "label": "Type",
+      "reference": "science.physics.run.runType",
+      "from": "run.runType"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "science.physics.run.runStatus",
+      "from": "run.status"
+    },
+    "start": {
+      "type": "dateTime",
+      "label": "Start",
+      "from": "run.start"
+    },
+    "end": {
+      "type": "dateTime",
+      "label": "End",
+      "from": "run.end"
+    },
+    "eventsRecorded": {
+      "type": "integer",
+      "label": "Events",
+      "from": "run.eventsRecorded"
+    },
+    "particle": {
+      "type": "code",
+      "label": "Particle",
+      "reference": "science.physics.beam.particle",
+      "from": "beam.particle"
+    },
+    "energyGeV": {
+      "type": "number",
+      "label": "Energy per beam (GeV)",
+      "from": "beam.energyGeV"
+    },
+    "peakLuminosity": {
+      "type": "number",
+      "label": "Peak luminosity (10³⁴ cm⁻²s⁻¹)",
+      "from": "beam.peakLuminosity"
+    },
+    "integratedLuminosity": {
+      "type": "number",
+      "label": "Delivered (pb⁻¹)",
+      "from": "beam.integratedLuminosity"
+    },
+    "recordedLuminosity": {
+      "type": "number",
+      "label": "Recorded (pb⁻¹)",
+      "from": "beam.recordedLuminosity"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c9dada0525be5b2ef23e68e549d94410e7cf83f12ea4b428ac921de58ec52ebf"
+  }
+}

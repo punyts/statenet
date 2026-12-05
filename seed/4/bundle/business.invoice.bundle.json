@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "377a5094-4c18-5608-bbab-197e31574236",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Invoices",
+  "summary": "Invoices: invoice, invoiceItem, paymentTerm, agingSummary, invoiceLine",
+  "sources": [
+    "Silverston invoice (ideas)",
+    "schema.org Invoice (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "business.invoice.invoiceStatus",
+      "business.invoice.agingBucket"
+    ],
+    "models": [
+      "business.invoice.invoice",
+      "business.invoice.invoiceItem",
+      "business.invoice.paymentTerm",
+      "business.invoice.agingSummary",
+      "business.invoice.invoiceLine"
+    ],
+    "lenses": [
+      "business.invoice.invoiceToJournalEntry"
+    ],
+    "data": [
+      "business.invoice.sampleInvoices",
+      "business.invoice.sampleInvoiceItems",
+      "business.invoice.sampleAging"
+    ],
+    "logic": [
+      "business.invoice.logic"
+    ],
+    "components": [
+      "business.invoice.invoiceCard"
+    ],
+    "patterns": [
+      "business.invoice.invoicesList",
+      "business.invoice.printableInvoice",
+      "business.invoice.agingChart",
+      "business.invoice.statement"
+    ],
+    "apps": [
+      "business.invoice.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7bd15e3212e631720e0380ef80b2f2728935fe362ed66477e7dcb5a46585aef0"
+  }
+}

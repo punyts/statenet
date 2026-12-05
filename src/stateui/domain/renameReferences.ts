@@ -108,7 +108,7 @@ function lensWithReferences(lens: Record<string, Json>, kind: PartKind, from: st
  * The body of a part of kind `of` with every reference to the part `kind`/`from` naming `to` instead, or undefined
  * when the body names no such part. What is rewritten: an app's theme list, its bindings' `dataset` or `model`, its
  * `uses.logic` key (in its place) and the `component` of its app node and screen nodes; a logic module's `needs` models; a
- * dataset's `model`; a model's form ends, base, composed sources (models and datasets) and field targets and a lens's models and unit sets; the `component` of the nodes of a component's or a pattern's tree. The input is not changed and
+ * dataset's `model`; a model's form ends, base, composed sources (models and datasets) and field targets and a lens's models and unit sets; the `component` of the nodes of a component's or a pattern's tree; a bundle's name of the part. The input is not changed and
  * every key keeps its place
  */
 export function bodyWithRenamedPart<K extends PartKind>(of: K, body: UiPartBodies[K], kind: PartKind, from: string, to: string): UiPartBodies[K] | undefined {
@@ -127,6 +127,8 @@ export function bodyWithRenamedPart<K extends PartKind>(of: K, body: UiPartBodie
         next = of === 'models' ? modelWithReferences(source, kind, from, to) : lensWithReferences(source, kind, from, to);
     } else if ((of === 'components' || of === 'patterns') && kind === 'components' && 'tree' in source) {
         next = { ...source, tree: renameComponents(source['tree'], from, to) };
+    } else if (of === 'bundles' && isRecord(source['parts']) && Array.isArray(source['parts'][kind])) {
+        next = { ...source, parts: { ...source['parts'], [kind]: source['parts'][kind].map((name) => (name === from ? to : name)) } };
     }
     return JSON.stringify(next) === JSON.stringify(source) ? undefined : (structuredClone(next) as unknown as UiPartBodies[K]);
 }

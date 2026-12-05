@@ -1,0 +1,408 @@
+{
+  "@part": {
+    "id": "003dda74-66b0-5298-9636-e510a0462196",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Invoices",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "invoices": {
+        "dataset": "business.invoice.sampleInvoices"
+      },
+      "invoiceItems": {
+        "dataset": "business.invoice.sampleInvoiceItems"
+      },
+      "aging": {
+        "dataset": "business.invoice.sampleAging"
+      }
+    },
+    "logic": {
+      "business.invoice.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Invoices",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Invoices",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "invoicesListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New invoice"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.invoices",
+            "columns": {
+              "number": {
+                "_title": "Number",
+                "field": "number",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "billToName": {
+                "_title": "Bill to",
+                "field": "billToName",
+                "sortable": true
+              },
+              "dueOn": {
+                "_title": "Due",
+                "field": "dueOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "issued": {
+                    "_label": "Issued"
+                  },
+                  "partiallyPaid": {
+                    "_label": "Partly paid"
+                  },
+                  "paid": {
+                    "_label": "Paid"
+                  },
+                  "overdue": {
+                    "_label": "Overdue"
+                  },
+                  "void": {
+                    "_label": "Void"
+                  }
+                }
+              },
+              "total": {
+                "_title": "Total",
+                "field": "total",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "balance": {
+                "_title": "Balance",
+                "field": "balance",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            },
+            "<-filter": "#invoicesListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "printable-invoice": {
+      "title": "An invoice as it is printed: who it is for, its lines and what is due",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.invoices.inv1042.number",
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "to": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Bill to",
+                "children": {
+                  "terms": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.invoices.inv1042",
+                    "items": {
+                      "billToName": {
+                        "_term": "Name",
+                        "field": "billToName"
+                      },
+                      "issuedOn": {
+                        "_term": "Issued on",
+                        "field": "issuedOn"
+                      },
+                      "dueOn": {
+                        "_term": "Due on",
+                        "field": "dueOn"
+                      }
+                    }
+                  }
+                }
+              },
+              "due": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Amount due",
+                "children": {
+                  "total": {
+                    "component": "stat",
+                    "_label": "Balance",
+                    "format": "currency",
+                    "currency": "USD",
+                    "<-value": "$.data.invoices.inv1042.balance"
+                  },
+                  "paid": {
+                    "component": "descriptionList",
+                    "<-record": "$.data.invoices.inv1042",
+                    "items": {
+                      "total": {
+                        "_term": "Total",
+                        "field": "total",
+                        "format": "currency",
+                        "currency": "USD"
+                      },
+                      "paid": {
+                        "_term": "Paid",
+                        "field": "paid",
+                        "format": "currency",
+                        "currency": "USD"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Lines",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.invoiceItems",
+                "where": {
+                  "invoice": "inv1042"
+                },
+                "columns": {
+                  "description": {
+                    "_title": "Description",
+                    "field": "description",
+                    "minWidth": 140
+                  },
+                  "quantity": {
+                    "_title": "Quantity",
+                    "field": "quantity",
+                    "align": "end",
+                    "format": "number",
+                    "hideBelow": "sm"
+                  },
+                  "unitPrice": {
+                    "_title": "Unit price",
+                    "field": "unitPrice",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "hideBelow": "sm"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "print": {
+                "component": "button",
+                "variant": "ghost",
+                "icon": "printer",
+                "_title": "Print"
+              },
+              "send": {
+                "component": "button",
+                "icon": "send",
+                "_title": "Send"
+              }
+            }
+          }
+        }
+      }
+    },
+    "aging-chart": {
+      "title": "What customers owe by how long it is overdue, as bars and a table",
+      "root": {
+        "component": "panel",
+        "_title": "Aging",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "bucket",
+                "legend": "none",
+                "format": "currency",
+                "currency": "USD",
+                "<-records": "$.data.aging",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "Owed"
+                  }
+                },
+                "_title": "Owed by age"
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "By age",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.aging",
+                "columns": {
+                  "bucket": {
+                    "_title": "Age",
+                    "field": "bucket"
+                  },
+                  "amount": {
+                    "_title": "Owed",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "statement": {
+      "title": "A statement for one customer: what is open and the balance due",
+      "root": {
+        "component": "panel",
+        "_title": "Statement: Globex",
+        "children": {
+          "stats": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
+            "children": {
+              "open": {
+                "component": "stat",
+                "_label": "Open invoices",
+                "value": 2
+              },
+              "due": {
+                "component": "stat",
+                "_label": "Balance due",
+                "format": "currency",
+                "currency": "USD",
+                "value": 5200
+              },
+              "overdue": {
+                "component": "stat",
+                "_label": "Overdue",
+                "format": "currency",
+                "currency": "USD",
+                "value": 5600,
+                "tone": "danger"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.invoices",
+            "where": {
+              "billToName": "Globex"
+            },
+            "columns": {
+              "number": {
+                "_title": "Number",
+                "field": "number",
+                "minWidth": 120
+              },
+              "dueOn": {
+                "_title": "Due",
+                "field": "dueOn",
+                "hideBelow": "sm"
+              },
+              "balance": {
+                "_title": "Balance",
+                "field": "balance",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD",
+                "total": "sum"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:781476f753325a764c95fdc8823ada3b0b1427700f7eebb000fc37544d550ed7"
+  }
+}

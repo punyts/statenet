@@ -38,6 +38,58 @@
         }
       ]
     },
+    "eventsRecordedOfRunPeriodsOnEventsRecorded": {
+      "when": {
+        "path": "$.data.runs.{id}.eventsRecorded",
+        "if": "!!$.data.runs.{id}.period && !!at($.data.runPeriods, $.data.runs.{id}.period)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.runPeriods.{{ $.data.runs.{id}.period }}.eventsRecorded",
+          "value": "{{ sumWhere($.data.runs, 'eventsRecorded', { period: $.data.runs.{id}.period }) }}"
+        }
+      ]
+    },
+    "eventsRecordedOfRunPeriodsOnJoin": {
+      "when": {
+        "path": "$.data.runs.{id}.period",
+        "if": "!!$trigger && !!at($.data.runPeriods, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.runPeriods.{{ $trigger }}.eventsRecorded",
+          "value": "{{ sumWhere($.data.runs, 'eventsRecorded', { period: $trigger }) }}"
+        }
+      ]
+    },
+    "eventsRecordedOfRunPeriodsOnLeave": {
+      "when": {
+        "path": "$.data.runs.{id}.period",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.runPeriods, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.runPeriods.{{ $previous }}.eventsRecorded",
+          "value": "{{ sumWhere($.data.runs, 'eventsRecorded', { period: $previous }) }}"
+        }
+      ]
+    },
+    "eventsRecordedOfRunPeriodsOnRemove": {
+      "when": {
+        "path": "$.data.runs.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.period && !!at($.data.runPeriods, $previous.period)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.runPeriods.{{ $previous.period }}.eventsRecorded",
+          "value": "{{ sumWhere($.data.runs, 'eventsRecorded', { period: $previous.period }) }}"
+        }
+      ]
+    },
     "runsThruAfterFrom": {
       "when": {
         "path": "$.data.runs.{id}.end",
@@ -88,7 +140,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:f89c43cce74c4bc5b1f7170a6ada12e75e57d7c08de74eaeea33efa37f18e155"
+    "version": "2.0.0",
+    "hash": "sha256:8254627c849eacafa540e5fa5f0227daad0c29745c1af02e925567c55a12b699"
   }
 }

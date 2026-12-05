@@ -1,0 +1,282 @@
+{
+  "@part": {
+    "id": "4a94a519-3963-5ba5-b3e6-7e5d9d38fa29",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Dining",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "diningTables": {
+        "dataset": "industry.hospitality.dining.sampleTables"
+      },
+      "menus": {
+        "dataset": "industry.hospitality.dining.sampleMenus"
+      },
+      "menuItems": {
+        "dataset": "industry.hospitality.dining.sampleMenuItems"
+      }
+    },
+    "logic": {
+      "industry.hospitality.dining.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Dining",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Menu items",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "menuItemsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New dish"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.menuItems",
+            "columns": {
+              "name": {
+                "_title": "Dish",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "price": {
+                "_title": "Price",
+                "field": "price",
+                "sortable": true,
+                "format": "currency",
+                "currency": "USD",
+                "align": "end"
+              },
+              "course": {
+                "_title": "Course",
+                "field": "course",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "starter": {
+                    "_label": "Starter"
+                  },
+                  "main": {
+                    "_label": "Main"
+                  },
+                  "dessert": {
+                    "_label": "Dessert"
+                  },
+                  "drink": {
+                    "_label": "Drink"
+                  },
+                  "side": {
+                    "_label": "Side"
+                  }
+                }
+              },
+              "available": {
+                "_title": "Available",
+                "field": "available",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "vegetarian": {
+                "_title": "Vegetarian",
+                "field": "vegetarian",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#menuItemsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "menu-card": {
+      "title": "A menu as cards of dishes with description, price and allergens",
+      "root": {
+        "component": "panel",
+        "_title": "Dinner",
+        "children": {
+          "courses": {
+            "component": "segmented",
+            "_label": "Course",
+            "value": "all",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "starter": {
+                "_label": "Starters"
+              },
+              "main": {
+                "_label": "Mains"
+              },
+              "dessert": {
+                "_label": "Desserts"
+              }
+            }
+          },
+          "dishes": {
+            "component": "recordGrid",
+            "<-records": "$.data.menuItems",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "children": {
+                "text": {
+                  "component": "text",
+                  "<-_text": "$row.description",
+                  "truncate": 2
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "course": {
+                      "_term": "Course",
+                      "field": "course",
+                      "options": {
+                        "starter": {
+                          "_label": "Starter"
+                        },
+                        "main": {
+                          "_label": "Main"
+                        },
+                        "dessert": {
+                          "_label": "Dessert"
+                        },
+                        "drink": {
+                          "_label": "Drink"
+                        },
+                        "side": {
+                          "_label": "Side"
+                        }
+                      }
+                    },
+                    "price": {
+                      "_term": "Price",
+                      "field": "price",
+                      "format": "currency",
+                      "currency": "USD"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "floor-board": {
+      "title": "Tables in a column per status, for the host stand",
+      "root": {
+        "component": "panel",
+        "_title": "Floor",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "free": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Free",
+                    "value": 1
+                  }
+                }
+              },
+              "seated": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Seated",
+                    "value": 1
+                  }
+                }
+              },
+              "covers": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Seats in use",
+                    "value": 2
+                  }
+                }
+              }
+            }
+          },
+          "board": {
+            "component": "board",
+            "<-records": "$.data.diningTables",
+            "columnField": "status",
+            "columns": {
+              "free": {
+                "_title": "Free"
+              },
+              "seated": {
+                "_title": "Seated"
+              },
+              "reserved": {
+                "_title": "Reserved"
+              },
+              "cleaning": {
+                "_title": "Being cleared"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.area"
+            },
+            "labelField": "number"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6e924c90a620670770cc96e3385295e0559cc63af0f085720a1cd30ea8f27dcc"
+  }
+}

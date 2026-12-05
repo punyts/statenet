@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "9aad71d1-9ad0-540f-b737-7bc9ba270136",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A deal with its customer’s name, tier and account manager, read-only for views",
+  "purposes": [
+    "deals with their customer",
+    "pipeline by customer tier",
+    "who manages each deal"
+  ],
+  "composes": {
+    "deal": {
+      "model": "business.customerRelationship.opportunity",
+      "dataset": "business.customerRelationship.sampleOpportunities"
+    },
+    "customer": {
+      "model": "business.customerRelationship.customer",
+      "dataset": "business.customerRelationship.sampleCustomers",
+      "join": "deal.customer"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Deal",
+      "from": "deal.name"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer",
+      "from": "customer.name"
+    },
+    "tier": {
+      "type": "code",
+      "label": "Tier",
+      "reference": "business.customerRelationship.customerTier",
+      "from": "customer.tier"
+    },
+    "accountManager": {
+      "type": "string",
+      "label": "Account manager",
+      "from": "customer.accountManager"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount",
+      "from": "deal.amount"
+    },
+    "stage": {
+      "type": "code",
+      "label": "Stage",
+      "reference": "business.customerRelationship.opportunityStage",
+      "from": "deal.stage"
+    },
+    "weighted": {
+      "type": "number",
+      "label": "Weighted value",
+      "from": "deal.weighted"
+    },
+    "expectedClose": {
+      "type": "date",
+      "label": "Expected close",
+      "from": "deal.expectedClose"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b89d8581312de7945786d6435969cf6ceb38be5b3d1e98f98d1892e4df464e98"
+  }
+}

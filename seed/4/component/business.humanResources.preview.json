@@ -1,0 +1,325 @@
+{
+  "@part": {
+    "id": "51c1b0cd-8fed-5f6f-81c0-ab81bbbce95a",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "People",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "employeeParties": {
+        "dataset": "business.humanResources.sampleParties"
+      },
+      "employees": {
+        "dataset": "business.humanResources.sampleEmployees"
+      },
+      "leaveRequests": {
+        "dataset": "business.humanResources.sampleLeaveRequests"
+      },
+      "onboardings": {
+        "dataset": "business.humanResources.sampleOnboardings"
+      },
+      "reviews": {
+        "dataset": "business.humanResources.sampleReviews"
+      }
+    },
+    "logic": {
+      "business.humanResources.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "People",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "People",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "staffDirectorySearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add person"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.employees",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "jobTitle": {
+                "_title": "Job title",
+                "field": "jobTitle",
+                "sortable": true
+              },
+              "department": {
+                "_title": "Department",
+                "field": "department",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "employmentType": {
+                "_title": "Employment",
+                "field": "employmentType",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "fullTime": {
+                    "_label": "Full time"
+                  },
+                  "partTime": {
+                    "_label": "Part time"
+                  },
+                  "contractor": {
+                    "_label": "Contractor"
+                  },
+                  "volunteer": {
+                    "_label": "Volunteer"
+                  }
+                }
+              },
+              "employeeNumber": {
+                "_title": "Number",
+                "field": "employeeNumber",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#staffDirectorySearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "reporting-chart": {
+      "title": "Who reports to whom, as a chart from the top down",
+      "root": {
+        "component": "panel",
+        "_title": "Reporting lines",
+        "children": {
+          "chart": {
+            "component": "treeDiagram",
+            "_label": "Reporting lines",
+            "<-nodes": "$.data.employees",
+            "parentField": "reportsTo",
+            "edgeStyle": "bus",
+            "card": {
+              "component": "business.humanResources.employeeCard",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.jobTitle",
+              "children": {
+                "department": {
+                  "<-_text": "$row.department"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "leave-calendar": {
+      "title": "Leave on a month calendar, who is away when",
+      "root": {
+        "component": "panel",
+        "_title": "Leave",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "fromDate",
+            "endField": "thruDate",
+            "titleField": "employeeName",
+            "<-records": "$.data.leaveRequests"
+          }
+        }
+      }
+    },
+    "onboarding-wizard": {
+      "title": "Bring a new person on board: the steps, where they are and what is set up",
+      "root": {
+        "component": "panel",
+        "_title": "Onboarding: Dana Park",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "steps": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Steps",
+            "children": {
+              "steps": {
+                "component": "stepper",
+                "orientation": "vertical",
+                "<-active": "$.data.onboardings.danaOnboarding.step",
+                "completed": [
+                  "offer",
+                  "paperwork"
+                ],
+                "steps": {
+                  "offer": {
+                    "_label": "Offer signed"
+                  },
+                  "paperwork": {
+                    "_label": "Paperwork"
+                  },
+                  "equipment": {
+                    "_label": "Equipment"
+                  },
+                  "training": {
+                    "_label": "Training"
+                  },
+                  "done": {
+                    "_label": "Done"
+                  }
+                }
+              }
+            }
+          },
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Equipment",
+            "children": {
+              "form": {
+                "component": "form",
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "collapseBelow": "sm",
+                  "gap": "md"
+                },
+                "children": {
+                  "start": {
+                    "component": "dateField",
+                    "_label": "Starts",
+                    "<-value": "$.data.onboardings.danaOnboarding.startDate"
+                  },
+                  "buddy": {
+                    "component": "textField",
+                    "_label": "Buddy",
+                    "<-value": "$.data.onboardings.danaOnboarding.buddy"
+                  },
+                  "laptop": {
+                    "component": "textField",
+                    "_label": "Laptop asset tag",
+                    "<-value": "$.data.onboardings.danaOnboarding.laptop"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Next step",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "review-form": {
+      "title": "Write a performance review: rating, strengths and goals",
+      "root": {
+        "component": "panel",
+        "_title": "Review: Ben Okafor",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "rating": {
+                "component": "rating",
+                "_label": "Rating",
+                "<-value": "$.data.reviews.rv1.rating"
+              },
+              "strengths": {
+                "component": "textareaField",
+                "_label": "Strengths",
+                "rows": 3,
+                "<-value": "$.data.reviews.rv1.strengths"
+              },
+              "goals": {
+                "component": "textareaField",
+                "_label": "Goals",
+                "rows": 3,
+                "<-value": "$.data.reviews.rv1.goals"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Submit review",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ecc1edf017f3440cb5e14ca39fa1688a11f2b4c38db368e45eb728ba75b3914c"
+  }
+}

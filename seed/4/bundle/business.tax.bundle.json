@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "3a82b53b-ece4-57d9-9d41-a28593912471",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Tax",
+  "summary": "Tax: taxRate, productTaxCategory, taxExemption, taxTotal",
+  "sources": [
+    "Silverston (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "us",
+      "de"
+    ]
+  },
+  "parts": {
+    "references": [
+      "business.tax.taxType",
+      "business.tax.taxCategory",
+      "business.tax.taxJurisdiction"
+    ],
+    "models": [
+      "business.tax.taxRate",
+      "business.tax.productTaxCategory",
+      "business.tax.taxExemption",
+      "business.tax.taxTotal"
+    ],
+    "data": [
+      "business.tax.sampleTaxRates",
+      "business.tax.sampleTaxExemptions",
+      "business.tax.sampleTaxTotals"
+    ],
+    "logic": [
+      "business.tax.logic"
+    ],
+    "patterns": [
+      "business.tax.rateTable",
+      "business.tax.taxSummary",
+      "business.tax.exemptions"
+    ],
+    "apps": [
+      "business.tax.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e6f4e8aad5de85922a198e237166a8a146086850028a2a5622d4f6ab16b7c906"
+  }
+}

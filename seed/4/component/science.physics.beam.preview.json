@@ -1,0 +1,298 @@
+{
+  "@part": {
+    "id": "50d9ba6c-d117-511b-a4cb-1272e216364e",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Beam",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "beamConditions": {
+        "dataset": "science.physics.beam.sampleBeamConditions"
+      },
+      "beamLog": {
+        "dataset": "science.physics.beam.sampleBeamLog"
+      }
+    },
+    "logic": {
+      "science.physics.beam.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Beam",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Luminosity",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "delivered": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Delivered (pb⁻¹)",
+                    "value": 1918,
+                    "format": "number"
+                  }
+                }
+              },
+              "recorded": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Recorded (pb⁻¹)",
+                    "value": 1824,
+                    "format": "number"
+                  }
+                }
+              },
+              "efficiency": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Efficiency",
+                    "value": 95.1,
+                    "format": "percent"
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.beamConditions",
+            "x": "runNumber",
+            "series": {
+              "integratedLuminosity": {
+                "field": "integratedLuminosity",
+                "_label": "Delivered"
+              },
+              "recordedLuminosity": {
+                "field": "recordedLuminosity",
+                "_label": "Recorded"
+              }
+            },
+            "_title": "Luminosity per run (pb⁻¹)"
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.beamConditions",
+            "columns": {
+              "runNumber": {
+                "_title": "Run",
+                "field": "runNumber",
+                "minWidth": 120
+              },
+              "peakLuminosity": {
+                "_title": "Peak",
+                "field": "peakLuminosity",
+                "align": "end"
+              },
+              "integratedLuminosity": {
+                "_title": "Delivered",
+                "field": "integratedLuminosity",
+                "align": "end"
+              },
+              "recordedLuminosity": {
+                "_title": "Recorded",
+                "field": "recordedLuminosity",
+                "align": "end",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "beam-log": {
+      "title": "The beam log as a timeline of a fill beside the list of entries",
+      "root": {
+        "component": "panel",
+        "_title": "Beam log",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "fill": {
+            "component": "timeline",
+            "_label": "Fill 10342",
+            "entries": {
+              "inject": {
+                "title": "Injection",
+                "time": "2026-11-29T04:40:00Z",
+                "text": "2460 bunches"
+              },
+              "stable": {
+                "title": "Stable beams",
+                "time": "2026-11-29T05:10:00Z",
+                "text": "Run 412305 starts",
+                "tone": "success"
+              },
+              "dump": {
+                "title": "Beam dump",
+                "time": "2026-11-29T21:35:00Z",
+                "text": "Programmed dump"
+              }
+            }
+          },
+          "entries": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Entries",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.beamLog",
+                "columns": {
+                  "at": {
+                    "_title": "At",
+                    "field": "at",
+                    "minWidth": 120
+                  },
+                  "kind": {
+                    "_title": "Kind",
+                    "field": "kind",
+                    "options": {
+                      "injection": {
+                        "_label": "Injection"
+                      },
+                      "stableBeams": {
+                        "_label": "Stable beams"
+                      },
+                      "dump": {
+                        "_label": "Beam dump"
+                      },
+                      "fault": {
+                        "_label": "Fault"
+                      },
+                      "note": {
+                        "_label": "Note"
+                      }
+                    }
+                  },
+                  "text": {
+                    "_title": "Entry",
+                    "field": "text",
+                    "hideBelow": "sm"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "beam-condition-list": {
+      "title": "The beam conditions of every run: particle, energy, bunches",
+      "root": {
+        "component": "panel",
+        "_title": "Beam conditions",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "beamConditionListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.beamConditions",
+            "columns": {
+              "runNumber": {
+                "_title": "Run",
+                "field": "runNumber",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "energyGeV": {
+                "_title": "Energy (GeV)",
+                "field": "energyGeV",
+                "sortable": true,
+                "align": "end"
+              },
+              "particle": {
+                "_title": "Particle",
+                "field": "particle",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "proton": {
+                    "_label": "Proton"
+                  },
+                  "electron": {
+                    "_label": "Electron"
+                  },
+                  "positron": {
+                    "_label": "Positron"
+                  },
+                  "lead": {
+                    "_label": "Lead ion"
+                  },
+                  "muon": {
+                    "_label": "Muon"
+                  }
+                }
+              },
+              "bunches": {
+                "_title": "Bunches",
+                "field": "bunches",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "intensity": {
+                "_title": "Intensity",
+                "field": "intensity",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#beamConditionListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1851c5e61b322e5f89071878abd9f36e83a80b2f373eb4b0c8960103577a59f"
+  }
+}

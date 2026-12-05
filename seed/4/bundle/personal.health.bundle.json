@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "9bafb644-1947-5afd-8eba-c931c17203d7",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Health records",
+  "summary": "Health records: condition, allergy, medication, doseTaken, immunization, vital, careProvider, labResult",
+  "sources": [
+    "HL7 FHIR (CC0, adapted: statuses and resource shapes)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "personal.health.conditionCode",
+      "personal.health.conditionStatus",
+      "personal.health.vitalType",
+      "personal.health.vitalUnit",
+      "personal.health.medicationRoute"
+    ],
+    "models": [
+      "personal.health.condition",
+      "personal.health.allergy",
+      "personal.health.medication",
+      "personal.health.doseTaken",
+      "personal.health.immunization",
+      "personal.health.vital",
+      "personal.health.careProvider",
+      "personal.health.labResult"
+    ],
+    "lenses": [
+      "personal.health.vitalToObservation",
+      "personal.health.observationToVital"
+    ],
+    "data": [
+      "personal.health.sampleConditions",
+      "personal.health.sampleMedications",
+      "personal.health.sampleVitals",
+      "personal.health.sampleWeightTrend",
+      "personal.health.sampleCareProviders",
+      "personal.health.sampleLabResults"
+    ],
+    "logic": [
+      "personal.health.logic"
+    ],
+    "components": [
+      "personal.health.vitalsSummaryCard"
+    ],
+    "patterns": [
+      "personal.health.dashboard",
+      "personal.health.vitalsChart",
+      "personal.health.medicationSchedule",
+      "personal.health.labResults"
+    ],
+    "apps": [
+      "personal.health.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f65e1d18e35aae6864aaf77c36fc160df7fef2e576dde6a2a84517baebee7b8"
+  }
+}

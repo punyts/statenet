@@ -24,31 +24,20 @@
           }
         },
         "row": {
-          "component": "card",
+          "component": "business.fundraising.campaignCard",
           "<-_title": "$row.name",
           "<-_subtitle": "$row.thruDate",
           "children": {
             "bar": {
-              "component": "progress",
-              "_label": "Raised",
-              "showValue": true,
               "<-value": "$row.progress"
             },
-            "terms": {
-              "component": "descriptionList",
-              "<-record": "$row",
-              "items": {
+            "figures": {
+              "children": {
                 "raised": {
-                  "_term": "Raised",
-                  "field": "raised",
-                  "format": "currency",
-                  "currency": "USD"
+                  "<-value": "$row.raised"
                 },
                 "goal": {
-                  "_term": "Goal",
-                  "field": "goal",
-                  "format": "currency",
-                  "currency": "USD"
+                  "<-value": "$row.goal"
                 }
               }
             }
@@ -77,7 +66,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:a28544c62b0bb8bd38f921b89d63dcf4f97c47697f44cb4a1baf764b926db9b4"
+    "version": "2.0.0",
+    "hash": "sha256:62779d359bb61ba0ef82d2e52174dc53fd24284c75691b74ec19c5208354b09c"
   }
 }

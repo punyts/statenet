@@ -38,6 +38,58 @@
         }
       ]
     },
+    "sectionedMOfCoresOnLengthM": {
+      "when": {
+        "path": "$.data.coreSections.{id}.lengthM",
+        "if": "!!$.data.coreSections.{id}.core && !!at($.data.cores, $.data.coreSections.{id}.core)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cores.{{ $.data.coreSections.{id}.core }}.sectionedM",
+          "value": "{{ sumWhere($.data.coreSections, 'lengthM', { core: $.data.coreSections.{id}.core }) }}"
+        }
+      ]
+    },
+    "sectionedMOfCoresOnJoin": {
+      "when": {
+        "path": "$.data.coreSections.{id}.core",
+        "if": "!!$trigger && !!at($.data.cores, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cores.{{ $trigger }}.sectionedM",
+          "value": "{{ sumWhere($.data.coreSections, 'lengthM', { core: $trigger }) }}"
+        }
+      ]
+    },
+    "sectionedMOfCoresOnLeave": {
+      "when": {
+        "path": "$.data.coreSections.{id}.core",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.cores, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cores.{{ $previous }}.sectionedM",
+          "value": "{{ sumWhere($.data.coreSections, 'lengthM', { core: $previous }) }}"
+        }
+      ]
+    },
+    "sectionedMOfCoresOnRemove": {
+      "when": {
+        "path": "$.data.coreSections.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.core && !!at($.data.cores, $previous.core)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cores.{{ $previous.core }}.sectionedM",
+          "value": "{{ sumWhere($.data.coreSections, 'lengthM', { core: $previous.core }) }}"
+        }
+      ]
+    },
     "labelUnique": {
       "when": {
         "path": "$.data.coreSections.{id}.label",
@@ -88,7 +140,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:27649dd7c70043b8af85b3f06f9291bb687082e6202b029d01932af78a535a18"
+    "version": "2.0.0",
+    "hash": "sha256:089e864c78099d87203ee6e17740934063e79f86b0a800f8b4cb65e76f83deed"
   }
 }

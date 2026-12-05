@@ -1,0 +1,92 @@
+{
+  "@part": {
+    "id": "12398c30-3db3-57e0-9623-9b4c3c3b9bbf",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A measurement observation as a vital: its property as the vital type (other when it is not a vital), its day as the date",
+  "from": "science.observation.observation",
+  "to": "personal.health.vital",
+  "operations": {
+    "vitalType": {
+      "op": "compute",
+      "field": "vitalType",
+      "expression": "$.property === 'bodyMass' ? 'weight' : $.property === 'bodyTemperature' ? 'temperature' : $.property isin ['bloodPressure', 'heartRate', 'bloodGlucose'] ? $.property : 'other'"
+    },
+    "at": {
+      "op": "compute",
+      "field": "at",
+      "expression": "dateOf($.phenomenonTime)"
+    },
+    "value": {
+      "op": "compute",
+      "field": "value",
+      "expression": "coalesce($.value, $.resultCount, 0)"
+    },
+    "unit": {
+      "op": "compute",
+      "field": "unit",
+      "expression": "$.unit isin ['kilogram', 'pound', 'millimetreOfMercury', 'beatsPerMinute', 'celsius', 'fahrenheit', 'millimolePerLitre', 'milligramPerDecilitre'] ? $.unit : null"
+    },
+    "dropSubtype": {
+      "op": "remove",
+      "field": "subtype"
+    },
+    "dropFeatureOfInterest": {
+      "op": "remove",
+      "field": "featureOfInterest"
+    },
+    "dropProperty": {
+      "op": "remove",
+      "field": "property"
+    },
+    "dropPhenomenonTime": {
+      "op": "remove",
+      "field": "phenomenonTime"
+    },
+    "dropResultTime": {
+      "op": "remove",
+      "field": "resultTime"
+    },
+    "dropProcedure": {
+      "op": "remove",
+      "field": "procedure"
+    },
+    "dropObserver": {
+      "op": "remove",
+      "field": "observer"
+    },
+    "dropQuality": {
+      "op": "remove",
+      "field": "quality"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropCollection": {
+      "op": "remove",
+      "field": "collection"
+    },
+    "dropUncertainty": {
+      "op": "remove",
+      "field": "uncertainty"
+    },
+    "dropResultCode": {
+      "op": "remove",
+      "field": "resultCode"
+    },
+    "dropResultCount": {
+      "op": "remove",
+      "field": "resultCount"
+    },
+    "dropResultText": {
+      "op": "remove",
+      "field": "resultText"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fb73df65a3cec4aa66b32f82b80e1a60e068f85977822fe3bc8753b160c5417e"
+  }
+}

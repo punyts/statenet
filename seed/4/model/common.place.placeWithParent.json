@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "289bd820-8f1b-5133-9760-e67f4c53d8d8",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A place joined with the place it is inside: a room with its floor, a building with its site",
+  "purposes": [
+    "rooms with their floor",
+    "where a place is inside",
+    "places by building"
+  ],
+  "composes": {
+    "place": {
+      "model": "common.place.place",
+      "dataset": "common.place.samplePlaces"
+    },
+    "inside": {
+      "model": "common.place.place",
+      "dataset": "common.place.samplePlaces",
+      "join": "place.parent"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Name",
+      "from": "place.name"
+    },
+    "placeType": {
+      "type": "string",
+      "label": "Kind",
+      "from": "place.placeType"
+    },
+    "inside": {
+      "type": "string",
+      "label": "Inside",
+      "from": "inside.name"
+    },
+    "capacity": {
+      "type": "integer",
+      "label": "Capacity",
+      "from": "place.capacity"
+    },
+    "label": {
+      "type": "string",
+      "label": "Label",
+      "expression": "$.inside ? $.place.name + ', ' + $.inside.name : $.place.name"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:462247a1c5b4bd82dc0d36a5ade290dc05fa33e559ab015341cf06f81074aedd"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "3b33567b-d728-5ff9-97a2-f2da9df43fa9",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Relationships",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "relationships": {
+        "dataset": "universal.relationship.sampleRelationships"
+      },
+      "network": {
+        "dataset": "universal.relationship.sampleNetwork"
+      }
+    },
+    "logic": {
+      "universal.relationship.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Relationships",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Relationships",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "graph": {
+            "component": "treeDiagram",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Relationship graph",
+            "<-nodes": "$.data.network",
+            "parentField": "parent",
+            "linksShown": "always",
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.label"
+            }
+          },
+          "list": {
+            "component": "list",
+            "placement": {
+              "span": 1
+            },
+            "divided": true,
+            "<-items": "$.data.relationships",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.relationshipType"
+            }
+          }
+        }
+      }
+    },
+    "relationships-by-record": {
+      "title": "Relationships grouped by the record they start from, each with its dates",
+      "root": {
+        "component": "panel",
+        "_title": "Relationships by record",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "relationshipsByRecordSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.relationships",
+            "columns": {
+              "relationshipType": {
+                "_title": "Relationship",
+                "field": "relationshipType",
+                "sortable": true
+              },
+              "to": {
+                "_title": "With",
+                "field": "to",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true
+              }
+            },
+            "<-filter": "#relationshipsByRecordSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "from"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:99bfbb93c35ea24245451f3d765d1bead58aa0a4c1af35a34105ff8899219fa3"
+  }
+}

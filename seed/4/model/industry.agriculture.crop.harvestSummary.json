@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "ace4a3b4-6d57-538e-9ef7-de3bc7b07dd9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A harvest joined with its planting and field: crop, variety, field, season and yield",
+  "purposes": [
+    "harvests with their field and crop",
+    "yield by field and variety",
+    "harvest summary"
+  ],
+  "composes": {
+    "harvest": {
+      "model": "industry.agriculture.crop.harvest",
+      "dataset": "industry.agriculture.crop.sampleHarvests"
+    },
+    "planting": {
+      "model": "industry.agriculture.crop.planting",
+      "dataset": "industry.agriculture.crop.samplePlantings",
+      "join": "harvest.planting"
+    },
+    "field": {
+      "model": "industry.agriculture.field.field",
+      "dataset": "industry.agriculture.field.sampleFields",
+      "join": "planting.field"
+    }
+  },
+  "fields": {
+    "cropName": {
+      "type": "string",
+      "label": "Crop",
+      "from": "planting.cropName"
+    },
+    "variety": {
+      "type": "string",
+      "label": "Variety",
+      "from": "planting.variety"
+    },
+    "season": {
+      "type": "string",
+      "label": "Season",
+      "from": "planting.season"
+    },
+    "fieldName": {
+      "type": "string",
+      "label": "Field",
+      "from": "field.name"
+    },
+    "soil": {
+      "type": "string",
+      "label": "Soil",
+      "from": "field.soilTexture"
+    },
+    "harvestedAt": {
+      "type": "dateTime",
+      "label": "Harvested",
+      "from": "harvest.at"
+    },
+    "quantity": {
+      "type": "integer",
+      "label": "Quantity",
+      "from": "harvest.quantity"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unit",
+      "from": "harvest.unit"
+    },
+    "yieldPerArea": {
+      "type": "number",
+      "label": "Yield per ha",
+      "from": "harvest.yieldPerArea"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:70cca95fcae2c4ac65eca529896f2f05ee1dc550be3b5135828f6f02bd525231"
+  }
+}

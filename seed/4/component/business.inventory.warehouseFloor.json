@@ -19,13 +19,11 @@
         "component": "recordGrid",
         "<-records": "$.data.binStock",
         "row": {
-          "component": "card",
+          "component": "business.inventory.stockTile",
           "<-_title": "$row.bin",
           "<-_subtitle": "$row.name",
           "children": {
             "onHand": {
-              "component": "stat",
-              "_label": "On hand",
               "<-value": "$row.onHand"
             }
           }
@@ -53,7 +51,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:4c2c6c7aa9314790c8185c0a75277ea67c9423c7c19f63c90e4f2438a01e757a"
+    "version": "2.0.0",
+    "hash": "sha256:0e4a5f0510d9493b8ae82929f0adc2cde73004b89d2830fc1fa72563b8b986a0"
   }
 }

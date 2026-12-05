@@ -1,0 +1,280 @@
+{
+  "@part": {
+    "id": "6f403be1-ac64-52f5-bb68-a729d4a3820f",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Experiment design",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "designs": {
+        "dataset": "science.experimentDesign.sampleDesigns"
+      },
+      "factors": {
+        "dataset": "science.experimentDesign.sampleFactors"
+      },
+      "treatments": {
+        "dataset": "science.experimentDesign.sampleTreatments"
+      },
+      "units": {
+        "dataset": "science.experimentDesign.sampleUnits"
+      },
+      "allocations": {
+        "dataset": "science.experimentDesign.sampleAllocations"
+      }
+    },
+    "logic": {
+      "science.experimentDesign.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Experiment design",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Design an experiment",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "replicates",
+            "completed": [
+              "kind",
+              "factors"
+            ],
+            "steps": {
+              "kind": {
+                "_label": "Kind",
+                "_description": "Factorial, blocked or other"
+              },
+              "factors": {
+                "_label": "Factors",
+                "_description": "What is varied and its levels"
+              },
+              "replicates": {
+                "_label": "Replicates",
+                "_description": "Units per treatment and the seed"
+              },
+              "allocate": {
+                "_label": "Allocate",
+                "_description": "Treatments drawn to units"
+              }
+            }
+          },
+          "form": {
+            "component": "form",
+            "placement": {
+              "span": 2
+            },
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "title": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Title",
+                "<-value": "$.data.designs.warming.title"
+              },
+              "kind": {
+                "component": "selectField",
+                "_label": "Kind",
+                "<-value": "$.data.designs.warming.kind",
+                "options": {
+                  "randomized": {
+                    "_label": "Randomized"
+                  },
+                  "factorial": {
+                    "_label": "Factorial"
+                  },
+                  "crossover": {
+                    "_label": "Crossover"
+                  },
+                  "blocked": {
+                    "_label": "Blocked"
+                  }
+                }
+              },
+              "replicates": {
+                "component": "numberField",
+                "_label": "Replicates",
+                "min": 1,
+                "<-value": "$.data.designs.warming.replicates"
+              },
+              "seed": {
+                "component": "numberField",
+                "_label": "Seed",
+                "<-value": "$.data.designs.warming.seed"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "back": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Back"
+                },
+                "next": {
+                  "component": "button",
+                  "_title": "Next"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "factor-matrix": {
+      "title": "The treatments as a matrix of factor levels",
+      "root": {
+        "component": "panel",
+        "_title": "Treatments",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "factors": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Factors",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.factors",
+                "columns": {
+                  "name": {
+                    "_title": "Factor",
+                    "field": "name",
+                    "sortable": true
+                  },
+                  "levelCount": {
+                    "_title": "Levels",
+                    "field": "levelCount",
+                    "sortable": true,
+                    "align": "end"
+                  }
+                }
+              }
+            }
+          },
+          "matrix": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Combinations",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.treatments",
+                "columns": {
+                  "label": {
+                    "_title": "Treatment",
+                    "field": "label",
+                    "sortable": true,
+                    "hideBelow": "sm"
+                  },
+                  "temperature": {
+                    "_title": "Temperature",
+                    "field": "temperature",
+                    "sortable": true
+                  },
+                  "nutrient": {
+                    "_title": "Nutrient",
+                    "field": "nutrient",
+                    "sortable": true
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "allocation-table": {
+      "title": "Which unit got which treatment, by block",
+      "root": {
+        "component": "panel",
+        "_title": "Allocation",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "allocationTableSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.allocations",
+            "columns": {
+              "unitLabel": {
+                "_title": "Unit",
+                "field": "unitLabel",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "treatmentLabel": {
+                "_title": "Treatment",
+                "field": "treatmentLabel",
+                "sortable": true
+              },
+              "seed": {
+                "_title": "Seed",
+                "field": "seed",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#allocationTableSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b83e823515e01644815f18cee90b778dfa29633d0b594df82d70449a880c6717"
+  }
+}

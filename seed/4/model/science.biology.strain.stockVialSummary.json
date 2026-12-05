@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "0caa60c2-3216-577e-b0a3-5a9b851eb48d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A stock vial joined with its strain: designation, organism, genotype, biosafety level and box position",
+  "purposes": [
+    "stock vials with their strain",
+    "genotype of each frozen stock",
+    "BSL of the vials in a box"
+  ],
+  "composes": {
+    "vial": {
+      "model": "science.biology.strain.stockVial",
+      "dataset": "science.biology.strain.sampleStockVials"
+    },
+    "strain": {
+      "model": "science.biology.strain.strain",
+      "dataset": "science.biology.strain.sampleStrains",
+      "join": "vial.strain"
+    }
+  },
+  "fields": {
+    "code": {
+      "type": "string",
+      "label": "Vial code",
+      "from": "vial.code"
+    },
+    "box": {
+      "type": "string",
+      "label": "Box",
+      "from": "vial.box"
+    },
+    "position": {
+      "type": "string",
+      "label": "Position",
+      "from": "vial.position"
+    },
+    "designation": {
+      "type": "string",
+      "label": "Designation",
+      "from": "strain.designation"
+    },
+    "strainName": {
+      "type": "string",
+      "label": "Strain",
+      "from": "strain.name"
+    },
+    "organismName": {
+      "type": "string",
+      "label": "Organism",
+      "from": "strain.organismName"
+    },
+    "genotype": {
+      "type": "string",
+      "label": "Genotype",
+      "from": "strain.genotype"
+    },
+    "biosafetyLevel": {
+      "type": "code",
+      "label": "Biosafety level",
+      "reference": "science.biology.strain.biosafetyLevel",
+      "from": "strain.biosafetyLevel"
+    },
+    "frozenOn": {
+      "type": "date",
+      "label": "Frozen on",
+      "from": "vial.frozenOn"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "science.biology.strain.vialStatus",
+      "from": "vial.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d5438aeaf01a92f66d6434a03e01621794fb6a1009a85f29a700eb55e2bfdf05"
+  }
+}

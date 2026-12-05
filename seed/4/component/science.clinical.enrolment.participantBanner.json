@@ -1,0 +1,86 @@
+{
+  "@part": {
+    "id": "dbbe571a-098f-5950-8629-bccaa60fbffc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "HW-01-002",
+    "_subtitle": "Northbridge General",
+    "children": {
+      "terms": {
+        "component": "descriptionList",
+        "columns": 2,
+        "items": {
+          "armLabel": {
+            "_term": "Arm",
+            "field": "armLabel"
+          },
+          "status": {
+            "_term": "Status",
+            "field": "status",
+            "options": {
+              "screening": {
+                "_label": "Screening"
+              },
+              "screenFailed": {
+                "_label": "Screen failed"
+              },
+              "enrolled": {
+                "_label": "Enrolled"
+              },
+              "onTreatment": {
+                "_label": "On treatment"
+              },
+              "followUp": {
+                "_label": "Follow-up"
+              },
+              "completed": {
+                "_label": "Completed"
+              },
+              "withdrawn": {
+                "_label": "Withdrawn"
+              }
+            }
+          },
+          "consentDate": {
+            "_term": "Consented",
+            "field": "consentDate",
+            "format": "date"
+          },
+          "visitCount": {
+            "_term": "Visits",
+            "field": "visitCount",
+            "format": "number"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The study id"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The site"
+    },
+    {
+      "path": "children.terms.record",
+      "description": "The enrolment the terms read"
+    }
+  ],
+  "summary": "A participant’s banner: study id and site, with arm, status, consent date and visits; no identity",
+  "category": "content",
+  "purposes": [
+    "participant banner",
+    "who a study record is about",
+    "arm and status of a participant"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1aaf7d4f74e2f93f41c31d217941c74d2ea734428c396808c954ec0da289230e"
+  }
+}

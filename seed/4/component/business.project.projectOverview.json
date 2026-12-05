@@ -115,6 +115,9 @@
           "list": {
             "component": "table",
             "<-items": "$.data.projectMembers",
+            "where": {
+              "project": "web"
+            },
             "columns": {
               "name": {
                 "_title": "Name",
@@ -126,9 +129,44 @@
               }
             }
           }
-        },
-        "placement": {
-          "span": 2
+        }
+      },
+      "critical": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Critical path",
+        "children": {
+          "list": {
+            "component": "table",
+            "<-items": "$.data.workEfforts",
+            "where": {
+              "critical": true
+            },
+            "columns": {
+              "name": {
+                "_title": "Work",
+                "field": "name",
+                "minWidth": 140
+              },
+              "duration": {
+                "_title": "Days",
+                "field": "duration",
+                "align": "end",
+                "format": "number",
+                "total": "sum"
+              },
+              "assigneeName": {
+                "_title": "Assignee",
+                "field": "assigneeName",
+                "hideBelow": "sm"
+              },
+              "plannedEnd": {
+                "_title": "Ends",
+                "field": "plannedEnd",
+                "hideBelow": "sm"
+              }
+            }
+          }
         }
       }
     }
@@ -150,10 +188,18 @@
         "children.milestones.children.timeline.<-entries"
       ],
       "description": "Its milestones"
+    },
+    "work": {
+      "type": "path",
+      "default": "$.data.workEfforts",
+      "paths": [
+        "children.critical.children.list.<-items"
+      ],
+      "description": "The work of the project; the critical path lists the work marked critical"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:65f8ec1554046193074e52f50676a23cb32f5e2f5c4a6d621be19625d2063b53"
+    "version": "2.0.0",
+    "hash": "sha256:2dd3d88e9ffb82fcda72c23e1cca6b26a2c0df0a96de37fa9e81c7f029090467"
   }
 }

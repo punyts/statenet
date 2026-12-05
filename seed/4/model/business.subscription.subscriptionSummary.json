@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "6adbac78-16fc-5ab3-ac60-3e00c37e8b0d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A subscription with its plan’s name, price and meter, read-only for views",
+  "purposes": [
+    "subscriptions with their plan",
+    "revenue per subscriber",
+    "use against the plan"
+  ],
+  "composes": {
+    "subscription": {
+      "model": "business.subscription.subscription",
+      "dataset": "business.subscription.sampleSubscriptions"
+    },
+    "plan": {
+      "model": "business.subscription.plan",
+      "dataset": "business.subscription.samplePlans",
+      "join": "subscription.plan"
+    }
+  },
+  "fields": {
+    "customerName": {
+      "type": "string",
+      "label": "Customer",
+      "from": "subscription.customerName"
+    },
+    "planName": {
+      "type": "string",
+      "label": "Plan",
+      "from": "plan.name"
+    },
+    "price": {
+      "type": "number",
+      "label": "Price",
+      "from": "plan.price"
+    },
+    "meter": {
+      "type": "string",
+      "label": "Meter",
+      "from": "plan.meter"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.subscription.subscriptionStatus",
+      "from": "subscription.status"
+    },
+    "periodEnd": {
+      "type": "date",
+      "label": "Period ends",
+      "from": "subscription.periodEnd"
+    },
+    "allowance": {
+      "type": "number",
+      "label": "Allowance",
+      "from": "subscription.allowance"
+    },
+    "used": {
+      "type": "number",
+      "label": "Used this period",
+      "from": "subscription.used"
+    },
+    "usedShare": {
+      "type": "number",
+      "label": "Used (%)",
+      "expression": "$.subscription.allowance ? round($.subscription.used / $.subscription.allowance * 100) : 0"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e65b10db5bd3828f2685cfa6eb87eee5f497db9e7902f412d8a35b6f86a2a051"
+  }
+}

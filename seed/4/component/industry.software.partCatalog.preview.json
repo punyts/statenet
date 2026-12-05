@@ -1,0 +1,407 @@
+{
+  "@part": {
+    "id": "50e578d6-8936-5f2f-9162-f892374df55c",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Part catalog",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "listings": {
+        "dataset": "industry.software.partCatalog.sampleListings"
+      },
+      "listingVersions": {
+        "dataset": "industry.software.partCatalog.sampleListingVersions"
+      },
+      "installations": {
+        "dataset": "industry.software.partCatalog.sampleInstallations"
+      },
+      "ratings": {
+        "dataset": "industry.software.partCatalog.sampleRatings"
+      }
+    },
+    "logic": {
+      "industry.software.partCatalog.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Part catalog",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Your apps",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "yourAppsSearch",
+                "_label": "Search",
+                "_placeholder": "Search apps"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New app"
+              }
+            }
+          },
+          "tiles": {
+            "component": "recordGrid",
+            "<-records": "$.data.listings",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.ownerName",
+              "children": {
+                "who": {
+                  "component": "toolbar",
+                  "children": {
+                    "avatar": {
+                      "component": "avatar",
+                      "<-_name": "$row.title"
+                    },
+                    "version": {
+                      "component": "badge",
+                      "variant": "soft",
+                      "<-_text": "$row.version"
+                    }
+                  }
+                },
+                "text": {
+                  "component": "text",
+                  "<-_text": "$row.summary",
+                  "truncate": 2
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "gallery": {
+      "title": "Public parts as cards with their kind, installs and rating",
+      "root": {
+        "component": "panel",
+        "_title": "Gallery",
+        "children": {
+          "kinds": {
+            "component": "segmented",
+            "_label": "Kind",
+            "value": "all",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "app": {
+                "_label": "Apps"
+              },
+              "theme": {
+                "_label": "Themes"
+              },
+              "model": {
+                "_label": "Models"
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.listings",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.ownerName",
+              "children": {
+                "text": {
+                  "component": "text",
+                  "<-_text": "$row.summary",
+                  "truncate": 2
+                },
+                "rating": {
+                  "component": "rating",
+                  "_label": "Rating",
+                  "readonly": true,
+                  "<-value": "$row.rating"
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "kind": {
+                      "_term": "Kind",
+                      "field": "kind",
+                      "options": {
+                        "app": {
+                          "_label": "App"
+                        },
+                        "theme": {
+                          "_label": "Theme"
+                        },
+                        "model": {
+                          "_label": "Model"
+                        },
+                        "component": {
+                          "_label": "Component"
+                        },
+                        "pattern": {
+                          "_label": "Pattern"
+                        },
+                        "logic": {
+                          "_label": "Logic"
+                        },
+                        "dataset": {
+                          "_label": "Dataset"
+                        }
+                      }
+                    },
+                    "installs": {
+                      "_term": "Installs",
+                      "field": "installs",
+                      "format": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "part-detail": {
+      "title": "One part: its summary and address beside its versions and ratings",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.listings.tideStore.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "About",
+            "children": {
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.listings.tideStore.summary"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.listings.tideStore",
+                "items": {
+                  "address": {
+                    "_term": "Address",
+                    "field": "address"
+                  },
+                  "version": {
+                    "_term": "Version",
+                    "field": "version"
+                  },
+                  "ownerName": {
+                    "_term": "Owner",
+                    "field": "ownerName"
+                  },
+                  "visibility": {
+                    "_term": "Visibility",
+                    "field": "visibility",
+                    "options": {
+                      "private": {
+                        "_label": "Private"
+                      },
+                      "org": {
+                        "_label": "Organization"
+                      },
+                      "public": {
+                        "_label": "Public"
+                      }
+                    }
+                  },
+                  "installs": {
+                    "_term": "Installs",
+                    "field": "installs",
+                    "format": "number"
+                  }
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "copy": {
+                    "component": "button",
+                    "variant": "soft",
+                    "_title": "Copy"
+                  },
+                  "link": {
+                    "component": "button",
+                    "icon": "plus",
+                    "_title": "Install"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "versions",
+            "children": {
+              "versions": {
+                "component": "table",
+                "<-items": "$.data.listingVersions",
+                "columns": {
+                  "version": {
+                    "_title": "Version",
+                    "field": "version",
+                    "minWidth": 120
+                  },
+                  "releasedOn": {
+                    "_title": "Released",
+                    "field": "releasedOn"
+                  },
+                  "notes": {
+                    "_title": "Notes",
+                    "field": "notes",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "listing": "tideStore"
+                },
+                "placement": {
+                  "_tab": "Versions"
+                }
+              },
+              "ratings": {
+                "component": "table",
+                "<-items": "$.data.ratings",
+                "columns": {
+                  "by": {
+                    "_title": "By",
+                    "field": "by",
+                    "minWidth": 120
+                  },
+                  "stars": {
+                    "_title": "Stars",
+                    "field": "stars",
+                    "align": "end"
+                  },
+                  "comment": {
+                    "_title": "Comment",
+                    "field": "comment",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "listing": "tideStore"
+                },
+                "placement": {
+                  "_tab": "Ratings"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "installations": {
+      "title": "Who installed which part, as a link or a copy, since when",
+      "root": {
+        "component": "panel",
+        "_title": "Installations",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "installationsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.installations",
+            "columns": {
+              "listingTitle": {
+                "_title": "Part",
+                "field": "listingTitle",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "partyName": {
+                "_title": "Installed by",
+                "field": "partyName",
+                "sortable": true
+              },
+              "mode": {
+                "_title": "Mode",
+                "field": "mode",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "link": {
+                    "_label": "Link"
+                  },
+                  "copy": {
+                    "_label": "Copy"
+                  }
+                }
+              },
+              "range": {
+                "_title": "Range",
+                "field": "range",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "fromDate": {
+                "_title": "Since",
+                "field": "fromDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#installationsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f1be8e12d5422e1346ac91b51461585a9934f459185e28f058cab2aec5e7f6dd"
+  }
+}

@@ -54,48 +54,61 @@
         }
       ]
     },
-    "tripCost": {
+    "costOfTripsOnCost": {
       "when": {
         "path": "$.data.bookings.{id}.cost",
-        "if": "!!$.data.bookings.{id}.trip"
+        "if": "!!$.data.bookings.{id}.trip && !!at($.data.trips, $.data.bookings.{id}.trip)"
       },
       "do": [
         {
           "command": "set",
           "target": "$.data.trips.{{ $.data.bookings.{id}.trip }}.cost",
-          "value": "{{ coalesce(at(at($.data.trips, $.data.bookings.{id}.trip), 'cost'), 0) + coalesce($trigger, 0) - coalesce($previous, 0) }}"
+          "value": "{{ sumWhere($.data.bookings, 'cost', { trip: $.data.bookings.{id}.trip }) }}"
         }
       ]
     },
-    "bookingLeavesTrip": {
+    "costOfTripsOnJoin": {
       "when": {
         "path": "$.data.bookings.{id}.trip",
-        "if": "!!$previous && $previous !== $trigger"
-      },
-      "do": [
-        {
-          "command": "set",
-          "target": "$.data.trips.{{ $previous }}.cost",
-          "value": "{{ coalesce(at(at($.data.trips, $previous), 'cost'), 0) - coalesce($.data.bookings.{id}.cost, 0) }}"
-        }
-      ]
-    },
-    "bookingJoinsTrip": {
-      "when": {
-        "path": "$.data.bookings.{id}.trip",
-        "if": "!!$previous && !!$trigger && $previous !== $trigger"
+        "if": "!!$trigger && !!at($.data.trips, $trigger)"
       },
       "do": [
         {
           "command": "set",
           "target": "$.data.trips.{{ $trigger }}.cost",
-          "value": "{{ coalesce(at(at($.data.trips, $trigger), 'cost'), 0) + coalesce($.data.bookings.{id}.cost, 0) }}"
+          "value": "{{ sumWhere($.data.bookings, 'cost', { trip: $trigger }) }}"
+        }
+      ]
+    },
+    "costOfTripsOnLeave": {
+      "when": {
+        "path": "$.data.bookings.{id}.trip",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.trips, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.trips.{{ $previous }}.cost",
+          "value": "{{ sumWhere($.data.bookings, 'cost', { trip: $previous }) }}"
+        }
+      ]
+    },
+    "costOfTripsOnRemove": {
+      "when": {
+        "path": "$.data.bookings.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.trip && !!at($.data.trips, $previous.trip)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.trips.{{ $previous.trip }}.cost",
+          "value": "{{ sumWhere($.data.bookings, 'cost', { trip: $previous.trip }) }}"
         }
       ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:087bc7aae276dfc42a52cdd71f8086f88ef81756e4fd14ffeeca26399fd0ece7"
+    "version": "3.0.0",
+    "hash": "sha256:0be3be4b66b073ce10e65ae5c074444a78172851d47e903198f088098f9f8673"
   }
 }

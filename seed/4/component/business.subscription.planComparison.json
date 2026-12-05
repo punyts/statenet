@@ -24,39 +24,15 @@
           }
         },
         "row": {
-          "component": "card",
+          "component": "business.subscription.planCard",
           "<-_title": "$row.name",
           "<-_subtitle": "$row.meter",
           "children": {
             "price": {
-              "component": "stat",
-              "_label": "Per month",
-              "format": "currency",
-              "currency": "USD",
               "<-value": "$row.price"
             },
             "allowance": {
-              "component": "descriptionList",
-              "<-record": "$row",
-              "items": {
-                "allowance": {
-                  "_term": "Included",
-                  "field": "allowance",
-                  "format": "number"
-                }
-              }
-            },
-            "choose": {
-              "component": "toolbar",
-              "align": "end",
-              "children": {
-                "pick": {
-                  "component": "button",
-                  "size": "sm",
-                  "variant": "soft",
-                  "_title": "Choose"
-                }
-              }
+              "<-value": "$row.allowance"
             }
           }
         }
@@ -83,7 +59,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:0ad16d0f94633b5858800914d42bf8b50c8218e9f2781ad9c938a4a78d725a76"
+    "version": "2.0.0",
+    "hash": "sha256:5d529f5b10ba5b5d193518f33da2f371e28cfff152cf5a6b695a7a707ca5c577"
   }
 }

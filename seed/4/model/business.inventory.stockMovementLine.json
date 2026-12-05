@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "e6078b1a-cb80-5698-8426-d23317d8e409",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A stock movement with its item’s SKU and stock level and its product’s category, read-only for views",
+  "purposes": [
+    "movements with their product",
+    "stock history by category",
+    "what moved and what is left"
+  ],
+  "composes": {
+    "movement": {
+      "model": "business.inventory.movement",
+      "dataset": "business.inventory.sampleMovements"
+    },
+    "item": {
+      "model": "business.inventory.inventoryItem",
+      "dataset": "business.inventory.sampleStock",
+      "join": "movement.item"
+    },
+    "product": {
+      "model": "business.product.product",
+      "dataset": "business.product.sampleProducts",
+      "join": "item.product"
+    }
+  },
+  "fields": {
+    "itemName": {
+      "type": "string",
+      "label": "Item",
+      "from": "item.name"
+    },
+    "sku": {
+      "type": "string",
+      "label": "SKU",
+      "from": "item.sku"
+    },
+    "category": {
+      "type": "code",
+      "label": "Category",
+      "reference": "business.product.productCategory",
+      "from": "product.category"
+    },
+    "quantity": {
+      "type": "integer",
+      "label": "Quantity",
+      "from": "movement.quantity"
+    },
+    "reason": {
+      "type": "code",
+      "label": "Reason",
+      "reference": "business.inventory.movementReason",
+      "from": "movement.reason"
+    },
+    "at": {
+      "type": "dateTime",
+      "label": "At",
+      "from": "movement.at"
+    },
+    "onHand": {
+      "type": "integer",
+      "label": "On hand now",
+      "from": "item.onHand"
+    },
+    "inbound": {
+      "type": "boolean",
+      "label": "Coming in",
+      "expression": "$.movement.quantity > 0"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2d3c20044be781a1ddc15cf100e196ef3f304e379a1f956a6de036244f033411"
+  }
+}

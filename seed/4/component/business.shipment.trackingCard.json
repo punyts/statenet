@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "d22f9531-7e32-54c1-9eba-9a36308d11e8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "SH-3301",
+    "_subtitle": "UPS",
+    "children": {
+      "status": {
+        "component": "badge",
+        "tone": "accent",
+        "_text": "In transit"
+      },
+      "eta": {
+        "component": "text",
+        "muted": true,
+        "_text": "Expected Dec 1"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The shipment number"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The carrier"
+    },
+    {
+      "path": "children.status._text",
+      "description": "The status"
+    },
+    {
+      "path": "children.status.tone",
+      "description": "The color of the status"
+    },
+    {
+      "path": "children.eta._text",
+      "description": "When it is expected"
+    }
+  ],
+  "summary": "A shipment on a card: its number, carrier, status and expected date",
+  "category": "content",
+  "purposes": [
+    "parcel tracking card",
+    "shipment at a glance",
+    "delivery status on a card"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3a20fb8df4cd4256f3265b66cf20dc831225e0968887fabed79e4899d09ae9af"
+  }
+}

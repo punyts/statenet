@@ -1,0 +1,86 @@
+{
+  "@part": {
+    "id": "5a864eae-11f3-5979-9e3e-d0dd02ef8d4b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A core section joined with its core and borehole: depths, box, shelf, recovery and where it was drilled",
+  "purposes": [
+    "core sections with their borehole",
+    "which borehole a core box came from",
+    "core store with depths"
+  ],
+  "composes": {
+    "section": {
+      "model": "science.earth.core.coreSection",
+      "dataset": "science.earth.core.sampleCoreSections"
+    },
+    "core": {
+      "model": "science.earth.core.core",
+      "dataset": "science.earth.core.sampleCores",
+      "join": "section.core"
+    },
+    "borehole": {
+      "model": "science.earth.borehole.borehole",
+      "dataset": "science.earth.borehole.sampleBoreholes",
+      "join": "core.borehole"
+    }
+  },
+  "fields": {
+    "label": {
+      "type": "string",
+      "label": "Section",
+      "from": "section.label"
+    },
+    "coreName": {
+      "type": "string",
+      "label": "Core",
+      "from": "core.name"
+    },
+    "boreholeName": {
+      "type": "string",
+      "label": "Borehole",
+      "from": "borehole.name"
+    },
+    "topDepth": {
+      "type": "number",
+      "label": "Top (m)",
+      "from": "section.topDepth"
+    },
+    "bottomDepth": {
+      "type": "number",
+      "label": "Bottom (m)",
+      "from": "section.bottomDepth"
+    },
+    "groundLevel": {
+      "type": "number",
+      "label": "Ground level (m)",
+      "from": "borehole.groundLevel"
+    },
+    "recovery": {
+      "type": "number",
+      "label": "Core recovery %",
+      "from": "core.recovery"
+    },
+    "box": {
+      "type": "string",
+      "label": "Box",
+      "from": "section.box"
+    },
+    "shelf": {
+      "type": "string",
+      "label": "Shelf",
+      "from": "section.shelf"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "science.earth.core.sectionStatus",
+      "from": "section.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ea509922bf71d946101ccd983a072573a1f2db5b3859b0594732e60ce0f626ff"
+  }
+}

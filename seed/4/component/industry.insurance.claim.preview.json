@@ -1,0 +1,388 @@
+{
+  "@part": {
+    "id": "86b9fc52-4573-503b-a98c-5108eb38eaf8",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Claims",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "insuranceClaims": {
+        "dataset": "industry.insurance.claim.sampleClaims"
+      },
+      "adjusterAssignments": {
+        "dataset": "industry.insurance.claim.sampleAdjusterAssignments"
+      },
+      "claimTransactions": {
+        "dataset": "industry.insurance.claim.sampleClaimTransactions"
+      }
+    },
+    "logic": {
+      "industry.insurance.claim.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Claims",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Claims",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.insuranceClaims",
+            "columnField": "status",
+            "columns": {
+              "reported": {
+                "_title": "Reported"
+              },
+              "open": {
+                "_title": "Open"
+              },
+              "settled": {
+                "_title": "Settled"
+              },
+              "closed": {
+                "_title": "Closed"
+              },
+              "denied": {
+                "_title": "Denied"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.claimNumber",
+              "<-_subtitle": "$row.claimantName"
+            },
+            "labelField": "claimNumber"
+          }
+        }
+      }
+    },
+    "claim-file": {
+      "title": "One claim: the loss and its history beside reserves and payments",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.insuranceClaims.c501.claimNumber",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "loss": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Loss",
+            "children": {
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.insuranceClaims.c501.description"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.insuranceClaims.c501",
+                "items": {
+                  "claimantName": {
+                    "_term": "Claimant",
+                    "field": "claimantName"
+                  },
+                  "policyNumber": {
+                    "_term": "Policy",
+                    "field": "policyNumber"
+                  },
+                  "lossDate": {
+                    "_term": "Loss date",
+                    "field": "lossDate"
+                  },
+                  "cause": {
+                    "_term": "Cause",
+                    "field": "cause",
+                    "options": {
+                      "collision": {
+                        "_label": "Collision"
+                      },
+                      "theft": {
+                        "_label": "Theft"
+                      },
+                      "fire": {
+                        "_label": "Fire"
+                      },
+                      "water": {
+                        "_label": "Water damage"
+                      },
+                      "storm": {
+                        "_label": "Storm"
+                      },
+                      "injury": {
+                        "_label": "Bodily injury"
+                      },
+                      "liability": {
+                        "_label": "Liability to others"
+                      }
+                    }
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "reported": {
+                        "_label": "Reported"
+                      },
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "settled": {
+                        "_label": "Settled"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      },
+                      "denied": {
+                        "_label": "Denied"
+                      }
+                    }
+                  },
+                  "reserved": {
+                    "_term": "Reserved",
+                    "field": "reserved",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "paid": {
+                    "_term": "Paid",
+                    "field": "paid",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          },
+          "money": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Reserves and payments",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.claimTransactions",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": 120
+                  },
+                  "subtype": {
+                    "_title": "Kind",
+                    "field": "subtype",
+                    "options": {
+                      "reserve": {
+                        "_label": "Reserve"
+                      },
+                      "payment": {
+                        "_label": "Payment"
+                      }
+                    }
+                  },
+                  "category": {
+                    "_title": "Category",
+                    "field": "category",
+                    "options": {
+                      "indemnity": {
+                        "_label": "Indemnity"
+                      },
+                      "expense": {
+                        "_label": "Adjusting expense"
+                      }
+                    },
+                    "hideBelow": "sm"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                },
+                "where": {
+                  "claim": "c501"
+                }
+              },
+              "history": {
+                "component": "timeline",
+                "_label": "History",
+                "entries": {
+                  "h1": {
+                    "title": "Reported",
+                    "time": "Nov 9, 2026",
+                    "text": "First notice of loss by phone."
+                  },
+                  "h2": {
+                    "title": "Adjuster assigned",
+                    "time": "Nov 9, 2026",
+                    "text": "Lena Rivera leads the claim."
+                  },
+                  "h3": {
+                    "title": "Appraisal paid",
+                    "time": "Nov 18, 2026",
+                    "tone": "warning",
+                    "text": "Repair estimate above the first reserve."
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "claim-list": {
+      "title": "Every claim with its policy, claimant, loss date and costs",
+      "root": {
+        "component": "panel",
+        "_title": "Claims",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "insuranceClaimsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Report a claim"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.insuranceClaims",
+            "columns": {
+              "claimNumber": {
+                "_title": "Claim",
+                "field": "claimNumber",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "reported": {
+                    "_label": "Reported"
+                  },
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "settled": {
+                    "_label": "Settled"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  },
+                  "denied": {
+                    "_label": "Denied"
+                  }
+                }
+              },
+              "claimantName": {
+                "_title": "Claimant",
+                "field": "claimantName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "policyNumber": {
+                "_title": "Policy",
+                "field": "policyNumber",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "lossDate": {
+                "_title": "Loss date",
+                "field": "lossDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "cause": {
+                "_title": "Cause",
+                "field": "cause",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "collision": {
+                    "_label": "Collision"
+                  },
+                  "theft": {
+                    "_label": "Theft"
+                  },
+                  "fire": {
+                    "_label": "Fire"
+                  },
+                  "water": {
+                    "_label": "Water damage"
+                  },
+                  "storm": {
+                    "_label": "Storm"
+                  },
+                  "injury": {
+                    "_label": "Bodily injury"
+                  },
+                  "liability": {
+                    "_label": "Liability to others"
+                  }
+                }
+              },
+              "reserved": {
+                "_title": "Reserved",
+                "field": "reserved",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "paid": {
+                "_title": "Paid",
+                "field": "paid",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            },
+            "<-filter": "#insuranceClaimsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:813321fc2ca75309b1c9191cc455e0d425ddff9c22629c250d95bf66c9837901"
+  }
+}

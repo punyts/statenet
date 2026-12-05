@@ -1,0 +1,300 @@
+{
+  "@part": {
+    "id": "35df8cf2-4d84-5bd9-bbab-acd2a25a06f2",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Collections",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "collections": {
+        "dataset": "personal.collections.sampleCollections"
+      },
+      "collectionItems": {
+        "dataset": "personal.collections.sampleItems"
+      },
+      "loans": {
+        "dataset": "personal.collections.sampleLoans"
+      },
+      "wishes": {
+        "dataset": "personal.collections.sampleWishes"
+      }
+    },
+    "logic": {
+      "personal.collections.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Collections",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Collection",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.collectionItems",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.creator",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "condition": {
+                      "_term": "Condition",
+                      "field": "condition",
+                      "options": {
+                        "mint": {
+                          "_label": "Mint"
+                        },
+                        "fine": {
+                          "_label": "Fine"
+                        },
+                        "good": {
+                          "_label": "Good"
+                        },
+                        "fair": {
+                          "_label": "Fair"
+                        },
+                        "poor": {
+                          "_label": "Poor"
+                        }
+                      }
+                    },
+                    "acquiredOn": {
+                      "_term": "Got on",
+                      "field": "acquiredOn"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "item-detail": {
+      "title": "One item’s details and its value",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.collectionItems.i3.title",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Details",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.collectionItems.i3",
+                "items": {
+                  "creator": {
+                    "_term": "By",
+                    "field": "creator"
+                  },
+                  "format": {
+                    "_term": "Format",
+                    "field": "format"
+                  },
+                  "condition": {
+                    "_term": "Condition",
+                    "field": "condition",
+                    "options": {
+                      "mint": {
+                        "_label": "Mint"
+                      },
+                      "fine": {
+                        "_label": "Fine"
+                      },
+                      "good": {
+                        "_label": "Good"
+                      },
+                      "fair": {
+                        "_label": "Fair"
+                      },
+                      "poor": {
+                        "_label": "Poor"
+                      }
+                    }
+                  },
+                  "acquiredOn": {
+                    "_term": "Got on",
+                    "field": "acquiredOn"
+                  }
+                }
+              }
+            }
+          },
+          "value": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Value",
+            "children": {
+              "estimate": {
+                "component": "stat",
+                "_label": "Estimate",
+                "<-value": "$.data.collectionItems.i3.estimate",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "cost": {
+                "component": "stat",
+                "_label": "Paid",
+                "<-value": "$.data.collectionItems.i3.cost",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      }
+    },
+    "wishlist": {
+      "title": "Items wanted, by priority, with their price",
+      "root": {
+        "component": "panel",
+        "_title": "Wishlist",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "wishesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add wish"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.wishes",
+            "columns": {
+              "title": {
+                "_title": "Title",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "price": {
+                "_title": "Price",
+                "field": "price",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "creator": {
+                "_title": "By",
+                "field": "creator",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "priority": {
+                "_title": "Priority",
+                "field": "priority",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#wishesSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "loans": {
+      "title": "Items lent out, to whom and when they are due back",
+      "root": {
+        "component": "panel",
+        "_title": "Loans",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "loansSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Lend an item"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.loans",
+            "columns": {
+              "title": {
+                "_title": "Item",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "due": {
+                "_title": "Due back",
+                "field": "due",
+                "sortable": true
+              },
+              "borrower": {
+                "_title": "Borrower",
+                "field": "borrower",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "fromDate": {
+                "_title": "Lent on",
+                "field": "fromDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#loansSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9cb31e199bc47c2d9b240d02cbc036ec218e1290bbbadf033ed28f291f89f1f5"
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "@part": {
+    "id": "f38bea66-f688-5350-96a5-7e857323d459",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Production runs",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "productionRuns": {
+        "dataset": "industry.manufacturing.productionRun.sampleRuns"
+      },
+      "materialConsumption": {
+        "dataset": "industry.manufacturing.productionRun.sampleConsumption"
+      },
+      "productionOutput": {
+        "dataset": "industry.manufacturing.productionRun.sampleOutput"
+      }
+    },
+    "logic": {
+      "industry.manufacturing.productionRun.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Production runs",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Production runs",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "productionRunsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New run"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.productionRuns",
+            "columns": {
+              "number": {
+                "_title": "Run",
+                "field": "number",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "released": {
+                    "_label": "Released"
+                  },
+                  "running": {
+                    "_label": "Running"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "productName": {
+                "_title": "Product",
+                "field": "productName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "plannedQuantity": {
+                "_title": "Planned",
+                "field": "plannedQuantity",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "producedQuantity": {
+                "_title": "Produced",
+                "field": "producedQuantity",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "plannedEnd": {
+                "_title": "Due",
+                "field": "plannedEnd",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#productionRunsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "run-detail": {
+      "title": "One run: its progress and details beside material used and output",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.productionRuns.mo3102.number",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Run",
+            "children": {
+              "progress": {
+                "component": "meter",
+                "_label": "Produced",
+                "<-value": "$.data.productionRuns.mo3102.producedQuantity",
+                "<-max": "$.data.productionRuns.mo3102.plannedQuantity",
+                "format": "number"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.productionRuns.mo3102",
+                "items": {
+                  "productName": {
+                    "_term": "Product",
+                    "field": "productName"
+                  },
+                  "workCenterName": {
+                    "_term": "Work center",
+                    "field": "workCenterName"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "released": {
+                        "_label": "Released"
+                      },
+                      "running": {
+                        "_label": "Running"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
+                  },
+                  "plannedStart": {
+                    "_term": "Starts",
+                    "field": "plannedStart"
+                  },
+                  "plannedEnd": {
+                    "_term": "Ends",
+                    "field": "plannedEnd"
+                  },
+                  "scrapQuantity": {
+                    "_term": "Scrap",
+                    "field": "scrapQuantity"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "material",
+            "children": {
+              "material": {
+                "component": "table",
+                "<-items": "$.data.materialConsumption",
+                "columns": {
+                  "itemName": {
+                    "_title": "Item",
+                    "field": "itemName",
+                    "minWidth": 120
+                  },
+                  "lot": {
+                    "_title": "Lot",
+                    "field": "lot"
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end"
+                  },
+                  "at": {
+                    "_title": "At",
+                    "field": "at",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "run": "mo3102"
+                },
+                "placement": {
+                  "_tab": "Material"
+                }
+              },
+              "output": {
+                "component": "table",
+                "<-items": "$.data.productionOutput",
+                "columns": {
+                  "itemName": {
+                    "_title": "Item",
+                    "field": "itemName",
+                    "minWidth": 120
+                  },
+                  "lot": {
+                    "_title": "Lot",
+                    "field": "lot"
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end"
+                  },
+                  "at": {
+                    "_title": "At",
+                    "field": "at",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "run": "mo3102"
+                },
+                "placement": {
+                  "_tab": "Output"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "run-board": {
+      "title": "Production runs in a column per status, from planned to completed",
+      "root": {
+        "component": "panel",
+        "_title": "Production",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.productionRuns",
+            "columnField": "status",
+            "columns": {
+              "planned": {
+                "_title": "Planned"
+              },
+              "released": {
+                "_title": "Released"
+              },
+              "running": {
+                "_title": "Running"
+              },
+              "completed": {
+                "_title": "Completed"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.productName"
+            },
+            "labelField": "number"
+          }
+        }
+      }
+    },
+    "run-schedule": {
+      "title": "Production runs on a timeline by work center",
+      "root": {
+        "component": "panel",
+        "_title": "Schedule",
+        "children": {
+          "timeline": {
+            "component": "calendar",
+            "view": "timeline",
+            "scale": "day",
+            "date": "2026-11-23",
+            "startField": "plannedStart",
+            "endField": "plannedEnd",
+            "titleField": "number",
+            "resourceField": "workCenterName",
+            "_resource": "Work center",
+            "<-records": "$.data.productionRuns"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8aed81fdcb986e8a69ab780c469f3fd0770536072f65cd53ed530246b409661d"
+  }
+}

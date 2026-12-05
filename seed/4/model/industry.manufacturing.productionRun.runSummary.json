@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "7015f0fa-3555-56ea-96f5-0417ab216233",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A production run joined with its work center and routing: what, where, how and how far along",
+  "purposes": [
+    "production runs with their work center",
+    "run progress against plan",
+    "run summary"
+  ],
+  "composes": {
+    "run": {
+      "model": "industry.manufacturing.productionRun.productionRun",
+      "dataset": "industry.manufacturing.productionRun.sampleRuns"
+    },
+    "workCenter": {
+      "model": "industry.manufacturing.workCenter.workCenter",
+      "dataset": "industry.manufacturing.workCenter.sampleWorkCenters",
+      "join": "run.workCenter"
+    },
+    "routing": {
+      "model": "industry.manufacturing.routing.routing",
+      "dataset": "industry.manufacturing.routing.sampleRoutings",
+      "join": "run.routing"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Run",
+      "from": "run.number"
+    },
+    "productName": {
+      "type": "string",
+      "label": "Product",
+      "from": "run.productName"
+    },
+    "workCenterName": {
+      "type": "string",
+      "label": "Work center",
+      "from": "workCenter.name"
+    },
+    "area": {
+      "type": "string",
+      "label": "Area",
+      "from": "workCenter.area"
+    },
+    "routingCode": {
+      "type": "string",
+      "label": "Routing",
+      "from": "routing.code"
+    },
+    "revision": {
+      "type": "string",
+      "label": "Revision",
+      "from": "routing.revision"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "run.status"
+    },
+    "plannedQuantity": {
+      "type": "integer",
+      "label": "Planned",
+      "from": "run.plannedQuantity"
+    },
+    "producedQuantity": {
+      "type": "integer",
+      "label": "Produced",
+      "from": "run.producedQuantity"
+    },
+    "progress": {
+      "type": "number",
+      "label": "Progress %",
+      "expression": "round($.run.producedQuantity / $.run.plannedQuantity * 100, 1)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3025483cebc8aab228bbcd0b710944bdc94c83d64e3058b77f70912d97f15104"
+  }
+}

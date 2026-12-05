@@ -24,26 +24,19 @@
           }
         },
         "row": {
-          "component": "card",
+          "component": "business.procurement.supplierCard",
           "<-_title": "$row.name",
           "children": {
             "rating": {
-              "component": "rating",
-              "_label": "Rating",
-              "readonly": true,
               "<-value": "$row.rating"
             },
-            "terms": {
-              "component": "descriptionList",
-              "<-record": "$row",
-              "items": {
+            "figures": {
+              "children": {
                 "onTime": {
-                  "_term": "On time (%)",
-                  "field": "onTime"
+                  "<-value": "$row.onTime"
                 },
-                "leadTimeDays": {
-                  "_term": "Lead time (days)",
-                  "field": "leadTimeDays"
+                "leadTime": {
+                  "<-value": "$row.leadTimeDays"
                 }
               }
             }
@@ -72,7 +65,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:b93aceb2098d1fbd0b268e18d95a200314daf5ff1647edda02db3ca5be871c47"
+    "version": "2.0.0",
+    "hash": "sha256:1ef062e00aaddf98714470852e39644aad7ebcdda4242c70a1487006f935bffa"
   }
 }

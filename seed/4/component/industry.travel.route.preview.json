@@ -1,0 +1,231 @@
+{
+  "@part": {
+    "id": "b169fbde-4aec-5d69-9d21-00ee7f77c83e",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Routes and schedules",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "routes": {
+        "dataset": "industry.travel.route.sampleRoutes"
+      },
+      "departures": {
+        "dataset": "industry.travel.route.sampleDepartures"
+      }
+    },
+    "logic": {
+      "industry.travel.route.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Routes and schedules",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Departures",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "departuresSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.departures",
+            "columns": {
+              "number": {
+                "_title": "Number",
+                "field": "number",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "scheduled": {
+                    "_label": "Scheduled"
+                  },
+                  "boarding": {
+                    "_label": "Boarding"
+                  },
+                  "departed": {
+                    "_label": "Departed"
+                  },
+                  "arrived": {
+                    "_label": "Arrived"
+                  },
+                  "delayed": {
+                    "_label": "Delayed"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "departsAt": {
+                "_title": "Departs",
+                "field": "departsAt",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "gate": {
+                "_title": "Gate",
+                "field": "gate",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "arrivesAt": {
+                "_title": "Arrives",
+                "field": "arrivesAt",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "delayMinutes": {
+                "_title": "Delay (min)",
+                "field": "delayMinutes",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#departuresSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "route-map": {
+      "title": "Routes as pins on a map beside a list of their city pairs",
+      "root": {
+        "component": "panel",
+        "_title": "Network",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "_label": "Routes",
+            "lat": 43,
+            "lng": -88,
+            "zoom": 3,
+            "<-markers": "$.data.routes",
+            "placement": {
+              "span": 2
+            }
+          },
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.routes",
+            "row": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.code",
+              "<-_subtitle": "$row.distanceKm"
+            }
+          }
+        }
+      }
+    },
+    "load-factor": {
+      "title": "Seats sold against seats per departure, as totals and a chart",
+      "root": {
+        "component": "panel",
+        "_title": "Load factor",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "sold": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Seats sold",
+                    "value": 643,
+                    "format": "number"
+                  }
+                }
+              },
+              "offered": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Seats offered",
+                    "value": 766,
+                    "format": "number"
+                  }
+                }
+              },
+              "load": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Load factor",
+                    "value": 84,
+                    "format": "percent"
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.departures",
+            "x": "number",
+            "series": {
+              "seatsSold": {
+                "field": "seatsSold",
+                "_label": "Sold"
+              },
+              "seats": {
+                "field": "seats",
+                "_label": "Seats"
+              }
+            },
+            "_title": "Seats by departure"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:93be5c98168051cffd1b090776b2f0e221f0ef7f4786871cd75b8dcd928b5207"
+  }
+}

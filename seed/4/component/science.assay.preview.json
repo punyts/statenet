@@ -1,0 +1,311 @@
+{
+  "@part": {
+    "id": "c38e1101-bd6b-5083-9891-8a4fb176c347",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Assays",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "assays": {
+        "dataset": "science.assay.sampleAssays"
+      },
+      "wells": {
+        "dataset": "science.assay.sampleWells"
+      },
+      "deviations": {
+        "dataset": "science.assay.sampleDeviations"
+      }
+    },
+    "logic": {
+      "science.assay.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Assays",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Nitrate, November",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "run": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Run",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.assays.nitrate",
+                "items": {
+                  "protocolName": {
+                    "_term": "Protocol",
+                    "field": "protocolName"
+                  },
+                  "instrumentName": {
+                    "_term": "Instrument",
+                    "field": "instrumentName"
+                  },
+                  "operator": {
+                    "_term": "Operator",
+                    "field": "operator"
+                  },
+                  "plate": {
+                    "_term": "Plate",
+                    "field": "plate"
+                  },
+                  "startedAt": {
+                    "_term": "Started",
+                    "field": "startedAt"
+                  },
+                  "endedAt": {
+                    "_term": "Ended",
+                    "field": "endedAt"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "running": {
+                        "_label": "Running"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "failed": {
+                        "_label": "Failed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "deviations": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Deviations",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.deviations",
+                "where": {
+                  "assay": "nitrate"
+                },
+                "columns": {
+                  "step": {
+                    "_title": "Step",
+                    "field": "step",
+                    "sortable": true,
+                    "minWidth": 80
+                  },
+                  "note": {
+                    "_title": "Note",
+                    "field": "note",
+                    "sortable": true
+                  }
+                },
+                "_empty": "No deviations"
+              }
+            }
+          }
+        }
+      }
+    },
+    "plate-layout": {
+      "title": "A plate as a grid of wells, each with what it holds and its result",
+      "root": {
+        "component": "panel",
+        "_title": "Plate P-1114",
+        "children": {
+          "grid": {
+            "component": "recordGrid",
+            "<-records": "$.data.wells",
+            "where": {
+              "assay": "nitrate"
+            },
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 3.5)",
+                "itemheight": "calc({size.control.md} * 2.5)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.position",
+              "<-_subtitle": "$row.label"
+            }
+          }
+        }
+      }
+    },
+    "results-table": {
+      "title": "The result of every well, with kind and unit",
+      "root": {
+        "component": "panel",
+        "_title": "Results",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "assayResultsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.wells",
+            "columns": {
+              "position": {
+                "_title": "Well",
+                "field": "position",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "label": {
+                "_title": "Label",
+                "field": "label",
+                "sortable": true
+              },
+              "result": {
+                "_title": "Result",
+                "field": "result",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "sample": {
+                    "_label": "Sample"
+                  },
+                  "standard": {
+                    "_label": "Standard"
+                  },
+                  "blank": {
+                    "_label": "Blank"
+                  },
+                  "control": {
+                    "_label": "Control"
+                  },
+                  "empty": {
+                    "_label": "Empty"
+                  }
+                }
+              },
+              "unit": {
+                "_title": "Unit",
+                "field": "unit",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "celsius": {
+                    "_label": "°C"
+                  },
+                  "kelvin": {
+                    "_label": "K"
+                  },
+                  "fahrenheit": {
+                    "_label": "°F"
+                  },
+                  "milligramPerLitre": {
+                    "_label": "mg/L"
+                  },
+                  "microgramPerLitre": {
+                    "_label": "µg/L"
+                  },
+                  "millimolePerLitre": {
+                    "_label": "mmol/L"
+                  },
+                  "nanomolePerLitre": {
+                    "_label": "nmol/L"
+                  },
+                  "milligramPerDecilitre": {
+                    "_label": "mg/dL"
+                  },
+                  "ph": {
+                    "_label": "pH"
+                  },
+                  "percent": {
+                    "_label": "%"
+                  },
+                  "unitless": {
+                    "_label": "1"
+                  },
+                  "metre": {
+                    "_label": "m"
+                  },
+                  "centimetre": {
+                    "_label": "cm"
+                  },
+                  "millimetre": {
+                    "_label": "mm"
+                  },
+                  "kilogram": {
+                    "_label": "kg"
+                  },
+                  "gram": {
+                    "_label": "g"
+                  },
+                  "milligram": {
+                    "_label": "mg"
+                  },
+                  "pound": {
+                    "_label": "lb"
+                  },
+                  "millimetreOfMercury": {
+                    "_label": "mmHg"
+                  },
+                  "kilopascal": {
+                    "_label": "kPa"
+                  },
+                  "beatsPerMinute": {
+                    "_label": "bpm"
+                  },
+                  "perMinute": {
+                    "_label": "/min"
+                  }
+                }
+              }
+            },
+            "<-filter": "#assayResultsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d9884825fb0cbf1f589b76a7f9c3cb880aab3cb704b166d4f0706d5ba1e343e6"
+  }
+}

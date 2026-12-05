@@ -1,0 +1,403 @@
+{
+  "@part": {
+    "id": "ec890506-5827-548f-b6d7-05dad15eb7ae",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Encounters",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "practitionerRoles": {
+        "dataset": "industry.healthcare.encounter.samplePractitionerRoles"
+      },
+      "encounters": {
+        "dataset": "industry.healthcare.encounter.sampleEncounters"
+      },
+      "vitalSigns": {
+        "dataset": "industry.healthcare.encounter.sampleVitalSigns"
+      }
+    },
+    "logic": {
+      "industry.healthcare.encounter.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Encounters",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Appointments",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "start",
+            "titleField": "patientName",
+            "<-records": "$.data.encounters"
+          }
+        }
+      }
+    },
+    "encounter-detail": {
+      "title": "One encounter: its setting and times beside a form to record vital signs",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.encounters.e3.patientName",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Encounter",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.encounters.e3",
+                "items": {
+                  "start": {
+                    "_term": "Start",
+                    "field": "start"
+                  },
+                  "end": {
+                    "_term": "End",
+                    "field": "end"
+                  },
+                  "encounterClass": {
+                    "_term": "Setting",
+                    "field": "encounterClass",
+                    "options": {
+                      "ambulatory": {
+                        "_label": "Outpatient"
+                      },
+                      "emergency": {
+                        "_label": "Emergency"
+                      },
+                      "inpatient": {
+                        "_label": "Inpatient"
+                      },
+                      "virtual": {
+                        "_label": "Virtual"
+                      },
+                      "home": {
+                        "_label": "Home visit"
+                      }
+                    }
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "arrived": {
+                        "_label": "Arrived"
+                      },
+                      "inProgress": {
+                        "_label": "In progress"
+                      },
+                      "finished": {
+                        "_label": "Finished"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "vitals": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Vital signs",
+            "children": {
+              "form": {
+                "component": "form",
+                "layout": {
+                  "type": "grid",
+                  "cols": 3,
+                  "collapseBelow": "md",
+                  "gap": "lg"
+                },
+                "children": {
+                  "heartRate": {
+                    "component": "numberField",
+                    "_label": "Pulse (beats/min)"
+                  },
+                  "systolic": {
+                    "component": "numberField",
+                    "_label": "Systolic (mmHg)"
+                  },
+                  "diastolic": {
+                    "component": "numberField",
+                    "_label": "Diastolic (mmHg)"
+                  },
+                  "temperature": {
+                    "component": "numberField",
+                    "_label": "Temperature (°C)"
+                  },
+                  "oxygenSaturation": {
+                    "component": "numberField",
+                    "_label": "Oxygen saturation (%)"
+                  },
+                  "weight": {
+                    "component": "numberField",
+                    "_label": "Weight (kg)"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Record",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "taken": {
+                "component": "table",
+                "<-items": "$.data.vitalSigns",
+                "columns": {
+                  "takenAt": {
+                    "_title": "Taken",
+                    "field": "takenAt",
+                    "minWidth": 120
+                  },
+                  "takenBy": {
+                    "_title": "By",
+                    "field": "takenBy"
+                  },
+                  "selfReported": {
+                    "_title": "Self-reported",
+                    "field": "selfReported",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "encounter": "e3"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "encounter-list": {
+      "title": "Every encounter with its patient, setting, start and status",
+      "root": {
+        "component": "panel",
+        "_title": "Encounters",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "encountersSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New encounter"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.encounters",
+            "columns": {
+              "patientName": {
+                "_title": "Patient",
+                "field": "patientName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "arrived": {
+                    "_label": "Arrived"
+                  },
+                  "inProgress": {
+                    "_label": "In progress"
+                  },
+                  "finished": {
+                    "_label": "Finished"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "start": {
+                "_title": "Start",
+                "field": "start",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "encounterClass": {
+                "_title": "Setting",
+                "field": "encounterClass",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "ambulatory": {
+                    "_label": "Outpatient"
+                  },
+                  "emergency": {
+                    "_label": "Emergency"
+                  },
+                  "inpatient": {
+                    "_label": "Inpatient"
+                  },
+                  "virtual": {
+                    "_label": "Virtual"
+                  },
+                  "home": {
+                    "_label": "Home visit"
+                  }
+                }
+              },
+              "end": {
+                "_title": "End",
+                "field": "end",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#encountersSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "practitioner-list": {
+      "title": "The practitioners of an organization by specialty",
+      "root": {
+        "component": "panel",
+        "_title": "Practitioners",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "practitionersSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New practitioner"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.practitionerRoles",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "specialty": {
+                "_title": "Specialty",
+                "field": "specialty",
+                "sortable": true,
+                "options": {
+                  "generalPractice": {
+                    "_label": "General practice"
+                  },
+                  "pediatrics": {
+                    "_label": "Pediatrics"
+                  },
+                  "cardiology": {
+                    "_label": "Cardiology"
+                  },
+                  "nursing": {
+                    "_label": "Nursing"
+                  },
+                  "physiotherapy": {
+                    "_label": "Physiotherapy"
+                  }
+                }
+              },
+              "organizationName": {
+                "_title": "Organization",
+                "field": "organizationName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "acceptingPatients": {
+                "_title": "Accepting",
+                "field": "acceptingPatients",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "fromDate": {
+                "_title": "Since",
+                "field": "fromDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#practitionersSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5cb4bee70e08ef6f5b579d51b9195d9126a06121c409b5d030600c9db9dbf3b"
+  }
+}

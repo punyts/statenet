@@ -7,6 +7,7 @@ import { partReferences } from '../../domain/partReferences.js';
 import { releasedBodyOf } from '../../domain/releasedBody.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
 import type { LibraryReleases } from '../LibraryReleases.js';
+import { PART_KINDS } from '../../domain/partName.js';
 import type { PartKind } from '../../domain/partName.js';
 import type { ReleasedBody } from '../ports/ReleasedBodies.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
@@ -15,11 +16,11 @@ import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import type { WritePart, WritePartResult } from './WritePart.js';
 
-/** The kinds `ui_parts_search` reads: the owner's first three by default, the public owners' (the library, the theme org) all seven */
-export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes'] as const;
+/** The kinds `ui_parts_search` reads: the owner's models, reference sets, lenses and bundles by default, the public owners' (the library, the theme org) all eight */
+export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'bundles'] as const;
 
 /** The kinds an owner's own search reads by default */
-const OWN_KINDS: readonly LibraryKind[] = ['models', 'references', 'lenses'];
+const OWN_KINDS: readonly LibraryKind[] = ['models', 'references', 'lenses', 'bundles'];
 
 export type LibraryKind = (typeof LIBRARY_KINDS)[number];
 
@@ -40,7 +41,7 @@ async function allReferences(parts: UiPartRepository): Promise<Record<string, Re
 }
 
 export interface WriteLibraryPartInput {
-    readonly kind: 'references' | 'lenses';
+    readonly kind: 'references' | 'lenses' | 'bundles';
     readonly name: string;
     readonly body: JsonObject;
     /** Absent: the first write, which creates the part */
@@ -50,7 +51,7 @@ export interface WriteLibraryPartInput {
 export type WriteLibraryPartResult = WritePartResult | { readonly kind: 'invalid-name'; readonly reason: string };
 
 /**
- * Writes a reference set or a lens whole. The library's reader checks it (`readReference`, `readLens`) through
+ * Writes a reference set, a lens or a bundle whole. The library's reader checks it (`readReference`, `readLens`, `readBundle`) through
  * `WritePart`, which keeps the stored `@version` for a body without one, so a release is not lost by an edit
  */
 export class WriteLibraryPart {
@@ -142,14 +143,18 @@ export type ReleasePartResult =
     | { readonly kind: 'invalid-part'; readonly errors: readonly UiBuildError[] }
     | { readonly kind: 'missing-targets'; readonly missing: readonly { readonly kind: PartKind; readonly name: string }[] };
 
-/** The kinds whose parts a release must find: what a released part names has to exist where it is read */
+/** The kinds whose parts a release must find: what a released part names has to exist where it is read; a bundle's parts all do */
 const RELEASE_TARGET_KINDS: readonly PartKind[] = ['models', 'references', 'data'];
+
+function releaseTargetKinds(kind: PartKind): readonly PartKind[] {
+    return kind === 'bundles' ? PART_KINDS : RELEASE_TARGET_KINDS;
+}
 
 /**
  * Plans or publishes a release of a part of any kind (`planRelease`): its content hash, the version it gets and the
  * changes since the last release, by what each does to data written against it. Publishing writes the part with the new
  * `@version` through `WritePart`; an unchanged part is not written, and a part that names a model, reference set or
- * dataset the owner lacks is not released (writing it only warns). The next release diffs against the body kept at the
+ * dataset the owner lacks (a bundle: any part) is not released (writing it only warns). The next release diffs against the body kept at the
  * last release, by the part's id and version (`released`, docs/design/statenet-library.md, "Released bodies"); a
  * release whose body was never kept and has changed since makes the next release a major one
  */
@@ -197,7 +202,7 @@ export class ReleasePart {
         }
         const missing: { kind: PartKind; name: string }[] = [];
         for (const ref of partReferences(input.kind, part.body)) {
-            if (RELEASE_TARGET_KINDS.includes(ref.kind as PartKind) && (await this.parts.findByName(ref.kind as PartKind, ref.name)) === undefined) missing.push({ kind: ref.kind as PartKind, name: ref.name });
+            if (releaseTargetKinds(input.kind).includes(ref.kind as PartKind) && (await this.parts.findByName(ref.kind as PartKind, ref.name)) === undefined) missing.push({ kind: ref.kind as PartKind, name: ref.name });
         }
         if (missing.length > 0) {
             this.log.info('Release refused', { kind: input.kind, missingCount: missing.length });
@@ -234,7 +239,7 @@ function strings(value: unknown): string[] {
     return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 
-/** The search texts of one part: its purposes, name, summary, and field names, codes and labels */
+/** The search texts of one part: its purposes, name (and a bundle's title), summary, and field names, codes and labels; a bundle's sources and the names of its parts */
 function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry {
     const properties: string[] = [];
     const words = (holder: unknown): void => {
@@ -251,14 +256,16 @@ function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry
         if (isJsonObject(subtype[1])) words(subtype[1]['fields']);
     }
     for (const key of ['from', 'to', 'roleOf', 'extends']) if (typeof body[key] === 'string') properties.push(body[key] as string);
+    properties.push(...strings(body['sources']));
+    for (const names of Object.values(isJsonObject(body['parts']) ? body['parts'] : {})) properties.push(...strings(names));
     return {
         id: `${kind}/${name}`,
-        fields: { purposes: strings(body['purposes']), name: [name], summary: typeof body['summary'] === 'string' ? [body['summary']] : [], properties }
+        fields: { purposes: strings(body['purposes']), name: typeof body['title'] === 'string' ? [name, body['title']] : [name], summary: typeof body['summary'] === 'string' ? [body['summary']] : [], properties }
     };
 }
 
 /**
- * Searches the owner's models, reference sets and lenses by need in plain words (BM25 over purposes, names, summaries
+ * Searches the owner's models, reference sets, lenses and bundles by need in plain words (BM25 over purposes, names, summaries
  * and fields); with `library`, the newest releases of the library's parts instead. Undefined when there is no library
  * to search
  */

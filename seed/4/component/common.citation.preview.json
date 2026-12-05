@@ -1,0 +1,213 @@
+{
+  "@part": {
+    "id": "acba71aa-6cc4-5eb4-b6e9-6bea9b7557d4",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Citations",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "citations": {
+        "dataset": "common.citation.sampleCitations"
+      }
+    },
+    "logic": {
+      "common.citation.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Citations",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "References",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "bibliographySearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add reference"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.citations",
+            "columns": {
+              "authors": {
+                "_title": "Authors",
+                "field": "authors",
+                "sortable": true
+              },
+              "year": {
+                "_title": "Year",
+                "field": "year",
+                "sortable": true,
+                "align": "end"
+              },
+              "title": {
+                "_title": "Title",
+                "field": "title",
+                "sortable": true
+              },
+              "venue": {
+                "_title": "Venue",
+                "field": "venue",
+                "sortable": true
+              },
+              "doi": {
+                "_title": "DOI",
+                "field": "doi",
+                "sortable": true
+              }
+            },
+            "<-filter": "#bibliographySearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "formatter": {
+      "title": "A citation’s fields beside it as printed",
+      "root": {
+        "component": "panel",
+        "_title": "Citation",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "fields": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Fields",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "authors": {
+                    "component": "textField",
+                    "_label": "Authors",
+                    "<-value": "$.data.citations.c1.authors"
+                  },
+                  "title": {
+                    "component": "textField",
+                    "_label": "Title",
+                    "<-value": "$.data.citations.c1.title"
+                  },
+                  "year": {
+                    "component": "numberField",
+                    "_label": "Year",
+                    "<-value": "$.data.citations.c1.year"
+                  },
+                  "venue": {
+                    "component": "textField",
+                    "_label": "Journal or publisher",
+                    "<-value": "$.data.citations.c1.venue"
+                  }
+                }
+              }
+            }
+          },
+          "printed": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "As printed",
+            "children": {
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.citations.c1.formatted"
+              }
+            }
+          }
+        }
+      }
+    },
+    "doi-import": {
+      "title": "Add a reference by its DOI and check what was found",
+      "root": {
+        "component": "panel",
+        "_title": "Add by DOI",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "doi": {
+                "component": "textField",
+                "_label": "DOI",
+                "_placeholder": "10.1000/xyz123",
+                "<-value": "$.data.citations.c3.doi"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "find": {
+                  "component": "button",
+                  "icon": "search",
+                  "_title": "Look up"
+                }
+              }
+            }
+          },
+          "found": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Found",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.citations.c3",
+                "items": {
+                  "authors": {
+                    "_term": "Authors",
+                    "field": "authors"
+                  },
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "year": {
+                    "_term": "Year",
+                    "field": "year"
+                  },
+                  "venue": {
+                    "_term": "Publisher",
+                    "field": "venue"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:08e41c0144c808ba07d814defb8c7fe17e44f309c56fda4dfc86d9969f4f2300"
+  }
+}

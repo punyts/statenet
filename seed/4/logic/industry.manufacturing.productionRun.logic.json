@@ -7,6 +7,9 @@
   "needs": {
     "productionRuns": {
       "model": "industry.manufacturing.productionRun.productionRun"
+    },
+    "productionOutput": {
+      "model": "industry.manufacturing.productionRun.productionOutput"
     }
   },
   "params": {},
@@ -61,6 +64,58 @@
         }
       ]
     },
+    "producedQuantityOfProductionRunsOnQuantity": {
+      "when": {
+        "path": "$.data.productionOutput.{id}.quantity",
+        "if": "!!$.data.productionOutput.{id}.run && !!at($.data.productionRuns, $.data.productionOutput.{id}.run)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.productionRuns.{{ $.data.productionOutput.{id}.run }}.producedQuantity",
+          "value": "{{ sumWhere($.data.productionOutput, 'quantity', { run: $.data.productionOutput.{id}.run }) }}"
+        }
+      ]
+    },
+    "producedQuantityOfProductionRunsOnJoin": {
+      "when": {
+        "path": "$.data.productionOutput.{id}.run",
+        "if": "!!$trigger && !!at($.data.productionRuns, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.productionRuns.{{ $trigger }}.producedQuantity",
+          "value": "{{ sumWhere($.data.productionOutput, 'quantity', { run: $trigger }) }}"
+        }
+      ]
+    },
+    "producedQuantityOfProductionRunsOnLeave": {
+      "when": {
+        "path": "$.data.productionOutput.{id}.run",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.productionRuns, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.productionRuns.{{ $previous }}.producedQuantity",
+          "value": "{{ sumWhere($.data.productionOutput, 'quantity', { run: $previous }) }}"
+        }
+      ]
+    },
+    "producedQuantityOfProductionRunsOnRemove": {
+      "when": {
+        "path": "$.data.productionOutput.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.run && !!at($.data.productionRuns, $previous.run)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.productionRuns.{{ $previous.run }}.producedQuantity",
+          "value": "{{ sumWhere($.data.productionOutput, 'quantity', { run: $previous.run }) }}"
+        }
+      ]
+    },
     "productionRunsThruAfterFrom": {
       "when": {
         "path": "$.data.productionRuns.{id}.plannedEnd",
@@ -87,7 +142,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:5cb117d2f44d5559796193129741ce9b06f4e16353d619cb7f889a82e3779b41"
+    "version": "2.0.0",
+    "hash": "sha256:984d57e0e208c5caf6594659b41a32cbafe349d1fdb0b8a35a4e38b47fc42da7"
   }
 }

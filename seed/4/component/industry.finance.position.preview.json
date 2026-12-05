@@ -1,0 +1,312 @@
+{
+  "@part": {
+    "id": "6508ca68-d13f-5271-b490-3a4d5b2d2839",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Positions",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "instruments": {
+        "dataset": "industry.finance.position.sampleInstruments"
+      },
+      "positions": {
+        "dataset": "industry.finance.position.samplePositions"
+      },
+      "valuations": {
+        "dataset": "industry.finance.position.sampleValuations"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Positions",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Holdings",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "positionsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.positions",
+            "columns": {
+              "instrumentName": {
+                "_title": "Instrument",
+                "field": "instrumentName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "marketValue": {
+                "_title": "Value",
+                "field": "marketValue",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "equity": {
+                    "_label": "Equity"
+                  },
+                  "bond": {
+                    "_label": "Bond"
+                  },
+                  "fund": {
+                    "_label": "Fund"
+                  },
+                  "deposit": {
+                    "_label": "Term deposit"
+                  },
+                  "cash": {
+                    "_label": "Cash"
+                  }
+                }
+              },
+              "quantity": {
+                "_title": "Quantity",
+                "field": "quantity",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "costBasis": {
+                "_title": "Cost basis",
+                "field": "costBasis",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "asOf": {
+                "_title": "As of",
+                "field": "asOf",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#positionsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "allocation": {
+      "title": "What an account holds by instrument, as bars, with headline totals",
+      "root": {
+        "component": "panel",
+        "_title": "Allocation",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "value": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Market value",
+                    "value": 48210.5,
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              },
+              "cost": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Cost basis",
+                    "value": 42230,
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              },
+              "count": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Holdings",
+                    "value": 4
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "By holding",
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.positions",
+                "x": "instrumentName",
+                "series": {
+                  "costBasis": {
+                    "field": "costBasis",
+                    "_label": "Cost basis"
+                  },
+                  "marketValue": {
+                    "field": "marketValue",
+                    "_label": "Market value"
+                  }
+                },
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      }
+    },
+    "valuation-history": {
+      "title": "One position’s value at each valuation date, as a line and a table",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.positions.pWorld.instrumentName",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Position",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.positions.pWorld",
+                "items": {
+                  "quantity": {
+                    "_term": "Quantity",
+                    "field": "quantity",
+                    "format": "number"
+                  },
+                  "costBasis": {
+                    "_term": "Cost basis",
+                    "field": "costBasis",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "marketValue": {
+                    "_term": "Market value",
+                    "field": "marketValue",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "asOf": {
+                    "_term": "As of",
+                    "field": "asOf"
+                  }
+                }
+              }
+            }
+          },
+          "history": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Valuations",
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "line",
+                "<-records": "$.data.valuations",
+                "x": "date",
+                "series": {
+                  "value": {
+                    "field": "value",
+                    "_label": "Value"
+                  }
+                },
+                "legend": "none",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "table": {
+                "component": "table",
+                "<-items": "$.data.valuations",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": 120
+                  },
+                  "price": {
+                    "_title": "Price",
+                    "field": "price",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "value": {
+                    "_title": "Value",
+                    "field": "value",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "source": {
+                    "_title": "Source",
+                    "field": "source",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "position": "pWorld"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:05a84fec493760fb5eb4bfa160dc7401efe4152298dee6eea68a053b95a60a9c"
+  }
+}

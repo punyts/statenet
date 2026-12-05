@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "33212355-185a-5633-9f67-e766b76ac096",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A payslip with its pay run’s name, pay date and status and the employee’s job and department, read-only for views",
+  "purposes": [
+    "payslips with their pay run",
+    "pay by department",
+    "net pay per employee and month"
+  ],
+  "composes": {
+    "slip": {
+      "model": "business.payroll.payslip",
+      "dataset": "business.payroll.samplePayslips"
+    },
+    "run": {
+      "model": "business.payroll.payRun",
+      "dataset": "business.payroll.samplePayRuns",
+      "join": "slip.payRun"
+    },
+    "employee": {
+      "model": "business.humanResources.employee",
+      "dataset": "business.humanResources.sampleEmployees",
+      "join": "slip.employee"
+    }
+  },
+  "fields": {
+    "runName": {
+      "type": "string",
+      "label": "Pay run",
+      "from": "run.name"
+    },
+    "payDate": {
+      "type": "date",
+      "label": "Pay date",
+      "from": "run.payDate"
+    },
+    "runStatus": {
+      "type": "code",
+      "label": "Run status",
+      "reference": "business.payroll.payRunStatus",
+      "from": "run.status"
+    },
+    "employeeName": {
+      "type": "string",
+      "label": "Employee",
+      "from": "employee.name"
+    },
+    "jobTitle": {
+      "type": "string",
+      "label": "Job title",
+      "from": "employee.jobTitle"
+    },
+    "department": {
+      "type": "string",
+      "label": "Department",
+      "from": "employee.department"
+    },
+    "gross": {
+      "type": "number",
+      "label": "Gross",
+      "from": "slip.gross"
+    },
+    "deductions": {
+      "type": "number",
+      "label": "Deductions",
+      "from": "slip.deductions"
+    },
+    "net": {
+      "type": "number",
+      "label": "Net",
+      "from": "slip.net"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5b0ca6895e71af45dc54e576573777da4888dcb526666b1036a3c6061bf263df"
+  }
+}

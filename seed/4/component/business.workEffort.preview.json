@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "c10dc697-b04c-5605-8bcc-7086d3c00a5a",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Work",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "workEfforts": {
+        "dataset": "business.workEffort.sampleWorkEfforts"
+      },
+      "workDependencies": {
+        "dataset": "business.workEffort.sampleDependencies"
+      },
+      "timeEntries": {
+        "dataset": "business.workEffort.sampleTimeEntries"
+      },
+      "workload": {
+        "dataset": "business.workEffort.sampleWorkload"
+      }
+    },
+    "logic": {
+      "business.workEffort.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Work",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Tasks",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.workEfforts",
+            "columnField": "status",
+            "labelField": "name",
+            "movable": true,
+            "columns": {
+              "notStarted": {
+                "_title": "Not started"
+              },
+              "inProgress": {
+                "_title": "In progress"
+              },
+              "blocked": {
+                "_title": "Blocked"
+              },
+              "done": {
+                "_title": "Done"
+              }
+            },
+            "card": {
+              "component": "business.workEffort.taskCard",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.assigneeName",
+              "children": {
+                "hours": {
+                  "<-value": "$row.hours",
+                  "<-max": "$row.estimate"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "gantt": {
+      "title": "Work on a timeline from its planned start to its planned end",
+      "root": {
+        "component": "panel",
+        "_title": "Timeline",
+        "children": {
+          "timeline": {
+            "component": "calendar",
+            "view": "timeline",
+            "scale": "day",
+            "date": "2026-11-01",
+            "startField": "plannedStart",
+            "endField": "plannedEnd",
+            "titleField": "name",
+            "resourceField": "name",
+            "_resource": "Task",
+            "<-records": "$.data.workEfforts"
+          }
+        }
+      }
+    },
+    "timesheet": {
+      "title": "Hours logged by day and task, edited in place, with the total",
+      "root": {
+        "component": "panel",
+        "_title": "Timesheet",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Log time"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.timeEntries",
+            "columns": {
+              "partyName": {
+                "_title": "Who",
+                "field": "partyName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "hours": {
+                "_title": "Hours",
+                "field": "hours",
+                "sortable": true,
+                "align": "end",
+                "format": "number",
+                "edit": "number",
+                "total": "sum"
+              },
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "workName": {
+                "_title": "Work",
+                "field": "workName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "billable": {
+                "_title": "Billable",
+                "field": "billable",
+                "sortable": true,
+                "hideBelow": "sm",
+                "edit": "check",
+                "align": "center"
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "workload-chart": {
+      "title": "Planned against logged hours per person this week",
+      "root": {
+        "component": "panel",
+        "_title": "Workload",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "x": "person",
+            "_title": "Hours this week",
+            "<-records": "$.data.workload",
+            "series": {
+              "planned": {
+                "field": "planned",
+                "_label": "Planned"
+              },
+              "logged": {
+                "field": "logged",
+                "_label": "Logged"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cdb0d0ba9bb4928b7f5652900a8d51db0800416b5b3ac8fb6f464658f6d3aae7"
+  }
+}

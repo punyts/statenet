@@ -1,0 +1,482 @@
+{
+  "@part": {
+    "id": "06e50690-8a36-5bb7-8b9b-1f249072a88c",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Editor tooling",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "boardScreens": {
+        "dataset": "industry.software.editor.sampleBoardScreens"
+      },
+      "treeNodes": {
+        "dataset": "industry.software.editor.sampleTreeNodes"
+      },
+      "stateEntries": {
+        "dataset": "industry.software.editor.sampleStateEntries"
+      },
+      "localeTexts": {
+        "dataset": "industry.software.editor.sampleLocaleTexts"
+      },
+      "orders": {
+        "dataset": "business.order.sampleOrders"
+      }
+    },
+    "logic": {
+      "industry.software.editor.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Editor tooling",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Screens",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "zoomOut": {
+                "component": "button",
+                "variant": "ghost",
+                "icon": "zoom-out",
+                "_title": "Zoom out",
+                "on": {
+                  "press": {
+                    "command": "zoomOut",
+                    "target": "#screensBoard"
+                  }
+                }
+              },
+              "zoomIn": {
+                "component": "button",
+                "variant": "ghost",
+                "icon": "zoom-in",
+                "_title": "Zoom in",
+                "on": {
+                  "press": {
+                    "command": "zoomIn",
+                    "target": "#screensBoard"
+                  }
+                }
+              },
+              "fit": {
+                "component": "button",
+                "variant": "soft",
+                "_title": "Fit",
+                "on": {
+                  "press": {
+                    "command": "fit",
+                    "target": "#screensBoard"
+                  }
+                }
+              }
+            }
+          },
+          "board": {
+            "component": "viewport",
+            "@id": "screensBoard",
+            "_label": "Screens board",
+            "grid": true,
+            "content": {
+              "component": "recordGrid",
+              "<-records": "$.data.boardScreens",
+              "theme": {
+                "recordgrid": {
+                  "itemmin": "calc({size.control.md} * 9)"
+                }
+              },
+              "row": {
+                "component": "card",
+                "padding": "sm",
+                "<-_title": "$row.title",
+                "<-_subtitle": "$row.goesTo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "owner-tree": {
+      "title": "An owner’s parts as a tree diagram: the owner, its kinds, their parts",
+      "root": {
+        "component": "panel",
+        "_title": "Statenet",
+        "children": {
+          "chart": {
+            "component": "treeDiagram",
+            "_label": "Owner tree",
+            "<-nodes": "$.data.treeNodes",
+            "parentField": "parent",
+            "edgeStyle": "bus",
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.label",
+              "<-_subtitle": "$row.version"
+            }
+          }
+        }
+      }
+    },
+    "state-inspector": {
+      "title": "An app’s state as a tree beside the selected entry’s form",
+      "root": {
+        "component": "panel",
+        "_title": "Inspector",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "State",
+            "children": {
+              "tree": {
+                "component": "tree",
+                "<-records": "$.data.stateEntries",
+                "parentField": "parent",
+                "labelField": "path",
+                "selectable": "single",
+                "expanded": [
+                  "data",
+                  "orders",
+                  "o1"
+                ]
+              }
+            }
+          },
+          "entry": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Entry",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "path": {
+                    "component": "textField",
+                    "_label": "Path",
+                    "readonly": true,
+                    "<-value": "$.data.stateEntries.o1status.path"
+                  },
+                  "value": {
+                    "component": "textField",
+                    "_label": "Value",
+                    "<-value": "$.data.stateEntries.o1status.value"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Set",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "logic-form": {
+      "title": "A rule as a form: the path it watches, its condition and its commands",
+      "root": {
+        "component": "panel",
+        "_title": "Rule",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "form": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "When",
+            "children": {
+              "form": {
+                "component": "form",
+                "layout": {
+                  "type": "grid",
+                  "cols": 2,
+                  "collapseBelow": "sm",
+                  "gap": "md"
+                },
+                "children": {
+                  "path": {
+                    "component": "textField",
+                    "placement": {
+                      "span": 2
+                    },
+                    "_label": "Watch path",
+                    "value": "$.data.orders.{id}.status"
+                  },
+                  "is": {
+                    "component": "textField",
+                    "_label": "Is",
+                    "value": "paid"
+                  },
+                  "if": {
+                    "component": "textField",
+                    "_label": "And if",
+                    "value": "!$.data.orders.{id}.paidOn"
+                  },
+                  "command": {
+                    "component": "selectField",
+                    "_label": "Then",
+                    "value": "set",
+                    "options": {
+                      "set": {
+                        "_label": "Set a value"
+                      },
+                      "reject": {
+                        "_label": "Refuse the change"
+                      },
+                      "navigate": {
+                        "_label": "Go to a screen"
+                      }
+                    }
+                  },
+                  "target": {
+                    "component": "textField",
+                    "_label": "Target",
+                    "value": "$.data.orders.{id}.paidOn"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Save rule",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "trace": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Last runs",
+            "children": {
+              "timeline": {
+                "component": "timeline",
+                "_label": "Runs",
+                "entries": {
+                  "r1": {
+                    "title": "orders.o1.status → paid",
+                    "time": "Dec 3, 10:02",
+                    "text": "Set paidOn to 2026-12-03."
+                  },
+                  "r2": {
+                    "title": "orders.o2.status → paid",
+                    "time": "Dec 3, 10:40",
+                    "tone": "warning",
+                    "text": "Skipped: paidOn was set."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "locale-view": {
+      "title": "An app’s texts in English beside each language, edited in place",
+      "root": {
+        "component": "panel",
+        "_title": "Texts",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "localeTextsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.localeTexts",
+            "columns": {
+              "en": {
+                "_title": "English",
+                "field": "en",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "de": {
+                "_title": "German",
+                "field": "de",
+                "sortable": true,
+                "edit": "text"
+              },
+              "es": {
+                "_title": "Spanish",
+                "field": "es",
+                "sortable": true,
+                "hideBelow": "sm",
+                "edit": "text"
+              },
+              "fr": {
+                "_title": "French",
+                "field": "fr",
+                "sortable": true,
+                "hideBelow": "sm",
+                "edit": "text"
+              },
+              "key": {
+                "_title": "Key",
+                "field": "key",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#localeTextsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "part-kinds": {
+      "title": "An owner’s parts grouped by kind with their versions",
+      "root": {
+        "component": "panel",
+        "_title": "Parts",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "partKindsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.treeNodes",
+            "columns": {
+              "label": {
+                "_title": "Part",
+                "field": "label",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "options": {
+                  "component": {
+                    "_label": "Component"
+                  },
+                  "model": {
+                    "_label": "Model"
+                  },
+                  "logic": {
+                    "_label": "Logic"
+                  },
+                  "reference": {
+                    "_label": "Reference"
+                  },
+                  "lens": {
+                    "_label": "Lens"
+                  },
+                  "theme": {
+                    "_label": "Theme"
+                  },
+                  "locale": {
+                    "_label": "Locale"
+                  },
+                  "icon": {
+                    "_label": "Icon"
+                  }
+                }
+              },
+              "version": {
+                "_title": "Version",
+                "field": "version",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "owner": {
+                "_title": "Owner",
+                "field": "owner",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#partKindsSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "kind"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c96da290291f0731e72258cb15ff824edf10745723bf94ff9a036ae0dd7fd416"
+  }
+}

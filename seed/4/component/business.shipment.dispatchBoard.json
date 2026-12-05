@@ -35,10 +35,17 @@
           }
         },
         "card": {
-          "component": "card",
-          "padding": "sm",
+          "component": "business.shipment.trackingCard",
           "<-_title": "$row.number",
-          "<-_subtitle": "$row.carrier"
+          "<-_subtitle": "$row.carrier",
+          "children": {
+            "status": {
+              "<-_text": "$row.status"
+            },
+            "eta": {
+              "<-_text": "$row.eta"
+            }
+          }
         }
       }
     }
@@ -63,7 +70,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:159e7a19450c4a57140c932a6d2340536a1f24c183908ac963b21bfc828f0e3f"
+    "version": "2.0.0",
+    "hash": "sha256:7c0e19b68208d36b2870033501b0d4d69607db2e3db5e071f19c7d3db0b0e13b"
   }
 }

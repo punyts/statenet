@@ -91,6 +91,42 @@
             }
           }
         }
+      },
+      "items": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Items",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.orderItems",
+            "where": {
+              "order": "so1041"
+            },
+            "columns": {
+              "description": {
+                "_title": "Item",
+                "field": "description",
+                "minWidth": 140
+              },
+              "quantity": {
+                "_title": "Qty",
+                "field": "quantity",
+                "align": "end"
+              },
+              "lineTotal": {
+                "_title": "Total",
+                "field": "lineTotal",
+                "align": "end",
+                "format": "number",
+                "total": "sum"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 3
+        }
       }
     }
   },
@@ -103,10 +139,18 @@
         "children.totals.children.terms.<-record"
       ],
       "description": "The order"
+    },
+    "items": {
+      "type": "path",
+      "default": "$.data.orderItems",
+      "paths": [
+        "children.items.children.table.<-items"
+      ],
+      "description": "The order lines"
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:053400ecf074c11c76c49132e199eeff2e1f48e3ba0229a32bfa496e236bf428"
+    "version": "1.1.0",
+    "hash": "sha256:94237024ec6fdabdb6a5b0fb08892e2f3f6c4a152269815bd1ab202c46b18901"
   }
 }

@@ -1,0 +1,390 @@
+{
+  "@part": {
+    "id": "113ff7b6-d274-50da-9b9f-1a28f72e5813",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Sequences",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "sequences": {
+        "dataset": "science.biology.sequence.sampleSequences"
+      },
+      "annotations": {
+        "dataset": "science.biology.sequence.sampleAnnotations"
+      }
+    },
+    "logic": {
+      "science.biology.sequence.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Sequences",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Sequences",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "sequencesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New sequence"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.sequences",
+            "columns": {
+              "name": {
+                "_title": "Sequence",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "released": {
+                    "_label": "Released"
+                  }
+                }
+              },
+              "alphabet": {
+                "_title": "Alphabet",
+                "field": "alphabet",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "dna": {
+                    "_label": "DNA"
+                  },
+                  "rna": {
+                    "_label": "RNA"
+                  },
+                  "protein": {
+                    "_label": "Protein"
+                  }
+                }
+              },
+              "length": {
+                "_title": "Length",
+                "field": "length",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "number"
+              },
+              "accession": {
+                "_title": "Accession",
+                "field": "accession",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "organismName": {
+                "_title": "Organism",
+                "field": "organismName",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#sequencesSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "alphabet"
+          }
+        }
+      }
+    },
+    "sequence-detail": {
+      "title": "One sequence: its record beside its annotations and residues",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.sequences.pGfpSeq.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Record",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.sequences.pGfpSeq",
+                "items": {
+                  "definition": {
+                    "_term": "Definition",
+                    "field": "definition"
+                  },
+                  "alphabet": {
+                    "_term": "Alphabet",
+                    "field": "alphabet",
+                    "options": {
+                      "dna": {
+                        "_label": "DNA"
+                      },
+                      "rna": {
+                        "_label": "RNA"
+                      },
+                      "protein": {
+                        "_label": "Protein"
+                      }
+                    }
+                  },
+                  "length": {
+                    "_term": "Length",
+                    "field": "length",
+                    "format": "number"
+                  },
+                  "organismName": {
+                    "_term": "Organism",
+                    "field": "organismName"
+                  },
+                  "gcContent": {
+                    "_term": "GC %",
+                    "field": "gcContent"
+                  },
+                  "accession": {
+                    "_term": "Accession",
+                    "field": "accession"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "submitted": {
+                        "_label": "Submitted"
+                      },
+                      "released": {
+                        "_label": "Released"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "annotations",
+            "children": {
+              "annotations": {
+                "component": "table",
+                "<-items": "$.data.annotations",
+                "columns": {
+                  "name": {
+                    "_title": "Name",
+                    "field": "name",
+                    "minWidth": 120
+                  },
+                  "type": {
+                    "_title": "Type",
+                    "field": "type",
+                    "options": {
+                      "gene": {
+                        "_label": "Gene"
+                      },
+                      "cds": {
+                        "_label": "CDS"
+                      },
+                      "promoter": {
+                        "_label": "Promoter"
+                      },
+                      "domain": {
+                        "_label": "Domain"
+                      }
+                    }
+                  },
+                  "start": {
+                    "_title": "Start",
+                    "field": "start",
+                    "align": "end"
+                  },
+                  "end": {
+                    "_title": "End",
+                    "field": "end",
+                    "align": "end"
+                  },
+                  "product": {
+                    "_title": "Product",
+                    "field": "product",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "sequence": "pGfpSeq"
+                },
+                "placement": {
+                  "_tab": "Annotations"
+                }
+              },
+              "residues": {
+                "component": "codeBlock",
+                "placement": {
+                  "_tab": "Residues"
+                },
+                "language": "Protein",
+                "<-code": "$.data.sequences.gfpProt.residues"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sequence-cards": {
+      "title": "Sequences as cards with their alphabet, length and GC content",
+      "root": {
+        "component": "panel",
+        "_title": "Sequences",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "all": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Sequences",
+                    "value": 4
+                  }
+                }
+              },
+              "released": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Released",
+                    "value": 1
+                  }
+                }
+              },
+              "submitted": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Submitted",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.sequences",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.organismName",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "alphabet": {
+                      "_term": "Alphabet",
+                      "field": "alphabet",
+                      "options": {
+                        "dna": {
+                          "_label": "DNA"
+                        },
+                        "rna": {
+                          "_label": "RNA"
+                        },
+                        "protein": {
+                          "_label": "Protein"
+                        }
+                      }
+                    },
+                    "length": {
+                      "_term": "Length",
+                      "field": "length",
+                      "format": "number"
+                    },
+                    "gcContent": {
+                      "_term": "GC %",
+                      "field": "gcContent"
+                    },
+                    "status": {
+                      "_term": "Status",
+                      "field": "status",
+                      "options": {
+                        "draft": {
+                          "_label": "Draft"
+                        },
+                        "submitted": {
+                          "_label": "Submitted"
+                        },
+                        "released": {
+                          "_label": "Released"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2bdf1a55d16c7aff9c8e915a0a6eebfc6e76db9d73d0ada47edb675ad51a6198"
+  }
+}

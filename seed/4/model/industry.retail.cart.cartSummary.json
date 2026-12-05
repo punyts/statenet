@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "89d01c93-1d50-5df3-9b61-48579c884cbb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A cart joined with its store: its number, shopper, item count and subtotal",
+  "purposes": [
+    "cart summary",
+    "carts with their store",
+    "what is in each cart"
+  ],
+  "composes": {
+    "cart": {
+      "model": "industry.retail.cart.cart",
+      "dataset": "industry.retail.cart.sampleCarts"
+    },
+    "store": {
+      "model": "industry.retail.storefront.store",
+      "dataset": "industry.retail.storefront.sampleStores",
+      "join": "cart.store"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Cart",
+      "from": "cart.number"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer",
+      "from": "cart.customerName"
+    },
+    "storeName": {
+      "type": "string",
+      "label": "Store",
+      "from": "store.name"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "cart.status"
+    },
+    "itemCount": {
+      "type": "integer",
+      "label": "Items",
+      "from": "cart.itemCount"
+    },
+    "subtotal": {
+      "type": "number",
+      "label": "Subtotal",
+      "from": "cart.subtotal"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e54ebcf6957daf752f01b663abdb5732ea658ee8bf9fab3d2227fb21aef8751"
+  }
+}

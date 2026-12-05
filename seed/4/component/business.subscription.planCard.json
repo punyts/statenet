@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "86c8438d-72c9-57f2-83e8-ca8f69f1061c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "Team",
+    "_subtitle": "API calls",
+    "children": {
+      "price": {
+        "component": "stat",
+        "_label": "Per month",
+        "format": "currency",
+        "currency": "USD",
+        "value": 49
+      },
+      "allowance": {
+        "component": "stat",
+        "size": "sm",
+        "_label": "Included",
+        "format": "number",
+        "value": 50000
+      },
+      "choose": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "pick": {
+            "component": "button",
+            "size": "sm",
+            "variant": "soft",
+            "_title": "Choose"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The plan"
+    },
+    {
+      "path": "_subtitle",
+      "description": "What its allowance counts"
+    },
+    {
+      "path": "children.price.value",
+      "description": "The price per month"
+    },
+    {
+      "path": "children.allowance.value",
+      "description": "How much is included"
+    },
+    {
+      "path": "children.choose.children.pick._title",
+      "description": "The button text"
+    }
+  ],
+  "summary": "A plan on a card: its name, meter, price per month and a button to choose it",
+  "category": "content",
+  "purposes": [
+    "pricing plan card",
+    "plan price and allowance",
+    "choose a plan card"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d642dca1349b960870e6ba5595850b3229b4294450576051159fdfdd82662c8a"
+  }
+}

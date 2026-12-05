@@ -1,0 +1,320 @@
+{
+  "@part": {
+    "id": "fd007faa-6810-53ec-8716-b31f601c73ab",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Targets",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "targetLists": {
+        "dataset": "science.astronomy.target.sampleTargetLists"
+      },
+      "targets": {
+        "dataset": "science.astronomy.target.sampleTargets"
+      }
+    },
+    "logic": {
+      "science.astronomy.target.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Targets",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Targets",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "targetsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add target"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.targets",
+            "columns": {
+              "name": {
+                "_title": "Target",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "sortable": true,
+                "options": {
+                  "star": {
+                    "_label": "Star"
+                  },
+                  "variableStar": {
+                    "_label": "Variable star"
+                  },
+                  "exoplanetHost": {
+                    "_label": "Exoplanet host"
+                  },
+                  "galaxy": {
+                    "_label": "Galaxy"
+                  },
+                  "nebula": {
+                    "_label": "Nebula"
+                  },
+                  "cluster": {
+                    "_label": "Star cluster"
+                  },
+                  "quasar": {
+                    "_label": "Quasar"
+                  },
+                  "minorBody": {
+                    "_label": "Minor body"
+                  }
+                }
+              },
+              "raText": {
+                "_title": "RA",
+                "field": "raText",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "decText": {
+                "_title": "Dec",
+                "field": "decText",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "magnitude": {
+                "_title": "Mag",
+                "field": "magnitude",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "priority": {
+                "_title": "Priority",
+                "field": "priority",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#targetsSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "list"
+          }
+        }
+      }
+    },
+    "sky-chart": {
+      "title": "Targets placed by right ascension and declination, with the counts",
+      "root": {
+        "component": "panel",
+        "_title": "Sky",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "targets": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Targets",
+                    "value": 6
+                  }
+                }
+              },
+              "lists": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Lists",
+                    "value": 2
+                  }
+                }
+              },
+              "bright": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Brighter than mag 6",
+                    "value": 4
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "scatter",
+            "<-records": "$.data.targets",
+            "x": "ra",
+            "series": {
+              "dec": {
+                "field": "dec",
+                "_label": "Dec (deg)"
+              }
+            },
+            "_title": "Declination against right ascension (deg)",
+            "legend": "none"
+          }
+        }
+      }
+    },
+    "target-detail": {
+      "title": "One target: its coordinates and type beside its list",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.targets.hd209458.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Target",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.targets.hd209458",
+                "items": {
+                  "catalogId": {
+                    "_term": "Catalog ID",
+                    "field": "catalogId"
+                  },
+                  "type": {
+                    "_term": "Type",
+                    "field": "type",
+                    "options": {
+                      "star": {
+                        "_label": "Star"
+                      },
+                      "variableStar": {
+                        "_label": "Variable star"
+                      },
+                      "exoplanetHost": {
+                        "_label": "Exoplanet host"
+                      },
+                      "galaxy": {
+                        "_label": "Galaxy"
+                      },
+                      "nebula": {
+                        "_label": "Nebula"
+                      },
+                      "cluster": {
+                        "_label": "Star cluster"
+                      },
+                      "quasar": {
+                        "_label": "Quasar"
+                      },
+                      "minorBody": {
+                        "_label": "Minor body"
+                      }
+                    }
+                  },
+                  "raText": {
+                    "_term": "RA",
+                    "field": "raText"
+                  },
+                  "decText": {
+                    "_term": "Dec",
+                    "field": "decText"
+                  },
+                  "equinox": {
+                    "_term": "Equinox",
+                    "field": "equinox"
+                  },
+                  "magnitude": {
+                    "_term": "Magnitude",
+                    "field": "magnitude"
+                  },
+                  "priority": {
+                    "_term": "Priority",
+                    "field": "priority"
+                  }
+                }
+              }
+            }
+          },
+          "list": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Transit hosts 2026B",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.targets",
+                "columns": {
+                  "name": {
+                    "_title": "Target",
+                    "field": "name",
+                    "minWidth": 120
+                  },
+                  "raText": {
+                    "_title": "RA",
+                    "field": "raText"
+                  },
+                  "decText": {
+                    "_title": "Dec",
+                    "field": "decText"
+                  },
+                  "magnitude": {
+                    "_title": "Mag",
+                    "field": "magnitude",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "list": "hostsB"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c9e557ae1edccb78cbce95c0dc136719353f3460928e8212ea45c520f85e9e0f"
+  }
+}

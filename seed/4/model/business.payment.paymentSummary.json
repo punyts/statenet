@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "1074c01f-bfca-5925-8c7c-6478769153d4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A payment with the number, customer and total of the order it pays, read-only for views",
+  "purposes": [
+    "payments with their order",
+    "what a payment was for",
+    "paid against ordered"
+  ],
+  "composes": {
+    "payment": {
+      "model": "business.payment.payment",
+      "dataset": "business.payment.samplePayments"
+    },
+    "order": {
+      "model": "business.order.order",
+      "dataset": "business.order.sampleOrders",
+      "join": "payment.order"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Number",
+      "from": "payment.number"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount",
+      "from": "payment.amount"
+    },
+    "method": {
+      "type": "code",
+      "label": "Method",
+      "reference": "business.payment.paymentMethodType",
+      "from": "payment.method"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.payment.paymentStatus",
+      "from": "payment.status"
+    },
+    "at": {
+      "type": "dateTime",
+      "label": "At",
+      "from": "payment.at"
+    },
+    "orderNumber": {
+      "type": "string",
+      "label": "Order",
+      "from": "order.number"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer",
+      "from": "order.partyName"
+    },
+    "orderTotal": {
+      "type": "number",
+      "label": "Order total",
+      "from": "order.total"
+    },
+    "outstanding": {
+      "type": "number",
+      "label": "Left to pay",
+      "expression": "coalesce($.order.total, 0) - coalesce($.payment.amount, 0)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:397f56a4c5c607c6c87c83d5ff3c574124e544494f3a4db9cf6903b209a6bda4"
+  }
+}

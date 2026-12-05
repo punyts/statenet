@@ -1,0 +1,181 @@
+{
+  "@part": {
+    "id": "1ebad337-57a9-5456-9bba-108aac4136c2",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Habits",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "habits": {
+        "dataset": "personal.habits.sampleHabits"
+      },
+      "checkIns": {
+        "dataset": "personal.habits.sampleCheckIns"
+      },
+      "habitGoals": {
+        "dataset": "personal.habits.sampleGoals"
+      }
+    },
+    "logic": {
+      "personal.habits.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Habits",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Habits",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.habits",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "schedule": {
+                      "_term": "How often",
+                      "field": "schedule",
+                      "options": {
+                        "daily": {
+                          "_label": "Daily"
+                        },
+                        "weekly": {
+                          "_label": "Weekly"
+                        },
+                        "monthly": {
+                          "_label": "Monthly"
+                        },
+                        "yearly": {
+                          "_label": "Yearly"
+                        }
+                      }
+                    },
+                    "streak": {
+                      "_term": "Streak",
+                      "field": "streak"
+                    },
+                    "best": {
+                      "_term": "Best",
+                      "field": "best"
+                    },
+                    "lastDone": {
+                      "_term": "Last done",
+                      "field": "lastDone"
+                    }
+                  }
+                },
+                "done": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "tick": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "soft",
+                      "tone": "success",
+                      "icon": "check",
+                      "_title": "Done today"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "streak-calendar": {
+      "title": "The days habits were done, on a month calendar",
+      "root": {
+        "component": "panel",
+        "_title": "November",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-11-01",
+            "startField": "date",
+            "titleField": "title",
+            "<-records": "$.data.checkIns"
+          }
+        }
+      }
+    },
+    "goal-progress": {
+      "title": "Goals with a progress bar toward each target",
+      "root": {
+        "component": "panel",
+        "_title": "Goals",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.habitGoals",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.by",
+              "children": {
+                "progress": {
+                  "component": "progress",
+                  "_label": "Progress",
+                  "<-value": "$row.progress",
+                  "max": 100,
+                  "showValue": true
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "current": {
+                      "_term": "Now",
+                      "field": "current"
+                    },
+                    "target": {
+                      "_term": "Target",
+                      "field": "target"
+                    },
+                    "unit": {
+                      "_term": "Unit",
+                      "field": "unit"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:134414bdceb0619cc2ca2bc9a54eea5844646e8bfc094e5a0b483166bf6586c5"
+  }
+}

@@ -10,10 +10,117 @@
     },
     "donations": {
       "model": "business.fundraising.donation"
+    },
+    "donors": {
+      "model": "business.fundraising.donor"
     }
   },
   "params": {},
   "rules": {
+    "totalGivenOfDonorsOnAmount": {
+      "when": {
+        "path": "$.data.donations.{id}.amount",
+        "if": "!!$.data.donations.{id}.donor && !!at($.data.donors, $.data.donations.{id}.donor)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.donors.{{ $.data.donations.{id}.donor }}.totalGiven",
+          "value": "{{ sumWhere($.data.donations, 'amount', { donor: $.data.donations.{id}.donor }) }}"
+        }
+      ]
+    },
+    "totalGivenOfDonorsOnJoin": {
+      "when": {
+        "path": "$.data.donations.{id}.donor",
+        "if": "!!$trigger && !!at($.data.donors, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.donors.{{ $trigger }}.totalGiven",
+          "value": "{{ sumWhere($.data.donations, 'amount', { donor: $trigger }) }}"
+        }
+      ]
+    },
+    "totalGivenOfDonorsOnLeave": {
+      "when": {
+        "path": "$.data.donations.{id}.donor",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.donors, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.donors.{{ $previous }}.totalGiven",
+          "value": "{{ sumWhere($.data.donations, 'amount', { donor: $previous }) }}"
+        }
+      ]
+    },
+    "totalGivenOfDonorsOnRemove": {
+      "when": {
+        "path": "$.data.donations.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.donor && !!at($.data.donors, $previous.donor)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.donors.{{ $previous.donor }}.totalGiven",
+          "value": "{{ sumWhere($.data.donations, 'amount', { donor: $previous.donor }) }}"
+        }
+      ]
+    },
+    "raisedOfCampaignsOnAmount": {
+      "when": {
+        "path": "$.data.donations.{id}.amount",
+        "if": "!!$.data.donations.{id}.campaign && !!at($.data.campaigns, $.data.donations.{id}.campaign)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.campaigns.{{ $.data.donations.{id}.campaign }}.raised",
+          "value": "{{ sumWhere($.data.donations, 'amount', { campaign: $.data.donations.{id}.campaign }) }}"
+        }
+      ]
+    },
+    "raisedOfCampaignsOnJoin": {
+      "when": {
+        "path": "$.data.donations.{id}.campaign",
+        "if": "!!$trigger && !!at($.data.campaigns, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.campaigns.{{ $trigger }}.raised",
+          "value": "{{ sumWhere($.data.donations, 'amount', { campaign: $trigger }) }}"
+        }
+      ]
+    },
+    "raisedOfCampaignsOnLeave": {
+      "when": {
+        "path": "$.data.donations.{id}.campaign",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.campaigns, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.campaigns.{{ $previous }}.raised",
+          "value": "{{ sumWhere($.data.donations, 'amount', { campaign: $previous }) }}"
+        }
+      ]
+    },
+    "raisedOfCampaignsOnRemove": {
+      "when": {
+        "path": "$.data.donations.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.campaign && !!at($.data.campaigns, $previous.campaign)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.campaigns.{{ $previous.campaign }}.raised",
+          "value": "{{ sumWhere($.data.donations, 'amount', { campaign: $previous.campaign }) }}"
+        }
+      ]
+    },
     "campaignsThruAfterFrom": {
       "when": {
         "path": "$.data.campaigns.{id}.thruDate",
@@ -76,7 +183,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:ab79489ac1bb31e5224a0f1c1a1bcaecfd5fa5a23ba389588f481625cfd9eb2c"
+    "version": "1.2.0",
+    "hash": "sha256:99ce7dbdb51e8cf8c5d84659b0dbcd79db66f8b5b42ec2ecfd4dad4bc09a4634"
   }
 }

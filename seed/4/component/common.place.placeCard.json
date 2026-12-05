@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "f2e1d97f-95b0-5ad7-ad12-1893d51c93a7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Room A",
+    "_subtitle": "Second floor",
+    "children": {
+      "facts": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "children": {
+          "kind": {
+            "component": "badge",
+            "variant": "soft",
+            "_text": "Room"
+          },
+          "capacity": {
+            "component": "badge",
+            "variant": "outline",
+            "_text": "8 people"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The place’s name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The place it is inside, or its address"
+    },
+    {
+      "path": "children.facts.children.kind._text",
+      "description": "Its kind"
+    },
+    {
+      "path": "children.facts.children.capacity._text",
+      "description": "How many people it holds"
+    }
+  ],
+  "summary": "A place on a card: its name, the place it is inside, its kind and how many it holds",
+  "category": "content",
+  "purposes": [
+    "show a room on a card",
+    "place details at a glance",
+    "meeting room with capacity"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cbdfb88209ebcd825f0f801924d5efdf0c1fa35417e60cdc530b5b1dd3d8b202"
+  }
+}

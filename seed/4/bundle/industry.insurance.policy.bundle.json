@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "bacf6017-f46b-5759-98cc-8b3b5b329d7d",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Policies",
+  "summary": "Policies: policy, coverage, premiumInstallment",
+  "sources": [
+    "ACORD Reference Architecture, policy and coverage (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "industry.insurance.policy.lineOfBusiness",
+      "industry.insurance.policy.coverageKind",
+      "industry.insurance.policy.installmentStatus"
+    ],
+    "models": [
+      "industry.insurance.policy.policy",
+      "industry.insurance.policy.coverage",
+      "industry.insurance.policy.premiumInstallment"
+    ],
+    "lenses": [
+      "industry.insurance.policy.installmentToInvoice"
+    ],
+    "data": [
+      "industry.insurance.policy.samplePolicies",
+      "industry.insurance.policy.sampleCoverages",
+      "industry.insurance.policy.samplePremiumInstallments"
+    ],
+    "logic": [
+      "industry.insurance.policy.logic"
+    ],
+    "components": [
+      "industry.insurance.policy.policyCard"
+    ],
+    "patterns": [
+      "industry.insurance.policy.policyList",
+      "industry.insurance.policy.policyDetail",
+      "industry.insurance.policy.premiumSchedule"
+    ],
+    "apps": [
+      "industry.insurance.policy.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:82b945db6075656bc81046a0259b979ce29d5525e90e98cc72e23d80793e5a4c"
+  }
+}

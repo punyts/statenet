@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "8c19be65-48dd-522b-8df2-9600768baeed",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A legal invoice joined with its matter: number, matter, lawyer and amounts",
+  "purposes": [
+    "invoices with their matter",
+    "billing summary by matter",
+    "what each matter billed"
+  ],
+  "composes": {
+    "invoice": {
+      "model": "industry.legal.timeBilling.legalInvoice",
+      "dataset": "industry.legal.timeBilling.sampleLegalInvoices"
+    },
+    "matter": {
+      "model": "industry.legal.matter.matter",
+      "dataset": "industry.legal.matter.sampleMatters",
+      "join": "invoice.matter"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Invoice",
+      "from": "invoice.number"
+    },
+    "matterNumber": {
+      "type": "string",
+      "label": "Matter",
+      "from": "matter.number"
+    },
+    "matterTitle": {
+      "type": "string",
+      "label": "Matter name",
+      "from": "matter.title"
+    },
+    "clientName": {
+      "type": "string",
+      "label": "Client",
+      "from": "matter.clientName"
+    },
+    "responsible": {
+      "type": "string",
+      "label": "Responsible",
+      "from": "matter.responsible"
+    },
+    "fees": {
+      "type": "number",
+      "label": "Fees",
+      "from": "invoice.fees"
+    },
+    "total": {
+      "type": "number",
+      "label": "Total",
+      "from": "invoice.total"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "invoice.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6d54f072de5455450f1eb6910935ca630c5be765567a814c3e45af91ffa80c54"
+  }
+}

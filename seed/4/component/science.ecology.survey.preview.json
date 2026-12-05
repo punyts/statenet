@@ -1,0 +1,339 @@
+{
+  "@part": {
+    "id": "90f51745-6fe9-53ce-b69a-22b7ac849052",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Surveys",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "surveyCampaigns": {
+        "dataset": "science.ecology.survey.sampleCampaigns"
+      },
+      "surveyVisits": {
+        "dataset": "science.ecology.survey.sampleVisits"
+      }
+    },
+    "logic": {
+      "science.ecology.survey.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Surveys",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Campaigns",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "surveyCampaignsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New campaign"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.surveyCampaigns",
+            "columns": {
+              "name": {
+                "_title": "Campaign",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "siteName": {
+                "_title": "Site",
+                "field": "siteName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "method": {
+                "_title": "Method",
+                "field": "method",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "pointCount": {
+                    "_label": "Point count"
+                  },
+                  "transectWalk": {
+                    "_label": "Transect walk"
+                  },
+                  "quadrat": {
+                    "_label": "Quadrat"
+                  },
+                  "electrofishing": {
+                    "_label": "Electrofishing"
+                  },
+                  "cameraTrap": {
+                    "_label": "Camera trap"
+                  }
+                }
+              },
+              "lead": {
+                "_title": "Lead",
+                "field": "lead",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "startOn": {
+                "_title": "Starts",
+                "field": "startOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "endOn": {
+                "_title": "Ends",
+                "field": "endOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#surveyCampaignsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "visit-board": {
+      "title": "Survey visits in a column per status, from planned to verified",
+      "root": {
+        "component": "panel",
+        "_title": "Visits",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.surveyVisits",
+            "columnField": "status",
+            "columns": {
+              "planned": {
+                "_title": "Planned"
+              },
+              "inField": {
+                "_title": "In the field"
+              },
+              "recorded": {
+                "_title": "Recorded"
+              },
+              "verified": {
+                "_title": "Verified"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.date",
+              "<-_subtitle": "$row.campaignName"
+            },
+            "labelField": "campaignName"
+          }
+        }
+      }
+    },
+    "survey-calendar": {
+      "title": "Survey visits on a month calendar by campaign",
+      "root": {
+        "component": "panel",
+        "_title": "Survey calendar",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-11-01",
+            "startField": "date",
+            "titleField": "campaignName",
+            "<-records": "$.data.surveyVisits"
+          }
+        }
+      }
+    },
+    "campaign-detail": {
+      "title": "One campaign: its method and dates beside its visits",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.surveyCampaigns.luneFish.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Campaign",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.surveyCampaigns.luneFish",
+                "items": {
+                  "siteName": {
+                    "_term": "Site",
+                    "field": "siteName"
+                  },
+                  "method": {
+                    "_term": "Method",
+                    "field": "method",
+                    "options": {
+                      "pointCount": {
+                        "_label": "Point count"
+                      },
+                      "transectWalk": {
+                        "_label": "Transect walk"
+                      },
+                      "quadrat": {
+                        "_label": "Quadrat"
+                      },
+                      "electrofishing": {
+                        "_label": "Electrofishing"
+                      },
+                      "cameraTrap": {
+                        "_label": "Camera trap"
+                      }
+                    }
+                  },
+                  "lead": {
+                    "_term": "Lead",
+                    "field": "lead"
+                  },
+                  "startOn": {
+                    "_term": "Starts",
+                    "field": "startOn"
+                  },
+                  "endOn": {
+                    "_term": "Ends",
+                    "field": "endOn"
+                  },
+                  "plannedVisits": {
+                    "_term": "Planned visits",
+                    "field": "plannedVisits"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "visits",
+            "children": {
+              "visits": {
+                "component": "table",
+                "<-items": "$.data.surveyVisits",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": 120
+                  },
+                  "observers": {
+                    "_title": "Observers",
+                    "field": "observers"
+                  },
+                  "weather": {
+                    "_title": "Weather",
+                    "field": "weather",
+                    "hideBelow": "sm"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "inField": {
+                        "_label": "In the field"
+                      },
+                      "recorded": {
+                        "_label": "Recorded"
+                      },
+                      "verified": {
+                        "_label": "Verified"
+                      },
+                      "cancelled": {
+                        "_label": "Cancelled"
+                      }
+                    }
+                  }
+                },
+                "where": {
+                  "campaign": "luneFish"
+                },
+                "placement": {
+                  "_tab": "Visits"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4dbb62a00d58aec26ade54b9f00dc234d0bd3c47e8a7e260e17f4bd3487ef859"
+  }
+}

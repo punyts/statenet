@@ -1,0 +1,331 @@
+{
+  "@part": {
+    "id": "4a992f83-1ed8-50b0-b493-fc139556af81",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Payroll",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "payRuns": {
+        "dataset": "business.payroll.samplePayRuns"
+      },
+      "payslips": {
+        "dataset": "business.payroll.samplePayslips"
+      }
+    },
+    "logic": {
+      "business.payroll.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Payroll",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "November 2026 payroll",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "steps": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Steps",
+            "children": {
+              "steps": {
+                "component": "stepper",
+                "orientation": "vertical",
+                "<-active": "$.data.payRuns.nov2026.status",
+                "steps": {
+                  "draft": {
+                    "_label": "Prepare"
+                  },
+                  "calculated": {
+                    "_label": "Check"
+                  },
+                  "approved": {
+                    "_label": "Approve"
+                  },
+                  "paid": {
+                    "_label": "Pay"
+                  }
+                }
+              }
+            }
+          },
+          "run": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Check the payslips",
+            "children": {
+              "totals": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "grid",
+                  "cols": 3,
+                  "collapseBelow": "md",
+                  "gap": "lg"
+                },
+                "children": {
+                  "gross": {
+                    "component": "stat",
+                    "_label": "Gross",
+                    "format": "currency",
+                    "currency": "USD",
+                    "<-value": "$.data.payRuns.nov2026.gross"
+                  },
+                  "net": {
+                    "component": "stat",
+                    "_label": "Net",
+                    "format": "currency",
+                    "currency": "USD",
+                    "<-value": "$.data.payRuns.nov2026.net"
+                  },
+                  "people": {
+                    "component": "stat",
+                    "_label": "Payslips",
+                    "<-value": "$.data.payRuns.nov2026.payslips"
+                  }
+                }
+              },
+              "slips": {
+                "component": "table",
+                "<-items": "$.data.payslips",
+                "where": {
+                  "payRun": "nov2026"
+                },
+                "columns": {
+                  "employeeName": {
+                    "_title": "Employee",
+                    "field": "employeeName",
+                    "minWidth": 120
+                  },
+                  "gross": {
+                    "_title": "Gross",
+                    "field": "gross",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "hideBelow": "sm",
+                    "total": "sum"
+                  },
+                  "deductions": {
+                    "_title": "Deductions",
+                    "field": "deductions",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "hideBelow": "sm",
+                    "total": "sum"
+                  },
+                  "net": {
+                    "_title": "Net",
+                    "field": "net",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "back": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "_title": "Back"
+                  },
+                  "approve": {
+                    "component": "button",
+                    "icon": "check",
+                    "_title": "Approve"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "payslip-view": {
+      "title": "One payslip: gross, each deduction and the net pay",
+      "root": {
+        "component": "panel",
+        "_title": "Payslip: Ana Ruiz",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "summary": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "November 2026",
+            "children": {
+              "net": {
+                "component": "stat",
+                "_label": "Net pay",
+                "format": "currency",
+                "currency": "USD",
+                "<-value": "$.data.payslips.psAna.net"
+              },
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.payslips.psAna",
+                "items": {
+                  "gross": {
+                    "_term": "Gross",
+                    "field": "gross",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "deductions": {
+                    "_term": "Deductions",
+                    "field": "deductions",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          },
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Lines",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.payslips.psAna.lines",
+                "columns": {
+                  "label": {
+                    "_title": "Line",
+                    "field": "label"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "total": "sum"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pay-runs-list": {
+      "title": "Every pay run with its pay date, status and totals",
+      "root": {
+        "component": "panel",
+        "_title": "Pay runs",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "payRunsListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New pay run"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.payRuns",
+            "columns": {
+              "name": {
+                "_title": "Pay run",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "net": {
+                "_title": "Net",
+                "field": "net",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "payDate": {
+                "_title": "Pay date",
+                "field": "payDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "calculated": {
+                    "_label": "Calculated"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "paid": {
+                    "_label": "Paid"
+                  }
+                }
+              },
+              "gross": {
+                "_title": "Gross",
+                "field": "gross",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            },
+            "<-filter": "#payRunsListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:21447c060896abdad60f342c2b3de9d1b2981d53794cbd09ef98fa436e0983fb"
+  }
+}

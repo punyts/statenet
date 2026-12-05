@@ -1,0 +1,393 @@
+{
+  "@part": {
+    "id": "0f5b612a-4b83-5a8a-a82a-f457de2b9666",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Properties",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "properties": {
+        "dataset": "industry.realEstate.property.sampleProperties"
+      },
+      "buildings": {
+        "dataset": "industry.realEstate.property.sampleBuildings"
+      },
+      "units": {
+        "dataset": "industry.realEstate.property.sampleUnits"
+      }
+    },
+    "logic": {
+      "industry.realEstate.property.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Properties",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Properties",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "propertiesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New property"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.properties",
+            "columns": {
+              "name": {
+                "_title": "Property",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "sortable": true,
+                "options": {
+                  "residential": {
+                    "_label": "Residential"
+                  },
+                  "commercial": {
+                    "_label": "Commercial"
+                  },
+                  "industrial": {
+                    "_label": "Industrial"
+                  },
+                  "mixedUse": {
+                    "_label": "Mixed use"
+                  },
+                  "land": {
+                    "_label": "Land"
+                  }
+                }
+              },
+              "city": {
+                "_title": "City",
+                "field": "city",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "ownerName": {
+                "_title": "Owner",
+                "field": "ownerName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "value": {
+                "_title": "Value",
+                "field": "value",
+                "sortable": true,
+                "hideBelow": "sm",
+                "format": "currency",
+                "align": "end"
+              }
+            },
+            "<-filter": "#propertiesSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "property-detail": {
+      "title": "One property: its address and value beside its buildings and units",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.properties.harbor.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "About",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.properties.harbor",
+                "items": {
+                  "type": {
+                    "_term": "Type",
+                    "field": "type",
+                    "options": {
+                      "residential": {
+                        "_label": "Residential"
+                      },
+                      "commercial": {
+                        "_label": "Commercial"
+                      },
+                      "industrial": {
+                        "_label": "Industrial"
+                      },
+                      "mixedUse": {
+                        "_label": "Mixed use"
+                      },
+                      "land": {
+                        "_label": "Land"
+                      }
+                    }
+                  },
+                  "address": {
+                    "_term": "Address",
+                    "field": "address"
+                  },
+                  "city": {
+                    "_term": "City",
+                    "field": "city"
+                  },
+                  "ownerName": {
+                    "_term": "Owner",
+                    "field": "ownerName"
+                  },
+                  "acquiredOn": {
+                    "_term": "Acquired",
+                    "field": "acquiredOn"
+                  },
+                  "value": {
+                    "_term": "Value",
+                    "field": "value",
+                    "format": "currency"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "buildings",
+            "children": {
+              "buildings": {
+                "component": "table",
+                "<-items": "$.data.buildings",
+                "columns": {
+                  "name": {
+                    "_title": "Building",
+                    "field": "name",
+                    "minWidth": 120
+                  },
+                  "floors": {
+                    "_title": "Floors",
+                    "field": "floors",
+                    "align": "end"
+                  },
+                  "unitCount": {
+                    "_title": "Units",
+                    "field": "unitCount",
+                    "align": "end"
+                  },
+                  "occupied": {
+                    "_title": "Occupied",
+                    "field": "occupied",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "property": "harbor"
+                },
+                "placement": {
+                  "_tab": "Buildings"
+                }
+              },
+              "units": {
+                "component": "table",
+                "<-items": "$.data.units",
+                "columns": {
+                  "number": {
+                    "_title": "Unit",
+                    "field": "number",
+                    "minWidth": 120
+                  },
+                  "bedrooms": {
+                    "_title": "Beds",
+                    "field": "bedrooms",
+                    "align": "end"
+                  },
+                  "area": {
+                    "_title": "Sq ft",
+                    "field": "area",
+                    "align": "end",
+                    "hideBelow": "sm"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "notReady": {
+                        "_label": "Not ready"
+                      },
+                      "vacant": {
+                        "_label": "Vacant"
+                      },
+                      "occupied": {
+                        "_label": "Occupied"
+                      },
+                      "offMarket": {
+                        "_label": "Off market"
+                      }
+                    }
+                  }
+                },
+                "where": {
+                  "building": "harborA"
+                },
+                "placement": {
+                  "_tab": "Units"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "unit-board": {
+      "title": "Units in a column per status, from not ready to occupied",
+      "root": {
+        "component": "panel",
+        "_title": "Units",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "vacant": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Vacant",
+                    "value": 2
+                  }
+                }
+              },
+              "occupied": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Occupied",
+                    "value": 2
+                  }
+                }
+              },
+              "notReady": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Not ready",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "board": {
+            "component": "board",
+            "<-records": "$.data.units",
+            "columnField": "status",
+            "columns": {
+              "notReady": {
+                "_title": "Not ready"
+              },
+              "vacant": {
+                "_title": "Vacant"
+              },
+              "occupied": {
+                "_title": "Occupied"
+              },
+              "offMarket": {
+                "_title": "Off market"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.building"
+            },
+            "labelField": "number"
+          }
+        }
+      }
+    },
+    "property-map": {
+      "title": "Properties as pins on a map beside a list of them",
+      "root": {
+        "component": "panel",
+        "_title": "Portfolio",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "_label": "Properties",
+            "lat": 46.5,
+            "lng": -122.5,
+            "zoom": 6,
+            "<-markers": "$.data.properties",
+            "placement": {
+              "span": 2
+            }
+          },
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.properties",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.name",
+              "truncate": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8d5282fc5db3cba466358714e2d5d5c4c3005dfbf21c96d720d5baadef549d0f"
+  }
+}

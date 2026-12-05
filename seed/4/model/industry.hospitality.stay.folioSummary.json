@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "291f7eeb-f92f-50f2-a8c9-50b45d2ac330",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A stay joined with its room: guest, room, type, dates and folio balance",
+  "purposes": [
+    "guest folio summary",
+    "stays with their room type",
+    "balance of a guest in house"
+  ],
+  "composes": {
+    "stay": {
+      "model": "industry.hospitality.stay.guestStay",
+      "dataset": "industry.hospitality.stay.sampleStays"
+    },
+    "room": {
+      "model": "industry.hospitality.room.room",
+      "dataset": "industry.hospitality.room.sampleRooms",
+      "join": "stay.room"
+    },
+    "roomType": {
+      "model": "industry.hospitality.room.roomType",
+      "dataset": "industry.hospitality.room.sampleRoomTypes",
+      "join": "room.roomType"
+    }
+  },
+  "fields": {
+    "confirmation": {
+      "type": "string",
+      "label": "Confirmation",
+      "from": "stay.confirmation"
+    },
+    "guestName": {
+      "type": "string",
+      "label": "Guest",
+      "from": "stay.guestName"
+    },
+    "roomNumber": {
+      "type": "string",
+      "label": "Room",
+      "from": "room.number"
+    },
+    "roomType": {
+      "type": "string",
+      "label": "Room type",
+      "from": "roomType.name"
+    },
+    "arrival": {
+      "type": "date",
+      "label": "Arrival",
+      "from": "stay.arrival"
+    },
+    "departure": {
+      "type": "date",
+      "label": "Departure",
+      "from": "stay.departure"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "stay.status"
+    },
+    "balance": {
+      "type": "number",
+      "label": "Balance",
+      "from": "stay.balance"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:14e2ad9046d758054d02c7107517ca3943e069279b0e588bc76ec2cfda2c58f0"
+  }
+}

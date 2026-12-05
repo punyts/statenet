@@ -39,6 +39,58 @@
         }
       ]
     },
+    "exposureTimeOfNightsOnExposureTime": {
+      "when": {
+        "path": "$.data.exposures.{id}.exposureTime",
+        "if": "!!$.data.exposures.{id}.night && !!at($.data.nights, $.data.exposures.{id}.night)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.nights.{{ $.data.exposures.{id}.night }}.exposureTime",
+          "value": "{{ sumWhere($.data.exposures, 'exposureTime', { night: $.data.exposures.{id}.night }) }}"
+        }
+      ]
+    },
+    "exposureTimeOfNightsOnJoin": {
+      "when": {
+        "path": "$.data.exposures.{id}.night",
+        "if": "!!$trigger && !!at($.data.nights, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.nights.{{ $trigger }}.exposureTime",
+          "value": "{{ sumWhere($.data.exposures, 'exposureTime', { night: $trigger }) }}"
+        }
+      ]
+    },
+    "exposureTimeOfNightsOnLeave": {
+      "when": {
+        "path": "$.data.exposures.{id}.night",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.nights, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.nights.{{ $previous }}.exposureTime",
+          "value": "{{ sumWhere($.data.exposures, 'exposureTime', { night: $previous }) }}"
+        }
+      ]
+    },
+    "exposureTimeOfNightsOnRemove": {
+      "when": {
+        "path": "$.data.exposures.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.night && !!at($.data.nights, $previous.night)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.nights.{{ $previous.night }}.exposureTime",
+          "value": "{{ sumWhere($.data.exposures, 'exposureTime', { night: $previous.night }) }}"
+        }
+      ]
+    },
     "weatheredHasNoHours": {
       "when": {
         "path": "$.data.nights.{id}.status",
@@ -54,7 +106,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:50d49ed506624c2371cedca4e9b5da8e21337d8892e2d89b254e3437471c1fd1"
+    "version": "2.0.0",
+    "hash": "sha256:3e627d38b0e2558a037a3dd39a80e9f8957b6efe9d334debceffcd0da0256056"
   }
 }

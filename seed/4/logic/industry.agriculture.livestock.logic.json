@@ -75,10 +75,62 @@
           "reason": "healthEvents: date after withdrawalUntil"
         }
       ]
+    },
+    "healthCostOfAnimalsOnCost": {
+      "when": {
+        "path": "$.data.healthEvents.{id}.cost",
+        "if": "!!$.data.healthEvents.{id}.animal && !!at($.data.animals, $.data.healthEvents.{id}.animal)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.animals.{{ $.data.healthEvents.{id}.animal }}.healthCost",
+          "value": "{{ sumWhere($.data.healthEvents, 'cost', { animal: $.data.healthEvents.{id}.animal }) }}"
+        }
+      ]
+    },
+    "healthCostOfAnimalsOnJoin": {
+      "when": {
+        "path": "$.data.healthEvents.{id}.animal",
+        "if": "!!$trigger && !!at($.data.animals, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.animals.{{ $trigger }}.healthCost",
+          "value": "{{ sumWhere($.data.healthEvents, 'cost', { animal: $trigger }) }}"
+        }
+      ]
+    },
+    "healthCostOfAnimalsOnLeave": {
+      "when": {
+        "path": "$.data.healthEvents.{id}.animal",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.animals, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.animals.{{ $previous }}.healthCost",
+          "value": "{{ sumWhere($.data.healthEvents, 'cost', { animal: $previous }) }}"
+        }
+      ]
+    },
+    "healthCostOfAnimalsOnRemove": {
+      "when": {
+        "path": "$.data.healthEvents.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.animal && !!at($.data.animals, $previous.animal)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.animals.{{ $previous.animal }}.healthCost",
+          "value": "{{ sumWhere($.data.healthEvents, 'cost', { animal: $previous.animal }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:1f61061d8d0d923fbc457cb8b506d92198e3c69109c0db6b37524cbd3712bee8"
+    "version": "2.0.0",
+    "hash": "sha256:d36de95e34defad182791277ef24e0726f61f99e756a0da14c70104f5da2ece7"
   }
 }

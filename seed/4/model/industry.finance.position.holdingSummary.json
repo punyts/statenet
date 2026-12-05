@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "90269f40-5e7a-51fc-867c-b7acbe506143",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A position joined with its instrument and account: what is held, where, how many and its value",
+  "purposes": [
+    "holdings with instrument details",
+    "what each account holds",
+    "holding summary"
+  ],
+  "composes": {
+    "position": {
+      "model": "industry.finance.position.position",
+      "dataset": "industry.finance.position.samplePositions"
+    },
+    "instrument": {
+      "model": "industry.finance.position.instrument",
+      "dataset": "industry.finance.position.sampleInstruments",
+      "join": "position.instrument"
+    },
+    "account": {
+      "model": "industry.finance.account.account",
+      "dataset": "industry.finance.account.sampleAccounts",
+      "join": "position.account"
+    }
+  },
+  "fields": {
+    "instrumentName": {
+      "type": "string",
+      "label": "Instrument",
+      "from": "instrument.name"
+    },
+    "kind": {
+      "type": "string",
+      "label": "Kind",
+      "from": "instrument.kind"
+    },
+    "isin": {
+      "type": "string",
+      "label": "ISIN",
+      "from": "instrument.isin"
+    },
+    "accountName": {
+      "type": "string",
+      "label": "Account",
+      "from": "account.name"
+    },
+    "quantity": {
+      "type": "number",
+      "label": "Quantity",
+      "from": "position.quantity"
+    },
+    "costBasis": {
+      "type": "number",
+      "label": "Cost basis",
+      "from": "position.costBasis"
+    },
+    "marketValue": {
+      "type": "number",
+      "label": "Market value",
+      "from": "position.marketValue"
+    },
+    "gain": {
+      "type": "number",
+      "label": "Gain",
+      "expression": "round($.position.marketValue - $.position.costBasis, 2)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aecc0b6bb594baac78957c9ede25d24318723ef304dacc5e40d4c069d775cbf3"
+  }
+}

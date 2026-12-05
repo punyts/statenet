@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "e317e4aa-a6b6-5d72-b284-825cd1177659",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A care entry joined with its pet: the pet’s name, species and vet beside what was done",
+  "purposes": [
+    "pet care with the pet",
+    "care due for each pet",
+    "vet visits by species"
+  ],
+  "composes": {
+    "care": {
+      "model": "personal.pets.petCare",
+      "dataset": "personal.pets.sampleCare"
+    },
+    "pet": {
+      "model": "personal.pets.pet",
+      "dataset": "personal.pets.samplePets",
+      "join": "care.pet"
+    }
+  },
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Care",
+      "from": "care.title"
+    },
+    "kind": {
+      "type": "string",
+      "label": "Kind",
+      "from": "care.kind"
+    },
+    "date": {
+      "type": "date",
+      "label": "On",
+      "from": "care.date"
+    },
+    "nextDue": {
+      "type": "date",
+      "label": "Next due",
+      "from": "care.nextDue"
+    },
+    "petName": {
+      "type": "string",
+      "label": "Pet",
+      "from": "pet.name"
+    },
+    "species": {
+      "type": "string",
+      "label": "Species",
+      "from": "pet.species"
+    },
+    "vet": {
+      "type": "string",
+      "label": "Vet",
+      "from": "pet.vet"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5a53dc5fae90f57a456396600208540b10af6229d6d394a47dbc47ccd256e8b"
+  }
+}

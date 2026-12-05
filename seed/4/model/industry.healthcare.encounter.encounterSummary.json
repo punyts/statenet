@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "d3d3a102-8017-5df0-aafe-7c95e2e85442",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An encounter joined with its patient and practitioner, for lists",
+  "purposes": [
+    "visits with patient and doctor",
+    "who saw whom and when",
+    "encounter summary"
+  ],
+  "composes": {
+    "encounter": {
+      "model": "industry.healthcare.encounter.encounter",
+      "dataset": "industry.healthcare.encounter.sampleEncounters"
+    },
+    "patient": {
+      "model": "industry.healthcare.patient.patient",
+      "dataset": "industry.healthcare.patient.samplePatients",
+      "join": "encounter.patient"
+    },
+    "practitioner": {
+      "model": "industry.healthcare.encounter.practitionerRole",
+      "dataset": "industry.healthcare.encounter.samplePractitionerRoles",
+      "join": "encounter.practitioner"
+    }
+  },
+  "fields": {
+    "patientName": {
+      "type": "string",
+      "label": "Patient",
+      "expression": "$.patient.givenName + ' ' + $.patient.familyName"
+    },
+    "practitionerName": {
+      "type": "string",
+      "label": "Practitioner",
+      "from": "practitioner.name"
+    },
+    "specialty": {
+      "type": "string",
+      "label": "Specialty",
+      "from": "practitioner.specialty"
+    },
+    "encounterClass": {
+      "type": "string",
+      "label": "Setting",
+      "from": "encounter.encounterClass"
+    },
+    "start": {
+      "type": "dateTime",
+      "label": "Start",
+      "from": "encounter.start"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "encounter.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5845422a78b66f5717c0e94f2a7b01f563a9af08f9769bc15655e18516c526d5"
+  }
+}

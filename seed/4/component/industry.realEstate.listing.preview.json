@@ -1,0 +1,249 @@
+{
+  "@part": {
+    "id": "75115786-af5c-540c-9102-880cf2df9aea",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Listings and showings",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "unitListings": {
+        "dataset": "industry.realEstate.listing.sampleUnitListings"
+      },
+      "showings": {
+        "dataset": "industry.realEstate.listing.sampleShowings"
+      }
+    },
+    "logic": {
+      "industry.realEstate.listing.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Listings and showings",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Listings",
+        "children": {
+          "offer": {
+            "component": "segmented",
+            "_label": "Offer",
+            "value": "all",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "rent": {
+                "_label": "For rent"
+              },
+              "sale": {
+                "_label": "For sale"
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.unitListings",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.headline",
+              "<-_subtitle": "$row.agent",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "offer": {
+                      "_term": "Offer",
+                      "field": "offer",
+                      "options": {
+                        "rent": {
+                          "_label": "For rent"
+                        },
+                        "sale": {
+                          "_label": "For sale"
+                        }
+                      }
+                    },
+                    "price": {
+                      "_term": "Price",
+                      "field": "price",
+                      "format": "currency"
+                    },
+                    "bedrooms": {
+                      "_term": "Bedrooms",
+                      "field": "bedrooms"
+                    },
+                    "availableOn": {
+                      "_term": "Available",
+                      "field": "availableOn"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "listing-map": {
+      "title": "Listed units as pins on a map beside a list of them",
+      "root": {
+        "component": "panel",
+        "_title": "Listings map",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "_label": "Listings",
+            "lat": 46.5,
+            "lng": -122.5,
+            "zoom": 6,
+            "<-markers": "$.data.unitListings",
+            "placement": {
+              "span": 2
+            }
+          },
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.unitListings",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.headline",
+              "truncate": 1
+            }
+          }
+        }
+      }
+    },
+    "showing-calendar": {
+      "title": "Showings on a month calendar with their prospect",
+      "root": {
+        "component": "panel",
+        "_title": "Showings",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "at",
+            "titleField": "prospectName",
+            "<-records": "$.data.showings"
+          }
+        }
+      }
+    },
+    "showing-list": {
+      "title": "Every showing with its listing, prospect, time and outcome",
+      "root": {
+        "component": "panel",
+        "_title": "Showings",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "showingsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Book a showing"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.showings",
+            "columns": {
+              "prospectName": {
+                "_title": "Prospect",
+                "field": "prospectName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "requested": {
+                    "_label": "Requested"
+                  },
+                  "confirmed": {
+                    "_label": "Confirmed"
+                  },
+                  "done": {
+                    "_label": "Done"
+                  },
+                  "noShow": {
+                    "_label": "No show"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "listingTitle": {
+                "_title": "Listing",
+                "field": "listingTitle",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "at": {
+                "_title": "At",
+                "field": "at",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "agent": {
+                "_title": "Agent",
+                "field": "agent",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "feedback": {
+                "_title": "Feedback",
+                "field": "feedback",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#showingsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:198f0fcd31579c87c325ecf34c5b54b151c55cfbcbbd833258ad44cfaaafad13"
+  }
+}

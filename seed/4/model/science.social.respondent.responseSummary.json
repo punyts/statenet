@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "14a699a2-96e1-5da3-9dae-611ceea8397c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A response joined with its question, option and respondent: the wording and the answer chosen, no free text",
+  "purposes": [
+    "answers with their question",
+    "responses by question wording",
+    "what each respondent chose"
+  ],
+  "composes": {
+    "response": {
+      "model": "science.social.respondent.response",
+      "dataset": "science.social.respondent.sampleResponses"
+    },
+    "question": {
+      "model": "science.social.questionnaire.question",
+      "dataset": "science.social.questionnaire.sampleQuestions",
+      "join": "response.question"
+    },
+    "option": {
+      "model": "science.social.questionnaire.responseOption",
+      "dataset": "science.social.questionnaire.sampleResponseOptions",
+      "join": "response.option"
+    },
+    "respondent": {
+      "model": "science.social.respondent.respondent",
+      "dataset": "science.social.respondent.sampleRespondents",
+      "join": "response.respondent"
+    }
+  },
+  "fields": {
+    "respondentCode": {
+      "type": "string",
+      "label": "Respondent id",
+      "from": "respondent.respondentCode"
+    },
+    "variable": {
+      "type": "string",
+      "label": "Variable",
+      "from": "question.variable"
+    },
+    "wording": {
+      "type": "string",
+      "label": "Question",
+      "from": "question.text"
+    },
+    "questionType": {
+      "type": "code",
+      "label": "Type",
+      "reference": "science.social.questionnaire.questionType",
+      "from": "question.type"
+    },
+    "optionLabel": {
+      "type": "string",
+      "label": "Answer",
+      "from": "option.label"
+    },
+    "value": {
+      "type": "number",
+      "label": "Value",
+      "from": "response.value"
+    },
+    "answeredAt": {
+      "type": "dateTime",
+      "label": "Answered",
+      "from": "response.answeredAt"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74fd67f72a431a97af1bd4baed4fca51c3cf01921fabdd75ca791129d7617467"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "4e9ff6f5-dfc9-5c07-9a3a-e9c0c55d3e15",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A donation with its donor’s segment and total and its campaign’s goal and progress, read-only for views",
+  "purposes": [
+    "gifts with their donor and campaign",
+    "major donors’ gifts by campaign",
+    "what each gift adds to a goal"
+  ],
+  "composes": {
+    "gift": {
+      "model": "business.fundraising.donation",
+      "dataset": "business.fundraising.sampleDonations"
+    },
+    "donor": {
+      "model": "business.fundraising.donor",
+      "dataset": "business.fundraising.sampleDonors",
+      "join": "gift.donor"
+    },
+    "campaign": {
+      "model": "business.fundraising.campaign",
+      "dataset": "business.fundraising.sampleCampaigns",
+      "join": "gift.campaign"
+    }
+  },
+  "fields": {
+    "donorName": {
+      "type": "string",
+      "label": "Donor",
+      "from": "donor.name"
+    },
+    "segment": {
+      "type": "code",
+      "label": "Segment",
+      "reference": "business.fundraising.donorSegment",
+      "from": "donor.segment"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount",
+      "from": "gift.amount"
+    },
+    "receivedOn": {
+      "type": "date",
+      "label": "Received",
+      "from": "gift.receivedOn"
+    },
+    "campaignName": {
+      "type": "string",
+      "label": "Campaign",
+      "from": "campaign.name"
+    },
+    "goal": {
+      "type": "number",
+      "label": "Goal",
+      "from": "campaign.goal"
+    },
+    "progress": {
+      "type": "number",
+      "label": "Campaign progress (%)",
+      "from": "campaign.progress"
+    },
+    "thanksDue": {
+      "type": "boolean",
+      "label": "Thanks due",
+      "from": "gift.acknowledgementDue"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3a83840431f17f168d2b0e2fc1d7c2bd09f46e0f26027bb7f1ceb1c6037574ed"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "@part": {
+    "id": "b5c1c764-d588-55af-ab1d-3a60941d32f4",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Beta programs",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "betaPlaces": {
+        "dataset": "industry.software.betaProgram.samplePlaces"
+      },
+      "waitlist": {
+        "dataset": "industry.software.betaProgram.sampleWaitlist"
+      }
+    },
+    "logic": {
+      "industry.software.betaProgram.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Beta programs",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Waitlist",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.waitlist",
+            "columnField": "status",
+            "columns": {
+              "waiting": {
+                "_title": "Waiting"
+              },
+              "invited": {
+                "_title": "Invited"
+              },
+              "joined": {
+                "_title": "Joined"
+              },
+              "declined": {
+                "_title": "Declined"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.note"
+            },
+            "labelField": "name"
+          }
+        }
+      }
+    },
+    "places-admin": {
+      "title": "Each beta with its places taken against its capacity",
+      "root": {
+        "component": "panel",
+        "_title": "Beta places",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "waiting": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Waiting",
+                    "value": 2
+                  }
+                }
+              },
+              "invited": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Invited",
+                    "value": 1
+                  }
+                }
+              },
+              "joined": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Joined",
+                    "value": 214
+                  }
+                }
+              }
+            }
+          },
+          "places": {
+            "component": "recordGrid",
+            "<-records": "$.data.betaPlaces",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "children": {
+                "taken": {
+                  "component": "meter",
+                  "_label": "Taken",
+                  "<-value": "$row.taken",
+                  "<-max": "$row.capacity",
+                  "format": "number"
+                },
+                "open": {
+                  "component": "switchField",
+                  "_label": "Open",
+                  "<-checked": "$row.open"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "waitlist-list": {
+      "title": "Every waitlist entry with when they joined and their status",
+      "root": {
+        "component": "panel",
+        "_title": "Waitlist",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "waitlistListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.waitlist",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "waiting": {
+                    "_label": "Waiting"
+                  },
+                  "invited": {
+                    "_label": "Invited"
+                  },
+                  "joined": {
+                    "_label": "Joined"
+                  },
+                  "declined": {
+                    "_label": "Declined"
+                  }
+                }
+              },
+              "joinedAt": {
+                "_title": "Joined",
+                "field": "joinedAt",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "invitedOn": {
+                "_title": "Invited",
+                "field": "invitedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Why",
+                "field": "note",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#waitlistListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a4e4f2aff8842b1f385dc77f2e76978895fe819a939d4c596bba45226f14069d"
+  }
+}

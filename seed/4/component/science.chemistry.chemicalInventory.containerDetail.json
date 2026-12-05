@@ -21,6 +21,22 @@
       "gap": "md"
     },
     "children": {
+      "label": {
+        "component": "science.chemistry.chemicalInventory.containerLabel",
+        "placement": {
+          "span": 2
+        },
+        "<-_title": "$.data.chemicalContainers.c0412.name",
+        "<-_subtitle": "$.data.compounds.ethanol.formula",
+        "children": {
+          "hazard": {
+            "_text": "Flammable"
+          },
+          "terms": {
+            "<-record": "$.data.chemicalContainers.c0412"
+          }
+        }
+      },
       "about": {
         "component": "panel",
         "bordered": true,
@@ -166,7 +182,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:8d35ca1d1c90c989ee949ca5266e82ab22e07b35dd53bb0469aaf2ea2f59f104"
+    "version": "1.0.1",
+    "hash": "sha256:2d4f10e98284f2be748b03deae0e7060168bb331c75d6f0779c447f74886645b"
   }
 }

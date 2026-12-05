@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "0846b357-ac7d-530e-b196-1d11b6f58a92",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A plasmid joined with its host strain: backbone, resistance, size and the host’s designation and genotype",
+  "purposes": [
+    "plasmids with their host strain",
+    "which strain carries a plasmid",
+    "host genotype of a construct"
+  ],
+  "composes": {
+    "plasmid": {
+      "model": "science.biology.plasmid.plasmid",
+      "dataset": "science.biology.plasmid.samplePlasmids"
+    },
+    "host": {
+      "model": "science.biology.strain.strain",
+      "dataset": "science.biology.strain.sampleStrains",
+      "join": "plasmid.host"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Plasmid",
+      "from": "plasmid.name"
+    },
+    "backbone": {
+      "type": "string",
+      "label": "Backbone",
+      "from": "plasmid.backbone"
+    },
+    "resistance": {
+      "type": "code",
+      "label": "Resistance",
+      "reference": "science.biology.plasmid.resistanceMarker",
+      "from": "plasmid.resistance"
+    },
+    "sizeBp": {
+      "type": "integer",
+      "label": "Size (bp)",
+      "from": "plasmid.sizeBp"
+    },
+    "hostDesignation": {
+      "type": "string",
+      "label": "Host designation",
+      "from": "host.designation"
+    },
+    "hostName": {
+      "type": "string",
+      "label": "Host",
+      "from": "host.name"
+    },
+    "hostGenotype": {
+      "type": "string",
+      "label": "Host genotype",
+      "from": "host.genotype"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "science.biology.plasmid.plasmidStatus",
+      "from": "plasmid.status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b1f8cdcdd6a0bf20800064dab28aedb38aa6ee34423c759296d6712a21de430a"
+  }
+}

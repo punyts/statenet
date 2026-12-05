@@ -1,0 +1,256 @@
+{
+  "@part": {
+    "id": "a6fee008-0bb7-5336-9ca7-4c7feb958668",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Datasets",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "datasets": {
+        "dataset": "common.dataset.sampleDatasets"
+      }
+    },
+    "logic": {
+      "common.dataset.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Datasets",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Datasets",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "datasetCatalogSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add dataset"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.datasets",
+            "columns": {
+              "title": {
+                "_title": "Title",
+                "field": "title",
+                "sortable": true
+              },
+              "license": {
+                "_title": "License",
+                "field": "license",
+                "sortable": true
+              },
+              "accessLevel": {
+                "_title": "Access",
+                "field": "accessLevel",
+                "sortable": true
+              },
+              "records": {
+                "_title": "Records",
+                "field": "records",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "modified": {
+                "_title": "Modified",
+                "field": "modified",
+                "sortable": true
+              }
+            },
+            "<-filter": "#datasetCatalogSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "landing-page": {
+      "title": "The page of one dataset: what it holds, its license and a download",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.datasets.river.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "About",
+            "children": {
+              "text": {
+                "component": "text",
+                "<-_text": "$.data.datasets.river.description"
+              },
+              "keywords": {
+                "component": "chipList",
+                "_label": "Keywords",
+                "removable": false,
+                "items": {
+                  "water": {
+                    "text": "water"
+                  },
+                  "temperature": {
+                    "text": "temperature"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "facts": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Facts",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.datasets.river",
+                "items": {
+                  "publisher": {
+                    "_term": "Publisher",
+                    "field": "publisher"
+                  },
+                  "license": {
+                    "_term": "License",
+                    "field": "license"
+                  },
+                  "issued": {
+                    "_term": "Issued",
+                    "field": "issued"
+                  },
+                  "records": {
+                    "_term": "Records",
+                    "field": "records",
+                    "format": "number"
+                  }
+                }
+              },
+              "get": {
+                "component": "toolbar",
+                "children": {
+                  "download": {
+                    "component": "button",
+                    "icon": "download",
+                    "_title": "Download"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sharing": {
+      "title": "Who may get a dataset and under which license",
+      "root": {
+        "component": "panel",
+        "_title": "Sharing",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "access": {
+                "component": "segmented",
+                "_label": "Access",
+                "<-value": "$.data.datasets.survey.accessLevel",
+                "options": {
+                  "public": {
+                    "_label": "Public"
+                  },
+                  "restricted": {
+                    "_label": "On request"
+                  },
+                  "private": {
+                    "_label": "Private"
+                  }
+                }
+              },
+              "license": {
+                "component": "selectField",
+                "_label": "License",
+                "<-value": "$.data.datasets.survey.license",
+                "options": {
+                  "ccBy40": {
+                    "_label": "CC BY 4.0"
+                  },
+                  "ccBySa40": {
+                    "_label": "CC BY-SA 4.0"
+                  },
+                  "cc0": {
+                    "_label": "CC0 1.0"
+                  },
+                  "odbl": {
+                    "_label": "ODbL 1.0"
+                  },
+                  "proprietary": {
+                    "_label": "All rights reserved"
+                  }
+                }
+              },
+              "note": {
+                "component": "alert",
+                "tone": "info",
+                "_text": "A public dataset names its license."
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0508acc91a7941b8c3f3defea741bf40ff0f4aa9b9318310c0e1cffa06a653c2"
+  }
+}

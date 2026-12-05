@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "eb44e7ea-d6c4-5f13-9c83-7e4b064d4cb8",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Permits",
+  "summary": "Permits: permitApplication, reviewStep, permitFee",
+  "sources": [
+    "BLDS Building and Land Development Specification (ideas)",
+    "International Building Code (permit types)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "industry.publicSector.permit.permitType",
+      "industry.publicSector.permit.permitStatus",
+      "industry.publicSector.permit.reviewOutcome",
+      "industry.publicSector.permit.feeStatus"
+    ],
+    "models": [
+      "industry.publicSector.permit.permitApplication",
+      "industry.publicSector.permit.reviewStep",
+      "industry.publicSector.permit.permitFee"
+    ],
+    "lenses": [
+      "industry.publicSector.permit.permitFeeToInvoiceItem"
+    ],
+    "data": [
+      "industry.publicSector.permit.sampleApplications",
+      "industry.publicSector.permit.sampleReviewSteps",
+      "industry.publicSector.permit.samplePermitFees"
+    ],
+    "logic": [
+      "industry.publicSector.permit.logic"
+    ],
+    "patterns": [
+      "industry.publicSector.permit.applicationList",
+      "industry.publicSector.permit.applicationDetail",
+      "industry.publicSector.permit.reviewProgress",
+      "industry.publicSector.permit.permitBoard"
+    ],
+    "apps": [
+      "industry.publicSector.permit.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:09def80afd1a19241d587270bdb1218638031be0f1dab8d8e5f1973eac83be1d"
+  }
+}

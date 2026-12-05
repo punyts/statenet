@@ -1,0 +1,304 @@
+{
+  "@part": {
+    "id": "47e72284-4289-5e75-9211-bd20a1a34904",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Shopping carts",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "carts": {
+        "dataset": "industry.retail.cart.sampleCarts"
+      },
+      "cartLines": {
+        "dataset": "industry.retail.cart.sampleCartLines"
+      }
+    },
+    "logic": {
+      "industry.retail.cart.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Shopping carts",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Carts",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "cartsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.carts",
+            "columns": {
+              "number": {
+                "_title": "Cart",
+                "field": "number",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "checkedOut": {
+                    "_label": "Checked out"
+                  },
+                  "abandoned": {
+                    "_label": "Abandoned"
+                  }
+                }
+              },
+              "customerName": {
+                "_title": "Customer",
+                "field": "customerName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "channel": {
+                "_title": "Channel",
+                "field": "channel",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "inStore": {
+                    "_label": "In store"
+                  },
+                  "web": {
+                    "_label": "Web shop"
+                  },
+                  "app": {
+                    "_label": "Mobile app"
+                  },
+                  "marketplace": {
+                    "_label": "Marketplace"
+                  },
+                  "phone": {
+                    "_label": "Phone"
+                  }
+                }
+              },
+              "itemCount": {
+                "_title": "Items",
+                "field": "itemCount",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "subtotal": {
+                "_title": "Subtotal",
+                "field": "subtotal",
+                "sortable": true,
+                "hideBelow": "sm",
+                "format": "currency",
+                "currency": "USD",
+                "align": "end"
+              }
+            },
+            "<-filter": "#cartsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "cart-view": {
+      "title": "A cart’s lines with quantities beside its subtotal and checkout",
+      "root": {
+        "component": "panel",
+        "_title": "Your cart",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Items",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.cartLines",
+                "columns": {
+                  "description": {
+                    "_title": "Item",
+                    "field": "description",
+                    "minWidth": 120
+                  },
+                  "quantity": {
+                    "_title": "Quantity",
+                    "field": "quantity",
+                    "edit": "number",
+                    "align": "end"
+                  },
+                  "unitPrice": {
+                    "_title": "Price",
+                    "field": "unitPrice",
+                    "format": "currency",
+                    "currency": "USD",
+                    "align": "end",
+                    "hideBelow": "sm"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "format": "currency",
+                    "currency": "USD",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "cart": "c2201"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "summary": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Summary",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.carts.c2201",
+                "items": {
+                  "itemCount": {
+                    "_term": "Items",
+                    "field": "itemCount"
+                  },
+                  "subtotal": {
+                    "_term": "Subtotal",
+                    "field": "subtotal",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "checkout": {
+                    "component": "button",
+                    "icon": "check",
+                    "_title": "Check out"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cart-board": {
+      "title": "Carts in a column per status, from open to checked out or left",
+      "root": {
+        "component": "panel",
+        "_title": "Carts",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "open": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Open",
+                    "value": 1
+                  }
+                }
+              },
+              "checkedOut": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Checked out",
+                    "value": 2
+                  }
+                }
+              },
+              "lost": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Abandoned value",
+                    "value": 369,
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          },
+          "board": {
+            "component": "board",
+            "<-records": "$.data.carts",
+            "columnField": "status",
+            "columns": {
+              "open": {
+                "_title": "Open"
+              },
+              "checkedOut": {
+                "_title": "Checked out"
+              },
+              "abandoned": {
+                "_title": "Abandoned"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.customerName"
+            },
+            "labelField": "number"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:71d10301938783489423ef569713294c20b5452ae2f62ea5fbb0e498d6cb2512"
+  }
+}

@@ -52,6 +52,58 @@
         }
       ]
     },
+    "allocatedHoursOfProposalsOnAllocatedHours": {
+      "when": {
+        "path": "$.data.allocations.{id}.allocatedHours",
+        "if": "!!$.data.allocations.{id}.proposal && !!at($.data.proposals, $.data.allocations.{id}.proposal)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.proposals.{{ $.data.allocations.{id}.proposal }}.allocatedHours",
+          "value": "{{ sumWhere($.data.allocations, 'allocatedHours', { proposal: $.data.allocations.{id}.proposal }) }}"
+        }
+      ]
+    },
+    "allocatedHoursOfProposalsOnJoin": {
+      "when": {
+        "path": "$.data.allocations.{id}.proposal",
+        "if": "!!$trigger && !!at($.data.proposals, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.proposals.{{ $trigger }}.allocatedHours",
+          "value": "{{ sumWhere($.data.allocations, 'allocatedHours', { proposal: $trigger }) }}"
+        }
+      ]
+    },
+    "allocatedHoursOfProposalsOnLeave": {
+      "when": {
+        "path": "$.data.allocations.{id}.proposal",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.proposals, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.proposals.{{ $previous }}.allocatedHours",
+          "value": "{{ sumWhere($.data.allocations, 'allocatedHours', { proposal: $previous }) }}"
+        }
+      ]
+    },
+    "allocatedHoursOfProposalsOnRemove": {
+      "when": {
+        "path": "$.data.allocations.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.proposal && !!at($.data.proposals, $previous.proposal)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.proposals.{{ $previous.proposal }}.allocatedHours",
+          "value": "{{ sumWhere($.data.allocations, 'allocatedHours', { proposal: $previous.proposal }) }}"
+        }
+      ]
+    },
     "usedWithinAllocation": {
       "when": {
         "path": "$.data.allocations.{id}.usedHours",
@@ -66,7 +118,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:e0b9a68f68765b17cccf02b9c10c8c2f63ffb406c1fc7032d6363edfccbb5b0d"
+    "version": "2.0.0",
+    "hash": "sha256:8496864899bc5f83f8cf2eb8880a5045ecca21a6b252f67e5c7c72b0540e09e3"
   }
 }

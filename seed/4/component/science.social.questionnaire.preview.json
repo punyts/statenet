@@ -1,0 +1,364 @@
+{
+  "@part": {
+    "id": "f775c8a2-a490-5be1-9fde-afe6729abb87",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Questionnaires",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "questionnaires": {
+        "dataset": "science.social.questionnaire.sampleQuestionnaires"
+      },
+      "questions": {
+        "dataset": "science.social.questionnaire.sampleQuestions"
+      },
+      "responseOptions": {
+        "dataset": "science.social.questionnaire.sampleResponseOptions"
+      }
+    },
+    "logic": {
+      "science.social.questionnaire.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Questionnaires",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Questions",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "questionsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New question"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.questions",
+            "columns": {
+              "variable": {
+                "_title": "Variable",
+                "field": "variable",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "text": {
+                "_title": "Wording",
+                "field": "text",
+                "sortable": true
+              },
+              "order": {
+                "_title": "Order",
+                "field": "order",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "singleChoice": {
+                    "_label": "Single choice"
+                  },
+                  "multipleChoice": {
+                    "_label": "Multiple choice"
+                  },
+                  "scale": {
+                    "_label": "Rating scale"
+                  },
+                  "numeric": {
+                    "_label": "Number"
+                  },
+                  "openText": {
+                    "_label": "Open text"
+                  }
+                }
+              },
+              "routing": {
+                "_title": "Routing",
+                "field": "routing",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#questionsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "questionnaire-builder": {
+      "title": "A questionnaire’s questions beside a form to add one",
+      "root": {
+        "component": "panel",
+        "_title": "Builder",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "questions": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Questions",
+            "children": {
+              "list": {
+                "component": "list",
+                "divided": true,
+                "<-items": "$.data.questions",
+                "row": {
+                  "component": "science.social.questionnaire.questionCard",
+                  "<-_title": "$row.text",
+                  "<-_subtitle": "$row.variable",
+                  "children": {
+                    "terms": {
+                      "<-record": "$row"
+                    }
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "add": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "New question",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "variable": {
+                    "component": "textField",
+                    "_label": "Variable",
+                    "required": true
+                  },
+                  "text": {
+                    "component": "textField",
+                    "_label": "Wording",
+                    "required": true
+                  },
+                  "type": {
+                    "component": "selectField",
+                    "_label": "Type",
+                    "value": "singleChoice",
+                    "options": {
+                      "singleChoice": {
+                        "_label": "Single choice"
+                      },
+                      "multipleChoice": {
+                        "_label": "Multiple choice"
+                      },
+                      "scale": {
+                        "_label": "Rating scale"
+                      },
+                      "numeric": {
+                        "_label": "Number"
+                      },
+                      "openText": {
+                        "_label": "Open text"
+                      }
+                    }
+                  },
+                  "required": {
+                    "component": "switchField",
+                    "_label": "Required"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Add question",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "questionnaire-detail": {
+      "title": "One questionnaire: its version beside questions and options",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.questionnaires.clW4.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Questionnaire",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.questionnaires.clW4",
+                "items": {
+                  "version": {
+                    "_term": "Version",
+                    "field": "version"
+                  },
+                  "language": {
+                    "_term": "Language",
+                    "field": "language"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "piloting": {
+                        "_label": "Piloting"
+                      },
+                      "approved": {
+                        "_label": "Approved"
+                      },
+                      "retired": {
+                        "_label": "Retired"
+                      }
+                    }
+                  },
+                  "approvedOn": {
+                    "_term": "Approved",
+                    "field": "approvedOn"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "questions",
+            "children": {
+              "questions": {
+                "component": "table",
+                "<-items": "$.data.questions",
+                "columns": {
+                  "variable": {
+                    "_title": "Variable",
+                    "field": "variable",
+                    "minWidth": 120
+                  },
+                  "text": {
+                    "_title": "Wording",
+                    "field": "text"
+                  },
+                  "type": {
+                    "_title": "Type",
+                    "field": "type",
+                    "options": {
+                      "singleChoice": {
+                        "_label": "Single choice"
+                      },
+                      "multipleChoice": {
+                        "_label": "Multiple choice"
+                      },
+                      "scale": {
+                        "_label": "Rating scale"
+                      },
+                      "numeric": {
+                        "_label": "Number"
+                      },
+                      "openText": {
+                        "_label": "Open text"
+                      }
+                    },
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "questionnaire": "clW4"
+                },
+                "placement": {
+                  "_tab": "Questions"
+                }
+              },
+              "options": {
+                "component": "table",
+                "<-items": "$.data.responseOptions",
+                "columns": {
+                  "variable": {
+                    "_title": "Variable",
+                    "field": "variable",
+                    "minWidth": 120
+                  },
+                  "label": {
+                    "_title": "Label",
+                    "field": "label"
+                  },
+                  "value": {
+                    "_title": "Value",
+                    "field": "value",
+                    "align": "end"
+                  }
+                },
+                "placement": {
+                  "_tab": "Options"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de83f069b8d436de6793f5f62945a0e710f328fbc12ce32d23d0302fd761e590"
+  }
+}

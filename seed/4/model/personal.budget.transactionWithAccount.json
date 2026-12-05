@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "4f92abbf-fdb7-5110-a655-9aac55e3673a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A transaction joined with its account: the account’s name, kind and institution beside the payee and amount",
+  "purposes": [
+    "transactions with their account",
+    "spending by account",
+    "card and bank transactions together"
+  ],
+  "composes": {
+    "transaction": {
+      "model": "personal.budget.transaction",
+      "dataset": "personal.budget.sampleTransactions"
+    },
+    "account": {
+      "model": "personal.budget.account",
+      "dataset": "personal.budget.sampleAccounts",
+      "join": "transaction.account"
+    }
+  },
+  "fields": {
+    "date": {
+      "type": "date",
+      "label": "Date",
+      "from": "transaction.date"
+    },
+    "payee": {
+      "type": "string",
+      "label": "Payee",
+      "from": "transaction.payee"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount",
+      "from": "transaction.amount"
+    },
+    "category": {
+      "type": "string",
+      "label": "Category",
+      "from": "transaction.category"
+    },
+    "accountName": {
+      "type": "string",
+      "label": "Account",
+      "from": "account.name"
+    },
+    "institution": {
+      "type": "string",
+      "label": "Institution",
+      "from": "account.institution"
+    },
+    "outgoing": {
+      "type": "boolean",
+      "label": "Outgoing",
+      "expression": "$.transaction.amount < 0"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:96abd147ca3e62d482d6a833a37544b687c691e6f717b9ab122bae1a7c7e257b"
+  }
+}

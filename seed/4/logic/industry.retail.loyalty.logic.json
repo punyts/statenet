@@ -10,6 +10,9 @@
     },
     "loyaltyPrograms": {
       "model": "industry.retail.loyalty.program"
+    },
+    "pointsEntries": {
+      "model": "industry.retail.loyalty.pointsEntry"
     }
   },
   "params": {},
@@ -87,10 +90,62 @@
           "reason": "loyaltyPrograms: startsOn after endsOn"
         }
       ]
+    },
+    "balanceOfLoyaltyMembersOnPoints": {
+      "when": {
+        "path": "$.data.pointsEntries.{id}.points",
+        "if": "!!$.data.pointsEntries.{id}.member && !!at($.data.loyaltyMembers, $.data.pointsEntries.{id}.member)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.loyaltyMembers.{{ $.data.pointsEntries.{id}.member }}.balance",
+          "value": "{{ sumWhere($.data.pointsEntries, 'points', { member: $.data.pointsEntries.{id}.member }) }}"
+        }
+      ]
+    },
+    "balanceOfLoyaltyMembersOnJoin": {
+      "when": {
+        "path": "$.data.pointsEntries.{id}.member",
+        "if": "!!$trigger && !!at($.data.loyaltyMembers, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.loyaltyMembers.{{ $trigger }}.balance",
+          "value": "{{ sumWhere($.data.pointsEntries, 'points', { member: $trigger }) }}"
+        }
+      ]
+    },
+    "balanceOfLoyaltyMembersOnLeave": {
+      "when": {
+        "path": "$.data.pointsEntries.{id}.member",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.loyaltyMembers, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.loyaltyMembers.{{ $previous }}.balance",
+          "value": "{{ sumWhere($.data.pointsEntries, 'points', { member: $previous }) }}"
+        }
+      ]
+    },
+    "balanceOfLoyaltyMembersOnRemove": {
+      "when": {
+        "path": "$.data.pointsEntries.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.member && !!at($.data.loyaltyMembers, $previous.member)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.loyaltyMembers.{{ $previous.member }}.balance",
+          "value": "{{ sumWhere($.data.pointsEntries, 'points', { member: $previous.member }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:53c19808a88da21f8eae2d57a8907fed73e51afe702dd4137a1021647ccfb5ed"
+    "version": "2.0.0",
+    "hash": "sha256:c23f1fac1cee622931888a3bf21398af5d1829d91fcbc0d14c549ebdaae9ec1f"
   }
 }

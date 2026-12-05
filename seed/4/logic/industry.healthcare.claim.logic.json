@@ -76,6 +76,58 @@
         }
       ]
     },
+    "totalOfHealthClaimsOnAmount": {
+      "when": {
+        "path": "$.data.healthClaimLines.{id}.amount",
+        "if": "!!$.data.healthClaimLines.{id}.claim && !!at($.data.healthClaims, $.data.healthClaimLines.{id}.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.healthClaims.{{ $.data.healthClaimLines.{id}.claim }}.total",
+          "value": "{{ sumWhere($.data.healthClaimLines, 'amount', { claim: $.data.healthClaimLines.{id}.claim }) }}"
+        }
+      ]
+    },
+    "totalOfHealthClaimsOnJoin": {
+      "when": {
+        "path": "$.data.healthClaimLines.{id}.claim",
+        "if": "!!$trigger && !!at($.data.healthClaims, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.healthClaims.{{ $trigger }}.total",
+          "value": "{{ sumWhere($.data.healthClaimLines, 'amount', { claim: $trigger }) }}"
+        }
+      ]
+    },
+    "totalOfHealthClaimsOnLeave": {
+      "when": {
+        "path": "$.data.healthClaimLines.{id}.claim",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.healthClaims, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.healthClaims.{{ $previous }}.total",
+          "value": "{{ sumWhere($.data.healthClaimLines, 'amount', { claim: $previous }) }}"
+        }
+      ]
+    },
+    "totalOfHealthClaimsOnRemove": {
+      "when": {
+        "path": "$.data.healthClaimLines.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.claim && !!at($.data.healthClaims, $previous.claim)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.healthClaims.{{ $previous.claim }}.total",
+          "value": "{{ sumWhere($.data.healthClaimLines, 'amount', { claim: $previous.claim }) }}"
+        }
+      ]
+    },
     "approvedWithinTotal": {
       "when": {
         "path": "$.data.healthClaims.{id}.approved",
@@ -89,7 +141,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:8505a6205e7b23a8a468be88d005bd66285f0def9d84b9255ef04d1cbcb2c9df"
+    "version": "1.2.0",
+    "hash": "sha256:3c0cc73bc9067f25131dad34aa4bef9a151106b45e3734aa7b0c8cf01b9962c2"
   }
 }

@@ -1,0 +1,406 @@
+{
+  "@part": {
+    "id": "f66969f3-d1d1-55a3-b6ab-cc5ba106c9f2",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Work centers",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "workCenters": {
+        "dataset": "industry.manufacturing.workCenter.sampleWorkCenters"
+      },
+      "workCenterCapacity": {
+        "dataset": "industry.manufacturing.workCenter.sampleCapacity"
+      },
+      "downtimeEvents": {
+        "dataset": "industry.manufacturing.workCenter.sampleDowntime"
+      }
+    },
+    "logic": {
+      "industry.manufacturing.workCenter.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Work centers",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Work centers",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "workCentersSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New work center"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.workCenters",
+            "columns": {
+              "name": {
+                "_title": "Work center",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "idle": {
+                    "_label": "Idle"
+                  },
+                  "running": {
+                    "_label": "Running"
+                  },
+                  "down": {
+                    "_label": "Down"
+                  }
+                }
+              },
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "machine": {
+                    "_label": "Machine"
+                  },
+                  "line": {
+                    "_label": "Line"
+                  },
+                  "cell": {
+                    "_label": "Cell"
+                  },
+                  "manual": {
+                    "_label": "Manual station"
+                  }
+                }
+              },
+              "area": {
+                "_title": "Area",
+                "field": "area",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "efficiency": {
+                "_title": "Efficiency %",
+                "field": "efficiency",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#workCentersSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "work-center-detail": {
+      "title": "One work center: its rate and hours beside its capacity and stops",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.workCenters.cnc2.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Work center",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.workCenters.cnc2",
+                "items": {
+                  "code": {
+                    "_term": "Code",
+                    "field": "code"
+                  },
+                  "kind": {
+                    "_term": "Kind",
+                    "field": "kind",
+                    "options": {
+                      "machine": {
+                        "_label": "Machine"
+                      },
+                      "line": {
+                        "_label": "Line"
+                      },
+                      "cell": {
+                        "_label": "Cell"
+                      },
+                      "manual": {
+                        "_label": "Manual station"
+                      }
+                    }
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "idle": {
+                        "_label": "Idle"
+                      },
+                      "running": {
+                        "_label": "Running"
+                      },
+                      "down": {
+                        "_label": "Down"
+                      }
+                    }
+                  },
+                  "area": {
+                    "_term": "Area",
+                    "field": "area"
+                  },
+                  "hoursPerDay": {
+                    "_term": "Hours per day",
+                    "field": "hoursPerDay"
+                  },
+                  "unitsPerHour": {
+                    "_term": "Units per hour",
+                    "field": "unitsPerHour"
+                  },
+                  "efficiency": {
+                    "_term": "Efficiency %",
+                    "field": "efficiency"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "downtime",
+            "children": {
+              "downtime": {
+                "component": "table",
+                "<-items": "$.data.downtimeEvents",
+                "columns": {
+                  "reason": {
+                    "_title": "Reason",
+                    "field": "reason",
+                    "minWidth": 120,
+                    "options": {
+                      "breakdown": {
+                        "_label": "Breakdown"
+                      },
+                      "changeover": {
+                        "_label": "Changeover"
+                      },
+                      "maintenance": {
+                        "_label": "Planned maintenance"
+                      },
+                      "noMaterial": {
+                        "_label": "No material"
+                      },
+                      "noOperator": {
+                        "_label": "No operator"
+                      }
+                    }
+                  },
+                  "startedAt": {
+                    "_title": "Started",
+                    "field": "startedAt"
+                  },
+                  "minutes": {
+                    "_title": "Minutes",
+                    "field": "minutes",
+                    "align": "end"
+                  },
+                  "note": {
+                    "_title": "Note",
+                    "field": "note",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "workCenter": "cnc2"
+                },
+                "placement": {
+                  "_tab": "Downtime"
+                }
+              },
+              "capacity": {
+                "component": "table",
+                "<-items": "$.data.workCenterCapacity",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": 120
+                  },
+                  "availableHours": {
+                    "_title": "Available",
+                    "field": "availableHours",
+                    "align": "end"
+                  },
+                  "plannedHours": {
+                    "_title": "Planned",
+                    "field": "plannedHours",
+                    "align": "end"
+                  },
+                  "load": {
+                    "_title": "Load %",
+                    "field": "load",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "workCenter": "cnc2"
+                },
+                "placement": {
+                  "_tab": "Capacity"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "capacity-load": {
+      "title": "Planned against available hours per work center, with the load",
+      "root": {
+        "component": "panel",
+        "_title": "Capacity",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "available": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Available hours",
+                    "value": 48
+                  }
+                }
+              },
+              "planned": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Planned hours",
+                    "value": 41.5
+                  }
+                }
+              },
+              "down": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Down now",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.workCenterCapacity",
+            "x": "workCenterName",
+            "series": {
+              "availableHours": {
+                "field": "availableHours",
+                "_label": "Available"
+              },
+              "plannedHours": {
+                "field": "plannedHours",
+                "_label": "Planned"
+              }
+            },
+            "_title": "Hours on Dec 7"
+          }
+        }
+      }
+    },
+    "floor-status": {
+      "title": "Work centers in a column per status: idle, running, down",
+      "root": {
+        "component": "panel",
+        "_title": "Shop floor",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.workCenters",
+            "columnField": "status",
+            "columns": {
+              "idle": {
+                "_title": "Idle"
+              },
+              "running": {
+                "_title": "Running"
+              },
+              "down": {
+                "_title": "Down"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.area"
+            },
+            "labelField": "name"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:64ba2fa879e7278eafab519072f9bd1ff080432a5fc8f184b58bf6b440b9ee28"
+  }
+}

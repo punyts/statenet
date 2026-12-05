@@ -31,8 +31,14 @@
             "divided": true,
             "<-items": "$.data.questions",
             "row": {
-              "component": "text",
-              "<-_text": "$row.text"
+              "component": "science.social.questionnaire.questionCard",
+              "<-_title": "$row.text",
+              "<-_subtitle": "$row.variable",
+              "children": {
+                "terms": {
+                  "<-record": "$row"
+                }
+              }
             }
           }
         },
@@ -131,7 +137,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:e20d91cff24360b9ed5fb2f21117b5f413b7449ffc081c7a65f0442c84e071d1"
+    "version": "2.0.0",
+    "hash": "sha256:31ae8fe9d2e7383462431981c9bbf53273c9a92bf1275295ff223b3fa502031d"
   }
 }

@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "5fe07022-24a8-52c0-b69e-95be8d1a43be",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Warming rivers and their fish",
+    "_subtitle": "Ana Ruiz, April 2025 to March 2028",
+    "children": {
+      "status": {
+        "component": "badge",
+        "variant": "soft",
+        "tone": "success",
+        "_text": "Active"
+      },
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "sm"
+        },
+        "children": {
+          "studies": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Studies",
+            "value": 4
+          },
+          "budget": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Budget",
+            "format": "currency",
+            "currency": "GBP",
+            "value": 480000
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The investigation’s title"
+    },
+    {
+      "path": "_subtitle",
+      "description": "Its lead and period"
+    },
+    {
+      "path": "children.status._text",
+      "description": "Its status"
+    },
+    {
+      "path": "children.figures.children.studies.value",
+      "description": "How many studies it holds"
+    },
+    {
+      "path": "children.figures.children.budget.value",
+      "description": "Its budget"
+    },
+    {
+      "path": "children.figures.children.budget.currency",
+      "description": "The currency of the budget"
+    }
+  ],
+  "summary": "An investigation on a card: its title and lead, status, period, studies and budget",
+  "category": "content",
+  "purposes": [
+    "investigation summary card",
+    "research project at a glance",
+    "studies and budget of a project"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a176c2853e4abadd621ebe7ed8c8ad280c93daf58ef48235fcb84de59588ce50"
+  }
+}

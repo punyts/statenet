@@ -6,8 +6,8 @@
   },
   "model": "industry.manufacturing.routing.operationStep",
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:4bd4fc5a69b321856cd8774886c6a3e828de5509d2507fcc8c5a133b842b34e8"
+    "version": "1.1.0",
+    "hash": "sha256:9be9e1eabad877589a6e201f24aaffc94422e76d7b8b8f1a4863193ed9327b91"
   },
   "data": {
     "records": {
@@ -50,6 +50,56 @@
         "workCenter": "pack",
         "workCenterName": "Packing station",
         "runMinutes": 5
+      },
+      "tb10": {
+        "routing": "diningTableR",
+        "sequence": 10,
+        "name": "Cut top and legs",
+        "kind": "machining",
+        "workCenter": "cnc2",
+        "workCenterName": "CNC router 2",
+        "setupMinutes": 30,
+        "runMinutes": 40
+      },
+      "tb20": {
+        "routing": "diningTableR",
+        "sequence": 20,
+        "name": "Assemble table",
+        "kind": "assembly",
+        "workCenter": "assembly",
+        "workCenterName": "Assembly line A",
+        "setupMinutes": 10,
+        "runMinutes": 30
+      },
+      "tb30": {
+        "routing": "diningTableR",
+        "sequence": 30,
+        "name": "Oil finish",
+        "kind": "finishing",
+        "workCenter": "finish",
+        "workCenterName": "Finishing booth",
+        "setupMinutes": 10,
+        "runMinutes": 25
+      },
+      "st10": {
+        "routing": "stoolR",
+        "sequence": 10,
+        "name": "Cut seat and legs",
+        "kind": "machining",
+        "workCenter": "cnc1",
+        "workCenterName": "CNC router 1",
+        "setupMinutes": 15,
+        "runMinutes": 10
+      },
+      "st20": {
+        "routing": "stoolR",
+        "sequence": 20,
+        "name": "Assemble stool",
+        "kind": "assembly",
+        "workCenter": "assembly",
+        "workCenterName": "Assembly line A",
+        "setupMinutes": 5,
+        "runMinutes": 12
       }
     }
   }

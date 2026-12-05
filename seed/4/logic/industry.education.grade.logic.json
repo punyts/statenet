@@ -7,6 +7,12 @@
   "needs": {
     "grades": {
       "model": "industry.education.grade.grade"
+    },
+    "students": {
+      "model": "industry.education.student.student"
+    },
+    "transcriptLines": {
+      "model": "industry.education.grade.transcriptLine"
     }
   },
   "params": {},
@@ -74,10 +80,62 @@
           "value": "{{ today() }}"
         }
       ]
+    },
+    "creditsEarnedOfStudentsOnCredits": {
+      "when": {
+        "path": "$.data.transcriptLines.{id}.credits",
+        "if": "!!$.data.transcriptLines.{id}.student && !!at($.data.students, $.data.transcriptLines.{id}.student)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.students.{{ $.data.transcriptLines.{id}.student }}.creditsEarned",
+          "value": "{{ sumWhere($.data.transcriptLines, 'credits', { student: $.data.transcriptLines.{id}.student }) }}"
+        }
+      ]
+    },
+    "creditsEarnedOfStudentsOnJoin": {
+      "when": {
+        "path": "$.data.transcriptLines.{id}.student",
+        "if": "!!$trigger && !!at($.data.students, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.students.{{ $trigger }}.creditsEarned",
+          "value": "{{ sumWhere($.data.transcriptLines, 'credits', { student: $trigger }) }}"
+        }
+      ]
+    },
+    "creditsEarnedOfStudentsOnLeave": {
+      "when": {
+        "path": "$.data.transcriptLines.{id}.student",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.students, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.students.{{ $previous }}.creditsEarned",
+          "value": "{{ sumWhere($.data.transcriptLines, 'credits', { student: $previous }) }}"
+        }
+      ]
+    },
+    "creditsEarnedOfStudentsOnRemove": {
+      "when": {
+        "path": "$.data.transcriptLines.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.student && !!at($.data.students, $previous.student)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.students.{{ $previous.student }}.creditsEarned",
+          "value": "{{ sumWhere($.data.transcriptLines, 'credits', { student: $previous.student }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:079acae0f0d591d8f1912e3da0e29ed834890bb65cd8fb30dd0c4a629eecab58"
+    "version": "2.0.0",
+    "hash": "sha256:4f9d2aeded87748253ffe5cbf0ff3513b3f1a03bfea30c2fb6452ae06cdbd607"
   }
 }

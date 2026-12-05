@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "aed29143-2de2-526e-b922-3305ba3afe63",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A time entry with its work’s name, status, estimate and assignee, read-only for views",
+  "purposes": [
+    "time entries with their task",
+    "hours against the estimate",
+    "who logged time on what"
+  ],
+  "composes": {
+    "entry": {
+      "model": "business.workEffort.timeEntry",
+      "dataset": "business.workEffort.sampleTimeEntries"
+    },
+    "work": {
+      "model": "business.workEffort.workEffort",
+      "dataset": "business.workEffort.sampleWorkEfforts",
+      "join": "entry.workEffort"
+    }
+  },
+  "fields": {
+    "partyName": {
+      "type": "string",
+      "label": "Who",
+      "from": "entry.partyName"
+    },
+    "date": {
+      "type": "date",
+      "label": "Date",
+      "from": "entry.date"
+    },
+    "hours": {
+      "type": "number",
+      "label": "Hours",
+      "from": "entry.hours"
+    },
+    "billable": {
+      "type": "boolean",
+      "label": "Billable",
+      "from": "entry.billable"
+    },
+    "workName": {
+      "type": "string",
+      "label": "Work",
+      "from": "work.name"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.workEffort.workStatus",
+      "from": "work.status"
+    },
+    "estimate": {
+      "type": "number",
+      "label": "Estimate (hours)",
+      "from": "work.estimate"
+    },
+    "assigneeName": {
+      "type": "string",
+      "label": "Assignee",
+      "from": "work.assigneeName"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1a299fa60f5210fd67aa64fdb9456eebca6d794d31404a2a81ef9305316834f8"
+  }
+}

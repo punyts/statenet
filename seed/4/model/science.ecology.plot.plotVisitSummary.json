@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "54133b53-0665-5d5d-b4ef-fd707164056d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A plot visit joined with its plot and campaign: plot code, habitat, date, cover and taxa recorded",
+  "purposes": [
+    "plot visits with their plot",
+    "cover and taxa per plot visit",
+    "plot recording summary"
+  ],
+  "composes": {
+    "plotVisit": {
+      "model": "science.ecology.plot.plotVisit",
+      "dataset": "science.ecology.plot.samplePlotVisits"
+    },
+    "plot": {
+      "model": "science.ecology.plot.plot",
+      "dataset": "science.ecology.plot.samplePlots",
+      "join": "plotVisit.plot"
+    },
+    "visit": {
+      "model": "science.ecology.survey.visit",
+      "dataset": "science.ecology.survey.sampleVisits",
+      "join": "plotVisit.visit"
+    },
+    "campaign": {
+      "model": "science.ecology.survey.campaign",
+      "dataset": "science.ecology.survey.sampleCampaigns",
+      "join": "visit.campaign"
+    }
+  },
+  "fields": {
+    "plotCode": {
+      "type": "string",
+      "label": "Plot",
+      "from": "plot.code"
+    },
+    "habitat": {
+      "type": "code",
+      "label": "Habitat",
+      "reference": "science.ecology.transect.habitat",
+      "from": "plot.habitat"
+    },
+    "areaM2": {
+      "type": "number",
+      "label": "Area (m²)",
+      "from": "plot.areaM2"
+    },
+    "date": {
+      "type": "date",
+      "label": "Date",
+      "from": "plotVisit.date"
+    },
+    "campaignName": {
+      "type": "string",
+      "label": "Campaign",
+      "from": "campaign.name"
+    },
+    "recorder": {
+      "type": "string",
+      "label": "Recorder",
+      "from": "plotVisit.recorder"
+    },
+    "vegetationCover": {
+      "type": "number",
+      "label": "Vegetation %",
+      "from": "plotVisit.vegetationCover"
+    },
+    "taxa": {
+      "type": "integer",
+      "label": "Taxa recorded",
+      "from": "plotVisit.taxa"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bed839786aa8005a38dccf2ab701490ffea38625375bb208a82a759e0b50d90b"
+  }
+}

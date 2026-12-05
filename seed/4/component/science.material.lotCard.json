@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "f67b52b7-affa-51f2-956e-d9ab9b125d7e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Sodium nitrate",
+    "_subtitle": "Lot N2607-01, Lab 2, oxidizers shelf",
+    "children": {
+      "hazards": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "children": {
+          "oxidizer": {
+            "component": "badge",
+            "variant": "soft",
+            "tone": "danger",
+            "_text": "Oxidizer"
+          },
+          "irritant": {
+            "component": "badge",
+            "variant": "soft",
+            "tone": "warning",
+            "_text": "Irritant"
+          }
+        }
+      },
+      "expires": {
+        "component": "text",
+        "muted": true,
+        "_text": "Expires 1 July 2029"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The material’s name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The lot number and where it is kept"
+    },
+    {
+      "path": "children.hazards.children",
+      "description": "A badge per hazard class"
+    },
+    {
+      "path": "children.expires._text",
+      "description": "When it expires"
+    }
+  ],
+  "summary": "A lot of a material on a card: its name and lot number, hazards, where it is kept and when it expires",
+  "category": "content",
+  "purposes": [
+    "chemical lot card",
+    "hazards and location of a lot",
+    "reagent bottle at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9f84cbef215f95e85574d17c1a8846b87505cdb4e5f7195bb2f922b11989ef30"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "431a7e3c-890c-58a1-ab98-f0d28df446e5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "UV-Vis spectrometer",
+    "_subtitle": "Optica UV-1900, Lab 2",
+    "children": {
+      "facts": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "children": {
+          "status": {
+            "component": "badge",
+            "variant": "soft",
+            "tone": "success",
+            "_text": "Available"
+          },
+          "calibration": {
+            "component": "badge",
+            "variant": "outline",
+            "_text": "Calibration due 20 December 2026"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The instrument’s name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "Its make, model and room"
+    },
+    {
+      "path": "children.facts.children.status._text",
+      "description": "Its status"
+    },
+    {
+      "path": "children.facts.children.calibration._text",
+      "description": "When its calibration is due"
+    }
+  ],
+  "summary": "An instrument on a card: its name, make and model, where it is, its status and when calibration is due",
+  "category": "content",
+  "purposes": [
+    "instrument card",
+    "is the instrument available",
+    "when an instrument is next calibrated"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3629b205452f21a373286ac7ff39652f66d8a24ef8f52dea9cddae34991a671b"
+  }
+}

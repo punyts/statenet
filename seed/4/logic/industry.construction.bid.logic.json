@@ -75,10 +75,62 @@
           "value": "{{ round($.data.bidLines.{id}.quantity * $.data.bidLines.{id}.unitPrice, 2) }}"
         }
       ]
+    },
+    "totalOfBidPackagesOnLineTotal": {
+      "when": {
+        "path": "$.data.bidLines.{id}.lineTotal",
+        "if": "!!$.data.bidLines.{id}.package && !!at($.data.bidPackages, $.data.bidLines.{id}.package)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bidPackages.{{ $.data.bidLines.{id}.package }}.total",
+          "value": "{{ sumWhere($.data.bidLines, 'lineTotal', { package: $.data.bidLines.{id}.package }) }}"
+        }
+      ]
+    },
+    "totalOfBidPackagesOnJoin": {
+      "when": {
+        "path": "$.data.bidLines.{id}.package",
+        "if": "!!$trigger && !!at($.data.bidPackages, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bidPackages.{{ $trigger }}.total",
+          "value": "{{ sumWhere($.data.bidLines, 'lineTotal', { package: $trigger }) }}"
+        }
+      ]
+    },
+    "totalOfBidPackagesOnLeave": {
+      "when": {
+        "path": "$.data.bidLines.{id}.package",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.bidPackages, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bidPackages.{{ $previous }}.total",
+          "value": "{{ sumWhere($.data.bidLines, 'lineTotal', { package: $previous }) }}"
+        }
+      ]
+    },
+    "totalOfBidPackagesOnRemove": {
+      "when": {
+        "path": "$.data.bidLines.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.package && !!at($.data.bidPackages, $previous.package)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bidPackages.{{ $previous.package }}.total",
+          "value": "{{ sumWhere($.data.bidLines, 'lineTotal', { package: $previous.package }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:942652d1305d0d1a517814b87d4700bb61eb9155d49e2708934d9104e7798645"
+    "version": "2.0.0",
+    "hash": "sha256:824a7ce33be41e68821f198001788821c2dea7ee5711853d2826c6fffe912949"
   }
 }

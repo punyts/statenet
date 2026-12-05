@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "cf9bc0fd-b070-5d33-93ee-b86a3b4f4807",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Page design",
+    "_subtitle": "Chen Li",
+    "children": {
+      "hours": {
+        "component": "progress",
+        "size": "sm",
+        "_label": "Hours",
+        "showValue": true,
+        "value": 13.5,
+        "max": 40
+      },
+      "critical": {
+        "component": "badge",
+        "size": "sm",
+        "tone": "danger",
+        "_text": "Critical",
+        "hidden": true
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The task"
+    },
+    {
+      "path": "_subtitle",
+      "description": "Who it is assigned to"
+    },
+    {
+      "path": "children.hours.value",
+      "description": "The hours logged"
+    },
+    {
+      "path": "children.hours.max",
+      "description": "The estimate in hours"
+    },
+    {
+      "path": "children.critical.hidden",
+      "description": "Hides the critical mark"
+    },
+    {
+      "path": "children.critical._text",
+      "description": "The text of the mark"
+    }
+  ],
+  "summary": "A task on a card: its name, assignee, hours against the estimate and a mark when it is critical",
+  "category": "content",
+  "purposes": [
+    "task card",
+    "kanban card with progress",
+    "hours logged on a task"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:652e065e46f76800f697dbfe109b5f0c72421496309cd812ddbb7dc4ff49a4a3"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "147f637f-3ecc-5892-a1be-1769213f3507",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A lot joined with its material: the material’s hazards and storage group beside where the lot is kept",
+  "purposes": [
+    "lots with their hazards",
+    "what is stored where and how dangerous",
+    "stock with storage groups"
+  ],
+  "composes": {
+    "lot": {
+      "model": "science.material.lot",
+      "dataset": "science.material.sampleLots"
+    },
+    "material": {
+      "model": "science.material.material",
+      "dataset": "science.material.sampleMaterials",
+      "join": "lot.material"
+    }
+  },
+  "fields": {
+    "name": {
+      "type": "string",
+      "label": "Material",
+      "from": "material.name"
+    },
+    "casNumber": {
+      "type": "string",
+      "label": "CAS number",
+      "from": "material.casNumber"
+    },
+    "hazards": {
+      "type": "array",
+      "label": "Hazards",
+      "from": "material.hazards"
+    },
+    "storageGroup": {
+      "type": "string",
+      "label": "Storage group",
+      "from": "material.storageGroup"
+    },
+    "lotNumber": {
+      "type": "string",
+      "label": "Lot",
+      "from": "lot.lotNumber"
+    },
+    "location": {
+      "type": "string",
+      "label": "Location",
+      "from": "lot.location"
+    },
+    "expires": {
+      "type": "date",
+      "label": "Expires",
+      "from": "lot.expires"
+    },
+    "expired": {
+      "type": "boolean",
+      "label": "Expired",
+      "from": "lot.expired"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af705d7fa79ba38c7f805cf75c2272feb4b76e34786c4e11020ef291bdef47c4"
+  }
+}

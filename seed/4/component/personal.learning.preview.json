@@ -1,0 +1,219 @@
+{
+  "@part": {
+    "id": "82dc3cb1-0dff-575c-8867-42ea3a7d6a2f",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Learning",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "courses": {
+        "dataset": "personal.learning.sampleCourses"
+      },
+      "studySessions": {
+        "dataset": "personal.learning.sampleStudySessions"
+      },
+      "decks": {
+        "dataset": "personal.learning.sampleDecks"
+      },
+      "flashCards": {
+        "dataset": "personal.learning.sampleCards"
+      }
+    },
+    "logic": {
+      "personal.learning.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Learning",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Courses",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.courses",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.provider",
+              "children": {
+                "progress": {
+                  "component": "progress",
+                  "_label": "Progress",
+                  "<-value": "$row.progress",
+                  "max": 100,
+                  "showValue": true
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "lessonsDone": {
+                      "_term": "Lessons done",
+                      "field": "lessonsDone"
+                    },
+                    "lessons": {
+                      "_term": "Lessons",
+                      "field": "lessons"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "review-queue": {
+      "title": "Review a flash card: its front, the answer and a grade",
+      "root": {
+        "component": "panel",
+        "_title": "Review",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "card": {
+            "component": "card",
+            "placement": {
+              "span": 2
+            },
+            "<-_title": "$.data.flashCards.fc1.front",
+            "_subtitle": "Spanish · 4 due today",
+            "children": {
+              "answer": {
+                "component": "text",
+                "muted": true,
+                "<-_text": "$.data.flashCards.fc1.back"
+              },
+              "grade": {
+                "component": "toolbar",
+                "align": "end",
+                "overflow": "wrap",
+                "children": {
+                  "again": {
+                    "component": "button",
+                    "variant": "soft",
+                    "tone": "danger",
+                    "_title": "Again"
+                  },
+                  "hard": {
+                    "component": "button",
+                    "variant": "soft",
+                    "_title": "Hard"
+                  },
+                  "good": {
+                    "component": "button",
+                    "variant": "soft",
+                    "tone": "success",
+                    "_title": "Good"
+                  }
+                }
+              }
+            }
+          },
+          "due": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Due",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.flashCards",
+                "columns": {
+                  "front": {
+                    "_title": "Card",
+                    "field": "front",
+                    "minWidth": 120
+                  },
+                  "due": {
+                    "_title": "Due",
+                    "field": "due"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "progress-chart": {
+      "title": "Minutes studied per session as a chart",
+      "root": {
+        "component": "panel",
+        "_title": "Study time",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.studySessions",
+                "x": "date",
+                "series": {
+                  "minutes": {
+                    "field": "minutes",
+                    "_label": "Minutes"
+                  }
+                },
+                "_title": "Minutes"
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "total": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "This week",
+            "children": {
+              "minutes": {
+                "component": "stat",
+                "_label": "Minutes",
+                "value": 190
+              },
+              "sessions": {
+                "component": "stat",
+                "_label": "Sessions",
+                "value": 5
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f03b53313335a742ce42822550bec6a2edafb3e4e5f2e1d5234a8b1e03ee0ada"
+  }
+}

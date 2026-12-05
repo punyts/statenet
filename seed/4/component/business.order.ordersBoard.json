@@ -35,10 +35,21 @@
           }
         },
         "card": {
-          "component": "card",
-          "padding": "sm",
+          "component": "business.order.orderSummaryCard",
           "<-_title": "$row.number",
-          "<-_subtitle": "$row.partyName"
+          "<-_subtitle": "$row.partyName",
+          "children": {
+            "figures": {
+              "children": {
+                "items": {
+                  "<-value": "$row.itemCount"
+                },
+                "total": {
+                  "<-value": "$row.total"
+                }
+              }
+            }
+          }
         }
       }
     }
@@ -63,7 +74,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:1f0e017632bafb4562f1896894348ab551865bdbe789b0dce6c300b68944628e"
+    "version": "2.0.0",
+    "hash": "sha256:ca7ef27e3d19b28f19e32caa77f8431ce5dec38142f5f41304028a2c82576c2d"
   }
 }

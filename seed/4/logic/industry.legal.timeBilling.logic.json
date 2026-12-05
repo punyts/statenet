@@ -88,6 +88,58 @@
         }
       ]
     },
+    "feesOfLegalInvoicesOnAmount": {
+      "when": {
+        "path": "$.data.legalTime.{id}.amount",
+        "if": "!!$.data.legalTime.{id}.invoice && !!at($.data.legalInvoices, $.data.legalTime.{id}.invoice)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalInvoices.{{ $.data.legalTime.{id}.invoice }}.fees",
+          "value": "{{ sumWhere($.data.legalTime, 'amount', { invoice: $.data.legalTime.{id}.invoice }) }}"
+        }
+      ]
+    },
+    "feesOfLegalInvoicesOnJoin": {
+      "when": {
+        "path": "$.data.legalTime.{id}.invoice",
+        "if": "!!$trigger && !!at($.data.legalInvoices, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalInvoices.{{ $trigger }}.fees",
+          "value": "{{ sumWhere($.data.legalTime, 'amount', { invoice: $trigger }) }}"
+        }
+      ]
+    },
+    "feesOfLegalInvoicesOnLeave": {
+      "when": {
+        "path": "$.data.legalTime.{id}.invoice",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.legalInvoices, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalInvoices.{{ $previous }}.fees",
+          "value": "{{ sumWhere($.data.legalTime, 'amount', { invoice: $previous }) }}"
+        }
+      ]
+    },
+    "feesOfLegalInvoicesOnRemove": {
+      "when": {
+        "path": "$.data.legalTime.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.invoice && !!at($.data.legalInvoices, $previous.invoice)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalInvoices.{{ $previous.invoice }}.fees",
+          "value": "{{ sumWhere($.data.legalTime, 'amount', { invoice: $previous.invoice }) }}"
+        }
+      ]
+    },
     "numberUnique": {
       "when": {
         "path": "$.data.legalInvoices.{id}.number",
@@ -116,7 +168,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:eadbad09acfe3defac43cf6d9dedf5e3ea6bd6eeae9c5bd00451086fec239e54"
+    "version": "1.2.0",
+    "hash": "sha256:e01abc5fdcbcb8a1008a637c4cd7d1b10bc590340a0368e0f9992a93316087cb"
   }
 }

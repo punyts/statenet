@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "ca36f395-42b4-5e93-a8eb-0e2830fc2222",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "New library",
+    "_subtitle": "2027-06-30",
+    "children": {
+      "bar": {
+        "component": "progress",
+        "_label": "Raised",
+        "showValue": true,
+        "value": 25
+      },
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "md"
+        },
+        "children": {
+          "raised": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Raised",
+            "format": "currency",
+            "currency": "USD",
+            "value": 30000
+          },
+          "goal": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Goal",
+            "format": "currency",
+            "currency": "USD",
+            "value": 120000
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The campaign"
+    },
+    {
+      "path": "_subtitle",
+      "description": "When it ends"
+    },
+    {
+      "path": "children.bar.value",
+      "description": "Its progress in percent"
+    },
+    {
+      "path": "children.figures.children.raised.value",
+      "description": "What it raised"
+    },
+    {
+      "path": "children.figures.children.goal.value",
+      "description": "Its goal"
+    }
+  ],
+  "summary": "A campaign on a card: what it raised against its goal, as a bar and two figures",
+  "category": "content",
+  "purposes": [
+    "fundraising campaign card",
+    "raised against goal",
+    "appeal progress tile"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3ff537e6c6f941aac82cfea629867bc0b0213778c331b58e4ed2917ca2a51ff9"
+  }
+}

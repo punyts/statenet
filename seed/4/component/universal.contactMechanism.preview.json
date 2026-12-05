@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "33c41e66-7f29-5863-aed3-f2b308731562",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Contact details",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "contactMechanisms": {
+        "dataset": "universal.contactMechanism.sampleContactMechanisms"
+      },
+      "contactUses": {
+        "dataset": "universal.contactMechanism.sampleContactUses"
+      }
+    },
+    "logic": {
+      "universal.contactMechanism.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Contact details",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Address",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "country": {
+                "component": "selectField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Country",
+                "required": true,
+                "<-value": "$.data.contactMechanisms.a1.country",
+                "options": {
+                  "us": {
+                    "_label": "United States"
+                  },
+                  "de": {
+                    "_label": "Germany"
+                  },
+                  "fr": {
+                    "_label": "France"
+                  },
+                  "gb": {
+                    "_label": "United Kingdom"
+                  }
+                }
+              },
+              "lines": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Street and number",
+                "required": true,
+                "<-value": "$.data.contactMechanisms.a1.lines"
+              },
+              "locality": {
+                "component": "textField",
+                "_label": "City",
+                "<-value": "$.data.contactMechanisms.a1.locality"
+              },
+              "region": {
+                "component": "textField",
+                "_label": "State or region",
+                "<-value": "$.data.contactMechanisms.a1.region"
+              },
+              "postalCode": {
+                "component": "textField",
+                "_label": "Postal code",
+                "<-value": "$.data.contactMechanisms.a1.postalCode"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "save": {
+                  "component": "button",
+                  "_title": "Save address",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contact-details": {
+      "title": "A party’s contact card beside every way to reach them",
+      "root": {
+        "component": "panel",
+        "_title": "Contact",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "card": {
+            "component": "universal.contactMechanism.contactCard",
+            "placement": {
+              "span": 1
+            }
+          },
+          "all": {
+            "component": "table",
+            "placement": {
+              "span": 2
+            },
+            "<-items": "$.data.contactMechanisms",
+            "columns": {
+              "label": {
+                "_title": "Label",
+                "field": "label",
+                "sortable": true
+              },
+              "subtype": {
+                "_title": "Kind",
+                "field": "subtype",
+                "sortable": true
+              },
+              "formatted": {
+                "_title": "Detail",
+                "field": "formatted",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "map-pin": {
+      "title": "Addresses as pins on a map, with the picked one described",
+      "root": {
+        "component": "panel",
+        "_title": "On the map",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Addresses",
+            "lat": 46,
+            "lng": -30,
+            "zoom": 2,
+            "<-markers": "$.data.contactMechanisms"
+          },
+          "list": {
+            "component": "list",
+            "placement": {
+              "span": 1
+            },
+            "divided": true,
+            "<-items": "$.data.contactMechanisms",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.label"
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:096e0df5e6d8116d4de8b617ce14fe2ee1d326c16fa6ee666d4b4e97f53312c2"
+  }
+}

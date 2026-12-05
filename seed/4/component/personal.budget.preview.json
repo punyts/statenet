@@ -1,0 +1,391 @@
+{
+  "@part": {
+    "id": "916c2f6c-80b1-5c45-b538-f8c9310a9bf8",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Household budget",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "budgetAccounts": {
+        "dataset": "personal.budget.sampleAccounts"
+      },
+      "transactions": {
+        "dataset": "personal.budget.sampleTransactions"
+      },
+      "envelopes": {
+        "dataset": "personal.budget.sampleEnvelopes"
+      },
+      "bills": {
+        "dataset": "personal.budget.sampleBills"
+      },
+      "savingsGoals": {
+        "dataset": "personal.budget.sampleSavingsGoals"
+      }
+    },
+    "logic": {
+      "personal.budget.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Household budget",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "November budget",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.envelopes",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "children": {
+                "meter": {
+                  "component": "meter",
+                  "_label": "Spent",
+                  "<-value": "$row.spent",
+                  "<-max": "$row.amount",
+                  "format": "currency",
+                  "currency": "USD",
+                  "showValue": true
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "amount": {
+                      "_term": "Budgeted",
+                      "field": "amount",
+                      "format": "number"
+                    },
+                    "left": {
+                      "_term": "Left",
+                      "field": "left",
+                      "format": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "register": {
+      "title": "The transactions of every account: date, payee, category and amount",
+      "root": {
+        "component": "panel",
+        "_title": "Transactions",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "registerSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add transaction"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.transactions",
+            "columns": {
+              "payee": {
+                "_title": "Payee",
+                "field": "payee",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "category": {
+                "_title": "Category",
+                "field": "category",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "rent": {
+                    "_label": "Rent"
+                  },
+                  "utilities": {
+                    "_label": "Utilities"
+                  },
+                  "groceries": {
+                    "_label": "Groceries"
+                  },
+                  "eatingOut": {
+                    "_label": "Eating out"
+                  },
+                  "transport": {
+                    "_label": "Transport"
+                  },
+                  "health": {
+                    "_label": "Health"
+                  },
+                  "leisure": {
+                    "_label": "Leisure"
+                  },
+                  "income": {
+                    "_label": "Income"
+                  }
+                }
+              },
+              "account": {
+                "_title": "Account",
+                "field": "account",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "everyday": {
+                    "_label": "Everyday"
+                  },
+                  "rainy": {
+                    "_label": "Rainy day"
+                  },
+                  "visa": {
+                    "_label": "Visa"
+                  }
+                }
+              }
+            },
+            "<-filter": "#registerSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "monthly-chart": {
+      "title": "Budgeted against spent per category for the month, as bars",
+      "root": {
+        "component": "panel",
+        "_title": "Spending",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.envelopes",
+                "x": "name",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "Budgeted"
+                  },
+                  "spent": {
+                    "field": "spent",
+                    "_label": "Spent"
+                  }
+                },
+                "format": "currency",
+                "currency": "USD",
+                "_title": "By category"
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "totals": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "November",
+            "children": {
+              "income": {
+                "component": "stat",
+                "_label": "Income",
+                "value": 3800,
+                "format": "currency",
+                "currency": "USD"
+              },
+              "spent": {
+                "component": "stat",
+                "_label": "Spent",
+                "value": 1989,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      }
+    },
+    "goals": {
+      "title": "Savings goals with how far each has come",
+      "root": {
+        "component": "panel",
+        "_title": "Goals",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.savingsGoals",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.by",
+              "children": {
+                "progress": {
+                  "component": "progress",
+                  "_label": "Saved",
+                  "<-value": "$row.progress",
+                  "max": 100,
+                  "showValue": true
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "saved": {
+                      "_term": "Saved",
+                      "field": "saved",
+                      "format": "number"
+                    },
+                    "target": {
+                      "_term": "Target",
+                      "field": "target",
+                      "format": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bills": {
+      "title": "Bills with their amount, how often they come and when they are due",
+      "root": {
+        "component": "panel",
+        "_title": "Bills",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "billsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add bill"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.bills",
+            "columns": {
+              "payee": {
+                "_title": "Payee",
+                "field": "payee",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "due": {
+                "_title": "Due",
+                "field": "due",
+                "sortable": true
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "number"
+              },
+              "recurrence": {
+                "_title": "Repeats",
+                "field": "recurrence",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "daily": {
+                    "_label": "Daily"
+                  },
+                  "weekly": {
+                    "_label": "Weekly"
+                  },
+                  "monthly": {
+                    "_label": "Monthly"
+                  },
+                  "yearly": {
+                    "_label": "Yearly"
+                  }
+                }
+              },
+              "paid": {
+                "_title": "Paid",
+                "field": "paid",
+                "sortable": true,
+                "hideBelow": "sm",
+                "edit": "check"
+              }
+            },
+            "<-filter": "#billsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3e362e4cdbd8b16f15ecddb86ce492f74eb1f126887f0601612e43f5d8367b03"
+  }
+}

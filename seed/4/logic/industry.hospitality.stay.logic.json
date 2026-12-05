@@ -86,6 +86,82 @@
         }
       ]
     },
+    "totalOnAmount": {
+      "when": {
+        "path": "$.data.folioCharges.{id}.amount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.folioCharges.{id}.total",
+          "value": "{{ round(coalesce($.data.folioCharges.{id}.amount, 0) + coalesce($.data.folioCharges.{id}.tax, 0), 2) }}"
+        }
+      ]
+    },
+    "totalOnTax": {
+      "when": {
+        "path": "$.data.folioCharges.{id}.tax"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.folioCharges.{id}.total",
+          "value": "{{ round(coalesce($.data.folioCharges.{id}.amount, 0) + coalesce($.data.folioCharges.{id}.tax, 0), 2) }}"
+        }
+      ]
+    },
+    "balanceOfStaysOnTotal": {
+      "when": {
+        "path": "$.data.folioCharges.{id}.total",
+        "if": "!!$.data.folioCharges.{id}.stay && !!at($.data.stays, $.data.folioCharges.{id}.stay)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stays.{{ $.data.folioCharges.{id}.stay }}.balance",
+          "value": "{{ sumWhere($.data.folioCharges, 'total', { stay: $.data.folioCharges.{id}.stay }) }}"
+        }
+      ]
+    },
+    "balanceOfStaysOnJoin": {
+      "when": {
+        "path": "$.data.folioCharges.{id}.stay",
+        "if": "!!$trigger && !!at($.data.stays, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stays.{{ $trigger }}.balance",
+          "value": "{{ sumWhere($.data.folioCharges, 'total', { stay: $trigger }) }}"
+        }
+      ]
+    },
+    "balanceOfStaysOnLeave": {
+      "when": {
+        "path": "$.data.folioCharges.{id}.stay",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.stays, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stays.{{ $previous }}.balance",
+          "value": "{{ sumWhere($.data.folioCharges, 'total', { stay: $previous }) }}"
+        }
+      ]
+    },
+    "balanceOfStaysOnRemove": {
+      "when": {
+        "path": "$.data.folioCharges.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.stay && !!at($.data.stays, $previous.stay)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stays.{{ $previous.stay }}.balance",
+          "value": "{{ sumWhere($.data.folioCharges, 'total', { stay: $previous.stay }) }}"
+        }
+      ]
+    },
     "settledBeforeCheckout": {
       "when": {
         "path": "$.data.stays.{id}.status",
@@ -101,7 +177,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:eb8b007402feeb33c74b7acc573194abbf075c3cf16266612b0f58c09d325d79"
+    "version": "2.0.0",
+    "hash": "sha256:f2c16b4b7074380c539f949092a211e3eaf354f52983dbc7e1731d29a07d7e87"
   }
 }

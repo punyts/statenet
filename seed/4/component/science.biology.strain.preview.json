@@ -1,0 +1,344 @@
+{
+  "@part": {
+    "id": "061b02c3-b1aa-5706-9b71-17ea1169ea78",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Strains",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "strains": {
+        "dataset": "science.biology.strain.sampleStrains"
+      },
+      "stockVials": {
+        "dataset": "science.biology.strain.sampleStockVials"
+      }
+    },
+    "logic": {
+      "science.biology.strain.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Strains",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Strains",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "strainsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New strain"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.strains",
+            "columns": {
+              "designation": {
+                "_title": "Designation",
+                "field": "designation",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "sortable": true
+              },
+              "organismName": {
+                "_title": "Organism",
+                "field": "organismName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "biosafetyLevel": {
+                "_title": "BSL",
+                "field": "biosafetyLevel",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "bsl1": {
+                    "_label": "BSL-1"
+                  },
+                  "bsl2": {
+                    "_label": "BSL-2"
+                  },
+                  "bsl3": {
+                    "_label": "BSL-3"
+                  },
+                  "bsl4": {
+                    "_label": "BSL-4"
+                  }
+                }
+              },
+              "genotype": {
+                "_title": "Genotype",
+                "field": "genotype",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "archived": {
+                    "_label": "Archived"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                }
+              }
+            },
+            "<-filter": "#strainsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "stock-box": {
+      "title": "A freezer box of strain stocks as a grid of positions with each vial",
+      "root": {
+        "component": "panel",
+        "_title": "Strain box 1",
+        "_description": "Freezer 1, rack B, −80 °C",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "stocked": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Stocked",
+                    "value": 5
+                  }
+                }
+              },
+              "thawed": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Thawed",
+                    "value": 1
+                  }
+                }
+              },
+              "free": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Free places",
+                    "value": 75
+                  }
+                }
+              }
+            }
+          },
+          "grid": {
+            "component": "recordGrid",
+            "<-records": "$.data.stockVials",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 3.5)",
+                "itemheight": "calc({size.control.md} * 2.5)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.position",
+              "<-_subtitle": "$row.code"
+            }
+          }
+        }
+      }
+    },
+    "strain-detail": {
+      "title": "One strain: its organism and genotype beside its stock vials",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.strains.mgGfp.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Strain",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.strains.mgGfp",
+                "items": {
+                  "designation": {
+                    "_term": "Designation",
+                    "field": "designation"
+                  },
+                  "organismName": {
+                    "_term": "Organism",
+                    "field": "organismName"
+                  },
+                  "genotype": {
+                    "_term": "Genotype",
+                    "field": "genotype"
+                  },
+                  "source": {
+                    "_term": "Source",
+                    "field": "source",
+                    "options": {
+                      "repository": {
+                        "_label": "Culture collection"
+                      },
+                      "collaborator": {
+                        "_label": "Collaborator"
+                      },
+                      "inHouse": {
+                        "_label": "Made in house"
+                      },
+                      "isolate": {
+                        "_label": "Environmental isolate"
+                      }
+                    }
+                  },
+                  "biosafetyLevel": {
+                    "_term": "Biosafety level",
+                    "field": "biosafetyLevel",
+                    "options": {
+                      "bsl1": {
+                        "_label": "BSL-1"
+                      },
+                      "bsl2": {
+                        "_label": "BSL-2"
+                      },
+                      "bsl3": {
+                        "_label": "BSL-3"
+                      },
+                      "bsl4": {
+                        "_label": "BSL-4"
+                      }
+                    }
+                  },
+                  "receivedOn": {
+                    "_term": "Received",
+                    "field": "receivedOn"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "archived": {
+                        "_label": "Archived"
+                      },
+                      "retired": {
+                        "_label": "Retired"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "vials",
+            "children": {
+              "vials": {
+                "component": "table",
+                "<-items": "$.data.stockVials",
+                "columns": {
+                  "code": {
+                    "_title": "Vial",
+                    "field": "code",
+                    "minWidth": 120
+                  },
+                  "position": {
+                    "_title": "Position",
+                    "field": "position"
+                  },
+                  "frozenOn": {
+                    "_title": "Frozen",
+                    "field": "frozenOn"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "stocked": {
+                        "_label": "Stocked"
+                      },
+                      "thawed": {
+                        "_label": "Thawed"
+                      },
+                      "discarded": {
+                        "_label": "Discarded"
+                      }
+                    }
+                  }
+                },
+                "where": {
+                  "strain": "mgGfp"
+                },
+                "placement": {
+                  "_tab": "Stock vials"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2703363c97fe0b5c0429430c39b0d1bab8c5eeeed565517dd541c96567b6ddbd"
+  }
+}

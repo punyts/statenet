@@ -1,0 +1,610 @@
+{
+  "@part": {
+    "id": "c84c00db-1bec-53c7-a25d-eb3f047f9029",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Accounting",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "cashEntries": {
+        "dataset": "business.accounting.sampleCashEntries"
+      },
+      "ledgerAccounts": {
+        "dataset": "business.accounting.sampleLedgerAccounts"
+      },
+      "accountingPeriods": {
+        "dataset": "business.accounting.sampleAccountingPeriods"
+      },
+      "journalEntries": {
+        "dataset": "business.accounting.sampleJournalEntries"
+      },
+      "journalLines": {
+        "dataset": "business.accounting.sampleJournalLines"
+      },
+      "bankLines": {
+        "dataset": "business.accounting.sampleBankLines"
+      },
+      "statementRows": {
+        "dataset": "business.accounting.sampleStatementRows"
+      }
+    },
+    "logic": {
+      "business.accounting.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Accounting",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Cash book",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "cashBookSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add entry"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.cashEntries",
+            "columns": {
+              "memo": {
+                "_title": "Memo",
+                "field": "memo",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "direction": {
+                "_title": "In or out",
+                "field": "direction",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "in": {
+                    "_label": "In"
+                  },
+                  "out": {
+                    "_label": "Out"
+                  }
+                }
+              },
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "category": {
+                "_title": "Category",
+                "field": "category",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "sales": {
+                    "_label": "Sales"
+                  },
+                  "fees": {
+                    "_label": "Fees"
+                  },
+                  "supplies": {
+                    "_label": "Supplies"
+                  },
+                  "rent": {
+                    "_label": "Rent"
+                  },
+                  "travel": {
+                    "_label": "Travel"
+                  },
+                  "utilities": {
+                    "_label": "Utilities"
+                  },
+                  "owner": {
+                    "_label": "Owner"
+                  },
+                  "other": {
+                    "_label": "Other"
+                  }
+                }
+              }
+            },
+            "<-filter": "#cashBookSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "ledger": {
+      "title": "The general ledger: posted lines by account with debits and credits",
+      "root": {
+        "component": "panel",
+        "_title": "General ledger",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "ledgerSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.journalLines",
+            "columns": {
+              "accountName": {
+                "_title": "Account",
+                "field": "accountName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "debit": {
+                "_title": "Debit",
+                "field": "debit",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "credit": {
+                "_title": "Credit",
+                "field": "credit",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "memo": {
+                "_title": "Memo",
+                "field": "memo",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#ledgerSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "entry-form": {
+      "title": "Write a journal entry: its date and memo, and lines of debits and credits that m",
+      "root": {
+        "component": "panel",
+        "_title": "Journal entry",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "date": {
+                "component": "dateField",
+                "_label": "Date",
+                "<-value": "$.data.journalEntries.je202.date"
+              },
+              "memo": {
+                "component": "textField",
+                "_label": "Memo",
+                "<-value": "$.data.journalEntries.je202.memo"
+              },
+              "lines": {
+                "component": "table",
+                "placement": {
+                  "span": 2
+                },
+                "<-items": "$.data.journalEntries.je202.lines",
+                "columns": {
+                  "account": {
+                    "_title": "Account",
+                    "field": "account",
+                    "edit": "select",
+                    "options": {
+                      "bank": {
+                        "_label": "Cash at bank"
+                      },
+                      "rent": {
+                        "_label": "Rent"
+                      },
+                      "sales": {
+                        "_label": "Sales"
+                      },
+                      "receivable": {
+                        "_label": "Accounts receivable"
+                      }
+                    }
+                  },
+                  "debit": {
+                    "_title": "Debit",
+                    "field": "debit",
+                    "align": "end",
+                    "edit": "number",
+                    "format": "number",
+                    "total": "sum"
+                  },
+                  "credit": {
+                    "_title": "Credit",
+                    "field": "credit",
+                    "align": "end",
+                    "edit": "number",
+                    "format": "number",
+                    "total": "sum"
+                  }
+                }
+              },
+              "note": {
+                "component": "alert",
+                "placement": {
+                  "span": 2
+                },
+                "tone": "info",
+                "_text": "Debits and credits must be equal before the entry is posted."
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Post",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "chart-of-accounts": {
+      "title": "The chart of accounts as a tree beside the account picked",
+      "root": {
+        "component": "panel",
+        "_title": "Chart of accounts",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "tree",
+            "placement": {
+              "span": 1
+            },
+            "<-records": "$.data.ledgerAccounts",
+            "parentField": "parent",
+            "labelField": "name",
+            "selectable": "single",
+            "expanded": [
+              "assets",
+              "liabilities",
+              "revenue",
+              "expenses"
+            ],
+            "row": {
+              "component": "text",
+              "truncate": 1,
+              "<-_text": "$row.name"
+            }
+          },
+          "detail": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Account",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.ledgerAccounts.bank",
+                "items": {
+                  "code": {
+                    "_term": "Code",
+                    "field": "code"
+                  },
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  },
+                  "accountType": {
+                    "_term": "Type",
+                    "field": "accountType",
+                    "options": {
+                      "asset": {
+                        "_label": "Asset"
+                      },
+                      "liability": {
+                        "_label": "Liability"
+                      },
+                      "equity": {
+                        "_label": "Equity"
+                      },
+                      "revenue": {
+                        "_label": "Revenue"
+                      },
+                      "expense": {
+                        "_label": "Expense"
+                      }
+                    }
+                  },
+                  "balance": {
+                    "_term": "Balance",
+                    "field": "balance",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "trial-balance": {
+      "title": "Every account with its balance, debits beside credits",
+      "root": {
+        "component": "panel",
+        "_title": "Trial balance",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.ledgerAccounts",
+            "columns": {
+              "name": {
+                "_title": "Account",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "balance": {
+                "_title": "Balance",
+                "field": "balance",
+                "sortable": true,
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "accountType": {
+                "_title": "Type",
+                "field": "accountType",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "asset": {
+                    "_label": "Asset"
+                  },
+                  "liability": {
+                    "_label": "Liability"
+                  },
+                  "equity": {
+                    "_label": "Equity"
+                  },
+                  "revenue": {
+                    "_label": "Revenue"
+                  },
+                  "expense": {
+                    "_label": "Expense"
+                  }
+                }
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "income-statement": {
+      "title": "An income statement: revenue, expenses and the result, this period against the l",
+      "root": {
+        "component": "panel",
+        "_title": "Income statement",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "x": "label",
+                "format": "currency",
+                "currency": "USD",
+                "<-records": "$.data.statementRows",
+                "series": {
+                  "amount": {
+                    "field": "amount",
+                    "_label": "This period"
+                  },
+                  "prior": {
+                    "field": "prior",
+                    "_label": "Last period"
+                  }
+                },
+                "_title": "This period and last"
+              }
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Statement",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.statementRows",
+                "groupBy": "section",
+                "columns": {
+                  "label": {
+                    "_title": "Line",
+                    "field": "label"
+                  },
+                  "amount": {
+                    "_title": "This period",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "prior": {
+                    "_title": "Last period",
+                    "field": "prior",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "USD",
+                    "hideBelow": "sm"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bank-reconciliation": {
+      "title": "Bank statement lines beside the ledger, each matched or waiting to be matched",
+      "root": {
+        "component": "panel",
+        "_title": "Bank reconciliation",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "bank": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Bank statement",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.bankLines",
+                "columns": {
+                  "description": {
+                    "_title": "Description",
+                    "field": "description"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end",
+                    "format": "number"
+                  },
+                  "reconciled": {
+                    "_title": "Matched",
+                    "field": "reconciled",
+                    "edit": "check",
+                    "align": "center"
+                  }
+                }
+              }
+            }
+          },
+          "ledger": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Ledger",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.journalLines",
+                "columns": {
+                  "memo": {
+                    "_title": "Memo",
+                    "field": "memo"
+                  },
+                  "debit": {
+                    "_title": "Debit",
+                    "field": "debit",
+                    "align": "end",
+                    "format": "number"
+                  },
+                  "credit": {
+                    "_title": "Credit",
+                    "field": "credit",
+                    "align": "end",
+                    "format": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e08a4fd5449d133bbc836d9c684e48bf0914ca503ec5949470f3dd2686fd7f3"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "@part": {
+    "id": "20377572-33ed-5e2f-93db-1a5c5ee02fbd",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Home",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "rooms": {
+        "dataset": "personal.home.sampleRooms"
+      },
+      "homeAssets": {
+        "dataset": "personal.home.sampleHomeAssets"
+      },
+      "maintenanceTasks": {
+        "dataset": "personal.home.sampleMaintenance"
+      },
+      "meterReadings": {
+        "dataset": "personal.home.sampleMeterReadings"
+      }
+    },
+    "logic": {
+      "personal.home.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Home",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Rooms",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Home",
+            "children": {
+              "tree": {
+                "component": "tree",
+                "<-records": "$.data.rooms",
+                "parentField": "parent",
+                "labelField": "name",
+                "selectable": "single",
+                "expanded": [
+                  "home"
+                ],
+                "row": {
+                  "component": "text",
+                  "truncate": 1,
+                  "<-_text": "$row.name"
+                }
+              }
+            }
+          },
+          "things": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Living room",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.homeAssets",
+                "where": {
+                  "room": "living"
+                },
+                "columns": {
+                  "name": {
+                    "_title": "Thing",
+                    "field": "name",
+                    "minWidth": 140
+                  },
+                  "tag": {
+                    "_title": "Tag",
+                    "field": "tag"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "inventory": {
+      "title": "Everything in a home as cards with value and warranty, for insurance",
+      "root": {
+        "component": "panel",
+        "_title": "Inventory",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.homeAssets",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.tag",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "subtype": {
+                      "_term": "Kind",
+                      "field": "subtype",
+                      "options": {
+                        "appliance": {
+                          "_label": "Appliance"
+                        },
+                        "vehicle": {
+                          "_label": "Vehicle"
+                        },
+                        "furniture": {
+                          "_label": "Furniture"
+                        },
+                        "electronics": {
+                          "_label": "Electronics"
+                        }
+                      }
+                    },
+                    "room": {
+                      "_term": "Room",
+                      "field": "room",
+                      "options": {
+                        "kitchen": {
+                          "_label": "Kitchen"
+                        },
+                        "living": {
+                          "_label": "Living room"
+                        },
+                        "bedroom": {
+                          "_label": "Bedroom"
+                        },
+                        "hall": {
+                          "_label": "Hall"
+                        }
+                      }
+                    },
+                    "amount": {
+                      "_term": "Value",
+                      "field": "amount",
+                      "format": "number"
+                    },
+                    "warrantyUntil": {
+                      "_term": "Warranty until",
+                      "field": "warrantyUntil"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "maintenance-calendar": {
+      "title": "Home maintenance jobs on a month calendar by due date",
+      "root": {
+        "component": "panel",
+        "_title": "Maintenance",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "nextDue",
+            "titleField": "title",
+            "<-records": "$.data.maintenanceTasks"
+          }
+        }
+      }
+    },
+    "meter-chart": {
+      "title": "Electricity used per month as bars, with the readings",
+      "root": {
+        "component": "panel",
+        "_title": "Electricity",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.meterReadings",
+                "x": "date",
+                "series": {
+                  "usage": {
+                    "field": "usage",
+                    "_label": "kWh"
+                  }
+                },
+                "_title": "kWh a month"
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "readings": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Readings",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.meterReadings",
+                "columns": {
+                  "date": {
+                    "_title": "On",
+                    "field": "date",
+                    "minWidth": 104
+                  },
+                  "reading": {
+                    "_title": "Reading",
+                    "field": "reading",
+                    "align": "end"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1051cf569b6eba3c180c70a6e349fb7a7690ed2d5430af7807220b2db674344f"
+  }
+}

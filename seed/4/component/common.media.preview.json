@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "1a8cfd6d-5ca2-5d76-8eb4-2fcd88536f82",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Media",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "albums": {
+        "dataset": "common.media.sampleAlbums"
+      },
+      "mediaItems": {
+        "dataset": "common.media.sampleMediaItems"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Media",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Gallery",
+        "children": {
+          "grid": {
+            "component": "recordGrid",
+            "<-records": "$.data.mediaItems",
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.takenAt",
+              "children": {
+                "kind": {
+                  "component": "badge",
+                  "variant": "soft",
+                  "<-_text": "$row.kind"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "player": {
+      "title": "Play a video or recording, with its details beside it",
+      "root": {
+        "component": "panel",
+        "_title": "Keynote",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "player": {
+            "component": "mediaPlayer",
+            "placement": {
+              "span": 2
+            },
+            "kind": "video",
+            "_label": "Keynote"
+          },
+          "details": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Details",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.mediaItems.m3",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "album": {
+                    "_term": "Album",
+                    "field": "album"
+                  },
+                  "takenAt": {
+                    "_term": "Taken",
+                    "field": "takenAt"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "uploader": {
+      "title": "Upload photos, video and audio into an album",
+      "root": {
+        "component": "panel",
+        "_title": "Upload",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "album": {
+                "component": "selectField",
+                "_label": "Album",
+                "value": "launch",
+                "options": {
+                  "launch": {
+                    "_label": "Launch"
+                  },
+                  "office": {
+                    "_label": "Office"
+                  },
+                  "team": {
+                    "_label": "Team day"
+                  }
+                }
+              },
+              "files": {
+                "component": "fileField",
+                "_label": "Files",
+                "accept": [
+                  "image/*",
+                  "video/*",
+                  "audio/*"
+                ],
+                "maxFiles": 50
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Upload",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "album-board": {
+      "title": "Media items in a column per album, moved between albums by drag",
+      "root": {
+        "component": "panel",
+        "_title": "Albums",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.mediaItems",
+            "columnField": "album",
+            "labelField": "title",
+            "movable": true,
+            "columns": {
+              "launch": {
+                "_title": "Launch"
+              },
+              "office": {
+                "_title": "Office"
+              },
+              "team": {
+                "_title": "Team day"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.kind"
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d936ef9d94f148c127a7f9a942048ef8dd92bd50be36e4f79b923c6c2b3ef9c"
+  }
+}

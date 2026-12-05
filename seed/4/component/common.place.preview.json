@@ -1,0 +1,160 @@
+{
+  "@part": {
+    "id": "8c8c378f-40f1-5911-9389-57ff9263fa97",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Places",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "places": {
+        "dataset": "common.place.samplePlaces"
+      }
+    },
+    "logic": {
+      "common.place.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Places",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Places",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Places",
+            "lat": 46,
+            "lng": -30,
+            "zoom": 2,
+            "<-markers": "$.data.places"
+          },
+          "list": {
+            "component": "list",
+            "placement": {
+              "span": 1
+            },
+            "divided": true,
+            "<-items": "$.data.places",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.name"
+            }
+          }
+        }
+      }
+    },
+    "place-tree": {
+      "title": "Places inside places as an expandable tree",
+      "root": {
+        "component": "panel",
+        "_title": "Places",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "tree",
+            "placement": {
+              "span": 1
+            },
+            "<-records": "$.data.places",
+            "parentField": "parent",
+            "labelField": "name",
+            "selectable": "single",
+            "expanded": [
+              "hq",
+              "tower",
+              "floor2"
+            ],
+            "row": {
+              "component": "text",
+              "truncate": 1,
+              "<-_text": "$row.name"
+            }
+          },
+          "detail": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Place",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.places.roomA",
+                "items": {
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  },
+                  "placeType": {
+                    "_term": "Kind",
+                    "field": "placeType"
+                  },
+                  "capacity": {
+                    "_term": "Capacity",
+                    "field": "capacity"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "floor-plan": {
+      "title": "The rooms of a floor as tiles with their capacity",
+      "root": {
+        "component": "panel",
+        "_title": "Second floor",
+        "children": {
+          "rooms": {
+            "component": "recordGrid",
+            "<-records": "$.data.places",
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.placeType",
+              "children": {
+                "cap": {
+                  "component": "stat",
+                  "_label": "Seats",
+                  "<-value": "$row.capacity"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:318636f2c3cdcba4539a4b7f4bc8f049cac0a61c5548111483356cc511122299"
+  }
+}

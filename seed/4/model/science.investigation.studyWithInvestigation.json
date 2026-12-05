@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "a02b577e-935e-56ee-a166-ed8607f2f262",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A study joined with its investigation and the study it is part of: titles, lead and status",
+  "purposes": [
+    "studies with their project",
+    "work packages across projects",
+    "which investigation a study is in"
+  ],
+  "composes": {
+    "study": {
+      "model": "science.investigation.study",
+      "dataset": "science.investigation.sampleStudies"
+    },
+    "investigation": {
+      "model": "science.investigation.investigation",
+      "dataset": "science.investigation.sampleInvestigations",
+      "join": "study.investigation"
+    },
+    "partOf": {
+      "model": "science.investigation.study",
+      "dataset": "science.investigation.sampleStudies",
+      "join": "study.parent"
+    }
+  },
+  "fields": {
+    "title": {
+      "type": "string",
+      "label": "Study",
+      "from": "study.title"
+    },
+    "lead": {
+      "type": "string",
+      "label": "Lead",
+      "from": "study.lead"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "study.status"
+    },
+    "investigationTitle": {
+      "type": "string",
+      "label": "Investigation",
+      "from": "investigation.title"
+    },
+    "investigationStatus": {
+      "type": "string",
+      "label": "Investigation status",
+      "from": "investigation.status"
+    },
+    "partOf": {
+      "type": "string",
+      "label": "Part of",
+      "from": "partOf.title"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:27d55c6c231e8ca84e6cc871d1473f586d4e59ffb2c3f7094e24c54a0e0d8746"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "@part": {
+    "id": "d52674d7-7d0c-5cba-a0a5-e75213ab3b68",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Reactions",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "reactions": {
+        "dataset": "science.chemistry.reaction.sampleReactions"
+      },
+      "reactionComponents": {
+        "dataset": "science.chemistry.reaction.sampleComponents"
+      }
+    },
+    "logic": {
+      "science.chemistry.reaction.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Reactions",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Reactions",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "reactionListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New reaction"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.reactions",
+            "columns": {
+              "title": {
+                "_title": "Reaction",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "running": {
+                    "_label": "Running"
+                  },
+                  "workup": {
+                    "_label": "Work-up"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "failed": {
+                    "_label": "Failed"
+                  }
+                }
+              },
+              "chemistName": {
+                "_title": "Chemist",
+                "field": "chemistName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "notebookPage": {
+                "_title": "Page",
+                "field": "notebookPage",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "startedOn": {
+                "_title": "Started",
+                "field": "startedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "yieldPercent": {
+                "_title": "Yield %",
+                "field": "yieldPercent",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#reactionListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "reaction-detail": {
+      "title": "A reaction: its conditions and yield beside its components",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.reactions.rx101.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Conditions",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.reactions.rx101",
+                "items": {
+                  "scheme": {
+                    "_term": "Scheme",
+                    "field": "scheme"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "running": {
+                        "_label": "Running"
+                      },
+                      "workup": {
+                        "_label": "Work-up"
+                      },
+                      "completed": {
+                        "_label": "Completed"
+                      },
+                      "failed": {
+                        "_label": "Failed"
+                      }
+                    }
+                  },
+                  "chemistName": {
+                    "_term": "Chemist",
+                    "field": "chemistName"
+                  },
+                  "notebookPage": {
+                    "_term": "Page",
+                    "field": "notebookPage"
+                  },
+                  "conditions": {
+                    "_term": "Conditions",
+                    "field": "conditions"
+                  },
+                  "atmosphere": {
+                    "_term": "Atmosphere",
+                    "field": "atmosphere"
+                  },
+                  "durationHours": {
+                    "_term": "Duration (h)",
+                    "field": "durationHours",
+                    "format": "number"
+                  },
+                  "yieldPercent": {
+                    "_term": "Yield",
+                    "field": "yieldPercent",
+                    "format": "percent"
+                  }
+                }
+              }
+            }
+          },
+          "components": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Components",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.reactionComponents",
+                "columns": {
+                  "name": {
+                    "_title": "Substance",
+                    "field": "name",
+                    "minWidth": 120
+                  },
+                  "role": {
+                    "_title": "Role",
+                    "field": "role",
+                    "options": {
+                      "reactant": {
+                        "_label": "Reactant"
+                      },
+                      "reagent": {
+                        "_label": "Reagent"
+                      },
+                      "catalyst": {
+                        "_label": "Catalyst"
+                      },
+                      "solvent": {
+                        "_label": "Solvent"
+                      },
+                      "product": {
+                        "_label": "Product"
+                      }
+                    }
+                  },
+                  "millimoles": {
+                    "_title": "mmol",
+                    "field": "millimoles",
+                    "align": "end"
+                  },
+                  "equivalents": {
+                    "_title": "Equiv.",
+                    "field": "equivalents",
+                    "align": "end",
+                    "hideBelow": "sm"
+                  }
+                },
+                "groupBy": "role",
+                "where": {
+                  "reaction": "rx101"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "reaction-board": {
+      "title": "Reactions in a column per status, from planned to completed",
+      "root": {
+        "component": "panel",
+        "_title": "Bench",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.reactions",
+            "columnField": "status",
+            "columns": {
+              "planned": {
+                "_title": "Planned"
+              },
+              "running": {
+                "_title": "Running"
+              },
+              "workup": {
+                "_title": "Work-up"
+              },
+              "completed": {
+                "_title": "Completed"
+              },
+              "failed": {
+                "_title": "Failed"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.chemistName"
+            },
+            "labelField": "title"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b9f77f90de0e8849af523bfde5d92bcd55bab2478f0e47f2415937e1410c01ff"
+  }
+}

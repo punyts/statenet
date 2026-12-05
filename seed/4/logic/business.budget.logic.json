@@ -14,6 +14,58 @@
   },
   "params": {},
   "rules": {
+    "totalOfBudgetsOnAmount": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.amount",
+        "if": "!!$.data.budgetLines.{id}.budget && !!at($.data.budgets, $.data.budgetLines.{id}.budget)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgets.{{ $.data.budgetLines.{id}.budget }}.total",
+          "value": "{{ sumWhere($.data.budgetLines, 'amount', { budget: $.data.budgetLines.{id}.budget }) }}"
+        }
+      ]
+    },
+    "totalOfBudgetsOnJoin": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.budget",
+        "if": "!!$trigger && !!at($.data.budgets, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgets.{{ $trigger }}.total",
+          "value": "{{ sumWhere($.data.budgetLines, 'amount', { budget: $trigger }) }}"
+        }
+      ]
+    },
+    "totalOfBudgetsOnLeave": {
+      "when": {
+        "path": "$.data.budgetLines.{id}.budget",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.budgets, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgets.{{ $previous }}.total",
+          "value": "{{ sumWhere($.data.budgetLines, 'amount', { budget: $previous }) }}"
+        }
+      ]
+    },
+    "totalOfBudgetsOnRemove": {
+      "when": {
+        "path": "$.data.budgetLines.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.budget && !!at($.data.budgets, $previous.budget)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.budgets.{{ $previous.budget }}.total",
+          "value": "{{ sumWhere($.data.budgetLines, 'amount', { budget: $previous.budget }) }}"
+        }
+      ]
+    },
     "budgetFlow": {
       "when": {
         "path": "$.data.budgets.{id}.status",
@@ -100,7 +152,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:6dc442f04ee35682357beca12cc67618f7bce9df695be6ae9b938319553619a1"
+    "version": "1.2.0",
+    "hash": "sha256:dedea278b732ed9ab21f414d35083497396a77108ff5a50ac3a30c149cbbd570"
   }
 }

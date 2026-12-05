@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "705ab131-3b5c-5ad7-afc5-33d539479de3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "Acme Corporation",
+    "_subtitle": "Ben Okafor",
+    "children": {
+      "tier": {
+        "component": "badge",
+        "variant": "soft",
+        "tone": "accent",
+        "_text": "Gold"
+      },
+      "credit": {
+        "component": "stat",
+        "_label": "Credit limit",
+        "format": "currency",
+        "currency": "USD",
+        "value": 50000
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The customer name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The account manager"
+    },
+    {
+      "path": "children.tier._text",
+      "description": "The tier"
+    },
+    {
+      "path": "children.credit.value",
+      "description": "The credit limit"
+    }
+  ],
+  "summary": "A customer on a card: name, tier, account manager and credit limit",
+  "category": "content",
+  "purposes": [
+    "customer card",
+    "account summary of a customer",
+    "tier and account manager at a glance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d8e82bd9d72e494b0538fadb445ce86f0834a7b8fd5375bc6adb2f29cea81c1b"
+  }
+}

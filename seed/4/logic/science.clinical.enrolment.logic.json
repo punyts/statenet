@@ -53,6 +53,45 @@
         }
       ]
     },
+    "visitCountOfParticipantsOnJoin": {
+      "when": {
+        "path": "$.data.studyVisits.{id}.participant",
+        "if": "!!$trigger && !!at($.data.participants, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.participants.{{ $trigger }}.visitCount",
+          "value": "{{ countWhere($.data.studyVisits, { participant: $trigger }) }}"
+        }
+      ]
+    },
+    "visitCountOfParticipantsOnLeave": {
+      "when": {
+        "path": "$.data.studyVisits.{id}.participant",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.participants, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.participants.{{ $previous }}.visitCount",
+          "value": "{{ countWhere($.data.studyVisits, { participant: $previous }) }}"
+        }
+      ]
+    },
+    "visitCountOfParticipantsOnRemove": {
+      "when": {
+        "path": "$.data.studyVisits.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.participant && !!at($.data.participants, $previous.participant)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.participants.{{ $previous.participant }}.visitCount",
+          "value": "{{ countWhere($.data.studyVisits, { participant: $previous.participant }) }}"
+        }
+      ]
+    },
     "enrolledOn": {
       "when": {
         "path": "$.data.enrolments.{id}.status",
@@ -131,7 +170,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:8dfecc28cf62e4b5697de5d14167668ddcdc80d239c7db73cc8c5cbd79153282"
+    "version": "2.0.0",
+    "hash": "sha256:ac39b01ea8c673b2eeb97d6805d004f81abe67a45cee1fe530cbc4a3640894a8"
   }
 }

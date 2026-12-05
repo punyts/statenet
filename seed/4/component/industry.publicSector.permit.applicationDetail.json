@@ -98,6 +98,11 @@
                 "field": "valuation",
                 "format": "currency"
               },
+              "fees": {
+                "_term": "Fees",
+                "field": "fees",
+                "format": "currency"
+              },
               "submittedOn": {
                 "_term": "Submitted",
                 "field": "submittedOn"
@@ -150,6 +155,9 @@
                 "hideBelow": "sm"
               }
             },
+            "where": {
+              "application": "bp2611"
+            },
             "placement": {
               "_tab": "Review"
             }
@@ -167,7 +175,8 @@
                 "_title": "Amount",
                 "field": "amount",
                 "align": "end",
-                "format": "currency"
+                "format": "currency",
+                "total": "sum"
               },
               "status": {
                 "_title": "Status",
@@ -187,6 +196,9 @@
                   }
                 }
               }
+            },
+            "where": {
+              "application": "bp2611"
             },
             "placement": {
               "_tab": "Fees"
@@ -213,7 +225,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:816323412009116707be0f93d01110c62686cc683e424afc569d08588b91a267"
+    "version": "1.1.0",
+    "hash": "sha256:77d0dfb1fa87f831da2f670285ce0d42dfcc0f2a478f07a6aab1a8af5687a3e4"
   }
 }

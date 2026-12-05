@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "33c15dcc-0066-564d-ba3c-3d0dbacb5574",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A booking joined with its trip: the trip’s name and dates beside the provider and cost",
+  "purposes": [
+    "bookings with their trip",
+    "what each trip has booked",
+    "booking costs by trip"
+  ],
+  "composes": {
+    "booking": {
+      "model": "personal.travel.booking",
+      "dataset": "personal.travel.sampleBookings"
+    },
+    "trip": {
+      "model": "personal.travel.trip",
+      "dataset": "personal.travel.sampleTrips",
+      "join": "booking.trip"
+    }
+  },
+  "fields": {
+    "provider": {
+      "type": "string",
+      "label": "Provider",
+      "from": "booking.provider"
+    },
+    "confirmation": {
+      "type": "string",
+      "label": "Confirmation",
+      "from": "booking.confirmation"
+    },
+    "cost": {
+      "type": "number",
+      "label": "Cost",
+      "from": "booking.cost"
+    },
+    "tripName": {
+      "type": "string",
+      "label": "Trip",
+      "from": "trip.name"
+    },
+    "fromDate": {
+      "type": "date",
+      "label": "From",
+      "from": "trip.fromDate"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru",
+      "from": "trip.thruDate"
+    },
+    "share": {
+      "type": "number",
+      "label": "Share of the trip (%)",
+      "expression": "$.trip && $.trip.cost > 0 ? round($.booking.cost / $.trip.cost * 100, 1) : 0"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7cc618d6d0ca76c4edf078e8a7296831ff0de2426cf81f1b948d41c652827919"
+  }
+}

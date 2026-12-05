@@ -1,0 +1,301 @@
+{
+  "@part": {
+    "id": "5f171a29-0d1c-5fe2-a9f0-ff3648b277bf",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Carriers",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "carriers": {
+        "dataset": "industry.travel.carrier.sampleCarriers"
+      },
+      "vehicles": {
+        "dataset": "industry.travel.carrier.sampleVehicles"
+      }
+    },
+    "logic": {
+      "industry.travel.carrier.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Carriers",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Fleet",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "vehiclesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add vehicle"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.vehicles",
+            "columns": {
+              "registration": {
+                "_title": "Registration",
+                "field": "registration",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "inService": {
+                    "_label": "In service"
+                  },
+                  "maintenance": {
+                    "_label": "In maintenance"
+                  },
+                  "stored": {
+                    "_label": "Stored"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                }
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "seats": {
+                "_title": "Seats",
+                "field": "seats",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "inServiceSince": {
+                "_title": "In service since",
+                "field": "inServiceSince",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#vehiclesSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "fleet-board": {
+      "title": "The fleet in a column per status, from in service to retired",
+      "root": {
+        "component": "panel",
+        "_title": "Fleet status",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "inService": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "In service",
+                    "value": 3
+                  }
+                }
+              },
+              "maintenance": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "In maintenance",
+                    "value": 1
+                  }
+                }
+              },
+              "seats": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Seats",
+                    "value": 685,
+                    "format": "number"
+                  }
+                }
+              }
+            }
+          },
+          "board": {
+            "component": "board",
+            "<-records": "$.data.vehicles",
+            "columnField": "status",
+            "columns": {
+              "inService": {
+                "_title": "In service"
+              },
+              "maintenance": {
+                "_title": "In maintenance"
+              },
+              "stored": {
+                "_title": "Stored"
+              },
+              "retired": {
+                "_title": "Retired"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.registration",
+              "<-_subtitle": "$row.type"
+            },
+            "labelField": "registration"
+          }
+        }
+      }
+    },
+    "carrier-detail": {
+      "title": "One carrier: its designator and mode beside its fleet",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.carriers.northAir.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Carrier",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.carriers.northAir",
+                "items": {
+                  "code": {
+                    "_term": "Designator",
+                    "field": "code"
+                  },
+                  "mode": {
+                    "_term": "Mode",
+                    "field": "mode",
+                    "options": {
+                      "air": {
+                        "_label": "Air"
+                      },
+                      "rail": {
+                        "_label": "Rail"
+                      },
+                      "coach": {
+                        "_label": "Coach"
+                      },
+                      "ferry": {
+                        "_label": "Ferry"
+                      }
+                    }
+                  },
+                  "country": {
+                    "_term": "Country",
+                    "field": "country"
+                  },
+                  "alliance": {
+                    "_term": "Alliance",
+                    "field": "alliance"
+                  }
+                }
+              }
+            }
+          },
+          "fleet": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Fleet",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.vehicles",
+                "columns": {
+                  "registration": {
+                    "_title": "Registration",
+                    "field": "registration",
+                    "minWidth": 120
+                  },
+                  "type": {
+                    "_title": "Type",
+                    "field": "type"
+                  },
+                  "seats": {
+                    "_title": "Seats",
+                    "field": "seats",
+                    "align": "end"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "options": {
+                      "inService": {
+                        "_label": "In service"
+                      },
+                      "maintenance": {
+                        "_label": "In maintenance"
+                      },
+                      "stored": {
+                        "_label": "Stored"
+                      },
+                      "retired": {
+                        "_label": "Retired"
+                      }
+                    },
+                    "hideBelow": "sm"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2f38a4293a72059a5d1b992182a487f569aa57604438e372ea2e611ad6aa4655"
+  }
+}

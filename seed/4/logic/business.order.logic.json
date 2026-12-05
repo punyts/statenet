@@ -10,6 +10,9 @@
     },
     "orderItems": {
       "model": "business.order.orderItem"
+    },
+    "orderAdjustments": {
+      "model": "business.order.adjustment"
     }
   },
   "params": {},
@@ -62,6 +65,162 @@
         }
       ]
     },
+    "subtotalOfOrdersOnLineTotal": {
+      "when": {
+        "path": "$.data.orderItems.{id}.lineTotal",
+        "if": "!!$.data.orderItems.{id}.order && !!at($.data.orders, $.data.orderItems.{id}.order)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $.data.orderItems.{id}.order }}.subtotal",
+          "value": "{{ sumWhere($.data.orderItems, 'lineTotal', { order: $.data.orderItems.{id}.order }) }}"
+        }
+      ]
+    },
+    "subtotalOfOrdersOnJoin": {
+      "when": {
+        "path": "$.data.orderItems.{id}.order",
+        "if": "!!$trigger && !!at($.data.orders, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $trigger }}.subtotal",
+          "value": "{{ sumWhere($.data.orderItems, 'lineTotal', { order: $trigger }) }}"
+        }
+      ]
+    },
+    "subtotalOfOrdersOnLeave": {
+      "when": {
+        "path": "$.data.orderItems.{id}.order",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.orders, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $previous }}.subtotal",
+          "value": "{{ sumWhere($.data.orderItems, 'lineTotal', { order: $previous }) }}"
+        }
+      ]
+    },
+    "subtotalOfOrdersOnRemove": {
+      "when": {
+        "path": "$.data.orderItems.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.order && !!at($.data.orders, $previous.order)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $previous.order }}.subtotal",
+          "value": "{{ sumWhere($.data.orderItems, 'lineTotal', { order: $previous.order }) }}"
+        }
+      ]
+    },
+    "itemCountOfOrdersOnQuantity": {
+      "when": {
+        "path": "$.data.orderItems.{id}.quantity",
+        "if": "!!$.data.orderItems.{id}.order && !!at($.data.orders, $.data.orderItems.{id}.order)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $.data.orderItems.{id}.order }}.itemCount",
+          "value": "{{ sumWhere($.data.orderItems, 'quantity', { order: $.data.orderItems.{id}.order }) }}"
+        }
+      ]
+    },
+    "itemCountOfOrdersOnJoin": {
+      "when": {
+        "path": "$.data.orderItems.{id}.order",
+        "if": "!!$trigger && !!at($.data.orders, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $trigger }}.itemCount",
+          "value": "{{ sumWhere($.data.orderItems, 'quantity', { order: $trigger }) }}"
+        }
+      ]
+    },
+    "itemCountOfOrdersOnLeave": {
+      "when": {
+        "path": "$.data.orderItems.{id}.order",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.orders, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $previous }}.itemCount",
+          "value": "{{ sumWhere($.data.orderItems, 'quantity', { order: $previous }) }}"
+        }
+      ]
+    },
+    "itemCountOfOrdersOnRemove": {
+      "when": {
+        "path": "$.data.orderItems.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.order && !!at($.data.orders, $previous.order)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $previous.order }}.itemCount",
+          "value": "{{ sumWhere($.data.orderItems, 'quantity', { order: $previous.order }) }}"
+        }
+      ]
+    },
+    "adjustmentsOfOrdersOnAmount": {
+      "when": {
+        "path": "$.data.orderAdjustments.{id}.amount",
+        "if": "!!$.data.orderAdjustments.{id}.order && !!at($.data.orders, $.data.orderAdjustments.{id}.order)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $.data.orderAdjustments.{id}.order }}.adjustments",
+          "value": "{{ sumWhere($.data.orderAdjustments, 'amount', { order: $.data.orderAdjustments.{id}.order }) }}"
+        }
+      ]
+    },
+    "adjustmentsOfOrdersOnJoin": {
+      "when": {
+        "path": "$.data.orderAdjustments.{id}.order",
+        "if": "!!$trigger && !!at($.data.orders, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $trigger }}.adjustments",
+          "value": "{{ sumWhere($.data.orderAdjustments, 'amount', { order: $trigger }) }}"
+        }
+      ]
+    },
+    "adjustmentsOfOrdersOnLeave": {
+      "when": {
+        "path": "$.data.orderAdjustments.{id}.order",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.orders, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $previous }}.adjustments",
+          "value": "{{ sumWhere($.data.orderAdjustments, 'amount', { order: $previous }) }}"
+        }
+      ]
+    },
+    "adjustmentsOfOrdersOnRemove": {
+      "when": {
+        "path": "$.data.orderAdjustments.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.order && !!at($.data.orders, $previous.order)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.orders.{{ $previous.order }}.adjustments",
+          "value": "{{ sumWhere($.data.orderAdjustments, 'amount', { order: $previous.order }) }}"
+        }
+      ]
+    },
     "totalOnSubtotal": {
       "when": {
         "path": "$.data.orders.{id}.subtotal"
@@ -102,7 +261,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:3c4a8d5cd8b6e6052d5b97ae057f18878b3642152fee1f0dfa40aa5204d9dede"
+    "version": "2.0.0",
+    "hash": "sha256:176ffe18c068e2167698e1ddf74f3dfb042ceb41b16340049416233dcdccb31b"
   }
 }

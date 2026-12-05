@@ -1,0 +1,404 @@
+{
+  "@part": {
+    "id": "0dfddd4a-5117-5082-a3b2-2271ae160b64",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Livestock",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "herds": {
+        "dataset": "industry.agriculture.livestock.sampleHerds"
+      },
+      "animals": {
+        "dataset": "industry.agriculture.livestock.sampleAnimals"
+      },
+      "healthEvents": {
+        "dataset": "industry.agriculture.livestock.sampleHealthEvents"
+      }
+    },
+    "logic": {
+      "industry.agriculture.livestock.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Livestock",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Animals",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "animalsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add animal"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.animals",
+            "columns": {
+              "tag": {
+                "_title": "Ear tag",
+                "field": "tag",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "sold": {
+                    "_label": "Sold"
+                  },
+                  "deceased": {
+                    "_label": "Deceased"
+                  }
+                }
+              },
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "breed": {
+                "_title": "Breed",
+                "field": "breed",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "sex": {
+                "_title": "Sex",
+                "field": "sex",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "female": {
+                    "_label": "Female"
+                  },
+                  "male": {
+                    "_label": "Male"
+                  },
+                  "castrated": {
+                    "_label": "Castrated male"
+                  }
+                }
+              },
+              "birthDate": {
+                "_title": "Born",
+                "field": "birthDate",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#animalsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "herd-cards": {
+      "title": "Herds and flocks as cards with their species, pasture and head count",
+      "root": {
+        "component": "panel",
+        "_title": "Herds",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "head": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Head",
+                    "value": 322,
+                    "format": "number"
+                  }
+                }
+              },
+              "herds": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Herds",
+                    "value": 3
+                  }
+                }
+              },
+              "treated": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "In withdrawal",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.herds",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.purpose",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "species": {
+                      "_term": "Species",
+                      "field": "species",
+                      "options": {
+                        "cattle": {
+                          "_label": "Cattle"
+                        },
+                        "sheep": {
+                          "_label": "Sheep"
+                        },
+                        "goat": {
+                          "_label": "Goat"
+                        },
+                        "pig": {
+                          "_label": "Pig"
+                        },
+                        "poultry": {
+                          "_label": "Poultry"
+                        }
+                      }
+                    },
+                    "pastureName": {
+                      "_term": "Pasture",
+                      "field": "pastureName"
+                    },
+                    "headCount": {
+                      "_term": "Head",
+                      "field": "headCount",
+                      "format": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "animal-detail": {
+      "title": "One animal: its record beside its health history",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.animals.a412.tag",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Animal",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.animals.a412",
+                "items": {
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  },
+                  "species": {
+                    "_term": "Species",
+                    "field": "species",
+                    "options": {
+                      "cattle": {
+                        "_label": "Cattle"
+                      },
+                      "sheep": {
+                        "_label": "Sheep"
+                      },
+                      "goat": {
+                        "_label": "Goat"
+                      },
+                      "pig": {
+                        "_label": "Pig"
+                      },
+                      "poultry": {
+                        "_label": "Poultry"
+                      }
+                    }
+                  },
+                  "breed": {
+                    "_term": "Breed",
+                    "field": "breed"
+                  },
+                  "sex": {
+                    "_term": "Sex",
+                    "field": "sex",
+                    "options": {
+                      "female": {
+                        "_label": "Female"
+                      },
+                      "male": {
+                        "_label": "Male"
+                      },
+                      "castrated": {
+                        "_label": "Castrated male"
+                      }
+                    }
+                  },
+                  "birthDate": {
+                    "_term": "Born",
+                    "field": "birthDate"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "sold": {
+                        "_label": "Sold"
+                      },
+                      "deceased": {
+                        "_label": "Deceased"
+                      }
+                    }
+                  },
+                  "healthCost": {
+                    "_term": "Health cost",
+                    "field": "healthCost",
+                    "format": "currency"
+                  }
+                }
+              }
+            }
+          },
+          "health": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Health",
+            "children": {
+              "timeline": {
+                "component": "timeline",
+                "_label": "Health history",
+                "entries": {
+                  "he2": {
+                    "title": "Treated for foot rot",
+                    "time": "Nov 21",
+                    "text": "Oxytetracycline; withdrawal until Dec 19.",
+                    "tone": "warning"
+                  },
+                  "he3": {
+                    "title": "Checkup",
+                    "time": "Dec 1",
+                    "text": "Body condition 5; pregnant."
+                  }
+                }
+              },
+              "table": {
+                "component": "table",
+                "<-items": "$.data.healthEvents",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "minWidth": 120
+                  },
+                  "subtype": {
+                    "_title": "Kind",
+                    "field": "subtype"
+                  },
+                  "by": {
+                    "_title": "By",
+                    "field": "by",
+                    "hideBelow": "sm"
+                  },
+                  "note": {
+                    "_title": "Note",
+                    "field": "note",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "animal": "a412"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "health-calendar": {
+      "title": "Vaccinations, treatments and checks on a month calendar",
+      "root": {
+        "component": "panel",
+        "_title": "Health calendar",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-11-01",
+            "startField": "date",
+            "titleField": "animalTag",
+            "<-records": "$.data.healthEvents"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a7d96e3fb1994f7db3e136d96ee17d744c65961c9ba30ca4670febdb23d59bbd"
+  }
+}

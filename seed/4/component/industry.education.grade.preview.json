@@ -1,0 +1,415 @@
+{
+  "@part": {
+    "id": "16977e52-51a1-5337-a421-65ca05bc6257",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Grades and transcripts",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "assignments": {
+        "dataset": "industry.education.grade.sampleAssignments"
+      },
+      "grades": {
+        "dataset": "industry.education.grade.sampleGrades"
+      },
+      "transcriptLines": {
+        "dataset": "industry.education.grade.sampleTranscriptLines"
+      },
+      "students": {
+        "dataset": "industry.education.student.sampleStudents"
+      }
+    },
+    "logic": {
+      "industry.education.grade.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Grades and transcripts",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Gradebook",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "gradesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.grades",
+            "columns": {
+              "studentName": {
+                "_title": "Student",
+                "field": "studentName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "points": {
+                "_title": "Points",
+                "field": "points",
+                "sortable": true,
+                "edit": "number",
+                "align": "end"
+              },
+              "percent": {
+                "_title": "Percent",
+                "field": "percent",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "assignmentTitle": {
+                "_title": "Assignment",
+                "field": "assignmentTitle",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "posted": {
+                    "_label": "Posted"
+                  },
+                  "amended": {
+                    "_label": "Amended"
+                  }
+                }
+              }
+            },
+            "<-filter": "#gradesSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "assignmentTitle"
+          }
+        }
+      }
+    },
+    "assignments": {
+      "title": "A section’s assignments with their kind, due date and weight",
+      "root": {
+        "component": "panel",
+        "_title": "Assignments",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "assignmentsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New assignment"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.assignments",
+            "columns": {
+              "title": {
+                "_title": "Assignment",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "dueOn": {
+                "_title": "Due",
+                "field": "dueOn",
+                "sortable": true
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "homework": {
+                    "_label": "Homework"
+                  },
+                  "quiz": {
+                    "_label": "Quiz"
+                  },
+                  "test": {
+                    "_label": "Test"
+                  },
+                  "project": {
+                    "_label": "Project"
+                  },
+                  "exam": {
+                    "_label": "Exam"
+                  }
+                }
+              },
+              "maxPoints": {
+                "_title": "Points",
+                "field": "maxPoints",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "weight": {
+                "_title": "Weight",
+                "field": "weight",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#assignmentsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "results-chart": {
+      "title": "Percent scored per student on an assignment, with headline stats",
+      "root": {
+        "component": "panel",
+        "_title": "Results",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "average": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Average",
+                    "value": 82,
+                    "format": "percent"
+                  }
+                }
+              },
+              "posted": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Posted",
+                    "value": 2
+                  }
+                }
+              },
+              "draft": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Draft",
+                    "value": 2
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.grades",
+            "x": "studentName",
+            "series": {
+              "percent": {
+                "field": "percent",
+                "_label": "Percent"
+              }
+            },
+            "_title": "Percent by student",
+            "legend": "none"
+          }
+        }
+      }
+    },
+    "transcript": {
+      "title": "A student’s transcript: finished courses by term with grades",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.students.amaraOsei.familyName",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "student": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Student",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.students.amaraOsei",
+                "items": {
+                  "givenName": {
+                    "_term": "Given name",
+                    "field": "givenName"
+                  },
+                  "familyName": {
+                    "_term": "Family name",
+                    "field": "familyName"
+                  },
+                  "gradeLevel": {
+                    "_term": "Grade level",
+                    "field": "gradeLevel",
+                    "options": {
+                      "kindergarten": {
+                        "_label": "Kindergarten"
+                      },
+                      "grade6": {
+                        "_label": "Grade 6"
+                      },
+                      "grade7": {
+                        "_label": "Grade 7"
+                      },
+                      "grade8": {
+                        "_label": "Grade 8"
+                      },
+                      "grade9": {
+                        "_label": "Grade 9"
+                      },
+                      "grade10": {
+                        "_label": "Grade 10"
+                      },
+                      "grade11": {
+                        "_label": "Grade 11"
+                      },
+                      "grade12": {
+                        "_label": "Grade 12"
+                      }
+                    }
+                  },
+                  "schoolName": {
+                    "_term": "School",
+                    "field": "schoolName"
+                  },
+                  "creditsEarned": {
+                    "_term": "Credits earned",
+                    "field": "creditsEarned"
+                  }
+                }
+              },
+              "gpa": {
+                "component": "stat",
+                "_label": "Grade point average",
+                "value": 3.25
+              }
+            }
+          },
+          "courses": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Courses",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.transcriptLines",
+                "columns": {
+                  "courseTitle": {
+                    "_title": "Course",
+                    "field": "courseTitle",
+                    "minWidth": 120
+                  },
+                  "term": {
+                    "_title": "Term",
+                    "field": "term"
+                  },
+                  "letter": {
+                    "_title": "Grade",
+                    "field": "letter",
+                    "options": {
+                      "a": {
+                        "_label": "A"
+                      },
+                      "b": {
+                        "_label": "B"
+                      },
+                      "c": {
+                        "_label": "C"
+                      },
+                      "d": {
+                        "_label": "D"
+                      },
+                      "f": {
+                        "_label": "F"
+                      },
+                      "incomplete": {
+                        "_label": "Incomplete"
+                      }
+                    },
+                    "align": "center"
+                  },
+                  "credits": {
+                    "_title": "Credits",
+                    "field": "credits",
+                    "align": "end"
+                  }
+                },
+                "where": {
+                  "student": "amaraOsei"
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "print": {
+                    "component": "button",
+                    "variant": "soft",
+                    "icon": "copy",
+                    "_title": "Copy transcript"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e54cad1f6faccb99522b7b36d69d30cdebc01e1aacc9430aea913558097adee"
+  }
+}

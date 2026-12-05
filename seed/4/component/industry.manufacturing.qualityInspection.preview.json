@@ -1,0 +1,398 @@
+{
+  "@part": {
+    "id": "bcc6cd9c-56cb-5de1-b551-6f18b4727bdc",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Quality inspections",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "inspectionPlans": {
+        "dataset": "industry.manufacturing.qualityInspection.samplePlans"
+      },
+      "inspectionResults": {
+        "dataset": "industry.manufacturing.qualityInspection.sampleResults"
+      },
+      "nonconformances": {
+        "dataset": "industry.manufacturing.qualityInspection.sampleNonconformances"
+      }
+    },
+    "logic": {
+      "industry.manufacturing.qualityInspection.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Quality inspections",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Inspection results",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "inspectionResultsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Record result"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.inspectionResults",
+            "columns": {
+              "runNumber": {
+                "_title": "Run",
+                "field": "runNumber",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "outcome": {
+                "_title": "Outcome",
+                "field": "outcome",
+                "sortable": true,
+                "options": {
+                  "pass": {
+                    "_label": "Pass"
+                  },
+                  "fail": {
+                    "_label": "Fail"
+                  },
+                  "conditional": {
+                    "_label": "Conditional"
+                  }
+                }
+              },
+              "measured": {
+                "_title": "Measured",
+                "field": "measured",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "inspectedAt": {
+                "_title": "Inspected",
+                "field": "inspectedAt",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "inspector": {
+                "_title": "Inspector",
+                "field": "inspector",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#inspectionResultsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "control-chart": {
+      "title": "Measurements over time against their limits, with the pass rate",
+      "root": {
+        "component": "panel",
+        "_title": "Leg length",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "samples": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Samples",
+                    "value": 4
+                  }
+                }
+              },
+              "passRate": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Pass rate",
+                    "value": 75,
+                    "format": "percent"
+                  }
+                }
+              },
+              "open": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Open NCRs",
+                    "value": 2
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "line",
+            "<-records": "$.data.inspectionResults",
+            "x": "inspectedAt",
+            "series": {
+              "measured": {
+                "field": "measured",
+                "_label": "Measured"
+              },
+              "lowerLimit": {
+                "field": "lowerLimit",
+                "_label": "Lower limit"
+              },
+              "upperLimit": {
+                "field": "upperLimit",
+                "_label": "Upper limit"
+              }
+            },
+            "_title": "Leg length (mm)"
+          }
+        }
+      }
+    },
+    "nonconformance-board": {
+      "title": "Nonconformances in a column per status",
+      "root": {
+        "component": "panel",
+        "_title": "Nonconformances",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.nonconformances",
+            "columnField": "status",
+            "columns": {
+              "open": {
+                "_title": "Open"
+              },
+              "contained": {
+                "_title": "Contained"
+              },
+              "corrective": {
+                "_title": "Corrective action"
+              },
+              "closed": {
+                "_title": "Closed"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.title"
+            },
+            "labelField": "number"
+          }
+        }
+      }
+    },
+    "nonconformance-detail": {
+      "title": "One nonconformance: what, how bad and what was done",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.nonconformances.ncr88.number",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Report",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.nonconformances.ncr88",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "severity": {
+                    "_term": "Severity",
+                    "field": "severity",
+                    "options": {
+                      "minor": {
+                        "_label": "Minor"
+                      },
+                      "major": {
+                        "_label": "Major"
+                      },
+                      "critical": {
+                        "_label": "Critical"
+                      }
+                    }
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "contained": {
+                        "_label": "Contained"
+                      },
+                      "corrective": {
+                        "_label": "Corrective action"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    }
+                  },
+                  "quantity": {
+                    "_term": "Units affected",
+                    "field": "quantity"
+                  },
+                  "raisedOn": {
+                    "_term": "Raised",
+                    "field": "raisedOn"
+                  },
+                  "owner": {
+                    "_term": "Owner",
+                    "field": "owner"
+                  }
+                }
+              }
+            }
+          },
+          "action": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Disposition",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "disposition": {
+                    "component": "textareaField",
+                    "_label": "Disposition",
+                    "rows": 3,
+                    "<-value": "$.data.nonconformances.ncr88.disposition"
+                  },
+                  "status": {
+                    "component": "selectField",
+                    "_label": "Status",
+                    "options": {
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "contained": {
+                        "_label": "Contained"
+                      },
+                      "corrective": {
+                        "_label": "Corrective action"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    },
+                    "<-value": "$.data.nonconformances.ncr88.status"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "plan-cards": {
+      "title": "Inspection plans as cards with their limits and method",
+      "root": {
+        "component": "panel",
+        "_title": "Inspection plans",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.inspectionPlans",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.method",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "nominal": {
+                      "_term": "Nominal",
+                      "field": "nominal"
+                    },
+                    "lowerLimit": {
+                      "_term": "Lower",
+                      "field": "lowerLimit"
+                    },
+                    "upperLimit": {
+                      "_term": "Upper",
+                      "field": "upperLimit"
+                    },
+                    "unit": {
+                      "_term": "Unit",
+                      "field": "unit"
+                    },
+                    "sampleSize": {
+                      "_term": "Sample size",
+                      "field": "sampleSize"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7220a45e0aab724d7bab26bf9c9857ecc6984d43caac4371d8ab8d8964bb9750"
+  }
+}

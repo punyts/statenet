@@ -1,0 +1,455 @@
+{
+  "@part": {
+    "id": "f8c1403d-2484-5003-a431-56d80e6db383",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Case management",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "serviceRequests": {
+        "dataset": "industry.publicSector.caseManagement.sampleServiceRequests"
+      },
+      "cases": {
+        "dataset": "industry.publicSector.caseManagement.sampleCases"
+      },
+      "requestChannels": {
+        "dataset": "industry.publicSector.caseManagement.sampleChannelTotals"
+      },
+      "caseActivities": {
+        "dataset": "industry.publicSector.caseManagement.sampleCaseActivities"
+      }
+    },
+    "logic": {
+      "industry.publicSector.caseManagement.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Case management",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Cases",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "open": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Open cases",
+                    "value": 2
+                  }
+                }
+              },
+              "urgent": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Urgent",
+                    "value": 1
+                  }
+                }
+              },
+              "closed": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Closed this month",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "board": {
+            "component": "board",
+            "<-records": "$.data.cases",
+            "columnField": "status",
+            "columns": {
+              "open": {
+                "_title": "Open"
+              },
+              "inProgress": {
+                "_title": "In progress"
+              },
+              "waiting": {
+                "_title": "Waiting on resident"
+              },
+              "resolved": {
+                "_title": "Resolved"
+              },
+              "closed": {
+                "_title": "Closed"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.assigneeName"
+            },
+            "labelField": "title"
+          }
+        }
+      }
+    },
+    "case-list": {
+      "title": "Every case with its number, priority, assignee and status",
+      "root": {
+        "component": "panel",
+        "_title": "Cases",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "casesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Open a case"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.cases",
+            "columns": {
+              "title": {
+                "_title": "Case",
+                "field": "title",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "inProgress": {
+                    "_label": "In progress"
+                  },
+                  "waiting": {
+                    "_label": "Waiting on resident"
+                  },
+                  "resolved": {
+                    "_label": "Resolved"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                }
+              },
+              "number": {
+                "_title": "Number",
+                "field": "number",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "priority": {
+                "_title": "Priority",
+                "field": "priority",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "low": {
+                    "_label": "Low"
+                  },
+                  "normal": {
+                    "_label": "Normal"
+                  },
+                  "high": {
+                    "_label": "High"
+                  },
+                  "urgent": {
+                    "_label": "Urgent"
+                  }
+                }
+              },
+              "assigneeName": {
+                "_title": "Assigned to",
+                "field": "assigneeName",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "openedOn": {
+                "_title": "Opened",
+                "field": "openedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#casesSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "case-detail": {
+      "title": "One case: its resident and status beside its activities",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.cases.c118.title",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Case",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.cases.c118",
+                "items": {
+                  "number": {
+                    "_term": "Number",
+                    "field": "number"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "open": {
+                        "_label": "Open"
+                      },
+                      "inProgress": {
+                        "_label": "In progress"
+                      },
+                      "waiting": {
+                        "_label": "Waiting on resident"
+                      },
+                      "resolved": {
+                        "_label": "Resolved"
+                      },
+                      "closed": {
+                        "_label": "Closed"
+                      }
+                    }
+                  },
+                  "priority": {
+                    "_term": "Priority",
+                    "field": "priority",
+                    "options": {
+                      "low": {
+                        "_label": "Low"
+                      },
+                      "normal": {
+                        "_label": "Normal"
+                      },
+                      "high": {
+                        "_label": "High"
+                      },
+                      "urgent": {
+                        "_label": "Urgent"
+                      }
+                    }
+                  },
+                  "residentName": {
+                    "_term": "Resident",
+                    "field": "residentName"
+                  },
+                  "assigneeName": {
+                    "_term": "Assigned to",
+                    "field": "assigneeName"
+                  },
+                  "openedOn": {
+                    "_term": "Opened",
+                    "field": "openedOn"
+                  }
+                }
+              }
+            }
+          },
+          "activities": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Activities",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.caseActivities",
+                "columns": {
+                  "kind": {
+                    "_title": "Kind",
+                    "field": "kind",
+                    "minWidth": 120
+                  },
+                  "at": {
+                    "_title": "At",
+                    "field": "at"
+                  },
+                  "by": {
+                    "_title": "By",
+                    "field": "by",
+                    "hideBelow": "sm"
+                  },
+                  "note": {
+                    "_title": "Note",
+                    "field": "note"
+                  }
+                },
+                "where": {
+                  "case": "c118"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "request-map": {
+      "title": "Service requests as pins on a map beside a list of them",
+      "root": {
+        "component": "panel",
+        "_title": "Service requests",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "_label": "Requests",
+            "lat": 44.478,
+            "lng": -73.214,
+            "zoom": 14,
+            "<-markers": "$.data.serviceRequests",
+            "placement": {
+              "span": 2
+            }
+          },
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.serviceRequests",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.category",
+              "truncate": 1
+            }
+          }
+        }
+      }
+    },
+    "request-trend": {
+      "title": "Service requests by channel as bars beside a table",
+      "root": {
+        "component": "panel",
+        "_title": "Requests by channel",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "chart": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "By channel",
+            "children": {
+              "chart": {
+                "component": "chart",
+                "type": "bar",
+                "<-records": "$.data.requestChannels",
+                "x": "channel",
+                "series": {
+                  "count": {
+                    "field": "count",
+                    "_label": "Requests"
+                  }
+                },
+                "legend": "none"
+              }
+            }
+          },
+          "table": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Channels",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.requestChannels",
+                "columns": {
+                  "channel": {
+                    "_title": "Channel",
+                    "field": "channel",
+                    "minWidth": 120,
+                    "options": {
+                      "phone": {
+                        "_label": "Phone"
+                      },
+                      "web": {
+                        "_label": "Web"
+                      },
+                      "app": {
+                        "_label": "Mobile app"
+                      },
+                      "walkIn": {
+                        "_label": "Walk-in"
+                      },
+                      "email": {
+                        "_label": "Email"
+                      }
+                    }
+                  },
+                  "count": {
+                    "_title": "Requests",
+                    "field": "count",
+                    "align": "end"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:169799da4d2b2ddce52ce43e092f82f6fea623df67401d405d1171f4e051f0c2"
+  }
+}

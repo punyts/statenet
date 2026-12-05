@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "57a65f2c-3580-5093-8162-bfebdb6bb483",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Communication",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "threads": {
+        "dataset": "common.communication.sampleThreads"
+      },
+      "messages": {
+        "dataset": "common.communication.sampleMessages"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Communication",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Inbox",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "inboxSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New message"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.messages",
+            "columns": {
+              "from": {
+                "_title": "From",
+                "field": "from",
+                "sortable": true
+              },
+              "subject": {
+                "_title": "Subject",
+                "field": "subject",
+                "sortable": true
+              },
+              "channel": {
+                "_title": "Channel",
+                "field": "channel",
+                "sortable": true
+              },
+              "sentAt": {
+                "_title": "Sent",
+                "field": "sentAt",
+                "sortable": true
+              }
+            },
+            "<-filter": "#inboxSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "thread-view": {
+      "title": "The messages of one conversation as cards, oldest first",
+      "root": {
+        "component": "panel",
+        "_title": "Renewal terms",
+        "children": {
+          "messages": {
+            "component": "recordGrid",
+            "<-records": "$.data.messages",
+            "where": {
+              "thread": "t1"
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.from",
+              "<-_subtitle": "$row.channel",
+              "children": {
+                "body": {
+                  "component": "text",
+                  "<-_text": "$row.body"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "composer": {
+      "title": "Write a message: to whom, the channel, the subject and the text",
+      "root": {
+        "component": "panel",
+        "_title": "New message",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "to": {
+                "component": "textField",
+                "_label": "To",
+                "required": true
+              },
+              "channel": {
+                "component": "selectField",
+                "_label": "Channel",
+                "value": "email",
+                "options": {
+                  "email": {
+                    "_label": "Email"
+                  },
+                  "sms": {
+                    "_label": "Text message"
+                  },
+                  "letter": {
+                    "_label": "Letter"
+                  }
+                }
+              },
+              "subject": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Subject"
+              },
+              "body": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Message",
+                "rows": 6
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Send",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contact-timeline": {
+      "title": "Every message with someone, day by day, as an agenda",
+      "root": {
+        "component": "panel",
+        "_title": "Contact history",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "agenda",
+            "date": "2026-11-20",
+            "startField": "sentAt",
+            "titleField": "subject",
+            "<-records": "$.data.messages"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8790703bf2cefa21b9a3b07efabf2837b4f39d5bf789e8e78a9e92aa05a02368"
+  }
+}

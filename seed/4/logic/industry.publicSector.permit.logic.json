@@ -101,10 +101,62 @@
           "value": "{{ today() }}"
         }
       ]
+    },
+    "feesOfPermitApplicationsOnAmount": {
+      "when": {
+        "path": "$.data.permitFees.{id}.amount",
+        "if": "!!$.data.permitFees.{id}.application && !!at($.data.permitApplications, $.data.permitFees.{id}.application)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.permitApplications.{{ $.data.permitFees.{id}.application }}.fees",
+          "value": "{{ sumWhere($.data.permitFees, 'amount', { application: $.data.permitFees.{id}.application }) }}"
+        }
+      ]
+    },
+    "feesOfPermitApplicationsOnJoin": {
+      "when": {
+        "path": "$.data.permitFees.{id}.application",
+        "if": "!!$trigger && !!at($.data.permitApplications, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.permitApplications.{{ $trigger }}.fees",
+          "value": "{{ sumWhere($.data.permitFees, 'amount', { application: $trigger }) }}"
+        }
+      ]
+    },
+    "feesOfPermitApplicationsOnLeave": {
+      "when": {
+        "path": "$.data.permitFees.{id}.application",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.permitApplications, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.permitApplications.{{ $previous }}.fees",
+          "value": "{{ sumWhere($.data.permitFees, 'amount', { application: $previous }) }}"
+        }
+      ]
+    },
+    "feesOfPermitApplicationsOnRemove": {
+      "when": {
+        "path": "$.data.permitFees.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.application && !!at($.data.permitApplications, $previous.application)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.permitApplications.{{ $previous.application }}.fees",
+          "value": "{{ sumWhere($.data.permitFees, 'amount', { application: $previous.application }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:66a18ec81ad432d4f6e932534b9d263ed869cefdf60855cf4e454578c34ae3e8"
+    "version": "1.2.0",
+    "hash": "sha256:de30bd2173bb33760c4eff225976158c2362885b8310af917382e6ad3a524c0b"
   }
 }

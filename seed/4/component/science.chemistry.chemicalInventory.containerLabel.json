@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "f22e7bf2-acc9-5c24-a4b4-eb7ed79f8ca7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "Ethanol, absolute",
+    "_subtitle": "C2H6O",
+    "children": {
+      "hazard": {
+        "component": "badge",
+        "variant": "soft",
+        "tone": "warning",
+        "_text": "Flammable"
+      },
+      "terms": {
+        "component": "descriptionList",
+        "items": {
+          "barcode": {
+            "_term": "Barcode",
+            "field": "barcode"
+          },
+          "lotNumber": {
+            "_term": "Lot",
+            "field": "lotNumber"
+          },
+          "location": {
+            "_term": "Location",
+            "field": "location"
+          },
+          "expiresOn": {
+            "_term": "Expires",
+            "field": "expiresOn",
+            "format": "date"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The chemical name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The formula"
+    },
+    {
+      "path": "children.hazard._text",
+      "description": "The hazard class, as text"
+    },
+    {
+      "path": "children.terms.record",
+      "description": "The container the terms read"
+    }
+  ],
+  "summary": "A chemical container’s label: name, formula, barcode and its hazard class as a warning badge",
+  "category": "content",
+  "purposes": [
+    "chemical container label",
+    "hazard of a bottle at a glance",
+    "print a label for a container"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e735f15c0ee9ebfcfa9c6b5ec9975c0c16a36229e33d5597e8720cf29dc5d6c8"
+  }
+}

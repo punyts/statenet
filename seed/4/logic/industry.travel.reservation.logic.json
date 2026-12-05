@@ -7,6 +7,9 @@
   "needs": {
     "bookings": {
       "model": "industry.travel.reservation.booking"
+    },
+    "segments": {
+      "model": "industry.travel.reservation.segment"
     }
   },
   "params": {},
@@ -48,10 +51,62 @@
           "value": "{{ today() }}"
         }
       ]
+    },
+    "totalOfBookingsOnAmount": {
+      "when": {
+        "path": "$.data.segments.{id}.amount",
+        "if": "!!$.data.segments.{id}.booking && !!at($.data.bookings, $.data.segments.{id}.booking)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bookings.{{ $.data.segments.{id}.booking }}.total",
+          "value": "{{ sumWhere($.data.segments, 'amount', { booking: $.data.segments.{id}.booking }) }}"
+        }
+      ]
+    },
+    "totalOfBookingsOnJoin": {
+      "when": {
+        "path": "$.data.segments.{id}.booking",
+        "if": "!!$trigger && !!at($.data.bookings, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bookings.{{ $trigger }}.total",
+          "value": "{{ sumWhere($.data.segments, 'amount', { booking: $trigger }) }}"
+        }
+      ]
+    },
+    "totalOfBookingsOnLeave": {
+      "when": {
+        "path": "$.data.segments.{id}.booking",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.bookings, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bookings.{{ $previous }}.total",
+          "value": "{{ sumWhere($.data.segments, 'amount', { booking: $previous }) }}"
+        }
+      ]
+    },
+    "totalOfBookingsOnRemove": {
+      "when": {
+        "path": "$.data.segments.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.booking && !!at($.data.bookings, $previous.booking)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bookings.{{ $previous.booking }}.total",
+          "value": "{{ sumWhere($.data.segments, 'amount', { booking: $previous.booking }) }}"
+        }
+      ]
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:e1f68ff48f71db8e976a2326f445a0f1509325249a5ef7adb6a2ba8aeb20d8fa"
+    "version": "1.2.0",
+    "hash": "sha256:c23be9336b436d254f45f56ff2595d9aa902d62061f59d7283ac1a29e5d3298c"
   }
 }

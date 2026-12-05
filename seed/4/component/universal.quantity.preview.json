@@ -1,0 +1,181 @@
+{
+  "@part": {
+    "id": "768dd0ff-5d46-544f-928b-0f7f94953e1f",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Quantities and money",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "rates": {
+        "dataset": "universal.quantity.sampleRates"
+      },
+      "conversions": {
+        "dataset": "universal.quantity.sampleConversions"
+      }
+    },
+    "logic": {
+      "universal.quantity.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Quantities and money",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Unit converter",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "input": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "From",
+            "children": {
+              "q": {
+                "component": "universal.quantity.quantityField"
+              }
+            }
+          },
+          "output": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "To",
+            "children": {
+              "unit": {
+                "component": "selectField",
+                "_label": "Unit",
+                "value": "centimetre",
+                "options": {
+                  "metre": {
+                    "_label": "metre"
+                  },
+                  "centimetre": {
+                    "_label": "centimetre"
+                  },
+                  "inch": {
+                    "_label": "inch"
+                  },
+                  "foot": {
+                    "_label": "foot"
+                  }
+                }
+              },
+              "result": {
+                "component": "stat",
+                "_label": "Result",
+                "value": 250,
+                "_unit": "cm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "rate-table": {
+      "title": "Exchange rates by currency pair and date",
+      "root": {
+        "component": "panel",
+        "_title": "Exchange rates",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "rateTableSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add rate"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.rates",
+            "columns": {
+              "from": {
+                "_title": "From",
+                "field": "from",
+                "sortable": true
+              },
+              "to": {
+                "_title": "To",
+                "field": "to",
+                "sortable": true
+              },
+              "rate": {
+                "_title": "Rate",
+                "field": "rate",
+                "sortable": true,
+                "align": "end",
+                "format": "number",
+                "fractionDigits": 4
+              },
+              "asOf": {
+                "_title": "As of",
+                "field": "asOf",
+                "sortable": true
+              },
+              "source": {
+                "_title": "Source",
+                "field": "source",
+                "sortable": true
+              }
+            },
+            "<-filter": "#rateTableSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "money-entry": {
+      "title": "Enter amounts of money with their currency, and see the total",
+      "root": {
+        "component": "panel",
+        "_title": "Amounts",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "price": {
+                "component": "universal.quantity.moneyField"
+              }
+            }
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Total",
+            "format": "currency",
+            "currency": "USD",
+            "value": 120
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9497d31ddd559c042096b2244974cd97a1bbfa7d48528f08cca494f5d002de3e"
+  }
+}

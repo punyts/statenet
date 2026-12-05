@@ -7,10 +7,69 @@
   "needs": {
     "lots": {
       "model": "science.material.lot"
+    },
+    "materials": {
+      "model": "science.material.material"
     }
   },
   "params": {},
   "rules": {
+    "hazardFlags": {
+      "when": {
+        "path": "$.data.lots.{id}.material"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.lots.{id}.hazardOxidizer",
+          "value": "{{ includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'oxidizer') }}"
+        },
+        {
+          "command": "set",
+          "target": "$.data.lots.{id}.hazardFlammable",
+          "value": "{{ includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'flammable') }}"
+        },
+        {
+          "command": "set",
+          "target": "$.data.lots.{id}.hazardCorrosive",
+          "value": "{{ includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'corrosive') }}"
+        },
+        {
+          "command": "set",
+          "target": "$.data.lots.{id}.hazardExplosive",
+          "value": "{{ includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'explosive') }}"
+        },
+        {
+          "command": "set",
+          "target": "$.data.lots.{id}.hazardCompressedGas",
+          "value": "{{ includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'compressedGas') }}"
+        }
+      ]
+    },
+    "incompatibleStorage": {
+      "when": {
+        "path": "$.data.lots.{id}.place",
+        "if": "!!$trigger && ((includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'oxidizer') && countWhere($.data.lots, { place: $trigger, hazardFlammable: true }) > ($.data.lots.{id}.hazardFlammable === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'flammable') && countWhere($.data.lots, { place: $trigger, hazardOxidizer: true }) > ($.data.lots.{id}.hazardOxidizer === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'oxidizer') && countWhere($.data.lots, { place: $trigger, hazardCorrosive: true }) > ($.data.lots.{id}.hazardCorrosive === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'corrosive') && countWhere($.data.lots, { place: $trigger, hazardOxidizer: true }) > ($.data.lots.{id}.hazardOxidizer === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'explosive') && countWhere($.data.lots, { place: $trigger, hazardFlammable: true }) > ($.data.lots.{id}.hazardFlammable === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'flammable') && countWhere($.data.lots, { place: $trigger, hazardExplosive: true }) > ($.data.lots.{id}.hazardExplosive === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'explosive') && countWhere($.data.lots, { place: $trigger, hazardOxidizer: true }) > ($.data.lots.{id}.hazardOxidizer === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'oxidizer') && countWhere($.data.lots, { place: $trigger, hazardExplosive: true }) > ($.data.lots.{id}.hazardExplosive === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'flammable') && countWhere($.data.lots, { place: $trigger, hazardCompressedGas: true }) > ($.data.lots.{id}.hazardCompressedGas === true && $.data.lots.{id}.place === $trigger ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $.data.lots.{id}.material), 'hazards'), []), 'compressedGas') && countWhere($.data.lots, { place: $trigger, hazardFlammable: true }) > ($.data.lots.{id}.hazardFlammable === true && $.data.lots.{id}.place === $trigger ? 1 : 0)))"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "lots: a lot is not stored beside a lot whose hazards it must be kept apart from"
+        }
+      ]
+    },
+    "incompatibleStorageOnMaterial": {
+      "when": {
+        "path": "$.data.lots.{id}.material",
+        "if": "!!$trigger && !!$.data.lots.{id}.place && ((includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'oxidizer') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardFlammable: true }) > ($.data.lots.{id}.hazardFlammable === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'flammable') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardOxidizer: true }) > ($.data.lots.{id}.hazardOxidizer === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'oxidizer') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardCorrosive: true }) > ($.data.lots.{id}.hazardCorrosive === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'corrosive') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardOxidizer: true }) > ($.data.lots.{id}.hazardOxidizer === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'explosive') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardFlammable: true }) > ($.data.lots.{id}.hazardFlammable === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'flammable') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardExplosive: true }) > ($.data.lots.{id}.hazardExplosive === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'explosive') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardOxidizer: true }) > ($.data.lots.{id}.hazardOxidizer === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'oxidizer') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardExplosive: true }) > ($.data.lots.{id}.hazardExplosive === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'flammable') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardCompressedGas: true }) > ($.data.lots.{id}.hazardCompressedGas === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)) || (includes(coalesce(at(at($.data.materials, $trigger), 'hazards'), []), 'compressedGas') && countWhere($.data.lots, { place: $.data.lots.{id}.place, hazardFlammable: true }) > ($.data.lots.{id}.hazardFlammable === true && $.data.lots.{id}.place === $.data.lots.{id}.place ? 1 : 0)))"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "lots: a lot is not stored beside a lot whose hazards it must be kept apart from"
+        }
+      ]
+    },
     "expired": {
       "when": {
         "path": "$.data.lots.{id}.expires"
@@ -37,7 +96,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:bb0da3acc62b355d8a21dccba4e96730bc3f6ffd4fe0dad8f9c6349cbaea3f15"
+    "version": "1.1.0",
+    "hash": "sha256:82b09d144a1c3b7b02fd1d83fc2b8eac18712f155ba849dfe1dd00d02323419e"
   }
 }

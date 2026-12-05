@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "4a8c9924-6207-5f1b-870a-2c372a8e8a62",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A calibration joined with its instrument: the instrument’s name, model and room beside the factor and offset",
+  "purposes": [
+    "calibrations with their instrument",
+    "calibration history by instrument",
+    "which instrument a certificate is for"
+  ],
+  "composes": {
+    "calibration": {
+      "model": "science.measurement.calibration",
+      "dataset": "science.measurement.sampleCalibrations"
+    },
+    "instrument": {
+      "model": "science.instrument.instrument",
+      "dataset": "science.instrument.sampleInstruments",
+      "join": "calibration.instrument"
+    }
+  },
+  "fields": {
+    "at": {
+      "type": "date",
+      "label": "On",
+      "from": "calibration.at"
+    },
+    "instrumentName": {
+      "type": "string",
+      "label": "Instrument",
+      "from": "instrument.name"
+    },
+    "modelName": {
+      "type": "string",
+      "label": "Model",
+      "from": "instrument.modelName"
+    },
+    "room": {
+      "type": "string",
+      "label": "Room",
+      "from": "instrument.room"
+    },
+    "factor": {
+      "type": "number",
+      "label": "Factor",
+      "from": "calibration.factor"
+    },
+    "offset": {
+      "type": "number",
+      "label": "Offset",
+      "from": "calibration.offset"
+    },
+    "by": {
+      "type": "string",
+      "label": "By",
+      "from": "calibration.by"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aa8def32f0ffd0509d93c5089ed3c996fd1d7f85555b3de017f87f038d8df7cf"
+  }
+}

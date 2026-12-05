@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "34a3f342-adf4-57e7-9346-bb99f18bf708",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Personal calendar",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "appointments": {
+        "dataset": "personal.calendar.sampleAppointments"
+      },
+      "reminders": {
+        "dataset": "personal.calendar.sampleReminders"
+      },
+      "availability": {
+        "dataset": "personal.calendar.sampleAvailability"
+      }
+    },
+    "logic": {
+      "personal.calendar.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Personal calendar",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "This week",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "week",
+            "date": "2026-12-02",
+            "startField": "start",
+            "endField": "end",
+            "titleField": "title",
+            "<-records": "$.data.appointments"
+          }
+        }
+      }
+    },
+    "month-view": {
+      "title": "Appointments on a month calendar",
+      "root": {
+        "component": "panel",
+        "_title": "December",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "month",
+            "date": "2026-12-01",
+            "startField": "start",
+            "endField": "end",
+            "titleField": "title",
+            "<-records": "$.data.appointments"
+          }
+        }
+      }
+    },
+    "agenda": {
+      "title": "The coming appointments, day by day, beside the open reminders",
+      "root": {
+        "component": "panel",
+        "_title": "Agenda",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "agenda": {
+            "component": "calendar",
+            "placement": {
+              "span": 2
+            },
+            "view": "agenda",
+            "date": "2026-12-01",
+            "startField": "start",
+            "endField": "end",
+            "titleField": "title",
+            "<-records": "$.data.appointments"
+          },
+          "reminders": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Reminders",
+            "children": {
+              "list": {
+                "component": "table",
+                "<-items": "$.data.reminders",
+                "columns": {
+                  "done": {
+                    "_title": "Done",
+                    "field": "done",
+                    "edit": "check",
+                    "width": "64px"
+                  },
+                  "about": {
+                    "_title": "Reminder",
+                    "field": "about",
+                    "minWidth": 140
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reminders": {
+      "title": "Every reminder with when it is due and whether it repeats",
+      "root": {
+        "component": "panel",
+        "_title": "Reminders",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "remindersSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add reminder"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.reminders",
+            "columns": {
+              "about": {
+                "_title": "About",
+                "field": "about",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "date": {
+                "_title": "Day",
+                "field": "date",
+                "sortable": true
+              },
+              "time": {
+                "_title": "Time",
+                "field": "time",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "repeat": {
+                "_title": "Repeats",
+                "field": "repeat",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "daily": {
+                    "_label": "Daily"
+                  },
+                  "weekly": {
+                    "_label": "Weekly"
+                  },
+                  "monthly": {
+                    "_label": "Monthly"
+                  },
+                  "yearly": {
+                    "_label": "Yearly"
+                  }
+                }
+              },
+              "done": {
+                "_title": "Done",
+                "field": "done",
+                "sortable": true,
+                "hideBelow": "sm",
+                "edit": "check"
+              }
+            },
+            "<-filter": "#remindersSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0912f0cc2dc84ad4237bb445f2b3afe8ec96209ea772dcd59ed113a56acb2607"
+  }
+}

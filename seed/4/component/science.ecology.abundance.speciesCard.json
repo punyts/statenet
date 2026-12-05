@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "d1826cc0-065b-503c-b9e0-65badd159d24",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "Salmo trutta",
+    "_subtitle": "2026",
+    "children": {
+      "terms": {
+        "component": "descriptionList",
+        "items": {
+          "season": {
+            "_term": "Season",
+            "field": "season",
+            "options": {
+              "spring": {
+                "_label": "Spring"
+              },
+              "summer": {
+                "_label": "Summer"
+              },
+              "autumn": {
+                "_label": "Autumn"
+              },
+              "winter": {
+                "_label": "Winter"
+              }
+            }
+          },
+          "index": {
+            "_term": "Index",
+            "field": "index",
+            "format": "number"
+          },
+          "totalCount": {
+            "_term": "Total count",
+            "field": "totalCount",
+            "format": "number"
+          },
+          "change": {
+            "_term": "Change %",
+            "field": "change",
+            "format": "number"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The scientific name"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The year"
+    },
+    {
+      "path": "children.terms.record",
+      "description": "The abundance index the terms read"
+    }
+  ],
+  "summary": "A species on a card: its name, year, and the season, index, total and change of its abundance",
+  "category": "content",
+  "purposes": [
+    "species abundance card",
+    "one species at a glance",
+    "is a species declining"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec479dd936cc72af7de4d69e3bc72b1d5ae81b820fc688ca57d88f756f823875"
+  }
+}

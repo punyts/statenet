@@ -1,0 +1,160 @@
+{
+  "@part": {
+    "id": "e8aecf05-cd99-527e-9122-15c849d92720",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Status",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "items": {
+        "dataset": "universal.status.sampleItems"
+      },
+      "statusChanges": {
+        "dataset": "universal.status.sampleStatusChanges"
+      }
+    },
+    "logic": {
+      "universal.status.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Status",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Board",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.items",
+            "columnField": "status",
+            "labelField": "title",
+            "orderField": "rank",
+            "movable": true,
+            "columns": {
+              "todo": {
+                "_title": "To do"
+              },
+              "doing": {
+                "_title": "Doing",
+                "limit": 3
+              },
+              "blocked": {
+                "_title": "Blocked"
+              },
+              "done": {
+                "_title": "Done"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.title"
+            }
+          }
+        }
+      }
+    },
+    "stepper": {
+      "title": "Where a record is in its lifecycle, as steps from first to last",
+      "root": {
+        "component": "panel",
+        "_title": "Progress",
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "active": "doing",
+            "completed": [
+              "todo"
+            ],
+            "steps": {
+              "todo": {
+                "_label": "To do"
+              },
+              "doing": {
+                "_label": "Doing"
+              },
+              "done": {
+                "_label": "Done"
+              }
+            }
+          },
+          "badge": {
+            "component": "universal.status.statusBadge",
+            "_text": "Doing"
+          }
+        }
+      }
+    },
+    "status-history": {
+      "title": "The statuses a record has been in, with when each began and ended",
+      "root": {
+        "component": "panel",
+        "_title": "Status history",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "statusHistorySearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.statusChanges",
+            "columns": {
+              "code": {
+                "_title": "Status",
+                "field": "code",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              },
+              "by": {
+                "_title": "By",
+                "field": "by",
+                "sortable": true
+              },
+              "reason": {
+                "_title": "Reason",
+                "field": "reason",
+                "sortable": true
+              }
+            },
+            "<-filter": "#statusHistorySearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3573cae82bbd524bccfe0598d9c24c5fe36feaa3f6b06ce40717fcf20511f3a2"
+  }
+}

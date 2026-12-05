@@ -1,0 +1,341 @@
+{
+  "@part": {
+    "id": "4b2e8992-7d6d-5265-a5d7-4539bcd438ad",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Measurement series",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "series": {
+        "dataset": "science.measurement.sampleSeries"
+      },
+      "readings": {
+        "dataset": "science.measurement.sampleReadings"
+      },
+      "calibrations": {
+        "dataset": "science.measurement.sampleCalibrations"
+      },
+      "uncertainty": {
+        "dataset": "science.measurement.sampleUncertainty"
+      }
+    },
+    "logic": {
+      "science.measurement.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Measurement series",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Station A logger",
+        "children": {
+          "latest": {
+            "component": "panel",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "lg"
+            },
+            "children": {
+              "now": {
+                "component": "stat",
+                "_label": "Latest",
+                "<-value": "$.data.readings.r0915.value",
+                "_unit": "°C",
+                "fractionDigits": 2
+              },
+              "raw": {
+                "component": "stat",
+                "_label": "Raw",
+                "<-value": "$.data.readings.r0915.raw",
+                "_unit": "°C",
+                "fractionDigits": 2
+              },
+              "interval": {
+                "component": "stat",
+                "_label": "Every",
+                "value": 15,
+                "_unit": "min"
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "line",
+            "_title": "Readings",
+            "x": "at",
+            "fractionDigits": 2,
+            "<-records": "$.data.readings",
+            "series": {
+              "raw": {
+                "field": "raw",
+                "_label": "Raw"
+              },
+              "value": {
+                "field": "value",
+                "_label": "Calibrated"
+              }
+            }
+          }
+        }
+      }
+    },
+    "series-table": {
+      "title": "The readings of a series with raw, calibrated and range flags",
+      "root": {
+        "component": "panel",
+        "_title": "Readings",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "seriesTableSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.readings",
+            "columns": {
+              "at": {
+                "_title": "At",
+                "field": "at",
+                "sortable": true,
+                "minWidth": 190
+              },
+              "value": {
+                "_title": "Calibrated",
+                "field": "value",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "raw": {
+                "_title": "Raw",
+                "field": "raw",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "format": "number"
+              },
+              "outOfRange": {
+                "_title": "Out of range",
+                "field": "outOfRange",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#seriesTableSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "calibration-log": {
+      "title": "Every calibration of the instruments, with factor, offset and who did it",
+      "root": {
+        "component": "panel",
+        "_title": "Calibrations",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "calibrationLogSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Log calibration"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.calibrations",
+            "columns": {
+              "at": {
+                "_title": "On",
+                "field": "at",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "instrumentName": {
+                "_title": "Instrument",
+                "field": "instrumentName",
+                "sortable": true
+              },
+              "factor": {
+                "_title": "Factor",
+                "field": "factor",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "offset": {
+                "_title": "Offset",
+                "field": "offset",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "by": {
+                "_title": "By",
+                "field": "by",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#calibrationLogSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "uncertainty-budget": {
+      "title": "The components of an uncertainty budget and their squares, summed into the combi",
+      "root": {
+        "component": "panel",
+        "_title": "Uncertainty budget",
+        "children": {
+          "summary": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "combined": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Combined uncertainty",
+                    "<-value": "$.data.series.loggerA.combinedUncertainty",
+                    "fractionDigits": 3,
+                    "_unit": "°C"
+                  }
+                }
+              },
+              "mean": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Mean",
+                    "<-value": "$.data.series.loggerA.mean",
+                    "fractionDigits": 3,
+                    "_unit": "°C"
+                  }
+                }
+              },
+              "deviation": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Standard deviation",
+                    "<-value": "$.data.series.loggerA.standardDeviation",
+                    "fractionDigits": 3,
+                    "_unit": "°C"
+                  }
+                }
+              }
+            }
+          },
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add component"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.uncertainty",
+            "columns": {
+              "source": {
+                "_title": "Source",
+                "field": "source",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "standardUncertainty": {
+                "_title": "Uncertainty",
+                "field": "standardUncertainty",
+                "sortable": true,
+                "align": "end"
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "typeA": {
+                    "_label": "Type A (statistical)"
+                  },
+                  "typeB": {
+                    "_label": "Type B (other means)"
+                  }
+                }
+              },
+              "squared": {
+                "_title": "Squared",
+                "field": "squared",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "_empty": "Nothing here yet",
+            "where": {
+              "series": "loggerA"
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:532921468f72f78e61529b53243a8e14dfd59d58b5fe7684c4605ebaea6e7e7b"
+  }
+}

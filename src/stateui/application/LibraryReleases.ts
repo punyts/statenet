@@ -33,7 +33,8 @@ const ADDRESS_PART_KINDS: Readonly<Partial<Record<AddressKind, readonly PartKind
     logic: ['logic'],
     reference: ['references'],
     lens: ['lenses'],
-    theme: ['themes']
+    theme: ['themes'],
+    bundle: ['bundles']
 };
 
 /**
@@ -214,4 +215,4 @@ function newestOf(entries: readonly ReleasedEntry[]): ReleasedEntry {
 }
 
 /** The PART_KINDS that can be searched among the public owners' parts */
-export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes'];
+export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'bundles'];

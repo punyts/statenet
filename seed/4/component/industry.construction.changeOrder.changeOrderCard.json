@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "9f09a76e-d871-5c61-b41b-5b5e005be289",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "CO-015",
+    "_subtitle": "Ledge at elevator pit",
+    "children": {
+      "impact": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "cost": {
+            "component": "stat",
+            "_label": "Cost impact",
+            "value": 46200,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "days": {
+            "component": "stat",
+            "_label": "Days added",
+            "value": 8
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The change order number"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The title"
+    },
+    {
+      "path": "children.impact.children.cost.value",
+      "description": "The cost impact"
+    },
+    {
+      "path": "children.impact.children.days.value",
+      "description": "The days added"
+    }
+  ],
+  "summary": "A change order on a card: number, title, cost and days it adds",
+  "category": "content",
+  "purposes": [
+    "change order card",
+    "cost and schedule impact at a glance",
+    "change order summary"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8db4f0665897a379880fe45ee631e8c9af8592efd650f0e5322f124e58c1297e"
+  }
+}

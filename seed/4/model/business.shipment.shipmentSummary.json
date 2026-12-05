@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "2e43d216-6476-5c13-ba77-80ea561f3e3a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A shipment with its order’s number, customer and total, read-only for views",
+  "purposes": [
+    "shipments with their order",
+    "which customer a parcel is for",
+    "deliveries and order values"
+  ],
+  "composes": {
+    "shipment": {
+      "model": "business.shipment.shipment",
+      "dataset": "business.shipment.sampleShipments"
+    },
+    "order": {
+      "model": "business.order.order",
+      "dataset": "business.order.sampleOrders",
+      "join": "shipment.order"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Number",
+      "from": "shipment.number"
+    },
+    "orderNumber": {
+      "type": "string",
+      "label": "Order",
+      "from": "order.number"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer",
+      "from": "order.partyName"
+    },
+    "orderTotal": {
+      "type": "number",
+      "label": "Order total",
+      "from": "order.total"
+    },
+    "carrier": {
+      "type": "string",
+      "label": "Carrier",
+      "from": "shipment.carrier"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.shipment.shipmentStatus",
+      "from": "shipment.status"
+    },
+    "eta": {
+      "type": "date",
+      "label": "Expected",
+      "from": "shipment.eta"
+    },
+    "destination": {
+      "type": "string",
+      "label": "Ship to",
+      "from": "shipment.destination"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:84220c390cc68856499836187e0653b7746a36b8e785d29e8abbf8407cef66e3"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "1d947557-0b24-5e80-bb9c-487c189358ff",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Periods and calendars",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "periods": {
+        "dataset": "universal.timePeriod.samplePeriods"
+      },
+      "recurrences": {
+        "dataset": "universal.timePeriod.sampleRecurrences"
+      }
+    },
+    "logic": {
+      "universal.timePeriod.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Periods and calendars",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Fiscal calendar",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "settings": {
+            "component": "panel",
+            "bordered": true,
+            "placement": {
+              "span": 1
+            },
+            "_title": "Year",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "start": {
+                    "component": "dateField",
+                    "_label": "Year starts",
+                    "value": "2026-01-01"
+                  },
+                  "pattern": {
+                    "component": "selectField",
+                    "_label": "Split into",
+                    "value": "calendarMonths",
+                    "options": {
+                      "calendarMonths": {
+                        "_label": "Calendar months"
+                      },
+                      "fourFourFive": {
+                        "_label": "4-4-5 weeks"
+                      },
+                      "fourFiveFour": {
+                        "_label": "4-5-4 weeks"
+                      }
+                    }
+                  },
+                  "picker": {
+                    "component": "universal.timePeriod.periodPicker"
+                  }
+                }
+              }
+            }
+          },
+          "periods": {
+            "component": "table",
+            "placement": {
+              "span": 2
+            },
+            "<-items": "$.data.periods",
+            "columns": {
+              "name": {
+                "_title": "Period",
+                "field": "name",
+                "sortable": true
+              },
+              "periodType": {
+                "_title": "Type",
+                "field": "periodType",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "From",
+                "field": "fromDate",
+                "sortable": true
+              },
+              "thruDate": {
+                "_title": "Thru",
+                "field": "thruDate",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "recurrence-editor": {
+      "title": "Say how something repeats: every how many days, weeks or months, on which days, ",
+      "root": {
+        "component": "panel",
+        "_title": "Repeat",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "frequency": {
+                "component": "selectField",
+                "_label": "Repeats",
+                "<-value": "$.data.recurrences.weekly.frequency",
+                "options": {
+                  "daily": {
+                    "_label": "Daily"
+                  },
+                  "weekly": {
+                    "_label": "Weekly"
+                  },
+                  "monthly": {
+                    "_label": "Monthly"
+                  },
+                  "yearly": {
+                    "_label": "Yearly"
+                  }
+                }
+              },
+              "interval": {
+                "component": "numberField",
+                "_label": "Every",
+                "min": 1,
+                "stepper": true,
+                "<-value": "$.data.recurrences.weekly.interval"
+              },
+              "byDay": {
+                "component": "segmented",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "On",
+                "multiple": true,
+                "<-value": "$.data.recurrences.weekly.byDay",
+                "options": {
+                  "monday": {
+                    "_label": "Mon"
+                  },
+                  "tuesday": {
+                    "_label": "Tue"
+                  },
+                  "wednesday": {
+                    "_label": "Wed"
+                  },
+                  "thursday": {
+                    "_label": "Thu"
+                  },
+                  "friday": {
+                    "_label": "Fri"
+                  },
+                  "saturday": {
+                    "_label": "Sat"
+                  },
+                  "sunday": {
+                    "_label": "Sun"
+                  }
+                }
+              },
+              "until": {
+                "component": "dateField",
+                "_label": "Until",
+                "<-value": "$.data.recurrences.weekly.until"
+              },
+              "count": {
+                "component": "numberField",
+                "_label": "Or after this many times",
+                "min": 1,
+                "<-value": "$.data.recurrences.weekly.count"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8526f6bcc694e7ded9af3471e05433e30a7427d554ff87071b206e0c370d5105"
+  }
+}

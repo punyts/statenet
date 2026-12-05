@@ -8,6 +8,9 @@
     "stock": {
       "model": "business.inventory.inventoryItem"
     },
+    "stockMovements": {
+      "model": "business.inventory.movement"
+    },
     "stockCounts": {
       "model": "business.inventory.stockCount"
     }
@@ -19,6 +22,58 @@
     }
   },
   "rules": {
+    "onHandOfStockOnQuantity": {
+      "when": {
+        "path": "$.data.stockMovements.{id}.quantity",
+        "if": "!!$.data.stockMovements.{id}.item && !!at($.data.stock, $.data.stockMovements.{id}.item)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stock.{{ $.data.stockMovements.{id}.item }}.onHand",
+          "value": "{{ sumWhere($.data.stockMovements, 'quantity', { item: $.data.stockMovements.{id}.item }) }}"
+        }
+      ]
+    },
+    "onHandOfStockOnJoin": {
+      "when": {
+        "path": "$.data.stockMovements.{id}.item",
+        "if": "!!$trigger && !!at($.data.stock, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stock.{{ $trigger }}.onHand",
+          "value": "{{ sumWhere($.data.stockMovements, 'quantity', { item: $trigger }) }}"
+        }
+      ]
+    },
+    "onHandOfStockOnLeave": {
+      "when": {
+        "path": "$.data.stockMovements.{id}.item",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.stock, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stock.{{ $previous }}.onHand",
+          "value": "{{ sumWhere($.data.stockMovements, 'quantity', { item: $previous }) }}"
+        }
+      ]
+    },
+    "onHandOfStockOnRemove": {
+      "when": {
+        "path": "$.data.stockMovements.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.item && !!at($.data.stock, $previous.item)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stock.{{ $previous.item }}.onHand",
+          "value": "{{ sumWhere($.data.stockMovements, 'quantity', { item: $previous.item }) }}"
+        }
+      ]
+    },
     "belowReorderOnOnHand": {
       "when": {
         "path": "$.data.stock.{id}.onHand"
@@ -83,7 +138,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:b05074e2c885a62f7752f3addfeae36f5a6324e96f29cf4b161d9ef9a2a6b6cc"
+    "version": "2.0.0",
+    "hash": "sha256:503e4171a46a3f010ddbee7348e70d705c658ee816357941b042187d5dd70a9d"
   }
 }

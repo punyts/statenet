@@ -50,6 +50,58 @@
         }
       ]
     },
+    "loggedThicknessOfBoreholesOnThickness": {
+      "when": {
+        "path": "$.data.logIntervals.{id}.thickness",
+        "if": "!!$.data.logIntervals.{id}.borehole && !!at($.data.boreholes, $.data.logIntervals.{id}.borehole)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.boreholes.{{ $.data.logIntervals.{id}.borehole }}.loggedThickness",
+          "value": "{{ sumWhere($.data.logIntervals, 'thickness', { borehole: $.data.logIntervals.{id}.borehole }) }}"
+        }
+      ]
+    },
+    "loggedThicknessOfBoreholesOnJoin": {
+      "when": {
+        "path": "$.data.logIntervals.{id}.borehole",
+        "if": "!!$trigger && !!at($.data.boreholes, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.boreholes.{{ $trigger }}.loggedThickness",
+          "value": "{{ sumWhere($.data.logIntervals, 'thickness', { borehole: $trigger }) }}"
+        }
+      ]
+    },
+    "loggedThicknessOfBoreholesOnLeave": {
+      "when": {
+        "path": "$.data.logIntervals.{id}.borehole",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.boreholes, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.boreholes.{{ $previous }}.loggedThickness",
+          "value": "{{ sumWhere($.data.logIntervals, 'thickness', { borehole: $previous }) }}"
+        }
+      ]
+    },
+    "loggedThicknessOfBoreholesOnRemove": {
+      "when": {
+        "path": "$.data.logIntervals.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.borehole && !!at($.data.boreholes, $previous.borehole)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.boreholes.{{ $previous.borehole }}.loggedThickness",
+          "value": "{{ sumWhere($.data.logIntervals, 'thickness', { borehole: $previous.borehole }) }}"
+        }
+      ]
+    },
     "fromAboveTo": {
       "when": {
         "path": "$.data.logIntervals.{id}.fromDepth",
@@ -88,7 +140,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:62168cb2428e4214b3308845ef5025a8ac9531a3807c57520f2f6e64f1f12562"
+    "version": "2.0.0",
+    "hash": "sha256:2d0da67f1d5c8dac84a8edb46af65b090ea13730033a3dfccf0f4e44ffbf2975"
   }
 }

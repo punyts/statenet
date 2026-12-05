@@ -1,0 +1,592 @@
+{
+  "@part": {
+    "id": "b47b586d-6d49-5d94-9cc7-1a4a7ec68089",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Monitoring stations",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "stations": {
+        "dataset": "science.earth.station.sampleStations"
+      },
+      "stationReadings": {
+        "dataset": "science.earth.station.sampleReadings"
+      }
+    },
+    "logic": {
+      "science.earth.station.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Monitoring stations",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Stations",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "stationsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New station"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.stations",
+            "columns": {
+              "name": {
+                "_title": "Station",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "suspended": {
+                    "_label": "Suspended"
+                  },
+                  "decommissioned": {
+                    "_label": "Decommissioned"
+                  }
+                }
+              },
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "weather": {
+                    "_label": "Weather station"
+                  },
+                  "riverGauge": {
+                    "_label": "River gauge"
+                  },
+                  "groundwater": {
+                    "_label": "Groundwater well"
+                  },
+                  "waterQuality": {
+                    "_label": "Water quality sonde"
+                  },
+                  "seismic": {
+                    "_label": "Seismometer"
+                  }
+                }
+              },
+              "elevation": {
+                "_title": "Elevation (m)",
+                "field": "elevation",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "operatorName": {
+                "_title": "Operator",
+                "field": "operatorName",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#stationsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "station-map": {
+      "title": "Stations as pins on a map beside their codes and kinds",
+      "root": {
+        "component": "panel",
+        "_title": "Station map",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "_label": "Stations",
+            "lat": 54.07,
+            "lng": -2.7,
+            "zoom": 11,
+            "<-markers": "$.data.stations",
+            "placement": {
+              "span": 2
+            }
+          },
+          "list": {
+            "component": "table",
+            "<-items": "$.data.stations",
+            "columns": {
+              "code": {
+                "_title": "Code",
+                "field": "code",
+                "minWidth": 120
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "options": {
+                  "weather": {
+                    "_label": "Weather station"
+                  },
+                  "riverGauge": {
+                    "_label": "River gauge"
+                  },
+                  "groundwater": {
+                    "_label": "Groundwater well"
+                  },
+                  "waterQuality": {
+                    "_label": "Water quality sonde"
+                  },
+                  "seismic": {
+                    "_label": "Seismometer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reading-chart": {
+      "title": "Readings of a station drawn over time, with the range and latest",
+      "root": {
+        "component": "panel",
+        "_title": "Water temperature, Lune at Caton",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "latest": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Latest (°C)",
+                    "value": 6.6
+                  }
+                }
+              },
+              "max": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Maximum (°C)",
+                    "value": 7.2
+                  }
+                }
+              },
+              "min": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Minimum (°C)",
+                    "value": 5.8
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "line",
+            "<-records": "$.data.stationReadings",
+            "x": "observedAt",
+            "series": {
+              "value": {
+                "field": "value",
+                "_label": "Value"
+              }
+            },
+            "legend": "none",
+            "fractionDigits": 1
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.stationReadings",
+            "columns": {
+              "observedAt": {
+                "_title": "Observed at",
+                "field": "observedAt",
+                "minWidth": 120
+              },
+              "value": {
+                "_title": "Value",
+                "field": "value",
+                "align": "end",
+                "format": "number"
+              },
+              "quality": {
+                "_title": "Quality",
+                "field": "quality",
+                "options": {
+                  "unchecked": {
+                    "_label": "Unchecked"
+                  },
+                  "good": {
+                    "_label": "Good"
+                  },
+                  "suspect": {
+                    "_label": "Suspect"
+                  },
+                  "bad": {
+                    "_label": "Bad"
+                  }
+                }
+              }
+            },
+            "where": {
+              "station": "caton",
+              "property": "waterTemperature"
+            }
+          }
+        }
+      }
+    },
+    "station-detail": {
+      "title": "One station: its place, kind and operator beside its readings",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.stations.caton.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Station",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.stations.caton",
+                "items": {
+                  "code": {
+                    "_term": "Code",
+                    "field": "code"
+                  },
+                  "kind": {
+                    "_term": "Kind",
+                    "field": "kind",
+                    "options": {
+                      "weather": {
+                        "_label": "Weather station"
+                      },
+                      "riverGauge": {
+                        "_label": "River gauge"
+                      },
+                      "groundwater": {
+                        "_label": "Groundwater well"
+                      },
+                      "waterQuality": {
+                        "_label": "Water quality sonde"
+                      },
+                      "seismic": {
+                        "_label": "Seismometer"
+                      }
+                    }
+                  },
+                  "elevation": {
+                    "_term": "Elevation (m)",
+                    "field": "elevation"
+                  },
+                  "lat": {
+                    "_term": "Latitude",
+                    "field": "lat"
+                  },
+                  "lng": {
+                    "_term": "Longitude",
+                    "field": "lng"
+                  },
+                  "operatorName": {
+                    "_term": "Operator",
+                    "field": "operatorName"
+                  },
+                  "installedOn": {
+                    "_term": "Installed",
+                    "field": "installedOn"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "planned": {
+                        "_label": "Planned"
+                      },
+                      "active": {
+                        "_label": "Active"
+                      },
+                      "suspended": {
+                        "_label": "Suspended"
+                      },
+                      "decommissioned": {
+                        "_label": "Decommissioned"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "readings",
+            "children": {
+              "readings": {
+                "component": "table",
+                "<-items": "$.data.stationReadings",
+                "columns": {
+                  "observedAt": {
+                    "_title": "Observed at",
+                    "field": "observedAt",
+                    "minWidth": 120
+                  },
+                  "property": {
+                    "_title": "Property",
+                    "field": "property",
+                    "options": {
+                      "temperature": {
+                        "_label": "Temperature"
+                      },
+                      "waterTemperature": {
+                        "_label": "Water temperature"
+                      },
+                      "airTemperature": {
+                        "_label": "Air temperature"
+                      },
+                      "bodyTemperature": {
+                        "_label": "Body temperature"
+                      },
+                      "concentration": {
+                        "_label": "Concentration"
+                      },
+                      "dissolvedOxygen": {
+                        "_label": "Dissolved oxygen"
+                      },
+                      "nitrate": {
+                        "_label": "Nitrate"
+                      },
+                      "bloodGlucose": {
+                        "_label": "Blood glucose"
+                      },
+                      "dimensionless": {
+                        "_label": "Dimensionless"
+                      },
+                      "ph": {
+                        "_label": "pH"
+                      },
+                      "length": {
+                        "_label": "Length"
+                      },
+                      "depth": {
+                        "_label": "Depth"
+                      },
+                      "bodyHeight": {
+                        "_label": "Body height"
+                      },
+                      "mass": {
+                        "_label": "Mass"
+                      },
+                      "bodyMass": {
+                        "_label": "Body mass"
+                      },
+                      "pressure": {
+                        "_label": "Pressure"
+                      },
+                      "bloodPressure": {
+                        "_label": "Blood pressure"
+                      },
+                      "rate": {
+                        "_label": "Rate"
+                      },
+                      "heartRate": {
+                        "_label": "Heart rate"
+                      },
+                      "respiratoryRate": {
+                        "_label": "Respiratory rate"
+                      },
+                      "count": {
+                        "_label": "Count"
+                      },
+                      "abundance": {
+                        "_label": "Abundance"
+                      },
+                      "category": {
+                        "_label": "Category"
+                      },
+                      "colour": {
+                        "_label": "Colour"
+                      }
+                    }
+                  },
+                  "value": {
+                    "_title": "Value",
+                    "field": "value",
+                    "align": "end"
+                  },
+                  "unit": {
+                    "_title": "Unit",
+                    "field": "unit",
+                    "options": {
+                      "celsius": {
+                        "_label": "°C"
+                      },
+                      "kelvin": {
+                        "_label": "K"
+                      },
+                      "fahrenheit": {
+                        "_label": "°F"
+                      },
+                      "milligramPerLitre": {
+                        "_label": "mg/L"
+                      },
+                      "microgramPerLitre": {
+                        "_label": "µg/L"
+                      },
+                      "millimolePerLitre": {
+                        "_label": "mmol/L"
+                      },
+                      "nanomolePerLitre": {
+                        "_label": "nmol/L"
+                      },
+                      "milligramPerDecilitre": {
+                        "_label": "mg/dL"
+                      },
+                      "ph": {
+                        "_label": "pH"
+                      },
+                      "percent": {
+                        "_label": "%"
+                      },
+                      "unitless": {
+                        "_label": "1"
+                      },
+                      "metre": {
+                        "_label": "m"
+                      },
+                      "centimetre": {
+                        "_label": "cm"
+                      },
+                      "millimetre": {
+                        "_label": "mm"
+                      },
+                      "kilogram": {
+                        "_label": "kg"
+                      },
+                      "gram": {
+                        "_label": "g"
+                      },
+                      "milligram": {
+                        "_label": "mg"
+                      },
+                      "pound": {
+                        "_label": "lb"
+                      },
+                      "millimetreOfMercury": {
+                        "_label": "mmHg"
+                      },
+                      "kilopascal": {
+                        "_label": "kPa"
+                      },
+                      "beatsPerMinute": {
+                        "_label": "bpm"
+                      },
+                      "perMinute": {
+                        "_label": "/min"
+                      }
+                    }
+                  },
+                  "quality": {
+                    "_title": "Quality",
+                    "field": "quality",
+                    "options": {
+                      "unchecked": {
+                        "_label": "Unchecked"
+                      },
+                      "good": {
+                        "_label": "Good"
+                      },
+                      "suspect": {
+                        "_label": "Suspect"
+                      },
+                      "bad": {
+                        "_label": "Bad"
+                      }
+                    },
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "station": "caton"
+                },
+                "placement": {
+                  "_tab": "Readings"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b83e71eea1145ac03227e73613566357e5d8e1f420422059ce74d868517533e9"
+  }
+}

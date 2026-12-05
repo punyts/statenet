@@ -1,0 +1,270 @@
+{
+  "@part": {
+    "id": "9dcce38d-98c5-5c85-88ff-75d6265ba191",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Publications",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "manuscripts": {
+        "dataset": "science.publication.sampleManuscripts"
+      },
+      "authorships": {
+        "dataset": "science.publication.sampleAuthorships"
+      },
+      "submissions": {
+        "dataset": "science.publication.sampleSubmissions"
+      },
+      "peerReviews": {
+        "dataset": "science.publication.samplePeerReviews"
+      }
+    },
+    "logic": {
+      "science.publication.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Publications",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Manuscripts",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.manuscripts",
+            "columnField": "status",
+            "labelField": "title",
+            "movable": true,
+            "theme": {
+              "board": {
+                "card": "calc({size.control.md} * 3)"
+              }
+            },
+            "columns": {
+              "drafting": {
+                "_title": "Drafting"
+              },
+              "underReview": {
+                "_title": "Under review"
+              },
+              "revising": {
+                "_title": "Revising"
+              },
+              "published": {
+                "_title": "Published"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.title",
+              "<-_subtitle": "$row.targetVenue"
+            }
+          }
+        }
+      }
+    },
+    "submission-timeline": {
+      "title": "The submissions of a manuscript and their decisions",
+      "root": {
+        "component": "panel",
+        "_title": "eDNA tracks trout through a warm summer",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "submissions": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Submissions",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.submissions",
+                "where": {
+                  "manuscript": "edna"
+                },
+                "columns": {
+                  "venue": {
+                    "_title": "Venue",
+                    "field": "venue",
+                    "sortable": true,
+                    "minWidth": 140
+                  },
+                  "submittedAt": {
+                    "_title": "Submitted",
+                    "field": "submittedAt",
+                    "sortable": true
+                  },
+                  "decision": {
+                    "_title": "Decision",
+                    "field": "decision",
+                    "sortable": true,
+                    "hideBelow": "sm",
+                    "options": {
+                      "accept": {
+                        "_label": "Accept"
+                      },
+                      "minorRevision": {
+                        "_label": "Minor revision"
+                      },
+                      "majorRevision": {
+                        "_label": "Major revision"
+                      },
+                      "reject": {
+                        "_label": "Reject"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "reviews": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Reviews",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.peerReviews",
+                "where": {
+                  "submission": "sb2"
+                },
+                "columns": {
+                  "reviewer": {
+                    "_title": "Reviewer",
+                    "field": "reviewer",
+                    "sortable": true,
+                    "minWidth": 100
+                  },
+                  "recommendation": {
+                    "_title": "Recommends",
+                    "field": "recommendation",
+                    "sortable": true,
+                    "options": {
+                      "accept": {
+                        "_label": "Accept"
+                      },
+                      "minorRevision": {
+                        "_label": "Minor revision"
+                      },
+                      "majorRevision": {
+                        "_label": "Major revision"
+                      },
+                      "reject": {
+                        "_label": "Reject"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "author-list": {
+      "title": "The authors of a manuscript in order, with their contribution",
+      "root": {
+        "component": "panel",
+        "_title": "Authors",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add author"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.authorships",
+            "columns": {
+              "name": {
+                "_title": "Author",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "sequence": {
+                "_title": "Order",
+                "field": "sequence",
+                "sortable": true,
+                "align": "end"
+              },
+              "role": {
+                "_title": "Contribution",
+                "field": "role",
+                "sortable": true,
+                "options": {
+                  "conceptualization": {
+                    "_label": "Conceptualization"
+                  },
+                  "methodology": {
+                    "_label": "Methodology"
+                  },
+                  "investigation": {
+                    "_label": "Investigation"
+                  },
+                  "software": {
+                    "_label": "Software"
+                  },
+                  "formalAnalysis": {
+                    "_label": "Formal analysis"
+                  },
+                  "writingOriginalDraft": {
+                    "_label": "Writing, original draft"
+                  },
+                  "writingReview": {
+                    "_label": "Writing, review and editing"
+                  },
+                  "supervision": {
+                    "_label": "Supervision"
+                  },
+                  "fundingAcquisition": {
+                    "_label": "Funding acquisition"
+                  }
+                }
+              },
+              "corresponding": {
+                "_title": "Corresponding",
+                "field": "corresponding",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3cf10f0c5abb53f7ab6844e2db0bb9bed10ea61c42e25fdf900ab4970d6b4c18"
+  }
+}

@@ -30,3 +30,25 @@ describe('partReferences', () => {
         expect(componentNames({ component: 3, children: { a: { component: 'text' } } })).toEqual(['text']);
     });
 });
+
+describe('partReferences of a bundle', () => {
+    it('should name every part a bundle names, by kind, and never a bundle', () => {
+        // Arrange
+        const bundle = {
+            title: 'Orders',
+            summary: 'Customer orders',
+            sources: [],
+            parts: { models: ['business.order.order'], references: ['business.order.status'], data: ['business.order.orders'], bundles: ['business.party.bundle'] }
+        } as unknown as UiPartBodies['bundles'];
+
+        // Act
+        const refs = partReferences('bundles', bundle);
+
+        // Assert
+        expect(refs).toEqual([
+            { kind: 'models', name: 'business.order.order' },
+            { kind: 'references', name: 'business.order.status' },
+            { kind: 'data', name: 'business.order.orders' }
+        ]);
+    });
+});

@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "ef5dd498-0b32-5c98-9a67-6c9c285811ff",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A segment joined with its booking, departure and class: the leg of a trip as the traveller sees it",
+  "purposes": [
+    "itinerary with departures",
+    "legs of a booking with times and gates",
+    "trip summary"
+  ],
+  "composes": {
+    "segment": {
+      "model": "industry.travel.reservation.segment",
+      "dataset": "industry.travel.reservation.sampleSegments"
+    },
+    "booking": {
+      "model": "industry.travel.reservation.booking",
+      "dataset": "industry.travel.reservation.sampleBookings",
+      "join": "segment.booking"
+    },
+    "departure": {
+      "model": "industry.travel.route.scheduledDeparture",
+      "dataset": "industry.travel.route.sampleDepartures",
+      "join": "segment.departure"
+    },
+    "fareClass": {
+      "model": "industry.travel.fare.fareClass",
+      "dataset": "industry.travel.fare.sampleFareClasses",
+      "join": "segment.fareClass"
+    }
+  },
+  "fields": {
+    "locator": {
+      "type": "string",
+      "label": "Locator",
+      "from": "booking.locator"
+    },
+    "contactName": {
+      "type": "string",
+      "label": "Contact",
+      "from": "booking.contactName"
+    },
+    "sequence": {
+      "type": "integer",
+      "label": "Leg",
+      "from": "segment.sequence"
+    },
+    "number": {
+      "type": "string",
+      "label": "Flight or train",
+      "from": "departure.number"
+    },
+    "route": {
+      "type": "string",
+      "label": "Route",
+      "expression": "$.segment.fromCode + ' to ' + $.segment.toCode"
+    },
+    "departsAt": {
+      "type": "dateTime",
+      "label": "Departs",
+      "from": "departure.departsAt"
+    },
+    "arrivesAt": {
+      "type": "dateTime",
+      "label": "Arrives",
+      "from": "departure.arrivesAt"
+    },
+    "gate": {
+      "type": "string",
+      "label": "Gate",
+      "from": "departure.gate"
+    },
+    "departureStatus": {
+      "type": "string",
+      "label": "Departure status",
+      "from": "departure.status"
+    },
+    "className": {
+      "type": "string",
+      "label": "Class",
+      "from": "fareClass.name"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount",
+      "from": "segment.amount"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d906e7be860d155196c642b381aec1bdc9196a85aca9d0277ef3f770bacf08c3"
+  }
+}

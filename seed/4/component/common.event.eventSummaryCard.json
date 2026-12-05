@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "13456d81-e40b-5313-acfe-9d25c64e72c9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "padding": "sm",
+    "_title": "Launch party",
+    "_subtitle": "10 December, 18:00 to 21:00, Roof",
+    "children": {
+      "facts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "sm"
+        },
+        "children": {
+          "status": {
+            "component": "badge",
+            "variant": "soft",
+            "tone": "success",
+            "_text": "Confirmed"
+          },
+          "going": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Going",
+            "value": 1
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The event’s title"
+    },
+    {
+      "path": "_subtitle",
+      "description": "When and where it is"
+    },
+    {
+      "path": "children.facts.children.status._text",
+      "description": "Its status"
+    },
+    {
+      "path": "children.facts.children.going.value",
+      "description": "How many said they are going"
+    }
+  ],
+  "summary": "An event on a card: its title, when and where, its status and how many are going",
+  "category": "content",
+  "purposes": [
+    "event summary card",
+    "next event at a glance",
+    "when and where an event is"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:79efa70f54e3469bbc7536063a173c355d1f19b39a401ea0332e84a975616831"
+  }
+}

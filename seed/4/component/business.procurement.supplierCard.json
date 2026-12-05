@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "e5aeeaa0-0481-5269-a641-4fff6e3b5a17",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "Nordic Timber",
+    "children": {
+      "rating": {
+        "component": "progress",
+        "size": "sm",
+        "_label": "Rating",
+        "showValue": true,
+        "value": 4.6,
+        "max": 5
+      },
+      "figures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "md"
+        },
+        "children": {
+          "onTime": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "On time (%)",
+            "value": 96
+          },
+          "leadTime": {
+            "component": "stat",
+            "size": "sm",
+            "_label": "Lead time (days)",
+            "value": 21
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The supplier"
+    },
+    {
+      "path": "children.rating.value",
+      "description": "Its rating out of five"
+    },
+    {
+      "path": "children.figures.children.onTime.value",
+      "description": "The percentage delivered on time"
+    },
+    {
+      "path": "children.figures.children.leadTime.value",
+      "description": "Its usual lead time in days"
+    }
+  ],
+  "summary": "A supplier on a card: its rating, on-time rate and lead time",
+  "category": "content",
+  "purposes": [
+    "supplier card",
+    "vendor rating at a glance",
+    "supplier reliability card"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4999b1755224056cc8d61bed78a631d001ee019a667167749f0236db625760b3"
+  }
+}

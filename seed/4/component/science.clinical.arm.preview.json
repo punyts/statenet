@@ -1,0 +1,310 @@
+{
+  "@part": {
+    "id": "5bef445a-a608-5581-a11c-a213e0fcbac4",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Trial arms",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "trialArms": {
+        "dataset": "science.clinical.arm.sampleArms"
+      },
+      "interventions": {
+        "dataset": "science.clinical.arm.sampleInterventions"
+      }
+    },
+    "logic": {
+      "science.clinical.arm.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Trial arms",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Arms",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "trialArmsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New arm"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.trialArms",
+            "columns": {
+              "label": {
+                "_title": "Arm",
+                "field": "label",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "sortable": true,
+                "options": {
+                  "experimental": {
+                    "_label": "Experimental"
+                  },
+                  "activeComparator": {
+                    "_label": "Active comparator"
+                  },
+                  "placeboComparator": {
+                    "_label": "Placebo comparator"
+                  },
+                  "shamComparator": {
+                    "_label": "Sham comparator"
+                  },
+                  "noIntervention": {
+                    "_label": "No intervention"
+                  }
+                }
+              },
+              "plannedSize": {
+                "_title": "Planned",
+                "field": "plannedSize",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end",
+                "total": "sum"
+              },
+              "allocationRatio": {
+                "_title": "Ratio",
+                "field": "allocationRatio",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "description": {
+                "_title": "Description",
+                "field": "description",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#trialArmsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "arm-cards": {
+      "title": "A trial’s arms as cards with their type, size and description",
+      "root": {
+        "component": "panel",
+        "_title": "Arms",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.trialArms",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.label",
+              "<-_subtitle": "$row.description",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "type": {
+                      "_term": "Type",
+                      "field": "type",
+                      "options": {
+                        "experimental": {
+                          "_label": "Experimental"
+                        },
+                        "activeComparator": {
+                          "_label": "Active comparator"
+                        },
+                        "placeboComparator": {
+                          "_label": "Placebo comparator"
+                        },
+                        "shamComparator": {
+                          "_label": "Sham comparator"
+                        },
+                        "noIntervention": {
+                          "_label": "No intervention"
+                        }
+                      }
+                    },
+                    "plannedSize": {
+                      "_term": "Planned size",
+                      "field": "plannedSize"
+                    },
+                    "allocationRatio": {
+                      "_term": "Allocation ratio",
+                      "field": "allocationRatio"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "dosing-schedule": {
+      "title": "The interventions of each arm with dose, route and schedule",
+      "root": {
+        "component": "panel",
+        "_title": "Dosing",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Arm",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.trialArms.colchicine",
+                "items": {
+                  "label": {
+                    "_term": "Label",
+                    "field": "label"
+                  },
+                  "type": {
+                    "_term": "Type",
+                    "field": "type",
+                    "options": {
+                      "experimental": {
+                        "_label": "Experimental"
+                      },
+                      "activeComparator": {
+                        "_label": "Active comparator"
+                      },
+                      "placeboComparator": {
+                        "_label": "Placebo comparator"
+                      },
+                      "shamComparator": {
+                        "_label": "Sham comparator"
+                      },
+                      "noIntervention": {
+                        "_label": "No intervention"
+                      }
+                    }
+                  },
+                  "plannedSize": {
+                    "_term": "Planned size",
+                    "field": "plannedSize"
+                  },
+                  "description": {
+                    "_term": "Description",
+                    "field": "description"
+                  }
+                }
+              }
+            }
+          },
+          "schedule": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Interventions",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.interventions",
+                "columns": {
+                  "armLabel": {
+                    "_title": "Arm",
+                    "field": "armLabel",
+                    "minWidth": 120
+                  },
+                  "name": {
+                    "_title": "Intervention",
+                    "field": "name"
+                  },
+                  "type": {
+                    "_title": "Type",
+                    "field": "type",
+                    "options": {
+                      "drug": {
+                        "_label": "Drug"
+                      },
+                      "biological": {
+                        "_label": "Biological"
+                      },
+                      "device": {
+                        "_label": "Device"
+                      },
+                      "procedure": {
+                        "_label": "Procedure"
+                      },
+                      "behavioural": {
+                        "_label": "Behavioural"
+                      }
+                    }
+                  },
+                  "doseLabel": {
+                    "_title": "Dose",
+                    "field": "doseLabel"
+                  },
+                  "route": {
+                    "_title": "Route",
+                    "field": "route",
+                    "hideBelow": "sm"
+                  },
+                  "schedule": {
+                    "_title": "Schedule",
+                    "field": "schedule"
+                  },
+                  "durationWeeks": {
+                    "_title": "Weeks",
+                    "field": "durationWeeks",
+                    "align": "end",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "arm": "colchicine"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c09c30b5db15247b94dd8947502be717b3a9e1a876f393f69775301765170f3b"
+  }
+}

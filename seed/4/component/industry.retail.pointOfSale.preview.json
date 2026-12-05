@@ -1,0 +1,286 @@
+{
+  "@part": {
+    "id": "f36729bd-209f-57c6-9f1b-9db13dd868e9",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Point of sale",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "registers": {
+        "dataset": "industry.retail.pointOfSale.sampleRegisters"
+      },
+      "tillSessions": {
+        "dataset": "industry.retail.pointOfSale.sampleTillSessions"
+      },
+      "saleReceipts": {
+        "dataset": "industry.retail.pointOfSale.sampleSaleReceipts"
+      }
+    },
+    "logic": {
+      "industry.retail.pointOfSale.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Point of sale",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Sales",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "saleReceiptsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.saleReceipts",
+            "columns": {
+              "number": {
+                "_title": "Receipt",
+                "field": "number",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "total": {
+                "_title": "Total",
+                "field": "total",
+                "sortable": true,
+                "format": "currency",
+                "currency": "USD",
+                "align": "end"
+              },
+              "at": {
+                "_title": "At",
+                "field": "at",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "items": {
+                "_title": "Items",
+                "field": "items",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "tender": {
+                "_title": "Tender",
+                "field": "tender",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "cash": {
+                    "_label": "Cash"
+                  },
+                  "card": {
+                    "_label": "Card"
+                  },
+                  "giftCard": {
+                    "_label": "Gift card"
+                  },
+                  "mobile": {
+                    "_label": "Mobile wallet"
+                  },
+                  "mixed": {
+                    "_label": "Mixed"
+                  }
+                }
+              }
+            },
+            "<-filter": "#saleReceiptsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "till-close": {
+      "title": "Close a till: count the cash and see the over or short",
+      "root": {
+        "component": "panel",
+        "_title": "Close till",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "session": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Session",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.tillSessions.bk1204",
+                "items": {
+                  "cashierName": {
+                    "_term": "Cashier",
+                    "field": "cashierName"
+                  },
+                  "openedAt": {
+                    "_term": "Opened",
+                    "field": "openedAt",
+                    "format": "dateTime"
+                  },
+                  "openingFloat": {
+                    "_term": "Float",
+                    "field": "openingFloat",
+                    "format": "currency",
+                    "currency": "USD"
+                  },
+                  "cashTaken": {
+                    "_term": "Cash taken",
+                    "field": "cashTaken",
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          },
+          "count": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Count",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "counted": {
+                    "component": "numberField",
+                    "_label": "Counted cash",
+                    "<-value": "$.data.tillSessions.bk1204.countedCash"
+                  },
+                  "note": {
+                    "component": "textareaField",
+                    "_label": "Note",
+                    "rows": 3
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Close till",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "sales-dashboard": {
+      "title": "Takings of the day as totals and a chart by receipt",
+      "root": {
+        "component": "panel",
+        "_title": "Today",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "sales": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Sales",
+                    "value": 1358,
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              },
+              "receipts": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Receipts",
+                    "value": 4
+                  }
+                }
+              },
+              "basket": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Average basket",
+                    "value": 339.5,
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.saleReceipts",
+            "x": "number",
+            "series": {
+              "total": {
+                "field": "total",
+                "_label": "Total"
+              }
+            },
+            "_title": "Total by receipt",
+            "legend": "none",
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3324f1cf8df960e40601dc393a616d40c82fc6890ea291b6ad58b10d04455121"
+  }
+}

@@ -1,6 +1,7 @@
 import { lensTargets, modelTargets } from '@punyts/stateui-app/core';
 import type { LensPart, ModelPart, PartRef } from '@punyts/stateui-app/core';
 import type { PartKind } from './partName.js';
+import { isPartKind } from './UiPart.js';
 import type { UiPartBodies } from './UiPart.js';
 
 /** How a part of each kind is named in a sentence */
@@ -13,7 +14,8 @@ export const PART_KIND_WORDS: Readonly<Record<PartKind, string>> = {
     lenses: 'lens',
     data: 'dataset',
     components: 'component',
-    patterns: 'pattern'
+    patterns: 'pattern',
+    bundles: 'bundle'
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -85,7 +87,8 @@ function readLoosely(kind: 'models' | 'lenses', body: unknown): { models: string
  * The parts a part names directly, once each, in the order found. An app: its themes, its datasets (a person
  * binding names a model), its logic modules and the components in its app node and screens; a logic module: the models of
  * its `needs`; a dataset: its model; a model: the models and reference sets its form, base and fields name, and the datasets it composes; a lens: its two
- * models and the unit sets it converts with; a component or a pattern: the components in its tree. Component names include
+ * models and the unit sets it converts with; a component or a pattern: the components in its tree; a bundle: every part it
+ * names (never a bundle). Component names include
  * library components, which are no parts: the caller keeps only the names the owner has. Bodies are read loosely, so a
  * part that does not read as its kind gives what can be found
  */
@@ -108,6 +111,12 @@ export function partReferences<K extends PartKind>(kind: K, body: UiPartBodies[K
     }
     else if (kind === 'components' || kind === 'patterns') {
         for (const name of componentNames((body as UiPartBodies['components' | 'patterns']).tree)) refs.add('components', name);
+    } else if (kind === 'bundles') {
+        const parts = isRecord(body) ? body['parts'] : undefined;
+        for (const [named, names] of Object.entries(isRecord(parts) ? parts : {})) {
+            if (!isPartKind(named) || named === 'bundles' || !Array.isArray(names)) continue;
+            for (const name of names) refs.add(named, name);
+        }
     }
     return refs.list;
 }

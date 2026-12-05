@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "0df53ee7-84d8-52a2-a485-6c88ddccfb91",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "_title": "C1-2",
+    "_subtitle": "QRN-BH1-C1",
+    "children": {
+      "terms": {
+        "component": "descriptionList",
+        "items": {
+          "box": {
+            "_term": "Box",
+            "field": "box"
+          },
+          "shelf": {
+            "_term": "Shelf",
+            "field": "shelf"
+          },
+          "storage": {
+            "_term": "Storage",
+            "field": "storage",
+            "options": {
+              "roomTemperature": {
+                "_label": "Room temperature"
+              },
+              "fridge": {
+                "_label": "Fridge (4 °C)"
+              },
+              "minus20": {
+                "_label": "Freezer (−20 °C)"
+              }
+            }
+          },
+          "status": {
+            "_term": "Status",
+            "field": "status",
+            "options": {
+              "whole": {
+                "_label": "Whole"
+              },
+              "split": {
+                "_label": "Split"
+              },
+              "sampled": {
+                "_label": "Sampled"
+              },
+              "consumed": {
+                "_label": "Consumed"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "The section label"
+    },
+    {
+      "path": "_subtitle",
+      "description": "The core"
+    },
+    {
+      "path": "children.terms.record",
+      "description": "The core section the terms read"
+    }
+  ],
+  "summary": "A core section on a card: its label and core, with box, shelf, storage and status",
+  "category": "content",
+  "purposes": [
+    "core section card",
+    "core box label",
+    "where a core section is stored"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8b501f92a747ac74fd75b0005c455646a506c5c93610ae7041677b5f4b9a2764"
+  }
+}

@@ -50,6 +50,110 @@
         }
       ]
     },
+    "grossOfPayRunsOnGross": {
+      "when": {
+        "path": "$.data.payslips.{id}.gross",
+        "if": "!!$.data.payslips.{id}.payRun && !!at($.data.payRuns, $.data.payslips.{id}.payRun)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $.data.payslips.{id}.payRun }}.gross",
+          "value": "{{ sumWhere($.data.payslips, 'gross', { payRun: $.data.payslips.{id}.payRun }) }}"
+        }
+      ]
+    },
+    "grossOfPayRunsOnJoin": {
+      "when": {
+        "path": "$.data.payslips.{id}.payRun",
+        "if": "!!$trigger && !!at($.data.payRuns, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $trigger }}.gross",
+          "value": "{{ sumWhere($.data.payslips, 'gross', { payRun: $trigger }) }}"
+        }
+      ]
+    },
+    "grossOfPayRunsOnLeave": {
+      "when": {
+        "path": "$.data.payslips.{id}.payRun",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.payRuns, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $previous }}.gross",
+          "value": "{{ sumWhere($.data.payslips, 'gross', { payRun: $previous }) }}"
+        }
+      ]
+    },
+    "grossOfPayRunsOnRemove": {
+      "when": {
+        "path": "$.data.payslips.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.payRun && !!at($.data.payRuns, $previous.payRun)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $previous.payRun }}.gross",
+          "value": "{{ sumWhere($.data.payslips, 'gross', { payRun: $previous.payRun }) }}"
+        }
+      ]
+    },
+    "netOfPayRunsOnNet": {
+      "when": {
+        "path": "$.data.payslips.{id}.net",
+        "if": "!!$.data.payslips.{id}.payRun && !!at($.data.payRuns, $.data.payslips.{id}.payRun)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $.data.payslips.{id}.payRun }}.net",
+          "value": "{{ sumWhere($.data.payslips, 'net', { payRun: $.data.payslips.{id}.payRun }) }}"
+        }
+      ]
+    },
+    "netOfPayRunsOnJoin": {
+      "when": {
+        "path": "$.data.payslips.{id}.payRun",
+        "if": "!!$trigger && !!at($.data.payRuns, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $trigger }}.net",
+          "value": "{{ sumWhere($.data.payslips, 'net', { payRun: $trigger }) }}"
+        }
+      ]
+    },
+    "netOfPayRunsOnLeave": {
+      "when": {
+        "path": "$.data.payslips.{id}.payRun",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.payRuns, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $previous }}.net",
+          "value": "{{ sumWhere($.data.payslips, 'net', { payRun: $previous }) }}"
+        }
+      ]
+    },
+    "netOfPayRunsOnRemove": {
+      "when": {
+        "path": "$.data.payslips.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.payRun && !!at($.data.payRuns, $previous.payRun)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.payRuns.{{ $previous.payRun }}.net",
+          "value": "{{ sumWhere($.data.payslips, 'net', { payRun: $previous.payRun }) }}"
+        }
+      ]
+    },
     "countPayslips": {
       "when": {
         "path": "$.data.payslips.{id}.payRun",
@@ -77,7 +181,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:1f3b31573e36f5842bc2dd452d9764c13f5abb3013cc8923f319c8bcfd5d5cdc"
+    "version": "2.0.0",
+    "hash": "sha256:b6289465fdf610f1fee5db32c06ef66ffb69b6d6d46c20fd3ed27d3b877a46e0"
   }
 }

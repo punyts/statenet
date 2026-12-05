@@ -7,10 +7,89 @@
   "needs": {
     "invoices": {
       "model": "business.invoice.invoice"
+    },
+    "invoiceItems": {
+      "model": "business.invoice.invoiceItem"
     }
   },
   "params": {},
   "rules": {
+    "amountOnQuantity": {
+      "when": {
+        "path": "$.data.invoiceItems.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoiceItems.{id}.amount",
+          "value": "{{ coalesce($.data.invoiceItems.{id}.quantity, 0) * coalesce($.data.invoiceItems.{id}.unitPrice, 0) }}"
+        }
+      ]
+    },
+    "amountOnUnitPrice": {
+      "when": {
+        "path": "$.data.invoiceItems.{id}.unitPrice"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoiceItems.{id}.amount",
+          "value": "{{ coalesce($.data.invoiceItems.{id}.quantity, 0) * coalesce($.data.invoiceItems.{id}.unitPrice, 0) }}"
+        }
+      ]
+    },
+    "totalOfInvoicesOnAmount": {
+      "when": {
+        "path": "$.data.invoiceItems.{id}.amount",
+        "if": "!!$.data.invoiceItems.{id}.invoice && !!at($.data.invoices, $.data.invoiceItems.{id}.invoice)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoices.{{ $.data.invoiceItems.{id}.invoice }}.total",
+          "value": "{{ sumWhere($.data.invoiceItems, 'amount', { invoice: $.data.invoiceItems.{id}.invoice }) }}"
+        }
+      ]
+    },
+    "totalOfInvoicesOnJoin": {
+      "when": {
+        "path": "$.data.invoiceItems.{id}.invoice",
+        "if": "!!$trigger && !!at($.data.invoices, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoices.{{ $trigger }}.total",
+          "value": "{{ sumWhere($.data.invoiceItems, 'amount', { invoice: $trigger }) }}"
+        }
+      ]
+    },
+    "totalOfInvoicesOnLeave": {
+      "when": {
+        "path": "$.data.invoiceItems.{id}.invoice",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.invoices, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoices.{{ $previous }}.total",
+          "value": "{{ sumWhere($.data.invoiceItems, 'amount', { invoice: $previous }) }}"
+        }
+      ]
+    },
+    "totalOfInvoicesOnRemove": {
+      "when": {
+        "path": "$.data.invoiceItems.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.invoice && !!at($.data.invoices, $previous.invoice)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.invoices.{{ $previous.invoice }}.total",
+          "value": "{{ sumWhere($.data.invoiceItems, 'amount', { invoice: $previous.invoice }) }}"
+        }
+      ]
+    },
     "invoiceFlow": {
       "when": {
         "path": "$.data.invoices.{id}.status",
@@ -98,7 +177,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:bf9f3447a3ce182d0fedaafec39399a983fde19a4a2f3878df1699f3a6270d5d"
+    "version": "1.2.0",
+    "hash": "sha256:c189eddbc8590329522711fee6a4b1f5e4a5e149ef3bb3bcecc06df8866189c7"
   }
 }

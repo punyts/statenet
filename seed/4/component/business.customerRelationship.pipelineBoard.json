@@ -35,10 +35,14 @@
           }
         },
         "card": {
-          "component": "card",
-          "padding": "sm",
+          "component": "business.customerRelationship.dealCard",
           "<-_title": "$row.name",
-          "<-_subtitle": "$row.customerName"
+          "<-_subtitle": "$row.customerName",
+          "children": {
+            "amount": {
+              "<-value": "$row.amount"
+            }
+          }
         }
       }
     }
@@ -63,7 +67,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:47f36f0b5df5c037f7ae6b8bf2ba2397b78c9c29f2d7bcc393665987b6db5020"
+    "version": "2.0.0",
+    "hash": "sha256:26beff8bf12b7353559fae113be33b2c1dbb59a49bce1d3d481111c10c207abb"
   }
 }

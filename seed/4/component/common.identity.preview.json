@@ -1,0 +1,334 @@
+{
+  "@part": {
+    "id": "747b43a9-e0ce-5791-9d5d-559d6542395e",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Identity",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "accounts": {
+        "dataset": "common.identity.sampleAccounts"
+      },
+      "signInMethods": {
+        "dataset": "common.identity.sampleSignInMethods"
+      },
+      "sessions": {
+        "dataset": "common.identity.sampleSessions"
+      },
+      "preferences": {
+        "dataset": "common.identity.samplePreferences"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Identity",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Sign in",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "email": {
+                "component": "textField",
+                "_label": "Email",
+                "inputType": "email",
+                "required": true
+              },
+              "passkey": {
+                "component": "button",
+                "icon": "key",
+                "_title": "Sign in with a passkey"
+              },
+              "link": {
+                "component": "button",
+                "variant": "outline",
+                "icon": "mail",
+                "_title": "Email me a link"
+              },
+              "google": {
+                "component": "button",
+                "variant": "outline",
+                "icon": "world",
+                "_title": "Continue with Google"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sign-up": {
+      "title": "Create an account: name, email and agreement to the terms",
+      "root": {
+        "component": "panel",
+        "_title": "Create an account",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "required": true
+              },
+              "email": {
+                "component": "textField",
+                "_label": "Email",
+                "inputType": "email",
+                "required": true
+              },
+              "terms": {
+                "component": "checkField",
+                "_label": "I agree to the terms"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "create": {
+                  "component": "button",
+                  "_title": "Create account",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "profile": {
+      "title": "An account’s name, email, language and time zone",
+      "root": {
+        "component": "panel",
+        "_title": "Profile",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "<-value": "$.data.accounts.me.displayName"
+              },
+              "email": {
+                "component": "textField",
+                "_label": "Email",
+                "<-value": "$.data.accounts.me.email"
+              },
+              "locale": {
+                "component": "selectField",
+                "_label": "Language",
+                "<-value": "$.data.accounts.me.locale",
+                "options": {
+                  "en": {
+                    "_label": "English"
+                  },
+                  "de": {
+                    "_label": "Deutsch"
+                  },
+                  "fr": {
+                    "_label": "Français"
+                  },
+                  "es": {
+                    "_label": "Español"
+                  }
+                }
+              },
+              "timeZone": {
+                "component": "selectField",
+                "_label": "Time zone",
+                "<-value": "$.data.accounts.me.timeZone",
+                "options": {
+                  "utc": {
+                    "_label": "UTC"
+                  },
+                  "americaNewYork": {
+                    "_label": "New York"
+                  },
+                  "europeBerlin": {
+                    "_label": "Berlin"
+                  },
+                  "asiaTokyo": {
+                    "_label": "Tokyo"
+                  }
+                }
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "preferences-screen": {
+      "title": "Appearance, language and notices an account prefers",
+      "root": {
+        "component": "panel",
+        "_title": "Preferences",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "scheme": {
+                "component": "segmented",
+                "_label": "Appearance",
+                "<-value": "$.data.preferences.me.colorScheme",
+                "options": {
+                  "system": {
+                    "_label": "System"
+                  },
+                  "light": {
+                    "_label": "Light"
+                  },
+                  "dark": {
+                    "_label": "Dark"
+                  }
+                }
+              },
+              "notices": {
+                "component": "switchField",
+                "_label": "Email me updates",
+                "<-checked": "$.data.preferences.me.emailNotices"
+              },
+              "summary": {
+                "component": "switchField",
+                "_label": "Weekly summary",
+                "<-checked": "$.data.preferences.me.weeklySummary"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sessions": {
+      "title": "The devices signed in to an account, with sign out",
+      "root": {
+        "component": "panel",
+        "_title": "Signed-in devices",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.sessions",
+            "columns": {
+              "device": {
+                "_title": "Device",
+                "field": "device",
+                "sortable": true
+              },
+              "startedAt": {
+                "_title": "Signed in",
+                "field": "startedAt",
+                "sortable": true
+              },
+              "lastSeen": {
+                "_title": "Last seen",
+                "field": "lastSeen",
+                "sortable": true
+              },
+              "current": {
+                "_title": "This device",
+                "field": "current",
+                "sortable": true
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "providers": {
+      "title": "The ways an account signs in, with a way to add another",
+      "root": {
+        "component": "panel",
+        "_title": "Ways to sign in",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add a way"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.signInMethods",
+            "columns": {
+              "label": {
+                "_title": "Name",
+                "field": "label",
+                "sortable": true
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true
+              },
+              "addedOn": {
+                "_title": "Added",
+                "field": "addedOn",
+                "sortable": true
+              },
+              "lastUsed": {
+                "_title": "Last used",
+                "field": "lastUsed",
+                "sortable": true
+              }
+            },
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:66083a5ac8092c920ffaacdf40dc9f40ee600dc01e02862e6c59cc12696a5d9d"
+  }
+}

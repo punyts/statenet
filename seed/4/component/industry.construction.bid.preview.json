@@ -1,0 +1,350 @@
+{
+  "@part": {
+    "id": "69fef1ae-7aca-5499-a58c-d96789b62898",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Bids",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "bidPackages": {
+        "dataset": "industry.construction.bid.sampleBidPackages"
+      },
+      "bidLines": {
+        "dataset": "industry.construction.bid.sampleBidLines"
+      }
+    },
+    "logic": {
+      "industry.construction.bid.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Bids",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Bid packages",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "bidPackagesSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New package"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.bidPackages",
+            "columns": {
+              "name": {
+                "_title": "Package",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "invited": {
+                    "_label": "Invited"
+                  },
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "awarded": {
+                    "_label": "Awarded"
+                  },
+                  "declined": {
+                    "_label": "Declined"
+                  }
+                }
+              },
+              "number": {
+                "_title": "Number",
+                "field": "number",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "bidder": {
+                "_title": "Bidder",
+                "field": "bidder",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "dueOn": {
+                "_title": "Due",
+                "field": "dueOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "total": {
+                "_title": "Total",
+                "field": "total",
+                "sortable": true,
+                "hideBelow": "sm",
+                "format": "currency",
+                "align": "end"
+              }
+            },
+            "<-filter": "#bidPackagesSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "bid-sheet": {
+      "title": "One bid package: its terms beside its lines by division, priced in place",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.bidPackages.bp09.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Package",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.bidPackages.bp09",
+                "items": {
+                  "number": {
+                    "_term": "Number",
+                    "field": "number"
+                  },
+                  "siteName": {
+                    "_term": "Site",
+                    "field": "siteName"
+                  },
+                  "bidder": {
+                    "_term": "Bidder",
+                    "field": "bidder"
+                  },
+                  "dueOn": {
+                    "_term": "Due",
+                    "field": "dueOn"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "draft": {
+                        "_label": "Draft"
+                      },
+                      "invited": {
+                        "_label": "Invited"
+                      },
+                      "submitted": {
+                        "_label": "Submitted"
+                      },
+                      "awarded": {
+                        "_label": "Awarded"
+                      },
+                      "declined": {
+                        "_label": "Declined"
+                      }
+                    }
+                  },
+                  "total": {
+                    "_term": "Total",
+                    "field": "total",
+                    "format": "currency"
+                  }
+                }
+              }
+            }
+          },
+          "lines": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Lines",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.bidLines",
+                "columns": {
+                  "description": {
+                    "_title": "Description",
+                    "field": "description",
+                    "minWidth": 120
+                  },
+                  "quantity": {
+                    "_title": "Qty",
+                    "field": "quantity",
+                    "align": "end",
+                    "edit": "number"
+                  },
+                  "unit": {
+                    "_title": "Unit",
+                    "field": "unit",
+                    "hideBelow": "sm"
+                  },
+                  "unitPrice": {
+                    "_title": "Unit price",
+                    "field": "unitPrice",
+                    "align": "end",
+                    "edit": "number",
+                    "format": "currency"
+                  },
+                  "lineTotal": {
+                    "_title": "Total",
+                    "field": "lineTotal",
+                    "align": "end",
+                    "format": "currency",
+                    "total": "sum"
+                  }
+                },
+                "groupBy": "division",
+                "where": {
+                  "package": "bp09"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "bid-board": {
+      "title": "Bid packages in a column per status, from draft to awarded",
+      "root": {
+        "component": "panel",
+        "_title": "Bidding",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.bidPackages",
+            "columnField": "status",
+            "columns": {
+              "draft": {
+                "_title": "Draft"
+              },
+              "invited": {
+                "_title": "Invited"
+              },
+              "submitted": {
+                "_title": "Submitted"
+              },
+              "awarded": {
+                "_title": "Awarded"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.bidder"
+            },
+            "labelField": "name"
+          }
+        }
+      }
+    },
+    "bid-breakdown": {
+      "title": "A bid’s lines as bars by amount, with the package totals",
+      "root": {
+        "component": "panel",
+        "_title": "Bid breakdown",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "total": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Bid total",
+                    "value": 612000,
+                    "format": "currency",
+                    "currency": "USD"
+                  }
+                }
+              },
+              "lines": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Lines",
+                    "value": 4
+                  }
+                }
+              },
+              "packages": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Packages out",
+                    "value": 2
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.bidLines",
+            "x": "description",
+            "series": {
+              "lineTotal": {
+                "field": "lineTotal",
+                "_label": "Total"
+              }
+            },
+            "_title": "Amount by line",
+            "legend": "none",
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2bff1d080342c42f3b7248b365901329825720d58621e89d27decc427e4f07ea"
+  }
+}

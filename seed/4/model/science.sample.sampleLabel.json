@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "6c1c26af-3ca1-56e8-901c-15eded6f310a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A sample joined with the sample it came from and the place it was collected: what a label or card shows",
+  "purposes": [
+    "sample with its parent and site",
+    "where an aliquot came from",
+    "sample label details"
+  ],
+  "composes": {
+    "sample": {
+      "model": "science.sample.sample",
+      "dataset": "science.sample.sampleSamples"
+    },
+    "parent": {
+      "model": "science.sample.sample",
+      "dataset": "science.sample.sampleSamples",
+      "join": "sample.parent"
+    },
+    "site": {
+      "model": "common.place.place",
+      "dataset": "common.place.samplePlaces",
+      "join": "sample.collectedAt"
+    }
+  },
+  "fields": {
+    "identifier": {
+      "type": "string",
+      "label": "Identifier",
+      "from": "sample.identifier"
+    },
+    "material": {
+      "type": "string",
+      "label": "Material",
+      "from": "sample.material"
+    },
+    "storage": {
+      "type": "string",
+      "label": "Storage",
+      "from": "sample.storage"
+    },
+    "box": {
+      "type": "string",
+      "label": "Box",
+      "from": "sample.box"
+    },
+    "position": {
+      "type": "string",
+      "label": "Position",
+      "from": "sample.position"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "sample.status"
+    },
+    "parentIdentifier": {
+      "type": "string",
+      "label": "From sample",
+      "from": "parent.identifier"
+    },
+    "feature": {
+      "type": "string",
+      "label": "Sampled feature",
+      "expression": "coalesce($.sample.sampledFeature, $.parent ? $.parent.sampledFeature : null, '')"
+    },
+    "site": {
+      "type": "string",
+      "label": "Collected at",
+      "from": "site.name"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f0d96d461427e686cdbc1a90de7c19ac7222b8e962f2824b854329506d3db0a4"
+  }
+}

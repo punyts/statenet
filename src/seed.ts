@@ -29,7 +29,7 @@ export const SEED_LEFT_OUT: readonly string[] = Object.freeze(["system", "instan
  * The keys of an owner's tree a seed holds: the parts' first-layer keys (docs/design/statenet-patterns.md,
  * "First-layer keys"). An export leaves out every other key; a seed folder that holds another is refused
  */
-export const SEED_KEYS: readonly string[] = Object.freeze(["component", "model", "logic", "reference", "lens", "theme", "locale", "icon", "data"]);
+export const SEED_KEYS: readonly string[] = Object.freeze(["component", "model", "logic", "reference", "lens", "theme", "locale", "icon", "bundle", "data"]);
 
 /** Root keys a seed's namespace never holds: what stays on the authority (`server`) and what never syncs (`runtime`) */
 const REFUSED_ROOT_KEYS: readonly string[] = Object.freeze(["server", "runtime"]);

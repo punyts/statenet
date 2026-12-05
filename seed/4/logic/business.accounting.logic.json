@@ -13,10 +13,65 @@
     },
     "journalLines": {
       "model": "business.accounting.journalLine"
+    },
+    "ledgerAccounts": {
+      "model": "business.accounting.ledgerAccount"
     }
   },
   "params": {},
   "rules": {
+    "balanceOfLedgerAccountsOnBalance": {
+      "when": {
+        "path": "$.data.ledgerAccounts.{id}.balance",
+        "if": "!!$.data.ledgerAccounts.{id}.parent && !!at($.data.ledgerAccounts, $.data.ledgerAccounts.{id}.parent)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.ledgerAccounts.{{ $.data.ledgerAccounts.{id}.parent }}.balance",
+          "value": "{{ sumWhere($.data.ledgerAccounts, 'balance', { parent: $.data.ledgerAccounts.{id}.parent }) }}"
+        }
+      ]
+    },
+    "balanceOfLedgerAccountsOnJoin": {
+      "when": {
+        "path": "$.data.ledgerAccounts.{id}.parent",
+        "if": "!!$trigger && !!at($.data.ledgerAccounts, $trigger)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.ledgerAccounts.{{ $trigger }}.balance",
+          "value": "{{ sumWhere($.data.ledgerAccounts, 'balance', { parent: $trigger }) }}"
+        }
+      ]
+    },
+    "balanceOfLedgerAccountsOnLeave": {
+      "when": {
+        "path": "$.data.ledgerAccounts.{id}.parent",
+        "if": "!!$previous && $previous !== $trigger && !!at($.data.ledgerAccounts, $previous)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.ledgerAccounts.{{ $previous }}.balance",
+          "value": "{{ sumWhere($.data.ledgerAccounts, 'balance', { parent: $previous }) }}"
+        }
+      ]
+    },
+    "balanceOfLedgerAccountsOnRemove": {
+      "when": {
+        "path": "$.data.ledgerAccounts.{id}",
+        "if": "!$trigger && !!$previous && !!$previous.parent && !!at($.data.ledgerAccounts, $previous.parent)"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.ledgerAccounts.{{ $previous.parent }}.balance",
+          "value": "{{ sumWhere($.data.ledgerAccounts, 'balance', { parent: $previous.parent }) }}"
+        }
+      ]
+    },
     "entryFlow": {
       "when": {
         "path": "$.data.journalEntries.{id}.status",
@@ -86,7 +141,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:bbe9748307d4b520010e6a380e58096d3967e452dd1d6914a3343d6494a88f22"
+    "version": "2.0.0",
+    "hash": "sha256:14d423c035163cf23c36bb5a2703ead4cd8cd1ce5a4341f28caccb5092bd9a80"
   }
 }

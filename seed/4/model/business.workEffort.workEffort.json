@@ -33,7 +33,24 @@
     "hours": {
       "type": "number",
       "default": 0,
-      "label": "Hours logged"
+      "label": "Hours logged",
+      "description": "The hours of its time entries, kept by the logic"
+    },
+    "duration": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Duration (days)"
+    },
+    "critical": {
+      "type": "boolean",
+      "default": false,
+      "label": "On the critical path",
+      "description": "Kept by the logic"
     },
     "status": {
       "type": "code",
@@ -95,7 +112,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:31d89d5e46cc7b614b59757a9a3fa6eedae4d97675c5eeaa2216304a0e872d5d"
+    "version": "1.1.0",
+    "hash": "sha256:14eefba23ddbdfdde23299ab5e35b71016c667c054f29e69852e879d7a938cde"
   }
 }

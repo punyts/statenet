@@ -1,0 +1,470 @@
+{
+  "@part": {
+    "id": "d029bb81-3710-5794-8cab-91e223c8fbef",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Students",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "students": {
+        "dataset": "industry.education.student.sampleStudents"
+      },
+      "guardians": {
+        "dataset": "industry.education.student.sampleGuardians"
+      }
+    },
+    "logic": {
+      "industry.education.student.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Students",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Students",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "studentsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New student"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.students",
+            "columns": {
+              "familyName": {
+                "_title": "Family name",
+                "field": "familyName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "givenName": {
+                "_title": "Given name",
+                "field": "givenName",
+                "sortable": true
+              },
+              "gradeLevel": {
+                "_title": "Grade",
+                "field": "gradeLevel",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "kindergarten": {
+                    "_label": "Kindergarten"
+                  },
+                  "grade6": {
+                    "_label": "Grade 6"
+                  },
+                  "grade7": {
+                    "_label": "Grade 7"
+                  },
+                  "grade8": {
+                    "_label": "Grade 8"
+                  },
+                  "grade9": {
+                    "_label": "Grade 9"
+                  },
+                  "grade10": {
+                    "_label": "Grade 10"
+                  },
+                  "grade11": {
+                    "_label": "Grade 11"
+                  },
+                  "grade12": {
+                    "_label": "Grade 12"
+                  }
+                }
+              },
+              "homeroom": {
+                "_title": "Homeroom",
+                "field": "homeroom",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "applicant": {
+                    "_label": "Applicant"
+                  },
+                  "enrolled": {
+                    "_label": "Enrolled"
+                  },
+                  "withdrawn": {
+                    "_label": "Withdrawn"
+                  },
+                  "graduated": {
+                    "_label": "Graduated"
+                  },
+                  "transferred": {
+                    "_label": "Transferred"
+                  }
+                }
+              },
+              "enrolledOn": {
+                "_title": "Enrolled",
+                "field": "enrolledOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#studentsSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "gradeLevel"
+          }
+        }
+      }
+    },
+    "student-profile": {
+      "title": "One student: their record beside their guardians and needs",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.students.noahKim.givenName",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "about": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Record",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.students.noahKim",
+                "items": {
+                  "familyName": {
+                    "_term": "Family name",
+                    "field": "familyName"
+                  },
+                  "gradeLevel": {
+                    "_term": "Grade level",
+                    "field": "gradeLevel",
+                    "options": {
+                      "kindergarten": {
+                        "_label": "Kindergarten"
+                      },
+                      "grade6": {
+                        "_label": "Grade 6"
+                      },
+                      "grade7": {
+                        "_label": "Grade 7"
+                      },
+                      "grade8": {
+                        "_label": "Grade 8"
+                      },
+                      "grade9": {
+                        "_label": "Grade 9"
+                      },
+                      "grade10": {
+                        "_label": "Grade 10"
+                      },
+                      "grade11": {
+                        "_label": "Grade 11"
+                      },
+                      "grade12": {
+                        "_label": "Grade 12"
+                      }
+                    }
+                  },
+                  "homeroom": {
+                    "_term": "Homeroom",
+                    "field": "homeroom"
+                  },
+                  "schoolName": {
+                    "_term": "School",
+                    "field": "schoolName"
+                  },
+                  "status": {
+                    "_term": "Status",
+                    "field": "status",
+                    "options": {
+                      "applicant": {
+                        "_label": "Applicant"
+                      },
+                      "enrolled": {
+                        "_label": "Enrolled"
+                      },
+                      "withdrawn": {
+                        "_label": "Withdrawn"
+                      },
+                      "graduated": {
+                        "_label": "Graduated"
+                      },
+                      "transferred": {
+                        "_label": "Transferred"
+                      }
+                    }
+                  },
+                  "enrolledOn": {
+                    "_term": "Enrolled on",
+                    "field": "enrolledOn"
+                  }
+                }
+              }
+            }
+          },
+          "tabs": {
+            "component": "tabs",
+            "placement": {
+              "span": 2
+            },
+            "active": "guardians",
+            "children": {
+              "guardians": {
+                "component": "table",
+                "<-items": "$.data.guardians",
+                "columns": {
+                  "name": {
+                    "_title": "Name",
+                    "field": "name",
+                    "minWidth": 120
+                  },
+                  "relation": {
+                    "_title": "Relation",
+                    "field": "relation",
+                    "options": {
+                      "mother": {
+                        "_label": "Mother"
+                      },
+                      "father": {
+                        "_label": "Father"
+                      },
+                      "guardian": {
+                        "_label": "Legal guardian"
+                      },
+                      "grandparent": {
+                        "_label": "Grandparent"
+                      },
+                      "other": {
+                        "_label": "Other"
+                      }
+                    }
+                  },
+                  "primaryContact": {
+                    "_title": "Primary",
+                    "field": "primaryContact",
+                    "align": "center"
+                  },
+                  "pickUp": {
+                    "_title": "May pick up",
+                    "field": "pickUp",
+                    "hideBelow": "sm"
+                  }
+                },
+                "where": {
+                  "student": "noahKim"
+                },
+                "placement": {
+                  "_tab": "Guardians"
+                }
+              },
+              "needs": {
+                "component": "form",
+                "placement": {
+                  "_tab": "Support"
+                },
+                "children": {
+                  "accommodations": {
+                    "component": "textareaField",
+                    "_label": "Accommodations",
+                    "rows": 4,
+                    "<-value": "$.data.students.noahKim.accommodations"
+                  }
+                },
+                "actions": {
+                  "component": "toolbar",
+                  "align": "end",
+                  "children": {
+                    "cancel": {
+                      "component": "button",
+                      "variant": "ghost",
+                      "_title": "Cancel"
+                    },
+                    "ok": {
+                      "component": "button",
+                      "_title": "Save",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "homeroom-cards": {
+      "title": "Students as cards with their grade level and homeroom",
+      "root": {
+        "component": "panel",
+        "_title": "Roster",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "enrolled": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Enrolled",
+                    "value": 3
+                  }
+                }
+              },
+              "applicants": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Applicants",
+                    "value": 1
+                  }
+                }
+              },
+              "withdrawn": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Withdrawn",
+                    "value": 1
+                  }
+                }
+              }
+            }
+          },
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.students",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.givenName",
+              "<-_subtitle": "$row.familyName",
+              "children": {
+                "avatar": {
+                  "component": "avatar",
+                  "<-_name": "$row.givenName"
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "gradeLevel": {
+                      "_term": "Grade",
+                      "field": "gradeLevel",
+                      "options": {
+                        "kindergarten": {
+                          "_label": "Kindergarten"
+                        },
+                        "grade6": {
+                          "_label": "Grade 6"
+                        },
+                        "grade7": {
+                          "_label": "Grade 7"
+                        },
+                        "grade8": {
+                          "_label": "Grade 8"
+                        },
+                        "grade9": {
+                          "_label": "Grade 9"
+                        },
+                        "grade10": {
+                          "_label": "Grade 10"
+                        },
+                        "grade11": {
+                          "_label": "Grade 11"
+                        },
+                        "grade12": {
+                          "_label": "Grade 12"
+                        }
+                      }
+                    },
+                    "homeroom": {
+                      "_term": "Homeroom",
+                      "field": "homeroom"
+                    },
+                    "status": {
+                      "_term": "Status",
+                      "field": "status",
+                      "options": {
+                        "applicant": {
+                          "_label": "Applicant"
+                        },
+                        "enrolled": {
+                          "_label": "Enrolled"
+                        },
+                        "withdrawn": {
+                          "_label": "Withdrawn"
+                        },
+                        "graduated": {
+                          "_label": "Graduated"
+                        },
+                        "transferred": {
+                          "_label": "Transferred"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a0854b3bc8f6eedbe4013e067be7abd7e0a5a666247943e6bdad3b21835d83dc"
+  }
+}

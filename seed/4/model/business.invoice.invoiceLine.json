@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "e98a1af3-6e5d-5369-9025-9b951f93f089",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An invoice line with its invoice’s number, party, due date and status, read-only for views",
+  "purposes": [
+    "invoice lines with their invoice",
+    "what was billed to whom",
+    "billed lines across invoices"
+  ],
+  "composes": {
+    "item": {
+      "model": "business.invoice.invoiceItem",
+      "dataset": "business.invoice.sampleInvoiceItems"
+    },
+    "invoice": {
+      "model": "business.invoice.invoice",
+      "dataset": "business.invoice.sampleInvoices",
+      "join": "item.invoice"
+    }
+  },
+  "fields": {
+    "invoiceNumber": {
+      "type": "string",
+      "label": "Invoice",
+      "from": "invoice.number"
+    },
+    "billToName": {
+      "type": "string",
+      "label": "Bill to",
+      "from": "invoice.billToName"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due on",
+      "from": "invoice.dueOn"
+    },
+    "status": {
+      "type": "code",
+      "label": "Status",
+      "reference": "business.invoice.invoiceStatus",
+      "from": "invoice.status"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description",
+      "from": "item.description"
+    },
+    "quantity": {
+      "type": "number",
+      "label": "Quantity",
+      "from": "item.quantity"
+    },
+    "unitPrice": {
+      "type": "number",
+      "label": "Unit price",
+      "from": "item.unitPrice"
+    },
+    "amount": {
+      "type": "number",
+      "label": "Amount",
+      "from": "item.amount"
+    },
+    "share": {
+      "type": "number",
+      "label": "Share of the invoice (%)",
+      "expression": "$.invoice.total ? round($.item.amount / $.invoice.total * 100, 1) : 0"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1a04a2d4075f4aa7326d133c9fc5537000102bc9af6fa1f04c80171b6a50360"
+  }
+}

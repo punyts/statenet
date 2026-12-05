@@ -1,6 +1,18 @@
 # Changelog
 
 ## Unreleased
+- **The local ownership store renews leases in a batch** (state-sync's `OwnershipStore.renew(node, leases, leaseMs)`).
+  Breaking for an `OwnershipStore` written against the old call. Covered by the mesh tests.
+- **The library seed has bundles and previews.** `seed/4` holds 165 bundle parts (`seed/4/bundle/`), a preview app per
+  bundle with screen patterns, the `universal.preview.theme` theme, totals kept by `sumWhere` rules, `where` filters on
+  detail screens, the observation-to-vital lens, `incompatibleStorage`, `criticalPath` and composed models and
+  components (stateui-mcp, docs/design/library-bundles.md). Test: stateui-mcp's `test/library.test.ts`.
+- **Bundles.** `bundles` is a part kind kept under `bundle` (`STATE_KEYS`, `PART_KEYS`, `SEED_KEYS`). A bundle
+  references every part it names, so `ui_version` take of a bundle takes them all (linked, datasets copied), the usage
+  index counts them and a rename rewrites them. A write refuses a bundle naming a part the owner lacks
+  (`SUI-BUNDLE-PART`), a release one whose parts are missing. Search indexes its title, summary, sources and part
+  names; library search takes `kind: bundles`. New tool `ui_bundle_write`. Tests: `src/stateui/domain/partReferences.test.ts`,
+  stateui-mcp's `test/libraryTools.test.ts` and `test/libraryTake.test.ts`.
 - **The seeds use overflow collapse.** `seed/1`'s Your apps tab strip and `seed/3`'s showcase `tabs` and `toolbar`
   cards collapse the items that do not fit into a more menu. Tests: stateui-mcp's seed staleness checks.
 - **The theme org's themes set spacing and fonts.** `seed/5` releases 22 themes at 1.1.0: the platform and shadcn/ui

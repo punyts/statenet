@@ -1,0 +1,446 @@
+{
+  "@part": {
+    "id": "ce9aebc1-9e75-5a98-8dda-32efc07c3335",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Geological units",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "geologicalUnits": {
+        "dataset": "science.earth.geologicalUnit.sampleUnits"
+      },
+      "unitContacts": {
+        "dataset": "science.earth.geologicalUnit.sampleContacts"
+      }
+    },
+    "logic": {
+      "science.earth.geologicalUnit.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Geological units",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Geological units",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "geologicalUnitsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New unit"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.geologicalUnits",
+            "columns": {
+              "name": {
+                "_title": "Unit",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "age": {
+                "_title": "Age",
+                "field": "age",
+                "sortable": true,
+                "options": {
+                  "quaternary": {
+                    "_label": "Quaternary"
+                  },
+                  "neogene": {
+                    "_label": "Neogene"
+                  },
+                  "paleogene": {
+                    "_label": "Paleogene"
+                  },
+                  "cretaceous": {
+                    "_label": "Cretaceous"
+                  },
+                  "jurassic": {
+                    "_label": "Jurassic"
+                  },
+                  "triassic": {
+                    "_label": "Triassic"
+                  },
+                  "permian": {
+                    "_label": "Permian"
+                  },
+                  "carboniferous": {
+                    "_label": "Carboniferous"
+                  },
+                  "devonian": {
+                    "_label": "Devonian"
+                  },
+                  "silurian": {
+                    "_label": "Silurian"
+                  },
+                  "ordovician": {
+                    "_label": "Ordovician"
+                  },
+                  "cambrian": {
+                    "_label": "Cambrian"
+                  },
+                  "precambrian": {
+                    "_label": "Precambrian"
+                  }
+                }
+              },
+              "rank": {
+                "_title": "Rank",
+                "field": "rank",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "supergroup": {
+                    "_label": "Supergroup"
+                  },
+                  "group": {
+                    "_label": "Group"
+                  },
+                  "formation": {
+                    "_label": "Formation"
+                  },
+                  "member": {
+                    "_label": "Member"
+                  },
+                  "bed": {
+                    "_label": "Bed"
+                  }
+                }
+              },
+              "lithology": {
+                "_title": "Lithology",
+                "field": "lithology",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "topsoil": {
+                    "_label": "Topsoil"
+                  },
+                  "clay": {
+                    "_label": "Clay"
+                  },
+                  "silt": {
+                    "_label": "Silt"
+                  },
+                  "sand": {
+                    "_label": "Sand"
+                  },
+                  "gravel": {
+                    "_label": "Gravel"
+                  },
+                  "till": {
+                    "_label": "Glacial till"
+                  },
+                  "mudstone": {
+                    "_label": "Mudstone"
+                  },
+                  "sandstone": {
+                    "_label": "Sandstone"
+                  },
+                  "limestone": {
+                    "_label": "Limestone"
+                  },
+                  "granite": {
+                    "_label": "Granite"
+                  }
+                }
+              },
+              "youngestMa": {
+                "_title": "Youngest (Ma)",
+                "field": "youngestMa",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              },
+              "oldestMa": {
+                "_title": "Oldest (Ma)",
+                "field": "oldestMa",
+                "sortable": true,
+                "hideBelow": "sm",
+                "align": "end"
+              }
+            },
+            "<-filter": "#geologicalUnitsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "unit-tree": {
+      "title": "Units inside groups as a tree, beside the unit picked",
+      "root": {
+        "component": "panel",
+        "_title": "Stratigraphy",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "tree": {
+            "component": "tree",
+            "placement": {
+              "span": 1
+            },
+            "<-records": "$.data.geologicalUnits",
+            "parentField": "parent",
+            "labelField": "name",
+            "selectable": "single",
+            "expanded": [
+              "millstone"
+            ],
+            "row": {
+              "component": "text",
+              "<-_text": "$row.name"
+            }
+          },
+          "detail": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Unit",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.geologicalUnits.pendleGrit",
+                "items": {
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  },
+                  "rank": {
+                    "_term": "Rank",
+                    "field": "rank",
+                    "options": {
+                      "supergroup": {
+                        "_label": "Supergroup"
+                      },
+                      "group": {
+                        "_label": "Group"
+                      },
+                      "formation": {
+                        "_label": "Formation"
+                      },
+                      "member": {
+                        "_label": "Member"
+                      },
+                      "bed": {
+                        "_label": "Bed"
+                      }
+                    }
+                  },
+                  "age": {
+                    "_term": "Age",
+                    "field": "age",
+                    "options": {
+                      "quaternary": {
+                        "_label": "Quaternary"
+                      },
+                      "neogene": {
+                        "_label": "Neogene"
+                      },
+                      "paleogene": {
+                        "_label": "Paleogene"
+                      },
+                      "cretaceous": {
+                        "_label": "Cretaceous"
+                      },
+                      "jurassic": {
+                        "_label": "Jurassic"
+                      },
+                      "triassic": {
+                        "_label": "Triassic"
+                      },
+                      "permian": {
+                        "_label": "Permian"
+                      },
+                      "carboniferous": {
+                        "_label": "Carboniferous"
+                      },
+                      "devonian": {
+                        "_label": "Devonian"
+                      },
+                      "silurian": {
+                        "_label": "Silurian"
+                      },
+                      "ordovician": {
+                        "_label": "Ordovician"
+                      },
+                      "cambrian": {
+                        "_label": "Cambrian"
+                      },
+                      "precambrian": {
+                        "_label": "Precambrian"
+                      }
+                    }
+                  },
+                  "youngestMa": {
+                    "_term": "Youngest (Ma)",
+                    "field": "youngestMa"
+                  },
+                  "oldestMa": {
+                    "_term": "Oldest (Ma)",
+                    "field": "oldestMa"
+                  },
+                  "lithology": {
+                    "_term": "Lithology",
+                    "field": "lithology",
+                    "options": {
+                      "topsoil": {
+                        "_label": "Topsoil"
+                      },
+                      "clay": {
+                        "_label": "Clay"
+                      },
+                      "silt": {
+                        "_label": "Silt"
+                      },
+                      "sand": {
+                        "_label": "Sand"
+                      },
+                      "gravel": {
+                        "_label": "Gravel"
+                      },
+                      "till": {
+                        "_label": "Glacial till"
+                      },
+                      "mudstone": {
+                        "_label": "Mudstone"
+                      },
+                      "sandstone": {
+                        "_label": "Sandstone"
+                      },
+                      "limestone": {
+                        "_label": "Limestone"
+                      },
+                      "granite": {
+                        "_label": "Granite"
+                      }
+                    }
+                  },
+                  "description": {
+                    "_term": "Description",
+                    "field": "description"
+                  }
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          }
+        }
+      }
+    },
+    "contact-list": {
+      "title": "Contacts between units with their kind and where seen",
+      "root": {
+        "component": "panel",
+        "_title": "Contacts",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "unitContactsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add contact"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.unitContacts",
+            "columns": {
+              "upperName": {
+                "_title": "Upper unit",
+                "field": "upperName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "lowerName": {
+                "_title": "Lower unit",
+                "field": "lowerName",
+                "sortable": true
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "conformable": {
+                    "_label": "Conformable"
+                  },
+                  "unconformable": {
+                    "_label": "Unconformity"
+                  },
+                  "faulted": {
+                    "_label": "Faulted"
+                  },
+                  "intrusive": {
+                    "_label": "Intrusive"
+                  },
+                  "gradational": {
+                    "_label": "Gradational"
+                  }
+                }
+              },
+              "seenIn": {
+                "_title": "Seen in",
+                "field": "seenIn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#unitContactsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fed678bfa7598972862e0ed37c20a930758fe775c3d4e03a0e85fe478b75aeeb"
+  }
+}

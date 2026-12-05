@@ -1,0 +1,358 @@
+{
+  "@part": {
+    "id": "63ce8689-033e-50d9-b035-dbfe98ba076f",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Crops",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "crops": {
+        "dataset": "industry.agriculture.crop.sampleCrops"
+      },
+      "plantings": {
+        "dataset": "industry.agriculture.crop.samplePlantings"
+      },
+      "harvests": {
+        "dataset": "industry.agriculture.crop.sampleHarvests"
+      }
+    },
+    "logic": {
+      "industry.agriculture.crop.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Crops",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Plantings",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "plantingsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "New planting"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.plantings",
+            "columns": {
+              "fieldName": {
+                "_title": "Field",
+                "field": "fieldName",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "cropName": {
+                "_title": "Crop",
+                "field": "cropName",
+                "sortable": true
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "sortable": true,
+                "hideBelow": "sm",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "planted": {
+                    "_label": "Planted"
+                  },
+                  "emerged": {
+                    "_label": "Emerged"
+                  },
+                  "harvested": {
+                    "_label": "Harvested"
+                  },
+                  "failed": {
+                    "_label": "Failed"
+                  }
+                }
+              },
+              "season": {
+                "_title": "Season",
+                "field": "season",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "variety": {
+                "_title": "Variety",
+                "field": "variety",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "plantedOn": {
+                "_title": "Planted",
+                "field": "plantedOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "expectedHarvestOn": {
+                "_title": "Harvest",
+                "field": "expectedHarvestOn",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#plantingsSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "season"
+          }
+        }
+      }
+    },
+    "planting-board": {
+      "title": "Plantings in a column per status through the season",
+      "root": {
+        "component": "panel",
+        "_title": "Season",
+        "children": {
+          "board": {
+            "component": "board",
+            "<-records": "$.data.plantings",
+            "columnField": "status",
+            "columns": {
+              "planned": {
+                "_title": "Planned"
+              },
+              "planted": {
+                "_title": "Planted"
+              },
+              "emerged": {
+                "_title": "Emerged"
+              },
+              "harvested": {
+                "_title": "Harvested"
+              }
+            },
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.cropName",
+              "<-_subtitle": "$row.fieldName"
+            },
+            "labelField": "cropName"
+          }
+        }
+      }
+    },
+    "planting-calendar": {
+      "title": "Plantings on a timeline from sowing to expected harvest",
+      "root": {
+        "component": "panel",
+        "_title": "Crop calendar",
+        "children": {
+          "calendar": {
+            "component": "calendar",
+            "view": "timeline",
+            "date": "2026-04-01",
+            "startField": "plantedOn",
+            "titleField": "cropName",
+            "<-records": "$.data.plantings",
+            "scale": "month",
+            "endField": "expectedHarvestOn",
+            "resourceField": "fieldName",
+            "_resource": "Field"
+          }
+        }
+      }
+    },
+    "yield-report": {
+      "title": "Yield per hectare of each harvest as bars, with the totals",
+      "root": {
+        "component": "panel",
+        "_title": "Yields",
+        "children": {
+          "totals": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "md"
+            },
+            "children": {
+              "corn": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Corn (bu)",
+                    "value": 4130,
+                    "format": "number"
+                  }
+                }
+              },
+              "soy": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Soybeans (bu)",
+                    "value": 1660,
+                    "format": "number"
+                  }
+                }
+              },
+              "hay": {
+                "component": "card",
+                "children": {
+                  "stat": {
+                    "component": "stat",
+                    "_label": "Bales",
+                    "value": 420
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.harvests",
+            "x": "itemName",
+            "series": {
+              "yieldPerArea": {
+                "field": "yieldPerArea",
+                "_label": "Yield per ha"
+              }
+            },
+            "_title": "Yield per hectare",
+            "legend": "none"
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.harvests",
+            "columns": {
+              "itemName": {
+                "_title": "Harvest",
+                "field": "itemName",
+                "minWidth": 120
+              },
+              "quantity": {
+                "_title": "Quantity",
+                "field": "quantity",
+                "align": "end"
+              },
+              "unit": {
+                "_title": "Unit",
+                "field": "unit",
+                "options": {
+                  "bushel": {
+                    "_label": "Bushels"
+                  },
+                  "tonne": {
+                    "_label": "Tonnes"
+                  },
+                  "bale": {
+                    "_label": "Bales"
+                  },
+                  "hundredweight": {
+                    "_label": "Hundredweight"
+                  }
+                }
+              },
+              "moisture": {
+                "_title": "Moisture %",
+                "field": "moisture",
+                "align": "end",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "crop-cards": {
+      "title": "The crops a farm grows as cards with their kind and maturity",
+      "root": {
+        "component": "panel",
+        "_title": "Crops",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.crops",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.name",
+              "<-_subtitle": "$row.species",
+              "children": {
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "kind": {
+                      "_term": "Kind",
+                      "field": "kind",
+                      "options": {
+                        "grain": {
+                          "_label": "Grain"
+                        },
+                        "oilseed": {
+                          "_label": "Oilseed"
+                        },
+                        "forage": {
+                          "_label": "Forage"
+                        },
+                        "vegetable": {
+                          "_label": "Vegetable"
+                        },
+                        "fruit": {
+                          "_label": "Fruit"
+                        }
+                      }
+                    },
+                    "daysToMaturity": {
+                      "_term": "Days to maturity",
+                      "field": "daysToMaturity"
+                    },
+                    "seedRate": {
+                      "_term": "Seeds per ha",
+                      "field": "seedRate",
+                      "format": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b6ae657da33139cf61382640c850cd3996eedb7ad622ea1a1394a6bf64e28d37"
+  }
+}

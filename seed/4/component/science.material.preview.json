@@ -1,0 +1,239 @@
+{
+  "@part": {
+    "id": "c7a054ef-a642-5f9a-8171-d9e34e486c56",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Materials",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "materials": {
+        "dataset": "science.material.sampleMaterials"
+      },
+      "lots": {
+        "dataset": "science.material.sampleLots"
+      }
+    },
+    "logic": {
+      "science.material.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Materials",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Stock",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "stockByLocationSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Receive lot"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.lots",
+            "columns": {
+              "location": {
+                "_title": "Location",
+                "field": "location",
+                "sortable": true,
+                "minWidth": 220
+              },
+              "name": {
+                "_title": "Material",
+                "field": "name",
+                "sortable": true
+              },
+              "lotNumber": {
+                "_title": "Lot",
+                "field": "lotNumber",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "supplier": {
+                "_title": "Supplier",
+                "field": "supplier",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "expires": {
+                "_title": "Expires",
+                "field": "expires",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#stockByLocationSearch.value",
+            "_empty": "Nothing here yet",
+            "groupBy": "location"
+          }
+        }
+      }
+    },
+    "expiry-list": {
+      "title": "Lots by expiry date, the expired ones marked",
+      "root": {
+        "component": "panel",
+        "_title": "Expiry",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "expiryListSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.lots",
+            "columns": {
+              "name": {
+                "_title": "Material",
+                "field": "name",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "expires": {
+                "_title": "Expires",
+                "field": "expires",
+                "sortable": true
+              },
+              "expired": {
+                "_title": "Expired",
+                "field": "expired",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "location": {
+                "_title": "Location",
+                "field": "location",
+                "sortable": true,
+                "hideBelow": "sm"
+              },
+              "lotNumber": {
+                "_title": "Lot",
+                "field": "lotNumber",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#expiryListSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    },
+    "safety-card": {
+      "title": "A material’s hazards and storage, with its safety data sheet",
+      "root": {
+        "component": "panel",
+        "_title": "Ethanol, absolute",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "hazards": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Hazards",
+            "children": {
+              "alert": {
+                "component": "alert",
+                "tone": "warning",
+                "_text": "Highly flammable liquid and vapour."
+              },
+              "chips": {
+                "component": "toolbar",
+                "overflow": "wrap",
+                "children": {
+                  "flammable": {
+                    "component": "badge",
+                    "variant": "soft",
+                    "tone": "danger",
+                    "_text": "Flammable"
+                  },
+                  "irritant": {
+                    "component": "badge",
+                    "variant": "soft",
+                    "tone": "warning",
+                    "_text": "Irritant"
+                  }
+                }
+              }
+            }
+          },
+          "facts": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Storage",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.materials.ethanol",
+                "items": {
+                  "casNumber": {
+                    "_term": "CAS number",
+                    "field": "casNumber"
+                  },
+                  "storageGroup": {
+                    "_term": "Storage group",
+                    "field": "storageGroup"
+                  }
+                }
+              },
+              "sheet": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "open": {
+                    "component": "button",
+                    "variant": "soft",
+                    "icon": "download",
+                    "_title": "Safety data sheet"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:91de8eac4f8f7eeb336adf43734c4b3b98c51f36f627d5ecddb170a14115380f"
+  }
+}

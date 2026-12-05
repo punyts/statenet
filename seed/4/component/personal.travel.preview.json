@@ -1,0 +1,273 @@
+{
+  "@part": {
+    "id": "6b5daccb-3eb2-54bf-b22c-6a79be2e5b66",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Travel",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "trips": {
+        "dataset": "personal.travel.sampleTrips"
+      },
+      "itinerary": {
+        "dataset": "personal.travel.sampleItinerary"
+      },
+      "bookings": {
+        "dataset": "personal.travel.sampleBookings"
+      },
+      "packingItems": {
+        "dataset": "personal.travel.samplePacking"
+      },
+      "travelDocuments": {
+        "dataset": "personal.travel.sampleDocuments"
+      }
+    },
+    "logic": {
+      "personal.travel.logic": {
+        "params": {}
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Travel",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "<-_title": "$.data.trips.lisbon.name",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "agenda": {
+            "component": "calendar",
+            "placement": {
+              "span": 2
+            },
+            "view": "agenda",
+            "date": "2027-04-10",
+            "startField": "start",
+            "endField": "end",
+            "titleField": "title",
+            "<-records": "$.data.itinerary"
+          },
+          "summary": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Trip",
+            "children": {
+              "terms": {
+                "component": "descriptionList",
+                "<-record": "$.data.trips.lisbon",
+                "items": {
+                  "fromDate": {
+                    "_term": "From",
+                    "field": "fromDate"
+                  },
+                  "thruDate": {
+                    "_term": "Until",
+                    "field": "thruDate"
+                  },
+                  "cost": {
+                    "_term": "Cost",
+                    "field": "cost",
+                    "format": "number"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "trip-map": {
+      "title": "The places of a trip as pins on a map, with the list beside it",
+      "root": {
+        "component": "panel",
+        "_title": "Map",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "map": {
+            "component": "map",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Trip",
+            "lat": 38.75,
+            "lng": -9.2,
+            "zoom": 10,
+            "<-markers": "$.data.itinerary"
+          },
+          "list": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Places",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.itinerary",
+                "where": {
+                  "trip": "lisbon"
+                },
+                "columns": {
+                  "title": {
+                    "_title": "Place",
+                    "field": "title",
+                    "minWidth": 140
+                  },
+                  "where": {
+                    "_title": "Where",
+                    "field": "where"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "packing-checklist": {
+      "title": "What to pack for a trip, ticked off as it goes in",
+      "root": {
+        "component": "panel",
+        "_title": "Packing",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "list": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Pack",
+            "children": {
+              "list": {
+                "component": "table",
+                "<-items": "$.data.packingItems",
+                "columns": {
+                  "checked": {
+                    "_title": "Done",
+                    "field": "checked",
+                    "edit": "check",
+                    "width": "64px"
+                  },
+                  "name": {
+                    "_title": "Item",
+                    "field": "name",
+                    "minWidth": 140
+                  }
+                },
+                "where": {
+                  "trip": "lisbon"
+                }
+              }
+            },
+            "placement": {
+              "span": 2
+            }
+          },
+          "docs": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Documents",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.travelDocuments",
+                "where": {
+                  "trip": "lisbon"
+                },
+                "columns": {
+                  "holder": {
+                    "_title": "Holder",
+                    "field": "holder"
+                  },
+                  "expires": {
+                    "_title": "Expires",
+                    "field": "expires"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "bookings": {
+      "title": "Bookings of a trip with their confirmation and cost",
+      "root": {
+        "component": "panel",
+        "_title": "Bookings",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "bookingsSearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              },
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add booking"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.bookings",
+            "columns": {
+              "provider": {
+                "_title": "Provider",
+                "field": "provider",
+                "sortable": true,
+                "minWidth": 140
+              },
+              "cost": {
+                "_title": "Cost",
+                "field": "cost",
+                "sortable": true,
+                "align": "end",
+                "format": "number"
+              },
+              "confirmation": {
+                "_title": "Confirmation",
+                "field": "confirmation",
+                "sortable": true,
+                "hideBelow": "sm"
+              }
+            },
+            "<-filter": "#bookingsSearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4abe80dc064654fddf60b03f72d9114df1fbe88951e67c38f487513a0e76b48d"
+  }
+}

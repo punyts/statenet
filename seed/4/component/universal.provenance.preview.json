@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "21c832b3-f263-543d-8ca1-9fd71c3794d4",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Provenance",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "activities": {
+        "dataset": "universal.provenance.sampleActivities"
+      },
+      "derivations": {
+        "dataset": "universal.provenance.sampleDerivations"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Provenance",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "Lineage",
+        "children": {
+          "graph": {
+            "component": "treeDiagram",
+            "_label": "Lineage",
+            "<-nodes": "$.data.activities",
+            "parentField": "parent",
+            "card": {
+              "component": "card",
+              "padding": "sm",
+              "<-_title": "$row.label",
+              "<-_subtitle": "$row.kind"
+            }
+          }
+        }
+      }
+    },
+    "where-from": {
+      "title": "Where a record came from: its sources and the activities that made it",
+      "root": {
+        "component": "panel",
+        "_title": "Where this came from",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "sources": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Derived from",
+            "children": {
+              "table": {
+                "component": "table",
+                "<-items": "$.data.derivations",
+                "columns": {
+                  "from": {
+                    "_title": "Record",
+                    "field": "from",
+                    "sortable": true
+                  },
+                  "to": {
+                    "_title": "Source",
+                    "field": "to",
+                    "sortable": true
+                  },
+                  "kind": {
+                    "_title": "How",
+                    "field": "kind",
+                    "sortable": true
+                  }
+                }
+              }
+            }
+          },
+          "steps": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Made by",
+            "children": {
+              "list": {
+                "component": "list",
+                "divided": true,
+                "<-items": "$.data.activities",
+                "row": {
+                  "component": "text",
+                  "<-_text": "$row.name"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "history-timeline": {
+      "title": "The activities on a record in time order",
+      "root": {
+        "component": "panel",
+        "_title": "History",
+        "children": {
+          "tools": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "search": {
+                "component": "searchBox",
+                "@id": "provHistorySearch",
+                "_label": "Search",
+                "_placeholder": "Search"
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.activities",
+            "columns": {
+              "name": {
+                "_title": "Activity",
+                "field": "name",
+                "sortable": true
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "sortable": true
+              },
+              "startedAt": {
+                "_title": "Started",
+                "field": "startedAt",
+                "sortable": true
+              },
+              "endedAt": {
+                "_title": "Ended",
+                "field": "endedAt",
+                "sortable": true
+              }
+            },
+            "<-filter": "#provHistorySearch.value",
+            "_empty": "Nothing here yet"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f9a836eb8139372bdd517b660bee01e797d3618c8a609ca52e1a02f3dd1021f5"
+  }
+}

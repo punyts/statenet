@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "398c1805-d956-5d88-8350-8750b3f49d8b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A statement of work joined with its engagement: the client, partner, scope dates and value",
+  "purposes": [
+    "statements of work with their client",
+    "SOWs by partner",
+    "statement of work summary"
+  ],
+  "composes": {
+    "sow": {
+      "model": "industry.professionalServices.engagement.statementOfWork",
+      "dataset": "industry.professionalServices.engagement.sampleStatementsOfWork"
+    },
+    "engagement": {
+      "model": "industry.professionalServices.engagement.engagement",
+      "dataset": "industry.professionalServices.engagement.sampleEngagements",
+      "join": "sow.engagement"
+    }
+  },
+  "fields": {
+    "number": {
+      "type": "string",
+      "label": "Number",
+      "from": "sow.number"
+    },
+    "title": {
+      "type": "string",
+      "label": "Title",
+      "from": "sow.title"
+    },
+    "engagementTitle": {
+      "type": "string",
+      "label": "Engagement",
+      "from": "engagement.title"
+    },
+    "client": {
+      "type": "string",
+      "label": "Client",
+      "from": "engagement.counterparty"
+    },
+    "partnerName": {
+      "type": "string",
+      "label": "Partner",
+      "from": "engagement.partnerName"
+    },
+    "fromDate": {
+      "type": "date",
+      "label": "Starts",
+      "from": "sow.fromDate"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Ends",
+      "from": "sow.thruDate"
+    },
+    "status": {
+      "type": "string",
+      "label": "Status",
+      "from": "sow.status"
+    },
+    "value": {
+      "type": "number",
+      "label": "Value",
+      "from": "sow.value"
+    },
+    "currency": {
+      "type": "string",
+      "label": "Currency",
+      "from": "sow.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8d248047f84833168394e989e5157b70da7c03f7e2e3d0105c371e4a6cacd094"
+  }
+}

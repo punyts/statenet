@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "7123320c-9e51-5901-b159-dbbecfb69c8a",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Inventory",
+  "summary": "Inventory: inventoryItem, enterpriseInventoryItem, movement, reorderPoint, stockCount, stockMovementLine",
+  "sources": [
+    "Silverston inventory item (ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "business.inventory.movementReason"
+    ],
+    "models": [
+      "business.inventory.inventoryItem",
+      "business.inventory.enterpriseInventoryItem",
+      "business.inventory.movement",
+      "business.inventory.reorderPoint",
+      "business.inventory.stockCount",
+      "business.inventory.stockMovementLine"
+    ],
+    "lenses": [
+      "business.inventory.itemToEnterpriseItem"
+    ],
+    "data": [
+      "business.inventory.sampleStock",
+      "business.inventory.sampleBinStock",
+      "business.inventory.sampleMovements",
+      "business.inventory.sampleCounts"
+    ],
+    "logic": [
+      "business.inventory.logic"
+    ],
+    "components": [
+      "business.inventory.stockTile"
+    ],
+    "patterns": [
+      "business.inventory.stockList",
+      "business.inventory.warehouseFloor",
+      "business.inventory.movementLedger",
+      "business.inventory.countSheet"
+    ],
+    "apps": [
+      "business.inventory.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b9b486040c45c3c5eec31db619142abedec404308b34604fdbf88ba4f859c347"
+  }
+}

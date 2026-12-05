@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "aac435d9-195a-57d6-8a14-2c14db97127f",
+    "kind": "bundles",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Guest stays",
+  "summary": "Guest stays: guestStay, folioCharge, folioSummary",
+  "sources": [
+    "OpenTravel hotel stay and folio messages (ideas)",
+    "USALI departmental revenue (charge kinds, ideas)"
+  ],
+  "fits": {
+    "form": [
+      "soleProprietor",
+      "smallBusiness",
+      "enterprise",
+      "nonProfit",
+      "household",
+      "government",
+      "researchGroup"
+    ],
+    "field": [
+      "any"
+    ],
+    "jurisdiction": [
+      "any"
+    ]
+  },
+  "parts": {
+    "references": [
+      "industry.hospitality.stay.stayStatus",
+      "industry.hospitality.stay.chargeKind"
+    ],
+    "models": [
+      "industry.hospitality.stay.guestStay",
+      "industry.hospitality.stay.folioCharge",
+      "industry.hospitality.stay.folioSummary"
+    ],
+    "lenses": [
+      "industry.hospitality.stay.chargeToInvoiceItem"
+    ],
+    "data": [
+      "industry.hospitality.stay.sampleStays",
+      "industry.hospitality.stay.sampleFolioCharges"
+    ],
+    "logic": [
+      "industry.hospitality.stay.logic"
+    ],
+    "components": [
+      "industry.hospitality.stay.guestFolioCard"
+    ],
+    "patterns": [
+      "industry.hospitality.stay.stayList",
+      "industry.hospitality.stay.folio",
+      "industry.hospitality.stay.checkIn"
+    ],
+    "apps": [
+      "industry.hospitality.stay.preview"
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:80de25746eb7036d525274d0bb1ee7fc461c2b60c160e132f574c3545ef2a738"
+  }
+}

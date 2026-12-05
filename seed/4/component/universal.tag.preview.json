@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "c6e5fc4a-e896-5001-978f-9551d2b26858",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Tags",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "taggings": {
+        "dataset": "universal.tag.sampleTaggings"
+      },
+      "tagCounts": {
+        "dataset": "universal.tag.sampleTagCounts"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Tags",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "_title": "By tag",
+        "children": {
+          "tags": {
+            "component": "segmented",
+            "_label": "Tags",
+            "multiple": true,
+            "options": {
+              "urgent": {
+                "_label": "Urgent"
+              },
+              "review": {
+                "_label": "Review"
+              },
+              "idea": {
+                "_label": "Idea"
+              },
+              "done": {
+                "_label": "Done"
+              }
+            }
+          },
+          "field": {
+            "component": "universal.tag.tagChipsField"
+          },
+          "list": {
+            "component": "table",
+            "<-items": "$.data.taggings",
+            "columns": {
+              "subject": {
+                "_title": "Record",
+                "field": "subject",
+                "sortable": true
+              },
+              "code": {
+                "_title": "Tag",
+                "field": "code",
+                "sortable": true
+              },
+              "fromDate": {
+                "_title": "Tagged",
+                "field": "fromDate",
+                "sortable": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "tag-cloud": {
+      "title": "Every tag as a chip with the number of records it is on",
+      "root": {
+        "component": "panel",
+        "_title": "Tags",
+        "children": {
+          "cloud": {
+            "component": "chipList",
+            "_label": "Tags",
+            "removable": false,
+            "tone": "accent",
+            "<-items": "$.data.tagCounts"
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0a1b5bb68c35ea35da03e784de9d149acb4545f976c847762bdaba0a1a2d65df"
+  }
+}
