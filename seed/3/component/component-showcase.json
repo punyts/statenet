@@ -331,7 +331,7 @@
                 "_title": "toolbar",
                 "_subtitle": "A row of controls laid out by the toolbar itself, with alignment and optional wrapping",
                 "children": {
-                  "example": {
+                  "orders": {
                     "component": "toolbar",
                     "align": "between",
                     "overflow": "wrap",
@@ -356,6 +356,44 @@
                             "_title": "New order"
                           }
                         }
+                      }
+                    }
+                  },
+                  "editor": {
+                    "component": "toolbar",
+                    "overflow": "collapse",
+                    "children": {
+                      "search": {
+                        "component": "searchBox",
+                        "_placeholder": "Find"
+                      },
+                      "bold": {
+                        "component": "toggleButton",
+                        "icon": "bold",
+                        "_text": "Bold"
+                      },
+                      "italic": {
+                        "component": "toggleButton",
+                        "icon": "italic",
+                        "_text": "Italic"
+                      },
+                      "link": {
+                        "component": "button",
+                        "variant": "ghost",
+                        "icon": "link",
+                        "_title": "Insert link"
+                      },
+                      "image": {
+                        "component": "button",
+                        "variant": "ghost",
+                        "icon": "photo",
+                        "_title": "Insert image"
+                      },
+                      "table": {
+                        "component": "button",
+                        "variant": "ghost",
+                        "icon": "table",
+                        "_title": "Insert table"
                       }
                     }
                   }
@@ -832,6 +870,7 @@
                   "example": {
                     "component": "tabs",
                     "active": "overview",
+                    "overflow": "collapse",
                     "children": {
                       "overview": {
                         "component": "panel",
@@ -866,6 +905,42 @@
                           "public": {
                             "component": "switchField",
                             "_label": "Public project"
+                          }
+                        }
+                      },
+                      "files": {
+                        "component": "panel",
+                        "placement": {
+                          "_tab": "Files"
+                        },
+                        "children": {
+                          "text": {
+                            "component": "text",
+                            "_text": "Four files, the latest a design review from Tuesday."
+                          }
+                        }
+                      },
+                      "members": {
+                        "component": "panel",
+                        "placement": {
+                          "_tab": "Members"
+                        },
+                        "children": {
+                          "text": {
+                            "component": "text",
+                            "_text": "Grace, Ada and Linus work on this project."
+                          }
+                        }
+                      },
+                      "billing": {
+                        "component": "panel",
+                        "placement": {
+                          "_tab": "Billing"
+                        },
+                        "children": {
+                          "text": {
+                            "component": "text",
+                            "_text": "The team plan renews on the first of the month."
                           }
                         }
                       }

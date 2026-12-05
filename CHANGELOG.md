@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The seeds use overflow collapse.** `seed/1`'s Your apps tab strip and `seed/3`'s showcase `tabs` and `toolbar`
+  cards collapse the items that do not fit into a more menu. Tests: stateui-mcp's seed staleness checks.
 - **The theme org's themes set spacing and fonts.** `seed/5` releases 22 themes at 1.1.0: the platform and shadcn/ui
   themes with their own `space.*` tokens, every theme with a sans and a mono font family; `seed/3`'s showcase themes
   and `seed/2`'s Tide & Timber theme are rebuilt from them. Tests: stateui-mcp `test/themePresets.test.ts`.
