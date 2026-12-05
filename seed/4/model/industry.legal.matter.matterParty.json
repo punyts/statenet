@@ -1,0 +1,41 @@
+{
+  "@part": {
+    "id": "256538ce-672e-5b14-9da2-920c5dd8b61e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party to a matter in a role, and who represents them",
+  "purposes": [
+    "parties to a case",
+    "opposing counsel",
+    "witnesses and experts of a matter"
+  ],
+  "relates": {
+    "from": "industry.legal.matter.matter",
+    "to": "common.party.party"
+  },
+  "fields": {
+    "role": {
+      "type": "code",
+      "required": true,
+      "label": "Role",
+      "reference": "industry.legal.matter.partyRole"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "representedBy": {
+      "type": "string",
+      "label": "Represented by"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce3f7069e6195eb493a335a05db0f2e16a1aefdc1639ca86beaa3792929df016"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "8c45dcc6-0c7b-5d60-8fd4-d48d1d469a56",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "boardScreens": {
+      "model": "industry.software.editor.boardScreen"
+    }
+  },
+  "params": {},
+  "rules": {
+    "screenUnique": {
+      "when": {
+        "path": "$.data.boardScreens.{id}.name",
+        "if": "$trigger && count($.data.boardScreens, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "boardScreens: a screen of that name is on the board"
+        }
+      ]
+    },
+    "oneHome": {
+      "when": {
+        "path": "$.data.boardScreens.{id}.home",
+        "if": "$trigger === true && count($.data.boardScreens, 'home', true) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "boardScreens: an app has one home screen"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a8439c65fea06d1e5be183a287347bfedd35cbd64d4f5dc42015e02cae1b90db"
+  }
+}

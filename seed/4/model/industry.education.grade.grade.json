@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "e1bf9923-77c5-5a49-8150-31b1dd37ef10",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A student’s result on an assignment: points, percent and when posted",
+  "purposes": [
+    "gradebook",
+    "grade an assignment",
+    "results of a student"
+  ],
+  "fields": {
+    "assignment": {
+      "type": "reference",
+      "required": true,
+      "label": "Assignment",
+      "model": "industry.education.grade.assignment"
+    },
+    "assignmentTitle": {
+      "type": "string",
+      "label": "Assignment name"
+    },
+    "student": {
+      "type": "reference",
+      "required": true,
+      "label": "Student",
+      "model": "industry.education.student.student"
+    },
+    "studentName": {
+      "type": "string",
+      "label": "Student name"
+    },
+    "points": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Points"
+    },
+    "outOf": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Out of"
+    },
+    "percent": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Percent",
+      "description": "Points over out of, kept by the logic"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.education.grade.gradeStatus"
+    },
+    "postedOn": {
+      "type": "date",
+      "label": "Posted on"
+    },
+    "comment": {
+      "type": "string",
+      "label": "Comment",
+      "description": "Feedback to a student: part of their record",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4acac33aacf82fc737bb32d48c5b7d8fda908b20d60014532153cf03b60ee73f"
+  }
+}

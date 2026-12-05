@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "7e7fea50-4fcb-54a4-8a2a-7c9a6ba54dbd",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A visit or stay of a patient with a practitioner: its setting, times and reason",
+  "purposes": [
+    "patient visits",
+    "appointments of a clinic",
+    "who saw which patient",
+    "hospital stays"
+  ],
+  "fields": {
+    "patient": {
+      "type": "reference",
+      "required": true,
+      "label": "Patient",
+      "model": "industry.healthcare.patient.patient"
+    },
+    "patientName": {
+      "type": "string",
+      "label": "Patient name"
+    },
+    "practitioner": {
+      "type": "reference",
+      "label": "Practitioner",
+      "model": "industry.healthcare.encounter.practitionerRole"
+    },
+    "encounterClass": {
+      "type": "code",
+      "default": "ambulatory",
+      "label": "Setting",
+      "reference": "industry.healthcare.encounter.encounterClass"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "industry.healthcare.encounter.encounterStatus"
+    },
+    "start": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Start"
+    },
+    "end": {
+      "type": "dateTime",
+      "label": "End"
+    },
+    "location": {
+      "type": "reference",
+      "label": "Location",
+      "model": "common.place.place"
+    },
+    "reason": {
+      "type": "string",
+      "label": "Reason",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "notes": {
+      "type": "string",
+      "label": "Notes",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:739b7fdb3048d7cf4d21f3f21a53961a79e5adf32f7a92a3400384e4bc323f6e"
+  }
+}

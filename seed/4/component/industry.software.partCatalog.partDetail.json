@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "abdfd5c3-7789-5913-8f05-17c4281262ca",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One part: its summary and address beside its versions and ratings",
+  "purposes": [
+    "part detail with versions",
+    "install a part",
+    "release notes of an app"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.listings.tideStore.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "About",
+        "children": {
+          "text": {
+            "component": "text",
+            "<-_text": "$.data.listings.tideStore.summary"
+          },
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.listings.tideStore",
+            "items": {
+              "address": {
+                "_term": "Address",
+                "field": "address"
+              },
+              "version": {
+                "_term": "Version",
+                "field": "version"
+              },
+              "ownerName": {
+                "_term": "Owner",
+                "field": "ownerName"
+              },
+              "visibility": {
+                "_term": "Visibility",
+                "field": "visibility",
+                "options": {
+                  "private": {
+                    "_label": "Private"
+                  },
+                  "org": {
+                    "_label": "Organization"
+                  },
+                  "public": {
+                    "_label": "Public"
+                  }
+                }
+              },
+              "installs": {
+                "_term": "Installs",
+                "field": "installs",
+                "format": "number"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "copy": {
+                "component": "button",
+                "variant": "soft",
+                "_title": "Copy"
+              },
+              "link": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Install"
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "versions",
+        "children": {
+          "versions": {
+            "component": "table",
+            "<-items": "$.data.listingVersions",
+            "columns": {
+              "version": {
+                "_title": "Version",
+                "field": "version",
+                "minWidth": 120
+              },
+              "releasedOn": {
+                "_title": "Released",
+                "field": "releasedOn"
+              },
+              "notes": {
+                "_title": "Notes",
+                "field": "notes",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Versions"
+            }
+          },
+          "ratings": {
+            "component": "table",
+            "<-items": "$.data.ratings",
+            "columns": {
+              "by": {
+                "_title": "By",
+                "field": "by",
+                "minWidth": 120
+              },
+              "stars": {
+                "_title": "Stars",
+                "field": "stars",
+                "align": "end"
+              },
+              "comment": {
+                "_title": "Comment",
+                "field": "comment",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Ratings"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: installs, licenses"
+    }
+  },
+  "params": {
+    "listing": {
+      "type": "path",
+      "default": "$.data.listings.tideStore",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The listing shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4d56faf917ed9d214c1eec080cd40b873a39f8aadd9cd72dd1d9bcb1ac7a84f5"
+  }
+}

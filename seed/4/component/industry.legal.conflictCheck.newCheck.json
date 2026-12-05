@@ -1,0 +1,140 @@
+{
+  "@part": {
+    "id": "a4a8f2a5-15f6-5d6d-b837-b4a43c8e3b90",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A new conflict check in steps: matter, parties, search, decide",
+  "purposes": [
+    "run a conflict check",
+    "new matter intake wizard",
+    "search parties for conflicts"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "New conflict check",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "orientation": "vertical",
+        "active": "parties",
+        "completed": [
+          "matter"
+        ],
+        "steps": {
+          "matter": {
+            "_label": "Matter"
+          },
+          "parties": {
+            "_label": "Parties"
+          },
+          "search": {
+            "_label": "Search"
+          },
+          "decide": {
+            "_label": "Decide"
+          }
+        }
+      },
+      "form": {
+        "component": "form",
+        "placement": {
+          "span": 2
+        },
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "client": {
+            "component": "textField",
+            "_label": "Prospective client",
+            "required": true
+          },
+          "adverse": {
+            "component": "textField",
+            "_label": "Adverse parties"
+          },
+          "related": {
+            "component": "textareaField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Related people and companies",
+            "rows": 3,
+            "_placeholder": "One name per line"
+          },
+          "practice": {
+            "component": "selectField",
+            "_label": "Practice area",
+            "options": {
+              "litigation": {
+                "_label": "Litigation"
+              },
+              "corporate": {
+                "_label": "Corporate"
+              },
+              "employment": {
+                "_label": "Employment"
+              },
+              "realEstate": {
+                "_label": "Real estate"
+              },
+              "intellectualProperty": {
+                "_label": "Intellectual property"
+              },
+              "family": {
+                "_label": "Family"
+              }
+            }
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Run search",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "New conflict check",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af89e0632aa2016aad45511f4b2bac0897410a6296a0ff9bb31bfbaa07e4201a"
+  }
+}

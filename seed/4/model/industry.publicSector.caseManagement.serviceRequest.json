@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "4bc4b6d8-dd6a-50bd-bac7-6765bd2c00fa",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A request from a resident: what, where, how they reached us and its status",
+  "purposes": [
+    "report a pothole",
+    "311 service requests",
+    "requests from residents",
+    "requests on a map"
+  ],
+  "fields": {
+    "category": {
+      "type": "string",
+      "required": true,
+      "label": "Category"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "address": {
+      "type": "string",
+      "label": "Address"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "channel": {
+      "type": "code",
+      "default": "web",
+      "label": "Channel",
+      "reference": "industry.publicSector.caseManagement.requestChannel"
+    },
+    "resident": {
+      "type": "reference",
+      "label": "Resident",
+      "model": "common.party.party"
+    },
+    "residentName": {
+      "type": "string",
+      "label": "Resident name"
+    },
+    "residentPhone": {
+      "type": "string",
+      "label": "Resident phone",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "residentEmail": {
+      "type": "string",
+      "label": "Resident email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "reportedAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Reported"
+    },
+    "case": {
+      "type": "reference",
+      "label": "Case",
+      "model": "industry.publicSector.caseManagement.case"
+    },
+    "status": {
+      "type": "code",
+      "default": "submitted",
+      "label": "Status",
+      "reference": "industry.publicSector.caseManagement.requestStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:99baa1b2afd7086cda16bc88167776b583813d9d3729e1bd10c779204bbb5783"
+  }
+}

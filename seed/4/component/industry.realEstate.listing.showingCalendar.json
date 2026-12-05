@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "614dff5c-7df5-53f7-9d71-6c602efea4c4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Showings on a month calendar with their prospect",
+  "purposes": [
+    "showing calendar",
+    "viewings this week",
+    "book a showing"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Showings",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "at",
+        "titleField": "prospectName",
+        "<-records": "$.data.showings"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Showings",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "showings": {
+      "type": "path",
+      "default": "$.data.showings",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The showings"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e81c1198f500a9444ad8b2a6f45617d26f18eeddf23d189ff004038f475a0fae"
+  }
+}

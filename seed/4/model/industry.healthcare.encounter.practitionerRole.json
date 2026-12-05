@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "e1aae5e8-2154-5915-80e4-7f97c99be513",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person in the role of practitioner at an organization: their specialty and where they work",
+  "purposes": [
+    "practitioners of a clinic",
+    "doctors and nurses by specialty",
+    "who sees patients where"
+  ],
+  "roleOf": "common.party.party",
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "specialty": {
+      "type": "code",
+      "required": true,
+      "label": "Specialty",
+      "reference": "industry.healthcare.encounter.specialty"
+    },
+    "organizationName": {
+      "type": "string",
+      "label": "Organization"
+    },
+    "location": {
+      "type": "reference",
+      "label": "Works at",
+      "model": "common.place.place"
+    },
+    "licenseNumber": {
+      "type": "string",
+      "label": "License number",
+      "description": "Identifier: kept on the authority",
+      "sensitive": true
+    },
+    "acceptingPatients": {
+      "type": "boolean",
+      "default": true,
+      "label": "Accepting patients"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d3abb7db4c7b83b7c36ec0d54107258007dd95837f6e4a976292b335c4e0880a"
+  }
+}

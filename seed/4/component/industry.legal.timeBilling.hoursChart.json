@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "f6ad16b9-7985-5d5c-bf63-ce02f07e2d7e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Hours and amount by timekeeper with headline billing stats",
+  "purposes": [
+    "hours by timekeeper",
+    "billing this month",
+    "realization of time"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Billing",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "hours": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Hours",
+                "value": 11.6
+              }
+            }
+          },
+          "billable": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Billable",
+                "value": 4379,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "writtenOff": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Written off",
+                "value": 204,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.legalTime",
+        "x": "timekeeperName",
+        "series": {
+          "hours": {
+            "field": "hours",
+            "_label": "Hours"
+          }
+        },
+        "_title": "Hours by timekeeper",
+        "legend": "none"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Billing",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "time": {
+      "type": "path",
+      "default": "$.data.legalTime",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The time charted"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:65f427a41a5f2b971226eabeb56bbfeae3f0be36c95800d940416ecb966ade89"
+  }
+}

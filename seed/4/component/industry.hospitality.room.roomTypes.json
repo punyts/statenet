@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "032e040d-af23-5800-a91e-ff677e1778ce",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The room types as cards with beds, sleeps and rack rate",
+  "purposes": [
+    "room types overview",
+    "compare rooms",
+    "rates by room type"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Room types",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.roomTypes",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.code",
+          "children": {
+            "text": {
+              "component": "text",
+              "<-_text": "$row.description",
+              "truncate": 2
+            },
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "bed": {
+                  "_term": "Bed",
+                  "field": "bed",
+                  "options": {
+                    "king": {
+                      "_label": "King"
+                    },
+                    "queen": {
+                      "_label": "Queen"
+                    },
+                    "twin": {
+                      "_label": "Twin"
+                    },
+                    "double": {
+                      "_label": "Double"
+                    },
+                    "sofaBed": {
+                      "_label": "Sofa bed"
+                    }
+                  }
+                },
+                "sleeps": {
+                  "_term": "Sleeps",
+                  "field": "sleeps"
+                },
+                "rackRate": {
+                  "_term": "Rack rate",
+                  "field": "rackRate",
+                  "format": "currency",
+                  "currency": "USD"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Room types",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "types": {
+      "type": "path",
+      "default": "$.data.roomTypes",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The room types"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f64bcea34f0538e87a6d32e444d2a5ea9c09e296aa201ab63d2f821efa1a6058"
+  }
+}

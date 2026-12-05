@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "ea18e911-a74b-501e-a3d1-3c7fbede8be4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every account with its kind, institution, balance and status",
+  "purposes": [
+    "list of accounts",
+    "accounts by institution",
+    "closed accounts"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Accounts",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "financialAccountsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New account"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.financialAccounts",
+        "columns": {
+          "name": {
+            "_title": "Account",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "balance": {
+            "_title": "Balance",
+            "field": "balance",
+            "sortable": true,
+            "align": "end",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "checking": {
+                "_label": "Checking"
+              },
+              "savings": {
+                "_label": "Savings"
+              },
+              "brokerage": {
+                "_label": "Brokerage"
+              },
+              "retirement": {
+                "_label": "Retirement"
+              },
+              "loan": {
+                "_label": "Loan"
+              },
+              "creditCard": {
+                "_label": "Credit card"
+              }
+            }
+          },
+          "maskedNumber": {
+            "_title": "Number",
+            "field": "maskedNumber",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "institution": {
+            "_title": "Institution",
+            "field": "institution",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "pending": {
+                "_label": "Pending"
+              },
+              "open": {
+                "_label": "Open"
+              },
+              "frozen": {
+                "_label": "Frozen"
+              },
+              "closed": {
+                "_label": "Closed"
+              }
+            }
+          }
+        },
+        "<-filter": "#financialAccountsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Accounts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.financialAccounts",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dc4e268f76b0f7d19ad3639aba85cdabebdb075cce4c5ad3511e0badf8eeca9f"
+  }
+}

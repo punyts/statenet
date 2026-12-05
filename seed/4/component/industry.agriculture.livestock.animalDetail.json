@@ -1,0 +1,169 @@
+{
+  "@part": {
+    "id": "00cf3658-e607-5148-b91d-dad091c840c8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One animal: its record beside its health history",
+  "purposes": [
+    "animal record card",
+    "health history of an animal",
+    "dam and sire"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.animals.a412.tag",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Animal",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.animals.a412",
+            "items": {
+              "name": {
+                "_term": "Name",
+                "field": "name"
+              },
+              "species": {
+                "_term": "Species",
+                "field": "species",
+                "options": {
+                  "cattle": {
+                    "_label": "Cattle"
+                  },
+                  "sheep": {
+                    "_label": "Sheep"
+                  },
+                  "goat": {
+                    "_label": "Goat"
+                  },
+                  "pig": {
+                    "_label": "Pig"
+                  },
+                  "poultry": {
+                    "_label": "Poultry"
+                  }
+                }
+              },
+              "breed": {
+                "_term": "Breed",
+                "field": "breed"
+              },
+              "sex": {
+                "_term": "Sex",
+                "field": "sex",
+                "options": {
+                  "female": {
+                    "_label": "Female"
+                  },
+                  "male": {
+                    "_label": "Male"
+                  },
+                  "castrated": {
+                    "_label": "Castrated male"
+                  }
+                }
+              },
+              "birthDate": {
+                "_term": "Born",
+                "field": "birthDate"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "sold": {
+                    "_label": "Sold"
+                  },
+                  "deceased": {
+                    "_label": "Deceased"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "health": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Health",
+        "children": {
+          "timeline": {
+            "component": "timeline",
+            "_label": "Health history",
+            "entries": {
+              "he2": {
+                "title": "Treated for foot rot",
+                "time": "Nov 21",
+                "text": "Oxytetracycline; withdrawal until Dec 19.",
+                "tone": "warning"
+              },
+              "he3": {
+                "title": "Checkup",
+                "time": "Dec 1",
+                "text": "Body condition 5; pregnant."
+              }
+            }
+          },
+          "table": {
+            "component": "table",
+            "<-items": "$.data.healthEvents",
+            "columns": {
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "minWidth": 120
+              },
+              "subtype": {
+                "_title": "Kind",
+                "field": "subtype"
+              },
+              "by": {
+                "_title": "By",
+                "field": "by",
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "animal": {
+      "type": "path",
+      "default": "$.data.animals.a412",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The animal shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50a648bc33185253bd8b4234c30e6074bfd36bb7072a1eb36ab05b063a1f95e3"
+  }
+}

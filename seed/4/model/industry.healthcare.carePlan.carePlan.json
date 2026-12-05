@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "bf6e4fd1-bdbd-5713-853f-74ed69c2d917",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A plan of care for a patient: its purpose, period, author and status",
+  "purposes": [
+    "care plan of a patient",
+    "plan treatment over weeks",
+    "chronic care management"
+  ],
+  "fields": {
+    "patient": {
+      "type": "reference",
+      "required": true,
+      "label": "Patient",
+      "model": "industry.healthcare.patient.patient"
+    },
+    "patientName": {
+      "type": "string",
+      "label": "Patient name"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "author": {
+      "type": "reference",
+      "label": "Author",
+      "model": "industry.healthcare.encounter.practitionerRole"
+    },
+    "authorName": {
+      "type": "string",
+      "label": "Author name"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.healthcare.carePlan.carePlanStatus"
+    },
+    "start": {
+      "type": "date",
+      "label": "Start"
+    },
+    "end": {
+      "type": "date",
+      "label": "End"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:952f38008dcddc0941cbd3a29cbf2d91ced92625bf48d469ed739ae481b40227"
+  }
+}

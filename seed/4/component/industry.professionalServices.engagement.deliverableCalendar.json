@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "0a141dea-ca3d-5014-b769-66c214fc1182",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Deliverables on a month calendar by due date",
+  "purposes": [
+    "deliverable due dates",
+    "client delivery calendar",
+    "what is due this month"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Due dates",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "dueOn",
+        "titleField": "title",
+        "<-records": "$.data.deliverables"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Due dates",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "deliverables": {
+      "type": "path",
+      "default": "$.data.deliverables",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The deliverables shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a20e3aea802208a31b35c5e739daa5c2beb247866c311d4650a31996bc65165b"
+  }
+}

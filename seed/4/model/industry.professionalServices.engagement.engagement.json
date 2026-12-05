@@ -1,0 +1,44 @@
+{
+  "@part": {
+    "id": "836690f1-0565-5a74-a1b5-382ea7f9fbc3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A service agreement with a client: its billing model, partner, practice and value",
+  "purposes": [
+    "client engagements",
+    "consulting contracts",
+    "engagements by partner",
+    "value of engagements"
+  ],
+  "extends": "common.agreement.agreement",
+  "fields": {
+    "client": {
+      "type": "reference",
+      "label": "Client",
+      "model": "common.party.party"
+    },
+    "partnerName": {
+      "type": "string",
+      "label": "Partner"
+    },
+    "managerName": {
+      "type": "string",
+      "label": "Manager"
+    },
+    "practice": {
+      "type": "string",
+      "label": "Practice"
+    },
+    "billingModel": {
+      "type": "code",
+      "default": "timeAndMaterials",
+      "label": "Billing",
+      "reference": "industry.professionalServices.engagement.billingModel"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b70abd505b92ccde634f16037ede7204f1af999af8498a1d4d6cc4cd6ff8149d"
+  }
+}

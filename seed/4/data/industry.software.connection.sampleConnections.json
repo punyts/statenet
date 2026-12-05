@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "ccf600fc-1d9d-56d2-ace9-6aa6d9f2bea0",
+    "kind": "data",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "model": "industry.software.connection.connection",
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:671ea8cbbc8832339cfbf2a6c26b2bea9e7a2ebc36e9e02f14c0f0ccc7881496"
+  },
+  "data": {
+    "records": {
+      "weather": {
+        "name": "Weather",
+        "service": "Open weather data",
+        "baseUrl": "https://api.weather.example",
+        "auth": "apiKey",
+        "status": "active",
+        "lastCalledAt": "2026-12-03T08:10:00Z",
+        "endpoints": {
+          "forecast": {
+            "method": "get",
+            "path": "/v1/forecast"
+          },
+          "current": {
+            "method": "get",
+            "path": "/v1/current"
+          }
+        }
+      },
+      "crm": {
+        "name": "CRM",
+        "service": "Customer records",
+        "baseUrl": "https://crm.example.com/api",
+        "auth": "oauth2",
+        "status": "failing",
+        "lastCalledAt": "2026-12-02T16:40:00Z",
+        "endpoints": {
+          "contacts": {
+            "method": "get",
+            "path": "/contacts"
+          },
+          "addContact": {
+            "method": "post",
+            "path": "/contacts"
+          },
+          "updateContact": {
+            "method": "patch",
+            "path": "/contacts/{id}"
+          }
+        }
+      },
+      "shipping": {
+        "name": "Shipping rates",
+        "service": "Carrier rates",
+        "baseUrl": "https://rates.example.net",
+        "auth": "bearer",
+        "status": "draft",
+        "endpoints": {
+          "quote": {
+            "method": "post",
+            "path": "/quote"
+          }
+        }
+      }
+    }
+  }
+}

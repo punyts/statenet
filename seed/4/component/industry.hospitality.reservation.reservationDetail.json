@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "c351bc52-f60e-5d48-9e1f-6b5b8d699c90",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One reservation: its guest and dates beside its history",
+  "purposes": [
+    "reservation detail",
+    "confirm a booking",
+    "what happened to a booking"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.reservations.rv501.guestName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Reservation",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.reservations.rv501",
+            "items": {
+              "number": {
+                "_term": "Number",
+                "field": "number"
+              },
+              "kind": {
+                "_term": "Kind",
+                "field": "kind",
+                "options": {
+                  "room": {
+                    "_label": "Room"
+                  },
+                  "table": {
+                    "_label": "Table"
+                  }
+                }
+              },
+              "fromDate": {
+                "_term": "From",
+                "field": "fromDate",
+                "format": "date"
+              },
+              "thruDate": {
+                "_term": "Until",
+                "field": "thruDate",
+                "format": "date"
+              },
+              "party": {
+                "_term": "Party",
+                "field": "party"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "requested": {
+                    "_label": "Requested"
+                  },
+                  "confirmed": {
+                    "_label": "Confirmed"
+                  },
+                  "seated": {
+                    "_label": "Arrived"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  },
+                  "noShow": {
+                    "_label": "No show"
+                  }
+                }
+              },
+              "deposit": {
+                "_term": "Deposit",
+                "field": "deposit",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "cancel": {
+                "component": "button",
+                "variant": "ghost",
+                "icon": "x",
+                "_title": "Cancel"
+              },
+              "confirm": {
+                "component": "button",
+                "icon": "check",
+                "_title": "Confirm"
+              }
+            }
+          }
+        }
+      },
+      "history": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "History",
+        "children": {
+          "timeline": {
+            "component": "timeline",
+            "_label": "History",
+            "entries": {
+              "h1": {
+                "title": "Booked on the website",
+                "time": "Nov 18, 21:04",
+                "text": "Harbor suite, 3 nights."
+              },
+              "h2": {
+                "title": "Deposit taken",
+                "time": "Nov 20, 09:12",
+                "text": "A deposit of $150."
+              },
+              "h3": {
+                "title": "Confirmed",
+                "time": "Nov 20, 09:13",
+                "tone": "success",
+                "text": "Confirmation sent."
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "reservation": {
+      "type": "path",
+      "default": "$.data.reservations.rv501",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The reservation shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5e8562d2172dde49a2969508e17d1da97ada013b271794f45fc46fed658216c"
+  }
+}

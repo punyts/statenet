@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "b0ad1349-9513-57dd-9a65-aa082143d43d",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Legal time as a business time entry: the matter as the work, the narrative as the note",
+  "from": "industry.legal.timeBilling.legalTimeEntry",
+  "to": "business.workEffort.timeEntry",
+  "operations": {
+    "work": {
+      "op": "rename",
+      "field": "matter",
+      "to": "workEffort"
+    },
+    "workName": {
+      "op": "rename",
+      "field": "matterTitle",
+      "to": "workName"
+    },
+    "party": {
+      "op": "rename",
+      "field": "timekeeper",
+      "to": "party"
+    },
+    "partyName": {
+      "op": "rename",
+      "field": "timekeeperName",
+      "to": "partyName"
+    },
+    "note": {
+      "op": "rename",
+      "field": "narrative",
+      "to": "note"
+    },
+    "dropRate": {
+      "op": "remove",
+      "field": "rate"
+    },
+    "dropAmount": {
+      "op": "remove",
+      "field": "amount"
+    },
+    "dropTask": {
+      "op": "remove",
+      "field": "taskCode"
+    },
+    "dropActivity": {
+      "op": "remove",
+      "field": "activityCode"
+    },
+    "dropInvoice": {
+      "op": "remove",
+      "field": "invoice"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:91e005095dd9137bbd45a65dab75cd94ff447aeca15f50fedf8e5de7811e72f1"
+  }
+}

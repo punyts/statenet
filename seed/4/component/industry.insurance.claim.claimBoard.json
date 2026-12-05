@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "ed99d819-7120-54e8-b554-70da8d804b6d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Claims in a column per status, with the claimant and cause",
+  "purposes": [
+    "claims board",
+    "claims pipeline by status",
+    "work the open claims"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Claims",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.insuranceClaims",
+        "columnField": "status",
+        "columns": {
+          "reported": {
+            "_title": "Reported"
+          },
+          "open": {
+            "_title": "Open"
+          },
+          "settled": {
+            "_title": "Settled"
+          },
+          "closed": {
+            "_title": "Closed"
+          },
+          "denied": {
+            "_title": "Denied"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.claimNumber",
+          "<-_subtitle": "$row.claimantName"
+        },
+        "labelField": "claimNumber"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Claims",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "claims": {
+      "type": "path",
+      "default": "$.data.insuranceClaims",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The claims"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e21e4fb4bb198636279d20e3e63eb777ae054634af674bdc30ebc3d4e07d951b"
+  }
+}

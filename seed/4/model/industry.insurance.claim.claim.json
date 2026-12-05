@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "32658cf6-c644-590d-8d83-94ace38a7551",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A loss reported under a policy: when and how it happened, its status and what it cost",
+  "purposes": [
+    "report a claim",
+    "first notice of loss",
+    "open claims",
+    "claim costs"
+  ],
+  "fields": {
+    "claimNumber": {
+      "type": "string",
+      "required": true,
+      "label": "Claim number"
+    },
+    "policy": {
+      "type": "reference",
+      "required": true,
+      "label": "Policy",
+      "model": "industry.insurance.policy.policy"
+    },
+    "policyNumber": {
+      "type": "string",
+      "label": "Policy number"
+    },
+    "claimant": {
+      "type": "reference",
+      "label": "Claimant",
+      "model": "common.party.party"
+    },
+    "claimantName": {
+      "type": "string",
+      "label": "Claimant name"
+    },
+    "claimantPhone": {
+      "type": "string",
+      "label": "Claimant phone",
+      "description": "Contact detail: personal data",
+      "sensitive": true
+    },
+    "lossDate": {
+      "type": "date",
+      "required": true,
+      "label": "Loss date"
+    },
+    "reportedOn": {
+      "type": "date",
+      "label": "Reported on"
+    },
+    "cause": {
+      "type": "code",
+      "required": true,
+      "label": "Cause",
+      "reference": "industry.insurance.claim.causeOfLoss"
+    },
+    "description": {
+      "type": "string",
+      "label": "What happened"
+    },
+    "status": {
+      "type": "code",
+      "default": "reported",
+      "label": "Status",
+      "reference": "industry.insurance.claim.claimStatus"
+    },
+    "closedOn": {
+      "type": "date",
+      "label": "Closed on"
+    },
+    "reserved": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Reserved"
+    },
+    "paid": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Paid"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:457ad60cf3eb1aaa92bceb3f01a660ba4ff0f053bbcf1caec700263039312661"
+  }
+}

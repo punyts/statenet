@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "e0295ea0-c564-5b33-b6ed-ce49a2a9a513",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Enrolment requests and places in a column per status",
+  "purposes": [
+    "enrolment requests",
+    "approve enrolments",
+    "enrolment board"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Enrolment",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.enrolments",
+        "columnField": "status",
+        "columns": {
+          "requested": {
+            "_title": "Requested"
+          },
+          "enrolled": {
+            "_title": "Enrolled"
+          },
+          "dropped": {
+            "_title": "Dropped"
+          },
+          "completed": {
+            "_title": "Completed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.studentName",
+          "<-_subtitle": "$row.sectionCode"
+        },
+        "labelField": "studentName"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Enrolment",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "enrolments": {
+      "type": "path",
+      "default": "$.data.enrolments",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The enrolments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f2bdfe42b868a488d6b5feedd1b7ddff95ee4f28c54a53f9d9175d22d239223"
+  }
+}

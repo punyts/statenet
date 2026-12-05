@@ -1,0 +1,114 @@
+{
+  "@part": {
+    "id": "2cbda8d2-e6ec-5b33-8996-770fea318237",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Cases in a column per status with their priority",
+  "purposes": [
+    "caseload board",
+    "cases by status",
+    "what my team is working on"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Cases",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "open": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Open cases",
+                "value": 2
+              }
+            }
+          },
+          "urgent": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Urgent",
+                "value": 1
+              }
+            }
+          },
+          "closed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Closed this month",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.cases",
+        "columnField": "status",
+        "columns": {
+          "open": {
+            "_title": "Open"
+          },
+          "inProgress": {
+            "_title": "In progress"
+          },
+          "waiting": {
+            "_title": "Waiting on resident"
+          },
+          "resolved": {
+            "_title": "Resolved"
+          },
+          "closed": {
+            "_title": "Closed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.assigneeName"
+        },
+        "labelField": "title"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Cases",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "cases": {
+      "type": "path",
+      "default": "$.data.cases",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The cases"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0a2dc687c1fa0f71a81e97e76d557f379861b3deba33da1bf4c424cc9d8bf807"
+  }
+}

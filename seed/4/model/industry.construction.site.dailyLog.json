@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "cb534c97-0bb1-5885-b3d9-38ecbbfe18bf",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A day on a site: weather, crew, hours, work done and delays",
+  "purposes": [
+    "daily log",
+    "site diary",
+    "crew on site today",
+    "delays and weather"
+  ],
+  "fields": {
+    "site": {
+      "type": "reference",
+      "required": true,
+      "label": "Site",
+      "model": "industry.construction.site.jobSite"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "weather": {
+      "type": "code",
+      "label": "Weather",
+      "reference": "industry.construction.site.weather"
+    },
+    "temperature": {
+      "type": "quantity",
+      "label": "Temperature",
+      "units": "universal.quantity.temperatureUnit"
+    },
+    "crewCount": {
+      "type": "integer",
+      "default": 0,
+      "label": "Crew"
+    },
+    "hoursWorked": {
+      "type": "number",
+      "default": 0,
+      "label": "Hours worked"
+    },
+    "workDone": {
+      "type": "string",
+      "label": "Work done"
+    },
+    "delays": {
+      "type": "string",
+      "label": "Delays"
+    },
+    "incidents": {
+      "type": "integer",
+      "default": 0,
+      "label": "Safety incidents"
+    },
+    "author": {
+      "type": "string",
+      "label": "Written by"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de2a8a75d790a870dd084de31e1780b18d9f9fce843517845279dd60902a610f"
+  }
+}

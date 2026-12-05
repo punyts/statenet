@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "496bcdb1-d303-5cde-8333-019327601fdc",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An outcome a care plan aims at, its target and when it is due",
+  "purposes": [
+    "goals of care",
+    "target blood pressure",
+    "goals achieved"
+  ],
+  "fields": {
+    "carePlan": {
+      "type": "reference",
+      "required": true,
+      "label": "Care plan",
+      "model": "industry.healthcare.carePlan.carePlan"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Goal"
+    },
+    "detail": {
+      "type": "string",
+      "label": "Detail",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "target": {
+      "type": "string",
+      "label": "Target"
+    },
+    "status": {
+      "type": "code",
+      "default": "proposed",
+      "label": "Status",
+      "reference": "industry.healthcare.carePlan.goalStatus"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due"
+    },
+    "achievedOn": {
+      "type": "date",
+      "label": "Achieved on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a4f9df917d6ba2b378bf2819c97a3fe5ad4e3ce5366cd663bbb0fa556202619a"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "@part": {
+    "id": "5aa496a8-099c-50f6-b20a-11fc9e53d145",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One student: their record beside their guardians and needs",
+  "purposes": [
+    "student profile",
+    "parents of a student",
+    "student record page"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.students.noahKim.givenName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Record",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.students.noahKim",
+            "items": {
+              "familyName": {
+                "_term": "Family name",
+                "field": "familyName"
+              },
+              "gradeLevel": {
+                "_term": "Grade level",
+                "field": "gradeLevel",
+                "options": {
+                  "kindergarten": {
+                    "_label": "Kindergarten"
+                  },
+                  "grade6": {
+                    "_label": "Grade 6"
+                  },
+                  "grade7": {
+                    "_label": "Grade 7"
+                  },
+                  "grade8": {
+                    "_label": "Grade 8"
+                  },
+                  "grade9": {
+                    "_label": "Grade 9"
+                  },
+                  "grade10": {
+                    "_label": "Grade 10"
+                  },
+                  "grade11": {
+                    "_label": "Grade 11"
+                  },
+                  "grade12": {
+                    "_label": "Grade 12"
+                  }
+                }
+              },
+              "homeroom": {
+                "_term": "Homeroom",
+                "field": "homeroom"
+              },
+              "schoolName": {
+                "_term": "School",
+                "field": "schoolName"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "applicant": {
+                    "_label": "Applicant"
+                  },
+                  "enrolled": {
+                    "_label": "Enrolled"
+                  },
+                  "withdrawn": {
+                    "_label": "Withdrawn"
+                  },
+                  "graduated": {
+                    "_label": "Graduated"
+                  },
+                  "transferred": {
+                    "_label": "Transferred"
+                  }
+                }
+              },
+              "enrolledOn": {
+                "_term": "Enrolled on",
+                "field": "enrolledOn"
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "guardians",
+        "children": {
+          "guardians": {
+            "component": "table",
+            "<-items": "$.data.guardians",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "minWidth": 120
+              },
+              "relation": {
+                "_title": "Relation",
+                "field": "relation",
+                "options": {
+                  "mother": {
+                    "_label": "Mother"
+                  },
+                  "father": {
+                    "_label": "Father"
+                  },
+                  "guardian": {
+                    "_label": "Legal guardian"
+                  },
+                  "grandparent": {
+                    "_label": "Grandparent"
+                  },
+                  "other": {
+                    "_label": "Other"
+                  }
+                }
+              },
+              "primaryContact": {
+                "_title": "Primary",
+                "field": "primaryContact",
+                "align": "center"
+              },
+              "pickUp": {
+                "_title": "May pick up",
+                "field": "pickUp",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Guardians"
+            }
+          },
+          "needs": {
+            "component": "form",
+            "placement": {
+              "_tab": "Support"
+            },
+            "children": {
+              "accommodations": {
+                "component": "textareaField",
+                "_label": "Accommodations",
+                "rows": 4,
+                "<-value": "$.data.students.noahKim.accommodations"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: schedule, grades, attendance"
+    }
+  },
+  "params": {
+    "student": {
+      "type": "path",
+      "default": "$.data.students.noahKim",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The student shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a999bfb42fa9b31092fb87efc9c573d18fc3d7b91663a3e8d0d2d39a9093b0ce"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "525dc150-09fb-5b74-80b7-c62cead778d0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One routing: its revision beside its steps in order",
+  "purposes": [
+    "routing detail",
+    "steps of a routing",
+    "edit operation times"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.routings.oakChairR.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Routing",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.routings.oakChairR",
+            "items": {
+              "code": {
+                "_term": "Code",
+                "field": "code"
+              },
+              "productName": {
+                "_term": "Product",
+                "field": "productName"
+              },
+              "revision": {
+                "_term": "Revision",
+                "field": "revision"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "released": {
+                    "_label": "Released"
+                  },
+                  "obsolete": {
+                    "_label": "Obsolete"
+                  }
+                }
+              },
+              "effectiveFrom": {
+                "_term": "Effective from",
+                "field": "effectiveFrom"
+              },
+              "totalMinutes": {
+                "_term": "Minutes per unit",
+                "field": "totalMinutes"
+              }
+            }
+          }
+        }
+      },
+      "steps": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Steps",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.operationSteps",
+            "columns": {
+              "name": {
+                "_title": "Operation",
+                "field": "name",
+                "minWidth": 120
+              },
+              "sequence": {
+                "_title": "Seq",
+                "field": "sequence",
+                "align": "end",
+                "width": "70px"
+              },
+              "workCenterName": {
+                "_title": "Work center",
+                "field": "workCenterName",
+                "hideBelow": "sm"
+              },
+              "setupMinutes": {
+                "_title": "Setup",
+                "field": "setupMinutes",
+                "align": "end",
+                "edit": "number"
+              },
+              "runMinutes": {
+                "_title": "Run",
+                "field": "runMinutes",
+                "align": "end",
+                "edit": "number"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "routing": {
+      "type": "path",
+      "default": "$.data.routings.oakChairR",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The routing shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:16a05c9433f6d8cd05e35fdfafa35d4ca87e5a39b8457ecf14beaa76f10b0c43"
+  }
+}

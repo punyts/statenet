@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "930f8b0d-8f24-534f-bd9e-71b8e6984c1a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "leases": {
+      "model": "industry.realEstate.lease.lease"
+    },
+    "rentCharges": {
+      "model": "industry.realEstate.lease.rentCharge"
+    }
+  },
+  "params": {},
+  "rules": {
+    "leaseFlow": {
+      "when": {
+        "path": "$.data.leases.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>active', 'active>expiring', 'expiring>ended', 'active>terminated', 'active>ended', 'expiring>active', 'expiring>terminated']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leases.status: not a transition of its machine"
+        }
+      ]
+    },
+    "chargeFlow": {
+      "when": {
+        "path": "$.data.rentCharges.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>due', 'due>paid', 'due>late', 'due>waived', 'late>paid', 'late>waived', 'scheduled>waived']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rentCharges.status: not a transition of its machine"
+        }
+      ]
+    },
+    "leasesThruAfterFrom": {
+      "when": {
+        "path": "$.data.leases.{id}.thruDate",
+        "if": "$trigger && $.data.leases.{id}.fromDate && $trigger < $.data.leases.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leases: thruDate before fromDate"
+        }
+      ]
+    },
+    "leasesFromBeforeThru": {
+      "when": {
+        "path": "$.data.leases.{id}.fromDate",
+        "if": "$trigger && $.data.leases.{id}.thruDate && $trigger > $.data.leases.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "leases: fromDate after thruDate"
+        }
+      ]
+    },
+    "paidOn": {
+      "when": {
+        "path": "$.data.rentCharges.{id}.status",
+        "is": "paid",
+        "if": "!$.data.rentCharges.{id}.paidOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.rentCharges.{id}.paidOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e0f82c0b135b6676c811f5da849e03f7771478db91db38f10a2d6ae06a3ec06"
+  }
+}

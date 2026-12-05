@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "f6e96771-4665-5d3b-b3a3-792237f96d49",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A bid’s lines as bars by amount, with the package totals",
+  "purposes": [
+    "bid cost breakdown",
+    "biggest lines of a bid",
+    "cost by division chart"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Bid breakdown",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Bid total",
+                "value": 612000,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "lines": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Lines",
+                "value": 4
+              }
+            }
+          },
+          "packages": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Packages out",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.bidLines",
+        "x": "description",
+        "series": {
+          "lineTotal": {
+            "field": "lineTotal",
+            "_label": "Total"
+          }
+        },
+        "_title": "Amount by line",
+        "legend": "none",
+        "format": "currency",
+        "currency": "USD"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Bid breakdown",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "lines": {
+      "type": "path",
+      "default": "$.data.bidLines",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The bid lines"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1266a787ad0516a75a23b09e0d6444d2e8c8bc1a9f76d4c74d6ebf99ec6e8dd9"
+  }
+}

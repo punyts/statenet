@@ -1,0 +1,113 @@
+{
+  "@part": {
+    "id": "6e377d8c-1651-5eaa-a8bb-6863dd4c3e1c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "engagements": {
+      "model": "industry.professionalServices.engagement.engagement"
+    },
+    "statementsOfWork": {
+      "model": "industry.professionalServices.engagement.statementOfWork"
+    },
+    "deliverables": {
+      "model": "industry.professionalServices.engagement.deliverable"
+    }
+  },
+  "params": {},
+  "rules": {
+    "engagementFlow": {
+      "when": {
+        "path": "$.data.engagements.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>negotiation', 'negotiation>signed', 'signed>active', 'active>expired', 'negotiation>draft', 'active>terminated', 'signed>terminated']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "engagements.status: not a transition of its machine"
+        }
+      ]
+    },
+    "sowFlow": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>inReview', 'inReview>signed', 'signed>closed', 'inReview>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "statementsOfWork.status: not a transition of its machine"
+        }
+      ]
+    },
+    "deliverableFlow": {
+      "when": {
+        "path": "$.data.deliverables.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>inProgress', 'inProgress>inReview', 'inReview>accepted', 'inReview>rejected', 'rejected>inProgress']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "deliverables.status: not a transition of its machine"
+        }
+      ]
+    },
+    "signedOn": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}.status",
+        "is": "signed",
+        "if": "!$.data.statementsOfWork.{id}.signedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statementsOfWork.{id}.signedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "acceptedOn": {
+      "when": {
+        "path": "$.data.deliverables.{id}.status",
+        "is": "accepted",
+        "if": "!$.data.deliverables.{id}.acceptedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.deliverables.{id}.acceptedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "statementsOfWorkThruAfterFrom": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}.thruDate",
+        "if": "$trigger && $.data.statementsOfWork.{id}.fromDate && $trigger < $.data.statementsOfWork.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "statementsOfWork: thruDate before fromDate"
+        }
+      ]
+    },
+    "statementsOfWorkFromBeforeThru": {
+      "when": {
+        "path": "$.data.statementsOfWork.{id}.fromDate",
+        "if": "$trigger && $.data.statementsOfWork.{id}.thruDate && $trigger > $.data.statementsOfWork.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "statementsOfWork: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bbc1db005b46747d06d63a492c3532051722f4fd0f8bf2987361a0a705f3c928"
+  }
+}

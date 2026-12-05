@@ -1,0 +1,52 @@
+{
+  "@part": {
+    "id": "93a8c9e9-9141-5768-aa8b-34126dc82482",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Reservations on a month calendar by their date",
+  "purposes": [
+    "reservation calendar",
+    "bookings this month",
+    "busy nights"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Bookings",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "fromDate",
+        "titleField": "guestName",
+        "<-records": "$.data.reservations",
+        "endField": "thruDate"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Bookings",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "reservations": {
+      "type": "path",
+      "default": "$.data.reservations",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The reservations"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aec0a32bcfd5e580f7e451262b841ba2d1eef0af14e0a41827f86e8841ae6165"
+  }
+}

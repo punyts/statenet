@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "76a13cd8-6371-55fd-be9a-9f668e08f245",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A booking class of a cabin: its letter, what it allows and whether it refunds",
+  "purposes": [
+    "fare classes",
+    "booking class letters",
+    "refundable fares",
+    "baggage allowance"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[A-Z]$"
+      },
+      "label": "Class"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "cabin": {
+      "type": "code",
+      "required": true,
+      "label": "Cabin",
+      "reference": "industry.travel.fare.cabin"
+    },
+    "refundable": {
+      "type": "boolean",
+      "default": false,
+      "label": "Refundable"
+    },
+    "changeFee": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Change fee"
+    },
+    "bags": {
+      "type": "integer",
+      "default": 0,
+      "label": "Checked bags"
+    },
+    "earnsPercent": {
+      "type": "integer",
+      "label": "Miles earned (%)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9beb833129c463bd192d4b0ce87e2c77d3714e3cb803d3a7d6db39160803d0d2"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "@part": {
+    "id": "68d7e419-6f7b-5a47-9efc-54062a11050e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every receipt with its time, items, tender and total",
+  "purposes": [
+    "list of sales",
+    "receipts of the day",
+    "voided sales"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sales",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "saleReceiptsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.saleReceipts",
+        "columns": {
+          "number": {
+            "_title": "Receipt",
+            "field": "number",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "sortable": true,
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "at": {
+            "_title": "At",
+            "field": "at",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "items": {
+            "_title": "Items",
+            "field": "items",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "tender": {
+            "_title": "Tender",
+            "field": "tender",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "cash": {
+                "_label": "Cash"
+              },
+              "card": {
+                "_label": "Card"
+              },
+              "giftCard": {
+                "_label": "Gift card"
+              },
+              "mobile": {
+                "_label": "Mobile wallet"
+              },
+              "mixed": {
+                "_label": "Mixed"
+              }
+            }
+          }
+        },
+        "<-filter": "#saleReceiptsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sales",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.saleReceipts",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74d114da62d0eb70ff216dcb33901ae31944b3337ea66be85dfc28bf63e4d549"
+  }
+}

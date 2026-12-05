@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "a12b790a-3ff4-5597-a225-a3429c77ed9d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One inspection: its outcome beside the punch items it raised",
+  "purposes": [
+    "inspection report",
+    "items from an inspection",
+    "reinspection date"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.siteInspections.si1.siteName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Inspection",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.siteInspections.si1",
+            "items": {
+              "kind": {
+                "_term": "Kind",
+                "field": "kind",
+                "options": {
+                  "footing": {
+                    "_label": "Footing"
+                  },
+                  "framing": {
+                    "_label": "Framing"
+                  },
+                  "electrical": {
+                    "_label": "Electrical rough-in"
+                  },
+                  "plumbing": {
+                    "_label": "Plumbing rough-in"
+                  },
+                  "insulation": {
+                    "_label": "Insulation"
+                  },
+                  "fireStopping": {
+                    "_label": "Fire stopping"
+                  },
+                  "final": {
+                    "_label": "Final"
+                  },
+                  "safety": {
+                    "_label": "Safety"
+                  }
+                }
+              },
+              "area": {
+                "_term": "Area",
+                "field": "area"
+              },
+              "scheduledOn": {
+                "_term": "Date",
+                "field": "scheduledOn"
+              },
+              "inspector": {
+                "_term": "Inspector",
+                "field": "inspector"
+              },
+              "authority": {
+                "_term": "Authority",
+                "field": "authority"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "scheduled": {
+                    "_label": "Scheduled"
+                  },
+                  "passed": {
+                    "_label": "Passed"
+                  },
+                  "partial": {
+                    "_label": "Passed with items"
+                  },
+                  "failed": {
+                    "_label": "Failed"
+                  }
+                }
+              },
+              "notes": {
+                "_term": "Notes",
+                "field": "notes"
+              }
+            }
+          }
+        }
+      },
+      "items": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Punch items",
+        "children": {
+          "cards": {
+            "component": "recordGrid",
+            "<-records": "$.data.punchItems",
+            "theme": {
+              "recordgrid": {
+                "itemmin": "calc({size.control.md} * 9)"
+              }
+            },
+            "row": {
+              "component": "card",
+              "<-_title": "$row.number",
+              "<-_subtitle": "$row.location",
+              "children": {
+                "text": {
+                  "component": "text",
+                  "<-_text": "$row.description",
+                  "truncate": 2
+                },
+                "terms": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "status": {
+                      "_term": "Status",
+                      "field": "status",
+                      "options": {
+                        "open": {
+                          "_label": "Open"
+                        },
+                        "ready": {
+                          "_label": "Ready for review"
+                        },
+                        "verified": {
+                          "_label": "Verified"
+                        }
+                      }
+                    },
+                    "dueOn": {
+                      "_term": "Due",
+                      "field": "dueOn"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "inspection": {
+      "type": "path",
+      "default": "$.data.siteInspections.si1",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The inspection shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:80caa2ce00c3c3d8ea733a42f73a8dc5eba4d7e1172af00af3d866c54c2be318"
+  }
+}

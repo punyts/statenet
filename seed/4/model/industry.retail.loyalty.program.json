@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "d3eb427a-e0d8-5799-b4d1-814da206b2be",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A loyalty program: its name, points per currency unit and when points expire",
+  "purposes": [
+    "loyalty program",
+    "points per dollar",
+    "rewards scheme"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "pointsPerUnit": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Points per dollar"
+    },
+    "expiryMonths": {
+      "type": "integer",
+      "label": "Points expire after (months)"
+    },
+    "startsOn": {
+      "type": "date",
+      "label": "Starts"
+    },
+    "endsOn": {
+      "type": "date",
+      "label": "Ends"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:53408be34459dd72aec9a9a2876baaa443e069a70cb05cda22f01ff5e3bed8ae"
+  }
+}

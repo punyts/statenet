@@ -1,0 +1,117 @@
+{
+  "@part": {
+    "id": "85b574b4-29af-55a8-b25f-2b4769a561cd",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every patient with their record number, birth date and status",
+  "purposes": [
+    "list of patients",
+    "search patients",
+    "patient register table"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Patients",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "patientsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New patient"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.patients",
+        "columns": {
+          "familyName": {
+            "_title": "Family name",
+            "field": "familyName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "givenName": {
+            "_title": "Given name",
+            "field": "givenName",
+            "sortable": true
+          },
+          "gender": {
+            "_title": "Gender",
+            "field": "gender",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "female": {
+                "_label": "Female"
+              },
+              "male": {
+                "_label": "Male"
+              },
+              "other": {
+                "_label": "Other"
+              },
+              "unknown": {
+                "_label": "Unknown"
+              }
+            }
+          },
+          "registeredOn": {
+            "_title": "Registered",
+            "field": "registeredOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "active": {
+            "_title": "Active",
+            "field": "active",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#patientsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Patients",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.patients",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2a974a162b5bd01ac08f9c4e61209365f353a123d7a4135d6ead11edcd44f7d1"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "e84469de-b83f-5c6b-9d8c-6a31fa032db9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Inspection plans as cards with their limits and method",
+  "purposes": [
+    "inspection plans",
+    "tolerances to check",
+    "sampling per characteristic"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Inspection plans",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.inspectionPlans",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.method",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "nominal": {
+                  "_term": "Nominal",
+                  "field": "nominal"
+                },
+                "lowerLimit": {
+                  "_term": "Lower",
+                  "field": "lowerLimit"
+                },
+                "upperLimit": {
+                  "_term": "Upper",
+                  "field": "upperLimit"
+                },
+                "unit": {
+                  "_term": "Unit",
+                  "field": "unit"
+                },
+                "sampleSize": {
+                  "_term": "Sample size",
+                  "field": "sampleSize"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Inspection plans",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "plans": {
+      "type": "path",
+      "default": "$.data.inspectionPlans",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The plans"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:81bec87e7b08e1ce1044cf2662fba2b3cc0655363048ff23f2ece827389327ee"
+  }
+}

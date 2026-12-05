@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "6bbccdf5-8f8b-5e48-ad8b-6c1c883d594e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Graded work of a class section: its kind, due date, points and weight",
+  "purposes": [
+    "assignments of a class",
+    "homework due this week",
+    "tests and quizzes"
+  ],
+  "fields": {
+    "section": {
+      "type": "reference",
+      "required": true,
+      "label": "Section",
+      "model": "industry.education.course.classSection"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "kind": {
+      "type": "code",
+      "default": "homework",
+      "label": "Kind",
+      "reference": "industry.education.grade.assignmentKind"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due"
+    },
+    "maxPoints": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Points"
+    },
+    "weight": {
+      "type": "number",
+      "default": 10,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Weight (%)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:22f028e63eddf285ea859f5a0256217890b01aa2f1b314898478b175934d4d46"
+  }
+}

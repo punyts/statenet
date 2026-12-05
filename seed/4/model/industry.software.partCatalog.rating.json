@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "410be7db-8dc2-5139-8501-baa48df9f782",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Stars and a comment a party gave a listing",
+  "purposes": [
+    "rate an app",
+    "reviews of a part",
+    "stars a listing got"
+  ],
+  "fields": {
+    "listing": {
+      "type": "reference",
+      "required": true,
+      "label": "Listing",
+      "model": "industry.software.partCatalog.listing"
+    },
+    "by": {
+      "type": "string",
+      "label": "By"
+    },
+    "stars": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1,
+          "max": 5
+        }
+      },
+      "label": "Stars"
+    },
+    "comment": {
+      "type": "string",
+      "label": "Comment"
+    },
+    "on": {
+      "type": "date",
+      "label": "On"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e83e2005048956d07a233c45d301cfdb35597f7397586dfdf47df0ede273e481"
+  }
+}

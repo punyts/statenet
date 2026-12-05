@@ -1,0 +1,115 @@
+{
+  "@part": {
+    "id": "af8b1052-9783-52d7-8a2a-606a34ffc638",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A routing’s operations as a vertical stepper, with the current one",
+  "purposes": [
+    "operation sequence",
+    "where a part is in its routing",
+    "traveler of a part"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Oak chair routing",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Operations",
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "op30",
+            "completed": [
+              "op10",
+              "op20"
+            ],
+            "steps": {
+              "op10": {
+                "_label": "10 Cut legs and rails"
+              },
+              "op20": {
+                "_label": "20 Assemble frame"
+              },
+              "op30": {
+                "_label": "30 Oil finish"
+              },
+              "op40": {
+                "_label": "40 Check and pack"
+              }
+            }
+          }
+        }
+      },
+      "current": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Current step",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.operationSteps.op30",
+            "items": {
+              "name": {
+                "_term": "Operation",
+                "field": "name"
+              },
+              "workCenterName": {
+                "_term": "Work center",
+                "field": "workCenterName"
+              },
+              "setupMinutes": {
+                "_term": "Setup minutes",
+                "field": "setupMinutes"
+              },
+              "runMinutes": {
+                "_term": "Run minutes",
+                "field": "runMinutes"
+              },
+              "instructions": {
+                "_term": "Instructions",
+                "field": "instructions"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Oak chair routing",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "step": {
+      "type": "path",
+      "default": "$.data.operationSteps.op30",
+      "paths": [
+        "children.current.children.terms.<-record"
+      ],
+      "description": "The current step"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5b2ddbb79a2dba36811c8de6d06ab99261d2cfb93986f9b535dea8aae773d78"
+  }
+}

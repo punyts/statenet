@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "e2dab07e-4f21-5f3e-9cde-7799d8b068ca",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A defect found: how bad, what was done and when it closed",
+  "purposes": [
+    "nonconformance reports",
+    "defects and corrective actions",
+    "open quality issues",
+    "NCR"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "result": {
+      "type": "reference",
+      "label": "Result",
+      "model": "industry.manufacturing.qualityInspection.inspectionResult"
+    },
+    "run": {
+      "type": "reference",
+      "label": "Run",
+      "model": "industry.manufacturing.productionRun.productionRun"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "severity": {
+      "type": "code",
+      "default": "minor",
+      "label": "Severity",
+      "reference": "industry.manufacturing.qualityInspection.nonconformanceSeverity"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "industry.manufacturing.qualityInspection.nonconformanceStatus"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 0,
+      "label": "Units affected"
+    },
+    "disposition": {
+      "type": "string",
+      "label": "Disposition"
+    },
+    "raisedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Raised"
+    },
+    "closedOn": {
+      "type": "date",
+      "label": "Closed"
+    },
+    "owner": {
+      "type": "string",
+      "label": "Owner"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74bf7031fca68ee0776892081fac9b1969a4d9039e689342a02cb1b55bd0a02e"
+  }
+}

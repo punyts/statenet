@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "a092bc59-d5fa-588a-914e-bd3f1c563496",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every work center with its area, status and efficiency",
+  "purposes": [
+    "list of machines",
+    "work centers by area",
+    "which lines are running"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Work centers",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "workCentersSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New work center"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.workCenters",
+        "columns": {
+          "name": {
+            "_title": "Work center",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "idle": {
+                "_label": "Idle"
+              },
+              "running": {
+                "_label": "Running"
+              },
+              "down": {
+                "_label": "Down"
+              }
+            }
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "machine": {
+                "_label": "Machine"
+              },
+              "line": {
+                "_label": "Line"
+              },
+              "cell": {
+                "_label": "Cell"
+              },
+              "manual": {
+                "_label": "Manual station"
+              }
+            }
+          },
+          "area": {
+            "_title": "Area",
+            "field": "area",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "efficiency": {
+            "_title": "Efficiency %",
+            "field": "efficiency",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#workCentersSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Work centers",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.workCenters",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7a2f28a9a47ad4afbac1c40f2f4128b8f44af39a4c3b66654056db7d45eb979f"
+  }
+}

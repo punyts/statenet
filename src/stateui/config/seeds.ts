@@ -1,7 +1,7 @@
 import { report } from '@punyts/core';
 import { installSeedStreams, readSeed, readSeedStreams, SEED_OWNERS, seedDirOf } from '../../index.js';
 import type { Seed, SeedInstall, SeedStream, StreamStore } from '../../index.js';
-import { LIBRARY_OWNER_ID } from './workspaceServices.js';
+import { LIBRARY_OWNER_ID, THEMES_OWNER_ID } from './workspaceServices.js';
 import { SeedPartError } from '../domain/starterId.js';
 import type { SeedInstallOptions } from '../domain/starterId.js';
 import type { UiPartRepository } from '../application/ports/UiPartRepository.js';
@@ -16,8 +16,8 @@ export const SHOWCASE_APP = 'component-showcase';
  */
 export const STARTER_SEEDS: readonly string[] = Object.freeze([SEED_OWNERS.showcase, SEED_OWNERS.demo]);
 
-/** The seed owners a stateui-mcp server installs beside its own owner: the owner's id and the seed it holds */
-export const SEED_OWNER_IDS: ReadonlyArray<readonly [string, string]> = Object.freeze([[LIBRARY_OWNER_ID, SEED_OWNERS.library] as const]);
+/** The seed owners a stateui-mcp server installs beside its own owner (the library, the theme org): the owner's id and the seed it holds */
+export const SEED_OWNER_IDS: ReadonlyArray<readonly [string, string]> = Object.freeze([[LIBRARY_OWNER_ID, SEED_OWNERS.library] as const, [THEMES_OWNER_ID, SEED_OWNERS.themes] as const]);
 
 /**
  * A part storage that installs seeds through the owner's node, reading the seed only for an owner with no part, or on
@@ -101,7 +101,7 @@ export interface SeedOwnerServices {
 }
 
 /**
- * Installs the seed owners of `SEED_OWNER_IDS` (the library) into a server's storage, as Magnetic installs its seed
+ * Installs the seed owners of `SEED_OWNER_IDS` (the library, the theme org) into a server's storage, as Magnetic installs its seed
  * owners: the seed's namespaces at the seed owner's own addresses, not copies in the server's owner; an owner installed
  * before gets what changed in its seed replaced. A seed owner's seed carries no streams: one that does is reported and
  * left out, as the server keeps no stream store for that owner, and the server starts without it. Services without `installSeedOwner` (a server on a statenet) install none. `owners` pairs each owner's

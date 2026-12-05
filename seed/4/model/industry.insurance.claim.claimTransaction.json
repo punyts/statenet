@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "aa055102-3029-5dc4-90f1-5314dc5c4d05",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Money set aside for a claim or paid on it",
+  "purposes": [
+    "claim reserves",
+    "claim payments",
+    "reserve changes",
+    "pay a claimant"
+  ],
+  "fields": {
+    "claim": {
+      "type": "reference",
+      "required": true,
+      "label": "Claim",
+      "model": "industry.insurance.claim.claim"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "category": {
+      "type": "code",
+      "default": "indemnity",
+      "label": "Category",
+      "reference": "industry.insurance.claim.costCategory"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "subtypes": {
+    "reserve": {
+      "summary": "A change to what is set aside for the claim",
+      "fields": {}
+    },
+    "payment": {
+      "summary": "Money paid out on the claim",
+      "fields": {
+        "payee": {
+          "type": "string",
+          "label": "Payee"
+        },
+        "payment": {
+          "type": "reference",
+          "label": "Payment",
+          "model": "business.payment.payment"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b8d5821237499acb34c3f1e77500bcbdfb1882907fe57263ae4a5aec703fa1f3"
+  }
+}

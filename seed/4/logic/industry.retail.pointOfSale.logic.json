@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "0b848993-0c65-5a73-8cc9-d95f771c6d3b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "registers": {
+      "model": "industry.retail.pointOfSale.register"
+    },
+    "tillSessions": {
+      "model": "industry.retail.pointOfSale.tillSession"
+    },
+    "saleReceipts": {
+      "model": "industry.retail.pointOfSale.saleReceipt"
+    }
+  },
+  "params": {},
+  "rules": {
+    "registerFlow": {
+      "when": {
+        "path": "$.data.registers.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['active>offline', 'offline>active', 'offline>retired', 'active>retired']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "registers.status: not a transition of its machine"
+        }
+      ]
+    },
+    "sessionFlow": {
+      "when": {
+        "path": "$.data.tillSessions.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['open>closed', 'closed>reconciled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "tillSessions.status: not a transition of its machine"
+        }
+      ]
+    },
+    "receiptUnique": {
+      "when": {
+        "path": "$.data.saleReceipts.{id}.number",
+        "if": "$trigger && count($.data.saleReceipts, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "saleReceipts: the receipt number is taken"
+        }
+      ]
+    },
+    "differenceOnCountedCash": {
+      "when": {
+        "path": "$.data.tillSessions.{id}.countedCash",
+        "if": "$.data.tillSessions.{id}.countedCash !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.tillSessions.{id}.difference",
+          "value": "{{ round(coalesce($.data.tillSessions.{id}.countedCash, 0) - coalesce($.data.tillSessions.{id}.openingFloat, 0) - coalesce($.data.tillSessions.{id}.cashTaken, 0), 2) }}"
+        }
+      ]
+    },
+    "differenceOnOpeningFloat": {
+      "when": {
+        "path": "$.data.tillSessions.{id}.openingFloat",
+        "if": "$.data.tillSessions.{id}.countedCash !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.tillSessions.{id}.difference",
+          "value": "{{ round(coalesce($.data.tillSessions.{id}.countedCash, 0) - coalesce($.data.tillSessions.{id}.openingFloat, 0) - coalesce($.data.tillSessions.{id}.cashTaken, 0), 2) }}"
+        }
+      ]
+    },
+    "differenceOnCashTaken": {
+      "when": {
+        "path": "$.data.tillSessions.{id}.cashTaken",
+        "if": "$.data.tillSessions.{id}.countedCash !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.tillSessions.{id}.difference",
+          "value": "{{ round(coalesce($.data.tillSessions.{id}.countedCash, 0) - coalesce($.data.tillSessions.{id}.openingFloat, 0) - coalesce($.data.tillSessions.{id}.cashTaken, 0), 2) }}"
+        }
+      ]
+    },
+    "taxWithinTotal": {
+      "when": {
+        "path": "$.data.saleReceipts.{id}.tax",
+        "if": "$trigger !== undefined && $.data.saleReceipts.{id}.total !== undefined && $trigger > $.data.saleReceipts.{id}.total"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "saleReceipts: the tax is more than the total"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af84e8d70f463e7f402a093c53c3533ad51a390877e21a1bdb413d6abc037e05"
+  }
+}

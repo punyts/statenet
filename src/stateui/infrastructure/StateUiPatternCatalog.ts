@@ -9,8 +9,7 @@ import type {
     PatternParamView,
     PatternSearchHit,
     PatternSearchQuery,
-    PatternSearchResult,
-    ThemePresetEntry
+    PatternSearchResult
 } from '../application/ports/PatternCatalog.js';
 import { fuseRanks } from './fuseRanks.js';
 import { DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from './StateUiComponentCatalog.js';
@@ -55,21 +54,20 @@ function toHit(pattern: PatternEntry, matched: readonly string[]): PatternSearch
 }
 
 /**
- * `PatternCatalog` over the `patterns` and optional `themePresets` sections of `catalog.json`. Search uses the
+ * `PatternCatalog` over the `patterns` section of `catalog.json`. Search uses the
  * engine of the component search. A pattern catalog is small, so the component catalog's score floor does not carry
  * over: a result is weak when nothing matched or when the best match holds none of its purpose phrases. `withOwner`
  * adds the owner's patterns, their components listed through the library (an owner component counts as its own name)
  */
 export class StateUiPatternCatalog implements PatternCatalog {
-    private readonly catalog: Pick<CatalogFile, 'patterns'> & Partial<Pick<CatalogFile, 'themePresets'>>;
+    private readonly catalog: Pick<CatalogFile, 'patterns'>;
     private readonly library: ComponentLibrary;
     private readonly patterns: ReadonlyMap<string, PatternEntry>;
-    private readonly presetsByName: ReadonlyMap<string, ThemePresetEntry>;
     /** One search index per kind (`''` for both), built on first use */
     private readonly indexes = new Map<string, SearchIndex>();
 
     constructor(
-        catalog: Pick<CatalogFile, 'patterns'> & Partial<Pick<CatalogFile, 'themePresets'>>,
+        catalog: Pick<CatalogFile, 'patterns'>,
         library: ComponentLibrary = {},
         owner: readonly OwnerPattern[] = []
     ) {
@@ -82,7 +80,6 @@ export class StateUiPatternCatalog implements PatternCatalog {
             entries.push([name, { ...body, name, source: 'owner', components: patternComponents(body, library) }]);
         }
         this.patterns = new Map(entries);
-        this.presetsByName = new Map((catalog.themePresets ?? []).map((preset) => [preset.name, preset]));
     }
 
     get(name: string): PatternEntry | undefined {
@@ -130,13 +127,6 @@ export class StateUiPatternCatalog implements PatternCatalog {
         return { results, weak: !best.matched.some((phrase) => purposes.includes(phrase)) };
     }
 
-    preset(name: string): ThemePresetEntry | undefined {
-        return this.presetsByName.get(name);
-    }
-
-    presets(): readonly string[] {
-        return [...this.presetsByName.keys()];
-    }
 
     withOwner(owner: readonly OwnerPattern[]): PatternCatalog {
         return owner.length === 0 ? this : new StateUiPatternCatalog(this.catalog, this.library, owner);

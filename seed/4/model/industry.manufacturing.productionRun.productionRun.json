@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "10c5159c-76b6-51d8-ae1d-6e1b22db930c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A production order: what to make, how many, where and when, and how many came out",
+  "purposes": [
+    "production orders",
+    "what the plant makes this week",
+    "work orders on the floor",
+    "planned and produced quantities"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business.product.product"
+    },
+    "productName": {
+      "type": "string",
+      "required": true,
+      "label": "Product"
+    },
+    "routing": {
+      "type": "reference",
+      "label": "Routing",
+      "model": "industry.manufacturing.routing.routing"
+    },
+    "workCenter": {
+      "type": "reference",
+      "label": "Work center",
+      "model": "industry.manufacturing.workCenter.workCenter"
+    },
+    "workCenterName": {
+      "type": "string",
+      "label": "Work center"
+    },
+    "plannedQuantity": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Planned"
+    },
+    "producedQuantity": {
+      "type": "integer",
+      "default": 0,
+      "label": "Produced"
+    },
+    "scrapQuantity": {
+      "type": "integer",
+      "default": 0,
+      "label": "Scrap"
+    },
+    "plannedStart": {
+      "type": "date",
+      "label": "Starts"
+    },
+    "plannedEnd": {
+      "type": "date",
+      "label": "Ends"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "industry.manufacturing.productionRun.runStatus"
+    },
+    "completedOn": {
+      "type": "date",
+      "label": "Completed"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b1bef52776815204404a6d6b1150ddbfdd3e4131e33ff5ad3d81a373122e9d88"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "8d225b3e-f1df-5b30-ba6e-558a9abfbfab",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "What a planting yielded: how much, how wet and per hectare",
+  "purposes": [
+    "harvest records",
+    "yield per field",
+    "bushels per hectare",
+    "grain into the bin"
+  ],
+  "fields": {
+    "planting": {
+      "type": "reference",
+      "required": true,
+      "label": "Planting",
+      "model": "industry.agriculture.crop.planting"
+    },
+    "field": {
+      "type": "reference",
+      "label": "Field",
+      "model": "industry.agriculture.field.field"
+    },
+    "item": {
+      "type": "reference",
+      "required": true,
+      "label": "Into stock",
+      "model": "business.inventory.inventoryItem"
+    },
+    "itemName": {
+      "type": "string",
+      "label": "Stock item"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Harvested"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "label": "Quantity"
+    },
+    "unit": {
+      "type": "code",
+      "default": "bushel",
+      "label": "Unit",
+      "reference": "industry.agriculture.crop.yieldUnit"
+    },
+    "area": {
+      "type": "number",
+      "label": "Area (ha)"
+    },
+    "yieldPerArea": {
+      "type": "number",
+      "label": "Yield per ha"
+    },
+    "moisture": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Moisture %"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:df831f151e6460c740e68b2052fc68d3ce92767566f44293e0484b1ced115c7d"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "@part": {
+    "id": "e6157223-d529-5d7f-9fb3-d24e316e73e0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An entry on an account: booked and value dates, amount, credit or debit, counterparty",
+  "purposes": [
+    "account transactions",
+    "money in and out of an account",
+    "bank entries",
+    "fees charged"
+  ],
+  "fields": {
+    "account": {
+      "type": "reference",
+      "required": true,
+      "label": "Account",
+      "model": "industry.finance.account.account"
+    },
+    "accountName": {
+      "type": "string",
+      "label": "Account name"
+    },
+    "reference": {
+      "type": "string",
+      "required": true,
+      "label": "Reference"
+    },
+    "bookedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Booked on"
+    },
+    "valueDate": {
+      "type": "date",
+      "label": "Value date"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "creditDebit": {
+      "type": "code",
+      "required": true,
+      "label": "Credit or debit",
+      "reference": "industry.finance.transaction.creditDebit"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.finance.transaction.transactionKind"
+    },
+    "counterpartyName": {
+      "type": "string",
+      "label": "Counterparty"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "status": {
+      "type": "code",
+      "default": "pending",
+      "label": "Status",
+      "reference": "industry.finance.transaction.entryStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9be07bff727b42da838a54828d87e703bee459de436a498d78e6d75a298f5dee"
+  }
+}

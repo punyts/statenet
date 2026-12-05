@@ -11,7 +11,7 @@ import type { UiPartBodies } from '../../domain/UiPart.js';
 import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import { removePruning } from '../../domain/nodeOperations.js';
-import type { PatternCatalog } from '../ports/PatternCatalog.js';
+import type { ThemePresets } from '../ports/ThemePresets.js';
 import type { ContrastPair, UiAppValidator } from '../ports/UiAppValidator.js';
 import { tokenReach } from '../tokenReach.js';
 import type { TokenReach } from '../tokenReach.js';
@@ -61,13 +61,13 @@ function report(written: { revision: number; warnings: readonly AppWarning[]; mo
     return { revision: written.revision, warnings: written.warnings, moreApps: written.moreApps, contrast: validator.themeContrast(body), reaches };
 }
 
-/** Creates a theme as a copy of another theme of the owner (`from`) or of a library preset; the base tokens and overlays are copied whole */
+/** Creates a theme as a copy of another theme of the owner (`from`) or of a theme org preset; the base tokens and overlays are copied whole */
 export class CreateTheme {
     constructor(
         private readonly parts: UiPartRepository,
         private readonly writePart: WritePart,
         private readonly validator: UiAppValidator,
-        private readonly patterns: PatternCatalog,
+        private readonly presets: ThemePresets,
         private readonly log: UseCaseReport
     ) {}
 
@@ -86,9 +86,9 @@ export class CreateTheme {
             if (source === undefined) return { kind: 'not-found', nearest: nearestNames(input.from, (await this.parts.list('themes')).map((summary) => summary.name)) };
             body = structuredClone(source.body);
         } else {
-            const preset = this.patterns.preset(input.preset);
+            const preset = this.presets.preset(input.preset);
             if (preset === undefined) return { kind: 'unknown-preset', preset: input.preset };
-            const { name: _name, summary: _summary, ...part } = structuredClone(preset);
+            const { name: _name, summary: _summary, address: _address, ...part } = structuredClone(preset);
             body = part as ThemeBody;
         }
         const written = await this.writePart.execute({ kind: 'themes', name: input.name, body });

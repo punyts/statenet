@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "073b3e76-107b-5cd8-84e7-2c56f9f43375",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An owner’s parts as a tree diagram: the owner, its kinds, their parts",
+  "purposes": [
+    "owner tree diagram",
+    "statenet view of a workspace",
+    "what an owner holds"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Statenet",
+    "children": {
+      "chart": {
+        "component": "treeDiagram",
+        "_label": "Owner tree",
+        "<-nodes": "$.data.treeNodes",
+        "parentField": "parent",
+        "edgeStyle": "bus",
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.label",
+          "<-_subtitle": "$row.version"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Statenet",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "nodes": {
+      "type": "path",
+      "default": "$.data.treeNodes",
+      "paths": [
+        "children.chart.<-nodes"
+      ],
+      "description": "The nodes, each naming the one it is inside"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46eb59c4dcd7e376b8ad5815a95e8825c94d70bcb938f374efe9a135af1b8baf"
+  }
+}

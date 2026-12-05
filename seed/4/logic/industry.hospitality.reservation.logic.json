@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "d5cdd310-e97b-5770-9d12-4d55a8b4011a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "reservations": {
+      "model": "industry.hospitality.reservation.reservation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "reservationFlow": {
+      "when": {
+        "path": "$.data.reservations.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['requested>confirmed', 'confirmed>seated', 'seated>completed', 'requested>cancelled', 'confirmed>cancelled', 'confirmed>noShow']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reservations.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.reservations.{id}.number",
+        "if": "$trigger && count($.data.reservations, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reservations: the number is taken"
+        }
+      ]
+    },
+    "confirmedOn": {
+      "when": {
+        "path": "$.data.reservations.{id}.status",
+        "is": "confirmed",
+        "if": "!$.data.reservations.{id}.confirmedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.reservations.{id}.confirmedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "reservationsThruAfterFrom": {
+      "when": {
+        "path": "$.data.reservations.{id}.thruDate",
+        "if": "$trigger && $.data.reservations.{id}.fromDate && $trigger < $.data.reservations.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reservations: thruDate before fromDate"
+        }
+      ]
+    },
+    "reservationsFromBeforeThru": {
+      "when": {
+        "path": "$.data.reservations.{id}.fromDate",
+        "if": "$trigger && $.data.reservations.{id}.thruDate && $trigger > $.data.reservations.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "reservations: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3fca2256b20724d92a6f7e778f1d9b38c180c501c62b1e6390078b3065287278"
+  }
+}

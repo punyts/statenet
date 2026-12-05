@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "8e940530-4827-5f13-a2f8-33d944324653",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A scope of work put out to bid: its site, bidder, due date and total",
+  "purposes": [
+    "bid packages",
+    "subcontractor bids",
+    "bid due dates",
+    "award a trade package"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "site": {
+      "type": "reference",
+      "label": "Site",
+      "model": "industry.construction.site.jobSite"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "bidder": {
+      "type": "string",
+      "label": "Bidder"
+    },
+    "division": {
+      "type": "code",
+      "label": "Division",
+      "reference": "industry.construction.bid.csiDivision"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.construction.bid.bidStatus"
+    },
+    "total": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "awardedOn": {
+      "type": "date",
+      "label": "Awarded"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:baee08ad5e369ece43cd368d6895fc126ab3fa8027653f900cb0efba79b7c73a"
+  }
+}

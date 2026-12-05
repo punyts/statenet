@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "6d805727-f6c2-5eac-a8ae-57a8a74e7174",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every property with its type, city, owner and value",
+  "purposes": [
+    "list of properties",
+    "portfolio table",
+    "properties by city"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Properties",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "propertiesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New property"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.properties",
+        "columns": {
+          "name": {
+            "_title": "Property",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type",
+            "sortable": true,
+            "options": {
+              "residential": {
+                "_label": "Residential"
+              },
+              "commercial": {
+                "_label": "Commercial"
+              },
+              "industrial": {
+                "_label": "Industrial"
+              },
+              "mixedUse": {
+                "_label": "Mixed use"
+              },
+              "land": {
+                "_label": "Land"
+              }
+            }
+          },
+          "city": {
+            "_title": "City",
+            "field": "city",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "ownerName": {
+            "_title": "Owner",
+            "field": "ownerName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "sortable": true,
+            "hideBelow": "sm",
+            "format": "currency",
+            "align": "end"
+          }
+        },
+        "<-filter": "#propertiesSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Properties",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.properties",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e8f18827e90fe8cda84072c5b884a92a3e163e60b1f10de0bb2463c058c77d61"
+  }
+}

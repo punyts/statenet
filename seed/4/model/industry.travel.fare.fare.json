@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "894cc7d9-b24d-51b9-a90c-4daea4f8b7b8",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The price of a class on a route for a period, before and after taxes",
+  "purposes": [
+    "fares of a route",
+    "ticket prices",
+    "cheapest fare",
+    "fare table"
+  ],
+  "fields": {
+    "route": {
+      "type": "reference",
+      "required": true,
+      "label": "Route",
+      "model": "industry.travel.route.route"
+    },
+    "fareClass": {
+      "type": "reference",
+      "required": true,
+      "label": "Class",
+      "model": "industry.travel.fare.fareClass"
+    },
+    "basis": {
+      "type": "string",
+      "label": "Fare basis"
+    },
+    "base": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Base fare"
+    },
+    "taxes": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Taxes"
+    },
+    "total": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    },
+    "currency": {
+      "type": "code",
+      "default": "cad",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "validFrom": {
+      "type": "date",
+      "label": "Valid from"
+    },
+    "validThru": {
+      "type": "date",
+      "label": "Valid until"
+    },
+    "seatsLeft": {
+      "type": "integer",
+      "label": "Seats left"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8705d3170c6539685457427b4ab9519df22d88b0fcddbdaac992131cf4a07e25"
+  }
+}

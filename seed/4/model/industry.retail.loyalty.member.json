@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "363c89bd-374e-5f86-8372-244612cb5e15",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A customer in a loyalty program: their card, balance and tier",
+  "purposes": [
+    "loyalty members",
+    "points balance of a customer",
+    "members by tier",
+    "join the rewards club"
+  ],
+  "fields": {
+    "program": {
+      "type": "reference",
+      "required": true,
+      "label": "Program",
+      "model": "industry.retail.loyalty.program"
+    },
+    "customer": {
+      "type": "reference",
+      "label": "Customer",
+      "model": "business.customerRelationship.customer"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "memberNumber": {
+      "type": "string",
+      "required": true,
+      "label": "Member number"
+    },
+    "cardNumber": {
+      "type": "string",
+      "label": "Card number",
+      "description": "The payment card linked for points: kept on the authority",
+      "sensitive": true
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "joinedOn": {
+      "type": "date",
+      "label": "Joined"
+    },
+    "tier": {
+      "type": "reference",
+      "label": "Tier",
+      "model": "industry.retail.loyalty.tier"
+    },
+    "tierName": {
+      "type": "string",
+      "label": "Tier name"
+    },
+    "balance": {
+      "type": "integer",
+      "default": 0,
+      "label": "Points"
+    },
+    "status": {
+      "type": "code",
+      "default": "pending",
+      "label": "Status",
+      "reference": "industry.retail.loyalty.memberStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f16a354718f0837b83cc07e71b4127522a6d31896d00f46f174941a1b0920c77"
+  }
+}

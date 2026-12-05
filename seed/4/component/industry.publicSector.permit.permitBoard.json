@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "db869b14-f61e-5292-873e-8ae9e84db7fb",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Permit applications in a column per status",
+  "purposes": [
+    "permit board",
+    "applications waiting for review",
+    "permit pipeline"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Permits",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.permitApplications",
+        "columnField": "status",
+        "columns": {
+          "submitted": {
+            "_title": "Submitted"
+          },
+          "inReview": {
+            "_title": "In review"
+          },
+          "approved": {
+            "_title": "Approved"
+          },
+          "issued": {
+            "_title": "Issued"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.number",
+          "<-_subtitle": "$row.siteAddress"
+        },
+        "labelField": "number"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Permits",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "applications": {
+      "type": "path",
+      "default": "$.data.permitApplications",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The applications"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:75aaa62138214919b71bf7af9db3c17365747e29971067ce5d6bc70934925617"
+  }
+}

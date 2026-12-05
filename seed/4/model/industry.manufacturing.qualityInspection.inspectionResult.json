@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "1597b0e9-6a72-5b10-9c0d-d90a55ed42e9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A measurement taken under an inspection plan and whether it passed",
+  "purposes": [
+    "inspection results",
+    "measurements of a run",
+    "parts out of tolerance",
+    "control chart"
+  ],
+  "fields": {
+    "plan": {
+      "type": "reference",
+      "required": true,
+      "label": "Plan",
+      "model": "industry.manufacturing.qualityInspection.inspectionPlan"
+    },
+    "run": {
+      "type": "reference",
+      "label": "Run",
+      "model": "industry.manufacturing.productionRun.productionRun"
+    },
+    "runNumber": {
+      "type": "string",
+      "label": "Run"
+    },
+    "inspectedAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Inspected"
+    },
+    "measured": {
+      "type": "number",
+      "required": true,
+      "label": "Measured"
+    },
+    "lowerLimit": {
+      "type": "number",
+      "label": "Lower limit"
+    },
+    "upperLimit": {
+      "type": "number",
+      "label": "Upper limit"
+    },
+    "outcome": {
+      "type": "code",
+      "label": "Outcome",
+      "reference": "industry.manufacturing.qualityInspection.inspectionOutcome"
+    },
+    "inspector": {
+      "type": "string",
+      "label": "Inspector"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:54908b1e8bded17e84352119374e56f47641e10af13100d8b9c927c4c1d76c1f"
+  }
+}

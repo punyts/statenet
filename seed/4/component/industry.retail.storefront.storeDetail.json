@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "60eee855-17f1-50e8-92f4-01e6e2753605",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One store: its address and manager beside its hours and channels",
+  "purposes": [
+    "store detail",
+    "opening hours of a store",
+    "channels a store serves"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.stores.soho.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "About",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.stores.soho",
+            "items": {
+              "code": {
+                "_term": "Code",
+                "field": "code"
+              },
+              "format": {
+                "_term": "Format",
+                "field": "format",
+                "options": {
+                  "flagship": {
+                    "_label": "Flagship"
+                  },
+                  "standard": {
+                    "_label": "Standard"
+                  },
+                  "outlet": {
+                    "_label": "Outlet"
+                  },
+                  "popUp": {
+                    "_label": "Pop-up"
+                  },
+                  "online": {
+                    "_label": "Online only"
+                  }
+                }
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "closedTemporarily": {
+                    "_label": "Closed for now"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                }
+              },
+              "managerName": {
+                "_term": "Manager",
+                "field": "managerName"
+              },
+              "address": {
+                "_term": "Address",
+                "field": "address"
+              },
+              "openedOn": {
+                "_term": "Opened",
+                "field": "openedOn",
+                "format": "date"
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "hours",
+        "children": {
+          "hours": {
+            "component": "table",
+            "<-items": "$.data.openingHours",
+            "columns": {
+              "day": {
+                "_title": "Day",
+                "field": "day",
+                "minWidth": 120,
+                "options": {
+                  "monday": {
+                    "_label": "Monday"
+                  },
+                  "tuesday": {
+                    "_label": "Tuesday"
+                  },
+                  "wednesday": {
+                    "_label": "Wednesday"
+                  },
+                  "thursday": {
+                    "_label": "Thursday"
+                  },
+                  "friday": {
+                    "_label": "Friday"
+                  },
+                  "saturday": {
+                    "_label": "Saturday"
+                  },
+                  "sunday": {
+                    "_label": "Sunday"
+                  }
+                }
+              },
+              "opens": {
+                "_title": "Opens",
+                "field": "opens"
+              },
+              "closes": {
+                "_title": "Closes",
+                "field": "closes"
+              }
+            },
+            "placement": {
+              "_tab": "Hours"
+            }
+          },
+          "channels": {
+            "component": "table",
+            "<-items": "$.data.storeChannels",
+            "columns": {
+              "channel": {
+                "_title": "Channel",
+                "field": "channel",
+                "minWidth": 120,
+                "options": {
+                  "inStore": {
+                    "_label": "In store"
+                  },
+                  "web": {
+                    "_label": "Web shop"
+                  },
+                  "app": {
+                    "_label": "Mobile app"
+                  },
+                  "marketplace": {
+                    "_label": "Marketplace"
+                  },
+                  "phone": {
+                    "_label": "Phone"
+                  }
+                }
+              },
+              "handle": {
+                "_title": "Address",
+                "field": "handle",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Channels"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: staff, stock"
+    }
+  },
+  "params": {
+    "store": {
+      "type": "path",
+      "default": "$.data.stores.soho",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The store shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d6e751dc3eb860329be1a72f0300283f0cbe76ff9b65989faa317ba0216ef5ba"
+  }
+}

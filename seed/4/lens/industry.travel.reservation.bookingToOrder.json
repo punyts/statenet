@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "1f0364c2-0b6e-5720-81e5-42677680c36b",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A ticketed booking as a sales order: its locator as the number, passengers as items, its total",
+  "from": "industry.travel.reservation.booking",
+  "to": "business.order.order",
+  "operations": {
+    "number": {
+      "op": "rename",
+      "field": "locator",
+      "to": "number"
+    },
+    "party": {
+      "op": "rename",
+      "field": "contactName",
+      "to": "partyName"
+    },
+    "items": {
+      "op": "rename",
+      "field": "passengers",
+      "to": "itemCount"
+    },
+    "dropEmail": {
+      "op": "remove",
+      "field": "contactEmail"
+    },
+    "dropBooked": {
+      "op": "remove",
+      "field": "bookedOn"
+    },
+    "dropTicketed": {
+      "op": "remove",
+      "field": "ticketedOn"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropOrder": {
+      "op": "remove",
+      "field": "order"
+    },
+    "subtotal": {
+      "op": "compute",
+      "field": "subtotal",
+      "expression": "$.total"
+    },
+    "status": {
+      "op": "add",
+      "field": "status",
+      "default": "paid"
+    },
+    "subtype": {
+      "op": "add",
+      "field": "subtype",
+      "default": "salesOrder"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ae8aec809d610eb834ad98c3b609bc501549da07f305c09fd458188b0a17bbe4"
+  }
+}

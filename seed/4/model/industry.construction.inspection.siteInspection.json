@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "aca908f7-375f-5acd-9ed7-59e467b83e2b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An inspection of a site by an inspector: its kind, date and outcome",
+  "purposes": [
+    "site inspections",
+    "schedule an inspection",
+    "failed inspections",
+    "building inspector visits"
+  ],
+  "fields": {
+    "site": {
+      "type": "reference",
+      "required": true,
+      "label": "Site",
+      "model": "industry.construction.site.jobSite"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.construction.inspection.inspectionKind"
+    },
+    "area": {
+      "type": "string",
+      "label": "Area"
+    },
+    "scheduledOn": {
+      "type": "date",
+      "required": true,
+      "label": "Scheduled"
+    },
+    "inspector": {
+      "type": "string",
+      "label": "Inspector"
+    },
+    "authority": {
+      "type": "string",
+      "label": "Authority"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "industry.construction.inspection.inspectionStatus"
+    },
+    "notes": {
+      "type": "string",
+      "label": "Notes"
+    },
+    "reinspectOn": {
+      "type": "date",
+      "label": "Reinspect on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a84b7f49cd0f930ee4db4f1489d7ea9853324a6701b5c3cc5a50cf6a13e2517e"
+  }
+}

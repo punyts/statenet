@@ -1,0 +1,119 @@
+{
+  "@part": {
+    "id": "1eae2a61-606a-599f-a9c9-5655c56138b6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An owner’s parts grouped by kind with their versions",
+  "purposes": [
+    "parts by kind",
+    "versions of my parts",
+    "list an owner’s tree"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Parts",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "partKindsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.treeNodes",
+        "columns": {
+          "label": {
+            "_title": "Part",
+            "field": "label",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "options": {
+              "component": {
+                "_label": "Component"
+              },
+              "model": {
+                "_label": "Model"
+              },
+              "logic": {
+                "_label": "Logic"
+              },
+              "reference": {
+                "_label": "Reference"
+              },
+              "lens": {
+                "_label": "Lens"
+              },
+              "theme": {
+                "_label": "Theme"
+              },
+              "locale": {
+                "_label": "Locale"
+              },
+              "icon": {
+                "_label": "Icon"
+              }
+            }
+          },
+          "version": {
+            "_title": "Version",
+            "field": "version",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "owner": {
+            "_title": "Owner",
+            "field": "owner",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#partKindsSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "kind"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Parts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.treeNodes",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:13049e5c386708c9b853bf9476bac3621ba082dd93c159f34cd9e1a7b396eeda"
+  }
+}

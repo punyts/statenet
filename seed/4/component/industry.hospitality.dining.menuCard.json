@@ -1,0 +1,115 @@
+{
+  "@part": {
+    "id": "ddff6099-a905-5618-b441-273103e8f16c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A menu as cards of dishes with description, price and allergens",
+  "purposes": [
+    "restaurant menu",
+    "what is on the menu tonight",
+    "menu for guests"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Dinner",
+    "children": {
+      "courses": {
+        "component": "segmented",
+        "_label": "Course",
+        "value": "all",
+        "options": {
+          "all": {
+            "_label": "All"
+          },
+          "starter": {
+            "_label": "Starters"
+          },
+          "main": {
+            "_label": "Mains"
+          },
+          "dessert": {
+            "_label": "Desserts"
+          }
+        }
+      },
+      "dishes": {
+        "component": "recordGrid",
+        "<-records": "$.data.menuItems",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "children": {
+            "text": {
+              "component": "text",
+              "<-_text": "$row.description",
+              "truncate": 2
+            },
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "course": {
+                  "_term": "Course",
+                  "field": "course",
+                  "options": {
+                    "starter": {
+                      "_label": "Starter"
+                    },
+                    "main": {
+                      "_label": "Main"
+                    },
+                    "dessert": {
+                      "_label": "Dessert"
+                    },
+                    "drink": {
+                      "_label": "Drink"
+                    },
+                    "side": {
+                      "_label": "Side"
+                    }
+                  }
+                },
+                "price": {
+                  "_term": "Price",
+                  "field": "price",
+                  "format": "currency",
+                  "currency": "USD"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Dinner",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "items": {
+      "type": "path",
+      "default": "$.data.menuItems",
+      "paths": [
+        "children.dishes.<-records"
+      ],
+      "description": "The dishes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fee7ea223fab9abfa5891e6b1a9709a41eb901252da130c43c935ef90925a5fa"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "@part": {
+    "id": "e9c1607a-895c-505b-bbbf-7c1f534a760e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Billable and other hours per person this period, with stats",
+  "purposes": [
+    "utilization chart",
+    "billable hours by person",
+    "team utilization against target"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Utilization",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "team": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Team utilization",
+                "value": 65.8,
+                "format": "percent"
+              }
+            }
+          },
+          "billable": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Billable hours",
+                "value": 484
+              }
+            }
+          },
+          "under": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Under target",
+                "value": 3
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.utilization",
+        "x": "personName",
+        "series": {
+          "billableHours": {
+            "field": "billableHours",
+            "_label": "Billable"
+          },
+          "otherHours": {
+            "field": "otherHours",
+            "_label": "Other"
+          }
+        },
+        "_title": "Hours in November",
+        "stacked": true
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Utilization",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "utilization": {
+      "type": "path",
+      "default": "$.data.utilization",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "Hours per person"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f6737792bd8db45e0cc03b15b19b7e1accc513f0f3536985075f099a5b3feefe"
+  }
+}

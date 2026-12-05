@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "2f6d24f3-f36b-567d-8a28-01279d6ad767",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "bidPackages": {
+      "model": "industry.construction.bid.bidPackage"
+    },
+    "bidLines": {
+      "model": "industry.construction.bid.bidLine"
+    }
+  },
+  "params": {},
+  "rules": {
+    "bidFlow": {
+      "when": {
+        "path": "$.data.bidPackages.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>invited', 'invited>submitted', 'submitted>awarded', 'invited>declined', 'submitted>declined']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "bidPackages.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.bidPackages.{id}.number",
+        "if": "$trigger && count($.data.bidPackages, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "bidPackages: the number is taken"
+        }
+      ]
+    },
+    "awardedOn": {
+      "when": {
+        "path": "$.data.bidPackages.{id}.status",
+        "is": "awarded",
+        "if": "!$.data.bidPackages.{id}.awardedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bidPackages.{id}.awardedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "lineTotalOnQuantity": {
+      "when": {
+        "path": "$.data.bidLines.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bidLines.{id}.lineTotal",
+          "value": "{{ round($.data.bidLines.{id}.quantity * $.data.bidLines.{id}.unitPrice, 2) }}"
+        }
+      ]
+    },
+    "lineTotalOnUnitPrice": {
+      "when": {
+        "path": "$.data.bidLines.{id}.unitPrice"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bidLines.{id}.lineTotal",
+          "value": "{{ round($.data.bidLines.{id}.quantity * $.data.bidLines.{id}.unitPrice, 2) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:942652d1305d0d1a517814b87d4700bb61eb9155d49e2708934d9104e7798645"
+  }
+}

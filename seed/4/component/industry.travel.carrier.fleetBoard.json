@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "78aeaf8c-59cb-5668-9e5d-fc94a29f3b5d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The fleet in a column per status, from in service to retired",
+  "purposes": [
+    "fleet status board",
+    "aircraft in maintenance",
+    "what can fly today"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Fleet status",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "inService": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "In service",
+                "value": 3
+              }
+            }
+          },
+          "maintenance": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "In maintenance",
+                "value": 1
+              }
+            }
+          },
+          "seats": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Seats",
+                "value": 685,
+                "format": "number"
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.vehicles",
+        "columnField": "status",
+        "columns": {
+          "inService": {
+            "_title": "In service"
+          },
+          "maintenance": {
+            "_title": "In maintenance"
+          },
+          "stored": {
+            "_title": "Stored"
+          },
+          "retired": {
+            "_title": "Retired"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.registration",
+          "<-_subtitle": "$row.type"
+        },
+        "labelField": "registration"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Fleet status",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "vehicles": {
+      "type": "path",
+      "default": "$.data.vehicles",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The vehicles"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9595e5b1b1c0c228998a4555aaf452c242ad0ddc58b06da6370b5b11a050aeb6"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "f59ce236-5b13-5059-98e0-ceb59d3ad932",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "licenses": {
+      "model": "industry.publicSector.license.license"
+    },
+    "licenseRenewals": {
+      "model": "industry.publicSector.license.licenseRenewal"
+    }
+  },
+  "params": {},
+  "rules": {
+    "licenseFlow": {
+      "when": {
+        "path": "$.data.licenses.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['applied>active', 'active>expired', 'expired>active', 'active>suspended', 'active>revoked', 'suspended>active', 'suspended>revoked']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "licenses.status: not a transition of its machine"
+        }
+      ]
+    },
+    "renewalFlow": {
+      "when": {
+        "path": "$.data.licenseRenewals.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['due>submitted', 'submitted>approved', 'due>lapsed', 'submitted>due']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "licenseRenewals.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.licenses.{id}.number",
+        "if": "$trigger && count($.data.licenses, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "licenses: the number is taken"
+        }
+      ]
+    },
+    "licensesThruAfterFrom": {
+      "when": {
+        "path": "$.data.licenses.{id}.expiresOn",
+        "if": "$trigger && $.data.licenses.{id}.issuedOn && $trigger < $.data.licenses.{id}.issuedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "licenses: expiresOn before issuedOn"
+        }
+      ]
+    },
+    "licensesFromBeforeThru": {
+      "when": {
+        "path": "$.data.licenses.{id}.issuedOn",
+        "if": "$trigger && $.data.licenses.{id}.expiresOn && $trigger > $.data.licenses.{id}.expiresOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "licenses: issuedOn after expiresOn"
+        }
+      ]
+    },
+    "submittedOn": {
+      "when": {
+        "path": "$.data.licenseRenewals.{id}.status",
+        "is": "submitted",
+        "if": "!$.data.licenseRenewals.{id}.submittedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.licenseRenewals.{id}.submittedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9365a30b35ad716572c857e56eafa04356b907cb5c90a022f25f92aea08fffc4"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "fc054773-bc43-5e90-990a-691d5abbf056",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A priced line of a bid: its division, quantity, unit and unit price",
+  "purposes": [
+    "bid line items",
+    "cost by CSI division",
+    "unit prices of a bid"
+  ],
+  "fields": {
+    "package": {
+      "type": "reference",
+      "required": true,
+      "label": "Bid package",
+      "model": "industry.construction.bid.bidPackage"
+    },
+    "division": {
+      "type": "code",
+      "required": true,
+      "label": "Division",
+      "reference": "industry.construction.bid.csiDivision"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1,
+      "label": "Quantity"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unit"
+    },
+    "unitPrice": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Unit price"
+    },
+    "lineTotal": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:308861bd98aa5466e4e845da81db900b55ba666b4d86e0cb9b80753994227fd8"
+  }
+}

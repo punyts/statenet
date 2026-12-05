@@ -1,0 +1,120 @@
+{
+  "@part": {
+    "id": "99573835-07d1-5c6a-ad8b-85bb40e1e245",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every fare with its route, class, base, taxes and total",
+  "purposes": [
+    "fare table",
+    "fares by route",
+    "edit ticket prices"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Fares",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "faresSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New fare"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.fares",
+        "columns": {
+          "basis": {
+            "_title": "Fare basis",
+            "field": "basis",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "sortable": true,
+            "format": "currency",
+            "currency": "CAD",
+            "align": "end"
+          },
+          "base": {
+            "_title": "Base",
+            "field": "base",
+            "sortable": true,
+            "hideBelow": "sm",
+            "edit": "number",
+            "format": "currency",
+            "currency": "CAD",
+            "align": "end"
+          },
+          "taxes": {
+            "_title": "Taxes",
+            "field": "taxes",
+            "sortable": true,
+            "hideBelow": "sm",
+            "format": "currency",
+            "currency": "CAD",
+            "align": "end"
+          },
+          "validThru": {
+            "_title": "Valid until",
+            "field": "validThru",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "seatsLeft": {
+            "_title": "Seats left",
+            "field": "seatsLeft",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#faresSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Fares",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.fares",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dc3f25b5f0241c2259997183ccfffb50fd9e46d33d098ffb90f74d106249101d"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "c6b85d84-38ba-583c-bcb8-d6f782782e48",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A guest’s stay in a room: arrival, departure, guests and the folio balance",
+  "purposes": [
+    "guests in house",
+    "arrivals and departures",
+    "check in a guest",
+    "folio balance"
+  ],
+  "fields": {
+    "confirmation": {
+      "type": "string",
+      "required": true,
+      "label": "Confirmation"
+    },
+    "guest": {
+      "type": "reference",
+      "label": "Guest",
+      "model": "common.party.party"
+    },
+    "guestName": {
+      "type": "string",
+      "required": true,
+      "label": "Guest name"
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "room": {
+      "type": "reference",
+      "label": "Room",
+      "model": "industry.hospitality.room.room"
+    },
+    "roomNumber": {
+      "type": "string",
+      "label": "Room number"
+    },
+    "arrival": {
+      "type": "date",
+      "required": true,
+      "label": "Arrival"
+    },
+    "departure": {
+      "type": "date",
+      "required": true,
+      "label": "Departure"
+    },
+    "guests": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Guests"
+    },
+    "status": {
+      "type": "code",
+      "default": "expected",
+      "label": "Status",
+      "reference": "industry.hospitality.stay.stayStatus"
+    },
+    "checkedInAt": {
+      "type": "dateTime",
+      "label": "Checked in"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Folio balance"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "invoice": {
+      "type": "reference",
+      "label": "Invoice",
+      "description": "The invoice the folio was settled on",
+      "model": "business.invoice.invoice"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f1729957ed3f644119aa829590f26edd8916f7c7652176c65310aa04b2156008"
+  }
+}

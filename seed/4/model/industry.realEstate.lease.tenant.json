@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "ab363921-c22e-5a5e-aec6-a1eb54c927f3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person or business that rents a unit, with contact details",
+  "purposes": [
+    "tenants of a building",
+    "tenant contact details",
+    "who rents a unit"
+  ],
+  "fields": {
+    "party": {
+      "type": "reference",
+      "label": "Party",
+      "model": "common.party.party"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "phone": {
+      "type": "string",
+      "label": "Phone",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "since": {
+      "type": "date",
+      "label": "Tenant since"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5eae731f5f6165e1d2961801d6d16d38ad7475de6d337b4474d9a90f8e9a38c5"
+  }
+}

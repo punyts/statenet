@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "76b24a60-3e97-5978-bb4a-b52ba1d50d05",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "filings": {
+      "model": "industry.legal.filing.filing"
+    },
+    "courtDeadlines": {
+      "model": "industry.legal.filing.courtDeadline"
+    }
+  },
+  "params": {},
+  "rules": {
+    "filingFlow": {
+      "when": {
+        "path": "$.data.filings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>filed', 'filed>accepted', 'filed>rejected', 'rejected>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "filings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "deadlineFlow": {
+      "when": {
+        "path": "$.data.courtDeadlines.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['upcoming>met', 'upcoming>extended', 'upcoming>missed', 'extended>met', 'extended>missed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "courtDeadlines.status: not a transition of its machine"
+        }
+      ]
+    },
+    "filedOn": {
+      "when": {
+        "path": "$.data.filings.{id}.status",
+        "is": "filed",
+        "if": "!$.data.filings.{id}.filedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.filings.{id}.filedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "courtDeadlinesThruAfterFrom": {
+      "when": {
+        "path": "$.data.courtDeadlines.{id}.dueOn",
+        "if": "$trigger && $.data.courtDeadlines.{id}.triggeredOn && $trigger < $.data.courtDeadlines.{id}.triggeredOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "courtDeadlines: dueOn before triggeredOn"
+        }
+      ]
+    },
+    "courtDeadlinesFromBeforeThru": {
+      "when": {
+        "path": "$.data.courtDeadlines.{id}.triggeredOn",
+        "if": "$trigger && $.data.courtDeadlines.{id}.dueOn && $trigger > $.data.courtDeadlines.{id}.dueOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "courtDeadlines: triggeredOn after dueOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:17f93295d1356c969468e586820425ddf562b9c0293c5c156c1550c9ef082c60"
+  }
+}

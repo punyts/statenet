@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "a51bac49-392f-5f89-92a3-9a84fe16fc6d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "courses": {
+      "model": "industry.education.course.course"
+    },
+    "classSections": {
+      "model": "industry.education.course.classSection"
+    }
+  },
+  "params": {},
+  "rules": {
+    "sectionFlow": {
+      "when": {
+        "path": "$.data.classSections.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>open', 'open>full', 'full>closed', 'full>open', 'open>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "classSections.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.courses.{id}.code",
+        "if": "$trigger && count($.data.courses, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "courses: the course code is taken"
+        }
+      ]
+    },
+    "enrolledWithinPlaces": {
+      "when": {
+        "path": "$.data.classSections.{id}.enrolled",
+        "if": "$trigger !== undefined && $.data.classSections.{id}.capacity !== undefined && $trigger > $.data.classSections.{id}.capacity"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "classSections: more students enrolled than there are places"
+        }
+      ]
+    },
+    "fullWhenFilled": {
+      "when": {
+        "path": "$.data.classSections.{id}.enrolled",
+        "if": "$trigger >= $.data.classSections.{id}.capacity && $.data.classSections.{id}.status === 'open'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.classSections.{id}.status",
+          "value": "full"
+        }
+      ]
+    },
+    "classSectionsThruAfterFrom": {
+      "when": {
+        "path": "$.data.classSections.{id}.endsOn",
+        "if": "$trigger && $.data.classSections.{id}.startsOn && $trigger < $.data.classSections.{id}.startsOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "classSections: endsOn before startsOn"
+        }
+      ]
+    },
+    "classSectionsFromBeforeThru": {
+      "when": {
+        "path": "$.data.classSections.{id}.startsOn",
+        "if": "$trigger && $.data.classSections.{id}.endsOn && $trigger > $.data.classSections.{id}.endsOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "classSections: startsOn after endsOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2135b99748c19f04367903f202200c3bf86e941cb89b00020dec99b820c22a93"
+  }
+}

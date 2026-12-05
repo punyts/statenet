@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "ba861d05-ef06-5e6f-811b-1c95f4f4035b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "encounters": {
+      "model": "industry.healthcare.encounter.encounter"
+    },
+    "vitalSigns": {
+      "model": "industry.healthcare.encounter.vitalSignEntry"
+    }
+  },
+  "params": {},
+  "rules": {
+    "encounterFlow": {
+      "when": {
+        "path": "$.data.encounters.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>arrived', 'arrived>inProgress', 'inProgress>finished', 'planned>cancelled', 'arrived>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "encounters.status: not a transition of its machine"
+        }
+      ]
+    },
+    "encountersThruAfterFrom": {
+      "when": {
+        "path": "$.data.encounters.{id}.end",
+        "if": "$trigger && $.data.encounters.{id}.start && $trigger < $.data.encounters.{id}.start"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "encounters: end before start"
+        }
+      ]
+    },
+    "encountersFromBeforeThru": {
+      "when": {
+        "path": "$.data.encounters.{id}.start",
+        "if": "$trigger && $.data.encounters.{id}.end && $trigger > $.data.encounters.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "encounters: start after end"
+        }
+      ]
+    },
+    "diastolicBelowSystolic": {
+      "when": {
+        "path": "$.data.vitalSigns.{id}.diastolic",
+        "if": "$trigger !== undefined && $.data.vitalSigns.{id}.systolic !== undefined && $trigger >= $.data.vitalSigns.{id}.systolic"
+      },
+      "do": [
+        {
+          "command": "reject"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1f8747c1e9e44cc5da82929cd3de814a95ac54d9bdcefc226dc8ef77981e4f74"
+  }
+}

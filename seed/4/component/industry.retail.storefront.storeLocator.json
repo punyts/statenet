@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "59ea6de2-1681-5566-9a3c-6acf1be89787",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Stores as pins on a map beside a list with their addresses",
+  "purposes": [
+    "store locator",
+    "find a shop near me",
+    "stores on a map"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Find a store",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Stores",
+        "lat": 40.71,
+        "lng": -74,
+        "zoom": 10,
+        "<-markers": "$.data.stores",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.stores",
+        "row": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.address"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Find a store",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "stores": {
+      "type": "path",
+      "default": "$.data.stores",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The stores with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b1b58cf03250978c1926469cae4e5b0c162d8447f1d1d427dfbc98557b8a36cc"
+  }
+}

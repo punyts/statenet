@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "e62fb1c4-93a6-54be-9511-e92f5b149873",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A crop a farm grows: its kind, days to maturity and seeding rate",
+  "purposes": [
+    "crops we grow",
+    "days to maturity",
+    "seeding rates by crop"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "species": {
+      "type": "string",
+      "label": "Species"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "industry.agriculture.crop.cropKind"
+    },
+    "daysToMaturity": {
+      "type": "integer",
+      "label": "Days to maturity"
+    },
+    "seedRate": {
+      "type": "number",
+      "label": "Seeds per hectare"
+    },
+    "yieldUnit": {
+      "type": "code",
+      "label": "Yield unit",
+      "reference": "industry.agriculture.crop.yieldUnit"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:efdb763d60f8505a41bd8aa3012a96db3d5f1ba44341c85fd73d046f18ae2d89"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "@part": {
+    "id": "0b6e2cd5-85ad-5455-bfab-ebcc33c0eafa",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A step of a permit’s plan review: the discipline, reviewer and outcome",
+  "purposes": [
+    "plan review steps",
+    "who reviews a permit",
+    "changes requested by a reviewer"
+  ],
+  "fields": {
+    "application": {
+      "type": "reference",
+      "required": true,
+      "label": "Application",
+      "model": "industry.publicSector.permit.permitApplication"
+    },
+    "discipline": {
+      "type": "string",
+      "required": true,
+      "label": "Discipline"
+    },
+    "reviewer": {
+      "type": "string",
+      "label": "Reviewer"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due"
+    },
+    "completedOn": {
+      "type": "date",
+      "label": "Completed"
+    },
+    "comments": {
+      "type": "string",
+      "label": "Comments"
+    },
+    "outcome": {
+      "type": "code",
+      "default": "pending",
+      "label": "Outcome",
+      "reference": "industry.publicSector.permit.reviewOutcome"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7d113751ac859da3b7e79ed3be69257b439804e7d9d3d65e680f6f65fa5cd40e"
+  }
+}

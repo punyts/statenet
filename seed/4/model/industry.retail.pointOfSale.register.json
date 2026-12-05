@@ -1,0 +1,40 @@
+{
+  "@part": {
+    "id": "ea7ffe09-7dc9-58e0-a4e6-3fced264a8fd",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A till in a store: its number, device and whether it takes sales",
+  "purposes": [
+    "registers of a store",
+    "tills and devices",
+    "which tills are offline"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Register"
+    },
+    "store": {
+      "type": "reference",
+      "required": true,
+      "label": "Store",
+      "model": "industry.retail.storefront.store"
+    },
+    "device": {
+      "type": "string",
+      "label": "Device"
+    },
+    "status": {
+      "type": "code",
+      "default": "active",
+      "label": "Status",
+      "reference": "industry.retail.pointOfSale.registerStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5f84ce6313aa46f0d24d0f80307b4d38c65eb35d545f611dd8653f70de76fcc3"
+  }
+}

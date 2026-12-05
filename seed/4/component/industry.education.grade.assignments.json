@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "4302d3a7-675b-5c0e-8193-999ad47a92a8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A section’s assignments with their kind, due date and weight",
+  "purposes": [
+    "assignments of a class",
+    "what is due",
+    "weights of tests and homework"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Assignments",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "assignmentsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New assignment"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.assignments",
+        "columns": {
+          "title": {
+            "_title": "Assignment",
+            "field": "title",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "dueOn": {
+            "_title": "Due",
+            "field": "dueOn",
+            "sortable": true
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "homework": {
+                "_label": "Homework"
+              },
+              "quiz": {
+                "_label": "Quiz"
+              },
+              "test": {
+                "_label": "Test"
+              },
+              "project": {
+                "_label": "Project"
+              },
+              "exam": {
+                "_label": "Exam"
+              }
+            }
+          },
+          "maxPoints": {
+            "_title": "Points",
+            "field": "maxPoints",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "weight": {
+            "_title": "Weight",
+            "field": "weight",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#assignmentsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Assignments",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.assignments",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d0e3d7d28ab6bca9489c9891d1a3fd74beca2e5b3776f2bddf3007e77b82fe23"
+  }
+}

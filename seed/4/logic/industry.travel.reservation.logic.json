@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "d7b8fd34-eeb2-5880-bd6a-0caf8811138a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "bookings": {
+      "model": "industry.travel.reservation.booking"
+    }
+  },
+  "params": {},
+  "rules": {
+    "bookingFlow": {
+      "when": {
+        "path": "$.data.bookings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['held>ticketed', 'ticketed>checkedIn', 'checkedIn>flown', 'held>cancelled', 'ticketed>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "bookings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "locatorUnique": {
+      "when": {
+        "path": "$.data.bookings.{id}.locator",
+        "if": "$trigger && count($.data.bookings, 'locator', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "bookings: the record locator is taken"
+        }
+      ]
+    },
+    "ticketedOn": {
+      "when": {
+        "path": "$.data.bookings.{id}.status",
+        "is": "ticketed",
+        "if": "!$.data.bookings.{id}.ticketedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.bookings.{id}.ticketedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e1f68ff48f71db8e976a2326f445a0f1509325249a5ef7adb6a2ba8aeb20d8fa"
+  }
+}

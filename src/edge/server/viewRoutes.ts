@@ -8,7 +8,7 @@ import { CallRefused } from '../connections/guard.js';
 import { isKeptView, keptPlaceOf } from '../editor/EditorViews.js';
 import type { EditorViews } from '../editor/EditorViews.js';
 import { LOGIC_GROUPS as GROUPS } from '../logic/LogicPage.js';
-import { THEME_PRESETS } from '../theme/ThemePage.js';
+import { THEME_DEFAULT_PRESET, themePresetChoices } from '../theme/ThemePage.js';
 import { ownerTreeOf, screenInfoOf, themeTokensOf, unitFailures, unitsOf } from '../inspector/viewInfo.js';
 import type { GraphConnection, PartHeaderView, StatenetInput, ThemeBody } from '../inspector/viewInfo.js';
 import { heldContent, logicDataProblems, scopePartsFor } from '../inspector/editInfo.js';
@@ -411,7 +411,7 @@ export function viewRoutes(context: ViewRouteContext) {
         const readers = await themeReaders(place);
         const workspaceThemes = (await place.services.parts.list('themes')).map((summary) => summary.name);
         const name = wanted !== null && themes.includes(wanted) ? wanted : themes[0];
-        const base = { appRevision: app.revision, themes: themes.map((each, index) => ({ name: each, isDefault: index === 0, usedBy: readers.get(each) ?? [] })), workspaceThemes, presets: THEME_PRESETS };
+        const base = { appRevision: app.revision, themes: themes.map((each, index) => ({ name: each, isDefault: index === 0, usedBy: readers.get(each) ?? [] })), workspaceThemes, presets: themePresetChoices().map((preset) => preset.name) };
         if (name === undefined) return { ...base, theme: null };
         const found = await place.services.parts.findByName('themes', name);
         if (found === undefined) return { ...base, theme: null };
@@ -454,7 +454,7 @@ export function viewRoutes(context: ViewRouteContext) {
                 return { theme: to, appRevision: await configure(revision, themes.map((each) => (each === name ? to : each))) };
             }
             case 'create': {
-                const preset = typeof body['preset'] === 'string' && THEME_PRESETS.includes(body['preset']) ? body['preset'] : 'clean';
+                const preset = typeof body['preset'] === 'string' && themePresetChoices().some((each) => each.name === body['preset']) ? body['preset'] : THEME_DEFAULT_PRESET;
                 if (!NAME.test(name)) throw new Refused(400, 'A theme name is lower case letters, digits and dashes, starting with a letter.');
                 await free(name);
                 const revision = await madeAt(place, body);

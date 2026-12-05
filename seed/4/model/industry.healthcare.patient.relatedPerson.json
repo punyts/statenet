@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "9833402f-f47a-566e-aa47-0ae73788f7b2",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person close to a patient: family, a guardian or a contact",
+  "purposes": [
+    "next of kin",
+    "emergency contact of a patient",
+    "guardian of a child patient"
+  ],
+  "fields": {
+    "patient": {
+      "type": "reference",
+      "required": true,
+      "label": "Patient",
+      "model": "industry.healthcare.patient.patient"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "relationship": {
+      "type": "code",
+      "required": true,
+      "label": "Relationship",
+      "reference": "industry.healthcare.patient.relationship"
+    },
+    "phone": {
+      "type": "string",
+      "label": "Phone",
+      "description": "Contact detail: personal data kept on the authority",
+      "sensitive": true
+    },
+    "emergencyContact": {
+      "type": "boolean",
+      "default": false,
+      "label": "Emergency contact"
+    },
+    "fromDate": {
+      "type": "date",
+      "label": "Since"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Until"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eb5dfb1ec3745c362a34170c50f76df3ad8b38bcebe75349e79ca983a615415e"
+  }
+}

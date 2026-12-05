@@ -1,0 +1,111 @@
+{
+  "@part": {
+    "id": "4c05e765-23c3-5020-ad56-e77dde2f4557",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Tables in a column per status, for the host stand",
+  "purposes": [
+    "host stand",
+    "table status board",
+    "seat a party"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Floor",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "free": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Free",
+                "value": 1
+              }
+            }
+          },
+          "seated": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Seated",
+                "value": 1
+              }
+            }
+          },
+          "covers": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Seats in use",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.diningTables",
+        "columnField": "status",
+        "columns": {
+          "free": {
+            "_title": "Free"
+          },
+          "seated": {
+            "_title": "Seated"
+          },
+          "reserved": {
+            "_title": "Reserved"
+          },
+          "cleaning": {
+            "_title": "Being cleared"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.number",
+          "<-_subtitle": "$row.area"
+        },
+        "labelField": "number"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Floor",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "tables": {
+      "type": "path",
+      "default": "$.data.diningTables",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The tables"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f03e3f5caf18499c5832f5e560d86db7c47087ee555b3a7f5b91bf0a522e35fb"
+  }
+}

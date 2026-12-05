@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "7e3417f1-a3eb-5cf8-b93b-f57a82d63c91",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A harvest as a stock receipt into the bin or barn it went to",
+  "from": "industry.agriculture.crop.harvest",
+  "to": "business.inventory.movement",
+  "operations": {
+    "receipt": {
+      "op": "add",
+      "field": "reason",
+      "default": "receipt"
+    },
+    "note": {
+      "op": "compute",
+      "field": "note",
+      "expression": "'Harvest of ' + $.planting + ' in ' + $.unit"
+    },
+    "dropPlanting": {
+      "op": "remove",
+      "field": "planting"
+    },
+    "dropField": {
+      "op": "remove",
+      "field": "field"
+    },
+    "dropUnit": {
+      "op": "remove",
+      "field": "unit"
+    },
+    "dropArea": {
+      "op": "remove",
+      "field": "area"
+    },
+    "dropYield": {
+      "op": "remove",
+      "field": "yieldPerArea"
+    },
+    "dropMoisture": {
+      "op": "remove",
+      "field": "moisture"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0a49d7ca30aaab20c4c3b52c6a5d44ab4084989d91d1df6e8da8c747cfbea1f8"
+  }
+}

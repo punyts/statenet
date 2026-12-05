@@ -1,0 +1,127 @@
+{
+  "@part": {
+    "id": "a63edd2b-a661-5fb3-a98e-b12c038be304",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Conflict searches with the matter, hits and outcome",
+  "purposes": [
+    "conflict searches",
+    "checks waiting for review",
+    "cleared matters"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Conflict checks",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "conflictSearchesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New check"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.conflictSearches",
+        "columns": {
+          "matterTitle": {
+            "_title": "Matter",
+            "field": "matterTitle",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "requested": {
+                "_label": "Requested"
+              },
+              "inReview": {
+                "_label": "In review"
+              },
+              "cleared": {
+                "_label": "Cleared"
+              },
+              "conflict": {
+                "_label": "Conflict"
+              },
+              "waived": {
+                "_label": "Waived"
+              }
+            }
+          },
+          "hitCount": {
+            "_title": "Hits",
+            "field": "hitCount",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "requestedBy": {
+            "_title": "Requested by",
+            "field": "requestedBy",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "requestedOn": {
+            "_title": "Requested",
+            "field": "requestedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "decidedOn": {
+            "_title": "Decided",
+            "field": "decidedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#conflictSearchesSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Conflict checks",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.conflictSearches",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fd366682fbbd8b5cd269acc8397422265b76194a5218aa57de2244fdf1bcbc00"
+  }
+}

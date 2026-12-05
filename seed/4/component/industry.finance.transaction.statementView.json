@@ -1,0 +1,139 @@
+{
+  "@part": {
+    "id": "8749c353-9fb9-59b5-980b-c4eacddb7f6c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A statement: its period and balances beside the entries in it",
+  "purposes": [
+    "account statement page",
+    "opening and closing balances",
+    "entries of a month"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.statements.evNov.accountName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "balances": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Statement",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.statements.evNov",
+            "items": {
+              "periodStart": {
+                "_term": "From",
+                "field": "periodStart"
+              },
+              "periodEnd": {
+                "_term": "To",
+                "field": "periodEnd"
+              },
+              "openingBalance": {
+                "_term": "Opening balance",
+                "field": "openingBalance",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "credits": {
+                "_term": "Credits",
+                "field": "credits",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "debits": {
+                "_term": "Debits",
+                "field": "debits",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "closingBalance": {
+                "_term": "Closing balance",
+                "field": "closingBalance",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "entries": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Entries",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.transactions",
+            "columns": {
+              "bookedOn": {
+                "_title": "Booked",
+                "field": "bookedOn",
+                "minWidth": 120
+              },
+              "description": {
+                "_title": "Description",
+                "field": "description"
+              },
+              "creditDebit": {
+                "_title": "Type",
+                "field": "creditDebit",
+                "options": {
+                  "credit": {
+                    "_label": "Credit"
+                  },
+                  "debit": {
+                    "_label": "Debit"
+                  }
+                },
+                "hideBelow": "sm"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "statement": {
+      "type": "path",
+      "default": "$.data.statements.evNov",
+      "paths": [
+        "children.balances.children.terms.<-record"
+      ],
+      "description": "The statement shown"
+    },
+    "entries": {
+      "type": "path",
+      "default": "$.data.transactions",
+      "paths": [
+        "children.entries.children.table.<-items"
+      ],
+      "description": "Its entries"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f34dec66484cab68a11d83965ee56b98cd2b1f2e4eac037caf0e9f93c57196e4"
+  }
+}

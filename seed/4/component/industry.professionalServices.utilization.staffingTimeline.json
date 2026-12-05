@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "bb133281-f2f9-552f-8047-48a32c8fa0fa",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Each person’s assignments on a timeline by engagement",
+  "purposes": [
+    "resource plan",
+    "staffing timeline",
+    "who is free next month"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Resource plan",
+    "children": {
+      "timeline": {
+        "component": "calendar",
+        "view": "timeline",
+        "date": "2026-11-01",
+        "startField": "fromDate",
+        "titleField": "engagementTitle",
+        "<-records": "$.data.staffing",
+        "scale": "month",
+        "endField": "thruDate",
+        "resourceField": "personName",
+        "_resource": "Person"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Resource plan",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "staffing": {
+      "type": "path",
+      "default": "$.data.staffing",
+      "paths": [
+        "children.timeline.<-records"
+      ],
+      "description": "The assignments shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:78ff3aab0d56b37f62299bbddcfe992058579eeb3a93c3d0a9e351cb555d8fe2"
+  }
+}

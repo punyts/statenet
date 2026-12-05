@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "e41a1f78-71cd-5cc5-a7b6-3fbf2623dd0e",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "stores": {
+      "model": "industry.retail.storefront.store"
+    },
+    "openingHours": {
+      "model": "industry.retail.storefront.openingHours"
+    }
+  },
+  "params": {},
+  "rules": {
+    "storeFlow": {
+      "when": {
+        "path": "$.data.stores.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>open', 'open>closed', 'open>closedTemporarily', 'closedTemporarily>open', 'closedTemporarily>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stores.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.stores.{id}.code",
+        "if": "$trigger && count($.data.stores, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stores: the store code is taken"
+        }
+      ]
+    },
+    "openedOn": {
+      "when": {
+        "path": "$.data.stores.{id}.status",
+        "is": "open",
+        "if": "!$.data.stores.{id}.openedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.stores.{id}.openedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "closesAfterOpens": {
+      "when": {
+        "path": "$.data.openingHours.{id}.closes",
+        "if": "$trigger && $.data.openingHours.{id}.opens && $trigger <= $.data.openingHours.{id}.opens"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "openingHours: a store closes after it opens"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:992d27f3de6d1efbea1d4ec8fe3bb9ae3ee0b2c0e5eaba0e9607db6c85f6e726"
+  }
+}

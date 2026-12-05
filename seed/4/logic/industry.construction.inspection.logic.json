@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "60dc7865-c1f1-5ae7-8341-320d238b0d3c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "siteInspections": {
+      "model": "industry.construction.inspection.siteInspection"
+    },
+    "punchItems": {
+      "model": "industry.construction.inspection.punchItem"
+    }
+  },
+  "params": {},
+  "rules": {
+    "inspectionFlow": {
+      "when": {
+        "path": "$.data.siteInspections.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>passed', 'scheduled>partial', 'scheduled>failed', 'failed>scheduled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "siteInspections.status: not a transition of its machine"
+        }
+      ]
+    },
+    "punchFlow": {
+      "when": {
+        "path": "$.data.punchItems.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['open>ready', 'ready>verified', 'ready>open']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "punchItems.status: not a transition of its machine"
+        }
+      ]
+    },
+    "closedOn": {
+      "when": {
+        "path": "$.data.punchItems.{id}.status",
+        "is": "verified",
+        "if": "!$.data.punchItems.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.punchItems.{id}.closedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "reinspectAfter": {
+      "when": {
+        "path": "$.data.siteInspections.{id}.reinspectOn",
+        "if": "$trigger && $trigger < $.data.siteInspections.{id}.scheduledOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "siteInspections: a reinspection comes after the inspection"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d8526c6a2ef04c880c443332673d57ca036717ac2c534b54f7be2813875bdf30"
+  }
+}

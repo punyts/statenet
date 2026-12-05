@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "ea0502ad-1911-5f24-9f00-6508ce944427",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A signed engagement as an approved project: its value as the budget, the client as sponsor",
+  "from": "industry.professionalServices.engagement.engagement",
+  "to": "business.project.project",
+  "operations": {
+    "name": {
+      "op": "rename",
+      "field": "title",
+      "to": "name"
+    },
+    "budget": {
+      "op": "rename",
+      "field": "amount",
+      "to": "budgetAmount"
+    },
+    "sponsor": {
+      "op": "rename",
+      "field": "client",
+      "to": "sponsor"
+    },
+    "sponsorName": {
+      "op": "rename",
+      "field": "counterparty",
+      "to": "sponsorName"
+    },
+    "approved": {
+      "op": "compute",
+      "field": "status",
+      "expression": "'approved'"
+    },
+    "dropType": {
+      "op": "remove",
+      "field": "agreementType"
+    },
+    "dropRenews": {
+      "op": "remove",
+      "field": "renewsOn"
+    },
+    "dropNotice": {
+      "op": "remove",
+      "field": "noticeBy"
+    },
+    "dropPartner": {
+      "op": "remove",
+      "field": "partnerName"
+    },
+    "dropManager": {
+      "op": "remove",
+      "field": "managerName"
+    },
+    "dropPractice": {
+      "op": "remove",
+      "field": "practice"
+    },
+    "dropBilling": {
+      "op": "remove",
+      "field": "billingModel"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:52a789e753f032ac38af31eca80dc7bcf0141bbd7b179201c30a140a6d5e28d9"
+  }
+}

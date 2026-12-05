@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "9bc67abe-5039-5807-80bd-c6c55e0585b3",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "unitListings": {
+      "model": "industry.realEstate.listing.unitListing"
+    },
+    "showings": {
+      "model": "industry.realEstate.listing.showing"
+    }
+  },
+  "params": {},
+  "rules": {
+    "listingFlow": {
+      "when": {
+        "path": "$.data.unitListings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>active', 'active>pending', 'pending>closed', 'active>withdrawn', 'pending>active', 'pending>withdrawn', 'withdrawn>active']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "unitListings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "showingFlow": {
+      "when": {
+        "path": "$.data.showings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['requested>confirmed', 'confirmed>done', 'requested>cancelled', 'confirmed>noShow', 'confirmed>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "showings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "listedOn": {
+      "when": {
+        "path": "$.data.unitListings.{id}.status",
+        "is": "active",
+        "if": "!$.data.unitListings.{id}.listedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.unitListings.{id}.listedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:84397e164bc8ed7c9c423ac3c2c858ae7c85f391931fd442bb835117aae2e14a"
+  }
+}

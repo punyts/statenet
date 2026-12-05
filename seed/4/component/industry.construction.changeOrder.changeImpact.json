@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "d0e1ad92-21b3-56f9-8b99-110245e56a22",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The cost of each change order as bars, with the totals",
+  "purposes": [
+    "change order cost chart",
+    "contract growth from changes",
+    "days added by changes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Change impact",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "cost": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Net cost",
+                "value": 61400,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "days": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Days added",
+                "value": 12
+              }
+            }
+          },
+          "open": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Awaiting approval",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.changeOrders",
+        "x": "number",
+        "series": {
+          "costImpact": {
+            "field": "costImpact",
+            "_label": "Cost impact"
+          }
+        },
+        "_title": "Cost by change order",
+        "legend": "none",
+        "format": "currency",
+        "currency": "USD"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Change impact",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "changeOrders": {
+      "type": "path",
+      "default": "$.data.changeOrders",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The change orders"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e8e867fb508d3aa392b66ed7aa6f02a65ff47ef006593ce5ac611555108f967"
+  }
+}

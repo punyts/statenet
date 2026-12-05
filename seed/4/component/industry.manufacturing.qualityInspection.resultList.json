@@ -1,0 +1,121 @@
+{
+  "@part": {
+    "id": "2ecd262a-6824-5612-b1eb-01b12a6721f8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every inspection result with its run, measure and outcome",
+  "purposes": [
+    "list of inspection results",
+    "failed inspections",
+    "measurements by run"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Inspection results",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "inspectionResultsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Record result"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.inspectionResults",
+        "columns": {
+          "runNumber": {
+            "_title": "Run",
+            "field": "runNumber",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "outcome": {
+            "_title": "Outcome",
+            "field": "outcome",
+            "sortable": true,
+            "options": {
+              "pass": {
+                "_label": "Pass"
+              },
+              "fail": {
+                "_label": "Fail"
+              },
+              "conditional": {
+                "_label": "Conditional"
+              }
+            }
+          },
+          "measured": {
+            "_title": "Measured",
+            "field": "measured",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "inspectedAt": {
+            "_title": "Inspected",
+            "field": "inspectedAt",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "inspector": {
+            "_title": "Inspector",
+            "field": "inspector",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#inspectionResultsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Inspection results",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.inspectionResults",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f1b9fd5cdeb65930927b13c26a287168ef70ea3e5472479af2a87995815e6164"
+  }
+}

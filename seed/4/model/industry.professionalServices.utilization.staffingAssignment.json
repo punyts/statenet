@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "ebd32192-ecfd-5bf4-90bd-0802d76d4cca",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person staffed on an engagement in a role for a time, at a share of their week",
+  "purposes": [
+    "staffing plan",
+    "who is on which engagement",
+    "book consultants",
+    "bench and availability"
+  ],
+  "fields": {
+    "engagement": {
+      "type": "reference",
+      "required": true,
+      "label": "Engagement",
+      "model": "industry.professionalServices.engagement.engagement"
+    },
+    "engagementTitle": {
+      "type": "string",
+      "label": "Engagement name"
+    },
+    "person": {
+      "type": "reference",
+      "label": "Person",
+      "model": "common.party.party"
+    },
+    "personName": {
+      "type": "string",
+      "required": true,
+      "label": "Person name"
+    },
+    "employee": {
+      "type": "reference",
+      "label": "Employee",
+      "model": "business.humanResources.employee"
+    },
+    "role": {
+      "type": "string",
+      "label": "Role"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Thru"
+    },
+    "allocation": {
+      "type": "number",
+      "default": 100,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Allocation (%)"
+    },
+    "hoursPerWeek": {
+      "type": "number",
+      "label": "Hours a week",
+      "description": "Forty times the allocation, kept by the logic"
+    },
+    "billable": {
+      "type": "boolean",
+      "default": true,
+      "label": "Billable"
+    },
+    "status": {
+      "type": "code",
+      "default": "proposed",
+      "label": "Status",
+      "reference": "industry.professionalServices.utilization.staffingStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e3efe67ad749d7ce36331fb238c71ff3720f4669452e776fa800f055dabc71e"
+  }
+}

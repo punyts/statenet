@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "6f24cecf-604a-5b83-90c1-f82bc0cc7273",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A coverage of a policy: its limit, deductible and share of the premium",
+  "purposes": [
+    "coverages of a policy",
+    "limits and deductibles",
+    "what a policy covers"
+  ],
+  "fields": {
+    "policy": {
+      "type": "reference",
+      "required": true,
+      "label": "Policy",
+      "model": "industry.insurance.policy.policy"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Coverage",
+      "reference": "industry.insurance.policy.coverageKind"
+    },
+    "limit": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Limit"
+    },
+    "deductible": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Deductible"
+    },
+    "premium": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Premium"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:849a267e39691bd4ff3174f0b4149e67c1c6983a0c53bbc35e643e204dea9877"
+  }
+}

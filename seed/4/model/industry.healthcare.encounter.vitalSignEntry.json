@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "b12189a1-576b-5150-bad0-774b3046cf1d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Vital signs taken at an encounter: pulse, blood pressure, temperature",
+  "purposes": [
+    "vital signs of a patient",
+    "blood pressure readings",
+    "record pulse and temperature"
+  ],
+  "fields": {
+    "encounter": {
+      "type": "reference",
+      "required": true,
+      "label": "Encounter",
+      "model": "industry.healthcare.encounter.encounter"
+    },
+    "patient": {
+      "type": "reference",
+      "required": true,
+      "label": "Patient",
+      "model": "industry.healthcare.patient.patient"
+    },
+    "takenAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Taken at"
+    },
+    "takenBy": {
+      "type": "string",
+      "label": "Taken by"
+    },
+    "selfReported": {
+      "type": "boolean",
+      "default": false,
+      "label": "Self-reported"
+    },
+    "heartRate": {
+      "type": "integer",
+      "label": "Pulse (beats/min)",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "systolic": {
+      "type": "integer",
+      "label": "Systolic (mmHg)",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "diastolic": {
+      "type": "integer",
+      "label": "Diastolic (mmHg)",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "temperature": {
+      "type": "number",
+      "label": "Temperature (°C)",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "oxygenSaturation": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Oxygen saturation (%)",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "weight": {
+      "type": "number",
+      "label": "Weight (kg)",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8417d8391a02343e99819f449fb19e40a8c1a99c1559875decf66e18464061b3"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "5f8aa11e-f71c-57a4-9001-1b5b40690518",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "carriers": {
+      "model": "industry.travel.carrier.carrier"
+    },
+    "vehicles": {
+      "model": "industry.travel.carrier.vehicle"
+    }
+  },
+  "params": {},
+  "rules": {
+    "vehicleFlow": {
+      "when": {
+        "path": "$.data.vehicles.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['inService>maintenance', 'maintenance>inService', 'inService>stored', 'inService>retired', 'stored>inService', 'stored>retired', 'maintenance>retired']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "vehicles.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.carriers.{id}.code",
+        "if": "$trigger && count($.data.carriers, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "carriers: the designator is taken"
+        }
+      ]
+    },
+    "registrationUnique": {
+      "when": {
+        "path": "$.data.vehicles.{id}.registration",
+        "if": "$trigger && count($.data.vehicles, 'registration', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "vehicles: the registration is taken"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:793aaddf2aab5fd41731e5211cec5120ba264904ab53439f6d0913721f8aafd2"
+  }
+}

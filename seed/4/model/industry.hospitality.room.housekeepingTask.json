@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "c3002268-af8e-556b-a90f-279c1cfafcfe",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A cleaning or inspection of a room by an attendant",
+  "purposes": [
+    "housekeeping tasks",
+    "rooms assigned to an attendant",
+    "inspections done today"
+  ],
+  "fields": {
+    "room": {
+      "type": "reference",
+      "required": true,
+      "label": "Room",
+      "model": "industry.hospitality.room.room"
+    },
+    "on": {
+      "type": "date",
+      "required": true,
+      "label": "On"
+    },
+    "attendant": {
+      "type": "string",
+      "label": "Attendant"
+    },
+    "kind": {
+      "type": "string",
+      "label": "Task"
+    },
+    "done": {
+      "type": "boolean",
+      "default": false,
+      "label": "Done"
+    },
+    "minutes": {
+      "type": "integer",
+      "label": "Minutes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5648eb295d9702d3e3c138d14640f8844c2e06a36ba42ac3c2814417b4f4f788"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "@part": {
+    "id": "1a2facd6-4274-5983-96cd-e670795e9a62",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Percent scored per student on an assignment, with headline stats",
+  "purposes": [
+    "class results chart",
+    "how a class did on a test",
+    "grade distribution"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Results",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "average": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Average",
+                "value": 82,
+                "format": "percent"
+              }
+            }
+          },
+          "posted": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Posted",
+                "value": 2
+              }
+            }
+          },
+          "draft": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Draft",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.grades",
+        "x": "studentName",
+        "series": {
+          "percent": {
+            "field": "percent",
+            "_label": "Percent"
+          }
+        },
+        "_title": "Percent by student",
+        "legend": "none"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Results",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "grades": {
+      "type": "path",
+      "default": "$.data.grades",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The grades charted"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:75bd4be5327677a0cb7e19968f92d930b9631a85e393b82131336ead11a58281"
+  }
+}

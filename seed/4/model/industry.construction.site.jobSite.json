@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "8f4ff65e-e6ed-5b6d-baed-d6ade3d60148",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A construction job site: its project, address, superintendent, dates and contract value",
+  "purposes": [
+    "job sites",
+    "construction projects on a map",
+    "active sites",
+    "contract value of a job"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "number": {
+      "type": "string",
+      "label": "Job number"
+    },
+    "project": {
+      "type": "reference",
+      "label": "Project",
+      "model": "business.project.project"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "address": {
+      "type": "string",
+      "label": "Address"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "superintendent": {
+      "type": "string",
+      "label": "Superintendent"
+    },
+    "ownerName": {
+      "type": "string",
+      "label": "Owner"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "industry.construction.site.siteStatus"
+    },
+    "startDate": {
+      "type": "date",
+      "label": "Starts"
+    },
+    "endDate": {
+      "type": "date",
+      "label": "Ends"
+    },
+    "contractValue": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Contract value"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:06003735b0378a8f54d13145d058244cb953906f0efac568521df090e66c553a"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "@part": {
+    "id": "e9ff129c-fb69-58c5-bcd4-91794dcef35d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A vendor’s visit for a work order: when they came and left",
+  "purposes": [
+    "vendor visits",
+    "when the technician came",
+    "time on site"
+  ],
+  "fields": {
+    "workOrder": {
+      "type": "reference",
+      "required": true,
+      "label": "Work order",
+      "model": "industry.realEstate.maintenance.workOrder"
+    },
+    "arrivedAt": {
+      "type": "dateTime",
+      "label": "Arrived"
+    },
+    "leftAt": {
+      "type": "dateTime",
+      "label": "Left"
+    },
+    "technician": {
+      "type": "string",
+      "label": "Technician"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    },
+    "fixed": {
+      "type": "boolean",
+      "default": false,
+      "label": "Fixed"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bfdb54a6d944e7c59c0a84126847e2cdba71e6a57e317ae7d68596f3f40fa241"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "e22a454c-055a-52f2-a4e2-e771fc814973",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Production runs on a timeline by work center",
+  "purposes": [
+    "production schedule",
+    "runs on a Gantt chart",
+    "which line makes what when"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Schedule",
+    "children": {
+      "timeline": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "day",
+        "date": "2026-11-23",
+        "startField": "plannedStart",
+        "endField": "plannedEnd",
+        "titleField": "number",
+        "resourceField": "workCenterName",
+        "_resource": "Work center",
+        "<-records": "$.data.productionRuns"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Schedule",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "runs": {
+      "type": "path",
+      "default": "$.data.productionRuns",
+      "paths": [
+        "children.timeline.<-records"
+      ],
+      "description": "The runs on the timeline"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6dea1dc48e9b4b8d0106e058390697bb805098cc70b72d2f43da50d43c9541c6"
+  }
+}

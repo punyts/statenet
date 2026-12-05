@@ -1,0 +1,111 @@
+{
+  "@part": {
+    "id": "2c3b75d0-f35d-5289-80ff-2f17fda506f7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Units in a column per status, from not ready to occupied",
+  "purposes": [
+    "units by status",
+    "vacancy board",
+    "which units are ready to let"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Units",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "vacant": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Vacant",
+                "value": 2
+              }
+            }
+          },
+          "occupied": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Occupied",
+                "value": 2
+              }
+            }
+          },
+          "notReady": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Not ready",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.units",
+        "columnField": "status",
+        "columns": {
+          "notReady": {
+            "_title": "Not ready"
+          },
+          "vacant": {
+            "_title": "Vacant"
+          },
+          "occupied": {
+            "_title": "Occupied"
+          },
+          "offMarket": {
+            "_title": "Off market"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.number",
+          "<-_subtitle": "$row.building"
+        },
+        "labelField": "number"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Units",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "units": {
+      "type": "path",
+      "default": "$.data.units",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The units"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b81db4a1bb47c8e7a5d101b5591c950e4c7b58508f7284f440d3313013d17753"
+  }
+}

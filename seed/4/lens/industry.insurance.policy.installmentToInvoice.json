@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "74a81d68-37f9-5be3-bddc-220078c043a0",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A premium installment as a sales invoice to the insured, numbered by policy and due date",
+  "from": "industry.insurance.policy.premiumInstallment",
+  "to": "business.invoice.invoice",
+  "operations": {
+    "number": {
+      "op": "compute",
+      "field": "number",
+      "expression": "$.policyNumber + '-' + $.dueOn"
+    },
+    "status": {
+      "op": "compute",
+      "field": "status",
+      "expression": "$.status === 'scheduled' ? 'draft' : ($.status === 'billed' ? 'issued' : ($.status === 'waived' ? 'void' : $.status))"
+    },
+    "total": {
+      "op": "rename",
+      "field": "amount",
+      "to": "total"
+    },
+    "paid": {
+      "op": "compute",
+      "field": "paid",
+      "expression": "$.status === 'paid' ? $.total : 0"
+    },
+    "balance": {
+      "op": "compute",
+      "field": "balance",
+      "expression": "$.total - $.paid"
+    },
+    "issuedOn": {
+      "op": "rename",
+      "field": "billedOn",
+      "to": "issuedOn"
+    },
+    "billTo": {
+      "op": "rename",
+      "field": "insured",
+      "to": "billTo"
+    },
+    "billToName": {
+      "op": "rename",
+      "field": "insuredName",
+      "to": "billToName"
+    },
+    "dropPolicy": {
+      "op": "remove",
+      "field": "policy"
+    },
+    "dropPolicyNumber": {
+      "op": "remove",
+      "field": "policyNumber"
+    },
+    "dropPaidOn": {
+      "op": "remove",
+      "field": "paidOn"
+    },
+    "sales": {
+      "op": "compute",
+      "field": "subtype",
+      "expression": "'salesInvoice'"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:04a1ce53336bc30b21db1a3b4a6cb5241b0d0c33560ebef6ada542a57a93a14c"
+  }
+}

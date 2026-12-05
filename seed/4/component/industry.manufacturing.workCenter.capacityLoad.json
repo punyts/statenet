@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "05c6e2e3-daa5-5b35-bbf9-5125d93c48d3",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Planned against available hours per work center, with the load",
+  "purposes": [
+    "capacity load chart",
+    "which machine is overloaded",
+    "hours planned per line"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Capacity",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "available": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Available hours",
+                "value": 48
+              }
+            }
+          },
+          "planned": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Planned hours",
+                "value": 41.5
+              }
+            }
+          },
+          "down": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Down now",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.workCenterCapacity",
+        "x": "workCenterName",
+        "series": {
+          "availableHours": {
+            "field": "availableHours",
+            "_label": "Available"
+          },
+          "plannedHours": {
+            "field": "plannedHours",
+            "_label": "Planned"
+          }
+        },
+        "_title": "Hours on Dec 7"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Capacity",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "capacity": {
+      "type": "path",
+      "default": "$.data.workCenterCapacity",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The capacity per work center"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c7801228146ca85a548a1bff20720fc9c8c3d1f20fe9de9cc9de87761e1f25b"
+  }
+}

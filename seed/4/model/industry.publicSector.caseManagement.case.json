@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "794a56ab-88db-5986-b21a-a2fbb79537e4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A case a caseworker handles for a resident, from opening to closing",
+  "purposes": [
+    "caseworker cases",
+    "open cases by priority",
+    "resident case file"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "resident": {
+      "type": "reference",
+      "label": "Resident",
+      "model": "common.party.party"
+    },
+    "residentName": {
+      "type": "string",
+      "label": "Resident name"
+    },
+    "residentPhone": {
+      "type": "string",
+      "label": "Resident phone",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "assignee": {
+      "type": "reference",
+      "label": "Assignee",
+      "model": "business.humanResources.employee"
+    },
+    "assigneeName": {
+      "type": "string",
+      "label": "Assigned to"
+    },
+    "priority": {
+      "type": "code",
+      "default": "normal",
+      "label": "Priority",
+      "reference": "industry.publicSector.caseManagement.casePriority"
+    },
+    "openedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Opened"
+    },
+    "closedOn": {
+      "type": "date",
+      "label": "Closed"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "industry.publicSector.caseManagement.caseStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:58e9ff4351300a8f6a3a0df901b4232e76b7678bf48d616715eef1a3ab0ae803"
+  }
+}

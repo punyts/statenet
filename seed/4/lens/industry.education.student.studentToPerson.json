@@ -1,0 +1,62 @@
+{
+  "@part": {
+    "id": "b8a1aaf3-0272-5700-b54e-2207ac94c926",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A student as a person of the directory: the names kept, the school record dropped",
+  "from": "industry.education.student.student",
+  "to": "common.party.party",
+  "operations": {
+    "person": {
+      "op": "add",
+      "field": "subtype",
+      "default": "person"
+    },
+    "name": {
+      "op": "compute",
+      "field": "displayName",
+      "expression": "$.givenName + ' ' + $.familyName"
+    },
+    "dropNumber": {
+      "op": "remove",
+      "field": "studentNumber"
+    },
+    "dropEmail": {
+      "op": "remove",
+      "field": "email"
+    },
+    "dropLevel": {
+      "op": "remove",
+      "field": "gradeLevel"
+    },
+    "dropHomeroom": {
+      "op": "remove",
+      "field": "homeroom"
+    },
+    "dropSchool": {
+      "op": "remove",
+      "field": "schoolName"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropEnrolled": {
+      "op": "remove",
+      "field": "enrolledOn"
+    },
+    "dropLeft": {
+      "op": "remove",
+      "field": "leftOn"
+    },
+    "dropNeeds": {
+      "op": "remove",
+      "field": "accommodations"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b934576f32b4ccda6f5a833ef0ebfe3333a3c5b067f4f06a0e89c54f98949d18"
+  }
+}

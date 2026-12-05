@@ -11,6 +11,8 @@ import type { UiInstanceRepository } from '../application/ports/UiInstanceReposi
 import type { UiPartRepository } from '../application/ports/UiPartRepository.js';
 import type { UiPreviewLog } from '../application/ports/UiPreviewLog.js';
 import type { PatternCatalog, UiAppValidator } from '../application/ports/index.js';
+import type { ThemePresets } from '../application/ports/ThemePresets.js';
+import { themeOrgPresets } from '../infrastructure/ThemeOrgPresets.js';
 import { OutlinePartApp } from '../application/use-cases/OutlinePartApp.js';
 import { ConfigureApp } from '../application/use-cases/ConfigureApp.js';
 import { CreatePartApp } from '../application/use-cases/CreateApp.js';
@@ -64,6 +66,8 @@ export interface UiBuilderPorts {
     readonly catalog: ComponentCatalog;
     /** The library's patterns, which `ui_app_create` and `ui_screen_create` may start from */
     readonly patterns: PatternCatalog;
+    /** The theme org's themes, which `ui_theme_create` copies as presets; the org's seed by default */
+    readonly themePresets?: ThemePresets;
     /** The side folders of app parts, removed with the app */
     readonly appFolders: AppFolderStore;
     /** Removes every person's stored instance of an app, with the app; none: only the owner's own is removed */
@@ -141,7 +145,7 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
         listTokens: new ListTokens(catalog),
         recordPreviewErrors: new RecordPreviewErrors(previewLog, now, report),
         recordPreviewLoad: new RecordPreviewLoad(previewLog, report),
-        createTheme: new CreateTheme(parts, writePart, validator, patterns, report),
+        createTheme: new CreateTheme(parts, writePart, validator, ports.themePresets ?? themeOrgPresets(), report),
         writeTheme: new WriteTheme(parts, writePart, validator, catalog, report),
         writeModel: new WriteModel(parts, parts, writePart, report),
         writeLibraryPart: new WriteLibraryPart(parts, writePart, report),

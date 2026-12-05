@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "6945971b-ca2d-52a9-b804-639a33ec1a2d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "conflictSearches": {
+      "model": "industry.legal.conflictCheck.conflictSearch"
+    },
+    "conflictHits": {
+      "model": "industry.legal.conflictCheck.conflictHit"
+    }
+  },
+  "params": {},
+  "rules": {
+    "searchFlow": {
+      "when": {
+        "path": "$.data.conflictSearches.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['requested>inReview', 'inReview>cleared', 'inReview>conflict', 'inReview>waived', 'conflict>waived']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "conflictSearches.status: not a transition of its machine"
+        }
+      ]
+    },
+    "hitFlow": {
+      "when": {
+        "path": "$.data.conflictHits.{id}.disposition",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['unreviewed>noConflict', 'unreviewed>conflict', 'unreviewed>waiver', 'waiver>noConflict', 'waiver>conflict']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "conflictHits.disposition: not a transition of its machine"
+        }
+      ]
+    },
+    "clearedOn": {
+      "when": {
+        "path": "$.data.conflictSearches.{id}.status",
+        "is": "cleared",
+        "if": "!$.data.conflictSearches.{id}.decidedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.conflictSearches.{id}.decidedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "conflictOn": {
+      "when": {
+        "path": "$.data.conflictSearches.{id}.status",
+        "is": "conflict",
+        "if": "!$.data.conflictSearches.{id}.decidedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.conflictSearches.{id}.decidedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "clearOnlyWithoutConflict": {
+      "when": {
+        "path": "$.data.conflictSearches.{id}.status",
+        "is": "cleared",
+        "if": "count($.data.conflictHits, 'disposition', 'conflict') > 0 && $.data.conflictSearches.{id}.hitCount > 0"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "conflictSearches: a search with a conflict hit is not cleared"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:429747766b3b0191820ac80cf40947f928dbe140440646a942b231ed5b10feb0"
+  }
+}

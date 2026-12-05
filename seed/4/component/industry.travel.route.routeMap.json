@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "49d4cb79-7db5-5fa8-8a15-45bb03624e8f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Routes as pins on a map beside a list of their city pairs",
+  "purposes": [
+    "route map",
+    "where we fly",
+    "network of routes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Network",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Routes",
+        "lat": 43,
+        "lng": -88,
+        "zoom": 3,
+        "<-markers": "$.data.routes",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.routes",
+        "row": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.code",
+          "<-_subtitle": "$row.distanceKm"
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Network",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "routes": {
+      "type": "path",
+      "default": "$.data.routes",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The routes with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ae1c9816201035a93a819bdbb96fac4753d575d21eb931913d6694af65e6d65"
+  }
+}

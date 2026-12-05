@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "a790b877-428c-5170-acdb-e24d790a1157",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Submissions in a column per status, with the applicant and line",
+  "purposes": [
+    "underwriting pipeline",
+    "submissions board",
+    "quotes waiting on brokers"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Submissions",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.submissions",
+        "columnField": "status",
+        "columns": {
+          "received": {
+            "_title": "Received"
+          },
+          "inReview": {
+            "_title": "In review"
+          },
+          "quoted": {
+            "_title": "Quoted"
+          },
+          "bound": {
+            "_title": "Bound"
+          },
+          "declined": {
+            "_title": "Declined"
+          },
+          "withdrawn": {
+            "_title": "Withdrawn"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.applicantName",
+          "<-_subtitle": "$row.reference"
+        },
+        "labelField": "applicantName"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Submissions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "submissions": {
+      "type": "path",
+      "default": "$.data.submissions",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The submissions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:979765268ec9eff342dbed12c561fd48f60a55d9ed76d6f8972f30a46998a74a"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "82a79918-55f0-5f16-b362-aa8dbe93b142",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every tenant with how long they have rented",
+  "purposes": [
+    "tenant directory",
+    "list of tenants",
+    "tenants since"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Tenants",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "tenantsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New tenant"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.tenants",
+        "columns": {
+          "name": {
+            "_title": "Tenant",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "since": {
+            "_title": "Since",
+            "field": "since",
+            "sortable": true
+          }
+        },
+        "<-filter": "#tenantsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Tenants",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.tenants",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ad6a3243949d355ce1f75cb3b892ee91494e44d1ddda21f81b14333eb0f2819"
+  }
+}

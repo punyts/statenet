@@ -1,0 +1,140 @@
+{
+  "@part": {
+    "id": "8e309777-1f34-56ae-ad51-b0abe94b9b8a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A held room or table: who, when, for how many and from where",
+  "purposes": [
+    "reservations",
+    "book a room or a table",
+    "bookings by date",
+    "no shows"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.hospitality.reservation.reservationKind"
+    },
+    "guest": {
+      "type": "reference",
+      "label": "Guest",
+      "model": "common.party.party"
+    },
+    "guestName": {
+      "type": "string",
+      "required": true,
+      "label": "Guest name"
+    },
+    "phone": {
+      "type": "string",
+      "label": "Phone",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Until"
+    },
+    "time": {
+      "type": "string",
+      "label": "Time"
+    },
+    "party": {
+      "type": "integer",
+      "default": 2,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Party size"
+    },
+    "status": {
+      "type": "code",
+      "default": "requested",
+      "label": "Status",
+      "reference": "industry.hospitality.reservation.reservationStatus"
+    },
+    "source": {
+      "type": "code",
+      "default": "direct",
+      "label": "Source",
+      "reference": "industry.hospitality.reservation.bookingSource"
+    },
+    "deposit": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Deposit"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    },
+    "confirmedOn": {
+      "type": "date",
+      "label": "Confirmed on"
+    }
+  },
+  "subtypes": {
+    "roomReservation": {
+      "summary": "A room held for nights",
+      "fields": {
+        "roomType": {
+          "type": "reference",
+          "label": "Room type",
+          "model": "industry.hospitality.room.roomType"
+        },
+        "rooms": {
+          "type": "integer",
+          "default": 1,
+          "label": "Rooms"
+        },
+        "rate": {
+          "type": "number",
+          "validators": {
+            "range": {
+              "min": 0
+            }
+          },
+          "label": "Nightly rate"
+        }
+      }
+    },
+    "tableReservation": {
+      "summary": "A table held for a meal",
+      "fields": {
+        "table": {
+          "type": "reference",
+          "label": "Table",
+          "model": "industry.hospitality.dining.restaurantTable"
+        },
+        "occasion": {
+          "type": "string",
+          "label": "Occasion"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8d1965e5cb4495d7a03a4c07b1bba355e989dbf1de41c89932a5fd903bcff4f7"
+  }
+}

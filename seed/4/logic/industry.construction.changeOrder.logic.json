@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "a6c1f3ec-832f-54a2-a82c-a4dadb340455",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "changeOrders": {
+      "model": "industry.construction.changeOrder.changeOrder"
+    }
+  },
+  "params": {},
+  "rules": {
+    "changeFlow": {
+      "when": {
+        "path": "$.data.changeOrders.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>review', 'review>approved', 'approved>executed', 'review>rejected', 'rejected>draft']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "changeOrders.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.changeOrders.{id}.number",
+        "if": "$trigger && count($.data.changeOrders, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "changeOrders: the number is taken"
+        }
+      ]
+    },
+    "submittedOn": {
+      "when": {
+        "path": "$.data.changeOrders.{id}.status",
+        "is": "submitted",
+        "if": "!$.data.changeOrders.{id}.submittedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.changeOrders.{id}.submittedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "approvedOn": {
+      "when": {
+        "path": "$.data.changeOrders.{id}.status",
+        "is": "approved",
+        "if": "!$.data.changeOrders.{id}.approvedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.changeOrders.{id}.approvedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "changeOrdersThruAfterFrom": {
+      "when": {
+        "path": "$.data.changeOrders.{id}.approvedOn",
+        "if": "$trigger && $.data.changeOrders.{id}.submittedOn && $trigger < $.data.changeOrders.{id}.submittedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "changeOrders: approvedOn before submittedOn"
+        }
+      ]
+    },
+    "changeOrdersFromBeforeThru": {
+      "when": {
+        "path": "$.data.changeOrders.{id}.submittedOn",
+        "if": "$trigger && $.data.changeOrders.{id}.approvedOn && $trigger > $.data.changeOrders.{id}.approvedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "changeOrders: submittedOn after approvedOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ab4234c404481470a1e0a37c9e90c3a1c42206031fa6cc5db100bdbad15d232d"
+  }
+}

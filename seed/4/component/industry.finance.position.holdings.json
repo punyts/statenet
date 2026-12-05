@@ -1,0 +1,128 @@
+{
+  "@part": {
+    "id": "64ce4e76-26e0-57fc-a525-95b9e6143d4a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The positions of an account with quantity, cost basis and value",
+  "purposes": [
+    "holdings list",
+    "positions of an account",
+    "cost and value of holdings"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Holdings",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "positionsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.positions",
+        "columns": {
+          "instrumentName": {
+            "_title": "Instrument",
+            "field": "instrumentName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "marketValue": {
+            "_title": "Value",
+            "field": "marketValue",
+            "sortable": true,
+            "align": "end",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "equity": {
+                "_label": "Equity"
+              },
+              "bond": {
+                "_label": "Bond"
+              },
+              "fund": {
+                "_label": "Fund"
+              },
+              "deposit": {
+                "_label": "Term deposit"
+              },
+              "cash": {
+                "_label": "Cash"
+              }
+            }
+          },
+          "quantity": {
+            "_title": "Quantity",
+            "field": "quantity",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "costBasis": {
+            "_title": "Cost basis",
+            "field": "costBasis",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "asOf": {
+            "_title": "As of",
+            "field": "asOf",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#positionsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Holdings",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.positions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:474962d2d94a51770027cada60f9283d9089fdb094382ff505a835e95c0f17c2"
+  }
+}

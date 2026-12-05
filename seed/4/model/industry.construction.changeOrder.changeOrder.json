@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "9f777445-f97a-546e-8bce-b4a43e95d889",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A change to the contract: why, what it costs and how many days it adds",
+  "purposes": [
+    "change orders",
+    "cost and schedule impact",
+    "approve a change order",
+    "contract changes"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "site": {
+      "type": "reference",
+      "label": "Site",
+      "model": "industry.construction.site.jobSite"
+    },
+    "siteName": {
+      "type": "string",
+      "label": "Site"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "reason": {
+      "type": "code",
+      "label": "Reason",
+      "reference": "industry.construction.changeOrder.changeReason"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "costImpact": {
+      "type": "number",
+      "default": 0,
+      "label": "Cost impact"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "scheduleDays": {
+      "type": "integer",
+      "default": 0,
+      "label": "Schedule impact (days)"
+    },
+    "requestedBy": {
+      "type": "string",
+      "label": "Requested by"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.construction.changeOrder.changeOrderStatus"
+    },
+    "submittedOn": {
+      "type": "date",
+      "label": "Submitted"
+    },
+    "approvedOn": {
+      "type": "date",
+      "label": "Approved"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1db0eb61ef1e0c27a1810c8229355ef1794be9189777ef0d576e4dfb5b779a18"
+  }
+}

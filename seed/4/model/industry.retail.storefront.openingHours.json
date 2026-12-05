@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "127b98c6-733b-58fc-9e08-c4c10005b0e6",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "When a store opens and closes on a day of the week",
+  "purposes": [
+    "opening hours",
+    "when is the shop open",
+    "store hours by day"
+  ],
+  "fields": {
+    "store": {
+      "type": "reference",
+      "required": true,
+      "label": "Store",
+      "model": "industry.retail.storefront.store"
+    },
+    "day": {
+      "type": "code",
+      "required": true,
+      "label": "Day",
+      "reference": "universal.timePeriod.weekday"
+    },
+    "opens": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "label": "Opens"
+    },
+    "closes": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "label": "Closes"
+    },
+    "closed": {
+      "type": "boolean",
+      "default": false,
+      "label": "Closed all day"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e3d815e0cf75e52d945da9c3eb7898c3b2ed8252ea48a580302a330bc0549bc7"
+  }
+}

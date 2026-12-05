@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "e197ced5-7cc8-568b-bd2f-5d64456add83",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "financialAccounts": {
+      "model": "industry.finance.account.account"
+    },
+    "accountHolders": {
+      "model": "industry.finance.account.accountHolder"
+    }
+  },
+  "params": {},
+  "rules": {
+    "accountFlow": {
+      "when": {
+        "path": "$.data.financialAccounts.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['pending>open', 'open>closed', 'open>frozen', 'frozen>open', 'frozen>closed', 'pending>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "financialAccounts.status: not a transition of its machine"
+        }
+      ]
+    },
+    "closedOn": {
+      "when": {
+        "path": "$.data.financialAccounts.{id}.status",
+        "is": "closed",
+        "if": "!$.data.financialAccounts.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.financialAccounts.{id}.closedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "financialAccountsThruAfterFrom": {
+      "when": {
+        "path": "$.data.financialAccounts.{id}.closedOn",
+        "if": "$trigger && $.data.financialAccounts.{id}.openedOn && $trigger < $.data.financialAccounts.{id}.openedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "financialAccounts: closedOn before openedOn"
+        }
+      ]
+    },
+    "financialAccountsFromBeforeThru": {
+      "when": {
+        "path": "$.data.financialAccounts.{id}.openedOn",
+        "if": "$trigger && $.data.financialAccounts.{id}.closedOn && $trigger > $.data.financialAccounts.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "financialAccounts: openedOn after closedOn"
+        }
+      ]
+    },
+    "closeAtZero": {
+      "when": {
+        "path": "$.data.financialAccounts.{id}.status",
+        "is": "closed",
+        "if": "$.data.financialAccounts.{id}.balance !== 0"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "financialAccounts: an account closes with a zero balance"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cf3dfc031e5bf454b24325bc466bbe852c734dd6321809885654f3ebd75f22f4"
+  }
+}

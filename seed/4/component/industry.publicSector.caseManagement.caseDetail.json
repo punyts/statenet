@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "49d4a411-b495-58bd-899e-86ea862a77e4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One case: its resident and status beside its activities",
+  "purposes": [
+    "case file",
+    "activities of a case",
+    "case history"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.cases.c118.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Case",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.cases.c118",
+            "items": {
+              "number": {
+                "_term": "Number",
+                "field": "number"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "inProgress": {
+                    "_label": "In progress"
+                  },
+                  "waiting": {
+                    "_label": "Waiting on resident"
+                  },
+                  "resolved": {
+                    "_label": "Resolved"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                }
+              },
+              "priority": {
+                "_term": "Priority",
+                "field": "priority",
+                "options": {
+                  "low": {
+                    "_label": "Low"
+                  },
+                  "normal": {
+                    "_label": "Normal"
+                  },
+                  "high": {
+                    "_label": "High"
+                  },
+                  "urgent": {
+                    "_label": "Urgent"
+                  }
+                }
+              },
+              "residentName": {
+                "_term": "Resident",
+                "field": "residentName"
+              },
+              "assigneeName": {
+                "_term": "Assigned to",
+                "field": "assigneeName"
+              },
+              "openedOn": {
+                "_term": "Opened",
+                "field": "openedOn"
+              }
+            }
+          }
+        }
+      },
+      "activities": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Activities",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.caseActivities",
+            "columns": {
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "minWidth": 120
+              },
+              "at": {
+                "_title": "At",
+                "field": "at"
+              },
+              "by": {
+                "_title": "By",
+                "field": "by",
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "case": {
+      "type": "path",
+      "default": "$.data.cases.c118",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The case shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:df4b804bec7c52beb1e077862b64c6706decbc91d2ed33d44c3f8ed35d4c6ece"
+  }
+}

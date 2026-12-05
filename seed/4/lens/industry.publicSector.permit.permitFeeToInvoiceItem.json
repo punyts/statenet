@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "08080c38-e6dc-5e91-b1eb-e9e179178599",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A permit fee as an invoice line: its description and amount billed once",
+  "from": "industry.publicSector.permit.permitFee",
+  "to": "business.invoice.invoiceItem",
+  "operations": {
+    "unitPrice": {
+      "op": "compute",
+      "field": "unitPrice",
+      "expression": "$.amount"
+    },
+    "source": {
+      "op": "add",
+      "field": "source",
+      "default": "permitFee"
+    },
+    "quantity": {
+      "op": "add",
+      "field": "quantity",
+      "default": 1
+    },
+    "dropApplication": {
+      "op": "remove",
+      "field": "application"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropPaid": {
+      "op": "remove",
+      "field": "paidOn"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:806369f9b3f958585998f9a802e1a6f72c9da8f7edfb59b136e2f01c1df09720"
+  }
+}

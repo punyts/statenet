@@ -1,0 +1,33 @@
+{
+  "@part": {
+    "id": "d20a8922-3796-5fa9-98db-f4063343aa75",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A folio charge as an invoice line: what was charged, how many and for how much",
+  "from": "industry.hospitality.stay.folioCharge",
+  "to": "business.invoice.invoiceItem",
+  "operations": {
+    "source": {
+      "op": "add",
+      "field": "source",
+      "default": "folioCharge"
+    },
+    "dropStay": {
+      "op": "remove",
+      "field": "stay"
+    },
+    "dropPosted": {
+      "op": "remove",
+      "field": "postedOn"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:17cef4d1431a0a57dd8cf50662b972906665f6967d7ad0e4b6af0197a0d53c2b"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "@part": {
+    "id": "9f6a164c-badf-5ee2-acb5-2e39478c2abe",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every care plan with its patient, author, period and status",
+  "purposes": [
+    "list of care plans",
+    "active care plans",
+    "plans on hold"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Care plans",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "carePlansSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New care plan"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.carePlans",
+        "columns": {
+          "title": {
+            "_title": "Plan",
+            "field": "title",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "draft": {
+                "_label": "Draft"
+              },
+              "active": {
+                "_label": "Active"
+              },
+              "onHold": {
+                "_label": "On hold"
+              },
+              "completed": {
+                "_label": "Completed"
+              },
+              "revoked": {
+                "_label": "Revoked"
+              }
+            }
+          },
+          "patientName": {
+            "_title": "Patient",
+            "field": "patientName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "authorName": {
+            "_title": "Author",
+            "field": "authorName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "start": {
+            "_title": "Start",
+            "field": "start",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "end": {
+            "_title": "End",
+            "field": "end",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#carePlansSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Care plans",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.carePlans",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46bb738281f835fc90d6358c720e3f3a890c80ecfd83e51045f71d76dcb47708"
+  }
+}

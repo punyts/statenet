@@ -1,0 +1,66 @@
+{
+  "@part": {
+    "id": "d3fbc1f9-e898-58db-8cc6-2bfae76bd2ec",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Work centers in a column per status: idle, running, down",
+  "purposes": [
+    "shop floor status board",
+    "machines running now",
+    "andon board"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Shop floor",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.workCenters",
+        "columnField": "status",
+        "columns": {
+          "idle": {
+            "_title": "Idle"
+          },
+          "running": {
+            "_title": "Running"
+          },
+          "down": {
+            "_title": "Down"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.area"
+        },
+        "labelField": "name"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Shop floor",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "workCenters": {
+      "type": "path",
+      "default": "$.data.workCenters",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The work centers"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de5502fd7f23a142618c1aa605658483f7e808cbf9cd82b19e12f12d57dcc120"
+  }
+}

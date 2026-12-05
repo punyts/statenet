@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "336c8968-0783-59ad-bb58-a51e084acccb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The value of a position on a date at a recorded price",
+  "purposes": [
+    "valuation history",
+    "value of a holding over time",
+    "month-end valuations"
+  ],
+  "fields": {
+    "position": {
+      "type": "reference",
+      "required": true,
+      "label": "Position",
+      "model": "industry.finance.position.position"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "quantity": {
+      "type": "number",
+      "required": true,
+      "label": "Quantity"
+    },
+    "price": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Price"
+    },
+    "value": {
+      "type": "number",
+      "default": 0,
+      "label": "Value"
+    },
+    "source": {
+      "type": "string",
+      "label": "Price source"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:30e8b548a9838ebb1da859530dba67e12284de41e313872b04b8eccc85e0d895"
+  }
+}

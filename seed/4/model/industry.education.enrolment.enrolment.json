@@ -1,0 +1,54 @@
+{
+  "@part": {
+    "id": "6897054f-69d0-53d6-bbae-9d8fd79c9c5a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A student’s place in a class section, from when they joined to when they left",
+  "purposes": [
+    "class roster",
+    "enrol a student in a class",
+    "dropped classes",
+    "who is in a section"
+  ],
+  "fields": {
+    "student": {
+      "type": "reference",
+      "required": true,
+      "label": "Student",
+      "model": "industry.education.student.student"
+    },
+    "studentName": {
+      "type": "string",
+      "label": "Student name"
+    },
+    "section": {
+      "type": "reference",
+      "required": true,
+      "label": "Section",
+      "model": "industry.education.course.classSection"
+    },
+    "sectionCode": {
+      "type": "string",
+      "label": "Section code"
+    },
+    "status": {
+      "type": "code",
+      "default": "requested",
+      "label": "Status",
+      "reference": "industry.education.enrolment.enrolmentStatus"
+    },
+    "enrolledOn": {
+      "type": "date",
+      "label": "Enrolled on"
+    },
+    "droppedOn": {
+      "type": "date",
+      "label": "Dropped on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0d68d3f3ef906ae4cda001776592514cc06e3e5543ae752eb8df7fe852793a50"
+  }
+}

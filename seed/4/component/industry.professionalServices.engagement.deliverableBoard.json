@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "bb265537-fe84-5bcb-b576-09455661b206",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Deliverables in a column per status up to acceptance",
+  "purposes": [
+    "deliverables board",
+    "what waits for client review",
+    "accepted deliverables"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Deliverables",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.deliverables",
+        "columnField": "status",
+        "columns": {
+          "planned": {
+            "_title": "Planned"
+          },
+          "inProgress": {
+            "_title": "In progress"
+          },
+          "inReview": {
+            "_title": "Client review"
+          },
+          "accepted": {
+            "_title": "Accepted"
+          },
+          "rejected": {
+            "_title": "Rejected"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.dueOn"
+        },
+        "labelField": "title"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Deliverables",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "deliverables": {
+      "type": "path",
+      "default": "$.data.deliverables",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The deliverables"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b36dce8c3ff2551cd005570676a489f51344d58193ae2042332602298dc34ae3"
+  }
+}

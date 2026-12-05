@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "229a3df5-ea2a-5ce9-87ab-e23d19a60c48",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A patient’s history as a timeline of visits and results",
+  "purposes": [
+    "patient history timeline",
+    "what happened at each visit",
+    "recent care of a patient"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "History",
+    "children": {
+      "timeline": {
+        "component": "timeline",
+        "_label": "History",
+        "entries": {
+          "h1": {
+            "title": "Annual check-up",
+            "time": "Nov 4, 2026",
+            "text": "Seen by Dr. Grace Okafor."
+          },
+          "h2": {
+            "title": "Lab results",
+            "time": "Nov 9, 2026",
+            "text": "Results sent to the patient portal."
+          },
+          "h3": {
+            "title": "Follow-up visit",
+            "time": "Dec 2, 2026",
+            "tone": "warning",
+            "text": "Care plan started."
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "History",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2a53b058c98557b271bfd21a7638c86d60afcd98d3a07da4121353e91cab40d2"
+  }
+}

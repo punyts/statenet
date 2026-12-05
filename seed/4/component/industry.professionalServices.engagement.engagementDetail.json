@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "fcd4b2e6-80e4-5311-8a76-4b77775d3d99",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One engagement: its terms beside its SOWs and deliverables",
+  "purposes": [
+    "engagement page",
+    "statements of work of a client",
+    "deliverables of an engagement"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.engagements.globexPortal.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Engagement",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.engagements.globexPortal",
+            "items": {
+              "counterparty": {
+                "_term": "Client",
+                "field": "counterparty"
+              },
+              "partnerName": {
+                "_term": "Partner",
+                "field": "partnerName"
+              },
+              "managerName": {
+                "_term": "Manager",
+                "field": "managerName"
+              },
+              "billingModel": {
+                "_term": "Billing",
+                "field": "billingModel",
+                "options": {
+                  "timeAndMaterials": {
+                    "_label": "Time and materials"
+                  },
+                  "fixedFee": {
+                    "_label": "Fixed fee"
+                  },
+                  "retainer": {
+                    "_label": "Retainer"
+                  },
+                  "milestone": {
+                    "_label": "Milestones"
+                  }
+                }
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "negotiation": {
+                    "_label": "In negotiation"
+                  },
+                  "signed": {
+                    "_label": "Signed"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "expired": {
+                    "_label": "Expired"
+                  },
+                  "terminated": {
+                    "_label": "Terminated"
+                  }
+                }
+              },
+              "fromDate": {
+                "_term": "Starts",
+                "field": "fromDate"
+              },
+              "thruDate": {
+                "_term": "Ends",
+                "field": "thruDate"
+              },
+              "amount": {
+                "_term": "Value",
+                "field": "amount",
+                "format": "currency"
+              }
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "placement": {
+          "span": 2
+        },
+        "active": "sows",
+        "children": {
+          "sows": {
+            "component": "table",
+            "<-items": "$.data.statementsOfWork",
+            "columns": {
+              "title": {
+                "_title": "Statement of work",
+                "field": "title",
+                "minWidth": 120
+              },
+              "number": {
+                "_title": "Number",
+                "field": "number"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "inReview": {
+                    "_label": "In review"
+                  },
+                  "signed": {
+                    "_label": "Signed"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                }
+              },
+              "value": {
+                "_title": "Value",
+                "field": "value",
+                "format": "currency",
+                "align": "end",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Statements of work"
+            }
+          },
+          "deliverables": {
+            "component": "table",
+            "<-items": "$.data.deliverables",
+            "columns": {
+              "title": {
+                "_title": "Deliverable",
+                "field": "title",
+                "minWidth": 120
+              },
+              "dueOn": {
+                "_title": "Due",
+                "field": "dueOn"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "inProgress": {
+                    "_label": "In progress"
+                  },
+                  "inReview": {
+                    "_label": "Client review"
+                  },
+                  "accepted": {
+                    "_label": "Accepted"
+                  },
+                  "rejected": {
+                    "_label": "Rejected"
+                  }
+                }
+              },
+              "ownerName": {
+                "_title": "Owner",
+                "field": "ownerName",
+                "hideBelow": "sm"
+              }
+            },
+            "placement": {
+              "_tab": "Deliverables"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tabs": {
+      "path": "children.tabs.children",
+      "description": "More tabs: staffing, invoices, risks"
+    }
+  },
+  "params": {
+    "engagement": {
+      "type": "path",
+      "default": "$.data.engagements.globexPortal",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The engagement shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50976515d0c10db63e72f9059fc0f6922d7a33636433fcd5a88d2f91cf23f56f"
+  }
+}

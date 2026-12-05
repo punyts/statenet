@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "8e826a03-9847-5652-b6fc-960cb6dde179",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A connection’s settings beside its endpoints, edited in place",
+  "purposes": [
+    "edit endpoints",
+    "set the base URL of a service",
+    "add an endpoint"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.connections.crm.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "settings": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Settings",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "baseUrl": {
+                "component": "textField",
+                "_label": "Base URL",
+                "<-value": "$.data.connections.crm.baseUrl"
+              },
+              "auth": {
+                "component": "selectField",
+                "_label": "Auth",
+                "options": {
+                  "none": {
+                    "_label": "None"
+                  },
+                  "apiKey": {
+                    "_label": "API key"
+                  },
+                  "bearer": {
+                    "_label": "Bearer token"
+                  },
+                  "basic": {
+                    "_label": "Basic"
+                  },
+                  "oauth2": {
+                    "_label": "OAuth 2.0"
+                  }
+                },
+                "<-value": "$.data.connections.crm.auth"
+              },
+              "secret": {
+                "component": "textField",
+                "_label": "Secret",
+                "inputType": "password",
+                "_placeholder": "Kept on the server"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "endpoints": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Endpoints",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.connections.crm.endpoints",
+            "columns": {
+              "method": {
+                "_title": "Method",
+                "field": "method",
+                "minWidth": 120,
+                "edit": "select",
+                "options": {
+                  "get": {
+                    "_label": "GET"
+                  },
+                  "post": {
+                    "_label": "POST"
+                  },
+                  "put": {
+                    "_label": "PUT"
+                  },
+                  "patch": {
+                    "_label": "PATCH"
+                  },
+                  "delete": {
+                    "_label": "DELETE"
+                  }
+                },
+                "width": "110px"
+              },
+              "path": {
+                "_title": "Path",
+                "field": "path",
+                "edit": "text"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "add": {
+                "component": "button",
+                "variant": "soft",
+                "icon": "plus",
+                "_title": "Add endpoint"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "connection": {
+      "type": "path",
+      "default": "$.data.connections.crm",
+      "paths": [
+        "children.settings.children.form.children.baseUrl.<-value"
+      ],
+      "description": "The connection edited"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de1a8b94a60c5ac701b6c2e381033daa2cad3c7178097ae438b884ec7c729da1"
+  }
+}

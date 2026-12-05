@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "385b1967-64b1-5d3f-9a15-e33e710d97ed",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A document filed with a court in a matter: its kind, docket and when it was filed",
+  "purposes": [
+    "court filings of a case",
+    "docket of a matter",
+    "motions filed",
+    "e-filing status"
+  ],
+  "fields": {
+    "matter": {
+      "type": "reference",
+      "required": true,
+      "label": "Matter",
+      "model": "industry.legal.matter.matter"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.legal.filing.filingKind"
+    },
+    "court": {
+      "type": "string",
+      "label": "Court"
+    },
+    "docketNumber": {
+      "type": "string",
+      "label": "Docket number"
+    },
+    "filedBy": {
+      "type": "string",
+      "label": "Filed by"
+    },
+    "filedOn": {
+      "type": "date",
+      "label": "Filed on"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.legal.filing.filingStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:15725a0b6394502d5960e6006017973604701274ee1855e090f3b1d9edcbb214"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "457663e0-be13-50fe-a80d-3192f1a20358",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "routes": {
+      "model": "industry.travel.route.route"
+    },
+    "departures": {
+      "model": "industry.travel.route.scheduledDeparture"
+    }
+  },
+  "params": {},
+  "rules": {
+    "departureFlow": {
+      "when": {
+        "path": "$.data.departures.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>boarding', 'boarding>departed', 'departed>arrived', 'scheduled>delayed', 'scheduled>cancelled', 'delayed>boarding', 'delayed>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "departures.status: not a transition of its machine"
+        }
+      ]
+    },
+    "routeUnique": {
+      "when": {
+        "path": "$.data.routes.{id}.code",
+        "if": "$trigger && count($.data.routes, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "routes: the route is defined already"
+        }
+      ]
+    },
+    "arrivesAfterDeparts": {
+      "when": {
+        "path": "$.data.departures.{id}.arrivesAt",
+        "if": "$trigger && $.data.departures.{id}.departsAt && $trigger <= $.data.departures.{id}.departsAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "departures: a departure arrives after it departs"
+        }
+      ]
+    },
+    "soldWithinSeats": {
+      "when": {
+        "path": "$.data.departures.{id}.seatsSold",
+        "if": "$trigger !== undefined && $.data.departures.{id}.seats !== undefined && $trigger > $.data.departures.{id}.seats"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "departures: more seats sold than there are"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c03460609336f52044a8f325529930e7b6d2c4a94617206eed2d3896dfc00c4e"
+  }
+}

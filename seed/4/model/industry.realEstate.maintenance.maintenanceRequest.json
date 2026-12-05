@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "67cf095d-1e31-5e0b-87a8-d6c41edd72df",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A repair a tenant or staff reported in a unit: what, how urgent, which trade",
+  "purposes": [
+    "report a repair",
+    "maintenance requests from tenants",
+    "open repairs",
+    "something is broken"
+  ],
+  "fields": {
+    "unit": {
+      "type": "reference",
+      "required": true,
+      "label": "Unit",
+      "model": "industry.realEstate.property.unit"
+    },
+    "unitName": {
+      "type": "string",
+      "label": "Unit name"
+    },
+    "reportedBy": {
+      "type": "reference",
+      "label": "Reported by",
+      "model": "industry.realEstate.lease.tenant"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "trade": {
+      "type": "code",
+      "default": "general",
+      "label": "Trade",
+      "reference": "industry.realEstate.maintenance.trade"
+    },
+    "priority": {
+      "type": "code",
+      "default": "normal",
+      "label": "Priority",
+      "reference": "industry.realEstate.maintenance.priority"
+    },
+    "reportedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Reported"
+    },
+    "closedOn": {
+      "type": "date",
+      "label": "Closed"
+    },
+    "entryAllowed": {
+      "type": "boolean",
+      "default": false,
+      "label": "May enter when away"
+    },
+    "status": {
+      "type": "code",
+      "default": "submitted",
+      "label": "Status",
+      "reference": "industry.realEstate.maintenance.requestStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9e156eb53ce49261cdac196265aee55e10fcdb0ae64892dc1819cdec42e5aa3c"
+  }
+}

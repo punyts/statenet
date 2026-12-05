@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "16ba00f2-19c8-516a-be58-1171cc6cbbd1",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A transaction as a cash book entry: in for a credit, out for a debit, fees as fees",
+  "from": "industry.finance.transaction.transaction",
+  "to": "business.accounting.cashEntry",
+  "operations": {
+    "date": {
+      "op": "rename",
+      "field": "bookedOn",
+      "to": "date"
+    },
+    "direction": {
+      "op": "compute",
+      "field": "direction",
+      "expression": "$.creditDebit === 'credit' ? 'in' : 'out'"
+    },
+    "category": {
+      "op": "compute",
+      "field": "category",
+      "expression": "$.kind === 'fee' ? 'fees' : 'other'"
+    },
+    "account": {
+      "op": "compute",
+      "field": "account",
+      "expression": "$.kind === 'cardPayment' ? 'card' : 'bank'"
+    },
+    "memo": {
+      "op": "compute",
+      "field": "memo",
+      "expression": "$.description ? $.description : $.reference"
+    },
+    "dropAccountName": {
+      "op": "remove",
+      "field": "accountName"
+    },
+    "dropReference": {
+      "op": "remove",
+      "field": "reference"
+    },
+    "dropValueDate": {
+      "op": "remove",
+      "field": "valueDate"
+    },
+    "dropCreditDebit": {
+      "op": "remove",
+      "field": "creditDebit"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "dropCounterparty": {
+      "op": "remove",
+      "field": "counterpartyName"
+    },
+    "dropDescription": {
+      "op": "remove",
+      "field": "description"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:696c8b06a4993a24227e027b98804a5d3f0ae6580ade655106410cce5b4d7a95"
+  }
+}

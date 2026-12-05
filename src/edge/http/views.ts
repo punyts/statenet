@@ -6,7 +6,7 @@ import { SCREENS_APP } from '../screens/ScreensPage.js';
 import { METHODS } from '../stores/connections.js';
 import { FIELD_TYPES, SIDE, SIDE_APP, SIDE_BLANK, SIDE_FIELDS, SIDE_HEARING } from '../side/SidePage.js';
 import { STATENET, STATENET_APP, STATENET_HEARING } from '../statenet/StatenetPage.js';
-import { THEME, THEME_APP, THEME_HEARING } from '../theme/ThemePage.js';
+import { THEME, THEME_APP, THEME_DEFAULT_PRESET, THEME_HEARING, themePresetChoices } from '../theme/ThemePage.js';
 import { SCRIPT_TEXTS } from './text.js';
 import { HEARING_JS, hearingJs } from './raised.js';
 import { COMMANDS_TEXT_JS } from './pressActions.js';
@@ -864,8 +864,8 @@ async function addUnder(node) {
                 });
             }
             case 'theme': {
-                const presets = ['clean', 'moody', 'playful', 'professional'];
-                return addForm(node, T['views.newTheme'], { name: T['views.themeName'], choice: { label: T['views.preset'], values: presets, texts: presets.map((each) => T['views.preset.' + each]) } }, async (form) => {
+                const presets = ${JSON.stringify(themePresetChoices())};
+                return addForm(node, T['views.newTheme'], { name: T['views.themeName'], choice: { label: T['views.preset'], values: presets.map((each) => each.name), texts: presets.map((each) => each.title) } }, async (form) => {
                     if (await change('theme', { action: 'create', theme: (form.name || '').trim(), preset: form.choice })) await added();
                 });
             }
@@ -1370,7 +1370,7 @@ async function themeHeard(name, payload) {
         case 'add': if (value) { const answer = await change('theme', { action: 'add', theme: value }); if (answer) await loadTheme(answer.theme); else pageWrite({ adding: '' }); } return;
         case 'create': {
             // The name is the one typed in the page, beside the preset
-            const preset = theme && theme.presets.includes(value) ? value : 'clean';
+            const preset = theme && theme.presets.includes(value) ? value : ${JSON.stringify(THEME_DEFAULT_PRESET)};
             const chosen = newThemeName();
             if (!chosen) { says(T['views.themeNameNeeded'], true); return; }
             const answer = await change('theme', { action: 'create', theme: chosen, preset });

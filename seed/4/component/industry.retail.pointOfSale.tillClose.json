@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "6d69bab6-cbce-5b44-ba1a-77cb6479fcaf",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Close a till: count the cash and see the over or short",
+  "purposes": [
+    "cash up a till",
+    "end of shift count",
+    "till over and short"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Close till",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "session": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Session",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.tillSessions.bk1204",
+            "items": {
+              "cashierName": {
+                "_term": "Cashier",
+                "field": "cashierName"
+              },
+              "openedAt": {
+                "_term": "Opened",
+                "field": "openedAt",
+                "format": "dateTime"
+              },
+              "openingFloat": {
+                "_term": "Float",
+                "field": "openingFloat",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "cashTaken": {
+                "_term": "Cash taken",
+                "field": "cashTaken",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "count": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Count",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "counted": {
+                "component": "numberField",
+                "_label": "Counted cash",
+                "<-value": "$.data.tillSessions.bk1204.countedCash"
+              },
+              "note": {
+                "component": "textareaField",
+                "_label": "Note",
+                "rows": 3
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Close till",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Close till",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "session": {
+      "type": "path",
+      "default": "$.data.tillSessions.bk1204",
+      "paths": [
+        "children.session.children.terms.<-record"
+      ],
+      "description": "The till session closed"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f76232d683fda9b2c2316a9e841bda8bef4643b6939d6c0691aa5e9763e3907c"
+  }
+}

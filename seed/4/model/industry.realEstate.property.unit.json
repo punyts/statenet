@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "669d8386-da5b-59dd-8591-65e87f5a2cbb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A unit of a building that can be let or sold: its size, rooms, rent and status",
+  "purposes": [
+    "apartments and suites",
+    "vacant units",
+    "unit size and rent",
+    "rentable space"
+  ],
+  "fields": {
+    "building": {
+      "type": "reference",
+      "required": true,
+      "label": "Building",
+      "model": "industry.realEstate.property.building"
+    },
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Unit"
+    },
+    "floor": {
+      "type": "integer",
+      "label": "Floor"
+    },
+    "area": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Area (sq ft)"
+    },
+    "bedrooms": {
+      "type": "integer",
+      "default": 0,
+      "label": "Bedrooms"
+    },
+    "bathrooms": {
+      "type": "number",
+      "default": 1,
+      "label": "Bathrooms"
+    },
+    "marketRent": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Market rent"
+    },
+    "status": {
+      "type": "code",
+      "default": "notReady",
+      "label": "Status",
+      "reference": "industry.realEstate.property.unitStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f3df9c72954aeaca67ebafbb362e116f34cc66c91382cd383a1237307664d2f"
+  }
+}

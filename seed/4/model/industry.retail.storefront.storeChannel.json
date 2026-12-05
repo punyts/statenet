@@ -1,0 +1,45 @@
+{
+  "@part": {
+    "id": "6e50ff04-9a8a-5734-9d89-227f7cc4e454",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A sales channel a store serves, with its own address or handle",
+  "purposes": [
+    "sales channels",
+    "click and collect stores",
+    "where we sell online"
+  ],
+  "fields": {
+    "store": {
+      "type": "reference",
+      "required": true,
+      "label": "Store",
+      "model": "industry.retail.storefront.store"
+    },
+    "channel": {
+      "type": "code",
+      "required": true,
+      "label": "Channel",
+      "reference": "industry.retail.storefront.channel"
+    },
+    "handle": {
+      "type": "string",
+      "label": "Address or handle"
+    },
+    "pickup": {
+      "type": "boolean",
+      "default": false,
+      "label": "Pickup here"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "label": "Active"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c0c422a486e8dd2181ac6bfcb1a5ce9b04ae7259c82c22574d60afdb4e01eb76"
+  }
+}

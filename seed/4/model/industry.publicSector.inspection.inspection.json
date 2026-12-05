@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "79ebabd0-d0b9-557c-928f-14e35632d9ca",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An inspection of a site for a permit or license: when, by whom and the result",
+  "purposes": [
+    "schedule an inspection",
+    "inspections today",
+    "failed inspections",
+    "inspector route"
+  ],
+  "fields": {
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "industry.publicSector.inspection.inspectionType"
+    },
+    "permit": {
+      "type": "reference",
+      "label": "Permit",
+      "model": "industry.publicSector.permit.permitApplication"
+    },
+    "license": {
+      "type": "reference",
+      "label": "License",
+      "model": "industry.publicSector.license.license"
+    },
+    "siteAddress": {
+      "type": "string",
+      "required": true,
+      "label": "Site"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "inspector": {
+      "type": "string",
+      "label": "Inspector"
+    },
+    "scheduledAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Scheduled"
+    },
+    "completedAt": {
+      "type": "dateTime",
+      "label": "Completed"
+    },
+    "notes": {
+      "type": "string",
+      "label": "Notes"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "industry.publicSector.inspection.inspectionStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:959a5a5cef69272f82c726d84541a97b08a2e950b17a4192abe2fedffe8f236d"
+  }
+}

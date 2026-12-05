@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "a5e93855-c300-536c-94d7-2e8dbeddc4ac",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A visit of a prospect to a listed unit with the agent and the outcome",
+  "purposes": [
+    "book a viewing",
+    "showings this week",
+    "prospects who viewed a unit"
+  ],
+  "fields": {
+    "listing": {
+      "type": "reference",
+      "required": true,
+      "label": "Listing",
+      "model": "industry.realEstate.listing.unitListing"
+    },
+    "listingTitle": {
+      "type": "string",
+      "label": "Listing name"
+    },
+    "prospectName": {
+      "type": "string",
+      "required": true,
+      "label": "Prospect"
+    },
+    "prospectEmail": {
+      "type": "string",
+      "label": "Prospect email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "prospectPhone": {
+      "type": "string",
+      "label": "Prospect phone",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "agent": {
+      "type": "string",
+      "label": "Agent"
+    },
+    "feedback": {
+      "type": "string",
+      "label": "Feedback"
+    },
+    "status": {
+      "type": "code",
+      "default": "requested",
+      "label": "Status",
+      "reference": "industry.realEstate.listing.showingStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fd66d5ba2275ed0957453c365d08d2ae84e373167b17292ed5d9de02a51ddc07"
+  }
+}

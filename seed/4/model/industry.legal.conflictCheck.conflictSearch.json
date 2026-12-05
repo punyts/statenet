@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "8a3509f9-088f-54ca-88f2-5f6439fa6f23",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A search of the firm’s records for the parties of a new matter, and its outcome",
+  "purposes": [
+    "conflict check before intake",
+    "clear a new matter",
+    "conflicts of interest",
+    "waivers"
+  ],
+  "fields": {
+    "matter": {
+      "type": "reference",
+      "label": "Matter",
+      "model": "industry.legal.matter.matter"
+    },
+    "matterTitle": {
+      "type": "string",
+      "required": true,
+      "label": "Matter"
+    },
+    "searchedNames": {
+      "type": "string",
+      "required": true,
+      "label": "Names searched",
+      "description": "The prospective client and adverse parties, separated by semicolons"
+    },
+    "requestedBy": {
+      "type": "string",
+      "label": "Requested by"
+    },
+    "requestedOn": {
+      "type": "date",
+      "label": "Requested on"
+    },
+    "hitCount": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Hits"
+    },
+    "status": {
+      "type": "code",
+      "default": "requested",
+      "label": "Status",
+      "reference": "industry.legal.conflictCheck.searchStatus"
+    },
+    "decidedBy": {
+      "type": "string",
+      "label": "Decided by"
+    },
+    "decidedOn": {
+      "type": "date",
+      "label": "Decided on"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:42197f7362abf2b5ca87784ce5b084e3a78671979ce4d2b9682ebb797692c5cf"
+  }
+}

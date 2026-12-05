@@ -1,0 +1,125 @@
+{
+  "@part": {
+    "id": "66864829-b3cf-5eaa-ad25-b849cc3fcb6d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Fare classes side by side as cards: bags, refunds, change fee",
+  "purposes": [
+    "compare fares",
+    "choose a fare",
+    "what each fare includes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Choose a fare",
+    "children": {
+      "cabins": {
+        "component": "segmented",
+        "_label": "Cabin",
+        "value": "economy",
+        "options": {
+          "economy": {
+            "_label": "Economy"
+          },
+          "premiumEconomy": {
+            "_label": "Premium economy"
+          },
+          "business": {
+            "_label": "Business"
+          },
+          "first": {
+            "_label": "First"
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.fareClasses",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.code",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "cabin": {
+                  "_term": "Cabin",
+                  "field": "cabin",
+                  "options": {
+                    "economy": {
+                      "_label": "Economy"
+                    },
+                    "premiumEconomy": {
+                      "_label": "Premium economy"
+                    },
+                    "business": {
+                      "_label": "Business"
+                    },
+                    "first": {
+                      "_label": "First"
+                    }
+                  }
+                },
+                "bags": {
+                  "_term": "Checked bags",
+                  "field": "bags"
+                },
+                "refundable": {
+                  "_term": "Refundable",
+                  "field": "refundable"
+                },
+                "changeFee": {
+                  "_term": "Change fee",
+                  "field": "changeFee",
+                  "format": "currency",
+                  "currency": "CAD"
+                },
+                "earnsPercent": {
+                  "_term": "Miles earned (%)",
+                  "field": "earnsPercent"
+                }
+              }
+            },
+            "pick": {
+              "component": "button",
+              "variant": "soft",
+              "_title": "Select"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Choose a fare",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "classes": {
+      "type": "path",
+      "default": "$.data.fareClasses",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The fare classes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:25d2b6b1033c455ca3b963cca6f583d7799bd622e8ec2544d7539ba6fbf011e5"
+  }
+}

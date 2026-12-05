@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "99c0352b-9276-57ea-8fe3-0d2a587e94f6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Court deadlines on a month calendar by due date",
+  "purposes": [
+    "docket calendar",
+    "deadlines this month",
+    "court dates"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Deadlines",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "dueOn",
+        "titleField": "title",
+        "<-records": "$.data.courtDeadlines"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Deadlines",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "deadlines": {
+      "type": "path",
+      "default": "$.data.courtDeadlines",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The deadlines shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:53a06a9454177df26775940813d5ae521a6fe8ea90e426927fa3e17e58f96abd"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "e5c4ee37-eec4-5c3e-86ee-6d51464b2501",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A property an owner holds: its address, type, buildings and where it is",
+  "purposes": [
+    "property portfolio",
+    "properties we own or manage",
+    "property addresses on a map",
+    "real estate holdings"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "industry.realEstate.property.propertyType"
+    },
+    "owner": {
+      "type": "reference",
+      "label": "Owner",
+      "model": "common.party.party"
+    },
+    "ownerName": {
+      "type": "string",
+      "label": "Owner name"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "address": {
+      "type": "string",
+      "label": "Address"
+    },
+    "city": {
+      "type": "string",
+      "label": "City"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "acquiredOn": {
+      "type": "date",
+      "label": "Acquired"
+    },
+    "value": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Value"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:64ba8c0eb1e7bf6754f94f889c5711a877f51e2733858d56064d79700620c87e"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "3b234f56-b4e9-58f3-8d52-69ac25a39f6a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How a product is made: its revision and the ordered operation steps",
+  "purposes": [
+    "routing of a product",
+    "how a part is made",
+    "bill of operations",
+    "released routings"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business.product.product"
+    },
+    "productName": {
+      "type": "string",
+      "label": "Product name"
+    },
+    "revision": {
+      "type": "string",
+      "label": "Revision"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.manufacturing.routing.routingStatus"
+    },
+    "effectiveFrom": {
+      "type": "date",
+      "label": "Effective from"
+    },
+    "totalMinutes": {
+      "type": "number",
+      "default": 0,
+      "label": "Minutes per unit"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d0705f99182614d116dcdb2b102297a360470bcc445fbb436440accb8f89f184"
+  }
+}

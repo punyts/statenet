@@ -1,0 +1,86 @@
+{
+  "@part": {
+    "id": "62bbfbf8-0951-5127-a8a4-3be3edf692fa",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A financial account at an institution: its kind, holder, currency and balance",
+  "purposes": [
+    "bank accounts",
+    "accounts of a customer",
+    "account balances",
+    "open or close an account"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.finance.account.accountKind"
+    },
+    "accountNumber": {
+      "type": "string",
+      "label": "Account number",
+      "description": "Kept on the authority only, never sent to a browser",
+      "sensitive": true
+    },
+    "iban": {
+      "type": "string",
+      "label": "IBAN",
+      "description": "Kept on the authority only, never sent to a browser",
+      "sensitive": true
+    },
+    "maskedNumber": {
+      "type": "string",
+      "label": "Number",
+      "description": "The last four digits for display, such as •••• 4821"
+    },
+    "holder": {
+      "type": "reference",
+      "label": "Holder",
+      "model": "common.party.party"
+    },
+    "holderName": {
+      "type": "string",
+      "label": "Holder name"
+    },
+    "institution": {
+      "type": "string",
+      "label": "Institution"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "label": "Balance"
+    },
+    "status": {
+      "type": "code",
+      "default": "pending",
+      "label": "Status",
+      "reference": "industry.finance.account.accountStatus"
+    },
+    "openedOn": {
+      "type": "date",
+      "label": "Opened on"
+    },
+    "closedOn": {
+      "type": "date",
+      "label": "Closed on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:559425cf3bd004aa84fcf1585443533d8d149608d00c4fbb52538844419255ce"
+  }
+}

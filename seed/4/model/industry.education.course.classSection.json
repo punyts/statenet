@@ -1,0 +1,86 @@
+{
+  "@part": {
+    "id": "ff019837-540c-590c-a823-bdca78e01bc5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A class section of a course in a term: its teacher, room and places",
+  "purposes": [
+    "class sections of a term",
+    "who teaches a class",
+    "sections with places left"
+  ],
+  "fields": {
+    "course": {
+      "type": "reference",
+      "required": true,
+      "label": "Course",
+      "model": "industry.education.course.course"
+    },
+    "courseTitle": {
+      "type": "string",
+      "label": "Course name"
+    },
+    "sectionCode": {
+      "type": "string",
+      "required": true,
+      "label": "Section"
+    },
+    "term": {
+      "type": "string",
+      "required": true,
+      "label": "Term"
+    },
+    "teacher": {
+      "type": "reference",
+      "label": "Teacher",
+      "model": "common.party.party"
+    },
+    "teacherName": {
+      "type": "string",
+      "label": "Teacher name"
+    },
+    "room": {
+      "type": "string",
+      "label": "Room"
+    },
+    "capacity": {
+      "type": "integer",
+      "default": 30,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Places"
+    },
+    "enrolled": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Enrolled"
+    },
+    "startsOn": {
+      "type": "date",
+      "label": "Starts"
+    },
+    "endsOn": {
+      "type": "date",
+      "label": "Ends"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "industry.education.course.sectionStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8f6ec99336ad4111af2baefad941e1a5e41ca9601383bb3cc0caea1881742705"
+  }
+}

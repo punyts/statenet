@@ -1,0 +1,34 @@
+{
+  "@part": {
+    "id": "1f60fe8e-0202-5855-84f2-e4bb4bc36e9a",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A run’s output as a stock receipt of the finished item",
+  "from": "industry.manufacturing.productionRun.productionOutput",
+  "to": "business.inventory.movement",
+  "operations": {
+    "receipt": {
+      "op": "add",
+      "field": "reason",
+      "default": "receipt"
+    },
+    "note": {
+      "op": "compute",
+      "field": "note",
+      "expression": "'Output of run ' + $.run + ', lot ' + $.lot"
+    },
+    "dropRun": {
+      "op": "remove",
+      "field": "run"
+    },
+    "dropLot": {
+      "op": "remove",
+      "field": "lot"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:be07f0ea3cf52328f3d6cffd254bc0c18f2a2034c3c02418ccdb8bc087a48a15"
+  }
+}

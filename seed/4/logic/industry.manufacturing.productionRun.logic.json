@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "10cfb9e7-508a-5bf1-8c89-cef7b2bab473",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "productionRuns": {
+      "model": "industry.manufacturing.productionRun.productionRun"
+    }
+  },
+  "params": {},
+  "rules": {
+    "runFlow": {
+      "when": {
+        "path": "$.data.productionRuns.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>released', 'released>running', 'running>completed', 'completed>closed', 'planned>cancelled', 'released>cancelled', 'released>planned']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "productionRuns.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.productionRuns.{id}.number",
+        "if": "$trigger && count($.data.productionRuns, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "productionRuns: the number is taken"
+        }
+      ]
+    },
+    "completedOn": {
+      "when": {
+        "path": "$.data.productionRuns.{id}.status",
+        "is": "completed",
+        "if": "!$.data.productionRuns.{id}.completedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.productionRuns.{id}.completedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "scrapWithinProduced": {
+      "when": {
+        "path": "$.data.productionRuns.{id}.scrapQuantity",
+        "if": "$trigger !== undefined && $.data.productionRuns.{id}.producedQuantity !== undefined && $trigger > $.data.productionRuns.{id}.producedQuantity"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "productionRuns: more scrap than units produced"
+        }
+      ]
+    },
+    "productionRunsThruAfterFrom": {
+      "when": {
+        "path": "$.data.productionRuns.{id}.plannedEnd",
+        "if": "$trigger && $.data.productionRuns.{id}.plannedStart && $trigger < $.data.productionRuns.{id}.plannedStart"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "productionRuns: plannedEnd before plannedStart"
+        }
+      ]
+    },
+    "productionRunsFromBeforeThru": {
+      "when": {
+        "path": "$.data.productionRuns.{id}.plannedStart",
+        "if": "$trigger && $.data.productionRuns.{id}.plannedEnd && $trigger > $.data.productionRuns.{id}.plannedEnd"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "productionRuns: plannedStart after plannedEnd"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5cb117d2f44d5559796193129741ce9b06f4e16353d619cb7f889a82e3779b41"
+  }
+}

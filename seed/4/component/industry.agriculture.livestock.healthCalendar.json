@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "8bea27af-92cb-5212-b2cd-7745331f0a88",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Vaccinations, treatments and checks on a month calendar",
+  "purposes": [
+    "herd health calendar",
+    "vaccinations this month",
+    "vet visits"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Health calendar",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-11-01",
+        "startField": "date",
+        "titleField": "animalTag",
+        "<-records": "$.data.healthEvents"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Health calendar",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "events": {
+      "type": "path",
+      "default": "$.data.healthEvents",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The health events"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:593d653906cf194054a53a11c72514da20ba0eaff732cea52f3512426241e6cb"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "@part": {
+    "id": "99999710-3332-5150-a6d8-7b6cabf1ccf3",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Public parts as cards with their kind, installs and rating",
+  "purposes": [
+    "browse the gallery",
+    "find a theme or model to install",
+    "popular parts"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Gallery",
+    "children": {
+      "kinds": {
+        "component": "segmented",
+        "_label": "Kind",
+        "value": "all",
+        "options": {
+          "all": {
+            "_label": "All"
+          },
+          "app": {
+            "_label": "Apps"
+          },
+          "theme": {
+            "_label": "Themes"
+          },
+          "model": {
+            "_label": "Models"
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.listings",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.ownerName",
+          "children": {
+            "text": {
+              "component": "text",
+              "<-_text": "$row.summary",
+              "truncate": 2
+            },
+            "rating": {
+              "component": "rating",
+              "_label": "Rating",
+              "readonly": true,
+              "<-value": "$row.rating"
+            },
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "kind": {
+                  "_term": "Kind",
+                  "field": "kind",
+                  "options": {
+                    "app": {
+                      "_label": "App"
+                    },
+                    "theme": {
+                      "_label": "Theme"
+                    },
+                    "model": {
+                      "_label": "Model"
+                    },
+                    "component": {
+                      "_label": "Component"
+                    },
+                    "pattern": {
+                      "_label": "Pattern"
+                    },
+                    "logic": {
+                      "_label": "Logic"
+                    },
+                    "dataset": {
+                      "_label": "Dataset"
+                    }
+                  }
+                },
+                "installs": {
+                  "_term": "Installs",
+                  "field": "installs",
+                  "format": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Gallery",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "listings": {
+      "type": "path",
+      "default": "$.data.listings",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The listings"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fba3d1a1a9e0e91e78300bbac44521d284f00aed708af8c49d468e46e2b38427"
+  }
+}

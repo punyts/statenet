@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "81db6256-e3d6-51c4-95ec-ba6b6476d4c6",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An aircraft, train set, coach or vessel of a carrier: its type, seats and status",
+  "purposes": [
+    "fleet list",
+    "aircraft and seats",
+    "vehicles in maintenance",
+    "which plane flies a route"
+  ],
+  "fields": {
+    "carrier": {
+      "type": "reference",
+      "required": true,
+      "label": "Carrier",
+      "model": "industry.travel.carrier.carrier"
+    },
+    "registration": {
+      "type": "string",
+      "required": true,
+      "label": "Registration"
+    },
+    "type": {
+      "type": "string",
+      "label": "Type"
+    },
+    "seats": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Seats"
+    },
+    "status": {
+      "type": "code",
+      "default": "inService",
+      "label": "Status",
+      "reference": "industry.travel.carrier.vehicleStatus"
+    },
+    "inServiceSince": {
+      "type": "date",
+      "label": "In service since"
+    }
+  },
+  "subtypes": {
+    "aircraft": {
+      "summary": "An airplane",
+      "fields": {
+        "icaoType": {
+          "type": "string",
+          "label": "ICAO type"
+        },
+        "rangeKm": {
+          "type": "integer",
+          "label": "Range (km)"
+        }
+      }
+    },
+    "trainSet": {
+      "summary": "A train of coupled cars",
+      "fields": {
+        "cars": {
+          "type": "integer",
+          "label": "Cars"
+        }
+      }
+    },
+    "road": {
+      "summary": "A coach or bus",
+      "fields": {
+        "accessible": {
+          "type": "boolean",
+          "default": true,
+          "label": "Step-free"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:57945c4326aeb4dbe511a5acc5fdedbb47b9194d0ae72ed254935ecef83f608f"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "619e02af-aa5f-5a92-9526-487dc3e28646",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An app’s texts in English beside each language, edited in place",
+  "purposes": [
+    "translation table",
+    "edit texts in German, Spanish and French",
+    "texts with no translation"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Texts",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "localeTextsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.localeTexts",
+        "columns": {
+          "en": {
+            "_title": "English",
+            "field": "en",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "de": {
+            "_title": "German",
+            "field": "de",
+            "sortable": true,
+            "edit": "text"
+          },
+          "es": {
+            "_title": "Spanish",
+            "field": "es",
+            "sortable": true,
+            "hideBelow": "sm",
+            "edit": "text"
+          },
+          "fr": {
+            "_title": "French",
+            "field": "fr",
+            "sortable": true,
+            "hideBelow": "sm",
+            "edit": "text"
+          },
+          "key": {
+            "_title": "Key",
+            "field": "key",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#localeTextsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Texts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.localeTexts",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:32f60c1a5fbbd4971c72a9c3065ef9436b5f613a9fdb0d653cd4263a3f15d428"
+  }
+}

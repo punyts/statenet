@@ -1,0 +1,111 @@
+{
+  "@part": {
+    "id": "55cb28dc-4518-5a3c-bc24-7b35af20e1a4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Utilization by person and period against target",
+  "purposes": [
+    "utilization report",
+    "utilization by period",
+    "people under target"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Utilization",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "utilizationSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.utilization",
+        "columns": {
+          "personName": {
+            "_title": "Person",
+            "field": "personName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "utilization": {
+            "_title": "Utilization (%)",
+            "field": "utilization",
+            "sortable": true,
+            "align": "end"
+          },
+          "period": {
+            "_title": "Period",
+            "field": "period",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "billableHours": {
+            "_title": "Billable",
+            "field": "billableHours",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "total": "sum"
+          },
+          "availableHours": {
+            "_title": "Available",
+            "field": "availableHours",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "total": "sum"
+          },
+          "target": {
+            "_title": "Target (%)",
+            "field": "target",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          }
+        },
+        "<-filter": "#utilizationSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "period"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Utilization",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.utilization",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c6a13450bee4f58b30d8fd35896ab0043e9f6d9c5aba638b6da39951d069ce6b"
+  }
+}

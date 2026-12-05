@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "ce614aa5-88db-5146-ba49-fb559ce30be6",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "inspectionResults": {
+      "model": "industry.manufacturing.qualityInspection.inspectionResult"
+    },
+    "nonconformances": {
+      "model": "industry.manufacturing.qualityInspection.nonconformance"
+    }
+  },
+  "params": {},
+  "rules": {
+    "ncrFlow": {
+      "when": {
+        "path": "$.data.nonconformances.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['open>contained', 'contained>corrective', 'corrective>closed', 'open>closed', 'contained>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "nonconformances.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.nonconformances.{id}.number",
+        "if": "$trigger && count($.data.nonconformances, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "nonconformances: the number is taken"
+        }
+      ]
+    },
+    "closedOn": {
+      "when": {
+        "path": "$.data.nonconformances.{id}.status",
+        "is": "closed",
+        "if": "!$.data.nonconformances.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.nonconformances.{id}.closedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "outcomeFromMeasure": {
+      "when": {
+        "path": "$.data.inspectionResults.{id}.measured",
+        "if": "$.data.inspectionResults.{id}.lowerLimit !== undefined && $.data.inspectionResults.{id}.upperLimit !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.inspectionResults.{id}.outcome",
+          "value": "{{ $trigger >= $.data.inspectionResults.{id}.lowerLimit && $trigger <= $.data.inspectionResults.{id}.upperLimit ? 'pass' : 'fail' }}"
+        }
+      ]
+    },
+    "nonconformancesThruAfterFrom": {
+      "when": {
+        "path": "$.data.nonconformances.{id}.closedOn",
+        "if": "$trigger && $.data.nonconformances.{id}.raisedOn && $trigger < $.data.nonconformances.{id}.raisedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "nonconformances: closedOn before raisedOn"
+        }
+      ]
+    },
+    "nonconformancesFromBeforeThru": {
+      "when": {
+        "path": "$.data.nonconformances.{id}.raisedOn",
+        "if": "$trigger && $.data.nonconformances.{id}.closedOn && $trigger > $.data.nonconformances.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "nonconformances: raisedOn after closedOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b0a3a59814935df57477b6f299285b42a68d2c21f4c01934b3d70c1e1abed514"
+  }
+}

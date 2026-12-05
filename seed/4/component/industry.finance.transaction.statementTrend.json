@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "3a323488-4dcc-58b9-8714-56058bdbfac4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Credits and debits per statement as bars, with the closing balances",
+  "purposes": [
+    "money in and out per month",
+    "statement history chart",
+    "closing balance trend"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Statements",
+    "children": {
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "In and out",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.statements",
+            "x": "periodEnd",
+            "series": {
+              "credits": {
+                "field": "credits",
+                "_label": "Credits"
+              },
+              "debits": {
+                "field": "debits",
+                "_label": "Debits"
+              }
+            },
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "table": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Statements",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.statements",
+            "columns": {
+              "accountName": {
+                "_title": "Account",
+                "field": "accountName",
+                "minWidth": 120
+              },
+              "periodEnd": {
+                "_title": "Period end",
+                "field": "periodEnd"
+              },
+              "closingBalance": {
+                "_title": "Closing",
+                "field": "closingBalance",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Statements",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "statements": {
+      "type": "path",
+      "default": "$.data.statements",
+      "paths": [
+        "children.chart.children.chart.<-records"
+      ],
+      "description": "The statements"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b17dba30a911b23c87e3d0c32664f8169f22eeb7352029f40015a266d5c5f615"
+  }
+}

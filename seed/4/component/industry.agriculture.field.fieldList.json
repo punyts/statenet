@@ -1,0 +1,160 @@
+{
+  "@part": {
+    "id": "b8695340-37d9-5f7f-b859-beec43a281ab",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every field with its area, soil, pH and use",
+  "purposes": [
+    "list of fields",
+    "fields by soil type",
+    "hectares per field"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Fields",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "farmFieldsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New field"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.farmFields",
+        "columns": {
+          "name": {
+            "_title": "Field",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "cropped": {
+                "_label": "Cropped"
+              },
+              "fallow": {
+                "_label": "Fallow"
+              },
+              "pasture": {
+                "_label": "Pasture"
+              },
+              "retired": {
+                "_label": "Retired"
+              }
+            }
+          },
+          "area": {
+            "_title": "Area (ha)",
+            "field": "area",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "total": "sum"
+          },
+          "soilTexture": {
+            "_title": "Soil",
+            "field": "soilTexture",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "sand": {
+                "_label": "Sand"
+              },
+              "sandyLoam": {
+                "_label": "Sandy loam"
+              },
+              "loam": {
+                "_label": "Loam"
+              },
+              "siltLoam": {
+                "_label": "Silt loam"
+              },
+              "clayLoam": {
+                "_label": "Clay loam"
+              },
+              "clay": {
+                "_label": "Clay"
+              }
+            }
+          },
+          "ph": {
+            "_title": "pH",
+            "field": "ph",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "irrigation": {
+            "_title": "Irrigation",
+            "field": "irrigation",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "none": {
+                "_label": "Rain-fed"
+              },
+              "pivot": {
+                "_label": "Center pivot"
+              },
+              "drip": {
+                "_label": "Drip"
+              },
+              "flood": {
+                "_label": "Flood"
+              }
+            }
+          }
+        },
+        "<-filter": "#farmFieldsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Fields",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.farmFields",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ed910194e2cde3dfa4854ef749542ec47ed8ab5825bf01df8c7e1852165797cf"
+  }
+}

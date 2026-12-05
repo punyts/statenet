@@ -1,0 +1,78 @@
+{
+  "@part": {
+    "id": "32613685-bc8e-5921-859e-47f94afcd3ec",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An animal by its ear tag: breed, sex, birth, weight, parents and status",
+  "purposes": [
+    "animal records",
+    "ear tags",
+    "weights of the herd",
+    "calves born this year"
+  ],
+  "fields": {
+    "tag": {
+      "type": "string",
+      "required": true,
+      "label": "Ear tag"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "herd": {
+      "type": "reference",
+      "label": "Herd",
+      "model": "industry.agriculture.livestock.herd"
+    },
+    "species": {
+      "type": "code",
+      "required": true,
+      "label": "Species",
+      "reference": "industry.agriculture.livestock.species"
+    },
+    "breed": {
+      "type": "string",
+      "label": "Breed"
+    },
+    "sex": {
+      "type": "code",
+      "label": "Sex",
+      "reference": "industry.agriculture.livestock.sex"
+    },
+    "birthDate": {
+      "type": "date",
+      "label": "Born"
+    },
+    "weight": {
+      "type": "quantity",
+      "label": "Weight",
+      "units": "universal.quantity.massUnit"
+    },
+    "dam": {
+      "type": "reference",
+      "label": "Dam",
+      "model": "industry.agriculture.livestock.animal"
+    },
+    "sire": {
+      "type": "reference",
+      "label": "Sire",
+      "model": "industry.agriculture.livestock.animal"
+    },
+    "status": {
+      "type": "code",
+      "default": "active",
+      "label": "Status",
+      "reference": "industry.agriculture.livestock.animalStatus"
+    },
+    "soldOn": {
+      "type": "date",
+      "label": "Sold"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:883c1f5d6c40f086d6eb720f4528d3f464c91a5bbb2c9eeed8f5e53bc37f375b"
+  }
+}

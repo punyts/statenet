@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "34e11850-59a0-56c8-bec5-5b9ed19e8430",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A node of an owner’s tree: an owner, a kind or a part",
+  "purposes": [
+    "owner tree",
+    "parts of an owner by kind",
+    "radial tree of a workspace"
+  ],
+  "fields": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "label": "Label"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "industry.software.editor.partKind"
+    },
+    "parent": {
+      "type": "reference",
+      "label": "Inside",
+      "model": "industry.software.editor.treeNode"
+    },
+    "owner": {
+      "type": "string",
+      "label": "Owner"
+    },
+    "version": {
+      "type": "string",
+      "label": "Version"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0bb92608232d7e0d682b334389f271287d603deede5dd42b4d83367b6256fb42"
+  }
+}

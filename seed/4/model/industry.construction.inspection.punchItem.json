@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "91c36daa-7001-5fa9-b6ab-a66027de6019",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Work left to finish or fix, where, by which trade and by when",
+  "purposes": [
+    "punch list",
+    "items to fix before handover",
+    "open punch items by trade"
+  ],
+  "fields": {
+    "site": {
+      "type": "reference",
+      "required": true,
+      "label": "Site",
+      "model": "industry.construction.site.jobSite"
+    },
+    "inspection": {
+      "type": "reference",
+      "label": "Inspection",
+      "model": "industry.construction.inspection.siteInspection"
+    },
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "location": {
+      "type": "string",
+      "label": "Location"
+    },
+    "trade": {
+      "type": "code",
+      "label": "Trade",
+      "reference": "industry.construction.bid.csiDivision"
+    },
+    "assignee": {
+      "type": "string",
+      "label": "Assignee"
+    },
+    "dueOn": {
+      "type": "date",
+      "label": "Due"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "industry.construction.inspection.punchStatus"
+    },
+    "closedOn": {
+      "type": "date",
+      "label": "Closed"
+    },
+    "photo": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Photo",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a984b7678ecce316bff8795009cfbf48a37601bdc7651ea180afd81f4670e04"
+  }
+}

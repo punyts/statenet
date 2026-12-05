@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "00a3d74f-3b5c-5457-be6a-3e04a8585338",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "One approver’s decision on a change order, in turn",
+  "purposes": [
+    "change order approvals",
+    "who has to sign a change",
+    "approval flow"
+  ],
+  "fields": {
+    "changeOrder": {
+      "type": "reference",
+      "required": true,
+      "label": "Change order",
+      "model": "industry.construction.changeOrder.changeOrder"
+    },
+    "step": {
+      "type": "integer",
+      "default": 1,
+      "label": "Step"
+    },
+    "approver": {
+      "type": "string",
+      "required": true,
+      "label": "Approver"
+    },
+    "role": {
+      "type": "string",
+      "label": "Role"
+    },
+    "decision": {
+      "type": "code",
+      "default": "pending",
+      "label": "Decision",
+      "reference": "industry.construction.changeOrder.approvalDecision"
+    },
+    "decidedOn": {
+      "type": "date",
+      "label": "Decided"
+    },
+    "comment": {
+      "type": "string",
+      "label": "Comment"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d5b361ea183d422b1961b82f230167f13029f4b133136202c2cf4d07fdab912a"
+  }
+}

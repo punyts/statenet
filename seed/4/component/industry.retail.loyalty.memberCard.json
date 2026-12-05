@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "0879c93a-2b86-589e-966e-8c65bdb0a222",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A member’s balance and tier beside their points history",
+  "purposes": [
+    "loyalty card",
+    "my points",
+    "points history of a member"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.loyaltyMembers.anaRuiz.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "card": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Card",
+        "children": {
+          "points": {
+            "component": "stat",
+            "_label": "Points",
+            "value": 2140,
+            "format": "number"
+          },
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.loyaltyMembers.anaRuiz",
+            "items": {
+              "tierName": {
+                "_term": "Tier",
+                "field": "tierName"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "pending": {
+                    "_label": "Pending"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "suspended": {
+                    "_label": "Suspended"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  }
+                }
+              },
+              "joinedOn": {
+                "_term": "Member since",
+                "field": "joinedOn",
+                "format": "date"
+              }
+            }
+          },
+          "next": {
+            "component": "meter",
+            "_label": "To Ebony",
+            "value": 2140,
+            "max": 5000,
+            "format": "number"
+          }
+        }
+      },
+      "history": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Points",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.pointsEntries",
+            "columns": {
+              "on": {
+                "_title": "On",
+                "field": "on",
+                "minWidth": 120
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "options": {
+                  "earn": {
+                    "_label": "Earned"
+                  },
+                  "redeem": {
+                    "_label": "Redeemed"
+                  },
+                  "adjust": {
+                    "_label": "Adjusted"
+                  },
+                  "expire": {
+                    "_label": "Expired"
+                  }
+                }
+              },
+              "points": {
+                "_title": "Points",
+                "field": "points",
+                "align": "end"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "member": {
+      "type": "path",
+      "default": "$.data.loyaltyMembers.anaRuiz",
+      "paths": [
+        "children.card.children.terms.<-record"
+      ],
+      "description": "The member shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35f35b0e167f9f8d17970acb2c954654719d3ef0a27cc0449d51699431243498"
+  }
+}

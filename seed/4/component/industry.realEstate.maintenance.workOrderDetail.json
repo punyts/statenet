@@ -1,0 +1,128 @@
+{
+  "@part": {
+    "id": "2b8d16d5-f285-5785-aefd-3187bd9cdf95",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One work order: vendor and cost beside its visits",
+  "purposes": [
+    "work order detail",
+    "visits of a vendor",
+    "cost of a repair"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.workOrders.wo3.vendorName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "order": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Work order",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.workOrders.wo3",
+            "items": {
+              "vendorName": {
+                "_term": "Vendor",
+                "field": "vendorName"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "assigned": {
+                    "_label": "Assigned"
+                  },
+                  "inProgress": {
+                    "_label": "In progress"
+                  },
+                  "completed": {
+                    "_label": "Completed"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "scheduledOn": {
+                "_term": "Scheduled",
+                "field": "scheduledOn"
+              },
+              "estimate": {
+                "_term": "Estimate",
+                "field": "estimate",
+                "format": "currency"
+              },
+              "cost": {
+                "_term": "Cost",
+                "field": "cost",
+                "format": "currency"
+              }
+            }
+          }
+        }
+      },
+      "visits": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Visits",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.vendorVisits",
+            "columns": {
+              "technician": {
+                "_title": "Technician",
+                "field": "technician",
+                "minWidth": 120
+              },
+              "arrivedAt": {
+                "_title": "Arrived",
+                "field": "arrivedAt"
+              },
+              "leftAt": {
+                "_title": "Left",
+                "field": "leftAt",
+                "hideBelow": "sm"
+              },
+              "note": {
+                "_title": "Note",
+                "field": "note",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "workOrder": {
+      "type": "path",
+      "default": "$.data.workOrders.wo3",
+      "paths": [
+        "children.order.children.terms.<-record"
+      ],
+      "description": "The work order shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34188ce15c49bbf9f4f5e4e1d694a43d6a0abfa0bdf344446701c429094fabab"
+  }
+}

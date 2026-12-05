@@ -1,0 +1,113 @@
+{
+  "@part": {
+    "id": "7e3b0cc1-9170-504c-beb0-533abb1eb7db",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Students’ points on each assignment, entered in place",
+  "purposes": [
+    "gradebook",
+    "enter grades",
+    "grades of a class"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Gradebook",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "gradesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.grades",
+        "columns": {
+          "studentName": {
+            "_title": "Student",
+            "field": "studentName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "points": {
+            "_title": "Points",
+            "field": "points",
+            "sortable": true,
+            "edit": "number",
+            "align": "end"
+          },
+          "percent": {
+            "_title": "Percent",
+            "field": "percent",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "assignmentTitle": {
+            "_title": "Assignment",
+            "field": "assignmentTitle",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "draft": {
+                "_label": "Draft"
+              },
+              "posted": {
+                "_label": "Posted"
+              },
+              "amended": {
+                "_label": "Amended"
+              }
+            }
+          }
+        },
+        "<-filter": "#gradesSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "assignmentTitle"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Gradebook",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.grades",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4c7aa0857604169ed5e935d0d2c900dcde252de22df8e7ec73b238b5d0662d20"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "1fd482a5-567d-5854-a323-188c7f285a1f",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "students": {
+      "model": "industry.education.student.student"
+    }
+  },
+  "params": {},
+  "rules": {
+    "studentFlow": {
+      "when": {
+        "path": "$.data.students.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['applicant>enrolled', 'enrolled>graduated', 'enrolled>withdrawn', 'enrolled>transferred', 'withdrawn>enrolled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "students.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.students.{id}.studentNumber",
+        "if": "$trigger && count($.data.students, 'studentNumber', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "students: the student number is taken"
+        }
+      ]
+    },
+    "enrolledOn": {
+      "when": {
+        "path": "$.data.students.{id}.status",
+        "is": "enrolled",
+        "if": "!$.data.students.{id}.enrolledOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.students.{id}.enrolledOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "leftOnWithdrawn": {
+      "when": {
+        "path": "$.data.students.{id}.status",
+        "is": "withdrawn",
+        "if": "!$.data.students.{id}.leftOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.students.{id}.leftOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "studentsThruAfterFrom": {
+      "when": {
+        "path": "$.data.students.{id}.leftOn",
+        "if": "$trigger && $.data.students.{id}.enrolledOn && $trigger < $.data.students.{id}.enrolledOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "students: leftOn before enrolledOn"
+        }
+      ]
+    },
+    "studentsFromBeforeThru": {
+      "when": {
+        "path": "$.data.students.{id}.enrolledOn",
+        "if": "$trigger && $.data.students.{id}.leftOn && $trigger > $.data.students.{id}.leftOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "students: enrolledOn after leftOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1dc3f1b1e71f3b56a6fa352fdca0a897b6f0619fddabc7ea75bd255f52b8eed3"
+  }
+}

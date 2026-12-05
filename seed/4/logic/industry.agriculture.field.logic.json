@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "e88a7c8a-27ff-521e-b0f7-b9ee1804de9a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "farmFields": {
+      "model": "industry.agriculture.field.field"
+    },
+    "soilSamples": {
+      "model": "industry.agriculture.field.soilSample"
+    }
+  },
+  "params": {},
+  "rules": {
+    "fieldFlow": {
+      "when": {
+        "path": "$.data.farmFields.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['cropped>fallow', 'fallow>cropped', 'cropped>pasture', 'cropped>retired', 'pasture>cropped', 'pasture>retired', 'fallow>pasture', 'fallow>retired']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "farmFields.status: not a transition of its machine"
+        }
+      ]
+    },
+    "nameUnique": {
+      "when": {
+        "path": "$.data.farmFields.{id}.name",
+        "if": "$trigger && count($.data.farmFields, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "farmFields: a field of that name exists"
+        }
+      ]
+    },
+    "sampledNotAhead": {
+      "when": {
+        "path": "$.data.soilSamples.{id}.sampledOn",
+        "if": "$trigger && $trigger > today()"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "soilSamples: a sample is not taken in the future"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:563b3e6f438243eeff83e1700b1639639f9ec29d35192120fb35999ad48e46e5"
+  }
+}

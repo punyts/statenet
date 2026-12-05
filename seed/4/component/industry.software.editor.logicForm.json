@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "cbef9968-4d8f-5814-8d3b-8f08361e4e2e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A rule as a form: the path it watches, its condition and its commands",
+  "purposes": [
+    "edit a rule",
+    "logic form",
+    "when this changes do that"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Rule",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "form": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "When",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "path": {
+                "component": "textField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Watch path",
+                "value": "$.data.orders.{id}.status"
+              },
+              "is": {
+                "component": "textField",
+                "_label": "Is",
+                "value": "paid"
+              },
+              "if": {
+                "component": "textField",
+                "_label": "And if",
+                "value": "!$.data.orders.{id}.paidOn"
+              },
+              "command": {
+                "component": "selectField",
+                "_label": "Then",
+                "value": "set",
+                "options": {
+                  "set": {
+                    "_label": "Set a value"
+                  },
+                  "reject": {
+                    "_label": "Refuse the change"
+                  },
+                  "navigate": {
+                    "_label": "Go to a screen"
+                  }
+                }
+              },
+              "target": {
+                "component": "textField",
+                "_label": "Target",
+                "value": "$.data.orders.{id}.paidOn"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save rule",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "trace": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Last runs",
+        "children": {
+          "timeline": {
+            "component": "timeline",
+            "_label": "Runs",
+            "entries": {
+              "r1": {
+                "title": "orders.o1.status → paid",
+                "time": "Dec 3, 10:02",
+                "text": "Set paidOn to 2026-12-03."
+              },
+              "r2": {
+                "title": "orders.o2.status → paid",
+                "time": "Dec 3, 10:40",
+                "tone": "warning",
+                "text": "Skipped: paidOn was set."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Rule",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:532720b9b7f485890f9de65f62c9f33338b83868fc89839795c8cd5822dbe002"
+  }
+}

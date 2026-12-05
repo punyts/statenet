@@ -21,7 +21,8 @@ import { DatasetNamespaces } from '../infrastructure/sync/DatasetNamespaces.js';
 import { StreamAdmissions } from '../infrastructure/sync/streamGuard.js';
 import { PartNamespaces } from '../infrastructure/statenet/PartNamespaces.js';
 import { FileReleasedBodies } from '../infrastructure/storage/releasedBodyStores.js';
-import { LIBRARY_ADDRESS_OWNER, LibraryReleases } from '../application/LibraryReleases.js';
+import { LIBRARY_ADDRESS_OWNER, LibraryReleases, THEMES_ADDRESS_OWNER } from '../application/LibraryReleases.js';
+import type { PublicOwner } from '../application/LibraryReleases.js';
 import type { ReleasedBodies } from '../application/ports/ReleasedBodies.js';
 import { partNodeOf } from '../infrastructure/statenet/partNode.js';
 import { StatenetPartRepository } from '../infrastructure/statenet/StatenetPartRepository.js';
@@ -63,6 +64,15 @@ import type { UiInstanceRepository } from '../application/ports/UiInstanceReposi
  * rather than keep it
  */
 export const LIBRARY_OWNER_ID = '00000000-0000-4000-8000-000000000004';
+
+/**
+ * The id of the theme org's seed owner (statenet's `SEED_OWNERS.themes`, 5): the shared themes every owner may link or
+ * copy, installed there and never copied into an owner, as the library is
+ */
+export const THEMES_OWNER_ID = '00000000-0000-4000-8000-000000000005';
+
+/** The public owners' ids: every other owner reads their releases */
+export const PUBLIC_OWNER_IDS: readonly string[] = Object.freeze([LIBRARY_OWNER_ID, THEMES_OWNER_ID]);
 
 /** The one owner of a local server: the owner of the parts and, as the person of its own instances, their one user */
 export const LOCAL_OWNER_ID = '00000000-0000-4000-8000-000000000001';
@@ -218,7 +228,7 @@ export interface WorkspaceServices {
     /** The owner's own stored instances, the ones the running instances use */
     readonly ownInstances: UiInstanceRepository;
     readonly storage: ServicesStorage;
-    /** The library's releases, read by every owner but the library itself */
+    /** The public owners' releases (the library, the theme org), read by every owner but those two */
     readonly libraryReleases?: LibraryReleases;
     /** The owner's stored media: the stream store, the edge that reads and uploads by record path, and the collection */
     readonly streams: Pick<ServicesStorage['streams'], 'store'>;
@@ -283,8 +293,9 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
      * against its model by its authority (docs/design/statenet-requests.md, R3a, R3b)
      */
     const partNamespaces = new PartNamespaces(storage.namespaces, ownerId, owners, now, storage.releases);
-    // every owner but the library reads the library's releases: links resolve to them, and ui_version takes them
-    const libraryReleases = ownerId === LIBRARY_OWNER_ID ? undefined : new LibraryReleases(storage.releases, LIBRARY_OWNER_ID);
+    // every owner but the public ones reads the library's and the theme org's releases: links resolve to them, and
+    // ui_version takes them
+    const libraryReleases = PUBLIC_OWNER_IDS.includes(ownerId) ? undefined : new LibraryReleases(storage.releases, publicOwners(owners));
     const models = new DatasetModels({ findByName: (kind, name) => (partStore as StatenetPartRepository).findByName(kind, name) });
     const access = options.datasetAccess;
     // the records the upload edge writes, let through by the stream guards of instances and datasets
@@ -496,7 +507,10 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     };
 }
 
-/** The library seed's address owners: the release ids name it by `LIBRARY_ADDRESS_OWNER`, its seed number or its name here */
-export function libraryAddressOwners(owners: OwnerNames): readonly string[] {
-    return [LIBRARY_ADDRESS_OWNER, SEED_OWNERS.library, owners.of(LIBRARY_OWNER_ID)];
+/** The public owners, the library first, each with the names an address may give it: its address name, its seed number, its name here */
+export function publicOwners(owners: OwnerNames): readonly PublicOwner[] {
+    return [
+        { id: LIBRARY_OWNER_ID, address: LIBRARY_ADDRESS_OWNER, names: [LIBRARY_ADDRESS_OWNER, SEED_OWNERS.library, owners.of(LIBRARY_OWNER_ID)] },
+        { id: THEMES_OWNER_ID, address: THEMES_ADDRESS_OWNER, names: [THEMES_ADDRESS_OWNER, SEED_OWNERS.themes, owners.of(THEMES_OWNER_ID)] }
+    ];
 }

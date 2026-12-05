@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "7395f9e5-bb57-540f-91eb-8c8fc4c0d303",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Plantings on a timeline from sowing to expected harvest",
+  "purposes": [
+    "planting calendar",
+    "when to harvest",
+    "season timeline by field"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Crop calendar",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "date": "2026-04-01",
+        "startField": "plantedOn",
+        "titleField": "cropName",
+        "<-records": "$.data.plantings",
+        "scale": "month",
+        "endField": "expectedHarvestOn",
+        "resourceField": "fieldName",
+        "_resource": "Field"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Crop calendar",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "plantings": {
+      "type": "path",
+      "default": "$.data.plantings",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The plantings"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74b3234956d07d1511d1d0e2b1e7a7c96e9b987259f6f617d1f7cf821273aa59"
+  }
+}

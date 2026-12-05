@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "6ea2bf2c-a5bd-5c79-8639-aebd51ff98a6",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A room of a hotel: its number, type, floor and housekeeping status",
+  "purposes": [
+    "hotel rooms",
+    "rooms to clean",
+    "room status board",
+    "which rooms are free"
+  ],
+  "extends": "common.place.place",
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Room number"
+    },
+    "roomType": {
+      "type": "reference",
+      "label": "Room type",
+      "model": "industry.hospitality.room.roomType"
+    },
+    "floor": {
+      "type": "integer",
+      "label": "Floor"
+    },
+    "housekeeping": {
+      "type": "code",
+      "default": "clean",
+      "label": "Housekeeping",
+      "reference": "industry.hospitality.room.housekeepingStatus"
+    },
+    "occupancy": {
+      "type": "code",
+      "default": "vacant",
+      "label": "Occupancy",
+      "reference": "industry.hospitality.room.occupancy"
+    },
+    "attendant": {
+      "type": "string",
+      "label": "Attendant"
+    },
+    "cleanedOn": {
+      "type": "date",
+      "label": "Last cleaned"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b7ea8cb68de4f70333cb2ce8b80999a9d36624ab07d541e75ba4caf99878c500"
+  }
+}

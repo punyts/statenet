@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "ec242325-14ae-5c38-930d-204f333a78ae",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A herd or flock: its species, where it grazes and how many head",
+  "purposes": [
+    "herds and flocks",
+    "head count by herd",
+    "where the cattle graze"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "species": {
+      "type": "code",
+      "required": true,
+      "label": "Species",
+      "reference": "industry.agriculture.livestock.species"
+    },
+    "purpose": {
+      "type": "string",
+      "label": "Purpose"
+    },
+    "pasture": {
+      "type": "reference",
+      "label": "Pasture",
+      "model": "industry.agriculture.field.field"
+    },
+    "pastureName": {
+      "type": "string",
+      "label": "Pasture"
+    },
+    "headCount": {
+      "type": "integer",
+      "default": 0,
+      "label": "Head"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e7c9ca4cb2c256ee16d8fc6ab45975824d57ebfb4df717571911cdd7490e8c19"
+  }
+}

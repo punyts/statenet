@@ -1,0 +1,48 @@
+{
+  "@part": {
+    "id": "52c5976c-fc8a-5cea-90d0-92747d173391",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A table of a restaurant: its number, seats, area and status",
+  "purposes": [
+    "restaurant tables",
+    "floor plan of tables",
+    "free tables now"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Table"
+    },
+    "seats": {
+      "type": "integer",
+      "default": 2,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Seats"
+    },
+    "area": {
+      "type": "string",
+      "label": "Area"
+    },
+    "status": {
+      "type": "code",
+      "default": "free",
+      "label": "Status",
+      "reference": "industry.hospitality.dining.tableStatus"
+    },
+    "server": {
+      "type": "string",
+      "label": "Server"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c5ddc74b2c50a6e2a0e82a6b2f373a3ca3eccec0c5ff5e89b19cad4e2b1a72ec"
+  }
+}

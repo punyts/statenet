@@ -1,0 +1,126 @@
+{
+  "@part": {
+    "id": "36737fe7-2857-52d9-bb01-e99e3b4643b3",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A permit’s plan review as steps beside the reviewers’ comments",
+  "purposes": [
+    "plan review progress",
+    "where my permit is",
+    "permit approval steps"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Plan review",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Steps",
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "structural",
+            "completed": [
+              "intake",
+              "zoning"
+            ],
+            "steps": {
+              "intake": {
+                "_label": "Intake"
+              },
+              "zoning": {
+                "_label": "Zoning"
+              },
+              "structural": {
+                "_label": "Structural"
+              },
+              "fire": {
+                "_label": "Fire"
+              },
+              "issue": {
+                "_label": "Issue"
+              }
+            }
+          }
+        }
+      },
+      "comments": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Reviews",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.reviewSteps",
+            "columns": {
+              "discipline": {
+                "_title": "Discipline",
+                "field": "discipline",
+                "minWidth": 120
+              },
+              "outcome": {
+                "_title": "Outcome",
+                "field": "outcome",
+                "options": {
+                  "pending": {
+                    "_label": "Pending"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "changesRequested": {
+                    "_label": "Changes requested"
+                  },
+                  "rejected": {
+                    "_label": "Rejected"
+                  }
+                }
+              },
+              "comments": {
+                "_title": "Comments",
+                "field": "comments",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Plan review",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "steps": {
+      "type": "path",
+      "default": "$.data.reviewSteps",
+      "paths": [
+        "children.comments.children.table.<-items"
+      ],
+      "description": "The review steps"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2858f40d6823c46a1da0352c4d9c286d0304c6fdd7961bd613243554a852753d"
+  }
+}

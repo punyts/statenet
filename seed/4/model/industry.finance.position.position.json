@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "634d5e81-4fe9-5363-96b4-539c86d57dbb",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A holding of an instrument in an account on a date: quantity, cost and value",
+  "purposes": [
+    "holdings of an account",
+    "portfolio record",
+    "cost basis of a holding",
+    "what we own"
+  ],
+  "fields": {
+    "account": {
+      "type": "reference",
+      "required": true,
+      "label": "Account",
+      "model": "industry.finance.account.account"
+    },
+    "instrument": {
+      "type": "reference",
+      "required": true,
+      "label": "Instrument",
+      "model": "industry.finance.position.instrument"
+    },
+    "instrumentName": {
+      "type": "string",
+      "label": "Instrument name"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "industry.finance.position.instrumentKind"
+    },
+    "quantity": {
+      "type": "number",
+      "required": true,
+      "label": "Quantity"
+    },
+    "costBasis": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Cost basis"
+    },
+    "price": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Price"
+    },
+    "marketValue": {
+      "type": "number",
+      "default": 0,
+      "label": "Market value"
+    },
+    "asOf": {
+      "type": "date",
+      "required": true,
+      "label": "As of"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:70b17279d67a69b02299e3d9e0301a3dad6d2ded1679ced21ab9d3234842aacc"
+  }
+}

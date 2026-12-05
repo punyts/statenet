@@ -1,0 +1,62 @@
+{
+  "@part": {
+    "id": "a5c45fbe-31c5-52d4-898e-cd1bc6f4b6c3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of a lease’s rent schedule: what is charged, for which period, when due",
+  "purposes": [
+    "rent schedule",
+    "rent due this month",
+    "late rent",
+    "charges of a lease"
+  ],
+  "fields": {
+    "lease": {
+      "type": "reference",
+      "required": true,
+      "label": "Lease",
+      "model": "industry.realEstate.lease.lease"
+    },
+    "period": {
+      "type": "string",
+      "required": true,
+      "label": "Period"
+    },
+    "kind": {
+      "type": "code",
+      "default": "rent",
+      "label": "Kind",
+      "reference": "industry.realEstate.lease.chargeKind"
+    },
+    "dueOn": {
+      "type": "date",
+      "required": true,
+      "label": "Due"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "industry.realEstate.lease.chargeStatus"
+    },
+    "paidOn": {
+      "type": "date",
+      "label": "Paid on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f37d8a50b4ca9a58930a2e4029a9702975db7d650de14e2bd6a3b3d8b2fd815e"
+  }
+}

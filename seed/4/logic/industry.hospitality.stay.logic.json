@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "d56173e9-b914-5bbb-8d9b-5cfc47d37e4d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "stays": {
+      "model": "industry.hospitality.stay.guestStay"
+    },
+    "folioCharges": {
+      "model": "industry.hospitality.stay.folioCharge"
+    }
+  },
+  "params": {},
+  "rules": {
+    "stayFlow": {
+      "when": {
+        "path": "$.data.stays.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['expected>inHouse', 'inHouse>checkedOut', 'expected>noShow', 'expected>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stays.status: not a transition of its machine"
+        }
+      ]
+    },
+    "confirmationUnique": {
+      "when": {
+        "path": "$.data.stays.{id}.confirmation",
+        "if": "$trigger && count($.data.stays, 'confirmation', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stays: the confirmation number is taken"
+        }
+      ]
+    },
+    "staysThruAfterFrom": {
+      "when": {
+        "path": "$.data.stays.{id}.departure",
+        "if": "$trigger && $.data.stays.{id}.arrival && $trigger < $.data.stays.{id}.arrival"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stays: departure before arrival"
+        }
+      ]
+    },
+    "staysFromBeforeThru": {
+      "when": {
+        "path": "$.data.stays.{id}.arrival",
+        "if": "$trigger && $.data.stays.{id}.departure && $trigger > $.data.stays.{id}.departure"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stays: arrival after departure"
+        }
+      ]
+    },
+    "amountOnQuantity": {
+      "when": {
+        "path": "$.data.folioCharges.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.folioCharges.{id}.amount",
+          "value": "{{ round(coalesce($.data.folioCharges.{id}.quantity, 0) * coalesce($.data.folioCharges.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "amountOnUnitPrice": {
+      "when": {
+        "path": "$.data.folioCharges.{id}.unitPrice"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.folioCharges.{id}.amount",
+          "value": "{{ round(coalesce($.data.folioCharges.{id}.quantity, 0) * coalesce($.data.folioCharges.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "settledBeforeCheckout": {
+      "when": {
+        "path": "$.data.stays.{id}.status",
+        "is": "checkedOut",
+        "if": "$.data.stays.{id}.balance > 0"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "stays: settle the folio before check-out"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eb8b007402feeb33c74b7acc573194abbf075c3cf16266612b0f58c09d325d79"
+  }
+}

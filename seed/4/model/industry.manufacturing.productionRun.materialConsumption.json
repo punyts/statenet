@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "d381f54e-b00a-5b3f-b5c0-53114bbf5bd2",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Material a run used up, from which lot",
+  "purposes": [
+    "material used by a run",
+    "backflush components",
+    "lot traceability"
+  ],
+  "fields": {
+    "run": {
+      "type": "reference",
+      "required": true,
+      "label": "Run",
+      "model": "industry.manufacturing.productionRun.productionRun"
+    },
+    "item": {
+      "type": "reference",
+      "required": true,
+      "label": "Item",
+      "model": "business.inventory.inventoryItem"
+    },
+    "itemName": {
+      "type": "string",
+      "label": "Item"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "label": "Quantity"
+    },
+    "lot": {
+      "type": "string",
+      "label": "Lot"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:49e02ca62f61b9904b052a60e24952f811cb4b8b31cce3d785ac542d227b2c60"
+  }
+}

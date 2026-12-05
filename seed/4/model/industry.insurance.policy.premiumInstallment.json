@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "efa99498-2bc5-5a91-95e6-c751bbe6a0f5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An installment of a policy’s premium: due date, amount, status",
+  "purposes": [
+    "premium schedule",
+    "installments due",
+    "overdue premiums",
+    "bill a premium"
+  ],
+  "fields": {
+    "policy": {
+      "type": "reference",
+      "required": true,
+      "label": "Policy",
+      "model": "industry.insurance.policy.policy"
+    },
+    "policyNumber": {
+      "type": "string",
+      "label": "Policy number"
+    },
+    "insured": {
+      "type": "reference",
+      "label": "Insured",
+      "model": "common.party.party"
+    },
+    "insuredName": {
+      "type": "string",
+      "label": "Insured name"
+    },
+    "billedOn": {
+      "type": "date",
+      "label": "Billed on"
+    },
+    "dueOn": {
+      "type": "date",
+      "required": true,
+      "label": "Due on"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "industry.insurance.policy.installmentStatus"
+    },
+    "paidOn": {
+      "type": "date",
+      "label": "Paid on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce004c425d9187927ae3bfb458e77f0426b393206a221cbbc3d30a59f8ce9756"
+  }
+}

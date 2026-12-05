@@ -1,5 +1,5 @@
 import { isReported, report as reportArea } from '@punyts/core';
-import type { ThemePresetSummary } from '../../application/ports/PatternCatalog.js';
+import type { ThemePresetSummary } from '../../application/ports/ThemePresets.js';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import { msSince } from '../msSince.js';
 import type { InstanceViews } from '../preview/InstanceViews.js';

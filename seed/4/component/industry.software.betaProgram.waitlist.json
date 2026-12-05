@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "6a9b4006-4e9a-529b-886e-25d04d24af78",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "People waiting for the beta, in a column per status",
+  "purposes": [
+    "waitlist board",
+    "invite from the waitlist",
+    "beta applicants"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Waitlist",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.waitlist",
+        "columnField": "status",
+        "columns": {
+          "waiting": {
+            "_title": "Waiting"
+          },
+          "invited": {
+            "_title": "Invited"
+          },
+          "joined": {
+            "_title": "Joined"
+          },
+          "declined": {
+            "_title": "Declined"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.note"
+        },
+        "labelField": "name"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Waitlist",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "entries": {
+      "type": "path",
+      "default": "$.data.waitlist",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The waitlist entries"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0759e28fb70071007f583e8b43fb2cba629bce598bd28d50792617b80838b9fd"
+  }
+}

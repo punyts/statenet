@@ -2,7 +2,8 @@ import { randomUUID } from 'node:crypto';
 import type { FunctionEntry } from '@punyts/stateui-app/core';
 import type { CatalogMeanings } from '../application/ports/CatalogMeanings.js';
 import type { CategoryIndexEntry } from '../application/ports/ComponentCatalog.js';
-import type { ThemePresetSummary } from '../application/ports/PatternCatalog.js';
+import type { ThemePresetSummary } from '../application/ports/ThemePresets.js';
+import { themeOrgPresets } from '../infrastructure/ThemeOrgPresets.js';
 import type { ToolCallLog } from '../application/ports/ToolCallLog.js';
 import { OWNER_IDS } from '../domain/StateAddress.js';
 import { testPersonOf } from '../domain/InstanceKey.js';
@@ -15,7 +16,7 @@ import type { InstanceCatalog } from '../infrastructure/sync/AppAuthorities.js';
 import { createStateUiAdapters } from './createStateUiAdapters.js';
 import { createUiBuilderUseCases } from './createUiBuilder.js';
 import type { UiBuilderUseCases } from './createUiBuilder.js';
-import { createWorkspaceServices, libraryAddressOwners } from './workspaceServices.js';
+import { createWorkspaceServices } from './workspaceServices.js';
 import type { WorkspaceServices, WorkspaceServicesOptions } from './workspaceServices.js';
 
 export interface StateUiServicesOptions extends Omit<WorkspaceServicesOptions, 'library' | 'icons' | 'coreIconNames' | 'functions'> {
@@ -47,7 +48,7 @@ export interface StateUiServices extends WorkspaceServices {
     readonly liveViews: LiveViews;
     /** The catalog's category index, for the server instructions */
     readonly categoryIndex: readonly CategoryIndexEntry[];
-    /** The library's theme preset names, for the server instructions */
+    /** The theme org's themes as presets, for the server instructions and ui_theme_create */
     readonly presets: readonly ThemePresetSummary[];
     /** The operator's functions, which the guide lists */
     readonly functions: readonly FunctionEntry[];
@@ -86,7 +87,7 @@ export function createStateUiServices(options: StateUiServicesOptions): StateUiS
             appFolders: storage.appFolders,
             ...(storage.removeApp !== undefined && { removeApp: (appId: string) => (storage.removeApp as (id: string) => Promise<void>).call(storage, appId) }),
             ...(options.catalogMeanings !== undefined && { meanings: options.catalogMeanings }),
-            ...(libraryReleases !== undefined && { library: { releases: libraryReleases, addressOwners: libraryAddressOwners(owners), ownerName: owners.of(ownerId) } })
+            ...(libraryReleases !== undefined && { library: { releases: libraryReleases, ownerName: owners.of(ownerId) } })
         },
         { now, newId: randomUUID, report: options.report }
     );
@@ -103,7 +104,7 @@ export function createStateUiServices(options: StateUiServicesOptions): StateUiS
         useCases,
         liveViews,
         categoryIndex: catalog.categoryIndex(),
-        presets: patterns.presets().map((name) => ({ name, summary: patterns.preset(name)?.summary ?? '' })),
+        presets: themeOrgPresets().presets(),
         functions: functions.entries(),
         ...(browser !== undefined && { browser }),
         report: options.report,

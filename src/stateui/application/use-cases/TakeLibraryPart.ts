@@ -1,7 +1,7 @@
 import { mergeDerived, parsePartReference, VERSION_KEY } from '@punyts/stateui-app/core';
 import type { JsonObject as LibraryJsonObject } from '@punyts/stateui-app/core';
 import { isJsonObject } from '../../domain/JsonValue.js';
-import { libraryAddressOf, parseLibraryTarget } from '../LibraryReleases.js';
+import { parseLibraryTarget } from '../LibraryReleases.js';
 import { linkBody } from '../../domain/partLink.js';
 import { partNameProblem } from '../../domain/UiPart.js';
 import { partReferences } from '../../domain/partReferences.js';
@@ -16,11 +16,9 @@ import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import type { ReleasePart } from './LibraryParts.js';
 import type { WritePart } from './WritePart.js';
 
-/** Where the library is read from, for an owner that is not the library */
+/** Where the public owners (the library, the theme org) are read from, for an owner that is none of them */
 export interface LibraryAccess {
     readonly releases: LibraryReleases;
-    /** The names the library's owner goes by in an address (`library`, and its number or id) */
-    readonly addressOwners: readonly string[];
     /** The name of the owner taking parts, which its derived versions carry (`<base>+<owner>.<n>`) */
     readonly ownerName: string;
 }
@@ -93,11 +91,11 @@ export class TakeLibraryPart {
     async execute(input: TakeLibraryPartInput): Promise<TakeLibraryPartResult> {
         const library = this.library;
         if (library === undefined) return { kind: 'invalid', reason: 'This owner is the library or reads none', argument: 'take' };
-        const target = parseLibraryTarget(input.from, library.addressOwners);
+        const target = parseLibraryTarget(input.from, library.releases.owners);
         if (typeof target === 'string') return { kind: 'invalid', reason: target, argument: 'from' };
         const kinds = input.kind === undefined ? target.kinds : target.kinds.filter((kind) => kind === input.kind);
         if (kinds.length === 0) return { kind: 'invalid', reason: `The address names no ${String(input.kind)}`, argument: 'kind' };
-        const entry = await library.releases.named(kinds, target.name);
+        const entry = await library.releases.named(kinds, target.name, target.owner);
         if (entry === undefined) return { kind: 'not-found', reason: `The library has no released part named "${target.name}"` };
         if (entry.kind === 'data' && input.take === 'link') return { kind: 'invalid', reason: 'A dataset is copied, never linked', argument: 'take' };
         const release = await library.releases.newest(entry.kind, entry.id, target.range);
@@ -125,7 +123,7 @@ export class TakeLibraryPart {
             kind: planned.release.kind,
             name: planned.name,
             take: planned.take,
-            from: fromOf(planned.release),
+            from: library.releases.fromOf(planned.release),
             version: planned.release.version,
             ...(planned !== top && planned.existing !== undefined && { kept: true as const })
         }));
@@ -172,14 +170,15 @@ export class TakeLibraryPart {
         if (!top && planned.release.kind === 'data') return undefined;
         const libraryName = planned.release.name;
         if (existing.link !== undefined) return existing.link.name === libraryName ? undefined : 'another link';
-        if (copiedFrom(existing) === libraryAddressOf(planned.release.kind, libraryName) && copiedFrom(existing) !== undefined) return top && planned.take === 'link' ? 'a copy' : undefined;
+        const library = this.library as LibraryAccess;
+        if (copiedFrom(existing) === library.releases.addressOf(planned.release) && copiedFrom(existing) !== undefined) return top && planned.take === 'link' ? 'a copy' : undefined;
         return 'another part';
     }
 
     /** The stored body of a part made by the take: a link, or the release's content (a copy, released after) */
     private bodyOf(planned: Planned): JsonObject {
         const library = this.library as LibraryAccess;
-        if (planned.take === 'link') return linkBody({ owner: library.releases.ownerId, id: planned.release.id, name: planned.release.name, range: planned.range });
+        if (planned.take === 'link') return linkBody({ owner: library.releases.ownerIdOf(planned.release) as string, id: planned.release.id, name: planned.release.name, range: planned.range });
         return planned.release.body;
     }
 
@@ -213,7 +212,7 @@ export class TakeLibraryPart {
             conflicts = merged.conflicts;
             expectedRevision = merged.revision;
         }
-        const address = libraryAddressOf(release.kind, release.name);
+        const address = library.releases.addressOf(release);
         if (release.kind === 'data') return { kind: 'done', version: release.version, conflicts, warnings: [] };
         const released = await this.releasePart.execute({
             kind: release.kind,
@@ -254,9 +253,4 @@ function copiedFrom(part: UiPart): string | undefined {
     const stamp = (part.body as unknown as JsonObject)[VERSION_KEY];
     const reference = parsePartReference(isJsonObject(stamp) ? stamp['base'] : undefined);
     return reference?.address === undefined ? undefined : reference.target;
-}
-
-/** A release as a take names it: its library address, or its name, at its version */
-function fromOf(release: ReleasedBody): string {
-    return `${libraryAddressOf(release.kind, release.name) ?? release.name}@${release.version}`;
 }

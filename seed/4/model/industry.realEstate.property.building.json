@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "5f3ed2b8-ec24-5a55-8c44-91df516afcb9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A building of a property with its floors, year built and number of units",
+  "purposes": [
+    "buildings of a property",
+    "how many units a building has",
+    "year a building was built"
+  ],
+  "fields": {
+    "property": {
+      "type": "reference",
+      "required": true,
+      "label": "Property",
+      "model": "industry.realEstate.property.property"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "floors": {
+      "type": "integer",
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Floors"
+    },
+    "yearBuilt": {
+      "type": "integer",
+      "label": "Year built"
+    },
+    "unitCount": {
+      "type": "integer",
+      "default": 0,
+      "label": "Units"
+    },
+    "occupied": {
+      "type": "integer",
+      "default": 0,
+      "label": "Occupied"
+    },
+    "vacant": {
+      "type": "integer",
+      "default": 0,
+      "label": "Vacant",
+      "description": "Units less occupied, kept by the logic"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bfb6bfd8e78ef8dbd4f3164da7cc6578f33a34e1972d9e857a54a980a8a8efbe"
+  }
+}

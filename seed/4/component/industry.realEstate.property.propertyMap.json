@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "b9315312-2686-5c7d-8328-8de6c7b39e42",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Properties as pins on a map beside a list of them",
+  "purposes": [
+    "properties on a map",
+    "where our buildings are",
+    "portfolio map"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Portfolio",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Properties",
+        "lat": 46.5,
+        "lng": -122.5,
+        "zoom": 6,
+        "<-markers": "$.data.properties",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.properties",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.name",
+          "truncate": 1
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Portfolio",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "properties": {
+      "type": "path",
+      "default": "$.data.properties",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The properties with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f425770ad3e2282a19278b763e0939138a8ebc0f3a2c6d528b4db0773a54b21"
+  }
+}

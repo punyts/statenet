@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "9399fcfb-bf20-5a60-8891-36a24d10adc4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person’s available, billable and other hours in a period",
+  "purposes": [
+    "utilization by person",
+    "billable utilization this month",
+    "who is under target"
+  ],
+  "fields": {
+    "person": {
+      "type": "reference",
+      "label": "Person",
+      "model": "common.party.party"
+    },
+    "personName": {
+      "type": "string",
+      "required": true,
+      "label": "Person name"
+    },
+    "period": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[0-9]{4}-[0-9]{2}$"
+      },
+      "label": "Period"
+    },
+    "availableHours": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Available"
+    },
+    "billableHours": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Billable"
+    },
+    "otherHours": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Other"
+    },
+    "utilization": {
+      "type": "number",
+      "label": "Utilization (%)",
+      "description": "Billable over available, kept by the logic"
+    },
+    "target": {
+      "type": "number",
+      "default": 75,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Target (%)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e4a2580649b6326c70cb6118050de040bf9f486b6dfc197e4746a712e3279fc"
+  }
+}

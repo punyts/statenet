@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "e80192f5-5b5d-574d-8c9d-d582f26157ab",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A student of a school: their names, grade level, status and support needs",
+  "purposes": [
+    "student roster",
+    "students by grade",
+    "student records",
+    "withdrawn and graduated students"
+  ],
+  "fields": {
+    "givenName": {
+      "type": "string",
+      "required": true,
+      "label": "Given name"
+    },
+    "familyName": {
+      "type": "string",
+      "required": true,
+      "label": "Family name"
+    },
+    "studentNumber": {
+      "type": "string",
+      "label": "Student number",
+      "description": "A school identifier of a child: kept on the authority",
+      "sensitive": true
+    },
+    "birthDate": {
+      "type": "date",
+      "label": "Birth date",
+      "description": "Personal data of a child",
+      "sensitive": true
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Contact details of a child",
+      "sensitive": true
+    },
+    "gradeLevel": {
+      "type": "code",
+      "required": true,
+      "label": "Grade level",
+      "reference": "industry.education.student.gradeLevel"
+    },
+    "homeroom": {
+      "type": "string",
+      "label": "Homeroom"
+    },
+    "schoolName": {
+      "type": "string",
+      "label": "School"
+    },
+    "status": {
+      "type": "code",
+      "default": "applicant",
+      "label": "Status",
+      "reference": "industry.education.student.studentStatus"
+    },
+    "enrolledOn": {
+      "type": "date",
+      "label": "Enrolled on"
+    },
+    "leftOn": {
+      "type": "date",
+      "label": "Left on"
+    },
+    "accommodations": {
+      "type": "string",
+      "label": "Accommodations",
+      "description": "Support and health needs: shown only to staff who teach the student",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9ac2ae428153bcd17e3ce20829d145cd346cb8a2577098bb43d98b8a13f7ac75"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "32d584fd-f1dc-57b1-b5e0-134e859ba279",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "diningTables": {
+      "model": "industry.hospitality.dining.restaurantTable"
+    },
+    "menuItems": {
+      "model": "industry.hospitality.dining.menuItem"
+    }
+  },
+  "params": {},
+  "rules": {
+    "tableFlow": {
+      "when": {
+        "path": "$.data.diningTables.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['free>seated', 'seated>cleaning', 'cleaning>free', 'free>reserved', 'reserved>seated', 'reserved>free']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "diningTables.status: not a transition of its machine"
+        }
+      ]
+    },
+    "tableUnique": {
+      "when": {
+        "path": "$.data.diningTables.{id}.number",
+        "if": "$trigger && count($.data.diningTables, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "diningTables: the table number is taken"
+        }
+      ]
+    },
+    "priceNotNegative": {
+      "when": {
+        "path": "$.data.menuItems.{id}.price",
+        "if": "$trigger < 0"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "menuItems: a price cannot be below zero"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d442abda15b33e9fa331a80542f6a3626f98281198fa290a8f597628b17eb417"
+  }
+}

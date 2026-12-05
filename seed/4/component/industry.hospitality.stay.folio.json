@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "d77fcd3d-adf3-5dda-bc0d-3d872ba55795",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A stay’s guest and dates beside the charges on its folio",
+  "purposes": [
+    "guest folio",
+    "charges of a stay",
+    "settle the bill at check-out"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.stays.hx4410.guestName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "stay": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Stay",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.stays.hx4410",
+            "items": {
+              "confirmation": {
+                "_term": "Confirmation",
+                "field": "confirmation"
+              },
+              "roomNumber": {
+                "_term": "Room",
+                "field": "roomNumber"
+              },
+              "arrival": {
+                "_term": "Arrival",
+                "field": "arrival",
+                "format": "date"
+              },
+              "departure": {
+                "_term": "Departure",
+                "field": "departure",
+                "format": "date"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "expected": {
+                    "_label": "Expected"
+                  },
+                  "inHouse": {
+                    "_label": "In house"
+                  },
+                  "checkedOut": {
+                    "_label": "Checked out"
+                  },
+                  "noShow": {
+                    "_label": "No show"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "balance": {
+                "_term": "Balance",
+                "field": "balance",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "post": {
+                "component": "button",
+                "variant": "soft",
+                "icon": "plus",
+                "_title": "Post charge"
+              },
+              "settle": {
+                "component": "button",
+                "icon": "check",
+                "_title": "Settle"
+              }
+            }
+          }
+        }
+      },
+      "charges": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Folio",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.folioCharges",
+            "columns": {
+              "description": {
+                "_title": "Charge",
+                "field": "description",
+                "minWidth": 120
+              },
+              "postedOn": {
+                "_title": "Posted",
+                "field": "postedOn",
+                "hideBelow": "sm"
+              },
+              "kind": {
+                "_title": "Kind",
+                "field": "kind",
+                "options": {
+                  "room": {
+                    "_label": "Room"
+                  },
+                  "food": {
+                    "_label": "Food and drink"
+                  },
+                  "minibar": {
+                    "_label": "Minibar"
+                  },
+                  "spa": {
+                    "_label": "Spa"
+                  },
+                  "parking": {
+                    "_label": "Parking"
+                  },
+                  "tax": {
+                    "_label": "Tax"
+                  },
+                  "other": {
+                    "_label": "Other"
+                  }
+                },
+                "hideBelow": "sm"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "format": "currency",
+                "currency": "USD",
+                "align": "end"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "stay": {
+      "type": "path",
+      "default": "$.data.stays.hx4410",
+      "paths": [
+        "children.stay.children.terms.<-record"
+      ],
+      "description": "The stay shown"
+    },
+    "charges": {
+      "type": "path",
+      "default": "$.data.folioCharges",
+      "paths": [
+        "children.charges.children.table.<-items"
+      ],
+      "description": "The folio’s charges"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35f5cf8ce83ce8ffe5999c40751a23ca6165a445398346150a949bc5b872faa6"
+  }
+}

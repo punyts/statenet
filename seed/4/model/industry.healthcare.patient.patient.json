@@ -1,0 +1,91 @@
+{
+  "@part": {
+    "id": "33db0612-e12c-5803-b0ab-8f6e0445eb7b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person who receives care: their record number, names, birth date and contacts",
+  "purposes": [
+    "patient register",
+    "find a patient by record number",
+    "contact details of a patient",
+    "who is our patient"
+  ],
+  "fields": {
+    "mrn": {
+      "type": "string",
+      "label": "Record number",
+      "description": "Identifier: kept on the authority",
+      "sensitive": true
+    },
+    "party": {
+      "type": "reference",
+      "label": "Person",
+      "model": "common.party.party"
+    },
+    "givenName": {
+      "type": "string",
+      "required": true,
+      "label": "Given name"
+    },
+    "familyName": {
+      "type": "string",
+      "required": true,
+      "label": "Family name"
+    },
+    "birthDate": {
+      "type": "date",
+      "label": "Birth date",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "gender": {
+      "type": "code",
+      "default": "unknown",
+      "label": "Gender",
+      "reference": "industry.healthcare.patient.administrativeGender"
+    },
+    "phone": {
+      "type": "string",
+      "label": "Phone",
+      "description": "Contact detail: personal data kept on the authority",
+      "sensitive": true
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Contact detail: personal data kept on the authority",
+      "sensitive": true
+    },
+    "address": {
+      "type": "string",
+      "label": "Address",
+      "description": "Contact detail: personal data kept on the authority",
+      "sensitive": true
+    },
+    "primaryCare": {
+      "type": "reference",
+      "label": "Primary care",
+      "model": "industry.healthcare.encounter.practitionerRole"
+    },
+    "allergies": {
+      "type": "string",
+      "label": "Allergies",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "registeredOn": {
+      "type": "date",
+      "label": "Registered"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "label": "Active"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fc295cded06c97e14e43cab676d9e3f95aa69bb740c06351ae56bf73c0dcbaf0"
+  }
+}

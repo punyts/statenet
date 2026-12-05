@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "4d0d969d-f2ed-524a-8c85-d37d7324371e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of a claim: the service, how many and for how much",
+  "purposes": [
+    "lines of a claim",
+    "services billed to a payer",
+    "charges per service"
+  ],
+  "fields": {
+    "claim": {
+      "type": "reference",
+      "required": true,
+      "label": "Claim",
+      "model": "industry.healthcare.claim.claim"
+    },
+    "service": {
+      "type": "code",
+      "required": true,
+      "label": "Service",
+      "reference": "industry.healthcare.claim.serviceCategory"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "serviceDate": {
+      "type": "date",
+      "label": "Date"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Quantity"
+    },
+    "unitPrice": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Unit price"
+    },
+    "amount": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9048218a536a260a5d637f4ab718c8cc6ab32e2f88c43c32f2def3a0f11bb64f"
+  }
+}

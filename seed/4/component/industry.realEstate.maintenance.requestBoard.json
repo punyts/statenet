@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "bf4076f9-83b5-587f-a343-b823781a9833",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Maintenance requests in a column per status",
+  "purposes": [
+    "maintenance board",
+    "repairs by status",
+    "triage tenant requests"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Maintenance",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.maintenanceRequests",
+        "columnField": "status",
+        "columns": {
+          "submitted": {
+            "_title": "Submitted"
+          },
+          "triaged": {
+            "_title": "Triaged"
+          },
+          "scheduled": {
+            "_title": "Scheduled"
+          },
+          "done": {
+            "_title": "Done"
+          },
+          "cancelled": {
+            "_title": "Cancelled"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.unitName"
+        },
+        "labelField": "title"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Maintenance",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "requests": {
+      "type": "path",
+      "default": "$.data.maintenanceRequests",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The requests"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a8230b7f64cc32b22c141c9984f8ebb4528903dfae4697b225717c860d633eb"
+  }
+}

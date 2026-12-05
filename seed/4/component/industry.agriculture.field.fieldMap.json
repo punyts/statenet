@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "8e2ef43b-200b-5ae1-ad08-fe3484c291c9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Fields as pins on a map beside their names and areas",
+  "purposes": [
+    "farm map",
+    "where each field is",
+    "fields on a map"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Farm map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Fields",
+        "lat": 41.882,
+        "lng": -93.095,
+        "zoom": 13,
+        "<-markers": "$.data.farmFields",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.farmFields",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.name",
+          "truncate": 1
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Farm map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "fields": {
+      "type": "path",
+      "default": "$.data.farmFields",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The fields with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7d900f0dc1dfb20bd5fe8782f335f194113af2157e2e40ba619d72a216d87160"
+  }
+}

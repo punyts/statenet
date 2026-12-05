@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "c03700ee-d5de-5a6b-a96c-a8f3f3619ee9",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "listings": {
+      "model": "industry.software.partCatalog.listing"
+    }
+  },
+  "params": {},
+  "rules": {
+    "listingFlow": {
+      "when": {
+        "path": "$.data.listings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>listed', 'listed>withdrawn', 'withdrawn>listed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "listings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "addressUnique": {
+      "when": {
+        "path": "$.data.listings.{id}.address",
+        "if": "$trigger && count($.data.listings, 'address', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "listings: the address is listed already"
+        }
+      ]
+    },
+    "listedOn": {
+      "when": {
+        "path": "$.data.listings.{id}.status",
+        "is": "listed",
+        "if": "!$.data.listings.{id}.listedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.listings.{id}.listedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "publicOnlyListed": {
+      "when": {
+        "path": "$.data.listings.{id}.visibility",
+        "is": "public",
+        "if": "$.data.listings.{id}.status === 'draft'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "listings: a draft is not public"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:589bdc351d1f0ab722d5286dde8050959770e3ae2227d15787de29813b20803f"
+  }
+}

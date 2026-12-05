@@ -1,0 +1,56 @@
+{
+  "@part": {
+    "id": "79785c2c-dd83-52d7-b4e5-c1e5bd947578",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Whether a student was at a class on a day, and how late",
+  "purposes": [
+    "take attendance",
+    "absences of a student",
+    "late arrivals"
+  ],
+  "fields": {
+    "enrolment": {
+      "type": "reference",
+      "required": true,
+      "label": "Enrolment",
+      "model": "industry.education.enrolment.enrolment"
+    },
+    "studentName": {
+      "type": "string",
+      "label": "Student"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "code": {
+      "type": "code",
+      "default": "present",
+      "label": "Attendance",
+      "reference": "industry.education.enrolment.attendanceCode"
+    },
+    "minutesLate": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Minutes late"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note",
+      "description": "May hold the reason for an absence",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7c4485b2fe6c50f5fb0dcd0c0c865fb269cc24f11919afe3db76d727a1987ea2"
+  }
+}

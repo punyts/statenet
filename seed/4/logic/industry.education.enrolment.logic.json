@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "cbe5a2a8-eb19-5235-90f2-e5581e66827d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "enrolments": {
+      "model": "industry.education.enrolment.enrolment"
+    },
+    "attendance": {
+      "model": "industry.education.enrolment.attendance"
+    }
+  },
+  "params": {},
+  "rules": {
+    "enrolmentFlow": {
+      "when": {
+        "path": "$.data.enrolments.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['requested>enrolled', 'enrolled>completed', 'requested>dropped', 'enrolled>dropped']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "enrolments.status: not a transition of its machine"
+        }
+      ]
+    },
+    "enrolledOn": {
+      "when": {
+        "path": "$.data.enrolments.{id}.status",
+        "is": "enrolled",
+        "if": "!$.data.enrolments.{id}.enrolledOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.enrolments.{id}.enrolledOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "droppedOn": {
+      "when": {
+        "path": "$.data.enrolments.{id}.status",
+        "is": "dropped",
+        "if": "!$.data.enrolments.{id}.droppedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.enrolments.{id}.droppedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "lateOnlyWhenTardy": {
+      "when": {
+        "path": "$.data.attendance.{id}.code",
+        "if": "$trigger !== 'tardy'"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.attendance.{id}.minutesLate",
+          "value": 0
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d88e6d8e5345cc27386ce6d1e911c9a5c29aa942ce258d506d7591416a80c31c"
+  }
+}

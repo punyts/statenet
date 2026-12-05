@@ -1,0 +1,93 @@
+{
+  "@part": {
+    "id": "269a3092-8cea-595d-89dc-a734399a9feb",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "License renewals on a month calendar by the day they are due",
+  "purposes": [
+    "renewals due this month",
+    "renewal calendar",
+    "licenses about to expire"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Renewals",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "due": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Due",
+                "value": 1
+              }
+            }
+          },
+          "submitted": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Submitted",
+                "value": 1
+              }
+            }
+          },
+          "lapsed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Lapsed",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "dueOn",
+        "titleField": "holderName",
+        "<-records": "$.data.licenseRenewals"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Renewals",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "renewals": {
+      "type": "path",
+      "default": "$.data.licenseRenewals",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The renewals"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a5fa542a643f3dea04c9424915b8fa051817e92128be0db5d174fe6a8a2cb6b6"
+  }
+}

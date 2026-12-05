@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "21482d82-9091-5db6-bf19-e97b5af27243",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Rent charges on a month calendar by the day they are due",
+  "purposes": [
+    "rent due dates",
+    "calendar of charges",
+    "what is due this month"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Rent due",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "dueOn",
+        "titleField": "period",
+        "<-records": "$.data.rentCharges"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Rent due",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "charges": {
+      "type": "path",
+      "default": "$.data.rentCharges",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The rent charges"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2c0833f71c83ccc1f6e503316b137f9a423da1dca6032d4542a3208d9742c1e4"
+  }
+}

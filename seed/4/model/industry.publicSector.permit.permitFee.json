@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "8b819194-654f-51d5-8827-f866fbf61c15",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A fee charged on a permit application and whether it is paid",
+  "purposes": [
+    "permit fees",
+    "fees due on a permit",
+    "pay a permit fee"
+  ],
+  "fields": {
+    "application": {
+      "type": "reference",
+      "required": true,
+      "label": "Application",
+      "model": "industry.publicSector.permit.permitApplication"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount"
+    },
+    "status": {
+      "type": "code",
+      "default": "due",
+      "label": "Status",
+      "reference": "industry.publicSector.permit.feeStatus"
+    },
+    "paidOn": {
+      "type": "date",
+      "label": "Paid on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c05ef629fbd84248d05d2b2944c5119ca24f0a9413b08198d4ec2c8da40b529"
+  }
+}

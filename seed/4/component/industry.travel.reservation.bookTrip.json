@@ -1,0 +1,141 @@
+{
+  "@part": {
+    "id": "d05e140e-34ea-531f-a0c9-79a4070cdf42",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Book a trip in steps: search, fare, passengers and payment",
+  "purposes": [
+    "book a flight",
+    "enter passenger details",
+    "booking wizard"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Book a trip",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "orientation": "vertical",
+        "active": "passengers",
+        "completed": [
+          "search",
+          "fare"
+        ],
+        "steps": {
+          "search": {
+            "_label": "Search"
+          },
+          "fare": {
+            "_label": "Fare"
+          },
+          "passengers": {
+            "_label": "Passengers"
+          },
+          "pay": {
+            "_label": "Payment"
+          }
+        }
+      },
+      "form": {
+        "component": "form",
+        "placement": {
+          "span": 2
+        },
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "givenName": {
+            "component": "textField",
+            "_label": "Given name",
+            "required": true
+          },
+          "familyName": {
+            "component": "textField",
+            "_label": "Family name",
+            "required": true
+          },
+          "birthDate": {
+            "component": "dateField",
+            "_label": "Birth date"
+          },
+          "type": {
+            "component": "selectField",
+            "_label": "Type",
+            "value": "adult",
+            "options": {
+              "adult": {
+                "_label": "Adult"
+              },
+              "child": {
+                "_label": "Child"
+              },
+              "infant": {
+                "_label": "Infant"
+              }
+            }
+          },
+          "document": {
+            "component": "textField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Passport or ID number"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Continue",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "fields": {
+      "path": "children.form.children",
+      "description": "The fields of the current step"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Book a trip",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8e7f5736c459bdc69a8110b7350fd394f0e5f3676767eca3a4c8c9d19f6783b2"
+  }
+}

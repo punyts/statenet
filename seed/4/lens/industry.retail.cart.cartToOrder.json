@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "a36d642c-9f75-5785-bddc-70e224f0b89c",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A checked-out cart as a sales order: its number, customer, items and subtotal",
+  "from": "industry.retail.cart.cart",
+  "to": "business.order.order",
+  "operations": {
+    "placed": {
+      "op": "rename",
+      "field": "openedAt",
+      "to": "placedAt"
+    },
+    "party": {
+      "op": "rename",
+      "field": "customerName",
+      "to": "partyName"
+    },
+    "dropCustomer": {
+      "op": "remove",
+      "field": "customer"
+    },
+    "dropStore": {
+      "op": "remove",
+      "field": "store"
+    },
+    "dropChannel": {
+      "op": "remove",
+      "field": "channel"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropOrder": {
+      "op": "remove",
+      "field": "order"
+    },
+    "total": {
+      "op": "compute",
+      "field": "total",
+      "expression": "$.subtotal"
+    },
+    "status": {
+      "op": "add",
+      "field": "status",
+      "default": "placed"
+    },
+    "subtype": {
+      "op": "add",
+      "field": "subtype",
+      "default": "salesOrder"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d297cebc5c9552bd9b0e8b74ee15ab9d8034ba96709fd3dfc12112fec891449e"
+  }
+}

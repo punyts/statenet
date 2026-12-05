@@ -1,0 +1,121 @@
+{
+  "@part": {
+    "id": "f34f8d94-4066-57e5-91ca-f278b35ab326",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A week’s class meetings by day with times and rooms",
+  "purposes": [
+    "weekly timetable",
+    "class schedule by day",
+    "when a class meets"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Schedule",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "classMeetingsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add meeting"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.classMeetings",
+        "columns": {
+          "sectionCode": {
+            "_title": "Section",
+            "field": "sectionCode",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "startTime": {
+            "_title": "Starts",
+            "field": "startTime",
+            "sortable": true
+          },
+          "endTime": {
+            "_title": "Ends",
+            "field": "endTime",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "room": {
+            "_title": "Room",
+            "field": "room",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "weekday": {
+            "_title": "Day",
+            "field": "weekday",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "mon": {
+                "_label": "Monday"
+              },
+              "tue": {
+                "_label": "Tuesday"
+              },
+              "wed": {
+                "_label": "Wednesday"
+              },
+              "thu": {
+                "_label": "Thursday"
+              },
+              "fri": {
+                "_label": "Friday"
+              }
+            }
+          }
+        },
+        "<-filter": "#classMeetingsSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "weekday"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Schedule",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.classMeetings",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ff4d24118a56c6ee61df8b7d6540f07aa12af328ba0659bf11830febf0a9cfa7"
+  }
+}

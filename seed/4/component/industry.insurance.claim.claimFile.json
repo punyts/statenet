@@ -1,0 +1,213 @@
+{
+  "@part": {
+    "id": "927dd4a3-40d4-5a35-a760-68c4e44b3368",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One claim: the loss and its history beside reserves and payments",
+  "purposes": [
+    "claim file",
+    "reserves and payments of a claim",
+    "history of a claim"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.insuranceClaims.c501.claimNumber",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "loss": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Loss",
+        "children": {
+          "text": {
+            "component": "text",
+            "<-_text": "$.data.insuranceClaims.c501.description"
+          },
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.insuranceClaims.c501",
+            "items": {
+              "claimantName": {
+                "_term": "Claimant",
+                "field": "claimantName"
+              },
+              "policyNumber": {
+                "_term": "Policy",
+                "field": "policyNumber"
+              },
+              "lossDate": {
+                "_term": "Loss date",
+                "field": "lossDate"
+              },
+              "cause": {
+                "_term": "Cause",
+                "field": "cause",
+                "options": {
+                  "collision": {
+                    "_label": "Collision"
+                  },
+                  "theft": {
+                    "_label": "Theft"
+                  },
+                  "fire": {
+                    "_label": "Fire"
+                  },
+                  "water": {
+                    "_label": "Water damage"
+                  },
+                  "storm": {
+                    "_label": "Storm"
+                  },
+                  "injury": {
+                    "_label": "Bodily injury"
+                  },
+                  "liability": {
+                    "_label": "Liability to others"
+                  }
+                }
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "reported": {
+                    "_label": "Reported"
+                  },
+                  "open": {
+                    "_label": "Open"
+                  },
+                  "settled": {
+                    "_label": "Settled"
+                  },
+                  "closed": {
+                    "_label": "Closed"
+                  },
+                  "denied": {
+                    "_label": "Denied"
+                  }
+                }
+              },
+              "reserved": {
+                "_term": "Reserved",
+                "field": "reserved",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "paid": {
+                "_term": "Paid",
+                "field": "paid",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "money": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Reserves and payments",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.claimTransactions",
+            "columns": {
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "minWidth": 120
+              },
+              "subtype": {
+                "_title": "Kind",
+                "field": "subtype",
+                "options": {
+                  "reserve": {
+                    "_label": "Reserve"
+                  },
+                  "payment": {
+                    "_label": "Payment"
+                  }
+                }
+              },
+              "category": {
+                "_title": "Category",
+                "field": "category",
+                "options": {
+                  "indemnity": {
+                    "_label": "Indemnity"
+                  },
+                  "expense": {
+                    "_label": "Adjusting expense"
+                  }
+                },
+                "hideBelow": "sm"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "history": {
+            "component": "timeline",
+            "_label": "History",
+            "entries": {
+              "h1": {
+                "title": "Reported",
+                "time": "Nov 9, 2026",
+                "text": "First notice of loss by phone."
+              },
+              "h2": {
+                "title": "Adjuster assigned",
+                "time": "Nov 9, 2026",
+                "text": "Lena Rivera leads the claim."
+              },
+              "h3": {
+                "title": "Appraisal paid",
+                "time": "Nov 18, 2026",
+                "tone": "warning",
+                "text": "Repair estimate above the first reserve."
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "claim": {
+      "type": "path",
+      "default": "$.data.insuranceClaims.c501",
+      "paths": [
+        "children.loss.children.terms.<-record"
+      ],
+      "description": "The claim shown"
+    },
+    "transactions": {
+      "type": "path",
+      "default": "$.data.claimTransactions",
+      "paths": [
+        "children.money.children.table.<-items"
+      ],
+      "description": "Its reserves and payments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9ad57f91659f477c6c3599ddea40e92b76d395d1d73629bfe117655129fd56dd"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "@part": {
+    "id": "5136ebf9-3215-5917-b3ec-93a2f040ba32",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A parent or guardian of a student and how to reach them",
+  "purposes": [
+    "parents and guardians",
+    "who to call about a student",
+    "emergency contacts"
+  ],
+  "fields": {
+    "student": {
+      "type": "reference",
+      "required": true,
+      "label": "Student",
+      "model": "industry.education.student.student"
+    },
+    "party": {
+      "type": "reference",
+      "label": "Person",
+      "model": "common.party.party"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "relation": {
+      "type": "code",
+      "default": "guardian",
+      "label": "Relation",
+      "reference": "industry.education.student.guardianRelation"
+    },
+    "phone": {
+      "type": "string",
+      "label": "Phone",
+      "description": "Contact details: kept on the authority",
+      "sensitive": true
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Contact details: kept on the authority",
+      "sensitive": true
+    },
+    "primaryContact": {
+      "type": "boolean",
+      "default": false,
+      "label": "Primary contact"
+    },
+    "livesWith": {
+      "type": "boolean",
+      "default": true,
+      "label": "Lives with the student"
+    },
+    "pickUp": {
+      "type": "boolean",
+      "default": true,
+      "label": "May pick up"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6d5af38cf07cfa333eb8746b8973def54c35111685a1496953a46dbf94d33cf5"
+  }
+}

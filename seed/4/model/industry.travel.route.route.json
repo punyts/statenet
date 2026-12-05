@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "8c90ef12-9839-5687-b6b7-ffd29b4bd99d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A route a carrier runs between two places, its distance and usual duration",
+  "purposes": [
+    "routes we fly",
+    "city pairs",
+    "routes on a map",
+    "distance of a route"
+  ],
+  "fields": {
+    "carrier": {
+      "type": "reference",
+      "required": true,
+      "label": "Carrier",
+      "model": "industry.travel.carrier.carrier"
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Route"
+    },
+    "origin": {
+      "type": "reference",
+      "label": "From",
+      "model": "common.place.place"
+    },
+    "originCode": {
+      "type": "string",
+      "required": true,
+      "label": "From code"
+    },
+    "destination": {
+      "type": "reference",
+      "label": "To",
+      "model": "common.place.place"
+    },
+    "destinationCode": {
+      "type": "string",
+      "required": true,
+      "label": "To code"
+    },
+    "distanceKm": {
+      "type": "integer",
+      "label": "Distance (km)"
+    },
+    "minutes": {
+      "type": "integer",
+      "label": "Duration (min)"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude",
+      "description": "Where the route’s pin goes: its origin"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "label": "Active"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f897f1b9798dd4a2e653294d6350390b83af0d62f0aee1a58839003f0220af17"
+  }
+}

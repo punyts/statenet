@@ -1,0 +1,49 @@
+{
+  "@part": {
+    "id": "5bf40dc4-6940-5c73-a226-bb00c24ea2b8",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Finished units a run booked into stock, by lot",
+  "purposes": [
+    "output of a run",
+    "finished goods booked",
+    "units made per lot"
+  ],
+  "fields": {
+    "run": {
+      "type": "reference",
+      "required": true,
+      "label": "Run",
+      "model": "industry.manufacturing.productionRun.productionRun"
+    },
+    "item": {
+      "type": "reference",
+      "required": true,
+      "label": "Item",
+      "model": "business.inventory.inventoryItem"
+    },
+    "itemName": {
+      "type": "string",
+      "label": "Item"
+    },
+    "quantity": {
+      "type": "integer",
+      "required": true,
+      "label": "Quantity"
+    },
+    "lot": {
+      "type": "string",
+      "label": "Lot"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:251beb2499e40952c9a052c63019034adde8cef13e5b6898406a7290d580527b"
+  }
+}

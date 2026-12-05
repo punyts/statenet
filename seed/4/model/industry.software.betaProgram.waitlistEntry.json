@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "f300935e-89df-558d-9270-055f2341ba42",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A person waiting for a beta place, invited or joined",
+  "purposes": [
+    "beta waitlist",
+    "invite people to the beta",
+    "who joined the beta"
+  ],
+  "fields": {
+    "place": {
+      "type": "reference",
+      "required": true,
+      "label": "Beta",
+      "model": "industry.software.betaProgram.betaPlace"
+    },
+    "party": {
+      "type": "reference",
+      "label": "Person",
+      "model": "common.party.party"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "email": {
+      "type": "string",
+      "label": "Email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "joinedAt": {
+      "type": "dateTime",
+      "label": "Joined the list"
+    },
+    "invitedOn": {
+      "type": "date",
+      "label": "Invited"
+    },
+    "status": {
+      "type": "code",
+      "default": "waiting",
+      "label": "Status",
+      "reference": "industry.software.betaProgram.waitlistStatus"
+    },
+    "note": {
+      "type": "string",
+      "label": "Why they want in"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:775b664f46c00c5884bfab699ccf2dcfa782bc29cf16d257fa5f0def935c2f9d"
+  }
+}

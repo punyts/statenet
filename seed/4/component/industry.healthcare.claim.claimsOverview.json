@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "ed578798-4a31-5971-ab3b-67b51d891a58",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Claimed and approved amounts per claim, with headline totals",
+  "purposes": [
+    "claims dashboard",
+    "claimed against approved",
+    "revenue from payers"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Claims overview",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "open": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Open claims",
+                "value": 2
+              }
+            }
+          },
+          "denied": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Denied",
+                "value": 1
+              }
+            }
+          },
+          "approved": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Approved",
+                "value": 290,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Claimed and approved",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.healthClaims",
+            "x": "number",
+            "series": {
+              "total": {
+                "field": "total",
+                "_label": "Claimed"
+              },
+              "approved": {
+                "field": "approved",
+                "_label": "Approved"
+              }
+            },
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Claims overview",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "claims": {
+      "type": "path",
+      "default": "$.data.healthClaims",
+      "paths": [
+        "children.chart.children.chart.<-records"
+      ],
+      "description": "The claims"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cac9252a64f455734bacff4b152c929a1a4483890d6b6fc06e0bc69104f93a58"
+  }
+}

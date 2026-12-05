@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "1cdf54f4-b806-500a-b750-483cf7a6c336",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A connection to an outside service: its base URL, how it signs and its endpoints",
+  "purposes": [
+    "connect to an outside service",
+    "API connections",
+    "endpoints of a service",
+    "call a REST API"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "service": {
+      "type": "string",
+      "label": "Service"
+    },
+    "baseUrl": {
+      "type": "url",
+      "required": true,
+      "label": "Base URL"
+    },
+    "auth": {
+      "type": "code",
+      "default": "none",
+      "label": "Auth",
+      "reference": "industry.software.connection.connectionAuth"
+    },
+    "secret": {
+      "type": "string",
+      "label": "Secret",
+      "description": "Kept on the authority only, never sent to a browser",
+      "sensitive": true
+    },
+    "endpoints": {
+      "type": "object",
+      "label": "Endpoints",
+      "description": "An ordered map of { method, path } by endpoint name"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.software.connection.connectionStatus"
+    },
+    "lastCalledAt": {
+      "type": "dateTime",
+      "label": "Last called"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1a68323bbb2bef9c3c0c290577b7306c9ea5ebaa2448e1a30ed2038a69ff946"
+  }
+}

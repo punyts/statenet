@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "2344106f-5bf4-55a0-8593-5b24f73f7069",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A submission’s risk score on a meter beside the decision form",
+  "purposes": [
+    "decide on a risk",
+    "risk score meter",
+    "underwriter workbench"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.submissions.sub81.applicantName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "risk": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Risk",
+        "children": {
+          "score": {
+            "component": "meter",
+            "_label": "Risk score",
+            "<-value": "$.data.riskAssessments.ra81.score",
+            "max": 100,
+            "high": 70,
+            "format": "number"
+          },
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.submissions.sub81",
+            "items": {
+              "reference": {
+                "_term": "Reference",
+                "field": "reference"
+              },
+              "line": {
+                "_term": "Line",
+                "field": "line",
+                "options": {
+                  "personalAuto": {
+                    "_label": "Personal auto"
+                  },
+                  "homeowners": {
+                    "_label": "Homeowners"
+                  },
+                  "commercialProperty": {
+                    "_label": "Commercial property"
+                  },
+                  "generalLiability": {
+                    "_label": "General liability"
+                  },
+                  "workersComp": {
+                    "_label": "Workers’ compensation"
+                  },
+                  "termLife": {
+                    "_label": "Term life"
+                  }
+                }
+              },
+              "requestedLimit": {
+                "_term": "Limit asked",
+                "field": "requestedLimit",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "broker": {
+                "_term": "Broker",
+                "field": "broker"
+              }
+            }
+          },
+          "factors": {
+            "component": "text",
+            "<-_text": "$.data.riskAssessments.ra81.factors"
+          }
+        }
+      },
+      "decide": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Decision",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "decision": {
+                "component": "selectField",
+                "_label": "Decision",
+                "options": {
+                  "accept": {
+                    "_label": "Accept"
+                  },
+                  "acceptWithConditions": {
+                    "_label": "Accept with conditions"
+                  },
+                  "refer": {
+                    "_label": "Refer"
+                  },
+                  "decline": {
+                    "_label": "Decline"
+                  }
+                },
+                "<-value": "$.data.riskAssessments.ra81.decision"
+              },
+              "premium": {
+                "component": "numberField",
+                "_label": "Premium",
+                "<-value": "$.data.riskAssessments.ra81.premium"
+              },
+              "conditions": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Conditions",
+                "rows": 3,
+                "<-value": "$.data.riskAssessments.ra81.conditions"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "refer": {
+                  "component": "button",
+                  "variant": "soft",
+                  "_title": "Refer"
+                },
+                "save": {
+                  "component": "button",
+                  "icon": "check",
+                  "_title": "Decide",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "submission": {
+      "type": "path",
+      "default": "$.data.submissions.sub81",
+      "paths": [
+        "children.risk.children.terms.<-record"
+      ],
+      "description": "The submission decided"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:792d7ebba9293471773e6b411cb91ca186d10d4152b4db16cb2706fa3524dad6"
+  }
+}

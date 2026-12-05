@@ -1,7 +1,6 @@
 import { VERSION_KEY, applyDefaults, applyLensToRecords, composeRecords, createSearchIndex, localPartName, planRelease, resolveModel } from '@punyts/stateui-app/core';
 import type { JsonObject as LibraryJsonObject, ModelPart, ReferencePart, ReleasePlan, SearchEntry, VersionChange } from '@punyts/stateui-app/core';
 import { isJsonObject } from '../../domain/JsonValue.js';
-import { libraryAddressOf } from '../LibraryReleases.js';
 import { nearestNames } from '../../domain/nearestNames.js';
 import { partNameProblem } from '../../domain/UiPart.js';
 import { partReferences } from '../../domain/partReferences.js';
@@ -16,8 +15,8 @@ import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import type { WritePart, WritePartResult } from './WritePart.js';
 
-/** The kinds `ui_parts_search` reads: the owner's first three by default, the library's all six */
-export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components'] as const;
+/** The kinds `ui_parts_search` reads: the owner's first three by default, the public owners' (the library, the theme org) all seven */
+export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes'] as const;
 
 /** The kinds an owner's own search reads by default */
 const OWN_KINDS: readonly LibraryKind[] = ['models', 'references', 'lenses'];
@@ -302,7 +301,7 @@ export class SearchParts {
                 const release = releases.get(hit.id);
                 if (release === undefined) return [];
                 const summary = typeof release.body['summary'] === 'string' ? release.body['summary'] : undefined;
-                const from = `${libraryAddressOf(release.kind, release.name) ?? release.name}@${release.version}`;
+                const from = (this.library as LibraryReleases).fromOf(release);
                 return [{ kind: release.kind as LibraryKind, name: release.name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched, from, version: release.version }];
             });
     }

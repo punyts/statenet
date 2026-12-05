@@ -1,0 +1,105 @@
+{
+  "@part": {
+    "id": "fd088391-a204-5a86-95a7-6c09297414ed",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An app’s screens as cards on a pannable, zoomable board",
+  "purposes": [
+    "screens board of an app",
+    "pan and zoom the screens",
+    "see how screens connect"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Screens",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "zoomOut": {
+            "component": "button",
+            "variant": "ghost",
+            "icon": "zoom-out",
+            "_title": "Zoom out",
+            "on": {
+              "press": {
+                "command": "zoomOut",
+                "target": "#screensBoard"
+              }
+            }
+          },
+          "zoomIn": {
+            "component": "button",
+            "variant": "ghost",
+            "icon": "zoom-in",
+            "_title": "Zoom in",
+            "on": {
+              "press": {
+                "command": "zoomIn",
+                "target": "#screensBoard"
+              }
+            }
+          },
+          "fit": {
+            "component": "button",
+            "variant": "soft",
+            "_title": "Fit",
+            "on": {
+              "press": {
+                "command": "fit",
+                "target": "#screensBoard"
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "viewport",
+        "@id": "screensBoard",
+        "_label": "Screens board",
+        "grid": true,
+        "content": {
+          "component": "recordGrid",
+          "<-records": "$.data.boardScreens",
+          "theme": {
+            "recordgrid": {
+              "itemmin": "calc({size.control.md} * 9)"
+            }
+          },
+          "row": {
+            "component": "card",
+            "padding": "sm",
+            "<-_title": "$row.title",
+            "<-_subtitle": "$row.goesTo"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Screens",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "screens": {
+      "type": "path",
+      "default": "$.data.boardScreens",
+      "paths": [
+        "children.board.content.<-records"
+      ],
+      "description": "The screens on the board"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6632e42f43ccfd41d53cfae9a7133e61c9cee403312119bd43bef34e12342f00"
+  }
+}

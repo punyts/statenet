@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "e213c636-3643-5430-9967-709b4d80230b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every submission with its applicant, line, limit and status",
+  "purposes": [
+    "list of submissions",
+    "submissions by broker",
+    "declined submissions"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Submissions",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "submissionsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New submission"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.submissions",
+        "columns": {
+          "applicantName": {
+            "_title": "Applicant",
+            "field": "applicantName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "received": {
+                "_label": "Received"
+              },
+              "inReview": {
+                "_label": "In review"
+              },
+              "quoted": {
+                "_label": "Quoted"
+              },
+              "bound": {
+                "_label": "Bound"
+              },
+              "declined": {
+                "_label": "Declined"
+              },
+              "withdrawn": {
+                "_label": "Withdrawn"
+              }
+            }
+          },
+          "line": {
+            "_title": "Line",
+            "field": "line",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "personalAuto": {
+                "_label": "Personal auto"
+              },
+              "homeowners": {
+                "_label": "Homeowners"
+              },
+              "commercialProperty": {
+                "_label": "Commercial property"
+              },
+              "generalLiability": {
+                "_label": "General liability"
+              },
+              "workersComp": {
+                "_label": "Workers’ compensation"
+              },
+              "termLife": {
+                "_label": "Term life"
+              }
+            }
+          },
+          "broker": {
+            "_title": "Broker",
+            "field": "broker",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "requestedLimit": {
+            "_title": "Limit",
+            "field": "requestedLimit",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "receivedOn": {
+            "_title": "Received",
+            "field": "receivedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#submissionsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Submissions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.submissions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4d655d8dd4249f02d3b883112f8c53111b6b9265b79e1120b93c7358070c531e"
+  }
+}

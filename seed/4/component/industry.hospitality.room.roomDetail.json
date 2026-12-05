@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "e8d1e2e5-8a0e-575f-9880-8dd3b23af251",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One room: its type and status beside its housekeeping tasks",
+  "purposes": [
+    "room detail",
+    "history of a room",
+    "set a room clean"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.rooms.r302.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Room",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.rooms.r302",
+            "items": {
+              "number": {
+                "_term": "Number",
+                "field": "number"
+              },
+              "floor": {
+                "_term": "Floor",
+                "field": "floor"
+              },
+              "housekeeping": {
+                "_term": "Housekeeping",
+                "field": "housekeeping",
+                "options": {
+                  "clean": {
+                    "_label": "Clean"
+                  },
+                  "dirty": {
+                    "_label": "Dirty"
+                  },
+                  "inspected": {
+                    "_label": "Inspected"
+                  },
+                  "outOfOrder": {
+                    "_label": "Out of order"
+                  }
+                }
+              },
+              "occupancy": {
+                "_term": "Occupancy",
+                "field": "occupancy",
+                "options": {
+                  "vacant": {
+                    "_label": "Vacant"
+                  },
+                  "occupied": {
+                    "_label": "Occupied"
+                  },
+                  "dueOut": {
+                    "_label": "Due out"
+                  }
+                }
+              },
+              "attendant": {
+                "_term": "Attendant",
+                "field": "attendant"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "clean": {
+                "component": "button",
+                "icon": "circle-check",
+                "_title": "Mark clean"
+              }
+            }
+          }
+        }
+      },
+      "tasks": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Tasks",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.housekeepingTasks",
+            "columns": {
+              "kind": {
+                "_title": "Task",
+                "field": "kind",
+                "minWidth": 120
+              },
+              "on": {
+                "_title": "On",
+                "field": "on"
+              },
+              "attendant": {
+                "_title": "Attendant",
+                "field": "attendant",
+                "hideBelow": "sm"
+              },
+              "done": {
+                "_title": "Done",
+                "field": "done",
+                "align": "end"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "room": {
+      "type": "path",
+      "default": "$.data.rooms.r302",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The room shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c7c527de4be31812c689984e74bc2d1555c6d5fa44c242e6e910f15579f09634"
+  }
+}

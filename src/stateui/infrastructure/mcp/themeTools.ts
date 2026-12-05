@@ -3,9 +3,9 @@ import type { ThemeOperation, ThemeReport } from '../../application/use-cases/Wr
 import { MAX_OPERATIONS_PER_WRITE } from '../../domain/limits.js';
 import { CREATES, WRITES, defineInput, fail, succeed, withGuides } from './toolKit.js';
 import type { ParsedArguments, ToolOutcome, UiToolDefinition } from './toolKit.js';
-import type { ThemePresetSummary } from '../../application/ports/PatternCatalog.js';
+import type { ThemePresetSummary } from '../../application/ports/ThemePresets.js';
 
-/** The input of ui_theme_create: `preset` is an enum of the library's presets, each described, when there are any */
+/** The input of ui_theme_create: `preset` is an enum of the theme org's themes, each described, when there are any */
 function themeCreateInput(presets: readonly ThemePresetSummary[]) {
     const names = presets.map((preset) => preset.name);
     const described = presets.map((preset) => (preset.summary === '' ? preset.name : `${preset.name} (${preset.summary})`)).join('; ');
@@ -15,7 +15,7 @@ function themeCreateInput(presets: readonly ThemePresetSummary[]) {
         preset: {
             type: 'string',
             ...(names.length > 0 && { enum: names }),
-            description: names.length > 0 ? `A library preset to start from: ${described}` : 'A library preset to start from; this library has none'
+            description: names.length > 0 ? `A theme of the theme org to copy: ${described}. To follow a theme org theme's updates instead of copying it, link it with ui_version take from its address (themes.theme.universal.<subject>.<name>)` : 'A theme of the theme org to copy; this server has none'
         }
     });
 }
@@ -99,7 +99,7 @@ export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme'
     return [
         {
             name: 'ui_theme_create',
-            description: `Build time: create a theme as a copy of one of yours (from) or of a library preset (preset); give exactly one. The copy has its own id and starts at revision 1; change it with ui_theme_write, and an app uses it by naming it in its themes. Returns { theme, revision, warnings, contrast, reaches, overlays }: overlays names the overlays the copy already has, with their kind (a preset's dark mode), which ui_theme_write changes rather than adds. ${REPORT_TEXT}.`,
+            description: `Build time: create a theme as a copy of one of yours (from) or of a theme org theme (preset); give exactly one. The copy has its own id and starts at revision 1; change it with ui_theme_write, and an app uses it by naming it in its themes. Returns { theme, revision, warnings, contrast, reaches, overlays }: overlays names the overlays the copy already has, with their kind (a preset's dark mode), which ui_theme_write changes rather than adds. ${REPORT_TEXT}.`,
             inputSchema: THEME_CREATE.schema,
             annotations: CREATES,
             run: async (args) => {
@@ -121,7 +121,7 @@ export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme'
                             nearest: result.nearest
                         });
                     case 'unknown-preset':
-                        return fail('invalid-argument', `No such preset: "${result.preset}"; ${presetNames.length > 0 ? `use one of: ${presetNames.join(', ')}` : 'this library has none'}`, {
+                        return fail('invalid-argument', `No such preset: "${result.preset}"; ${presetNames.length > 0 ? `use one of: ${presetNames.join(', ')}` : 'this server has none'}`, {
                             argument: 'preset',
                             allowed: presetNames
                         });

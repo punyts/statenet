@@ -1,0 +1,118 @@
+{
+  "@part": {
+    "id": "ebdbe817-1cf7-5c57-a57e-623cfe0b6d94",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every vehicle or aircraft with its carrier, type, seats and status",
+  "purposes": [
+    "fleet list",
+    "aircraft by status",
+    "seats per vehicle"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Fleet",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "vehiclesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Add vehicle"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.vehicles",
+        "columns": {
+          "registration": {
+            "_title": "Registration",
+            "field": "registration",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "inService": {
+                "_label": "In service"
+              },
+              "maintenance": {
+                "_label": "In maintenance"
+              },
+              "stored": {
+                "_label": "Stored"
+              },
+              "retired": {
+                "_label": "Retired"
+              }
+            }
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "seats": {
+            "_title": "Seats",
+            "field": "seats",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "inServiceSince": {
+            "_title": "In service since",
+            "field": "inServiceSince",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#vehiclesSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Fleet",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.vehicles",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ab9b104c20053915ad746b6fea7034763f163175415254d9046c914a4aca9457"
+  }
+}

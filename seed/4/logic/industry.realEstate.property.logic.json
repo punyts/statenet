@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "880facd7-ffec-5696-8763-cf7f26ca9542",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "units": {
+      "model": "industry.realEstate.property.unit"
+    },
+    "buildings": {
+      "model": "industry.realEstate.property.building"
+    }
+  },
+  "params": {},
+  "rules": {
+    "unitFlow": {
+      "when": {
+        "path": "$.data.units.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['notReady>vacant', 'vacant>occupied', 'occupied>vacant', 'vacant>offMarket', 'vacant>notReady', 'occupied>notReady', 'offMarket>vacant', 'offMarket>notReady']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "units.status: not a transition of its machine"
+        }
+      ]
+    },
+    "occupiedWithinUnits": {
+      "when": {
+        "path": "$.data.buildings.{id}.occupied",
+        "if": "$trigger !== undefined && $.data.buildings.{id}.unitCount !== undefined && $trigger > $.data.buildings.{id}.unitCount"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "buildings: more units occupied than the building has"
+        }
+      ]
+    },
+    "vacantOnUnitCount": {
+      "when": {
+        "path": "$.data.buildings.{id}.unitCount"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.buildings.{id}.vacant",
+          "value": "{{ coalesce($.data.buildings.{id}.unitCount, 0) - coalesce($.data.buildings.{id}.occupied, 0) }}"
+        }
+      ]
+    },
+    "vacantOnOccupied": {
+      "when": {
+        "path": "$.data.buildings.{id}.occupied"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.buildings.{id}.vacant",
+          "value": "{{ coalesce($.data.buildings.{id}.unitCount, 0) - coalesce($.data.buildings.{id}.occupied, 0) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c1d26f4f88b2f07891eadfbb40be2d612fb2b24d78a19c9b0587274fd38c37f0"
+  }
+}

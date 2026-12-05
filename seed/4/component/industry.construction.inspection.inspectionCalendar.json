@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "c567dfe3-eb4c-5ec9-b2eb-2c400b7b5d69",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Site inspections on a month calendar",
+  "purposes": [
+    "inspection calendar",
+    "inspections this month",
+    "when the inspector comes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Inspections",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "scheduledOn",
+        "titleField": "siteName",
+        "<-records": "$.data.siteInspections"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Inspections",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "inspections": {
+      "type": "path",
+      "default": "$.data.siteInspections",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The inspections"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:14ba3ec1fb9a8bec5db03f62ed9130c5dc0406ea16a341b9d1fb13e77240e262"
+  }
+}

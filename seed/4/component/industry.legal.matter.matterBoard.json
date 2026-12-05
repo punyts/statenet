@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "8468db5b-d474-5d02-b6b8-b025508edb30",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Matters in a column per status, from intake to closed",
+  "purposes": [
+    "matter pipeline",
+    "new matters in intake",
+    "matters on hold"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Matters",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.matters",
+        "columnField": "status",
+        "columns": {
+          "intake": {
+            "_title": "Intake"
+          },
+          "open": {
+            "_title": "Open"
+          },
+          "onHold": {
+            "_title": "On hold"
+          },
+          "closed": {
+            "_title": "Closed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.responsible"
+        },
+        "labelField": "title"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Matters",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "matters": {
+      "type": "path",
+      "default": "$.data.matters",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The matters"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8350ff0f37a4c3a730eed30252afbffcafefab26b276fc3d631f2eb647d288b8"
+  }
+}

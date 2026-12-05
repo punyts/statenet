@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "86271f40-d8d6-50ae-93e3-9d78955ca946",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "rooms": {
+      "model": "industry.hospitality.room.room"
+    }
+  },
+  "params": {},
+  "rules": {
+    "housekeepingFlow": {
+      "when": {
+        "path": "$.data.rooms.{id}.housekeeping",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['dirty>clean', 'clean>inspected', 'inspected>dirty', 'clean>dirty', 'dirty>outOfOrder', 'outOfOrder>dirty']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rooms.housekeeping: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.rooms.{id}.number",
+        "if": "$trigger && count($.data.rooms, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rooms: the room number is taken"
+        }
+      ]
+    },
+    "cleanedOn": {
+      "when": {
+        "path": "$.data.rooms.{id}.housekeeping",
+        "is": "clean"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.rooms.{id}.cleanedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "notLetOutOfOrder": {
+      "when": {
+        "path": "$.data.rooms.{id}.occupancy",
+        "is": "occupied",
+        "if": "$.data.rooms.{id}.housekeeping === 'outOfOrder'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rooms: a room out of order cannot be let"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:307ac41eb8ab5499cd382a0d9a155fd7df230b17c5bdd52654498d8c8d8ef313"
+  }
+}

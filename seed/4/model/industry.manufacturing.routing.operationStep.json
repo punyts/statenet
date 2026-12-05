@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "b3e331e2-f0cb-57d5-aa60-f77ae9f25f21",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A step of a routing: at which work center, how long to set up and run",
+  "purposes": [
+    "operation steps",
+    "setup and run times",
+    "sequence of operations"
+  ],
+  "fields": {
+    "routing": {
+      "type": "reference",
+      "required": true,
+      "label": "Routing",
+      "model": "industry.manufacturing.routing.routing"
+    },
+    "sequence": {
+      "type": "integer",
+      "required": true,
+      "label": "Sequence"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Operation"
+    },
+    "kind": {
+      "type": "code",
+      "label": "Kind",
+      "reference": "industry.manufacturing.routing.operationKind"
+    },
+    "workCenter": {
+      "type": "reference",
+      "label": "Work center",
+      "model": "industry.manufacturing.workCenter.workCenter"
+    },
+    "workCenterName": {
+      "type": "string",
+      "label": "Work center"
+    },
+    "setupMinutes": {
+      "type": "number",
+      "default": 0,
+      "label": "Setup minutes"
+    },
+    "runMinutes": {
+      "type": "number",
+      "default": 0,
+      "label": "Run minutes per unit"
+    },
+    "instructions": {
+      "type": "string",
+      "label": "Instructions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a1d808e02eb2699c3c723053b04fb9765372547557f02b72aca9ce6ddd3d9216"
+  }
+}

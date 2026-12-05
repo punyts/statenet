@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "84f6d7ce-e76a-57f1-9473-14b629abed1d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A course a student finished, with its final grade and credits",
+  "purposes": [
+    "transcript of a student",
+    "final grades by term",
+    "credits earned"
+  ],
+  "fields": {
+    "student": {
+      "type": "reference",
+      "required": true,
+      "label": "Student",
+      "model": "industry.education.student.student"
+    },
+    "studentName": {
+      "type": "string",
+      "label": "Student name"
+    },
+    "term": {
+      "type": "string",
+      "required": true,
+      "label": "Term"
+    },
+    "course": {
+      "type": "reference",
+      "label": "Course",
+      "model": "industry.education.course.course"
+    },
+    "courseTitle": {
+      "type": "string",
+      "required": true,
+      "label": "Course"
+    },
+    "letter": {
+      "type": "code",
+      "required": true,
+      "label": "Grade",
+      "reference": "industry.education.grade.letterGrade"
+    },
+    "credits": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Credits"
+    },
+    "gradePoints": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 4
+        }
+      },
+      "label": "Grade points"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b2cedd07bc9ddf4cefe3464e989edb2bb9cdf421a9e9418e554c00bc6036dc56"
+  }
+}

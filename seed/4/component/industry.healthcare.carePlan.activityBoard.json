@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "13a8ec5b-c1ed-576a-9929-271428210b2a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The activities of care plans in a column per status",
+  "purposes": [
+    "care tasks board",
+    "what is scheduled for a patient",
+    "track care activities"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Care activities",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.careActivities",
+        "columnField": "status",
+        "columns": {
+          "notStarted": {
+            "_title": "Not started"
+          },
+          "scheduled": {
+            "_title": "Scheduled"
+          },
+          "inProgress": {
+            "_title": "In progress"
+          },
+          "completed": {
+            "_title": "Completed"
+          },
+          "cancelled": {
+            "_title": "Cancelled"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.performer"
+        },
+        "labelField": "title"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Care activities",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "activities": {
+      "type": "path",
+      "default": "$.data.careActivities",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The activities"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d6c5923c1ba63e96ca866dda0be71dc82a1acc050907a63aa5c021aef94dadb0"
+  }
+}

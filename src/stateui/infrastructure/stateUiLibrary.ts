@@ -1,4 +1,4 @@
-import type { PatternEntry, ThemePresetEntry } from '../application/ports/PatternCatalog.js';
+import type { PatternEntry } from '../application/ports/PatternCatalog.js';
 import type { JsonObject } from '../domain/JsonValue.js';
 import type { InstanceCatalog } from './sync/AppAuthorities.js';
 
@@ -48,8 +48,6 @@ export interface CatalogFile {
     readonly theme: CatalogFileTheme;
     /** The library's screen patterns, sorted by kind then name (search epic 2 S2.1b builds them) */
     readonly patterns: readonly PatternEntry[];
-    /** The library's theme presets, by name; absent until search epic 2 S2.7 */
-    readonly themePresets?: readonly ThemePresetEntry[];
 }
 
 /** True when every component carries the search keys `category` and `purposes` */
@@ -110,7 +108,7 @@ export interface IconNames {
  * `@punyts/stateui-components`). statenet does not depend on the library, so every piece of it is passed in
  */
 export interface StateUiLibrary {
-    /** `catalog.json`: the components, the theme tokens and overlays, the patterns and the theme presets */
+    /** `catalog.json`: the components, the theme tokens and overlays and the patterns */
     readonly catalog: CatalogFile;
     /** `icons.json` */
     readonly icons: IconsFile;

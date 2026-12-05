@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "850677a2-3656-520e-9c9d-66d9fb992f50",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An insurance policy: the agreement with its number, line, insured and yearly premium",
+  "purposes": [
+    "insurance policies",
+    "policies in force",
+    "renewals coming up",
+    "policy of a customer"
+  ],
+  "extends": "common.agreement.agreement",
+  "fields": {
+    "policyNumber": {
+      "type": "string",
+      "required": true,
+      "label": "Policy number"
+    },
+    "line": {
+      "type": "code",
+      "required": true,
+      "label": "Line",
+      "reference": "industry.insurance.policy.lineOfBusiness"
+    },
+    "insured": {
+      "type": "reference",
+      "label": "Insured",
+      "model": "common.party.party"
+    },
+    "insuredName": {
+      "type": "string",
+      "label": "Insured name"
+    },
+    "producer": {
+      "type": "string",
+      "label": "Agent or broker"
+    },
+    "premium": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Yearly premium"
+    },
+    "submission": {
+      "type": "reference",
+      "label": "From submission",
+      "model": "industry.insurance.underwriting.submission"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:18f6ad6ec108b8aa8402ebe3a38009e8354dec003626059926c0047f1c477bf3"
+  }
+}

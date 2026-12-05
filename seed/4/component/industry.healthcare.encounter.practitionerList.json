@@ -1,0 +1,120 @@
+{
+  "@part": {
+    "id": "895dda45-1177-5252-8b04-76f7bdca40b8",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The practitioners of an organization by specialty",
+  "purposes": [
+    "practitioner directory",
+    "doctors accepting patients",
+    "staff by specialty"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Practitioners",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "practitionersSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New practitioner"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.practitionerRoles",
+        "columns": {
+          "name": {
+            "_title": "Name",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "specialty": {
+            "_title": "Specialty",
+            "field": "specialty",
+            "sortable": true,
+            "options": {
+              "generalPractice": {
+                "_label": "General practice"
+              },
+              "pediatrics": {
+                "_label": "Pediatrics"
+              },
+              "cardiology": {
+                "_label": "Cardiology"
+              },
+              "nursing": {
+                "_label": "Nursing"
+              },
+              "physiotherapy": {
+                "_label": "Physiotherapy"
+              }
+            }
+          },
+          "organizationName": {
+            "_title": "Organization",
+            "field": "organizationName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "acceptingPatients": {
+            "_title": "Accepting",
+            "field": "acceptingPatients",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "fromDate": {
+            "_title": "Since",
+            "field": "fromDate",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#practitionersSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Practitioners",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.practitionerRoles",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:79cf2c2ef5f363ddf12d49ca6b58900c973dbd3f635b824c280222f40ed6177c"
+  }
+}

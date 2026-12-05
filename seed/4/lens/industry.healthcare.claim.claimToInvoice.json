@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "62673380-4fa0-5a89-9f3d-0f0844f0a6bd",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A claim as a sales invoice to its payer: issued when submitted, paid with what the payer approved",
+  "from": "industry.healthcare.claim.claim",
+  "to": "business.invoice.invoice",
+  "operations": {
+    "status": {
+      "op": "compute",
+      "field": "status",
+      "expression": "$.status === 'paid' ? 'paid' : ($.status === 'draft' ? 'draft' : ($.status === 'denied' ? 'void' : 'issued'))"
+    },
+    "paid": {
+      "op": "compute",
+      "field": "paid",
+      "expression": "$.status === 'paid' ? $.approved : 0"
+    },
+    "balance": {
+      "op": "compute",
+      "field": "balance",
+      "expression": "$.total - $.paid"
+    },
+    "issuedOn": {
+      "op": "rename",
+      "field": "submittedOn",
+      "to": "issuedOn"
+    },
+    "billTo": {
+      "op": "rename",
+      "field": "payer",
+      "to": "billTo"
+    },
+    "billToName": {
+      "op": "rename",
+      "field": "payerName",
+      "to": "billToName"
+    },
+    "dropPatient": {
+      "op": "remove",
+      "field": "patient"
+    },
+    "dropPatientName": {
+      "op": "remove",
+      "field": "patientName"
+    },
+    "dropMember": {
+      "op": "remove",
+      "field": "memberId"
+    },
+    "dropEncounter": {
+      "op": "remove",
+      "field": "encounter"
+    },
+    "dropDiagnosis": {
+      "op": "remove",
+      "field": "diagnosis"
+    },
+    "dropServiceDate": {
+      "op": "remove",
+      "field": "serviceDate"
+    },
+    "dropApproved": {
+      "op": "remove",
+      "field": "approved"
+    },
+    "dropPractitioner": {
+      "op": "remove",
+      "field": "practitioner"
+    },
+    "dropAdmitted": {
+      "op": "remove",
+      "field": "admittedOn"
+    },
+    "dropDischarged": {
+      "op": "remove",
+      "field": "dischargedOn"
+    },
+    "dropPrescription": {
+      "op": "remove",
+      "field": "prescription"
+    },
+    "sales": {
+      "op": "compute",
+      "field": "subtype",
+      "expression": "'salesInvoice'"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7d8b1bb5a14e34e379faf86f1722d7458e6515d678ecb63fce73f5433f3f8bf7"
+  }
+}

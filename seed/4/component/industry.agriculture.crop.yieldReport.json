@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "629f251b-56dd-5539-a327-f95212afdfbd",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Yield per hectare of each harvest as bars, with the totals",
+  "purposes": [
+    "yield report",
+    "compare yields by field",
+    "harvest totals"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Yields",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "corn": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Corn (bu)",
+                "value": 4130,
+                "format": "number"
+              }
+            }
+          },
+          "soy": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Soybeans (bu)",
+                "value": 1660,
+                "format": "number"
+              }
+            }
+          },
+          "hay": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Bales",
+                "value": 420
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.harvests",
+        "x": "itemName",
+        "series": {
+          "yieldPerArea": {
+            "field": "yieldPerArea",
+            "_label": "Yield per ha"
+          }
+        },
+        "_title": "Yield per hectare",
+        "legend": "none"
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.harvests",
+        "columns": {
+          "itemName": {
+            "_title": "Harvest",
+            "field": "itemName",
+            "minWidth": 120
+          },
+          "quantity": {
+            "_title": "Quantity",
+            "field": "quantity",
+            "align": "end"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit",
+            "options": {
+              "bushel": {
+                "_label": "Bushels"
+              },
+              "tonne": {
+                "_label": "Tonnes"
+              },
+              "bale": {
+                "_label": "Bales"
+              },
+              "hundredweight": {
+                "_label": "Hundredweight"
+              }
+            }
+          },
+          "moisture": {
+            "_title": "Moisture %",
+            "field": "moisture",
+            "align": "end",
+            "hideBelow": "sm"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Yields",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "harvests": {
+      "type": "path",
+      "default": "$.data.harvests",
+      "paths": [
+        "children.chart.<-records",
+        "children.table.<-items"
+      ],
+      "description": "The harvests"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:616b9e7f7f48f371e105d075852b861b492d801af6fda9fdd5e879c8f2fd7d7a"
+  }
+}

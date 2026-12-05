@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "75a346db-7d87-5a58-b7c6-cd811ccf3f9b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One bid package: its terms beside its lines by division, priced in place",
+  "purposes": [
+    "bid sheet",
+    "price a bid by division",
+    "bid leveling"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.bidPackages.bp09.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Package",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.bidPackages.bp09",
+            "items": {
+              "number": {
+                "_term": "Number",
+                "field": "number"
+              },
+              "siteName": {
+                "_term": "Site",
+                "field": "siteName"
+              },
+              "bidder": {
+                "_term": "Bidder",
+                "field": "bidder"
+              },
+              "dueOn": {
+                "_term": "Due",
+                "field": "dueOn"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "invited": {
+                    "_label": "Invited"
+                  },
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "awarded": {
+                    "_label": "Awarded"
+                  },
+                  "declined": {
+                    "_label": "Declined"
+                  }
+                }
+              },
+              "total": {
+                "_term": "Total",
+                "field": "total",
+                "format": "currency"
+              }
+            }
+          }
+        }
+      },
+      "lines": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Lines",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.bidLines",
+            "columns": {
+              "description": {
+                "_title": "Description",
+                "field": "description",
+                "minWidth": 120
+              },
+              "quantity": {
+                "_title": "Qty",
+                "field": "quantity",
+                "align": "end",
+                "edit": "number"
+              },
+              "unit": {
+                "_title": "Unit",
+                "field": "unit",
+                "hideBelow": "sm"
+              },
+              "unitPrice": {
+                "_title": "Unit price",
+                "field": "unitPrice",
+                "align": "end",
+                "edit": "number",
+                "format": "currency"
+              },
+              "lineTotal": {
+                "_title": "Total",
+                "field": "lineTotal",
+                "align": "end",
+                "format": "currency",
+                "total": "sum"
+              }
+            },
+            "groupBy": "division"
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "package": {
+      "type": "path",
+      "default": "$.data.bidPackages.bp09",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The bid package shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9ba1a591304c8f7fa811f448d662669b39d81ece94562f4eaa2a52ce057f5aa0"
+  }
+}

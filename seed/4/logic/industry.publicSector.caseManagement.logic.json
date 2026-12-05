@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "f44ac366-7696-51d3-9b07-f4066aee2ca2",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "cases": {
+      "model": "industry.publicSector.caseManagement.case"
+    },
+    "serviceRequests": {
+      "model": "industry.publicSector.caseManagement.serviceRequest"
+    }
+  },
+  "params": {},
+  "rules": {
+    "caseFlow": {
+      "when": {
+        "path": "$.data.cases.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['open>inProgress', 'inProgress>resolved', 'resolved>closed', 'inProgress>waiting', 'waiting>inProgress', 'waiting>resolved', 'resolved>inProgress']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "cases.status: not a transition of its machine"
+        }
+      ]
+    },
+    "requestFlow": {
+      "when": {
+        "path": "$.data.serviceRequests.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['submitted>accepted', 'accepted>inProgress', 'inProgress>done', 'submitted>declined', 'accepted>declined']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "serviceRequests.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.cases.{id}.number",
+        "if": "$trigger && count($.data.cases, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "cases: the number is taken"
+        }
+      ]
+    },
+    "closedOn": {
+      "when": {
+        "path": "$.data.cases.{id}.status",
+        "is": "closed",
+        "if": "!$.data.cases.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cases.{id}.closedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:80cda8b34bb919cee32bd4ab22964b887e5c76f6e167375e7fd65a01027f6119"
+  }
+}

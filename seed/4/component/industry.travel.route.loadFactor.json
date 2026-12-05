@@ -1,0 +1,105 @@
+{
+  "@part": {
+    "id": "b6f35a6c-e4e7-5bf8-9be7-a1f2ec507756",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Seats sold against seats per departure, as totals and a chart",
+  "purposes": [
+    "load factor",
+    "how full are the flights",
+    "seats sold by departure"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Load factor",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "sold": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Seats sold",
+                "value": 643,
+                "format": "number"
+              }
+            }
+          },
+          "offered": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Seats offered",
+                "value": 766,
+                "format": "number"
+              }
+            }
+          },
+          "load": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Load factor",
+                "value": 84,
+                "format": "percent"
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.departures",
+        "x": "number",
+        "series": {
+          "seatsSold": {
+            "field": "seatsSold",
+            "_label": "Sold"
+          },
+          "seats": {
+            "field": "seats",
+            "_label": "Seats"
+          }
+        },
+        "_title": "Seats by departure"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Load factor",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "departures": {
+      "type": "path",
+      "default": "$.data.departures",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The departures"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:96d17b8f72551a8a0412aeb13fd843314bbe090c6036ab4266cd0ad9e7c76a10"
+  }
+}

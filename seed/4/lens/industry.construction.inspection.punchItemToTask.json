@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "e3fae353-ae5a-5c70-a433-aa4654bca52e",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A punch list item as a task: its number and description as the name, due as the planned end",
+  "from": "industry.construction.inspection.punchItem",
+  "to": "business.workEffort.workEffort",
+  "operations": {
+    "name": {
+      "op": "compute",
+      "field": "name",
+      "expression": "$.number + ' ' + $.description"
+    },
+    "end": {
+      "op": "rename",
+      "field": "dueOn",
+      "to": "plannedEnd"
+    },
+    "assignee": {
+      "op": "rename",
+      "field": "assignee",
+      "to": "assigneeName"
+    },
+    "status": {
+      "op": "compute",
+      "field": "status",
+      "expression": "$.status === 'verified' ? 'done' : ($.status === 'ready' ? 'inProgress' : 'notStarted')"
+    },
+    "dropSite": {
+      "op": "remove",
+      "field": "site"
+    },
+    "dropInspection": {
+      "op": "remove",
+      "field": "inspection"
+    },
+    "dropNumber": {
+      "op": "remove",
+      "field": "number"
+    },
+    "dropDescription": {
+      "op": "remove",
+      "field": "description"
+    },
+    "dropLocation": {
+      "op": "remove",
+      "field": "location"
+    },
+    "dropTrade": {
+      "op": "remove",
+      "field": "trade"
+    },
+    "dropClosed": {
+      "op": "remove",
+      "field": "closedOn"
+    },
+    "dropPhoto": {
+      "op": "remove",
+      "field": "photo"
+    },
+    "task": {
+      "op": "add",
+      "field": "subtype",
+      "default": "task"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:100eacc0c1476c9f6715d15de3cded8ff7a6196811a16727219a69d4033f1bdb"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "@part": {
+    "id": "2b9d80ea-f855-51a9-92ef-e9a21963dfe9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every cart with its customer, channel, items and subtotal",
+  "purposes": [
+    "list of carts",
+    "abandoned carts to follow up",
+    "carts by channel"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Carts",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "cartsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.carts",
+        "columns": {
+          "number": {
+            "_title": "Cart",
+            "field": "number",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "open": {
+                "_label": "Open"
+              },
+              "checkedOut": {
+                "_label": "Checked out"
+              },
+              "abandoned": {
+                "_label": "Abandoned"
+              }
+            }
+          },
+          "customerName": {
+            "_title": "Customer",
+            "field": "customerName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "channel": {
+            "_title": "Channel",
+            "field": "channel",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "inStore": {
+                "_label": "In store"
+              },
+              "web": {
+                "_label": "Web shop"
+              },
+              "app": {
+                "_label": "Mobile app"
+              },
+              "marketplace": {
+                "_label": "Marketplace"
+              },
+              "phone": {
+                "_label": "Phone"
+              }
+            }
+          },
+          "itemCount": {
+            "_title": "Items",
+            "field": "itemCount",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "subtotal": {
+            "_title": "Subtotal",
+            "field": "subtotal",
+            "sortable": true,
+            "hideBelow": "sm",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "<-filter": "#cartsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Carts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.carts",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7085863d0d8a6af40984bbd2ca9e8022f1fe697098ff71a26e41b3e3384de325"
+  }
+}

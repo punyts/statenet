@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "a58a0706-7249-54cc-8979-3e0a1d5a2a0f",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "insuranceClaims": {
+      "model": "industry.insurance.claim.claim"
+    }
+  },
+  "params": {},
+  "rules": {
+    "claimFlow": {
+      "when": {
+        "path": "$.data.insuranceClaims.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['reported>open', 'open>settled', 'settled>closed', 'reported>denied', 'open>denied', 'open>closed', 'closed>open']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "insuranceClaims.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.insuranceClaims.{id}.claimNumber",
+        "if": "$trigger && count($.data.insuranceClaims, 'claimNumber', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "insuranceClaims: the claim number is taken"
+        }
+      ]
+    },
+    "insuranceClaimsThruAfterFrom": {
+      "when": {
+        "path": "$.data.insuranceClaims.{id}.reportedOn",
+        "if": "$trigger && $.data.insuranceClaims.{id}.lossDate && $trigger < $.data.insuranceClaims.{id}.lossDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "insuranceClaims: reportedOn before lossDate"
+        }
+      ]
+    },
+    "insuranceClaimsFromBeforeThru": {
+      "when": {
+        "path": "$.data.insuranceClaims.{id}.lossDate",
+        "if": "$trigger && $.data.insuranceClaims.{id}.reportedOn && $trigger > $.data.insuranceClaims.{id}.reportedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "insuranceClaims: lossDate after reportedOn"
+        }
+      ]
+    },
+    "closedOn": {
+      "when": {
+        "path": "$.data.insuranceClaims.{id}.status",
+        "is": "closed",
+        "if": "!$.data.insuranceClaims.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.insuranceClaims.{id}.closedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9f3de4b7047d15dc4a0ad72d475e6bfa8b653dbc218560b1cb40549a1ac7d9db"
+  }
+}

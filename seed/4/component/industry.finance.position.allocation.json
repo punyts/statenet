@@ -1,0 +1,114 @@
+{
+  "@part": {
+    "id": "a42f781c-9e24-5cb4-8450-25ffa8450fd3",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "What an account holds by instrument, as bars, with headline totals",
+  "purposes": [
+    "portfolio allocation record",
+    "value by holding",
+    "cost against value"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Allocation",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "value": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Market value",
+                "value": 48210.5,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "cost": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Cost basis",
+                "value": 42230,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "count": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Holdings",
+                "value": 4
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "By holding",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.positions",
+            "x": "instrumentName",
+            "series": {
+              "costBasis": {
+                "field": "costBasis",
+                "_label": "Cost basis"
+              },
+              "marketValue": {
+                "field": "marketValue",
+                "_label": "Market value"
+              }
+            },
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Allocation",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "positions": {
+      "type": "path",
+      "default": "$.data.positions",
+      "paths": [
+        "children.chart.children.chart.<-records"
+      ],
+      "description": "The positions"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4ac296a5053d512a79599cab53f0f56f9790733ac5ab7329aa9b442c2c3bd957"
+  }
+}

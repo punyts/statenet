@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "9c977364-55f3-5d7f-a026-2fb0320f6a9f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A lease of a unit to a tenant: its term, rent, deposit and status",
+  "purposes": [
+    "leases of a property",
+    "when a lease ends",
+    "rent and deposit of a tenant",
+    "lease renewals"
+  ],
+  "fields": {
+    "unit": {
+      "type": "reference",
+      "required": true,
+      "label": "Unit",
+      "model": "industry.realEstate.property.unit"
+    },
+    "tenant": {
+      "type": "reference",
+      "required": true,
+      "label": "Tenant",
+      "model": "industry.realEstate.lease.tenant"
+    },
+    "tenantName": {
+      "type": "string",
+      "label": "Tenant name"
+    },
+    "unitName": {
+      "type": "string",
+      "label": "Unit name"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "Starts"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Ends"
+    },
+    "rent": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Monthly rent"
+    },
+    "deposit": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Deposit"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.realEstate.lease.leaseStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34ee01d65088469158d0b103e3ea28834979cd2aa16477dff3b4fb76a444b928"
+  }
+}

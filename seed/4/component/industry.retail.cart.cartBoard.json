@@ -1,0 +1,110 @@
+{
+  "@part": {
+    "id": "2cecdfff-53c2-5911-919a-afb1a0b0e34e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Carts in a column per status, from open to checked out or left",
+  "purposes": [
+    "cart board",
+    "carts by status",
+    "recover abandoned carts"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Carts",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "open": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Open",
+                "value": 1
+              }
+            }
+          },
+          "checkedOut": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Checked out",
+                "value": 2
+              }
+            }
+          },
+          "lost": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Abandoned value",
+                "value": 369,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "<-records": "$.data.carts",
+        "columnField": "status",
+        "columns": {
+          "open": {
+            "_title": "Open"
+          },
+          "checkedOut": {
+            "_title": "Checked out"
+          },
+          "abandoned": {
+            "_title": "Abandoned"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.number",
+          "<-_subtitle": "$row.customerName"
+        },
+        "labelField": "number"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Carts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "carts": {
+      "type": "path",
+      "default": "$.data.carts",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The carts"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:982e6c599d37c5b26c20c4ea313bd047bac72db02bc44310afd5414afa997e8b"
+  }
+}

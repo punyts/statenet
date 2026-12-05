@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "6613324f-8754-57db-a1e6-693c273a341b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "fareClasses": {
+      "model": "industry.travel.fare.fareClass"
+    },
+    "fares": {
+      "model": "industry.travel.fare.fare"
+    }
+  },
+  "params": {},
+  "rules": {
+    "classUnique": {
+      "when": {
+        "path": "$.data.fareClasses.{id}.code",
+        "if": "$trigger && count($.data.fareClasses, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "fareClasses: the class letter is taken"
+        }
+      ]
+    },
+    "totalOnBase": {
+      "when": {
+        "path": "$.data.fares.{id}.base"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.fares.{id}.total",
+          "value": "{{ round(coalesce($.data.fares.{id}.base, 0) + coalesce($.data.fares.{id}.taxes, 0), 2) }}"
+        }
+      ]
+    },
+    "totalOnTaxes": {
+      "when": {
+        "path": "$.data.fares.{id}.taxes"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.fares.{id}.total",
+          "value": "{{ round(coalesce($.data.fares.{id}.base, 0) + coalesce($.data.fares.{id}.taxes, 0), 2) }}"
+        }
+      ]
+    },
+    "fareThruAfterFrom": {
+      "when": {
+        "path": "$.data.fares.{id}.validThru",
+        "if": "$trigger && $.data.fares.{id}.validFrom && $trigger < $.data.fares.{id}.validFrom"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "fares: validThru before validFrom"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:198a2ca8d772265631576add843a0ba87011bb17bd0dbd4a906d64da9e72ae36"
+  }
+}

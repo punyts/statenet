@@ -1,0 +1,76 @@
+{
+  "@part": {
+    "id": "0d6a7c4d-945b-58e5-ba1f-f21b56fe5c47",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A dish or drink on a menu: its course, price and allergens",
+  "purposes": [
+    "menu items",
+    "dishes and prices",
+    "allergens of a dish",
+    "sold out dishes"
+  ],
+  "fields": {
+    "menu": {
+      "type": "reference",
+      "required": true,
+      "label": "Menu",
+      "model": "industry.hospitality.dining.menu"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "course": {
+      "type": "code",
+      "required": true,
+      "label": "Course",
+      "reference": "industry.hospitality.dining.course"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    },
+    "price": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Price"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "allergens": {
+      "type": "array",
+      "label": "Allergens"
+    },
+    "vegetarian": {
+      "type": "boolean",
+      "default": false,
+      "label": "Vegetarian"
+    },
+    "available": {
+      "type": "boolean",
+      "default": true,
+      "label": "Available"
+    },
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business.product.product"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:92520d43917a46126ee1c29fddf7b4d1e4b927e94987f866321ead9963571a1c"
+  }
+}

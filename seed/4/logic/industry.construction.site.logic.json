@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "5b17bfb3-8827-5343-bcb0-8fe0e355a290",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "jobSites": {
+      "model": "industry.construction.site.jobSite"
+    }
+  },
+  "params": {},
+  "rules": {
+    "siteFlow": {
+      "when": {
+        "path": "$.data.jobSites.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>active', 'active>closed', 'active>onHold', 'onHold>active', 'onHold>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "jobSites.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.jobSites.{id}.number",
+        "if": "$trigger && count($.data.jobSites, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "jobSites: the job number is taken"
+        }
+      ]
+    },
+    "endOnClose": {
+      "when": {
+        "path": "$.data.jobSites.{id}.status",
+        "is": "closed",
+        "if": "!$.data.jobSites.{id}.endDate"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.jobSites.{id}.endDate",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "jobSitesThruAfterFrom": {
+      "when": {
+        "path": "$.data.jobSites.{id}.endDate",
+        "if": "$trigger && $.data.jobSites.{id}.startDate && $trigger < $.data.jobSites.{id}.startDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "jobSites: endDate before startDate"
+        }
+      ]
+    },
+    "jobSitesFromBeforeThru": {
+      "when": {
+        "path": "$.data.jobSites.{id}.startDate",
+        "if": "$trigger && $.data.jobSites.{id}.endDate && $trigger > $.data.jobSites.{id}.endDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "jobSites: startDate after endDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c1c1559f1f7d9173aaa1ae9434c1bc5e645115bfddece1ec9cf174a2a72064ea"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "23d8b78c-723c-5604-a6ca-5b0a232fadb5",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "patients": {
+      "model": "industry.healthcare.patient.patient"
+    },
+    "relatedPersons": {
+      "model": "industry.healthcare.patient.relatedPerson"
+    }
+  },
+  "params": {},
+  "rules": {
+    "mrnUnique": {
+      "when": {
+        "path": "$.data.patients.{id}.mrn",
+        "if": "$trigger && count($.data.patients, 'mrn', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "patients: that record number belongs to another patient"
+        }
+      ]
+    },
+    "relatedPersonsThruAfterFrom": {
+      "when": {
+        "path": "$.data.relatedPersons.{id}.thruDate",
+        "if": "$trigger && $.data.relatedPersons.{id}.fromDate && $trigger < $.data.relatedPersons.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "relatedPersons: thruDate before fromDate"
+        }
+      ]
+    },
+    "relatedPersonsFromBeforeThru": {
+      "when": {
+        "path": "$.data.relatedPersons.{id}.fromDate",
+        "if": "$trigger && $.data.relatedPersons.{id}.thruDate && $trigger > $.data.relatedPersons.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "relatedPersons: fromDate after thruDate"
+        }
+      ]
+    },
+    "birthNotAhead": {
+      "when": {
+        "path": "$.data.patients.{id}.birthDate",
+        "if": "$trigger && $trigger > today()"
+      },
+      "do": [
+        {
+          "command": "reject"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b40ca739e7d6b2f73c2862527be82e963a54e9986a5a5e8edd03811e9f39c525"
+  }
+}

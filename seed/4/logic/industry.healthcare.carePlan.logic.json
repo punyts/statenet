@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "f7de71f5-a73d-57d2-834f-2bad03af8c75",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "carePlans": {
+      "model": "industry.healthcare.carePlan.carePlan"
+    },
+    "careGoals": {
+      "model": "industry.healthcare.carePlan.goal"
+    },
+    "careActivities": {
+      "model": "industry.healthcare.carePlan.activity"
+    }
+  },
+  "params": {},
+  "rules": {
+    "planFlow": {
+      "when": {
+        "path": "$.data.carePlans.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>active', 'active>completed', 'active>onHold', 'active>revoked', 'onHold>active', 'onHold>revoked', 'draft>revoked']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "carePlans.status: not a transition of its machine"
+        }
+      ]
+    },
+    "goalFlow": {
+      "when": {
+        "path": "$.data.careGoals.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['proposed>active', 'active>achieved', 'proposed>cancelled', 'active>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "careGoals.status: not a transition of its machine"
+        }
+      ]
+    },
+    "activityFlow": {
+      "when": {
+        "path": "$.data.careActivities.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['notStarted>scheduled', 'scheduled>inProgress', 'inProgress>completed', 'notStarted>cancelled', 'notStarted>inProgress', 'scheduled>cancelled', 'inProgress>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "careActivities.status: not a transition of its machine"
+        }
+      ]
+    },
+    "carePlansThruAfterFrom": {
+      "when": {
+        "path": "$.data.carePlans.{id}.end",
+        "if": "$trigger && $.data.carePlans.{id}.start && $trigger < $.data.carePlans.{id}.start"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "carePlans: end before start"
+        }
+      ]
+    },
+    "carePlansFromBeforeThru": {
+      "when": {
+        "path": "$.data.carePlans.{id}.start",
+        "if": "$trigger && $.data.carePlans.{id}.end && $trigger > $.data.carePlans.{id}.end"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "carePlans: start after end"
+        }
+      ]
+    },
+    "achievedOn": {
+      "when": {
+        "path": "$.data.careGoals.{id}.status",
+        "is": "achieved",
+        "if": "!$.data.careGoals.{id}.achievedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.careGoals.{id}.achievedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "completedIsFull": {
+      "when": {
+        "path": "$.data.careActivities.{id}.status",
+        "is": "completed"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.careActivities.{id}.progress",
+          "value": 100
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6ba5c1e7e79ac531f64f88506dbf9c12aa7175269dde147bbe103766c4bed293"
+  }
+}

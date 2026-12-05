@@ -1,0 +1,141 @@
+{
+  "@part": {
+    "id": "8fa29fd3-2c3e-58f7-8ea2-44c9b1ffb46a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Accounts as cards with their balance, and headline totals",
+  "purposes": [
+    "accounts at a glance",
+    "total balance across accounts",
+    "account cards"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Accounts",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "cash": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Cash and savings",
+                "value": 16442.17,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "invested": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Investments",
+                "value": 48210.5,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "owed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Owed on cards",
+                "value": 612.4,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.financialAccounts",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.institution",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "balance": {
+                  "_term": "Balance",
+                  "field": "balance",
+                  "format": "currency",
+                  "currency": "USD"
+                },
+                "maskedNumber": {
+                  "_term": "Number",
+                  "field": "maskedNumber"
+                },
+                "status": {
+                  "_term": "Status",
+                  "field": "status",
+                  "options": {
+                    "pending": {
+                      "_label": "Pending"
+                    },
+                    "open": {
+                      "_label": "Open"
+                    },
+                    "frozen": {
+                      "_label": "Frozen"
+                    },
+                    "closed": {
+                      "_label": "Closed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Accounts",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "accounts": {
+      "type": "path",
+      "default": "$.data.financialAccounts",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The accounts"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ff4d8410a532c9d65d1371484e8c6638407412f588a900d65cc34fab80a53efd"
+  }
+}

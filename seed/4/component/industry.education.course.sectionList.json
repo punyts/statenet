@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "f3eb1d46-f6d8-5cb2-81f1-3ff9cd0a1a81",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Class sections of a term with teacher, room and places taken",
+  "purposes": [
+    "class sections",
+    "sections with places left",
+    "teachers and rooms of a term"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sections",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.classSections",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.courseTitle",
+          "<-_subtitle": "$row.sectionCode",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "teacherName": {
+                  "_term": "Teacher",
+                  "field": "teacherName"
+                },
+                "room": {
+                  "_term": "Room",
+                  "field": "room"
+                },
+                "term": {
+                  "_term": "Term",
+                  "field": "term"
+                },
+                "status": {
+                  "_term": "Status",
+                  "field": "status",
+                  "options": {
+                    "planned": {
+                      "_label": "Planned"
+                    },
+                    "open": {
+                      "_label": "Open"
+                    },
+                    "full": {
+                      "_label": "Full"
+                    },
+                    "closed": {
+                      "_label": "Closed"
+                    }
+                  }
+                }
+              }
+            },
+            "taken": {
+              "component": "meter",
+              "_label": "Places taken",
+              "<-value": "$row.enrolled",
+              "<-max": "$row.capacity",
+              "format": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sections",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sections": {
+      "type": "path",
+      "default": "$.data.classSections",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The class sections"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ed07f7a198021b9a39dedb4359c2a9340b3b580ea57d0ef78579d23007aa7ed5"
+  }
+}

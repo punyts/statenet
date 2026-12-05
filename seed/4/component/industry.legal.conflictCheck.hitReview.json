@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "f99adfa5-71ef-56cb-ad8a-192ece527c2e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A search’s summary beside its hits, each judged in place",
+  "purposes": [
+    "review conflict hits",
+    "decide a conflict",
+    "clear or refuse a matter"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.conflictSearches.northwind.matterTitle",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "search": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Search",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.conflictSearches.northwind",
+            "items": {
+              "requestedBy": {
+                "_term": "Requested by",
+                "field": "requestedBy"
+              },
+              "requestedOn": {
+                "_term": "Requested",
+                "field": "requestedOn"
+              },
+              "hitCount": {
+                "_term": "Hits",
+                "field": "hitCount"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "requested": {
+                    "_label": "Requested"
+                  },
+                  "inReview": {
+                    "_label": "In review"
+                  },
+                  "cleared": {
+                    "_label": "Cleared"
+                  },
+                  "conflict": {
+                    "_label": "Conflict"
+                  },
+                  "waived": {
+                    "_label": "Waived"
+                  }
+                }
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "refuse": {
+                "component": "button",
+                "variant": "ghost",
+                "icon": "x",
+                "_title": "Conflict"
+              },
+              "clear": {
+                "component": "button",
+                "icon": "check",
+                "_title": "Clear"
+              }
+            }
+          }
+        }
+      },
+      "hits": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Hits",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.conflictHits",
+            "columns": {
+              "matchedName": {
+                "_title": "Name",
+                "field": "matchedName",
+                "minWidth": 120
+              },
+              "matchKind": {
+                "_title": "Match",
+                "field": "matchKind",
+                "options": {
+                  "exact": {
+                    "_label": "Exact"
+                  },
+                  "similar": {
+                    "_label": "Similar name"
+                  },
+                  "related": {
+                    "_label": "Related party"
+                  }
+                },
+                "hideBelow": "sm"
+              },
+              "score": {
+                "_title": "Score",
+                "field": "score",
+                "align": "end"
+              },
+              "disposition": {
+                "_title": "Disposition",
+                "field": "disposition",
+                "edit": "select",
+                "options": {
+                  "unreviewed": {
+                    "_label": "Unreviewed"
+                  },
+                  "noConflict": {
+                    "_label": "No conflict"
+                  },
+                  "conflict": {
+                    "_label": "Conflict"
+                  },
+                  "waiver": {
+                    "_label": "Needs a waiver"
+                  }
+                },
+                "width": "160px"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "search": {
+      "type": "path",
+      "default": "$.data.conflictSearches.northwind",
+      "paths": [
+        "children.search.children.terms.<-record"
+      ],
+      "description": "The search reviewed"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:79b5d464e1f830432772c1f12bf78ce6205170f2d47be9541b7a10b3f701d95c"
+  }
+}

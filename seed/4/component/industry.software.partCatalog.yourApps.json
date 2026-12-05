@@ -1,0 +1,101 @@
+{
+  "@part": {
+    "id": "073d69e3-59c2-55c4-867f-58b4a9393778",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The apps a person has, as tiles with their owner and version",
+  "purposes": [
+    "your apps tiles",
+    "apps I can open",
+    "home of installed apps"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Your apps",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "yourAppsSearch",
+            "_label": "Search",
+            "_placeholder": "Search apps"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New app"
+          }
+        }
+      },
+      "tiles": {
+        "component": "recordGrid",
+        "<-records": "$.data.listings",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.title",
+          "<-_subtitle": "$row.ownerName",
+          "children": {
+            "who": {
+              "component": "toolbar",
+              "children": {
+                "avatar": {
+                  "component": "avatar",
+                  "<-_name": "$row.title"
+                },
+                "version": {
+                  "component": "badge",
+                  "variant": "soft",
+                  "<-_text": "$row.version"
+                }
+              }
+            },
+            "text": {
+              "component": "text",
+              "<-_text": "$row.summary",
+              "truncate": 2
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "More controls beside the search"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Your apps",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "listings": {
+      "type": "path",
+      "default": "$.data.listings",
+      "paths": [
+        "children.tiles.<-records"
+      ],
+      "description": "The apps"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:42f734c8f02abe34b8913f2a69bd7dc63e1ff71e9b2e4868f098aabff0e75b00"
+  }
+}

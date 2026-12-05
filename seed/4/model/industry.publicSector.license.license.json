@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "7da10418-ff68-5f77-a4d2-6f7541b718d3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A business or professional license: its holder, category, term and status",
+  "purposes": [
+    "business licenses",
+    "professional license lookup",
+    "licenses expiring soon",
+    "is this contractor licensed"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "category": {
+      "type": "code",
+      "required": true,
+      "label": "Category",
+      "reference": "industry.publicSector.license.licenseCategory"
+    },
+    "holder": {
+      "type": "reference",
+      "label": "Holder",
+      "model": "common.party.party"
+    },
+    "holderName": {
+      "type": "string",
+      "required": true,
+      "label": "Holder"
+    },
+    "tradeName": {
+      "type": "string",
+      "label": "Trade name"
+    },
+    "address": {
+      "type": "string",
+      "label": "Business address"
+    },
+    "holderEmail": {
+      "type": "string",
+      "label": "Holder email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "issuedOn": {
+      "type": "date",
+      "label": "Issued"
+    },
+    "expiresOn": {
+      "type": "date",
+      "label": "Expires"
+    },
+    "conditions": {
+      "type": "string",
+      "label": "Conditions"
+    },
+    "status": {
+      "type": "code",
+      "default": "applied",
+      "label": "Status",
+      "reference": "industry.publicSector.license.licenseStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:db2da4aca10bdf5b5f1f8bf494ce757cc2d086657294a36ba6436f178bdf99bc"
+  }
+}

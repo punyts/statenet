@@ -1,0 +1,124 @@
+{
+  "@part": {
+    "id": "44187098-9fe6-5252-a88e-d5dce8fb6ff4",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Call an endpoint and see the status and time it answered in",
+  "purposes": [
+    "try an endpoint",
+    "test call of a connection",
+    "last calls and their status"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Test call",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "call": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Call",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "endpoint": {
+                "component": "selectField",
+                "_label": "Endpoint",
+                "value": "contacts",
+                "options": {
+                  "contacts": {
+                    "_label": "GET /contacts"
+                  },
+                  "addContact": {
+                    "_label": "POST /contacts"
+                  }
+                }
+              },
+              "body": {
+                "component": "textareaField",
+                "_label": "Body",
+                "rows": 4,
+                "_placeholder": "{ }"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "send": {
+                  "component": "button",
+                  "icon": "player-play",
+                  "_title": "Send"
+                }
+              }
+            }
+          }
+        }
+      },
+      "calls": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Last calls",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.testCalls",
+            "columns": {
+              "endpoint": {
+                "_title": "Endpoint",
+                "field": "endpoint",
+                "minWidth": 120
+              },
+              "statusCode": {
+                "_title": "Status",
+                "field": "statusCode",
+                "align": "end"
+              },
+              "ms": {
+                "_title": "Time (ms)",
+                "field": "ms",
+                "align": "end"
+              },
+              "at": {
+                "_title": "At",
+                "field": "at",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Test call",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "calls": {
+      "type": "path",
+      "default": "$.data.testCalls",
+      "paths": [
+        "children.calls.children.table.<-items"
+      ],
+      "description": "The test calls"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f4adb79b2b5799311e387f5ad77dc81545ee138756b29291d32d57e080e0762"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "@part": {
+    "id": "1323c023-c3cc-5d96-9e60-71a9000a1040",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party holding an account in a role: joint holders, beneficiaries",
+  "purposes": [
+    "joint account holders",
+    "who can use an account",
+    "beneficiaries of an account"
+  ],
+  "relates": {
+    "from": "common.party.party",
+    "to": "industry.finance.account.account"
+  },
+  "fields": {
+    "role": {
+      "type": "code",
+      "default": "primary",
+      "label": "Role",
+      "reference": "industry.finance.account.holderRole"
+    },
+    "name": {
+      "type": "string",
+      "label": "Name"
+    },
+    "accountName": {
+      "type": "string",
+      "label": "Account"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1fe167f1fcd8dbe943286c36d3d49e99bf7d1cc05af131febee1c989bd9b1bd6"
+  }
+}

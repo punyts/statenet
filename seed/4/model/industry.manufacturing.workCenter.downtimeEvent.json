@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "ade34639-2d66-5355-9182-d23f80f6ded1",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A stop of a work center: why, from when to when",
+  "purposes": [
+    "machine downtime",
+    "log a breakdown",
+    "why the line stopped",
+    "downtime minutes"
+  ],
+  "fields": {
+    "workCenter": {
+      "type": "reference",
+      "required": true,
+      "label": "Work center",
+      "model": "industry.manufacturing.workCenter.workCenter"
+    },
+    "workCenterName": {
+      "type": "string",
+      "label": "Work center"
+    },
+    "reason": {
+      "type": "code",
+      "required": true,
+      "label": "Reason",
+      "reference": "industry.manufacturing.workCenter.downtimeReason"
+    },
+    "startedAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Started"
+    },
+    "endedAt": {
+      "type": "dateTime",
+      "label": "Ended"
+    },
+    "minutes": {
+      "type": "integer",
+      "label": "Minutes"
+    },
+    "planned": {
+      "type": "boolean",
+      "default": false,
+      "label": "Planned"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6e159b37800da9571c3935a650ff37e0ddaeb15931e8e313a2be9c6110b80724"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "3ff72882-b1cb-5cd1-a925-86ebe8a78ccb",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every room with its type, floor, housekeeping and occupancy",
+  "purposes": [
+    "list of rooms",
+    "rooms by floor",
+    "room status list"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Rooms",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "roomsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New room"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.rooms",
+        "columns": {
+          "number": {
+            "_title": "Room",
+            "field": "number",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "housekeeping": {
+            "_title": "Housekeeping",
+            "field": "housekeeping",
+            "sortable": true,
+            "options": {
+              "clean": {
+                "_label": "Clean"
+              },
+              "dirty": {
+                "_label": "Dirty"
+              },
+              "inspected": {
+                "_label": "Inspected"
+              },
+              "outOfOrder": {
+                "_label": "Out of order"
+              }
+            }
+          },
+          "occupancy": {
+            "_title": "Occupancy",
+            "field": "occupancy",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "vacant": {
+                "_label": "Vacant"
+              },
+              "occupied": {
+                "_label": "Occupied"
+              },
+              "dueOut": {
+                "_label": "Due out"
+              }
+            }
+          },
+          "floor": {
+            "_title": "Floor",
+            "field": "floor",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "attendant": {
+            "_title": "Attendant",
+            "field": "attendant",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#roomsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Rooms",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.rooms",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bcf184b4b2eb08b4c4c8699195f3a27ae6eed1660b4d8f56dfb8da5f71069a7a"
+  }
+}

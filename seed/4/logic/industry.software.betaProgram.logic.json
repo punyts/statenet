@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "08488f84-afb1-5b27-ba30-0b40d5111f4a",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "betaPlaces": {
+      "model": "industry.software.betaProgram.betaPlace"
+    },
+    "waitlist": {
+      "model": "industry.software.betaProgram.waitlistEntry"
+    }
+  },
+  "params": {},
+  "rules": {
+    "waitFlow": {
+      "when": {
+        "path": "$.data.waitlist.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['waiting>invited', 'invited>joined', 'waiting>declined', 'invited>declined']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "waitlist.status: not a transition of its machine"
+        }
+      ]
+    },
+    "invitedOn": {
+      "when": {
+        "path": "$.data.waitlist.{id}.status",
+        "is": "invited",
+        "if": "!$.data.waitlist.{id}.invitedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.waitlist.{id}.invitedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "takenWithinCapacity": {
+      "when": {
+        "path": "$.data.betaPlaces.{id}.taken",
+        "if": "$trigger !== undefined && $.data.betaPlaces.{id}.capacity !== undefined && $trigger > $.data.betaPlaces.{id}.capacity"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "betaPlaces: more places taken than there are"
+        }
+      ]
+    },
+    "closeWhenFull": {
+      "when": {
+        "path": "$.data.betaPlaces.{id}.taken",
+        "if": "$trigger >= $.data.betaPlaces.{id}.capacity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.betaPlaces.{id}.open",
+          "value": false
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:67d885e1e341f69c4ef8b1e5a9f936f553635ec193a03fb726bd4916536ea881"
+  }
+}

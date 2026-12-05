@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "75151d7c-7990-5c84-b056-f7e7a64c325e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A kind of room: its beds, how many guests it sleeps and its rack rate",
+  "purposes": [
+    "room types",
+    "rack rates of rooms",
+    "suites and doubles"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "bed": {
+      "type": "code",
+      "default": "queen",
+      "label": "Bed",
+      "reference": "industry.hospitality.room.bedType"
+    },
+    "sleeps": {
+      "type": "integer",
+      "default": 2,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Sleeps"
+    },
+    "rackRate": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Rack rate"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4d2b7dbe1d369041848ce6fba29df1fd4fe13b513621eff1b89343afca5c248b"
+  }
+}

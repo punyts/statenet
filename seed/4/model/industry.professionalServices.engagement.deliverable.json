@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "df3abf7e-f7c0-555f-88b3-01dbc4a8c423",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something a statement of work promises, when, and whether accepted",
+  "purposes": [
+    "deliverables of a project",
+    "what is due to the client",
+    "client acceptance"
+  ],
+  "fields": {
+    "sow": {
+      "type": "reference",
+      "required": true,
+      "label": "Statement of work",
+      "model": "industry.professionalServices.engagement.statementOfWork"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Deliverable"
+    },
+    "dueOn": {
+      "type": "date",
+      "required": true,
+      "label": "Due"
+    },
+    "ownerName": {
+      "type": "string",
+      "label": "Owner"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "industry.professionalServices.engagement.deliverableStatus"
+    },
+    "acceptedOn": {
+      "type": "date",
+      "label": "Accepted on"
+    },
+    "acceptedBy": {
+      "type": "string",
+      "label": "Accepted by"
+    },
+    "document": {
+      "type": "reference",
+      "label": "Document",
+      "model": "common.document.document"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:850ef86cf3a2c23911001b9ca3ebd759920926b0210482b7352a0ca35f5d6648"
+  }
+}

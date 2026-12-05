@@ -26,7 +26,7 @@ How behavior works:
 - Values a person types but does not keep (a draft, a flag) go in a model bound with scope "person": a single record of its fields with their defaults, for each person.
 
 The example: a to-do list app named "todo", built in seven calls.
-1. ui_theme_create { name: "todo", preset: "clean" }
+1. ui_theme_create { name: "todo", preset: "zinc" }
 2. ui_model_write { model: "task", operations: [{ op: "set", field: "title", type: "string", required: true }, { op: "set", field: "done", type: "boolean", default: false }] }, and ui_data_write { dataset: "tasks", model: "task", operations: [{ op: "set", path: "t1", value: { title: "Buy milk", done: false } }] }
 3. ui_model_write { model: "todo-draft", operations: [{ op: "set", field: "text", type: "string", default: "" }, { op: "set", field: "add", type: "boolean", default: false }] }
 4. ui_app_configure { name: "todo", expectedRevision: 1, title: "To-do list", uses: { themes: ["todo"], data: { tasks: { dataset: "tasks" }, draft: { model: "todo-draft", scope: "person" } } } }

@@ -1,0 +1,110 @@
+{
+  "@part": {
+    "id": "da06433d-ee7a-5f57-bb02-5f73e82086c1",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "permitApplications": {
+      "model": "industry.publicSector.permit.permitApplication"
+    },
+    "permitFees": {
+      "model": "industry.publicSector.permit.permitFee"
+    }
+  },
+  "params": {},
+  "rules": {
+    "permitFlow": {
+      "when": {
+        "path": "$.data.permitApplications.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['submitted>inReview', 'inReview>approved', 'approved>issued', 'issued>expired', 'submitted>withdrawn', 'inReview>denied', 'inReview>withdrawn', 'inReview>submitted']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "permitApplications.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.permitApplications.{id}.number",
+        "if": "$trigger && count($.data.permitApplications, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "permitApplications: the number is taken"
+        }
+      ]
+    },
+    "issuedOn": {
+      "when": {
+        "path": "$.data.permitApplications.{id}.status",
+        "is": "issued",
+        "if": "!$.data.permitApplications.{id}.issuedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.permitApplications.{id}.issuedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "permitApplicationsThruAfterFrom": {
+      "when": {
+        "path": "$.data.permitApplications.{id}.expiresOn",
+        "if": "$trigger && $.data.permitApplications.{id}.issuedOn && $trigger < $.data.permitApplications.{id}.issuedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "permitApplications: expiresOn before issuedOn"
+        }
+      ]
+    },
+    "permitApplicationsFromBeforeThru": {
+      "when": {
+        "path": "$.data.permitApplications.{id}.issuedOn",
+        "if": "$trigger && $.data.permitApplications.{id}.expiresOn && $trigger > $.data.permitApplications.{id}.expiresOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "permitApplications: issuedOn after expiresOn"
+        }
+      ]
+    },
+    "feeFlow": {
+      "when": {
+        "path": "$.data.permitFees.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['due>paid', 'paid>refunded', 'due>waived']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "permitFees.status: not a transition of its machine"
+        }
+      ]
+    },
+    "feePaidOn": {
+      "when": {
+        "path": "$.data.permitFees.{id}.status",
+        "is": "paid",
+        "if": "!$.data.permitFees.{id}.paidOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.permitFees.{id}.paidOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:66a18ec81ad432d4f6e932534b9d263ed869cefdf60855cf4e454578c34ae3e8"
+  }
+}

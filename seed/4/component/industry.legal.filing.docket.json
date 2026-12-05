@@ -1,0 +1,130 @@
+{
+  "@part": {
+    "id": "c4b5ccc0-e752-5448-9825-a51f2b658af9",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A matter’s docket as a timeline beside its upcoming deadlines",
+  "purposes": [
+    "docket of a case",
+    "history of a matter in court",
+    "next court deadlines"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Docket",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "history": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "History",
+        "children": {
+          "timeline": {
+            "component": "timeline",
+            "_label": "Docket",
+            "entries": {
+              "complaint": {
+                "title": "Complaint filed",
+                "time": "Oct 9",
+                "text": "Accepted as HC-26-CV-3318."
+              },
+              "answer": {
+                "title": "Answer received",
+                "time": "Nov 10",
+                "text": "Lindell Logistics answered in time."
+              },
+              "discovery": {
+                "title": "Requests for production served",
+                "time": "Nov 18"
+              },
+              "motion": {
+                "title": "Motion to dismiss served",
+                "time": "Nov 30",
+                "tone": "warning",
+                "text": "Opposition due in 14 days."
+              }
+            }
+          }
+        }
+      },
+      "upcoming": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Upcoming",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.courtDeadlines",
+            "columns": {
+              "title": {
+                "_title": "Deadline",
+                "field": "title",
+                "minWidth": 120
+              },
+              "dueOn": {
+                "_title": "Due",
+                "field": "dueOn"
+              },
+              "status": {
+                "_title": "Status",
+                "field": "status",
+                "options": {
+                  "upcoming": {
+                    "_label": "Upcoming"
+                  },
+                  "met": {
+                    "_label": "Met"
+                  },
+                  "extended": {
+                    "_label": "Extended"
+                  },
+                  "missed": {
+                    "_label": "Missed"
+                  }
+                }
+              },
+              "rule": {
+                "_title": "Rule",
+                "field": "rule",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Docket",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "deadlines": {
+      "type": "path",
+      "default": "$.data.courtDeadlines",
+      "paths": [
+        "children.upcoming.children.table.<-items"
+      ],
+      "description": "The deadlines"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:649c2fe5933097ad2728fb76212b34d231e081c6e4fa57f474ec2deaa62ac250"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "33f470e7-219c-59a8-9277-544d4144470f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every waitlist entry with when they joined and their status",
+  "purposes": [
+    "list of beta applicants",
+    "when people joined the waitlist",
+    "waitlist by status"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Waitlist",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "waitlistListSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.waitlist",
+        "columns": {
+          "name": {
+            "_title": "Name",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "options": {
+              "waiting": {
+                "_label": "Waiting"
+              },
+              "invited": {
+                "_label": "Invited"
+              },
+              "joined": {
+                "_label": "Joined"
+              },
+              "declined": {
+                "_label": "Declined"
+              }
+            }
+          },
+          "joinedAt": {
+            "_title": "Joined",
+            "field": "joinedAt",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "invitedOn": {
+            "_title": "Invited",
+            "field": "invitedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "note": {
+            "_title": "Why",
+            "field": "note",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#waitlistListSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Waitlist",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.waitlist",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7683f204eb3ec4e70c0859f05e5ab91cf06d6d564878c44108c7798fb2102eac"
+  }
+}

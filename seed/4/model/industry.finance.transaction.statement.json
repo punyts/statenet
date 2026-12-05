@@ -1,0 +1,73 @@
+{
+  "@part": {
+    "id": "c2803812-b049-5f91-97f8-69bcfb567720",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A statement of an account for a period: opening and closing balances",
+  "purposes": [
+    "account statements",
+    "monthly statement",
+    "opening and closing balance"
+  ],
+  "fields": {
+    "account": {
+      "type": "reference",
+      "required": true,
+      "label": "Account",
+      "model": "industry.finance.account.account"
+    },
+    "accountName": {
+      "type": "string",
+      "label": "Account name"
+    },
+    "periodStart": {
+      "type": "date",
+      "required": true,
+      "label": "From"
+    },
+    "periodEnd": {
+      "type": "date",
+      "required": true,
+      "label": "To"
+    },
+    "openingBalance": {
+      "type": "number",
+      "default": 0,
+      "label": "Opening balance"
+    },
+    "credits": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Credits"
+    },
+    "debits": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Debits"
+    },
+    "closingBalance": {
+      "type": "number",
+      "default": 0,
+      "label": "Closing balance"
+    },
+    "issuedOn": {
+      "type": "date",
+      "label": "Issued on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:02766fb4de2cb2adac09b92844ca7b3e3554f91dd77e486200ea94bfafdea929"
+  }
+}

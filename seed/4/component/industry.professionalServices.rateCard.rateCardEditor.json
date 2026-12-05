@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "aa4e774b-a565-5b28-8151-33525630bf94",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A rate card’s terms beside its role rates, edited in place",
+  "purposes": [
+    "edit rates",
+    "set the rate of a role",
+    "rates and margins of a card"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.rateCards.standard2026.name",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "card": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Rate card",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "<-value": "$.data.rateCards.standard2026.name"
+              },
+              "status": {
+                "component": "selectField",
+                "_label": "Status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "active": {
+                    "_label": "Active"
+                  },
+                  "retired": {
+                    "_label": "Retired"
+                  }
+                },
+                "<-value": "$.data.rateCards.standard2026.status"
+              },
+              "discount": {
+                "component": "numberField",
+                "_label": "Discount (%)",
+                "<-value": "$.data.rateCards.standard2026.discount"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "rates": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Role rates",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.roleRates",
+            "columns": {
+              "role": {
+                "_title": "Role",
+                "field": "role",
+                "minWidth": 120
+              },
+              "rate": {
+                "_title": "Rate",
+                "field": "rate",
+                "edit": "number",
+                "format": "currency",
+                "align": "end"
+              },
+              "cost": {
+                "_title": "Cost",
+                "field": "cost",
+                "edit": "number",
+                "format": "currency",
+                "align": "end",
+                "hideBelow": "sm"
+              },
+              "margin": {
+                "_title": "Margin (%)",
+                "field": "margin",
+                "align": "end"
+              },
+              "unit": {
+                "_title": "Unit",
+                "field": "unit",
+                "options": {
+                  "hour": {
+                    "_label": "Per hour"
+                  },
+                  "day": {
+                    "_label": "Per day"
+                  }
+                },
+                "hideBelow": "sm"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "add": {
+                "component": "button",
+                "variant": "soft",
+                "icon": "plus",
+                "_title": "Add role"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "card": {
+      "type": "path",
+      "default": "$.data.rateCards.standard2026",
+      "paths": [
+        "children.card.children.form.children.name.<-value"
+      ],
+      "description": "The rate card edited"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e3794107d24cea9be3ccdfac3ef58ee4e1729b7b30cb2723bb6cccae053b403c"
+  }
+}

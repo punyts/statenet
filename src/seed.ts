@@ -17,7 +17,7 @@ const CATEGORY = "statenet.seed";
  * The seed owners (docs/design/statenet-seed.md, "Seeds"): numbers 1 to 99 of the reserved range below
  * `RESERVED_OWNERS`, which no person or org is given. An edge keeps its own owners from 100 up (Magnetic's pages are 100)
  */
-export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3", library: "4" });
+export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3", library: "4", themes: "5" });
 
 /** Owners below this number are the statenet's own: seed owners and those an edge keeps for itself */
 export const RESERVED_OWNERS = 1_000_000_000;

@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "45f25459-4c56-54d4-a878-aeed860fc5fe",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A student’s transcript: finished courses by term with grades",
+  "purposes": [
+    "student transcript",
+    "grade point average",
+    "credits earned by term"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.students.amaraOsei.familyName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "student": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Student",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.students.amaraOsei",
+            "items": {
+              "givenName": {
+                "_term": "Given name",
+                "field": "givenName"
+              },
+              "familyName": {
+                "_term": "Family name",
+                "field": "familyName"
+              },
+              "gradeLevel": {
+                "_term": "Grade level",
+                "field": "gradeLevel",
+                "options": {
+                  "kindergarten": {
+                    "_label": "Kindergarten"
+                  },
+                  "grade6": {
+                    "_label": "Grade 6"
+                  },
+                  "grade7": {
+                    "_label": "Grade 7"
+                  },
+                  "grade8": {
+                    "_label": "Grade 8"
+                  },
+                  "grade9": {
+                    "_label": "Grade 9"
+                  },
+                  "grade10": {
+                    "_label": "Grade 10"
+                  },
+                  "grade11": {
+                    "_label": "Grade 11"
+                  },
+                  "grade12": {
+                    "_label": "Grade 12"
+                  }
+                }
+              },
+              "schoolName": {
+                "_term": "School",
+                "field": "schoolName"
+              }
+            }
+          },
+          "gpa": {
+            "component": "stat",
+            "_label": "Grade point average",
+            "value": 3.25
+          }
+        }
+      },
+      "courses": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Courses",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.transcriptLines",
+            "columns": {
+              "courseTitle": {
+                "_title": "Course",
+                "field": "courseTitle",
+                "minWidth": 120
+              },
+              "term": {
+                "_title": "Term",
+                "field": "term"
+              },
+              "letter": {
+                "_title": "Grade",
+                "field": "letter",
+                "options": {
+                  "a": {
+                    "_label": "A"
+                  },
+                  "b": {
+                    "_label": "B"
+                  },
+                  "c": {
+                    "_label": "C"
+                  },
+                  "d": {
+                    "_label": "D"
+                  },
+                  "f": {
+                    "_label": "F"
+                  },
+                  "incomplete": {
+                    "_label": "Incomplete"
+                  }
+                },
+                "align": "center"
+              },
+              "credits": {
+                "_title": "Credits",
+                "field": "credits",
+                "align": "end"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "print": {
+                "component": "button",
+                "variant": "soft",
+                "icon": "copy",
+                "_title": "Copy transcript"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "lines": {
+      "type": "path",
+      "default": "$.data.transcriptLines",
+      "paths": [
+        "children.courses.children.table.<-items"
+      ],
+      "description": "The transcript lines"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cc50da6b4bd5be60d0cb43df488d35c6a7609e7f0fd76ab979ab09c56514296c"
+  }
+}

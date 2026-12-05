@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "bdde137d-0dcb-5b5e-a664-23f6b2e707c8",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "inspections": {
+      "model": "industry.publicSector.inspection.inspection"
+    },
+    "violations": {
+      "model": "industry.publicSector.inspection.violation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "inspectionFlow": {
+      "when": {
+        "path": "$.data.inspections.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>inProgress', 'inProgress>passed', 'scheduled>cancelled', 'inProgress>scheduled', 'inProgress>partial', 'inProgress>failed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "inspections.status: not a transition of its machine"
+        }
+      ]
+    },
+    "violationFlow": {
+      "when": {
+        "path": "$.data.violations.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['open>corrected', 'corrected>closed', 'open>cited', 'cited>corrected', 'cited>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "violations.status: not a transition of its machine"
+        }
+      ]
+    },
+    "correctedOn": {
+      "when": {
+        "path": "$.data.violations.{id}.status",
+        "is": "corrected",
+        "if": "!$.data.violations.{id}.correctedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.violations.{id}.correctedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "inspectionsThruAfterFrom": {
+      "when": {
+        "path": "$.data.inspections.{id}.completedAt",
+        "if": "$trigger && $.data.inspections.{id}.scheduledAt && $trigger < $.data.inspections.{id}.scheduledAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "inspections: completedAt before scheduledAt"
+        }
+      ]
+    },
+    "inspectionsFromBeforeThru": {
+      "when": {
+        "path": "$.data.inspections.{id}.scheduledAt",
+        "if": "$trigger && $.data.inspections.{id}.completedAt && $trigger > $.data.inspections.{id}.completedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "inspections: scheduledAt after completedAt"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b56bf61879ba08dd23464e2c8d1f7983d50c138a019dba85eb906598d3a6c635"
+  }
+}

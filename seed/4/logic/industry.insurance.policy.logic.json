@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "d394c8a1-0627-5663-a2b3-25bb47ee1104",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "policies": {
+      "model": "industry.insurance.policy.policy"
+    },
+    "premiumInstallments": {
+      "model": "industry.insurance.policy.premiumInstallment"
+    }
+  },
+  "params": {},
+  "rules": {
+    "policyFlow": {
+      "when": {
+        "path": "$.data.policies.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>signed', 'signed>active', 'active>expired', 'draft>terminated', 'signed>terminated', 'active>terminated']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "policies.status: not a transition of its machine"
+        }
+      ]
+    },
+    "installmentFlow": {
+      "when": {
+        "path": "$.data.premiumInstallments.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['scheduled>billed', 'billed>paid', 'billed>overdue', 'billed>waived', 'overdue>paid', 'overdue>waived', 'scheduled>waived']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "premiumInstallments.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.policies.{id}.policyNumber",
+        "if": "$trigger && count($.data.policies, 'policyNumber', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "policies: that policy number is taken"
+        }
+      ]
+    },
+    "policiesThruAfterFrom": {
+      "when": {
+        "path": "$.data.policies.{id}.thruDate",
+        "if": "$trigger && $.data.policies.{id}.fromDate && $trigger < $.data.policies.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "policies: thruDate before fromDate"
+        }
+      ]
+    },
+    "policiesFromBeforeThru": {
+      "when": {
+        "path": "$.data.policies.{id}.fromDate",
+        "if": "$trigger && $.data.policies.{id}.thruDate && $trigger > $.data.policies.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "policies: fromDate after thruDate"
+        }
+      ]
+    },
+    "paidOn": {
+      "when": {
+        "path": "$.data.premiumInstallments.{id}.status",
+        "is": "paid",
+        "if": "!$.data.premiumInstallments.{id}.paidOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.premiumInstallments.{id}.paidOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d45e2f7027d15b2b9e3634f102efcb7c74701027a461d4c9212cd3c21e99ae1"
+  }
+}

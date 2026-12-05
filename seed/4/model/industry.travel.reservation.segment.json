@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "09e111ec-f3f3-50c1-9abd-7985956d4fb0",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A leg of a booking: the departure, fare class and seat held",
+  "purposes": [
+    "segments of a trip",
+    "itinerary",
+    "connections of a booking"
+  ],
+  "fields": {
+    "booking": {
+      "type": "reference",
+      "required": true,
+      "label": "Booking",
+      "model": "industry.travel.reservation.booking"
+    },
+    "departure": {
+      "type": "reference",
+      "required": true,
+      "label": "Departure",
+      "model": "industry.travel.route.scheduledDeparture"
+    },
+    "number": {
+      "type": "string",
+      "label": "Flight or train"
+    },
+    "fromCode": {
+      "type": "string",
+      "label": "From"
+    },
+    "toCode": {
+      "type": "string",
+      "label": "To"
+    },
+    "departsAt": {
+      "type": "dateTime",
+      "label": "Departs"
+    },
+    "fareClass": {
+      "type": "reference",
+      "label": "Class",
+      "model": "industry.travel.fare.fareClass"
+    },
+    "sequence": {
+      "type": "integer",
+      "default": 1,
+      "label": "Leg"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d43a4f0668c7b84b8bfeb7a862705a4a71d9208b1b499405874a070685877d2b"
+  }
+}

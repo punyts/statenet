@@ -1,0 +1,117 @@
+{
+  "@part": {
+    "id": "ed3728e1-79e3-5730-9459-c6daa1540ea5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Role rates as cards with rate, cost and margin",
+  "purposes": [
+    "rates at a glance",
+    "price list of roles",
+    "margin per role"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Rates",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.roleRates",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.role",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "seniority": {
+                  "_term": "Seniority",
+                  "field": "seniority",
+                  "options": {
+                    "analyst": {
+                      "_label": "Analyst"
+                    },
+                    "consultant": {
+                      "_label": "Consultant"
+                    },
+                    "senior": {
+                      "_label": "Senior consultant"
+                    },
+                    "manager": {
+                      "_label": "Manager"
+                    },
+                    "director": {
+                      "_label": "Director"
+                    },
+                    "partner": {
+                      "_label": "Partner"
+                    }
+                  }
+                },
+                "rate": {
+                  "_term": "Rate",
+                  "field": "rate",
+                  "format": "currency"
+                },
+                "cost": {
+                  "_term": "Cost",
+                  "field": "cost",
+                  "format": "currency"
+                },
+                "unit": {
+                  "_term": "Unit",
+                  "field": "unit",
+                  "options": {
+                    "hour": {
+                      "_label": "Per hour"
+                    },
+                    "day": {
+                      "_label": "Per day"
+                    }
+                  }
+                }
+              }
+            },
+            "margin": {
+              "component": "meter",
+              "_label": "Margin",
+              "<-value": "$row.margin",
+              "max": 100,
+              "format": "percent"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Rates",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "rates": {
+      "type": "path",
+      "default": "$.data.roleRates",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The role rates"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cb7626c99ef08f53c34e88862bccc9ce8201994764b19e1eed0efa6d31107d59"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "@part": {
+    "id": "f51113b3-c7a0-5133-a5d5-a25082a52038",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A renewal of a license for a new term, with its fee and status",
+  "purposes": [
+    "renew a license",
+    "renewals due",
+    "license renewal fee"
+  ],
+  "fields": {
+    "license": {
+      "type": "reference",
+      "required": true,
+      "label": "License",
+      "model": "industry.publicSector.license.license"
+    },
+    "holderName": {
+      "type": "string",
+      "label": "Holder"
+    },
+    "dueOn": {
+      "type": "date",
+      "required": true,
+      "label": "Due"
+    },
+    "submittedOn": {
+      "type": "date",
+      "label": "Submitted"
+    },
+    "newExpiresOn": {
+      "type": "date",
+      "label": "New expiry"
+    },
+    "fee": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Fee"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "due",
+      "label": "Status",
+      "reference": "industry.publicSector.license.renewalStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8fef49dda1b789f0a2260f1401e7393f74f3d04b0d67b6f49d1a304fb463c7f8"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "18a370f0-2cfd-5cbd-930a-a208025ebf04",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "staffing": {
+      "model": "industry.professionalServices.utilization.staffingAssignment"
+    },
+    "utilization": {
+      "model": "industry.professionalServices.utilization.utilization"
+    }
+  },
+  "params": {},
+  "rules": {
+    "staffingFlow": {
+      "when": {
+        "path": "$.data.staffing.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['proposed>softBooked', 'softBooked>confirmed', 'confirmed>released', 'proposed>confirmed', 'proposed>released', 'softBooked>released']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "staffing.status: not a transition of its machine"
+        }
+      ]
+    },
+    "hoursPerWeekOnAllocation": {
+      "when": {
+        "path": "$.data.staffing.{id}.allocation"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.staffing.{id}.hoursPerWeek",
+          "value": "{{ round($.data.staffing.{id}.allocation * 40 / 100, 1) }}"
+        }
+      ]
+    },
+    "utilizationOnBillableHours": {
+      "when": {
+        "path": "$.data.utilization.{id}.billableHours",
+        "if": "$.data.utilization.{id}.availableHours > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.utilization.{id}.utilization",
+          "value": "{{ round($.data.utilization.{id}.billableHours / $.data.utilization.{id}.availableHours * 100, 1) }}"
+        }
+      ]
+    },
+    "utilizationOnAvailableHours": {
+      "when": {
+        "path": "$.data.utilization.{id}.availableHours",
+        "if": "$.data.utilization.{id}.availableHours > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.utilization.{id}.utilization",
+          "value": "{{ round($.data.utilization.{id}.billableHours / $.data.utilization.{id}.availableHours * 100, 1) }}"
+        }
+      ]
+    },
+    "staffingThruAfterFrom": {
+      "when": {
+        "path": "$.data.staffing.{id}.thruDate",
+        "if": "$trigger && $.data.staffing.{id}.fromDate && $trigger < $.data.staffing.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "staffing: thruDate before fromDate"
+        }
+      ]
+    },
+    "staffingFromBeforeThru": {
+      "when": {
+        "path": "$.data.staffing.{id}.fromDate",
+        "if": "$trigger && $.data.staffing.{id}.thruDate && $trigger > $.data.staffing.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "staffing: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4052242f3acca0975ceb254f09d66b741600c1a81250aa96d6ab39b915b576bf"
+  }
+}

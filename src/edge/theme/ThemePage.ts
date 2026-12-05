@@ -1,6 +1,7 @@
 import { contractOf } from '../pages/contracts.js';
 import type { PageContract } from '../pages/contracts.js';
 import { hearingIds } from '../http/raised.js';
+import { DEFAULT_PRESET, themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
 import type { Hearing } from '../http/raised.js';
 
 /** The app name of the Theme view's page, in every workspace that has it */
@@ -9,8 +10,22 @@ export const THEME_APP = 'magnetic-theme';
 /** The modes the page shows a column and a specimen for: the modes every theme has */
 export const THEME_MODES = ['light', 'dark', 'contrast'] as const;
 
-/** The presets a new theme starts from, as `ui_theme_create` takes them */
-export const THEME_PRESETS: readonly string[] = ['clean', 'moody', 'playful', 'professional'];
+/** A theme org theme a new theme starts from: its preset name, as `ui_theme_create` takes it, and its title */
+export interface ThemePresetChoice {
+    readonly name: string;
+    /** The theme's own name, a proper noun in every language: its summary up to the colon (`Rosé Pine`) */
+    readonly title: string;
+}
+
+/** The preset a new theme starts from when none is chosen */
+export const THEME_DEFAULT_PRESET = DEFAULT_PRESET;
+
+/** The theme org's themes a new theme starts from, in the org's order */
+export function themePresetChoices(): readonly ThemePresetChoice[] {
+    return themeOrgPresets()
+        .presets()
+        .map(({ name, summary }) => ({ name, title: summary.includes(':') ? summary.slice(0, summary.indexOf(':')) : name }));
+}
 
 /**
  * What the page script hears of the Theme view (src/http/raised.ts): a token's value cell sends its row with the new

@@ -1,0 +1,100 @@
+{
+  "@part": {
+    "id": "97516daa-96b8-5d28-bb37-ad32a4d45838",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An invoice to a client for a matter and period, in LEDES form",
+  "purposes": [
+    "legal invoices",
+    "LEDES bill of a matter",
+    "fees and expenses billed",
+    "invoices appealed"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Invoice number"
+    },
+    "matter": {
+      "type": "reference",
+      "required": true,
+      "label": "Matter",
+      "model": "industry.legal.matter.matter"
+    },
+    "clientName": {
+      "type": "string",
+      "label": "Client"
+    },
+    "invoice": {
+      "type": "reference",
+      "label": "Ledger invoice",
+      "model": "business.invoice.invoice"
+    },
+    "periodFrom": {
+      "type": "date",
+      "required": true,
+      "label": "Period from"
+    },
+    "periodThru": {
+      "type": "date",
+      "label": "Period thru"
+    },
+    "fees": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Fees"
+    },
+    "expenses": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Expenses"
+    },
+    "total": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "format": {
+      "type": "string",
+      "default": "LEDES 1998B",
+      "label": "Format"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.legal.timeBilling.invoiceStatus"
+    },
+    "submittedOn": {
+      "type": "date",
+      "label": "Submitted on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1f25a8586a1aaa093ff399a533dd39d06e1e1dc6907c39f2ab31c8bc6519bfc6"
+  }
+}

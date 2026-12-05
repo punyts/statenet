@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "0344b1be-5920-5089-8074-d78f6149f460",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "loyaltyMembers": {
+      "model": "industry.retail.loyalty.member"
+    },
+    "loyaltyPrograms": {
+      "model": "industry.retail.loyalty.program"
+    }
+  },
+  "params": {},
+  "rules": {
+    "memberFlow": {
+      "when": {
+        "path": "$.data.loyaltyMembers.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['pending>active', 'active>suspended', 'suspended>active', 'active>closed', 'suspended>closed', 'pending>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "loyaltyMembers.status: not a transition of its machine"
+        }
+      ]
+    },
+    "memberNumberUnique": {
+      "when": {
+        "path": "$.data.loyaltyMembers.{id}.memberNumber",
+        "if": "$trigger && count($.data.loyaltyMembers, 'memberNumber', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "loyaltyMembers: the member number is taken"
+        }
+      ]
+    },
+    "joinedOn": {
+      "when": {
+        "path": "$.data.loyaltyMembers.{id}.status",
+        "is": "active",
+        "if": "!$.data.loyaltyMembers.{id}.joinedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.loyaltyMembers.{id}.joinedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "balanceNotNegative": {
+      "when": {
+        "path": "$.data.loyaltyMembers.{id}.balance",
+        "if": "$trigger < 0"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "loyaltyMembers: a points balance cannot go below zero"
+        }
+      ]
+    },
+    "loyaltyProgramsThruAfterFrom": {
+      "when": {
+        "path": "$.data.loyaltyPrograms.{id}.endsOn",
+        "if": "$trigger && $.data.loyaltyPrograms.{id}.startsOn && $trigger < $.data.loyaltyPrograms.{id}.startsOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "loyaltyPrograms: endsOn before startsOn"
+        }
+      ]
+    },
+    "loyaltyProgramsFromBeforeThru": {
+      "when": {
+        "path": "$.data.loyaltyPrograms.{id}.startsOn",
+        "if": "$trigger && $.data.loyaltyPrograms.{id}.endsOn && $trigger > $.data.loyaltyPrograms.{id}.endsOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "loyaltyPrograms: startsOn after endsOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:53c19808a88da21f8eae2d57a8907fed73e51afe702dd4137a1021647ccfb5ed"
+  }
+}

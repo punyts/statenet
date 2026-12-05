@@ -1,6 +1,20 @@
 # Changelog
 
 ## Unreleased
+- **The library seed holds the industry verticals.** `seed/4` gains 699 parts released at 1.0.0 under
+  `industry.<vertical>.<subject>`, from stateui-mcp's `scripts/library/industry/`; no earlier part changed. Tests:
+  stateui-mcp `test/library.test.ts`.
+- **The theme org: seed owner 5 holds 23 themes every workspace can link, copy or start from**
+  (docs/design/shared-themes.md). `SEED_OWNERS.themes` is 5 (`THEMES_OWNER_ID`, `themes` in a dotted address) and
+  `seed/5` its seed: Material, Fluent and Cupertino for the platforms, shadcn/ui's eight themes and twelve editor themes,
+  each with a light and a dark mode. `LibraryReleases` now reads every public owner (`PublicOwner`), so `ui_version`
+  take links or copies `themes.theme.universal.editor.nord@^1.0.0` as it does a library part, and `ui_parts_search` with
+  `library: true` finds the org's themes. The edge installs seed 5 into its own workspace at start. Breaking:
+  `ui_theme_create`'s `preset` takes the org's themes by short name (`zinc`, `material`, `rosePine`), read from
+  `seed/5` through `ThemePresets` (`ThemeOrgPresets`); `PatternCatalog` has no presets and `clean`, `moody`,
+  `playful` and `professional` are gone. The Theme page and the Studio's new-theme form list the org's themes by
+  name, zinc first and the default. Tests: `ThemeOrgPresets.test.ts`, `WriteTheme.test.ts`, `themeTools.test.ts`,
+  `seed.test.ts`.
 - **The build steps tell an MCP client to open the live view for the person.** After step 8 the server instructions
   now say: once the app exists, call `ui_preview` and open its url in a browser for the user if you can, so they
   watch every write land. Magnetic's own agent is told the person already watches the app beside the chat and not to

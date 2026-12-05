@@ -1,0 +1,123 @@
+{
+  "@part": {
+    "id": "d62ea71f-3a39-503e-b829-179ad347332a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every dish with its course, price and whether it is available",
+  "purposes": [
+    "list of dishes",
+    "edit menu prices",
+    "sold out dishes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Menu items",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "menuItemsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New dish"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.menuItems",
+        "columns": {
+          "name": {
+            "_title": "Dish",
+            "field": "name",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "sortable": true,
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "course": {
+            "_title": "Course",
+            "field": "course",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "starter": {
+                "_label": "Starter"
+              },
+              "main": {
+                "_label": "Main"
+              },
+              "dessert": {
+                "_label": "Dessert"
+              },
+              "drink": {
+                "_label": "Drink"
+              },
+              "side": {
+                "_label": "Side"
+              }
+            }
+          },
+          "available": {
+            "_title": "Available",
+            "field": "available",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "vegetarian": {
+            "_title": "Vegetarian",
+            "field": "vegetarian",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#menuItemsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Menu items",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.menuItems",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce7572f210412b832adbd50479284555f1a21324918ddd2b78922a982f8ec13b"
+  }
+}

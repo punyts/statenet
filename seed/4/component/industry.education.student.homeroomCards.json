@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "b4dc509e-8484-53f1-a510-912328262966",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Students as cards with their grade level and homeroom",
+  "purposes": [
+    "class photo roster",
+    "students as cards",
+    "who is in a homeroom"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Roster",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "enrolled": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Enrolled",
+                "value": 3
+              }
+            }
+          },
+          "applicants": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Applicants",
+                "value": 1
+              }
+            }
+          },
+          "withdrawn": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Withdrawn",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.students",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.givenName",
+          "<-_subtitle": "$row.familyName",
+          "children": {
+            "avatar": {
+              "component": "avatar",
+              "<-_name": "$row.givenName"
+            },
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "gradeLevel": {
+                  "_term": "Grade",
+                  "field": "gradeLevel",
+                  "options": {
+                    "kindergarten": {
+                      "_label": "Kindergarten"
+                    },
+                    "grade6": {
+                      "_label": "Grade 6"
+                    },
+                    "grade7": {
+                      "_label": "Grade 7"
+                    },
+                    "grade8": {
+                      "_label": "Grade 8"
+                    },
+                    "grade9": {
+                      "_label": "Grade 9"
+                    },
+                    "grade10": {
+                      "_label": "Grade 10"
+                    },
+                    "grade11": {
+                      "_label": "Grade 11"
+                    },
+                    "grade12": {
+                      "_label": "Grade 12"
+                    }
+                  }
+                },
+                "homeroom": {
+                  "_term": "Homeroom",
+                  "field": "homeroom"
+                },
+                "status": {
+                  "_term": "Status",
+                  "field": "status",
+                  "options": {
+                    "applicant": {
+                      "_label": "Applicant"
+                    },
+                    "enrolled": {
+                      "_label": "Enrolled"
+                    },
+                    "withdrawn": {
+                      "_label": "Withdrawn"
+                    },
+                    "graduated": {
+                      "_label": "Graduated"
+                    },
+                    "transferred": {
+                      "_label": "Transferred"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Roster",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "students": {
+      "type": "path",
+      "default": "$.data.students",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The students"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:be7992c3cba2b4fbba50287def89f9118e192fde88d8aa9f41eaffba598a5b30"
+  }
+}

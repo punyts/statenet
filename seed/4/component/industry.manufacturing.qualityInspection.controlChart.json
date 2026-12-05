@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "ccfa2eb7-7a50-596a-a0ec-ac0fbdff1ba2",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Measurements over time against their limits, with the pass rate",
+  "purposes": [
+    "control chart",
+    "measurements against tolerance",
+    "process drift"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Leg length",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "samples": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Samples",
+                "value": 4
+              }
+            }
+          },
+          "passRate": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Pass rate",
+                "value": 75,
+                "format": "percent"
+              }
+            }
+          },
+          "open": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Open NCRs",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "<-records": "$.data.inspectionResults",
+        "x": "inspectedAt",
+        "series": {
+          "measured": {
+            "field": "measured",
+            "_label": "Measured"
+          },
+          "lowerLimit": {
+            "field": "lowerLimit",
+            "_label": "Lower limit"
+          },
+          "upperLimit": {
+            "field": "upperLimit",
+            "_label": "Upper limit"
+          }
+        },
+        "_title": "Leg length (mm)"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Leg length",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "results": {
+      "type": "path",
+      "default": "$.data.inspectionResults",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The results charted"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c4559c53fc8b12d281de05b172c57273ffa8da458460f25a19d07413bc217e3d"
+  }
+}

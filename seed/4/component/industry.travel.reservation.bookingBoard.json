@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "4c0c1612-2470-51dd-adfd-267aa05bcda3",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Bookings in a column per status, from held to travelled",
+  "purposes": [
+    "booking board",
+    "bookings to ticket",
+    "check-in status of bookings"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Bookings",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.bookings",
+        "columnField": "status",
+        "columns": {
+          "held": {
+            "_title": "Held"
+          },
+          "ticketed": {
+            "_title": "Ticketed"
+          },
+          "checkedIn": {
+            "_title": "Checked in"
+          },
+          "flown": {
+            "_title": "Travelled"
+          },
+          "cancelled": {
+            "_title": "Cancelled"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.locator",
+          "<-_subtitle": "$row.contactName"
+        },
+        "labelField": "locator"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Bookings",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "bookings": {
+      "type": "path",
+      "default": "$.data.bookings",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The bookings"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:525b1cab75581429e010f188592cd616b35001fb8d05947d01710ab8624eb96a"
+  }
+}

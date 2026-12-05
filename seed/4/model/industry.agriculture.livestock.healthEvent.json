@@ -1,0 +1,109 @@
+{
+  "@part": {
+    "id": "f0eb85ad-d2f4-5da9-845f-5a99c4bf9cd9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something done for an animal’s health: a vaccination, a treatment or a check",
+  "purposes": [
+    "animal health records",
+    "vaccinations given",
+    "treatments and withdrawal",
+    "vet visits"
+  ],
+  "fields": {
+    "animal": {
+      "type": "reference",
+      "required": true,
+      "label": "Animal",
+      "model": "industry.agriculture.livestock.animal"
+    },
+    "animalTag": {
+      "type": "string",
+      "label": "Ear tag"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "by": {
+      "type": "string",
+      "label": "By"
+    },
+    "cost": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Cost"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "subtypes": {
+    "vaccination": {
+      "summary": "A vaccine given",
+      "fields": {
+        "vaccine": {
+          "type": "string",
+          "label": "Vaccine"
+        },
+        "dose": {
+          "type": "string",
+          "label": "Dose"
+        }
+      }
+    },
+    "treatment": {
+      "summary": "A drug given for an illness, with the date its meat and milk are clear",
+      "fields": {
+        "diagnosis": {
+          "type": "string",
+          "label": "Diagnosis"
+        },
+        "drug": {
+          "type": "string",
+          "label": "Drug"
+        },
+        "withdrawalUntil": {
+          "type": "date",
+          "label": "Withdrawal until"
+        }
+      }
+    },
+    "checkup": {
+      "summary": "A check of condition or pregnancy",
+      "fields": {
+        "bodyCondition": {
+          "type": "number",
+          "validators": {
+            "range": {
+              "min": 1,
+              "max": 9
+            }
+          },
+          "label": "Body condition"
+        },
+        "pregnant": {
+          "type": "boolean",
+          "label": "Pregnant"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:28f62a857b54d0c8ed101f201f69366c0155628dfb983f9974245873260790d1"
+  }
+}

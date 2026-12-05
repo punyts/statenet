@@ -1,0 +1,58 @@
+{
+  "@part": {
+    "id": "2fae77c5-120e-505a-a22b-b930d99e151e",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "connections": {
+      "model": "industry.software.connection.connection"
+    },
+    "testCalls": {
+      "model": "industry.software.connection.testCall"
+    }
+  },
+  "params": {},
+  "rules": {
+    "connectionFlow": {
+      "when": {
+        "path": "$.data.connections.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>active', 'active>failing', 'failing>active', 'active>disabled', 'failing>disabled', 'disabled>active']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "connections.status: not a transition of its machine"
+        }
+      ]
+    },
+    "endpointAllowed": {
+      "when": {
+        "path": "$.data.connections.{id}.baseUrl",
+        "if": "$trigger && slice($trigger, 0, 8) !== 'https://'"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "connections.baseUrl: only https addresses are allowed"
+        }
+      ]
+    },
+    "okFromStatus": {
+      "when": {
+        "path": "$.data.testCalls.{id}.statusCode"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.testCalls.{id}.ok",
+          "value": "{{ $trigger >= 200 && $trigger < 300 }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9c68b79780264c8cf4589215dce1fea76b21a9d99cb5fa33c176a1cf41d25fbc"
+  }
+}

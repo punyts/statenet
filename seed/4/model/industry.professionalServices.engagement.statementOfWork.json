@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "a7c9644d-dfb5-5e47-9bf8-37f5f147487e",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A statement of work under an engagement: its scope, dates and value",
+  "purposes": [
+    "statements of work",
+    "scope of a project",
+    "signed SOWs",
+    "work orders of a client"
+  ],
+  "fields": {
+    "engagement": {
+      "type": "reference",
+      "required": true,
+      "label": "Engagement",
+      "model": "industry.professionalServices.engagement.engagement"
+    },
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "scope": {
+      "type": "string",
+      "label": "Scope"
+    },
+    "fromDate": {
+      "type": "date",
+      "required": true,
+      "label": "Starts"
+    },
+    "thruDate": {
+      "type": "date",
+      "label": "Ends"
+    },
+    "value": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Value"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.professionalServices.engagement.sowStatus"
+    },
+    "signedOn": {
+      "type": "date",
+      "label": "Signed on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4631733004ed4b81050f87f9ac9bcb46b3a461947a50ccec2ba6473d30d0e7f1"
+  }
+}

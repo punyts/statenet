@@ -1,0 +1,134 @@
+{
+  "@part": {
+    "id": "916867a2-a47c-5570-834d-8e6b34500760",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A request to a payer to pay for care given to a patient: its lines, total and outcome",
+  "purposes": [
+    "bill an insurer for care",
+    "claims to payers",
+    "denied claims",
+    "what the payer approved"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "patient": {
+      "type": "reference",
+      "required": true,
+      "label": "Patient",
+      "model": "industry.healthcare.patient.patient"
+    },
+    "patientName": {
+      "type": "string",
+      "label": "Patient name"
+    },
+    "payer": {
+      "type": "reference",
+      "label": "Payer",
+      "model": "common.party.party"
+    },
+    "payerName": {
+      "type": "string",
+      "label": "Payer name"
+    },
+    "memberId": {
+      "type": "string",
+      "label": "Member number",
+      "description": "Identifier: kept on the authority",
+      "sensitive": true
+    },
+    "encounter": {
+      "type": "reference",
+      "label": "Encounter",
+      "model": "industry.healthcare.encounter.encounter"
+    },
+    "diagnosis": {
+      "type": "string",
+      "label": "Diagnosis",
+      "description": "Health detail: kept on the authority, never logged",
+      "sensitive": true
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.healthcare.claim.claimStatus"
+    },
+    "serviceDate": {
+      "type": "date",
+      "label": "Service date"
+    },
+    "submittedOn": {
+      "type": "date",
+      "label": "Submitted on"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "total": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    },
+    "approved": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Approved"
+    }
+  },
+  "subtypes": {
+    "professional": {
+      "summary": "Care by a practitioner",
+      "fields": {
+        "practitioner": {
+          "type": "reference",
+          "label": "Practitioner",
+          "model": "industry.healthcare.encounter.practitionerRole"
+        }
+      }
+    },
+    "institutional": {
+      "summary": "A stay or service of a hospital or facility",
+      "fields": {
+        "admittedOn": {
+          "type": "date",
+          "label": "Admitted"
+        },
+        "dischargedOn": {
+          "type": "date",
+          "label": "Discharged"
+        }
+      }
+    },
+    "pharmacy": {
+      "summary": "Medicines dispensed",
+      "fields": {
+        "prescription": {
+          "type": "string",
+          "label": "Prescription"
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:275bd51869511dd008a69f03fca4b3c851e55fda2b4f6491ee3ffac98cad02d9"
+  }
+}

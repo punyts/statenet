@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "4c3b0414-8f77-5ec1-bf20-1b0e564a1b3c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The crops a farm grows as cards with their kind and maturity",
+  "purposes": [
+    "crop catalog",
+    "crops and varieties",
+    "days to maturity by crop"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Crops",
+    "children": {
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.crops",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.species",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "kind": {
+                  "_term": "Kind",
+                  "field": "kind",
+                  "options": {
+                    "grain": {
+                      "_label": "Grain"
+                    },
+                    "oilseed": {
+                      "_label": "Oilseed"
+                    },
+                    "forage": {
+                      "_label": "Forage"
+                    },
+                    "vegetable": {
+                      "_label": "Vegetable"
+                    },
+                    "fruit": {
+                      "_label": "Fruit"
+                    }
+                  }
+                },
+                "daysToMaturity": {
+                  "_term": "Days to maturity",
+                  "field": "daysToMaturity"
+                },
+                "seedRate": {
+                  "_term": "Seeds per ha",
+                  "field": "seedRate",
+                  "format": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Crops",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "crops": {
+      "type": "path",
+      "default": "$.data.crops",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The crops"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c7b93a6949c52e797e628423c900d3829cc3ce8a37aa27702fd8be780ba745b8"
+  }
+}

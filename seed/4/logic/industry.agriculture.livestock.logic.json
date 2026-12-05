@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "c746ffe9-58bb-5332-aed5-bbfa658c0903",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "animals": {
+      "model": "industry.agriculture.livestock.animal"
+    },
+    "healthEvents": {
+      "model": "industry.agriculture.livestock.healthEvent"
+    }
+  },
+  "params": {},
+  "rules": {
+    "animalFlow": {
+      "when": {
+        "path": "$.data.animals.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['active>sold', 'active>deceased']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "animals.status: not a transition of its machine"
+        }
+      ]
+    },
+    "tagUnique": {
+      "when": {
+        "path": "$.data.animals.{id}.tag",
+        "if": "$trigger && count($.data.animals, 'tag', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "animals: the ear tag is taken"
+        }
+      ]
+    },
+    "soldOn": {
+      "when": {
+        "path": "$.data.animals.{id}.status",
+        "is": "sold",
+        "if": "!$.data.animals.{id}.soldOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.animals.{id}.soldOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "healthEventsThruAfterFrom": {
+      "when": {
+        "path": "$.data.healthEvents.{id}.withdrawalUntil",
+        "if": "$trigger && $.data.healthEvents.{id}.date && $trigger < $.data.healthEvents.{id}.date"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "healthEvents: withdrawalUntil before date"
+        }
+      ]
+    },
+    "healthEventsFromBeforeThru": {
+      "when": {
+        "path": "$.data.healthEvents.{id}.date",
+        "if": "$trigger && $.data.healthEvents.{id}.withdrawalUntil && $trigger > $.data.healthEvents.{id}.withdrawalUntil"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "healthEvents: date after withdrawalUntil"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1f61061d8d0d923fbc457cb8b506d92198e3c69109c0db6b37524cbd3712bee8"
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "d9a9c127-440a-5389-9c99-a07d0ed92043",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every violation with its site, severity and correction date",
+  "purposes": [
+    "open violations",
+    "violations by severity",
+    "code enforcement list"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Violations",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "violationsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.violations",
+        "columns": {
+          "description": {
+            "_title": "Violation",
+            "field": "description",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "severity": {
+            "_title": "Severity",
+            "field": "severity",
+            "sortable": true,
+            "options": {
+              "minor": {
+                "_label": "Minor"
+              },
+              "major": {
+                "_label": "Major"
+              },
+              "critical": {
+                "_label": "Critical"
+              }
+            }
+          },
+          "siteAddress": {
+            "_title": "Site",
+            "field": "siteAddress",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "correctBy": {
+            "_title": "Correct by",
+            "field": "correctBy",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "open": {
+                "_label": "Open"
+              },
+              "corrected": {
+                "_label": "Corrected"
+              },
+              "cited": {
+                "_label": "Cited"
+              },
+              "closed": {
+                "_label": "Closed"
+              }
+            }
+          }
+        },
+        "<-filter": "#violationsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Violations",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.violations",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b1192e4051595e7254e510f5a1fe6e89957b88b91bf9fe9d061018070576743"
+  }
+}

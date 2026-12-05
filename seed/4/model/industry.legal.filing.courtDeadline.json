@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "36fba6a1-41c6-5746-a16c-48c13579d79a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A date a matter must meet, the rule behind it and who owns it",
+  "purposes": [
+    "court deadlines",
+    "docket calendar",
+    "what is due in court this week",
+    "missed deadlines"
+  ],
+  "fields": {
+    "matter": {
+      "type": "reference",
+      "required": true,
+      "label": "Matter",
+      "model": "industry.legal.matter.matter"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Deadline"
+    },
+    "rule": {
+      "type": "string",
+      "label": "Rule"
+    },
+    "triggeredOn": {
+      "type": "date",
+      "label": "Triggered by"
+    },
+    "dueOn": {
+      "type": "date",
+      "required": true,
+      "label": "Due"
+    },
+    "responsible": {
+      "type": "string",
+      "label": "Responsible"
+    },
+    "filing": {
+      "type": "reference",
+      "label": "Filing",
+      "model": "industry.legal.filing.filing"
+    },
+    "status": {
+      "type": "code",
+      "default": "upcoming",
+      "label": "Status",
+      "reference": "industry.legal.filing.deadlineStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3d0f0960d93000083df943a2e10ea7c390267c499ae501c73f6b7c78f29021ef"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "51a195da-c4b9-5e31-940e-2a1566167394",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A class’s register for a day: each student marked in place",
+  "purposes": [
+    "take attendance",
+    "mark students present or absent",
+    "attendance register"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Attendance",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "day": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Class",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "section": {
+                "component": "selectField",
+                "_label": "Section",
+                "value": "algebraA",
+                "options": {
+                  "algebraA": {
+                    "_label": "MA-101-A Algebra I"
+                  },
+                  "biologyB": {
+                    "_label": "SC-110-B Biology"
+                  }
+                }
+              },
+              "date": {
+                "component": "dateField",
+                "_label": "Date",
+                "value": "2026-12-03"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Save register",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "register": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Register",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.attendance",
+            "columns": {
+              "studentName": {
+                "_title": "Student",
+                "field": "studentName",
+                "minWidth": 120
+              },
+              "code": {
+                "_title": "Attendance",
+                "field": "code",
+                "edit": "select",
+                "options": {
+                  "present": {
+                    "_label": "Present"
+                  },
+                  "absent": {
+                    "_label": "Absent"
+                  },
+                  "tardy": {
+                    "_label": "Late"
+                  },
+                  "excused": {
+                    "_label": "Excused"
+                  }
+                },
+                "width": "140px"
+              },
+              "minutesLate": {
+                "_title": "Minutes late",
+                "field": "minutesLate",
+                "edit": "number",
+                "align": "end"
+              },
+              "date": {
+                "_title": "Date",
+                "field": "date",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Attendance",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "attendance": {
+      "type": "path",
+      "default": "$.data.attendance",
+      "paths": [
+        "children.register.children.table.<-items"
+      ],
+      "description": "The attendance marks"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fad2d4960dad5dd08aa4685f9dcebe0210729a2cf663dc0d285149ed7a6fd0e4"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "@part": {
+    "id": "6869f4aa-5cf0-5f64-a12c-291128b9f27d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "submissions": {
+      "model": "industry.insurance.underwriting.submission"
+    },
+    "riskAssessments": {
+      "model": "industry.insurance.underwriting.riskAssessment"
+    }
+  },
+  "params": {},
+  "rules": {
+    "submissionFlow": {
+      "when": {
+        "path": "$.data.submissions.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['received>inReview', 'inReview>quoted', 'quoted>bound', 'received>declined', 'received>withdrawn', 'inReview>declined', 'inReview>withdrawn', 'quoted>withdrawn']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "submissions.status: not a transition of its machine"
+        }
+      ]
+    },
+    "referenceUnique": {
+      "when": {
+        "path": "$.data.submissions.{id}.reference",
+        "if": "$trigger && count($.data.submissions, 'reference', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "submissions: the reference is taken"
+        }
+      ]
+    },
+    "decidedOn": {
+      "when": {
+        "path": "$.data.riskAssessments.{id}.decision",
+        "if": "$trigger && $trigger !== 'refer' && !$.data.riskAssessments.{id}.decidedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.riskAssessments.{id}.decidedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "referAboveThreshold": {
+      "when": {
+        "path": "$.data.riskAssessments.{id}.decision",
+        "is": "accept",
+        "if": "$.data.riskAssessments.{id}.score > $.data.riskAssessments.{id}.threshold"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "riskAssessments.decision: a score above the threshold is referred, not accepted"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c918124c686a2953c3d1b9bb9daf467d9169cb08abd709bbff65f6a3f44d3238"
+  }
+}

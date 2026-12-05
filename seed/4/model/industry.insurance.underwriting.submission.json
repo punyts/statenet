@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "e9d5387c-016d-5930-96f1-0f2db8e22cd7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A request for cover from an applicant or broker: the line, limit asked and status",
+  "purposes": [
+    "new business submissions",
+    "quote requests from brokers",
+    "underwriting queue"
+  ],
+  "fields": {
+    "reference": {
+      "type": "string",
+      "required": true,
+      "label": "Reference"
+    },
+    "applicant": {
+      "type": "reference",
+      "label": "Applicant",
+      "model": "common.party.party"
+    },
+    "applicantName": {
+      "type": "string",
+      "required": true,
+      "label": "Applicant"
+    },
+    "broker": {
+      "type": "string",
+      "label": "Broker"
+    },
+    "line": {
+      "type": "code",
+      "required": true,
+      "label": "Line",
+      "reference": "industry.insurance.policy.lineOfBusiness"
+    },
+    "requestedLimit": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Limit asked"
+    },
+    "receivedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Received"
+    },
+    "wantedFrom": {
+      "type": "date",
+      "label": "Cover from"
+    },
+    "quotedPremium": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Quoted premium"
+    },
+    "status": {
+      "type": "code",
+      "default": "received",
+      "label": "Status",
+      "reference": "industry.insurance.underwriting.submissionStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8922c612dd37cc19bee39d3dd50c843e803a7a5165742228835543b7fca7ab18"
+  }
+}

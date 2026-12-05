@@ -1,0 +1,115 @@
+{
+  "@part": {
+    "id": "7cc20ae5-d0dc-54f7-ad23-cf9898e5a39b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An app’s state as a tree beside the selected entry’s form",
+  "purposes": [
+    "inspect the state",
+    "edit a value of the state",
+    "state tree and record form"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Inspector",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "tree": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "State",
+        "children": {
+          "tree": {
+            "component": "tree",
+            "<-records": "$.data.stateEntries",
+            "parentField": "parent",
+            "labelField": "path",
+            "selectable": "single",
+            "expanded": [
+              "data",
+              "orders",
+              "o1"
+            ]
+          }
+        }
+      },
+      "entry": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Entry",
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "path": {
+                "component": "textField",
+                "_label": "Path",
+                "readonly": true,
+                "<-value": "$.data.stateEntries.o1status.path"
+              },
+              "value": {
+                "component": "textField",
+                "_label": "Value",
+                "<-value": "$.data.stateEntries.o1status.value"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Set",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Inspector",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "entries": {
+      "type": "path",
+      "default": "$.data.stateEntries",
+      "paths": [
+        "children.tree.children.tree.<-records"
+      ],
+      "description": "The state entries"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:75fdf5d5660a5ba601f595475e32f5fa986e5395cd8e7d19a1ac9c9bb91b01dc"
+  }
+}

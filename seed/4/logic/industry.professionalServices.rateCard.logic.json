@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "a4bb2c34-79b4-5e23-a54f-4c025c3331b7",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "rateCards": {
+      "model": "industry.professionalServices.rateCard.rateCard"
+    },
+    "roleRates": {
+      "model": "industry.professionalServices.rateCard.roleRate"
+    }
+  },
+  "params": {},
+  "rules": {
+    "cardFlow": {
+      "when": {
+        "path": "$.data.rateCards.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>active', 'active>retired']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rateCards.status: not a transition of its machine"
+        }
+      ]
+    },
+    "nameUnique": {
+      "when": {
+        "path": "$.data.rateCards.{id}.name",
+        "if": "$trigger && count($.data.rateCards, 'name', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rateCards: a rate card of that name exists"
+        }
+      ]
+    },
+    "costNotAboveRate": {
+      "when": {
+        "path": "$.data.roleRates.{id}.cost",
+        "if": "$trigger !== undefined && $.data.roleRates.{id}.rate !== undefined && $trigger > $.data.roleRates.{id}.rate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "roleRates: the cost is above the rate"
+        }
+      ]
+    },
+    "marginOnRate": {
+      "when": {
+        "path": "$.data.roleRates.{id}.rate",
+        "if": "$.data.roleRates.{id}.rate > 0 && $.data.roleRates.{id}.cost !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.roleRates.{id}.margin",
+          "value": "{{ round(($.data.roleRates.{id}.rate - $.data.roleRates.{id}.cost) / $.data.roleRates.{id}.rate * 100, 1) }}"
+        }
+      ]
+    },
+    "marginOnCost": {
+      "when": {
+        "path": "$.data.roleRates.{id}.cost",
+        "if": "$.data.roleRates.{id}.rate > 0 && $.data.roleRates.{id}.cost !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.roleRates.{id}.margin",
+          "value": "{{ round(($.data.roleRates.{id}.rate - $.data.roleRates.{id}.cost) / $.data.roleRates.{id}.rate * 100, 1) }}"
+        }
+      ]
+    },
+    "rateCardsThruAfterFrom": {
+      "when": {
+        "path": "$.data.rateCards.{id}.thruDate",
+        "if": "$trigger && $.data.rateCards.{id}.fromDate && $trigger < $.data.rateCards.{id}.fromDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rateCards: thruDate before fromDate"
+        }
+      ]
+    },
+    "rateCardsFromBeforeThru": {
+      "when": {
+        "path": "$.data.rateCards.{id}.fromDate",
+        "if": "$trigger && $.data.rateCards.{id}.thruDate && $trigger > $.data.rateCards.{id}.thruDate"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "rateCards: fromDate after thruDate"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:84bf33d6d42bd187657fbb4e0c29f38f2bfeaf7cca008c7e83d1541c5709677e"
+  }
+}

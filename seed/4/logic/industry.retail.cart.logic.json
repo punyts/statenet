@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "bcc26651-3f6d-54c5-af14-e0a22e41988f",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "carts": {
+      "model": "industry.retail.cart.cart"
+    },
+    "cartLines": {
+      "model": "industry.retail.cart.cartLine"
+    }
+  },
+  "params": {},
+  "rules": {
+    "cartFlow": {
+      "when": {
+        "path": "$.data.carts.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['open>checkedOut', 'open>abandoned', 'abandoned>open']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "carts.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.carts.{id}.number",
+        "if": "$trigger && count($.data.carts, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "carts: the cart number is taken"
+        }
+      ]
+    },
+    "lineTotalOnQuantity": {
+      "when": {
+        "path": "$.data.cartLines.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cartLines.{id}.lineTotal",
+          "value": "{{ round(coalesce($.data.cartLines.{id}.quantity, 0) * coalesce($.data.cartLines.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "lineTotalOnUnitPrice": {
+      "when": {
+        "path": "$.data.cartLines.{id}.unitPrice"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.cartLines.{id}.lineTotal",
+          "value": "{{ round(coalesce($.data.cartLines.{id}.quantity, 0) * coalesce($.data.cartLines.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "emptyNotCheckedOut": {
+      "when": {
+        "path": "$.data.carts.{id}.status",
+        "is": "checkedOut",
+        "if": "!$.data.carts.{id}.itemCount"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "carts: an empty cart cannot be checked out"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ca8cc58619f0017e27886a62b77a618e808dc1d979332b188c3f66ff24d5092a"
+  }
+}

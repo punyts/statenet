@@ -1,0 +1,65 @@
+{
+  "@part": {
+    "id": "ba951a23-db47-5159-be6c-173cf7a0374f",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A product in a cart, how many and at what price",
+  "purposes": [
+    "items in the cart",
+    "change a quantity in the bag",
+    "cart line totals"
+  ],
+  "fields": {
+    "cart": {
+      "type": "reference",
+      "required": true,
+      "label": "Cart",
+      "model": "industry.retail.cart.cart"
+    },
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business.product.product"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "quantity": {
+      "type": "integer",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 1
+        }
+      },
+      "label": "Quantity"
+    },
+    "unitPrice": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Unit price"
+    },
+    "lineTotal": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Line total"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:80dd687c56107d64d07dfadba3665140f8f73e65e46b62fcdb9d0ee2cedf5ce0"
+  }
+}

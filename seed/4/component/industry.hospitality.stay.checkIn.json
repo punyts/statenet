@@ -1,0 +1,137 @@
+{
+  "@part": {
+    "id": "a1a7464c-3a7e-5b06-b0f9-38103a138f2a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Check a guest in: confirm details, assign a room, take a card",
+  "purposes": [
+    "check in a guest",
+    "front desk arrival",
+    "assign a room"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Check in",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "orientation": "vertical",
+        "active": "room",
+        "completed": [
+          "guest"
+        ],
+        "steps": {
+          "guest": {
+            "_label": "Guest"
+          },
+          "room": {
+            "_label": "Room"
+          },
+          "payment": {
+            "_label": "Payment"
+          },
+          "keys": {
+            "_label": "Keys"
+          }
+        }
+      },
+      "form": {
+        "component": "form",
+        "placement": {
+          "span": 2
+        },
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "collapseBelow": "sm",
+          "gap": "md"
+        },
+        "children": {
+          "guest": {
+            "component": "textField",
+            "placement": {
+              "span": 2
+            },
+            "_label": "Guest",
+            "<-value": "$.data.stays.hx4421.guestName"
+          },
+          "room": {
+            "component": "selectField",
+            "_label": "Room",
+            "value": "r401",
+            "options": {
+              "r401": {
+                "_label": "401, Harbor suite"
+              },
+              "r303": {
+                "_label": "303, King room"
+              }
+            }
+          },
+          "guests": {
+            "component": "numberField",
+            "_label": "Guests",
+            "<-value": "$.data.stays.hx4421.guests"
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "cancel": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Cancel"
+            },
+            "ok": {
+              "component": "button",
+              "_title": "Continue",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "fields": {
+      "path": "children.form.children",
+      "description": "The fields of the current step"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Check in",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "stay": {
+      "type": "path",
+      "default": "$.data.stays.hx4421",
+      "paths": [
+        "children.form.children.guest.<-value"
+      ],
+      "description": "The arriving stay"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2f795d8d3828814128a5a74f32c19c4f27237a6c43f50d90e43b17d4ce7b467f"
+  }
+}

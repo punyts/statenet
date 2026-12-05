@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "d4b4dd3b-7e49-52f3-97ee-24ec7fc18a4b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Job sites as pins on a map beside a list of them",
+  "purposes": [
+    "job sites on a map",
+    "where our crews are",
+    "sites near me"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Sites",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Job sites",
+        "lat": 43.6,
+        "lng": -71.8,
+        "zoom": 7,
+        "<-markers": "$.data.jobSites",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.jobSites",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.name",
+          "truncate": 1
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sites",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sites": {
+      "type": "path",
+      "default": "$.data.jobSites",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The sites with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e53106455cab9350a9ad5f7e9acbc9f2a653c48f91a141ba1b5adb2c0732d47"
+  }
+}

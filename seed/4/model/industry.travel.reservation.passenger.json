@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "7044b93b-70f7-549c-990e-08f063b32065",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A traveller on a booking: name, type and travel document",
+  "purposes": [
+    "passengers of a booking",
+    "passenger names",
+    "travel documents to check"
+  ],
+  "fields": {
+    "booking": {
+      "type": "reference",
+      "required": true,
+      "label": "Booking",
+      "model": "industry.travel.reservation.booking"
+    },
+    "party": {
+      "type": "reference",
+      "label": "Person",
+      "model": "common.party.party"
+    },
+    "givenName": {
+      "type": "string",
+      "required": true,
+      "label": "Given name"
+    },
+    "familyName": {
+      "type": "string",
+      "required": true,
+      "label": "Family name"
+    },
+    "type": {
+      "type": "code",
+      "default": "adult",
+      "label": "Type",
+      "reference": "industry.travel.reservation.passengerType"
+    },
+    "birthDate": {
+      "type": "date",
+      "label": "Birth date",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "documentNumber": {
+      "type": "string",
+      "label": "Passport or ID number",
+      "description": "A travel document number: kept on the authority, never shown in full",
+      "sensitive": true
+    },
+    "documentExpires": {
+      "type": "date",
+      "label": "Document expires",
+      "description": "Part of the travel document",
+      "sensitive": true
+    },
+    "loyaltyNumber": {
+      "type": "string",
+      "label": "Frequent flyer number",
+      "description": "Identifies the traveller: kept on the authority",
+      "sensitive": true
+    },
+    "seat": {
+      "type": "string",
+      "label": "Seat"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e31c6fa852a0ef03da0cc16a9348920fd3653623d22ae787112a6ecef6740323"
+  }
+}

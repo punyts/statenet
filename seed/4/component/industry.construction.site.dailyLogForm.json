@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "13183369-9fcb-5456-a74d-ebd8fbeee18b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Write the day’s log: weather, crew, hours, work done and delays",
+  "purposes": [
+    "write a daily log",
+    "site diary entry",
+    "record delays today"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Daily log",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "form": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Today",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "collapseBelow": "sm",
+              "gap": "md"
+            },
+            "children": {
+              "date": {
+                "component": "dateField",
+                "_label": "Date",
+                "<-value": "$.data.dailyLogs.dl3.date"
+              },
+              "weather": {
+                "component": "selectField",
+                "_label": "Weather",
+                "options": {
+                  "clear": {
+                    "_label": "Clear"
+                  },
+                  "cloudy": {
+                    "_label": "Cloudy"
+                  },
+                  "rain": {
+                    "_label": "Rain"
+                  },
+                  "snow": {
+                    "_label": "Snow"
+                  },
+                  "wind": {
+                    "_label": "High wind"
+                  }
+                },
+                "<-value": "$.data.dailyLogs.dl3.weather"
+              },
+              "crew": {
+                "component": "numberField",
+                "_label": "Crew",
+                "<-value": "$.data.dailyLogs.dl3.crewCount"
+              },
+              "hours": {
+                "component": "numberField",
+                "_label": "Hours worked",
+                "<-value": "$.data.dailyLogs.dl3.hoursWorked"
+              },
+              "work": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Work done",
+                "rows": 3,
+                "<-value": "$.data.dailyLogs.dl3.workDone"
+              },
+              "delays": {
+                "component": "textareaField",
+                "placement": {
+                  "span": 2
+                },
+                "_label": "Delays",
+                "rows": 2,
+                "<-value": "$.data.dailyLogs.dl3.delays"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "recent": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Recent days",
+        "children": {
+          "list": {
+            "component": "list",
+            "divided": true,
+            "<-items": "$.data.dailyLogs",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.date",
+              "truncate": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Daily log",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "log": {
+      "type": "path",
+      "default": "$.data.dailyLogs.dl3",
+      "paths": [
+        "children.form.children.form.children.date.<-value"
+      ],
+      "description": "The log edited"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b0b74e02f9188c74dcb6dc9d43117834f1987a850c763a65c801445ae47ec504"
+  }
+}

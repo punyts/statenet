@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "8043cb10-d7f3-58b9-ae26-033b5471b1f7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Who installed which part, as a link or a copy, since when",
+  "purposes": [
+    "installed parts",
+    "links and copies of parts",
+    "installs by party"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Installations",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "installationsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.installations",
+        "columns": {
+          "listingTitle": {
+            "_title": "Part",
+            "field": "listingTitle",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "partyName": {
+            "_title": "Installed by",
+            "field": "partyName",
+            "sortable": true
+          },
+          "mode": {
+            "_title": "Mode",
+            "field": "mode",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "link": {
+                "_label": "Link"
+              },
+              "copy": {
+                "_label": "Copy"
+              }
+            }
+          },
+          "range": {
+            "_title": "Range",
+            "field": "range",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "fromDate": {
+            "_title": "Since",
+            "field": "fromDate",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#installationsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Installations",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.installations",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c5117443cfaf6d6d78db81f159252bb5d2a5049468bef8c85cef3e6da696891b"
+  }
+}

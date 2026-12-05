@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "b938669a-c748-5fab-a8f6-14fc79828c3b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "positions": {
+      "model": "industry.finance.position.position"
+    },
+    "valuations": {
+      "model": "industry.finance.position.valuation"
+    }
+  },
+  "params": {},
+  "rules": {
+    "marketValueOnQuantity": {
+      "when": {
+        "path": "$.data.positions.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.positions.{id}.marketValue",
+          "value": "{{ round(coalesce($.data.positions.{id}.quantity, 0) * coalesce($.data.positions.{id}.price, 0), 2) }}"
+        }
+      ]
+    },
+    "marketValueOnPrice": {
+      "when": {
+        "path": "$.data.positions.{id}.price"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.positions.{id}.marketValue",
+          "value": "{{ round(coalesce($.data.positions.{id}.quantity, 0) * coalesce($.data.positions.{id}.price, 0), 2) }}"
+        }
+      ]
+    },
+    "valueOnQuantity": {
+      "when": {
+        "path": "$.data.valuations.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.valuations.{id}.value",
+          "value": "{{ round(coalesce($.data.valuations.{id}.quantity, 0) * coalesce($.data.valuations.{id}.price, 0), 2) }}"
+        }
+      ]
+    },
+    "valueOnPrice": {
+      "when": {
+        "path": "$.data.valuations.{id}.price"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.valuations.{id}.value",
+          "value": "{{ round(coalesce($.data.valuations.{id}.quantity, 0) * coalesce($.data.valuations.{id}.price, 0), 2) }}"
+        }
+      ]
+    },
+    "asOfNotAhead": {
+      "when": {
+        "path": "$.data.positions.{id}.asOf",
+        "if": "$trigger && $trigger > today()"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "positions.asOf: a position is recorded as of today or earlier"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b5fd301fad62248fefd5f9ae038c56ef627df3cc3789715cf5bd70685345c49f"
+  }
+}

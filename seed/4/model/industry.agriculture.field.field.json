@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "73ed677e-d311-5b68-9ed6-6d9df485d61d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A field of a farm: its area, soil, irrigation and where it lies",
+  "purposes": [
+    "fields of a farm",
+    "field map",
+    "acres by soil type",
+    "which fields are fallow"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "farm": {
+      "type": "string",
+      "label": "Farm"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Place",
+      "model": "common.place.place"
+    },
+    "area": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Area"
+    },
+    "areaUnit": {
+      "type": "code",
+      "default": "hectare",
+      "label": "Area unit",
+      "reference": "industry.agriculture.field.areaUnit"
+    },
+    "soilTexture": {
+      "type": "code",
+      "label": "Soil",
+      "reference": "industry.agriculture.field.soilTexture"
+    },
+    "organicMatter": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Organic matter %"
+    },
+    "ph": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 3,
+          "max": 10
+        }
+      },
+      "label": "pH"
+    },
+    "irrigation": {
+      "type": "code",
+      "default": "none",
+      "label": "Irrigation",
+      "reference": "industry.agriculture.field.irrigation"
+    },
+    "status": {
+      "type": "code",
+      "default": "cropped",
+      "label": "Status",
+      "reference": "industry.agriculture.field.fieldStatus"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:202d914b291803634cb674044a701aa63023b3319ab9638baf089ff886adf663"
+  }
+}

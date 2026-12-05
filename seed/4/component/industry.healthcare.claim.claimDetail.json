@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "a17d01ad-2e67-599f-8573-6f64926b1e5f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One claim: where it is in its life beside its lines and amounts",
+  "purposes": [
+    "claim detail with lines",
+    "track a claim",
+    "what a claim billed"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.healthClaims.cl3001.number",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "progress": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Progress",
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "paid",
+            "completed": [
+              "draft",
+              "submitted",
+              "adjudicated"
+            ],
+            "steps": {
+              "draft": {
+                "_label": "Draft"
+              },
+              "submitted": {
+                "_label": "Submitted"
+              },
+              "adjudicated": {
+                "_label": "Adjudicated"
+              },
+              "paid": {
+                "_label": "Paid"
+              }
+            }
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Claim",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.healthClaims.cl3001",
+            "items": {
+              "patientName": {
+                "_term": "Patient",
+                "field": "patientName"
+              },
+              "payerName": {
+                "_term": "Payer",
+                "field": "payerName"
+              },
+              "serviceDate": {
+                "_term": "Service date",
+                "field": "serviceDate"
+              },
+              "total": {
+                "_term": "Total",
+                "field": "total",
+                "format": "currency",
+                "currency": "USD"
+              },
+              "approved": {
+                "_term": "Approved",
+                "field": "approved",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "lines": {
+            "component": "table",
+            "<-items": "$.data.healthClaimLines",
+            "columns": {
+              "description": {
+                "_title": "Service",
+                "field": "description",
+                "minWidth": 120
+              },
+              "quantity": {
+                "_title": "Qty",
+                "field": "quantity",
+                "align": "end"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "claim": {
+      "type": "path",
+      "default": "$.data.healthClaims.cl3001",
+      "paths": [
+        "children.body.children.terms.<-record"
+      ],
+      "description": "The claim shown"
+    },
+    "lines": {
+      "type": "path",
+      "default": "$.data.healthClaimLines",
+      "paths": [
+        "children.body.children.lines.<-items"
+      ],
+      "description": "Its lines"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e7e41311bd20d8d8c7ff1e931c08c5cdbe5258fcee13b439aa0c2b14624be1f0"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "8889eaa2-2ea3-5c33-be4f-3cef458e9c1c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A cart’s lines with quantities beside its subtotal and checkout",
+  "purposes": [
+    "view the cart",
+    "edit quantities before checkout",
+    "go to checkout"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Your cart",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "lines": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Items",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.cartLines",
+            "columns": {
+              "description": {
+                "_title": "Item",
+                "field": "description",
+                "minWidth": 120
+              },
+              "quantity": {
+                "_title": "Quantity",
+                "field": "quantity",
+                "edit": "number",
+                "align": "end"
+              },
+              "unitPrice": {
+                "_title": "Price",
+                "field": "unitPrice",
+                "format": "currency",
+                "currency": "USD",
+                "align": "end",
+                "hideBelow": "sm"
+              },
+              "lineTotal": {
+                "_title": "Total",
+                "field": "lineTotal",
+                "format": "currency",
+                "currency": "USD",
+                "align": "end"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      },
+      "summary": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Summary",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.carts.c2201",
+            "items": {
+              "itemCount": {
+                "_term": "Items",
+                "field": "itemCount"
+              },
+              "subtotal": {
+                "_term": "Subtotal",
+                "field": "subtotal",
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "checkout": {
+                "component": "button",
+                "icon": "check",
+                "_title": "Check out"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Your cart",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "cart": {
+      "type": "path",
+      "default": "$.data.carts.c2201",
+      "paths": [
+        "children.summary.children.terms.<-record"
+      ],
+      "description": "The cart"
+    },
+    "lines": {
+      "type": "path",
+      "default": "$.data.cartLines",
+      "paths": [
+        "children.lines.children.table.<-items"
+      ],
+      "description": "The cart’s lines"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0fcc394fa7dff2730d15230e65a6d9819ab46609662e8e92cd0e516b996d2eac"
+  }
+}

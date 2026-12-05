@@ -1,0 +1,39 @@
+{
+  "@part": {
+    "id": "a52bb28b-47c2-5276-8f75-be39d9d46232",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Material a run used as stock going out of the component item",
+  "from": "industry.manufacturing.productionRun.materialConsumption",
+  "to": "business.inventory.movement",
+  "operations": {
+    "out": {
+      "op": "compute",
+      "field": "quantity",
+      "expression": "0 - $.quantity"
+    },
+    "adjustment": {
+      "op": "add",
+      "field": "reason",
+      "default": "adjustment"
+    },
+    "note": {
+      "op": "compute",
+      "field": "note",
+      "expression": "'Used by run ' + $.run"
+    },
+    "dropRun": {
+      "op": "remove",
+      "field": "run"
+    },
+    "dropLot": {
+      "op": "remove",
+      "field": "lot"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:576debbc49e85097922fcd423875a41573b3fd1d6504a53c3214d5453cec538c"
+  }
+}

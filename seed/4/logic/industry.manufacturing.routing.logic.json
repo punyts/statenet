@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "1067c653-8f43-509c-94ce-9fe01a08acf7",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "routings": {
+      "model": "industry.manufacturing.routing.routing"
+    }
+  },
+  "params": {},
+  "rules": {
+    "routingFlow": {
+      "when": {
+        "path": "$.data.routings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>released', 'released>obsolete']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "routings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.routings.{id}.code",
+        "if": "$trigger && count($.data.routings, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "routings: the code is taken"
+        }
+      ]
+    },
+    "effectiveOnRelease": {
+      "when": {
+        "path": "$.data.routings.{id}.status",
+        "is": "released",
+        "if": "!$.data.routings.{id}.effectiveFrom"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.routings.{id}.effectiveFrom",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aec502a89e019d892ccc9bafcabcfa7f65c7ef1ac3d546d46d2a4bce2cfead7e"
+  }
+}

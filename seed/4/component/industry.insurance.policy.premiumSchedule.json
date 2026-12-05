@@ -1,0 +1,113 @@
+{
+  "@part": {
+    "id": "862315dd-67d3-5bc2-8d06-a9392ac788d7",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Premium installments by due date as bars, with what is overdue",
+  "purposes": [
+    "premium schedule chart",
+    "premiums due this quarter",
+    "overdue installments"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Premium schedule",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "billed": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Billed",
+                "value": 525,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "overdue": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Overdue",
+                "value": 345,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "paid": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Paid",
+                "value": 345,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "By due date",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.premiumInstallments",
+            "x": "dueOn",
+            "series": {
+              "amount": {
+                "field": "amount",
+                "_label": "Amount"
+              }
+            },
+            "legend": "none",
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Premium schedule",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "installments": {
+      "type": "path",
+      "default": "$.data.premiumInstallments",
+      "paths": [
+        "children.chart.children.chart.<-records"
+      ],
+      "description": "The installments"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4713dc60a67e6055836807af3405b4d4be85dacecc39a30bb95c87875b9f264d"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "@part": {
+    "id": "7339d016-97c9-5c67-8a0f-a62187e1180c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A course of the catalog: its code, subject, credits and the grade levels it is for",
+  "purposes": [
+    "course catalog",
+    "courses by subject",
+    "credits of a course"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "subjectArea": {
+      "type": "code",
+      "required": true,
+      "label": "Subject",
+      "reference": "industry.education.course.subjectArea"
+    },
+    "credits": {
+      "type": "number",
+      "default": 1,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Credits"
+    },
+    "levels": {
+      "type": "string",
+      "label": "Grade levels"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:17e1cfcf36d46be80cdcfd5b5fdf23f83d6a510b1ca194746b1fc8c5adaf936f"
+  }
+}

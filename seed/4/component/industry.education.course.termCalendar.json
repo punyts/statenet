@@ -1,0 +1,52 @@
+{
+  "@part": {
+    "id": "90993098-f4fc-56af-b5e4-b313be0d23ee",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Class sections on a calendar from their first to last day",
+  "purposes": [
+    "term calendar",
+    "when sections start and end",
+    "school year at a glance"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Term calendar",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "startsOn",
+        "titleField": "sectionCode",
+        "<-records": "$.data.classSections",
+        "endField": "endsOn"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Term calendar",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "sections": {
+      "type": "path",
+      "default": "$.data.classSections",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The sections shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e9d3fc76613b631e70e4ed0497e7437329dbde0b5fe43c3212df995305644d41"
+  }
+}

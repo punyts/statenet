@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "9e2f9c2e-4137-56e9-bc57-8a85f0f1a989",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A shopper’s cart: its lines counted and totalled until checkout makes it an order",
+  "purposes": [
+    "shopping cart",
+    "abandoned carts",
+    "bag before checkout",
+    "carts by channel"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "customer": {
+      "type": "reference",
+      "label": "Customer",
+      "model": "business.customerRelationship.customer"
+    },
+    "customerName": {
+      "type": "string",
+      "label": "Customer name"
+    },
+    "store": {
+      "type": "reference",
+      "label": "Store",
+      "model": "industry.retail.storefront.store"
+    },
+    "channel": {
+      "type": "code",
+      "default": "web",
+      "label": "Channel",
+      "reference": "industry.retail.storefront.channel"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "industry.retail.cart.cartStatus"
+    },
+    "openedAt": {
+      "type": "dateTime",
+      "label": "Opened"
+    },
+    "itemCount": {
+      "type": "integer",
+      "default": 0,
+      "label": "Items"
+    },
+    "subtotal": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Subtotal"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "order": {
+      "type": "reference",
+      "label": "Order",
+      "description": "The order checkout made",
+      "model": "business.order.order"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4eb8b5525a086982b6ba7be64b9592018bb5fb4ad7ec51a1c54ca24c3c595ecf"
+  }
+}

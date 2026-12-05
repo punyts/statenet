@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "be7487a9-3376-5dc0-a233-424a10adafcf",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A code violation found at an inspection, by when to correct it and any fine",
+  "purposes": [
+    "code violations",
+    "violations to correct",
+    "fines for violations"
+  ],
+  "fields": {
+    "inspection": {
+      "type": "reference",
+      "required": true,
+      "label": "Inspection",
+      "model": "industry.publicSector.inspection.inspection"
+    },
+    "siteAddress": {
+      "type": "string",
+      "label": "Site"
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code section"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "severity": {
+      "type": "code",
+      "default": "minor",
+      "label": "Severity",
+      "reference": "industry.publicSector.inspection.violationSeverity"
+    },
+    "correctBy": {
+      "type": "date",
+      "label": "Correct by"
+    },
+    "correctedOn": {
+      "type": "date",
+      "label": "Corrected on"
+    },
+    "fine": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Fine"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "industry.publicSector.inspection.violationStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d2e60df6be54cbff1360ca44e0cc3d013b6bb5a8ba2597aa0796a7b87ec8cdfe"
+  }
+}

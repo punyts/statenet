@@ -1,0 +1,128 @@
+{
+  "@part": {
+    "id": "3568423c-3657-5341-a6f5-68145eeaa17e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The course catalog with each course’s subject and credits",
+  "purposes": [
+    "course catalog",
+    "courses offered",
+    "courses by subject"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Courses",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "coursesSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "New course"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.courses",
+        "columns": {
+          "title": {
+            "_title": "Course",
+            "field": "title",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "sortable": true
+          },
+          "subjectArea": {
+            "_title": "Subject",
+            "field": "subjectArea",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "math": {
+                "_label": "Mathematics"
+              },
+              "science": {
+                "_label": "Science"
+              },
+              "english": {
+                "_label": "English"
+              },
+              "history": {
+                "_label": "History"
+              },
+              "language": {
+                "_label": "World languages"
+              },
+              "arts": {
+                "_label": "Arts"
+              },
+              "physical": {
+                "_label": "Physical education"
+              }
+            }
+          },
+          "credits": {
+            "_title": "Credits",
+            "field": "credits",
+            "sortable": true,
+            "hideBelow": "sm",
+            "align": "end"
+          },
+          "levels": {
+            "_title": "Grades",
+            "field": "levels",
+            "sortable": true,
+            "hideBelow": "sm"
+          }
+        },
+        "<-filter": "#coursesSearch.value",
+        "_empty": "Nothing here yet",
+        "groupBy": "subjectArea"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Courses",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.courses",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a127cb97e94ce4bbdb48e35de723c351fd3b069986d58f3044ef59ac87b2f245"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "@part": {
+    "id": "a3b8bd73-e484-574b-b14c-dfc87b926394",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Time entries with UTBMS codes and hours edited in place",
+  "purposes": [
+    "legal timesheet",
+    "enter billable time",
+    "UTBMS task and activity codes"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Time",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "legalTimeSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          },
+          "add": {
+            "component": "button",
+            "icon": "plus",
+            "_title": "Log time"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.legalTime",
+        "columns": {
+          "timekeeperName": {
+            "_title": "Timekeeper",
+            "field": "timekeeperName",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "sortable": true,
+            "edit": "number",
+            "align": "end",
+            "total": "sum"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "matterTitle": {
+            "_title": "Matter",
+            "field": "matterTitle",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "taskCode": {
+            "_title": "Task",
+            "field": "taskCode",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "l110": {
+                "_label": "L110 Fact investigation"
+              },
+              "l120": {
+                "_label": "L120 Analysis and strategy"
+              },
+              "l210": {
+                "_label": "L210 Pleadings"
+              },
+              "l250": {
+                "_label": "L250 Other written motions"
+              },
+              "l310": {
+                "_label": "L310 Written discovery"
+              },
+              "l430": {
+                "_label": "L430 Written motions and submissions"
+              },
+              "b110": {
+                "_label": "B110 Case administration"
+              }
+            },
+            "edit": "select"
+          },
+          "activityCode": {
+            "_title": "Activity",
+            "field": "activityCode",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "a101": {
+                "_label": "A101 Plan and prepare"
+              },
+              "a102": {
+                "_label": "A102 Research"
+              },
+              "a103": {
+                "_label": "A103 Draft or revise"
+              },
+              "a104": {
+                "_label": "A104 Review or analyze"
+              },
+              "a105": {
+                "_label": "A105 Communicate within the firm"
+              },
+              "a106": {
+                "_label": "A106 Communicate with client"
+              },
+              "a109": {
+                "_label": "A109 Appear for or attend"
+              }
+            },
+            "edit": "select"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "sortable": true,
+            "hideBelow": "sm",
+            "format": "currency",
+            "align": "end",
+            "total": "sum"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "draft": {
+                "_label": "Draft"
+              },
+              "submitted": {
+                "_label": "Submitted"
+              },
+              "approved": {
+                "_label": "Approved"
+              },
+              "billed": {
+                "_label": "Billed"
+              },
+              "writtenOff": {
+                "_label": "Written off"
+              }
+            }
+          }
+        },
+        "<-filter": "#legalTimeSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Time",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.legalTime",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4be227e58a716036b89c19738d914e966c40259164837a580bc55612a73d38f3"
+  }
+}

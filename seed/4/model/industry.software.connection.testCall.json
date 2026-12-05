@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "84c7b228-8e5a-5d70-964d-a26a9607847c",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A test call of an endpoint and what came back",
+  "purposes": [
+    "test an endpoint",
+    "did the call work",
+    "response time of a service"
+  ],
+  "fields": {
+    "connection": {
+      "type": "reference",
+      "required": true,
+      "label": "Connection",
+      "model": "industry.software.connection.connection"
+    },
+    "endpoint": {
+      "type": "string",
+      "required": true,
+      "label": "Endpoint"
+    },
+    "at": {
+      "type": "dateTime",
+      "label": "At"
+    },
+    "statusCode": {
+      "type": "integer",
+      "label": "Status code"
+    },
+    "ms": {
+      "type": "integer",
+      "label": "Time (ms)"
+    },
+    "ok": {
+      "type": "boolean",
+      "default": false,
+      "label": "Worked"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:613f6b9cffaa63a368450955e0bb36ea929a79bb6ba9df3647a9ef2b69903ff8"
+  }
+}

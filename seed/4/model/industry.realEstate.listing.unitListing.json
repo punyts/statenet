@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "f40fc2e7-4aa0-591e-8b9f-b27c8ae4bd6a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A unit offered for rent or sale: its headline, price, date available and status",
+  "purposes": [
+    "units for rent",
+    "homes for sale",
+    "list a vacant unit",
+    "available apartments"
+  ],
+  "fields": {
+    "unit": {
+      "type": "reference",
+      "required": true,
+      "label": "Unit",
+      "model": "industry.realEstate.property.unit"
+    },
+    "headline": {
+      "type": "string",
+      "required": true,
+      "label": "Headline"
+    },
+    "offer": {
+      "type": "code",
+      "default": "rent",
+      "label": "Offer",
+      "reference": "industry.realEstate.listing.offerType"
+    },
+    "price": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Price"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "availableOn": {
+      "type": "date",
+      "label": "Available"
+    },
+    "bedrooms": {
+      "type": "integer",
+      "label": "Bedrooms"
+    },
+    "area": {
+      "type": "number",
+      "label": "Area (sq ft)"
+    },
+    "lat": {
+      "type": "number",
+      "label": "Latitude"
+    },
+    "lng": {
+      "type": "number",
+      "label": "Longitude"
+    },
+    "agent": {
+      "type": "string",
+      "label": "Agent"
+    },
+    "listedOn": {
+      "type": "date",
+      "label": "Listed on"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.realEstate.listing.listingStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7ab77ae54dd6d239794225ef06965d7310aa103cd8719f6edbebbe697ab5c273"
+  }
+}

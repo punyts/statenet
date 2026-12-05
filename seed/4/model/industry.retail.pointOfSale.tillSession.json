@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "13cc795b-5ad1-5343-abce-d38bd4a60d64",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A shift on a register: the cash counted in and out and what was taken",
+  "purposes": [
+    "open the till",
+    "cash up at the end of a shift",
+    "over and short of a till"
+  ],
+  "fields": {
+    "register": {
+      "type": "reference",
+      "required": true,
+      "label": "Register",
+      "model": "industry.retail.pointOfSale.register"
+    },
+    "cashier": {
+      "type": "reference",
+      "label": "Cashier",
+      "model": "common.party.party"
+    },
+    "cashierName": {
+      "type": "string",
+      "label": "Cashier name"
+    },
+    "openedAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Opened"
+    },
+    "closedAt": {
+      "type": "dateTime",
+      "label": "Closed"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "industry.retail.pointOfSale.sessionStatus"
+    },
+    "openingFloat": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Opening float"
+    },
+    "cashTaken": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Cash taken"
+    },
+    "countedCash": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Counted cash"
+    },
+    "difference": {
+      "type": "number",
+      "label": "Over or short",
+      "description": "Counted less float and cash taken, kept by the logic"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bf82ab876885a0ab106825cda7d8557644c4c7d09b4ca85feec1edfe29b7f679"
+  }
+}

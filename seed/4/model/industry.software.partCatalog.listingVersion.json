@@ -1,0 +1,42 @@
+{
+  "@part": {
+    "id": "b17f0998-b48e-5c2c-99bb-9f9fa7cec695",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A released version of a listing with its notes",
+  "purposes": [
+    "release history of a part",
+    "what changed in a version",
+    "versions of an app"
+  ],
+  "fields": {
+    "listing": {
+      "type": "reference",
+      "required": true,
+      "label": "Listing",
+      "model": "industry.software.partCatalog.listing"
+    },
+    "version": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      },
+      "label": "Version"
+    },
+    "releasedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Released"
+    },
+    "notes": {
+      "type": "string",
+      "label": "Notes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b1217525baf71898a658090364593ba904a1203529624cfa9a8717dfb021c85"
+  }
+}

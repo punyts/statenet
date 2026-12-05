@@ -1,0 +1,83 @@
+{
+  "@part": {
+    "id": "93895648-a5b2-5e75-8d73-15a76558a33c",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "grades": {
+      "model": "industry.education.grade.grade"
+    }
+  },
+  "params": {},
+  "rules": {
+    "gradeFlow": {
+      "when": {
+        "path": "$.data.grades.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>posted', 'posted>amended', 'amended>posted']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "grades.status: not a transition of its machine"
+        }
+      ]
+    },
+    "pointsWithinOutOf": {
+      "when": {
+        "path": "$.data.grades.{id}.points",
+        "if": "$trigger !== undefined && $.data.grades.{id}.outOf !== undefined && $trigger > $.data.grades.{id}.outOf"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "grades: more points than the assignment has"
+        }
+      ]
+    },
+    "percentOnPoints": {
+      "when": {
+        "path": "$.data.grades.{id}.points",
+        "if": "$.data.grades.{id}.outOf > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.grades.{id}.percent",
+          "value": "{{ round($.data.grades.{id}.points / $.data.grades.{id}.outOf * 100, 1) }}"
+        }
+      ]
+    },
+    "percentOnOutOf": {
+      "when": {
+        "path": "$.data.grades.{id}.outOf",
+        "if": "$.data.grades.{id}.outOf > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.grades.{id}.percent",
+          "value": "{{ round($.data.grades.{id}.points / $.data.grades.{id}.outOf * 100, 1) }}"
+        }
+      ]
+    },
+    "postedOn": {
+      "when": {
+        "path": "$.data.grades.{id}.status",
+        "is": "posted",
+        "if": "!$.data.grades.{id}.postedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.grades.{id}.postedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:079acae0f0d591d8f1912e3da0e29ed834890bb65cd8fb30dd0c4a629eecab58"
+  }
+}

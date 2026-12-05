@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "7cb8c487-60dd-5443-b1eb-ae253a26fe67",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Service requests as pins on a map beside a list of them",
+  "purposes": [
+    "311 map",
+    "service requests on a map",
+    "where residents reported problems"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Service requests",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Requests",
+        "lat": 44.478,
+        "lng": -73.214,
+        "zoom": 14,
+        "<-markers": "$.data.serviceRequests",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.serviceRequests",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.category",
+          "truncate": 1
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Service requests",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "requests": {
+      "type": "path",
+      "default": "$.data.serviceRequests",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The requests with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bc955ca85090ee4f776d5a76056289b88b8893e6d6b6475a590099849ef27563"
+  }
+}

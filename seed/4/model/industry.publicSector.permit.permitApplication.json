@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "bb6c95ec-d754-5b80-ad72-2054b47b438d",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An application for a permit: the work, the site, the applicant and the decision",
+  "purposes": [
+    "apply for a building permit",
+    "permit applications in review",
+    "permits issued this month",
+    "permit for a site"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "type": {
+      "type": "code",
+      "required": true,
+      "label": "Type",
+      "reference": "industry.publicSector.permit.permitType"
+    },
+    "applicant": {
+      "type": "reference",
+      "label": "Applicant",
+      "model": "common.party.party"
+    },
+    "applicantName": {
+      "type": "string",
+      "label": "Applicant name"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Site",
+      "model": "common.place.place"
+    },
+    "siteAddress": {
+      "type": "string",
+      "required": true,
+      "label": "Site address"
+    },
+    "description": {
+      "type": "string",
+      "label": "Work described"
+    },
+    "valuation": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Valuation"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "submittedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Submitted"
+    },
+    "issuedOn": {
+      "type": "date",
+      "label": "Issued"
+    },
+    "expiresOn": {
+      "type": "date",
+      "label": "Expires"
+    },
+    "status": {
+      "type": "code",
+      "default": "submitted",
+      "label": "Status",
+      "reference": "industry.publicSector.permit.permitStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dd38ef8d2722ff7bcc1c95b9ca8bd74b02fe8bf2cb3c8eb5069140ea29311259"
+  }
+}

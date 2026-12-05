@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "790b3daf-d640-5e31-a917-5a4bf74ae199",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Nutrients of each field’s last soil test as bars, with the averages",
+  "purposes": [
+    "soil nutrient chart",
+    "compare fields by nutrients",
+    "which field needs fertilizer"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Soil tests",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "ph": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Average pH",
+                "value": 6.3
+              }
+            }
+          },
+          "om": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Organic matter",
+                "value": 3.4,
+                "format": "percent"
+              }
+            }
+          },
+          "fields": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Fields tested",
+                "value": 4
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.soilSamples",
+        "x": "fieldName",
+        "series": {
+          "nitrogen": {
+            "field": "nitrogen",
+            "_label": "Nitrogen"
+          },
+          "phosphorus": {
+            "field": "phosphorus",
+            "_label": "Phosphorus"
+          },
+          "potassium": {
+            "field": "potassium",
+            "_label": "Potassium"
+          }
+        },
+        "_title": "Nutrients (ppm)"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Soil tests",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "samples": {
+      "type": "path",
+      "default": "$.data.soilSamples",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The soil samples"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:11dd47b959886dcc26b692040b82b9e019b25295417449b8e9e9d176f4d798b9"
+  }
+}

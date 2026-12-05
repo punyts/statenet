@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "1ecdf87f-caf8-5c94-a20d-aae6f2b1e316",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A part offered in a catalog: its address, newest version, summary and owner",
+  "purposes": [
+    "app catalog",
+    "parts others can install",
+    "apps as tiles",
+    "who published a part"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "address": {
+      "type": "string",
+      "required": true,
+      "label": "Address"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.software.partCatalog.listingKind"
+    },
+    "version": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+      },
+      "label": "Version"
+    },
+    "summary": {
+      "type": "string",
+      "label": "Summary"
+    },
+    "owner": {
+      "type": "reference",
+      "label": "Owner",
+      "model": "common.party.party"
+    },
+    "ownerName": {
+      "type": "string",
+      "label": "Owner name"
+    },
+    "visibility": {
+      "type": "code",
+      "default": "private",
+      "label": "Visibility",
+      "reference": "industry.software.partCatalog.visibility"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.software.partCatalog.listingStatus"
+    },
+    "listedOn": {
+      "type": "date",
+      "label": "Listed on"
+    },
+    "installs": {
+      "type": "integer",
+      "default": 0,
+      "label": "Installs"
+    },
+    "rating": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      "label": "Rating"
+    },
+    "preview": {
+      "type": "object",
+      "validators": {
+        "fields": {
+          "type": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          },
+          "duration": {
+            "type": "number"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "label": "Preview",
+      "description": "The stream record { type, size, duration, source }: source is a content hash or a live stream, never the bytes"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:76202b2302ae606bf839312f1494b7c0485e3e4ecd2dceeab17112e7bbd10bc5"
+  }
+}

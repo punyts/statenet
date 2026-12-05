@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "030699d0-d905-54d5-89c4-112963d1ef6b",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Time a timekeeper spent on a matter, coded by UTBMS task and activity, at a rate",
+  "purposes": [
+    "legal timesheet",
+    "billable hours on a matter",
+    "UTBMS coded time",
+    "time to bill"
+  ],
+  "fields": {
+    "matter": {
+      "type": "reference",
+      "required": true,
+      "label": "Matter",
+      "model": "industry.legal.matter.matter"
+    },
+    "matterTitle": {
+      "type": "string",
+      "label": "Matter name"
+    },
+    "timekeeper": {
+      "type": "reference",
+      "label": "Timekeeper",
+      "model": "common.party.party"
+    },
+    "timekeeperName": {
+      "type": "string",
+      "label": "Timekeeper name"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "hours": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 24
+        }
+      },
+      "label": "Hours"
+    },
+    "rate": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Rate"
+    },
+    "amount": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Amount",
+      "description": "Hours times rate, kept by the logic"
+    },
+    "taskCode": {
+      "type": "code",
+      "required": true,
+      "label": "Task",
+      "reference": "industry.legal.timeBilling.utbmsTask"
+    },
+    "activityCode": {
+      "type": "code",
+      "required": true,
+      "label": "Activity",
+      "reference": "industry.legal.timeBilling.utbmsActivity"
+    },
+    "narrative": {
+      "type": "string",
+      "label": "Narrative",
+      "description": "Privileged description of the work",
+      "sensitive": true
+    },
+    "billable": {
+      "type": "boolean",
+      "default": true,
+      "label": "Billable"
+    },
+    "invoice": {
+      "type": "reference",
+      "label": "Invoice",
+      "model": "industry.legal.timeBilling.legalInvoice"
+    },
+    "status": {
+      "type": "code",
+      "default": "draft",
+      "label": "Status",
+      "reference": "industry.legal.timeBilling.timeStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9e168f289471a9390b580fe9cbcb6bf2141706c451d529a010ddc4566bb1c42c"
+  }
+}

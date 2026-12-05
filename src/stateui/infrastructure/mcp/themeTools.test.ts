@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import { createThemeTools } from './themeTools.js';
 
-const PRESETS = Object.freeze([Object.freeze({ name: 'plain', summary: 'light and airy, one blue accent' })]);
+const PRESETS = Object.freeze([Object.freeze({ name: 'plain', summary: 'light and airy, one blue accent', address: 'themes.theme.universal.editor.plain' })]);
 
 /** Use cases whose create answers every preset as unknown, which is all the tool text needs */
 const USE_CASES = {
@@ -10,13 +10,13 @@ const USE_CASES = {
     writeTheme: { execute: async () => ({ kind: 'not-found', nearest: [] }) }
 } as unknown as Pick<UiBuilderUseCases, 'createTheme' | 'writeTheme'>;
 
-function themeCreate(presets: readonly { name: string; summary: string }[]) {
+function themeCreate(presets: readonly { name: string; summary: string; address: string }[]) {
     const tool = createThemeTools(USE_CASES, presets).find((candidate) => candidate.name === 'ui_theme_create');
     if (tool === undefined) throw new Error('ui_theme_create is not registered');
     return { tool, preset: (tool.inputSchema as unknown as { properties: Record<string, { enum?: string[]; description: string }> }).properties['preset']! };
 }
 
-describe('ui_theme_create and the library presets', () => {
+describe('ui_theme_create and the theme org themes', () => {
     it('should make preset an enum of the preset names, each described in the tool text', () => {
         // Act
         const { preset } = themeCreate(PRESETS);
@@ -26,7 +26,7 @@ describe('ui_theme_create and the library presets', () => {
         expect(preset.description).toContain('plain (light and airy, one blue accent)');
     });
 
-    it('should leave preset a free string, saying there are none, while the library has no presets', () => {
+    it('should leave preset a free string, saying there are none, while the server has no theme org themes', () => {
         // Act
         const { preset } = themeCreate([]);
 

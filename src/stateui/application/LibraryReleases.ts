@@ -10,6 +10,22 @@ import type { LinkedReleases, ReleasedBodies } from './ports/ReleasedBodies.js';
 /** The library's owner in a dotted address (`library.model.common.party.person`) */
 export const LIBRARY_ADDRESS_OWNER = 'library';
 
+/** The theme org's owner in a dotted address (`themes.theme.universal.platform.material`) */
+export const THEMES_ADDRESS_OWNER = 'themes';
+
+/**
+ * An owner whose releases every other owner reads (docs/design/statenet-library.md, "Library reading across owners"):
+ * the library (4) and the theme org (5)
+ */
+export interface PublicOwner {
+    /** The owner's id */
+    readonly id: string;
+    /** The owner in a dotted address (`library`, `themes`) */
+    readonly address: string;
+    /** Every name an address may give the owner: its address name, its seed number, its name here */
+    readonly names: readonly string[];
+}
+
 /** The part kinds of each address kind; locales and icons are no parts */
 const ADDRESS_PART_KINDS: Readonly<Partial<Record<AddressKind, readonly PartKind[]>>> = {
     component: ['patterns', 'components', 'apps'],
@@ -20,109 +36,168 @@ const ADDRESS_PART_KINDS: Readonly<Partial<Record<AddressKind, readonly PartKind
     theme: ['themes']
 };
 
-/** What a `from` names: the kinds the part may be of, its library name and the range (`*` when none is given) */
+/**
+ * What a `from` names: the kinds the part may be of, its public name, the range (`*` when none is given) and the
+ * public owner's id when the text names one
+ */
 export interface LibraryTarget {
     readonly kinds: readonly PartKind[];
     readonly name: string;
     readonly range: string;
+    readonly owner?: string;
 }
 
 /**
- * The library address of a library part, `library.<kind>.<name>`: a library part's name is its address without the
+ * The dotted address of a public owner's part, `<owner>.<kind>.<name>`: a public part's name is its address without the
  * owner and kind (`common.party.person`). Undefined when that is no address (a plain name, a kind without one)
  */
-export function libraryAddressOf(kind: PartKind, name: string): string | undefined {
+export function libraryAddressOf(kind: PartKind, name: string, owner: string = LIBRARY_ADDRESS_OWNER): string | undefined {
     const addressKind = (Object.keys(ADDRESS_PART_KINDS) as AddressKind[]).find((candidate) => ADDRESS_PART_KINDS[candidate]?.includes(kind));
     if (addressKind === undefined) return undefined;
-    const address = parseDottedAddress(`${LIBRARY_ADDRESS_OWNER}.${addressKind}.${name}`);
+    const address = parseDottedAddress(`${owner}.${addressKind}.${name}`);
     return address === undefined ? undefined : formatAddress(address);
 }
 
 /**
- * The library part a text names, or a reason: a dotted address (`library.model.common.party.person@^1.0.0`), a
- * statenet address (`4/model/common.party.person@^1.0.0`) or a library part name, each with an optional range.
- * `owners` are the names the library's owner goes by
+ * The public part a text names, or a reason: a dotted address (`library.model.common.party.person@^1.0.0`,
+ * `themes.theme.universal.platform.material`), a statenet address (`4/model/common.party.person@^1.0.0`) or a public
+ * part name, each with an optional range. `owners` are the public owners and the names they go by
  */
-export function parseLibraryTarget(text: string, owners: readonly string[]): LibraryTarget | string {
+export function parseLibraryTarget(text: string, owners: readonly PublicOwner[]): LibraryTarget | string {
     const at = text.indexOf('@');
     const target = at === -1 ? text : text.slice(0, at);
     const range = at === -1 ? '*' : text.slice(at + 1);
     if (!isVersionRange(range)) return `"${range}" is not a version range`;
+    const ownerNamed = (name: string): PublicOwner | undefined => owners.find((owner) => owner.names.includes(name));
+    const refused = `Only the parts of ${owners.map((owner) => owner.address).join(' and ')} are taken from another owner`;
     const dotted = parseDottedAddress(target);
     if (dotted !== undefined) {
-        if (!owners.includes(dotted.owner)) return 'Only the library\'s parts are taken from another owner';
+        const owner = ownerNamed(dotted.owner);
+        if (owner === undefined) return refused;
         const kinds = ADDRESS_PART_KINDS[dotted.kind];
         if (kinds === undefined) return `A ${dotted.kind} is not a part that can be taken`;
-        return { kinds, name: `${dotted.scope}.${dotted.subject}.${dotted.name}`, range };
+        return { kinds, name: `${dotted.scope}.${dotted.subject}.${dotted.name}`, range, owner: owner.id };
     }
     const segments = target.split('/');
     if (segments.length === 3) {
-        const [owner, key, name] = segments as [string, string, string];
-        if (!owners.includes(owner)) return 'Only the library\'s parts are taken from another owner';
+        const [ownerName, key, name] = segments as [string, string, string];
+        const owner = ownerNamed(ownerName);
+        if (owner === undefined) return refused;
         const kinds = PART_KINDS.filter((kind) => PART_KEYS[kind] === key && kind !== 'data');
         if (kinds.length === 0) return `"${key}" is not a key that holds parts that can be taken`;
-        return { kinds, name, range };
+        return { kinds, name, range, owner: owner.id };
     }
     if (segments.length === 1 && target.length > 0) return { kinds: PART_KINDS.filter((kind) => kind !== 'data'), name: target, range };
-    return `"${target}" names no library part: give library.<kind>.<scope>.<subject>.<name> or a library part name`;
+    return `"${target}" names no public part: give <owner>.<kind>.<scope>.<subject>.<name> or a public part name`;
 }
 
 const keyOf = (ref: ReleasedRef): string => `${ref.kind}/${ref.id}/${ref.version}`;
 
 /**
- * The library's released parts as another owner reads them (docs/design/statenet-library.md, "Library reading across
- * owners"): only what the library released, read from its kept bodies, never written. Bodies are kept in memory once
- * read, since a released version never changes. It resolves links: a link of another owner reads nothing
+ * The public owners' released parts as another owner reads them (docs/design/statenet-library.md, "Library reading
+ * across owners"): only what they released, read from their kept bodies, never written. Bodies are kept in memory once
+ * read, since a released version never changes. A part id belongs to one owner, so a release is found by its id. It
+ * resolves links: a link to an owner that is not public reads nothing
  */
 export class LibraryReleases implements LinkedReleases {
     private readonly cache = new Map<string, ReleasedBody>();
+    /** The owner of each part id read so far */
+    private readonly ownerOfId = new Map<string, string>();
 
     constructor(
         private readonly releases: ReleasedBodies,
-        /** The library's owner id */
-        readonly ownerId: string
+        /** The public owners, in the order a plain name is looked for */
+        readonly owners: readonly PublicOwner[]
     ) {}
 
     resolve(kind: PartKind, link: PartLink): Promise<ReleasedBody | undefined> {
-        return link.owner === this.ownerId ? this.newest(kind, link.id, link.range) : Promise.resolve(undefined);
+        return this.owners.some((owner) => owner.id === link.owner) ? this.newestIn(link.owner, kind, link.id, link.range) : Promise.resolve(undefined);
     }
 
-    /** The newest release of a library part in a range */
+    /** The newest release of a public part in a range */
     async newest(kind: PartKind, id: string, range = '*'): Promise<ReleasedBody | undefined> {
-        const entries = await this.releases.entries(this.ownerId, { kinds: [kind], id });
-        const version = maxSatisfying(entries.map((entry) => entry.version), range);
-        return version === undefined ? undefined : (await this.bodies([{ kind, id, version }]))[0];
+        const owner = await this.ownerOf(kind, id);
+        return owner === undefined ? undefined : this.newestIn(owner, kind, id, range);
     }
 
-    /** One released version of a library part */
+    /** One released version of a public part */
     async at(kind: PartKind, id: string, version: string): Promise<ReleasedBody | undefined> {
-        return (await this.bodies([{ kind, id, version }]))[0];
+        const owner = await this.ownerOf(kind, id);
+        return owner === undefined ? undefined : (await this.bodies(owner, [{ kind, id, version }]))[0];
     }
 
-    /** The newest entry of the library part a kind and name find, the first kind that has one winning */
-    async named(kinds: readonly PartKind[], name: string): Promise<ReleasedEntry | undefined> {
-        const entries = await this.releases.entries(this.ownerId, { kinds, name });
-        for (const kind of kinds) {
-            const of = entries.filter((entry) => entry.kind === kind);
-            if (of.length > 0) return newestOf(of);
+    /**
+     * The newest entry of the public part a kind and name find, the first kind that has one winning; in `owner` only
+     * when given, else in each public owner in order
+     */
+    async named(kinds: readonly PartKind[], name: string, owner?: string): Promise<ReleasedEntry | undefined> {
+        for (const each of this.owners) {
+            if (owner !== undefined && each.id !== owner) continue;
+            const entries = await this.releases.entries(each.id, { kinds, name });
+            for (const kind of kinds) {
+                const of = entries.filter((entry) => entry.kind === kind);
+                if (of.length === 0) continue;
+                for (const entry of of) this.ownerOfId.set(entry.id, each.id);
+                return newestOf(of);
+            }
         }
         return undefined;
     }
 
-    /** The newest release of every library part of the kinds, with its body */
+    /** The newest release of every public part of the kinds, with its body */
     async latest(kinds: readonly PartKind[]): Promise<readonly ReleasedBody[]> {
-        const newest = new Map<string, ReleasedEntry>();
-        for (const entry of await this.releases.entries(this.ownerId, { kinds })) {
-            const key = `${entry.kind}/${entry.id}`;
-            const was = newest.get(key);
-            if (was === undefined || newestOf([was, entry]) === entry) newest.set(key, entry);
+        const found: ReleasedBody[] = [];
+        for (const owner of this.owners) {
+            const newest = new Map<string, ReleasedEntry>();
+            for (const entry of await this.releases.entries(owner.id, { kinds })) {
+                this.ownerOfId.set(entry.id, owner.id);
+                const key = `${entry.kind}/${entry.id}`;
+                const was = newest.get(key);
+                if (was === undefined || newestOf([was, entry]) === entry) newest.set(key, entry);
+            }
+            found.push(...(await this.bodies(owner.id, [...newest.values()])));
         }
-        return this.bodies([...newest.values()]);
+        return found;
     }
 
-    private async bodies(refs: readonly ReleasedRef[]): Promise<readonly ReleasedBody[]> {
+    /** The public owner a release was read from, as a link names it; undefined for a part no read found */
+    ownerIdOf(release: ReleasedEntry): string | undefined {
+        return this.ownerOfId.get(release.id);
+    }
+
+    /** The dotted address of a release read from a public owner; undefined when its name makes none */
+    addressOf(release: ReleasedEntry): string | undefined {
+        const owner = this.owners.find((each) => each.id === this.ownerOfId.get(release.id));
+        return owner === undefined ? undefined : libraryAddressOf(release.kind, release.name, owner.address);
+    }
+
+    /** A release as a take names it: its dotted address, or its name, at its version */
+    fromOf(release: ReleasedEntry): string {
+        return `${this.addressOf(release) ?? release.name}@${release.version}`;
+    }
+
+    private async newestIn(owner: string, kind: PartKind, id: string, range: string): Promise<ReleasedBody | undefined> {
+        const entries = await this.releases.entries(owner, { kinds: [kind], id });
+        if (entries.length > 0) this.ownerOfId.set(id, owner);
+        const version = maxSatisfying(entries.map((entry) => entry.version), range);
+        return version === undefined ? undefined : (await this.bodies(owner, [{ kind, id, version }]))[0];
+    }
+
+    /** The public owner that holds a part id, from what was read or else by asking each */
+    private async ownerOf(kind: PartKind, id: string): Promise<string | undefined> {
+        const known = this.ownerOfId.get(id);
+        if (known !== undefined) return known;
+        for (const owner of this.owners) {
+            if ((await this.releases.entries(owner.id, { kinds: [kind], id })).length === 0) continue;
+            this.ownerOfId.set(id, owner.id);
+            return owner.id;
+        }
+        return undefined;
+    }
+
+    private async bodies(owner: string, refs: readonly ReleasedRef[]): Promise<readonly ReleasedBody[]> {
         const missing = refs.filter((ref) => !this.cache.has(keyOf(ref)));
-        if (missing.length > 0) for (const body of await this.releases.bodies(this.ownerId, missing)) this.cache.set(keyOf(body), body);
+        if (missing.length > 0) for (const body of await this.releases.bodies(owner, missing)) this.cache.set(keyOf(body), body);
         return refs.flatMap((ref) => {
             const body = this.cache.get(keyOf(ref));
             return body === undefined ? [] : [body];
@@ -138,5 +213,5 @@ function newestOf(entries: readonly ReleasedEntry[]): ReleasedEntry {
     });
 }
 
-/** The PART_KINDS that can be searched in the library */
-export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components'];
+/** The PART_KINDS that can be searched among the public owners' parts */
+export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes'];

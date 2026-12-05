@@ -1,0 +1,50 @@
+{
+  "@part": {
+    "id": "c5d37b62-c179-55e1-8ff5-43eead738f62",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Hours a work center has on a day against the hours planned on it",
+  "purposes": [
+    "capacity of a machine",
+    "load per work center",
+    "overloaded lines",
+    "capacity planning"
+  ],
+  "fields": {
+    "workCenter": {
+      "type": "reference",
+      "required": true,
+      "label": "Work center",
+      "model": "industry.manufacturing.workCenter.workCenter"
+    },
+    "workCenterName": {
+      "type": "string",
+      "label": "Work center"
+    },
+    "date": {
+      "type": "date",
+      "required": true,
+      "label": "Date"
+    },
+    "availableHours": {
+      "type": "number",
+      "default": 0,
+      "label": "Available hours"
+    },
+    "plannedHours": {
+      "type": "number",
+      "default": 0,
+      "label": "Planned hours"
+    },
+    "load": {
+      "type": "number",
+      "default": 0,
+      "label": "Load %"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:96a098af697a138436a216397a15ce4fb9ba58cea7427c9667d2df68e96f4b5e"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "@part": {
+    "id": "1aaf74d5-2cb2-552d-a746-852ea8c852bc",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A booking’s itinerary as a timeline beside its passengers",
+  "purposes": [
+    "my trip",
+    "itinerary of a booking",
+    "passengers and seats"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.bookings.qx7k2m.locator",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Booking",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.bookings.qx7k2m",
+            "items": {
+              "contactName": {
+                "_term": "Contact",
+                "field": "contactName"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "held": {
+                    "_label": "Held"
+                  },
+                  "ticketed": {
+                    "_label": "Ticketed"
+                  },
+                  "checkedIn": {
+                    "_label": "Checked in"
+                  },
+                  "flown": {
+                    "_label": "Travelled"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              },
+              "bookedOn": {
+                "_term": "Booked",
+                "field": "bookedOn",
+                "format": "date"
+              },
+              "total": {
+                "_term": "Total",
+                "field": "total",
+                "format": "currency",
+                "currency": "CAD"
+              }
+            }
+          },
+          "itinerary": {
+            "component": "timeline",
+            "_label": "Itinerary",
+            "entries": {
+              "sg1": {
+                "title": "NA 402, Montréal to Toronto",
+                "time": "Dec 4, 07:00",
+                "text": "Standard, seats 12A and 12B."
+              },
+              "sg2": {
+                "title": "NA 611, Toronto to Vancouver",
+                "time": "Dec 4, 16:30",
+                "text": "Standard, gate D31."
+              }
+            }
+          }
+        }
+      },
+      "people": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Passengers",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.passengers",
+            "columns": {
+              "givenName": {
+                "_title": "Given name",
+                "field": "givenName",
+                "minWidth": 120
+              },
+              "familyName": {
+                "_title": "Family name",
+                "field": "familyName"
+              },
+              "type": {
+                "_title": "Type",
+                "field": "type",
+                "options": {
+                  "adult": {
+                    "_label": "Adult"
+                  },
+                  "child": {
+                    "_label": "Child"
+                  },
+                  "infant": {
+                    "_label": "Infant"
+                  }
+                }
+              },
+              "seat": {
+                "_title": "Seat",
+                "field": "seat",
+                "align": "end"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "booking": {
+      "type": "path",
+      "default": "$.data.bookings.qx7k2m",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The booking"
+    },
+    "passengers": {
+      "type": "path",
+      "default": "$.data.passengers",
+      "paths": [
+        "children.people.children.table.<-items"
+      ],
+      "description": "The passengers"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ff6eec28cb661357d2f89b24ea555ac345bbffda27ff7613be8e86b0f540e7b8"
+  }
+}

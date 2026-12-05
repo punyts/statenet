@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "12eea4b3-01a0-5fdc-9d6c-ecc478082a11",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "legalTime": {
+      "model": "industry.legal.timeBilling.legalTimeEntry"
+    },
+    "legalInvoices": {
+      "model": "industry.legal.timeBilling.legalInvoice"
+    }
+  },
+  "params": {},
+  "rules": {
+    "timeFlow": {
+      "when": {
+        "path": "$.data.legalTime.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>approved', 'approved>billed', 'submitted>draft', 'submitted>writtenOff', 'approved>writtenOff']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "legalTime.status: not a transition of its machine"
+        }
+      ]
+    },
+    "invoiceFlow": {
+      "when": {
+        "path": "$.data.legalInvoices.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>approved', 'approved>paid', 'submitted>appealed', 'appealed>submitted', 'appealed>approved']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "legalInvoices.status: not a transition of its machine"
+        }
+      ]
+    },
+    "amountOnHours": {
+      "when": {
+        "path": "$.data.legalTime.{id}.hours",
+        "if": "$.data.legalTime.{id}.rate !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalTime.{id}.amount",
+          "value": "{{ round($.data.legalTime.{id}.hours * $.data.legalTime.{id}.rate, 2) }}"
+        }
+      ]
+    },
+    "amountOnRate": {
+      "when": {
+        "path": "$.data.legalTime.{id}.rate",
+        "if": "$.data.legalTime.{id}.rate !== undefined"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalTime.{id}.amount",
+          "value": "{{ round($.data.legalTime.{id}.hours * $.data.legalTime.{id}.rate, 2) }}"
+        }
+      ]
+    },
+    "totalOnFees": {
+      "when": {
+        "path": "$.data.legalInvoices.{id}.fees"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalInvoices.{id}.total",
+          "value": "{{ round($.data.legalInvoices.{id}.fees + $.data.legalInvoices.{id}.expenses, 2) }}"
+        }
+      ]
+    },
+    "totalOnExpenses": {
+      "when": {
+        "path": "$.data.legalInvoices.{id}.expenses"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalInvoices.{id}.total",
+          "value": "{{ round($.data.legalInvoices.{id}.fees + $.data.legalInvoices.{id}.expenses, 2) }}"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.legalInvoices.{id}.number",
+        "if": "$trigger && count($.data.legalInvoices, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "legalInvoices: the invoice number is taken"
+        }
+      ]
+    },
+    "submittedOn": {
+      "when": {
+        "path": "$.data.legalInvoices.{id}.status",
+        "is": "submitted",
+        "if": "!$.data.legalInvoices.{id}.submittedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.legalInvoices.{id}.submittedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eadbad09acfe3defac43cf6d9dedf5e3ea6bd6eeae9c5bd00451086fec239e54"
+  }
+}

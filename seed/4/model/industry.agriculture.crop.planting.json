@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "ff9c8e7a-7044-5857-8e0e-9dc7a31a8146",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A crop sown on a field for a season: variety, area and dates",
+  "purposes": [
+    "plantings this season",
+    "what is planted where",
+    "crop plan",
+    "planting dates"
+  ],
+  "fields": {
+    "field": {
+      "type": "reference",
+      "required": true,
+      "label": "Field",
+      "model": "industry.agriculture.field.field"
+    },
+    "fieldName": {
+      "type": "string",
+      "label": "Field"
+    },
+    "crop": {
+      "type": "reference",
+      "required": true,
+      "label": "Crop",
+      "model": "industry.agriculture.crop.crop"
+    },
+    "cropName": {
+      "type": "string",
+      "label": "Crop"
+    },
+    "season": {
+      "type": "string",
+      "label": "Season"
+    },
+    "variety": {
+      "type": "string",
+      "label": "Variety"
+    },
+    "seedLot": {
+      "type": "string",
+      "label": "Seed lot"
+    },
+    "area": {
+      "type": "number",
+      "default": 0,
+      "label": "Area (ha)"
+    },
+    "plantedOn": {
+      "type": "date",
+      "label": "Planted"
+    },
+    "expectedHarvestOn": {
+      "type": "date",
+      "label": "Expected harvest"
+    },
+    "status": {
+      "type": "code",
+      "default": "planned",
+      "label": "Status",
+      "reference": "industry.agriculture.crop.plantingStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:894587a995afccda15ff0a6ced9e76ad0b282f3dd112d0c17d880228e16ac701"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "@part": {
+    "id": "31074024-7faa-545e-867f-822d1f6abd3d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "plantings": {
+      "model": "industry.agriculture.crop.planting"
+    },
+    "harvests": {
+      "model": "industry.agriculture.crop.harvest"
+    }
+  },
+  "params": {},
+  "rules": {
+    "plantingFlow": {
+      "when": {
+        "path": "$.data.plantings.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['planned>planted', 'planted>emerged', 'emerged>harvested', 'planted>failed', 'emerged>failed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plantings.status: not a transition of its machine"
+        }
+      ]
+    },
+    "plantedOn": {
+      "when": {
+        "path": "$.data.plantings.{id}.status",
+        "is": "planted",
+        "if": "!$.data.plantings.{id}.plantedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.plantings.{id}.plantedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "plantingsThruAfterFrom": {
+      "when": {
+        "path": "$.data.plantings.{id}.expectedHarvestOn",
+        "if": "$trigger && $.data.plantings.{id}.plantedOn && $trigger < $.data.plantings.{id}.plantedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plantings: expectedHarvestOn before plantedOn"
+        }
+      ]
+    },
+    "plantingsFromBeforeThru": {
+      "when": {
+        "path": "$.data.plantings.{id}.plantedOn",
+        "if": "$trigger && $.data.plantings.{id}.expectedHarvestOn && $trigger > $.data.plantings.{id}.expectedHarvestOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "plantings: plantedOn after expectedHarvestOn"
+        }
+      ]
+    },
+    "yieldPerAreaOnQuantity": {
+      "when": {
+        "path": "$.data.harvests.{id}.quantity",
+        "if": "$.data.harvests.{id}.area > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.harvests.{id}.yieldPerArea",
+          "value": "{{ round($.data.harvests.{id}.quantity / $.data.harvests.{id}.area, 1) }}"
+        }
+      ]
+    },
+    "yieldPerAreaOnArea": {
+      "when": {
+        "path": "$.data.harvests.{id}.area",
+        "if": "$.data.harvests.{id}.area > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.harvests.{id}.yieldPerArea",
+          "value": "{{ round($.data.harvests.{id}.quantity / $.data.harvests.{id}.area, 1) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ad3b31fe1b7ce15437d84f5d6b638598c3eedf294e5a6b62396717573aef6c24"
+  }
+}

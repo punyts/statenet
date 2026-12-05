@@ -1,0 +1,79 @@
+{
+  "@part": {
+    "id": "9d9e443b-1790-5551-b21d-6b2832142760",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A booking under one record locator: its contact, status and total paid",
+  "purposes": [
+    "bookings",
+    "find a booking by locator",
+    "ticketed and held bookings",
+    "manage my trip"
+  ],
+  "fields": {
+    "locator": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[A-Z0-9]{6}$"
+      },
+      "label": "Record locator"
+    },
+    "contactName": {
+      "type": "string",
+      "required": true,
+      "label": "Contact"
+    },
+    "contactEmail": {
+      "type": "string",
+      "label": "Contact email",
+      "description": "Personal data: kept on the authority",
+      "sensitive": true
+    },
+    "bookedOn": {
+      "type": "date",
+      "label": "Booked on"
+    },
+    "ticketedOn": {
+      "type": "date",
+      "label": "Ticketed on"
+    },
+    "status": {
+      "type": "code",
+      "default": "held",
+      "label": "Status",
+      "reference": "industry.travel.reservation.bookingStatus"
+    },
+    "passengers": {
+      "type": "integer",
+      "default": 1,
+      "label": "Passengers"
+    },
+    "total": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    },
+    "currency": {
+      "type": "code",
+      "default": "cad",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "order": {
+      "type": "reference",
+      "label": "Order",
+      "model": "business.order.order"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0bd8e5c9045ed898fb9fc077d111f6149db91f23b6844ff907c29d80d89ddcbf"
+  }
+}

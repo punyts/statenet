@@ -1,0 +1,155 @@
+{
+  "@part": {
+    "id": "d7eee2df-1d9f-5759-aebf-1c745a5ee60b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Every transaction with its date, counterparty, amount and status",
+  "purposes": [
+    "list of transactions",
+    "search transactions",
+    "pending entries"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Transactions",
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "end",
+        "wrap": true,
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "@id": "transactionsSearch",
+            "_label": "Search",
+            "_placeholder": "Search"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "<-items": "$.data.transactions",
+        "columns": {
+          "description": {
+            "_title": "Description",
+            "field": "description",
+            "sortable": true,
+            "minWidth": 140
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "sortable": true,
+            "align": "end",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "bookedOn": {
+            "_title": "Booked",
+            "field": "bookedOn",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "creditDebit": {
+            "_title": "Credit or debit",
+            "field": "creditDebit",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "credit": {
+                "_label": "Credit"
+              },
+              "debit": {
+                "_label": "Debit"
+              }
+            }
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "deposit": {
+                "_label": "Deposit"
+              },
+              "withdrawal": {
+                "_label": "Withdrawal"
+              },
+              "transfer": {
+                "_label": "Transfer"
+              },
+              "cardPayment": {
+                "_label": "Card payment"
+              },
+              "fee": {
+                "_label": "Fee"
+              },
+              "interest": {
+                "_label": "Interest"
+              },
+              "dividend": {
+                "_label": "Dividend"
+              }
+            }
+          },
+          "counterpartyName": {
+            "_title": "Counterparty",
+            "field": "counterpartyName",
+            "sortable": true,
+            "hideBelow": "sm"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "sortable": true,
+            "hideBelow": "sm",
+            "options": {
+              "pending": {
+                "_label": "Pending"
+              },
+              "booked": {
+                "_label": "Booked"
+              },
+              "reversed": {
+                "_label": "Reversed"
+              }
+            }
+          }
+        },
+        "<-filter": "#transactionsSearch.value",
+        "_empty": "Nothing here yet"
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "children.tools.children",
+      "description": "Controls above the table, such as filters or more buttons"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Transactions",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the screen"
+    },
+    "records": {
+      "type": "path",
+      "default": "$.data.transactions",
+      "paths": [
+        "children.table.<-items"
+      ],
+      "description": "The records the table lists"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e5959902f4699325c98db2f9532d1e58e15561cbcf116442c7eb5f8372dc4b66"
+  }
+}

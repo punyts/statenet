@@ -1,0 +1,87 @@
+{
+  "@part": {
+    "id": "0890cb21-4616-5481-97de-216413fdb60b",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "maintenanceRequests": {
+      "model": "industry.realEstate.maintenance.maintenanceRequest"
+    },
+    "workOrders": {
+      "model": "industry.realEstate.maintenance.workOrder"
+    },
+    "vendorVisits": {
+      "model": "industry.realEstate.maintenance.vendorVisit"
+    }
+  },
+  "params": {},
+  "rules": {
+    "requestFlow": {
+      "when": {
+        "path": "$.data.maintenanceRequests.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['submitted>triaged', 'triaged>scheduled', 'scheduled>done', 'submitted>cancelled', 'triaged>cancelled', 'scheduled>triaged', 'scheduled>cancelled']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "maintenanceRequests.status: not a transition of its machine"
+        }
+      ]
+    },
+    "orderFlow": {
+      "when": {
+        "path": "$.data.workOrders.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['open>assigned', 'assigned>inProgress', 'inProgress>completed', 'open>cancelled', 'assigned>cancelled', 'assigned>open']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workOrders.status: not a transition of its machine"
+        }
+      ]
+    },
+    "closedOn": {
+      "when": {
+        "path": "$.data.maintenanceRequests.{id}.status",
+        "is": "done",
+        "if": "!$.data.maintenanceRequests.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.maintenanceRequests.{id}.closedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "vendorVisitsThruAfterFrom": {
+      "when": {
+        "path": "$.data.vendorVisits.{id}.leftAt",
+        "if": "$trigger && $.data.vendorVisits.{id}.arrivedAt && $trigger < $.data.vendorVisits.{id}.arrivedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "vendorVisits: leftAt before arrivedAt"
+        }
+      ]
+    },
+    "vendorVisitsFromBeforeThru": {
+      "when": {
+        "path": "$.data.vendorVisits.{id}.arrivedAt",
+        "if": "$trigger && $.data.vendorVisits.{id}.leftAt && $trigger > $.data.vendorVisits.{id}.leftAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "vendorVisits: arrivedAt after leftAt"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:df919995e678e094a157d60c9de29d4e941db07157614f2006ebf360da015be8"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "a992eb89-3084-509a-a408-6f2caa14f90f",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Herds and flocks as cards with their species, pasture and head count",
+  "purposes": [
+    "herds overview",
+    "head count per herd",
+    "which pasture each herd is on"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Herds",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Head",
+                "value": 322,
+                "format": "number"
+              }
+            }
+          },
+          "herds": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Herds",
+                "value": 3
+              }
+            }
+          },
+          "treated": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "In withdrawal",
+                "value": 1
+              }
+            }
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.herds",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "<-_subtitle": "$row.purpose",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "species": {
+                  "_term": "Species",
+                  "field": "species",
+                  "options": {
+                    "cattle": {
+                      "_label": "Cattle"
+                    },
+                    "sheep": {
+                      "_label": "Sheep"
+                    },
+                    "goat": {
+                      "_label": "Goat"
+                    },
+                    "pig": {
+                      "_label": "Pig"
+                    },
+                    "poultry": {
+                      "_label": "Poultry"
+                    }
+                  }
+                },
+                "pastureName": {
+                  "_term": "Pasture",
+                  "field": "pastureName"
+                },
+                "headCount": {
+                  "_term": "Head",
+                  "field": "headCount",
+                  "format": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Herds",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "herds": {
+      "type": "path",
+      "default": "$.data.herds",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The herds"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2ebffe1e592321969e25e9acfd8e3c966f2fdf0405a32eec50ae7e8dadfb5da1"
+  }
+}

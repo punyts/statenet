@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "e1c21bf9-5646-5961-822f-8f7d412aa313",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A financial instrument that can be held: its name, kind, identifier and currency",
+  "purposes": [
+    "instruments held",
+    "securities master",
+    "bond and fund details"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.finance.position.instrumentKind"
+    },
+    "isin": {
+      "type": "string",
+      "validators": {
+        "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$"
+      },
+      "label": "ISIN"
+    },
+    "issuer": {
+      "type": "string",
+      "label": "Issuer"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "maturesOn": {
+      "type": "date",
+      "label": "Matures on"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3a647a42cfc988ae8e9c37cf2e815a55179afd00827127cdfd9909ef113cc321"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "b24fe39a-28c5-5ad5-aa91-d90f1219ac51",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One change order: its impact beside its approval steps",
+  "purposes": [
+    "approve a change order",
+    "change order approval flow",
+    "who still has to sign"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.changeOrders.co15.title",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "flow": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Approval",
+        "children": {
+          "steps": {
+            "component": "stepper",
+            "orientation": "vertical",
+            "active": "owner",
+            "completed": [
+              "superintendent",
+              "architect"
+            ],
+            "steps": {
+              "superintendent": {
+                "_label": "Superintendent"
+              },
+              "architect": {
+                "_label": "Architect"
+              },
+              "owner": {
+                "_label": "Owner"
+              },
+              "executed": {
+                "_label": "Executed"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {
+              "reject": {
+                "component": "button",
+                "variant": "ghost",
+                "icon": "x",
+                "_title": "Reject"
+              },
+              "approve": {
+                "component": "button",
+                "icon": "check",
+                "_title": "Approve"
+              }
+            }
+          }
+        }
+      },
+      "impact": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Impact",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.changeOrders.co15",
+            "items": {
+              "number": {
+                "_term": "Number",
+                "field": "number"
+              },
+              "reason": {
+                "_term": "Reason",
+                "field": "reason",
+                "options": {
+                  "ownerRequest": {
+                    "_label": "Owner request"
+                  },
+                  "designError": {
+                    "_label": "Design error or omission"
+                  },
+                  "unforeseen": {
+                    "_label": "Unforeseen condition"
+                  },
+                  "codeChange": {
+                    "_label": "Code change"
+                  },
+                  "valueEngineering": {
+                    "_label": "Value engineering"
+                  }
+                }
+              },
+              "costImpact": {
+                "_term": "Cost impact",
+                "field": "costImpact",
+                "format": "currency"
+              },
+              "scheduleDays": {
+                "_term": "Days added",
+                "field": "scheduleDays"
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "draft": {
+                    "_label": "Draft"
+                  },
+                  "submitted": {
+                    "_label": "Submitted"
+                  },
+                  "review": {
+                    "_label": "In review"
+                  },
+                  "approved": {
+                    "_label": "Approved"
+                  },
+                  "rejected": {
+                    "_label": "Rejected"
+                  },
+                  "executed": {
+                    "_label": "Executed"
+                  }
+                }
+              },
+              "submittedOn": {
+                "_term": "Submitted",
+                "field": "submittedOn"
+              },
+              "description": {
+                "_term": "Description",
+                "field": "description"
+              }
+            }
+          },
+          "approvals": {
+            "component": "table",
+            "<-items": "$.data.changeApprovals",
+            "columns": {
+              "approver": {
+                "_title": "Approver",
+                "field": "approver",
+                "minWidth": 120
+              },
+              "role": {
+                "_title": "Role",
+                "field": "role",
+                "hideBelow": "sm"
+              },
+              "decision": {
+                "_title": "Decision",
+                "field": "decision",
+                "options": {
+                  "pending": {
+                    "_label": "Pending"
+                  },
+                  "approve": {
+                    "_label": "Approve"
+                  },
+                  "reject": {
+                    "_label": "Reject"
+                  }
+                }
+              },
+              "decidedOn": {
+                "_title": "Decided",
+                "field": "decidedOn"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "changeOrder": {
+      "type": "path",
+      "default": "$.data.changeOrders.co15",
+      "paths": [
+        "children.impact.children.terms.<-record"
+      ],
+      "description": "The change order shown"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1b352ebf0490b51d8aae8215467498dda50510d9b0949937ba242b18a29e162e"
+  }
+}

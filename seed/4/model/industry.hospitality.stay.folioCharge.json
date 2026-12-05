@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "799ab3b1-d794-5b99-a662-113294015541",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A charge posted to a stay’s folio: room night, meal, minibar or tax",
+  "purposes": [
+    "folio charges",
+    "post a charge to a room",
+    "what a guest spent"
+  ],
+  "fields": {
+    "stay": {
+      "type": "reference",
+      "required": true,
+      "label": "Stay",
+      "model": "industry.hospitality.stay.guestStay"
+    },
+    "postedOn": {
+      "type": "date",
+      "required": true,
+      "label": "Posted"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.hospitality.stay.chargeKind"
+    },
+    "description": {
+      "type": "string",
+      "required": true,
+      "label": "Description"
+    },
+    "quantity": {
+      "type": "number",
+      "default": 1,
+      "label": "Quantity"
+    },
+    "unitPrice": {
+      "type": "number",
+      "default": 0,
+      "label": "Unit price"
+    },
+    "amount": {
+      "type": "number",
+      "default": 0,
+      "label": "Amount"
+    },
+    "tax": {
+      "type": "number",
+      "default": 0,
+      "label": "Tax"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:da541df22828cefeca91a36ab8da07936fc896dfe83ce2a001f0087d278e274a"
+  }
+}

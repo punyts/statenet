@@ -1,0 +1,110 @@
+{
+  "@part": {
+    "id": "697ec950-df28-5042-9469-2f50f6dd9331",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Service requests by channel as bars beside a table",
+  "purposes": [
+    "requests by channel",
+    "how residents reach us",
+    "service request statistics"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Requests by channel",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "sm",
+      "gap": "md"
+    },
+    "children": {
+      "chart": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "By channel",
+        "children": {
+          "chart": {
+            "component": "chart",
+            "type": "bar",
+            "<-records": "$.data.requestChannels",
+            "x": "channel",
+            "series": {
+              "count": {
+                "field": "count",
+                "_label": "Requests"
+              }
+            },
+            "legend": "none"
+          }
+        }
+      },
+      "table": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Channels",
+        "children": {
+          "table": {
+            "component": "table",
+            "<-items": "$.data.requestChannels",
+            "columns": {
+              "channel": {
+                "_title": "Channel",
+                "field": "channel",
+                "minWidth": 120,
+                "options": {
+                  "phone": {
+                    "_label": "Phone"
+                  },
+                  "web": {
+                    "_label": "Web"
+                  },
+                  "app": {
+                    "_label": "Mobile app"
+                  },
+                  "walkIn": {
+                    "_label": "Walk-in"
+                  },
+                  "email": {
+                    "_label": "Email"
+                  }
+                }
+              },
+              "count": {
+                "_title": "Requests",
+                "field": "count",
+                "align": "end"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Requests by channel",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "totals": {
+      "type": "path",
+      "default": "$.data.requestChannels",
+      "paths": [
+        "children.chart.children.chart.<-records",
+        "children.table.children.table.<-items"
+      ],
+      "description": "The counts by channel"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:da8c8b3adc5f0da860ffce74d210b351c12c55bf0b5f9ff84d74f90431615ab7"
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "49a0886f-d8ea-584f-b3f6-adda00dce8f2",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One encounter: its setting and times beside a form to record vital signs",
+  "purposes": [
+    "visit detail",
+    "record vital signs",
+    "take blood pressure and pulse"
+  ],
+  "tree": {
+    "component": "panel",
+    "<-_title": "$.data.encounters.e3.patientName",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "about": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Encounter",
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "<-record": "$.data.encounters.e3",
+            "items": {
+              "start": {
+                "_term": "Start",
+                "field": "start"
+              },
+              "end": {
+                "_term": "End",
+                "field": "end"
+              },
+              "encounterClass": {
+                "_term": "Setting",
+                "field": "encounterClass",
+                "options": {
+                  "ambulatory": {
+                    "_label": "Outpatient"
+                  },
+                  "emergency": {
+                    "_label": "Emergency"
+                  },
+                  "inpatient": {
+                    "_label": "Inpatient"
+                  },
+                  "virtual": {
+                    "_label": "Virtual"
+                  },
+                  "home": {
+                    "_label": "Home visit"
+                  }
+                }
+              },
+              "status": {
+                "_term": "Status",
+                "field": "status",
+                "options": {
+                  "planned": {
+                    "_label": "Planned"
+                  },
+                  "arrived": {
+                    "_label": "Arrived"
+                  },
+                  "inProgress": {
+                    "_label": "In progress"
+                  },
+                  "finished": {
+                    "_label": "Finished"
+                  },
+                  "cancelled": {
+                    "_label": "Cancelled"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "vitals": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Vital signs",
+        "children": {
+          "form": {
+            "component": "form",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md",
+              "gap": "lg"
+            },
+            "children": {
+              "heartRate": {
+                "component": "numberField",
+                "_label": "Pulse (beats/min)"
+              },
+              "systolic": {
+                "component": "numberField",
+                "_label": "Systolic (mmHg)"
+              },
+              "diastolic": {
+                "component": "numberField",
+                "_label": "Diastolic (mmHg)"
+              },
+              "temperature": {
+                "component": "numberField",
+                "_label": "Temperature (°C)"
+              },
+              "oxygenSaturation": {
+                "component": "numberField",
+                "_label": "Oxygen saturation (%)"
+              },
+              "weight": {
+                "component": "numberField",
+                "_label": "Weight (kg)"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "cancel": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Cancel"
+                },
+                "ok": {
+                  "component": "button",
+                  "_title": "Record",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "taken": {
+            "component": "table",
+            "<-items": "$.data.vitalSigns",
+            "columns": {
+              "takenAt": {
+                "_title": "Taken",
+                "field": "takenAt",
+                "minWidth": 120
+              },
+              "takenBy": {
+                "_title": "By",
+                "field": "takenBy"
+              },
+              "selfReported": {
+                "_title": "Self-reported",
+                "field": "selfReported",
+                "hideBelow": "sm"
+              }
+            }
+          }
+        },
+        "placement": {
+          "span": 2
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "encounter": {
+      "type": "path",
+      "default": "$.data.encounters.e3",
+      "paths": [
+        "children.about.children.terms.<-record"
+      ],
+      "description": "The encounter shown"
+    },
+    "vitals": {
+      "type": "path",
+      "default": "$.data.vitalSigns",
+      "paths": [
+        "children.vitals.children.taken.<-items"
+      ],
+      "description": "The vital sign entries"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8def8e923ec53471b95543e96d404c46bb52a2ba8709c9296e18da87adff82af"
+  }
+}

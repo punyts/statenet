@@ -1,0 +1,84 @@
+{
+  "@part": {
+    "id": "664a0d98-6f2d-5130-af0e-306bc41ac14a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A legal matter for a client: its number, practice area, lead lawyer, budget and status",
+  "purposes": [
+    "open matters",
+    "cases of a client",
+    "matters by practice area",
+    "matter budget"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Matter number"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Title"
+    },
+    "client": {
+      "type": "reference",
+      "label": "Client",
+      "model": "common.party.party"
+    },
+    "clientName": {
+      "type": "string",
+      "label": "Client name"
+    },
+    "practiceArea": {
+      "type": "code",
+      "required": true,
+      "label": "Practice area",
+      "reference": "industry.legal.matter.practiceArea"
+    },
+    "responsible": {
+      "type": "string",
+      "label": "Responsible lawyer"
+    },
+    "openedOn": {
+      "type": "date",
+      "label": "Opened"
+    },
+    "closedOn": {
+      "type": "date",
+      "label": "Closed"
+    },
+    "budget": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Budget"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "status": {
+      "type": "code",
+      "default": "intake",
+      "label": "Status",
+      "reference": "industry.legal.matter.matterStatus"
+    },
+    "description": {
+      "type": "string",
+      "label": "Description",
+      "description": "Privileged facts of the matter",
+      "sensitive": true
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ee608fdfa4ca16e1676a2339aa3165e952141e36ad43d7d7d792870c61885040"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "@part": {
+    "id": "3c8d7797-bc29-55c3-98d0-4dfcdf4dcbc5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The program’s tiers as cards with the points that reach them",
+  "purposes": [
+    "loyalty tiers overview",
+    "what each tier gives",
+    "points needed for a tier"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Tiers",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "members": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Members",
+                "value": 4
+              }
+            }
+          },
+          "active": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Active",
+                "value": 3
+              }
+            }
+          },
+          "points": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Points held",
+                "value": 8640,
+                "format": "number"
+              }
+            }
+          }
+        }
+      },
+      "tiers": {
+        "component": "recordGrid",
+        "<-records": "$.data.loyaltyTiers",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "minPoints": {
+                  "_term": "From points",
+                  "field": "minPoints",
+                  "format": "number"
+                },
+                "benefits": {
+                  "_term": "Benefits",
+                  "field": "benefits"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Tiers",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "tiers": {
+      "type": "path",
+      "default": "$.data.loyaltyTiers",
+      "paths": [
+        "children.tiers.<-records"
+      ],
+      "description": "The tiers"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8444a1ad54798e2c173d2de30a0d8754df7b1023510bf013bef6469a2d6421ef"
+  }
+}

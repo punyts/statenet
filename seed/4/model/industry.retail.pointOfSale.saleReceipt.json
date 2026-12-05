@@ -1,0 +1,82 @@
+{
+  "@part": {
+    "id": "ecd2810f-9cf3-5b20-9121-35e1f29924c7",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A sale rung up at a register: its total, tender and cashier",
+  "purposes": [
+    "sales receipts",
+    "reprint a receipt",
+    "sales of the day by tender"
+  ],
+  "fields": {
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Receipt"
+    },
+    "session": {
+      "type": "reference",
+      "label": "Till session",
+      "model": "industry.retail.pointOfSale.tillSession"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "items": {
+      "type": "integer",
+      "default": 1,
+      "label": "Items"
+    },
+    "total": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Total"
+    },
+    "tax": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Tax"
+    },
+    "currency": {
+      "type": "code",
+      "default": "usd",
+      "label": "Currency",
+      "reference": "universal.quantity.currency"
+    },
+    "tender": {
+      "type": "code",
+      "default": "card",
+      "label": "Tender",
+      "reference": "industry.retail.pointOfSale.tenderType"
+    },
+    "cardLast4": {
+      "type": "string",
+      "label": "Card ending",
+      "description": "Card details: kept on the authority",
+      "sensitive": true
+    },
+    "voided": {
+      "type": "boolean",
+      "default": false,
+      "label": "Voided"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:06f92b28a9db48c3f82a5875ce8e33754d4c6f680ac7d794b5169c6dc33658a4"
+  }
+}

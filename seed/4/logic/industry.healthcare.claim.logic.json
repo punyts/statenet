@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "e54b3998-9992-53ff-9c85-fe34f9547bbd",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "healthClaims": {
+      "model": "industry.healthcare.claim.claim"
+    },
+    "healthClaimLines": {
+      "model": "industry.healthcare.claim.claimLine"
+    }
+  },
+  "params": {},
+  "rules": {
+    "claimFlow": {
+      "when": {
+        "path": "$.data.healthClaims.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['draft>submitted', 'submitted>adjudicated', 'adjudicated>paid', 'submitted>denied', 'adjudicated>denied']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "healthClaims.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.healthClaims.{id}.number",
+        "if": "$trigger && count($.data.healthClaims, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "healthClaims: the claim number is taken"
+        }
+      ]
+    },
+    "submittedOn": {
+      "when": {
+        "path": "$.data.healthClaims.{id}.status",
+        "is": "submitted",
+        "if": "!$.data.healthClaims.{id}.submittedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.healthClaims.{id}.submittedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "amountOnQuantity": {
+      "when": {
+        "path": "$.data.healthClaimLines.{id}.quantity"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.healthClaimLines.{id}.amount",
+          "value": "{{ round(coalesce($.data.healthClaimLines.{id}.quantity, 0) * coalesce($.data.healthClaimLines.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "amountOnUnitPrice": {
+      "when": {
+        "path": "$.data.healthClaimLines.{id}.unitPrice"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.healthClaimLines.{id}.amount",
+          "value": "{{ round(coalesce($.data.healthClaimLines.{id}.quantity, 0) * coalesce($.data.healthClaimLines.{id}.unitPrice, 0), 2) }}"
+        }
+      ]
+    },
+    "approvedWithinTotal": {
+      "when": {
+        "path": "$.data.healthClaims.{id}.approved",
+        "if": "$trigger !== undefined && $trigger > $.data.healthClaims.{id}.total"
+      },
+      "do": [
+        {
+          "command": "reject"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8505a6205e7b23a8a468be88d005bd66285f0def9d84b9255ef04d1cbcb2c9df"
+  }
+}

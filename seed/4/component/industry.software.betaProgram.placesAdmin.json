@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "c9b8dd17-f20c-5b89-be93-20c299c79258",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Each beta with its places taken against its capacity",
+  "purposes": [
+    "beta places admin",
+    "seats left in a beta",
+    "close a full beta"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Beta places",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "waiting": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Waiting",
+                "value": 2
+              }
+            }
+          },
+          "invited": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Invited",
+                "value": 1
+              }
+            }
+          },
+          "joined": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Joined",
+                "value": 214
+              }
+            }
+          }
+        }
+      },
+      "places": {
+        "component": "recordGrid",
+        "<-records": "$.data.betaPlaces",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.name",
+          "children": {
+            "taken": {
+              "component": "meter",
+              "_label": "Taken",
+              "<-value": "$row.taken",
+              "<-max": "$row.capacity",
+              "format": "number"
+            },
+            "open": {
+              "component": "switchField",
+              "_label": "Open",
+              "<-checked": "$row.open"
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Beta places",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "places": {
+      "type": "path",
+      "default": "$.data.betaPlaces",
+      "paths": [
+        "children.places.<-records"
+      ],
+      "description": "The betas"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ab2e2d50a1e1d90a6f21cfc8f4395333911a4e3ef35ba7b005099fa9cdd90bc6"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "95e913e9-0757-5725-998a-600fcf13806d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Listed units as cards with their price, rooms and date available",
+  "purposes": [
+    "browse listings",
+    "units for rent as cards",
+    "homes for sale gallery"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Listings",
+    "children": {
+      "offer": {
+        "component": "segmented",
+        "_label": "Offer",
+        "value": "all",
+        "options": {
+          "all": {
+            "_label": "All"
+          },
+          "rent": {
+            "_label": "For rent"
+          },
+          "sale": {
+            "_label": "For sale"
+          }
+        }
+      },
+      "cards": {
+        "component": "recordGrid",
+        "<-records": "$.data.unitListings",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "card",
+          "<-_title": "$row.headline",
+          "<-_subtitle": "$row.agent",
+          "children": {
+            "terms": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "offer": {
+                  "_term": "Offer",
+                  "field": "offer",
+                  "options": {
+                    "rent": {
+                      "_label": "For rent"
+                    },
+                    "sale": {
+                      "_label": "For sale"
+                    }
+                  }
+                },
+                "price": {
+                  "_term": "Price",
+                  "field": "price",
+                  "format": "currency"
+                },
+                "bedrooms": {
+                  "_term": "Bedrooms",
+                  "field": "bedrooms"
+                },
+                "availableOn": {
+                  "_term": "Available",
+                  "field": "availableOn"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Listings",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "listings": {
+      "type": "path",
+      "default": "$.data.unitListings",
+      "paths": [
+        "children.cards.<-records"
+      ],
+      "description": "The listings"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7db012cd8f22edf2a9e7c3e3223d8a58fe0812e228f8559a1106ef47cd602bb4"
+  }
+}

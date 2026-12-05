@@ -1,0 +1,59 @@
+{
+  "@part": {
+    "id": "17d61002-5e6b-5d6b-ae1b-fb832a1cf612",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "What to measure on a product, how, and the limits it must stay within",
+  "purposes": [
+    "inspection plan",
+    "tolerances of a part",
+    "what to check on a product"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "product": {
+      "type": "reference",
+      "label": "Product",
+      "model": "business.product.product"
+    },
+    "characteristic": {
+      "type": "string",
+      "required": true,
+      "label": "Characteristic"
+    },
+    "method": {
+      "type": "string",
+      "label": "Method"
+    },
+    "nominal": {
+      "type": "number",
+      "label": "Nominal"
+    },
+    "lowerLimit": {
+      "type": "number",
+      "label": "Lower limit"
+    },
+    "upperLimit": {
+      "type": "number",
+      "label": "Upper limit"
+    },
+    "unit": {
+      "type": "string",
+      "label": "Unit"
+    },
+    "sampleSize": {
+      "type": "integer",
+      "default": 1,
+      "label": "Sample size"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8b70ea8ad0215e874d1d2b601dd087107ab97ac4ff4cf456770a7ae35298306d"
+  }
+}

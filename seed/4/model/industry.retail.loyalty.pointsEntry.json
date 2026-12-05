@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "bd27aafc-10c1-5cbe-a875-513f4c26d3a5",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A line of a member’s points ledger: points earned, redeemed or expired",
+  "purposes": [
+    "points history",
+    "points earned on a purchase",
+    "redeem points"
+  ],
+  "fields": {
+    "member": {
+      "type": "reference",
+      "required": true,
+      "label": "Member",
+      "model": "industry.retail.loyalty.member"
+    },
+    "on": {
+      "type": "date",
+      "required": true,
+      "label": "On"
+    },
+    "kind": {
+      "type": "code",
+      "required": true,
+      "label": "Kind",
+      "reference": "industry.retail.loyalty.ledgerEntryKind"
+    },
+    "points": {
+      "type": "integer",
+      "required": true,
+      "label": "Points",
+      "description": "Negative when points leave"
+    },
+    "receipt": {
+      "type": "reference",
+      "label": "Receipt",
+      "model": "industry.retail.pointOfSale.saleReceipt"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b3e21a3c4c6972f489b1750c35faeb5339e94ce82a0c2d8c2acc273c8ce6484a"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "@part": {
+    "id": "614a8609-a6ae-553d-9211-1f511b53488a",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "When and where a class section meets each week",
+  "purposes": [
+    "class schedule",
+    "timetable of a week",
+    "which room a class is in"
+  ],
+  "fields": {
+    "section": {
+      "type": "reference",
+      "required": true,
+      "label": "Section",
+      "model": "industry.education.course.classSection"
+    },
+    "sectionCode": {
+      "type": "string",
+      "label": "Section code"
+    },
+    "weekday": {
+      "type": "code",
+      "required": true,
+      "label": "Day",
+      "reference": "industry.education.course.weekday"
+    },
+    "startTime": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "label": "Starts"
+    },
+    "endTime": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+      },
+      "label": "Ends"
+    },
+    "room": {
+      "type": "string",
+      "label": "Room"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:717667de1eb022ff3f8b5723be83b5a51791465bc567f4765c70db6bdf3c7695"
+  }
+}

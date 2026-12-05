@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "de81bcf9-7aeb-5026-96e7-743c70ff30e9",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A departure of a route on a day: its number, times, vehicle and status",
+  "purposes": [
+    "departures board",
+    "flight schedule",
+    "delayed departures",
+    "which vehicle runs a trip"
+  ],
+  "fields": {
+    "route": {
+      "type": "reference",
+      "required": true,
+      "label": "Route",
+      "model": "industry.travel.route.route"
+    },
+    "number": {
+      "type": "string",
+      "required": true,
+      "label": "Number"
+    },
+    "departsAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Departs"
+    },
+    "arrivesAt": {
+      "type": "dateTime",
+      "required": true,
+      "label": "Arrives"
+    },
+    "vehicle": {
+      "type": "reference",
+      "label": "Vehicle",
+      "model": "industry.travel.carrier.vehicle"
+    },
+    "gate": {
+      "type": "string",
+      "label": "Gate or platform"
+    },
+    "status": {
+      "type": "code",
+      "default": "scheduled",
+      "label": "Status",
+      "reference": "industry.travel.route.departureStatus"
+    },
+    "delayMinutes": {
+      "type": "integer",
+      "default": 0,
+      "label": "Delay (min)"
+    },
+    "seatsSold": {
+      "type": "integer",
+      "default": 0,
+      "label": "Seats sold"
+    },
+    "seats": {
+      "type": "integer",
+      "label": "Seats"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e10a8fb4c775f0264d7be3ec3937863227d1791bb98e23648a03772ec3898d83"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "@part": {
+    "id": "00a50c2d-faac-5ada-8890-d873c4ef98b1",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A beta with a number of places and how many are taken",
+  "purposes": [
+    "beta places",
+    "how many beta seats are left",
+    "open a beta"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "capacity": {
+      "type": "integer",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Places"
+    },
+    "taken": {
+      "type": "integer",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Taken"
+    },
+    "opensOn": {
+      "type": "date",
+      "label": "Opens"
+    },
+    "closesOn": {
+      "type": "date",
+      "label": "Closes"
+    },
+    "open": {
+      "type": "boolean",
+      "default": true,
+      "label": "Open"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:10d69d7b2e245188f0689bdf3522d13cfa8e4fc6803b5bc240eaf8e0238288d9"
+  }
+}

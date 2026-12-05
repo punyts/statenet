@@ -1,0 +1,74 @@
+{
+  "@part": {
+    "id": "ebaef5c9-28ab-5e98-83ff-ed0011d8cf39",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A soil test of a field: pH, organic matter and nutrients",
+  "purposes": [
+    "soil test results",
+    "nitrogen phosphorus potassium",
+    "soil pH of a field"
+  ],
+  "fields": {
+    "field": {
+      "type": "reference",
+      "required": true,
+      "label": "Field",
+      "model": "industry.agriculture.field.field"
+    },
+    "fieldName": {
+      "type": "string",
+      "label": "Field"
+    },
+    "sampledOn": {
+      "type": "date",
+      "required": true,
+      "label": "Sampled"
+    },
+    "depthCm": {
+      "type": "number",
+      "label": "Depth (cm)"
+    },
+    "ph": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 3,
+          "max": 10
+        }
+      },
+      "label": "pH"
+    },
+    "organicMatter": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Organic matter %"
+    },
+    "nitrogen": {
+      "type": "number",
+      "label": "Nitrogen (ppm)"
+    },
+    "phosphorus": {
+      "type": "number",
+      "label": "Phosphorus (ppm)"
+    },
+    "potassium": {
+      "type": "number",
+      "label": "Potassium (ppm)"
+    },
+    "lab": {
+      "type": "string",
+      "label": "Lab"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:43f9d9003edabc9789288507a9c45e46bf36820c3a004e047e0beb27eb83afc8"
+  }
+}

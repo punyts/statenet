@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "7d1830f9-d985-5f2a-8b25-1cd32defc032",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "matters": {
+      "model": "industry.legal.matter.matter"
+    }
+  },
+  "params": {},
+  "rules": {
+    "matterFlow": {
+      "when": {
+        "path": "$.data.matters.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['intake>open', 'open>closed', 'open>onHold', 'onHold>open', 'onHold>closed', 'intake>closed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "matters.status: not a transition of its machine"
+        }
+      ]
+    },
+    "numberUnique": {
+      "when": {
+        "path": "$.data.matters.{id}.number",
+        "if": "$trigger && count($.data.matters, 'number', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "matters: the matter number is taken"
+        }
+      ]
+    },
+    "openedOn": {
+      "when": {
+        "path": "$.data.matters.{id}.status",
+        "is": "open",
+        "if": "!$.data.matters.{id}.openedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.matters.{id}.openedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "closedOn": {
+      "when": {
+        "path": "$.data.matters.{id}.status",
+        "is": "closed",
+        "if": "!$.data.matters.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.matters.{id}.closedOn",
+          "value": "{{ today() }}"
+        }
+      ]
+    },
+    "mattersThruAfterFrom": {
+      "when": {
+        "path": "$.data.matters.{id}.closedOn",
+        "if": "$trigger && $.data.matters.{id}.openedOn && $trigger < $.data.matters.{id}.openedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "matters: closedOn before openedOn"
+        }
+      ]
+    },
+    "mattersFromBeforeThru": {
+      "when": {
+        "path": "$.data.matters.{id}.openedOn",
+        "if": "$trigger && $.data.matters.{id}.closedOn && $trigger > $.data.matters.{id}.closedOn"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "matters: openedOn after closedOn"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8652daef53fea1fa0447f52771d0098cafa490b583760870f8a68b5b6335afab"
+  }
+}

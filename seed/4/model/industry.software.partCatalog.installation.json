@@ -1,0 +1,41 @@
+{
+  "@part": {
+    "id": "3ef4cc69-6f15-5885-beed-dfce2e4fbaa8",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A party that installed a listing, as a link or a copy",
+  "purposes": [
+    "who installed a part",
+    "installed apps of a workspace",
+    "link or copy of a part"
+  ],
+  "relates": {
+    "from": "common.party.party",
+    "to": "industry.software.partCatalog.listing"
+  },
+  "fields": {
+    "mode": {
+      "type": "code",
+      "default": "link",
+      "label": "Mode",
+      "reference": "industry.software.partCatalog.installationMode"
+    },
+    "range": {
+      "type": "string",
+      "label": "Version range"
+    },
+    "partyName": {
+      "type": "string",
+      "label": "Installed by"
+    },
+    "listingTitle": {
+      "type": "string",
+      "label": "Part"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5838e047a46ba74b83aca2e0dd254d995ab43e2c89313e1698600edf672411b5"
+  }
+}

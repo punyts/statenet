@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "44627ba6-d36f-5b5f-8c61-8b53ed3b60d0",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The encounters of a clinic on a month calendar",
+  "purposes": [
+    "clinic appointment calendar",
+    "visits this month",
+    "schedule of a practitioner"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Appointments",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "start",
+        "titleField": "patientName",
+        "<-records": "$.data.encounters"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Appointments",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "encounters": {
+      "type": "path",
+      "default": "$.data.encounters",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The encounters"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9cf0340eca483ab8a12ee70ad43dc7a41f4476a916e948bf7b66ac03474db4c9"
+  }
+}

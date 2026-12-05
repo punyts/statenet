@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "47fdfc08-1fa7-5ab3-a10d-bad80ba0afc5",
+    "kind": "lenses",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A scheduled rent charge as an invoice line: its period described, its amount billed once",
+  "from": "industry.realEstate.lease.rentCharge",
+  "to": "business.invoice.invoiceItem",
+  "operations": {
+    "describe": {
+      "op": "compute",
+      "field": "description",
+      "expression": "$.kind + ' for ' + $.period"
+    },
+    "unitPrice": {
+      "op": "compute",
+      "field": "unitPrice",
+      "expression": "$.amount"
+    },
+    "source": {
+      "op": "add",
+      "field": "source",
+      "default": "rentCharge"
+    },
+    "quantity": {
+      "op": "add",
+      "field": "quantity",
+      "default": 1
+    },
+    "dropLease": {
+      "op": "remove",
+      "field": "lease"
+    },
+    "dropPeriod": {
+      "op": "remove",
+      "field": "period"
+    },
+    "dropKind": {
+      "op": "remove",
+      "field": "kind"
+    },
+    "dropDue": {
+      "op": "remove",
+      "field": "dueOn"
+    },
+    "dropStatus": {
+      "op": "remove",
+      "field": "status"
+    },
+    "dropPaid": {
+      "op": "remove",
+      "field": "paidOn"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cc9225c7bed566dcd9523ed5396983c9030b67a799ece0ac9a03ee2efc08572f"
+  }
+}

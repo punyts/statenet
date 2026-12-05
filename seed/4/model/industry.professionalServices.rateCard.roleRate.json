@@ -1,0 +1,67 @@
+{
+  "@part": {
+    "id": "e254bf4e-d012-5c57-8644-e9df7b97cb51",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The rate and cost of a role on a rate card, and its margin",
+  "purposes": [
+    "rate per role",
+    "margin by role",
+    "cost and bill rates",
+    "what a consultant costs"
+  ],
+  "fields": {
+    "rateCard": {
+      "type": "reference",
+      "required": true,
+      "label": "Rate card",
+      "model": "industry.professionalServices.rateCard.rateCard"
+    },
+    "role": {
+      "type": "string",
+      "required": true,
+      "label": "Role"
+    },
+    "seniority": {
+      "type": "code",
+      "required": true,
+      "label": "Seniority",
+      "reference": "industry.professionalServices.rateCard.seniority"
+    },
+    "unit": {
+      "type": "code",
+      "default": "hour",
+      "label": "Unit",
+      "reference": "industry.professionalServices.rateCard.rateUnit"
+    },
+    "rate": {
+      "type": "number",
+      "required": true,
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Rate"
+    },
+    "cost": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Cost"
+    },
+    "margin": {
+      "type": "number",
+      "label": "Margin (%)",
+      "description": "Rate less cost over rate, kept by the logic"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6cfc74832073976fce78f3333e0d9bb704f45c72523048245443545723a26888"
+  }
+}

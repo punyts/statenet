@@ -1,0 +1,60 @@
+{
+  "@part": {
+    "id": "0723f02c-1a9a-56dc-8943-cbfa63d733db",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A step of a care plan: who does what and when",
+  "purposes": [
+    "care activities board",
+    "tasks of a care plan",
+    "scheduled follow-ups"
+  ],
+  "fields": {
+    "carePlan": {
+      "type": "reference",
+      "required": true,
+      "label": "Care plan",
+      "model": "industry.healthcare.carePlan.carePlan"
+    },
+    "goal": {
+      "type": "reference",
+      "label": "For goal",
+      "model": "industry.healthcare.carePlan.goal"
+    },
+    "title": {
+      "type": "string",
+      "required": true,
+      "label": "Activity"
+    },
+    "performer": {
+      "type": "string",
+      "label": "Who"
+    },
+    "status": {
+      "type": "code",
+      "default": "notStarted",
+      "label": "Status",
+      "reference": "industry.healthcare.carePlan.activityStatus"
+    },
+    "scheduledOn": {
+      "type": "date",
+      "label": "Scheduled"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Progress"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5867990aac67dc8f267bc26e6438efaaedd1fd77822402d01ff34c239344f90d"
+  }
+}

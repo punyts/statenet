@@ -1,0 +1,105 @@
+{
+  "@part": {
+    "id": "b1f8d466-20f4-5140-87f3-c5cdff1408d6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Takings of the day as totals and a chart by receipt",
+  "purposes": [
+    "sales today",
+    "takings by till",
+    "average basket"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Today",
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "md"
+        },
+        "children": {
+          "sales": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Sales",
+                "value": 1358,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          },
+          "receipts": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Receipts",
+                "value": 4
+              }
+            }
+          },
+          "basket": {
+            "component": "card",
+            "children": {
+              "stat": {
+                "component": "stat",
+                "_label": "Average basket",
+                "value": 339.5,
+                "format": "currency",
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "<-records": "$.data.saleReceipts",
+        "x": "number",
+        "series": {
+          "total": {
+            "field": "total",
+            "_label": "Total"
+          }
+        },
+        "_title": "Total by receipt",
+        "legend": "none",
+        "format": "currency",
+        "currency": "USD"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Today",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "receipts": {
+      "type": "path",
+      "default": "$.data.saleReceipts",
+      "paths": [
+        "children.chart.<-records"
+      ],
+      "description": "The receipts"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:18459bb76d070c9016393109025c3136222ca50a909b3a1e59899efa677134bf"
+  }
+}

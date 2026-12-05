@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "ec0fbf7c-5f58-5590-b29c-032cd446f9d2",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A machine, line or cell where operations run, with its hours and rate",
+  "purposes": [
+    "machines on the shop floor",
+    "work centers and lines",
+    "which machine is down",
+    "plant equipment"
+  ],
+  "fields": {
+    "code": {
+      "type": "string",
+      "required": true,
+      "label": "Code"
+    },
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "kind": {
+      "type": "code",
+      "default": "machine",
+      "label": "Kind",
+      "reference": "industry.manufacturing.workCenter.workCenterKind"
+    },
+    "place": {
+      "type": "reference",
+      "label": "Plant",
+      "model": "common.place.place"
+    },
+    "area": {
+      "type": "string",
+      "label": "Area"
+    },
+    "status": {
+      "type": "code",
+      "default": "idle",
+      "label": "Status",
+      "reference": "industry.manufacturing.workCenter.workCenterStatus"
+    },
+    "hoursPerDay": {
+      "type": "number",
+      "default": 8,
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 24
+        }
+      },
+      "label": "Hours per day"
+    },
+    "unitsPerHour": {
+      "type": "number",
+      "default": 0,
+      "label": "Units per hour"
+    },
+    "efficiency": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0,
+          "max": 100
+        }
+      },
+      "label": "Efficiency %"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:621214b416542ed94e393549fc2e0cafc4523d376483abf1c41e8fcdea1476ea"
+  }
+}

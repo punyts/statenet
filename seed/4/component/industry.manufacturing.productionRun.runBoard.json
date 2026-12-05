@@ -1,0 +1,69 @@
+{
+  "@part": {
+    "id": "29aca2d2-0515-5715-bbb5-0a9ce25bdb8c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Production runs in a column per status, from planned to completed",
+  "purposes": [
+    "production board",
+    "runs by status",
+    "release runs to the floor"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Production",
+    "children": {
+      "board": {
+        "component": "board",
+        "<-records": "$.data.productionRuns",
+        "columnField": "status",
+        "columns": {
+          "planned": {
+            "_title": "Planned"
+          },
+          "released": {
+            "_title": "Released"
+          },
+          "running": {
+            "_title": "Running"
+          },
+          "completed": {
+            "_title": "Completed"
+          }
+        },
+        "card": {
+          "component": "card",
+          "padding": "sm",
+          "<-_title": "$row.number",
+          "<-_subtitle": "$row.productName"
+        },
+        "labelField": "number"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Production",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "runs": {
+      "type": "path",
+      "default": "$.data.productionRuns",
+      "paths": [
+        "children.board.<-records"
+      ],
+      "description": "The runs"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f582b8c087f63a9bb5ce43d0da4b2fb61937e904c6a6647d21c7ed58ee80de06"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "f22a0c46-3d65-5765-abad-63b1eff247a5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Listed units as pins on a map beside a list of them",
+  "purposes": [
+    "listings on a map",
+    "units for rent near me",
+    "where the listings are"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Listings map",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Listings",
+        "lat": 46.5,
+        "lng": -122.5,
+        "zoom": 6,
+        "<-markers": "$.data.unitListings",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.unitListings",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.headline",
+          "truncate": 1
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Listings map",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "listings": {
+      "type": "path",
+      "default": "$.data.unitListings",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The listings with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:65b842a0141d4bd13c0534169aea060a9988ea1cb7ce8caef8bbb75264a70ecb"
+  }
+}

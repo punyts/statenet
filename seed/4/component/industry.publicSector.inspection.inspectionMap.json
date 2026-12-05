@@ -1,0 +1,71 @@
+{
+  "@part": {
+    "id": "a0b42bae-a948-5b5c-a72a-57db0c3fbb78",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Inspections as pins on a map beside the day’s list",
+  "purposes": [
+    "inspector route map",
+    "inspections on a map",
+    "sites to visit"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Route",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md",
+      "gap": "lg"
+    },
+    "children": {
+      "map": {
+        "component": "map",
+        "_label": "Inspections",
+        "lat": 44.478,
+        "lng": -73.215,
+        "zoom": 14,
+        "<-markers": "$.data.inspections",
+        "placement": {
+          "span": 2
+        }
+      },
+      "list": {
+        "component": "list",
+        "divided": true,
+        "<-items": "$.data.inspections",
+        "row": {
+          "component": "text",
+          "<-_text": "$row.siteAddress",
+          "truncate": 1
+        }
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Route",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "inspections": {
+      "type": "path",
+      "default": "$.data.inspections",
+      "paths": [
+        "children.map.<-markers",
+        "children.list.<-items"
+      ],
+      "description": "The inspections with lat and lng"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e4f08f59dfccbef389ba4dbdc6ec0faa69850a0ec9488ad7c1c095104dd0f8a0"
+  }
+}

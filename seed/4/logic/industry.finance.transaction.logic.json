@@ -1,0 +1,106 @@
+{
+  "@part": {
+    "id": "e57bf96b-6f71-5d28-abd3-669dc1c3543e",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "transactions": {
+      "model": "industry.finance.transaction.transaction"
+    },
+    "statements": {
+      "model": "industry.finance.transaction.statement"
+    }
+  },
+  "params": {},
+  "rules": {
+    "entryFlow": {
+      "when": {
+        "path": "$.data.transactions.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['pending>booked', 'booked>reversed', 'pending>reversed']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "transactions.status: not a transition of its machine"
+        }
+      ]
+    },
+    "referenceUnique": {
+      "when": {
+        "path": "$.data.transactions.{id}.reference",
+        "if": "$trigger && count($.data.transactions, 'reference', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "transactions: the reference is recorded already"
+        }
+      ]
+    },
+    "statementsThruAfterFrom": {
+      "when": {
+        "path": "$.data.statements.{id}.periodEnd",
+        "if": "$trigger && $.data.statements.{id}.periodStart && $trigger < $.data.statements.{id}.periodStart"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "statements: periodEnd before periodStart"
+        }
+      ]
+    },
+    "statementsFromBeforeThru": {
+      "when": {
+        "path": "$.data.statements.{id}.periodStart",
+        "if": "$trigger && $.data.statements.{id}.periodEnd && $trigger > $.data.statements.{id}.periodEnd"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "statements: periodStart after periodEnd"
+        }
+      ]
+    },
+    "closingBalanceOnOpeningBalance": {
+      "when": {
+        "path": "$.data.statements.{id}.openingBalance"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{id}.closingBalance",
+          "value": "{{ round(coalesce($.data.statements.{id}.openingBalance, 0) + coalesce($.data.statements.{id}.credits, 0) - coalesce($.data.statements.{id}.debits, 0), 2) }}"
+        }
+      ]
+    },
+    "closingBalanceOnCredits": {
+      "when": {
+        "path": "$.data.statements.{id}.credits"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{id}.closingBalance",
+          "value": "{{ round(coalesce($.data.statements.{id}.openingBalance, 0) + coalesce($.data.statements.{id}.credits, 0) - coalesce($.data.statements.{id}.debits, 0), 2) }}"
+        }
+      ]
+    },
+    "closingBalanceOnDebits": {
+      "when": {
+        "path": "$.data.statements.{id}.debits"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.statements.{id}.closingBalance",
+          "value": "{{ round(coalesce($.data.statements.{id}.openingBalance, 0) + coalesce($.data.statements.{id}.credits, 0) - coalesce($.data.statements.{id}.debits, 0), 2) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c38a771e621e64a7febb53faaf010deb269335f7d111f64215e3b4a27544dc9a"
+  }
+}

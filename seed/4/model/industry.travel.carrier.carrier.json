@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "23d7befa-7167-5b26-bc1c-34ac42c5e7e4",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "An airline, rail operator, coach line or ferry company and its designator",
+  "purposes": [
+    "airlines and operators",
+    "carrier codes",
+    "who operates a route"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "code": {
+      "type": "string",
+      "required": true,
+      "validators": {
+        "pattern": "^[A-Z0-9]{2,3}$"
+      },
+      "label": "Designator"
+    },
+    "mode": {
+      "type": "code",
+      "required": true,
+      "label": "Mode",
+      "reference": "industry.travel.carrier.transportMode"
+    },
+    "operator": {
+      "type": "reference",
+      "label": "Company",
+      "model": "common.party.party"
+    },
+    "country": {
+      "type": "string",
+      "label": "Country"
+    },
+    "alliance": {
+      "type": "string",
+      "label": "Alliance"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50548ea6d8af2c957a74ffe0e8fe6dd24aecbb6ffd0ec4e4d3bfba7a910dc1be"
+  }
+}

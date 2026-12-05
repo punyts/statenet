@@ -4,7 +4,7 @@ import type { ComponentCatalog } from '../ports/ComponentCatalog.js';
 import type { PartKind } from '../../domain/partName.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
 import { InMemoryUiPartRepository } from '../../testing/InMemoryUiPartRepository.js';
-import type { PatternCatalog } from '../ports/PatternCatalog.js';
+import type { ThemePresets } from '../ports/ThemePresets.js';
 import type { UiAppValidator, UiPartError } from '../ports/UiAppValidator.js';
 import { CreateTheme, WriteTheme } from './WriteTheme.js';
 import { WritePart } from './WritePart.js';
@@ -45,7 +45,7 @@ const CATALOG = {
     listTokens: () => []
 } as unknown as ComponentCatalog;
 
-const PATTERNS: PatternCatalog = { get: () => undefined, names: () => [], search: () => ({ results: [], weak: true }), preset: (name) => (name === 'calm' ? (PRESET as never) : undefined), presets: () => ['calm'], withOwner: () => PATTERNS };
+const PRESETS: ThemePresets = { preset: (name) => (name === 'calm' ? (PRESET as never) : undefined), presets: () => [{ name: 'calm', summary: '', address: 'themes.theme.universal.editor.calm' }] };
 
 async function setUp() {
     let next = 0;
@@ -58,7 +58,7 @@ async function setUp() {
     return {
         parts,
         writeTheme: new WriteTheme(parts, writePart, validator, CATALOG, report),
-        createTheme: new CreateTheme(parts, writePart, validator, PATTERNS, report)
+        createTheme: new CreateTheme(parts, writePart, validator, PRESETS, report)
     };
 }
 

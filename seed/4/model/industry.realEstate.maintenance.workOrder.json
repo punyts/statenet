@@ -1,0 +1,62 @@
+{
+  "@part": {
+    "id": "38d3bd75-4b28-55a8-bbd4-b3132ef548f3",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Work a vendor is sent to do for a request, with its estimate and cost",
+  "purposes": [
+    "work orders for vendors",
+    "repair cost and estimate",
+    "send a plumber"
+  ],
+  "fields": {
+    "request": {
+      "type": "reference",
+      "required": true,
+      "label": "Request",
+      "model": "industry.realEstate.maintenance.maintenanceRequest"
+    },
+    "vendor": {
+      "type": "reference",
+      "label": "Vendor",
+      "model": "business.procurement.supplier"
+    },
+    "vendorName": {
+      "type": "string",
+      "label": "Vendor name"
+    },
+    "scheduledOn": {
+      "type": "date",
+      "label": "Scheduled"
+    },
+    "estimate": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Estimate"
+    },
+    "cost": {
+      "type": "number",
+      "validators": {
+        "range": {
+          "min": 0
+        }
+      },
+      "label": "Cost"
+    },
+    "status": {
+      "type": "code",
+      "default": "open",
+      "label": "Status",
+      "reference": "industry.realEstate.maintenance.workOrderStatus"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8e808987274972fda0279ce33544a3b14854e18a471b754590c096197f876a4f"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "1532c5d7-c25b-5476-9576-3a79bafa1dec",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "workCenters": {
+      "model": "industry.manufacturing.workCenter.workCenter"
+    },
+    "workCenterCapacity": {
+      "model": "industry.manufacturing.workCenter.capacity"
+    },
+    "downtimeEvents": {
+      "model": "industry.manufacturing.workCenter.downtimeEvent"
+    }
+  },
+  "params": {},
+  "rules": {
+    "workCenterFlow": {
+      "when": {
+        "path": "$.data.workCenters.{id}.status",
+        "if": "$previous !== undefined && ($previous + '>' + $trigger) !isin ['idle>running', 'running>down', 'down>idle', 'running>idle', 'down>running']"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workCenters.status: not a transition of its machine"
+        }
+      ]
+    },
+    "codeUnique": {
+      "when": {
+        "path": "$.data.workCenters.{id}.code",
+        "if": "$trigger && count($.data.workCenters, 'code', $trigger) > 1"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "workCenters: the code is taken"
+        }
+      ]
+    },
+    "loadOnPlannedHours": {
+      "when": {
+        "path": "$.data.workCenterCapacity.{id}.plannedHours",
+        "if": "$.data.workCenterCapacity.{id}.availableHours > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.workCenterCapacity.{id}.load",
+          "value": "{{ round($.data.workCenterCapacity.{id}.plannedHours / $.data.workCenterCapacity.{id}.availableHours * 100, 1) }}"
+        }
+      ]
+    },
+    "loadOnAvailableHours": {
+      "when": {
+        "path": "$.data.workCenterCapacity.{id}.availableHours",
+        "if": "$.data.workCenterCapacity.{id}.availableHours > 0"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.workCenterCapacity.{id}.load",
+          "value": "{{ round($.data.workCenterCapacity.{id}.plannedHours / $.data.workCenterCapacity.{id}.availableHours * 100, 1) }}"
+        }
+      ]
+    },
+    "downtimeEventsThruAfterFrom": {
+      "when": {
+        "path": "$.data.downtimeEvents.{id}.endedAt",
+        "if": "$trigger && $.data.downtimeEvents.{id}.startedAt && $trigger < $.data.downtimeEvents.{id}.startedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "downtimeEvents: endedAt before startedAt"
+        }
+      ]
+    },
+    "downtimeEventsFromBeforeThru": {
+      "when": {
+        "path": "$.data.downtimeEvents.{id}.startedAt",
+        "if": "$trigger && $.data.downtimeEvents.{id}.endedAt && $trigger > $.data.downtimeEvents.{id}.endedAt"
+      },
+      "do": [
+        {
+          "command": "reject",
+          "reason": "downtimeEvents: startedAt after endedAt"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:84ad8a716a9cb713e002d2628ecb0874afd7ddd4253c04a94fd1f53235732117"
+  }
+}

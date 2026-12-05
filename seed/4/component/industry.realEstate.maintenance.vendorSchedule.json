@@ -1,0 +1,51 @@
+{
+  "@part": {
+    "id": "7cb9d6af-cbc9-51e2-a923-594cf8e87f8b",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Work orders on a month calendar by their scheduled day",
+  "purposes": [
+    "vendor schedule",
+    "repairs this week",
+    "calendar of work orders"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Vendor schedule",
+    "children": {
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "startField": "scheduledOn",
+        "titleField": "vendorName",
+        "<-records": "$.data.workOrders"
+      }
+    }
+  },
+  "slots": {},
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Vendor schedule",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading"
+    },
+    "orders": {
+      "type": "path",
+      "default": "$.data.workOrders",
+      "paths": [
+        "children.calendar.<-records"
+      ],
+      "description": "The work orders"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f4fb70456683d7b3bdc31d62e4d1d969d231b5ef55efe1dc5a58b949e19b482"
+  }
+}

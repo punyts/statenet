@@ -1,0 +1,43 @@
+{
+  "@part": {
+    "id": "b73c81f9-235f-5b31-838e-731ae8378eed",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "Something done on a case: a call, visit, letter or note",
+  "purposes": [
+    "case notes",
+    "history of a case",
+    "log a call with a resident"
+  ],
+  "fields": {
+    "case": {
+      "type": "reference",
+      "required": true,
+      "label": "Case",
+      "model": "industry.publicSector.caseManagement.case"
+    },
+    "kind": {
+      "type": "string",
+      "required": true,
+      "label": "Kind"
+    },
+    "at": {
+      "type": "dateTime",
+      "required": true,
+      "label": "At"
+    },
+    "by": {
+      "type": "string",
+      "label": "By"
+    },
+    "note": {
+      "type": "string",
+      "label": "Note"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:beb104087f35e2856c04e9a44f1bcb4873d9a19586adfe09dc4a60eda50e59f3"
+  }
+}
