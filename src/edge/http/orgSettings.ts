@@ -5,6 +5,7 @@ import type { InstanceSummary, SupportView } from '../orgs/Instances.js';
 import { fill } from './text.js';
 import { orgTextsOf } from './orgText.js';
 import type { OrgTexts } from './orgText.js';
+import { LOGO_MARK } from './logo.js';
 import { htmlOpen } from './pages.js';
 import type { PageLook } from './pages.js';
 import { atLeast, type Invitation, type Membership, type Org, ORG_ROLES, type OrgDomain, type OrgGroup, type OrgMember, type OrgPolicy, type OrgRole, type OrgSamlSettings, type OrgScimStatus, type OrgSsoSettings } from '../stores/orgs.js';
@@ -46,6 +47,42 @@ export interface OrgPageView {
     readonly scimToken?: string;
     /** The org's enterprise controls, for admins and owners */
     readonly enterprise?: EnterpriseView;
+    /** The section the change was made in: its notice, error, invite link or token shows there */
+    readonly section?: OrgSection;
+}
+
+/** The sections of an org's page, in the order its menu lists them */
+export const ORG_SECTIONS = ['people', 'apps', 'policies', 'signin', 'spend', 'audit', 'danger'] as const;
+export type OrgSection = (typeof ORG_SECTIONS)[number];
+
+const SECTION_OF: Readonly<Record<string, OrgSection>> = {
+    role: 'people',
+    remove: 'people',
+    makeGroup: 'people',
+    group: 'people',
+    ungroup: 'people',
+    invite: 'people',
+    access: 'apps',
+    open: 'apps',
+    makeApp: 'apps',
+    moveIn: 'apps',
+    policy: 'policies',
+    addDomain: 'signin',
+    verifyDomain: 'signin',
+    removeDomain: 'signin',
+    sso: 'signin',
+    saml: 'signin',
+    scimOn: 'signin',
+    scimToken: 'signin',
+    scimOff: 'signin',
+    deleteOrg: 'danger'
+};
+
+/** The section of a form's change (its `do`), or a section's own name read back from a URL; nothing for any other */
+export function orgSectionOf(name: string | null): OrgSection | undefined {
+    if (name === null) return undefined;
+    if ((ORG_SECTIONS as readonly string[]).includes(name)) return name as OrgSection;
+    return SECTION_OF[name];
 }
 
 /** What the org's admins see of its policies, domains, sign-in and spend */
@@ -64,14 +101,14 @@ export interface EnterpriseView {
 
 const e = (value: unknown): string => escapeHtml(String(value));
 
-function page(look: PageLook, title: string, body: string): string {
+function page(look: PageLook, title: string, body: string, kind = ''): string {
     return [
         '<!doctype html>',
         htmlOpen(look),
         '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         `<title>${e(title)}</title>`,
         '<link rel="stylesheet" href="/assets/magnetic.css"></head>',
-        `<body><main class="settings">${body}</main></body></html>`
+        `<body><main class="settings${kind === '' ? '' : ` ${kind}`}">${body}</main></body></html>`
     ].join('\n');
 }
 
@@ -98,8 +135,9 @@ function messages(view: { readonly notice?: string; readonly error?: string }): 
     return [view.notice === undefined ? '' : `<p class="notice" role="status">${e(view.notice)}</p>`, view.error === undefined ? '' : `<p class="error" role="alert">${e(view.error)}</p>`].join('');
 }
 
-function top(t: OrgTexts, title: string, links: ReadonlyArray<readonly [string, string]>): string {
-    return `<header><h1>${e(title)}</h1><nav>${links.map(([href, text]) => `<a class="button" href="${e(href)}">${e(text)}</a>`).join(' ')}</nav></header>`;
+/** Magnetic's mark, which leads home, and the page's links; then its title and what goes under it */
+function top(t: OrgTexts, title: string, links: ReadonlyArray<readonly [string, string]>, under = ''): string {
+    return `<header class="bar"><a class="home" href="/" title="${e(t['orgs.back'])}">${LOGO_MARK}<span>Magnetic</span></a><nav>${links.map(([href, text]) => `<a class="button" href="${e(href)}">${e(text)}</a>`).join(' ')}</nav></header><div class="title"><h1>${e(title)}</h1>${under}</div>`;
 }
 
 /** The roles an actor may give someone who has `current` now: owners give any, admins move builders and members */
@@ -121,7 +159,7 @@ export function orgListPage(view: { readonly makeOrgs?: boolean; readonly look: 
 <label>${e(t['orgs.name'])}<input name="name" required maxlength="200"></label>
 <label>${e(t['orgs.slug'])}<input name="slug" required pattern="[a-z0-9][a-z0-9\\-]{1,62}"></label>
 <button class="primary">${e(t['orgs.make'])}</button></form>`;
-    return page(view.look, t['orgs.pageTitle'], `${top(t, t['orgs.title'], [['/', t['orgs.back']]])}<p class="muted">${e(t['orgs.intro'])}</p>${messages(view)}${list}${make}`);
+    return page(view.look, t['orgs.pageTitle'], `${top(t, t['orgs.title'], [], `<p class="muted">${e(t['orgs.intro'])}</p>`)}${messages(view)}${list}${make}`);
 }
 
 /** `GET /settings/orgs/<id>`: members, groups, invites, apps with their access and users, and the audit log, by role */
@@ -141,7 +179,7 @@ export function orgPage(view: OrgPageView): string {
             return `<tr><td>${e(member.name)}${member.email === undefined ? '' : `<br><span class="muted">${e(member.email)}</span>`}</td><td>${roleCell}</td><td>${e(member.groups.join(', '))}</td><td>${remove}</td></tr>`;
         })
         .join('');
-    const membersSection = `<h2>${e(t['orgs.membersTitle'])}</h2><p class="muted">${e(t['orgs.membersText'])}</p>
+    const membersSection = `<h3>${e(t['orgs.membersTitle'])}</h3><p class="muted">${e(t['orgs.membersText'])}</p>
 <div class="table"><table><thead><tr><th>${e(t['orgs.person'])}</th><th>${e(t['orgs.role'])}</th><th>${e(t['orgs.groupsTitle'])}</th><th></th></tr></thead><tbody>${members}</tbody></table></div>
 ${view.members.some((member) => member.userId === view.userId && member.scim === true) ? '' : form(org.id, 'leave', {}, `<button class="danger">${e(t['orgs.leave'])}</button>`, 'inline spaced')}`;
 
@@ -156,13 +194,13 @@ ${view.members.some((member) => member.userId === view.userId && member.scim ===
             return `<li><div><strong>${e(group.name)}</strong><div>${people}</div></div><div>${add}</div></li>`;
         })
         .join('');
-    const groupsSection = `<h2>${e(t['orgs.groupsTitle'])}</h2><p class="muted">${e(t['orgs.groupsText'])}</p>
+    const groupsSection = `<h3>${e(t['orgs.groupsTitle'])}</h3><p class="muted">${e(t['orgs.groupsText'])}</p>
 ${view.groups.length === 0 ? `<p class="muted">${e(t['orgs.noGroups'])}</p>` : `<ul class="list">${groups}</ul>`}
 ${admin ? form(org.id, 'makeGroup', {}, `<label>${e(t['orgs.groupName'])} <input name="name" required maxlength="100"></label> <button>${e(t['orgs.makeGroup'])}</button>`, 'row') : ''}`;
 
     const invitesSection = !admin
         ? ''
-        : `<h2>${e(t['orgs.invitesTitle'])}</h2><p class="muted">${e(t['orgs.invitesText'])}</p>
+        : `<h3>${e(t['orgs.invitesTitle'])}</h3><p class="muted">${e(t['orgs.invitesText'])}</p>
 ${view.invited === undefined ? '' : `<p class="notice" role="status">${e(fill(t[view.invited.mailed === true ? 'orgs.inviteSent' : 'orgs.inviteLink'], { email: view.invited.email }))}<br><code class="link">${e(view.invited.link)}</code><br>${e(t['orgs.inviteWaits'])}</p>`}
 ${form(
     org.id,
@@ -203,52 +241,65 @@ ${view.groups.every((group) => group.scim === true) ? '' : `<fieldset><legend>${
             ? ''
             : `${form(org.id, 'makeApp', {}, `<label>${e(t['orgs.makeApp'])} <input name="name" required maxlength="60" placeholder="${e(t['orgs.appPlaceholder'])}"></label> <button class="primary">${e(t['orgs.make'])}</button>`, 'row')}
 ${view.ownApps.length === 0 ? '' : form(org.id, 'moveIn', {}, `<label>${e(t['orgs.moveIn'])} ${select('appId', view.ownApps.map((app) => [app.id, app.name] as const))}</label> <button>${e(t['orgs.moveButton'])}</button><p class="muted">${e(t['orgs.moveText'])}</p>`, 'row')}`;
-    const appsSection = `<h2>${e(t['orgs.appsTitle'])}</h2><p class="muted">${e(t['orgs.appsText'])}</p>${view.apps.length === 0 ? `<p class="muted">${e(t['orgs.noApps'])}</p>` : `<ul class="list apps">${apps}</ul>`}${build}`;
+    const appsSection = `<p class="muted">${e(t['orgs.appsText'])}</p>${view.apps.length === 0 ? `<p class="muted">${e(t['orgs.noApps'])}</p>` : `<ul class="list apps">${apps}</ul>`}${build}`;
 
     const auditSection =
         view.audit === undefined
             ? ''
-            : `<h2>${e(t['orgs.auditTitle'])}</h2><p class="muted">${e(t['orgs.auditText'])}</p>
+            : `<p class="muted">${e(t['orgs.auditText'])}</p>
 <div class="table"><table class="audit"><thead><tr><th>${e(t['orgs.when'])}</th><th>${e(t['orgs.who'])}</th><th>${e(t['orgs.what'])}</th><th>${e(t['orgs.detail'])}</th></tr></thead><tbody>${view.audit
                   .map((event) => `<tr><td>${e(dateOf(view.look, event['at'] as Date, true))}</td><td>${e(nameOf(event['actor_id']))}</td><td><code>${e(event['action'])}</code></td><td><code>${e(JSON.stringify(event['detail'] ?? {}))}</code></td></tr>`)
                   .join('')}</tbody></table></div>`;
 
-    const body = `${top(t, org.name, [
-        ['/settings/orgs', t['orgs.all']],
-        ['/', t['orgs.back']]
-    ])}<p class="muted">${e(fill(t['orgs.yourRole'], { role: t[`orgs.role.${role}`] }))}</p>${messages(view)}${membersSection}${groupsSection}${invitesSection}${appsSection}${view.enterprise === undefined ? '' : enterpriseSections(t, view, view.enterprise)}${auditSection}`;
-    return page(view.look, `${org.name} · ${t['orgs.pageTitle']}`, body);
+    const enterprise = view.enterprise === undefined ? undefined : enterpriseSections(t, view, view.enterprise);
+    const sections: Array<readonly [OrgSection, string, string]> = [
+        ['people', t['orgs.section.people'], `${membersSection}${groupsSection}${invitesSection}`],
+        ['apps', t['orgs.appsTitle'], appsSection]
+    ];
+    if (enterprise !== undefined) sections.push(['policies', t['orgs.policyTitle'], enterprise.policies], ['signin', t['orgs.section.signin'], enterprise.signin], ['spend', t['orgs.section.spend'], enterprise.spend]);
+    if (view.audit !== undefined) sections.push(['audit', t['orgs.auditTitle'], auditSection]);
+    if (enterprise?.danger !== undefined) sections.push(['danger', t['orgs.dangerTitle'], enterprise.danger]);
+    // A change's notice or error shows in the section it was made in, where the person is; any other above them all
+    const placed = sections.some(([id]) => id === view.section);
+    const menu = `<nav class="sections" aria-label="${e(t['orgs.sections'])}">${sections.map(([id, title]) => `<a href="#${id}">${e(title)}</a>`).join('')}</nav>`;
+    const panels = sections.map(([id, title, inner]) => `<section id="${id}" class="panel"><h2>${e(title)}</h2>${placed && id === view.section ? messages(view) : ''}${inner}</section>`).join('');
+    const body = `${top(t, org.name, [['/settings/orgs', t['orgs.all']]], `<p class="muted">${e(fill(t['orgs.yourRole'], { role: t[`orgs.role.${role}`] }))}</p>`)}${placed ? '' : messages(view)}${view.scimToken === undefined ? '' : `<p class="notice" role="status">${e(t['orgs.scimTokenOnce'])}<br><code class="link">${e(view.scimToken)}</code></p>`}<div class="org">${menu}<div class="panels">${panels}</div></div>`;
+    return page(view.look, `${org.name} · ${t['orgs.pageTitle']}`, body, 'org');
 }
 
 const dollars = (amount: number): string => `$${amount.toFixed(2)}`;
 
-/** Policies, domains, sign-in, spend, and export and deletion: admins see them, owners change sign-in, domains and the org itself */
-function enterpriseSections(t: OrgTexts, view: OrgPageView, enterprise: EnterpriseView): string {
+/** Policies, domains and sign-in, spend, and export and deletion: admins see them, owners change sign-in, domains and the org itself */
+function enterpriseSections(t: OrgTexts, view: OrgPageView, enterprise: EnterpriseView): { readonly policies: string; readonly signin: string; readonly spend: string; readonly danger?: string } {
     const { org, role } = view;
     const owner = role === 'owner';
     const { policy } = enterprise;
-    const check = (name: string, on: boolean, label: string, disabled = false): string =>
-        `<label class="check"><input type="checkbox" name="${e(name)}" value="on"${on ? ' checked' : ''}${disabled ? ' disabled' : ''}> ${e(label)}</label>`;
-    const models = enterprise.models.map((model) => check('agentModels', policy.agentModels?.includes(model) === true, model)).join('');
-    const policies = `<h2>${e(t['orgs.policyTitle'])}</h2>
-${form(
-    org.id,
-    'policy',
-    owner ? { sso: '1' } : {},
-    `${check('personalWorkspaces', policy.personalWorkspaces, t['orgs.policy.personalWorkspaces'])}
+    // A model's box posts the model's name: the server takes only the names it offers
+    const check = (name: string, on: boolean, label: string, disabled = false, value = 'on'): string =>
+        `<label class="check"><input type="checkbox" name="${e(name)}" value="${e(value)}"${on ? ' checked' : ''}${disabled ? ' disabled' : ''}> ${e(label)}</label>`;
+    const models = enterprise.models.map((model) => check('agentModels', policy.agentModels?.includes(model) === true, model, false, model)).join('');
+    const group = (legend: string, inner: string): string => `<fieldset class="group"><legend>${e(legend)}</legend>${inner}</fieldset>`;
+    const sharing = group(
+        t['orgs.policyGroup.sharing'],
+        `${check('personalWorkspaces', policy.personalWorkspaces, t['orgs.policy.personalWorkspaces'])}
 ${check('externalLinks', policy.externalLinks, t['orgs.policy.externalLinks'])}
 ${check('grantsInOrg', policy.grantsInOrg, t['orgs.policy.grantsInOrg'])}
-${check('connections', policy.connections, t['orgs.policy.connections'])}
+${check('connections', policy.connections, t['orgs.policy.connections'])}`
+    );
+    const joining = group(
+        t['orgs.policyGroup.joining'],
+        `${check('autoJoin', policy.autoJoin, t['orgs.policy.autoJoin'])}${enterprise.scim.on ? `<p class="muted">${e(t['orgs.scimAutoJoin'])}</p>` : ''}
+${check('requireSso', policy.requireSso, t['orgs.policy.requireSso'], !owner)}`
+    );
+    const agent = group(
+        t['orgs.policyGroup.agent'],
+        `<p class="label">${e(t['orgs.policy.models'])}</p><div class="checks">${models}</div>
 ${check('agentWeb', policy.agentWeb, t['orgs.policy.agentWeb'])}
 <label>${e(t['orgs.policy.agentWebDomains'])} <textarea name="agentWebDomains" rows="3" spellcheck="false" autocapitalize="off" placeholder="docs.example.com">${e((policy.agentWebDomains ?? []).join('\n'))}</textarea></label>
-${check('autoJoin', policy.autoJoin, t['orgs.policy.autoJoin'])}${enterprise.scim.on ? `<p class="muted">${e(t['orgs.scimAutoJoin'])}</p>` : ''}
-${check('requireSso', policy.requireSso, t['orgs.policy.requireSso'], !owner)}
-<fieldset><legend>${e(t['orgs.policy.models'])}</legend>${models}</fieldset>
-<label>${e(t['orgs.policy.retention'])} <input type="number" name="retentionDays" min="1" max="3650" value="${e(policy.retentionDays ?? '')}"></label>
-<label>${e(t['orgs.policy.budget'])} <input type="number" name="monthlyBudget" min="0" step="0.01" value="${e(policy.monthlyBudget ?? '')}"></label>
-<button class="primary">${e(t['orgs.save'])}</button>`,
-    'stack wide'
-)}`;
+<label>${e(t['orgs.policy.budget'])} <input type="number" name="monthlyBudget" min="0" step="0.01" value="${e(policy.monthlyBudget ?? '')}"></label>`
+    );
+    const data = group(t['orgs.policyGroup.data'], `<label>${e(t['orgs.policy.retention'])} <input type="number" name="retentionDays" min="1" max="3650" value="${e(policy.retentionDays ?? '')}"></label>`);
+    const policies = form(org.id, 'policy', owner ? { sso: '1' } : {}, `${sharing}${joining}${agent}${data}<div><button class="primary">${e(t['orgs.save'])}</button></div>`, 'stack wide');
 
     const domainRows = enterprise.domains
         .map((domain) => {
@@ -259,7 +310,7 @@ ${check('requireSso', policy.requireSso, t['orgs.policy.requireSso'], !owner)}
             return `<li><div><strong>${e(domain.domain)}</strong><div>${status}</div></div><div>${owner ? form(org.id, 'removeDomain', { domain: domain.domain }, `<button class="danger">${e(t['orgs.remove'])}</button>`) : ''}</div></li>`;
         })
         .join('');
-    const domains = `<h2>${e(t['orgs.domainsTitle'])}</h2><p class="muted">${e(t['orgs.domainsText'])}</p>
+    const domains = `<h3>${e(t['orgs.domainsTitle'])}</h3><p class="muted">${e(t['orgs.domainsText'])}</p>
 ${enterprise.domains.length === 0 ? `<p class="muted">${e(t['orgs.noDomains'])}</p>` : `<ul class="list">${domainRows}</ul>`}
 ${owner ? form(org.id, 'addDomain', {}, `<label>${e(t['orgs.domain'])} <input name="domain" required maxlength="253" placeholder="example.com"></label> <button>${e(t['orgs.addDomain'])}</button>`, 'row') : ''}`;
 
@@ -308,10 +359,10 @@ ${check('enabled', saml?.enabled === true, t['orgs.ssoEnabled'])}
           )
         : ''
 }`;
-    const sso = `<h2>${e(t['orgs.ssoTitle'])}</h2><p class="muted">${e(t['orgs.samlOneKind'])}</p>${ssoForm}<h2>${e(t['orgs.samlTitle'])}</h2>${samlForm}${owner ? scimSection(t, view, enterprise.scim) : ''}`;
+    const sso = `<h3>${e(t['orgs.ssoTitle'])}</h3><p class="muted">${e(t['orgs.samlOneKind'])}</p>${ssoForm}<h3>${e(t['orgs.samlTitle'])}</h3>${samlForm}${owner ? scimSection(t, view, enterprise.scim) : ''}`;
 
     const total = policy.monthlyBudget === undefined ? fill(t['orgs.spendNoBudget'], { spent: dollars(enterprise.spend.month) }) : fill(t['orgs.spendTotal'], { spent: dollars(enterprise.spend.month), budget: dollars(policy.monthlyBudget) });
-    const spend = `<h2>${e(t['orgs.spendTitle'])}</h2><p>${e(total)}</p>${
+    const spend = `<p>${e(total)}</p>${
         enterprise.spend.rows.length === 0
             ? ''
             : `<div class="table"><table><thead><tr><th>${e(t['orgs.person'])}</th><th>${e(t['orgs.app'])}</th><th>${e(t['orgs.dollars'])}</th><th>${e(t['orgs.requests'])}</th></tr></thead><tbody>${enterprise.spend.rows
@@ -320,22 +371,21 @@ ${check('enabled', saml?.enabled === true, t['orgs.ssoEnabled'])}
     }`;
 
     const danger = !owner
-        ? ''
-        : `<h2>${e(t['orgs.dangerTitle'])}</h2><p><a class="button" href="/orgs/${e(org.id)}/export">${e(t['orgs.export'])}</a></p>
+        ? undefined
+        : `<p><a class="button" href="/orgs/${e(org.id)}/export">${e(t['orgs.export'])}</a></p>
 <p class="muted">${e(t['orgs.deleteText'])}</p>
 ${form(org.id, 'deleteOrg', {}, `<label>${e(t['orgs.confirm'])} <input name="confirm" required autocomplete="off" placeholder="${e(org.slug)}"></label> <button class="danger">${e(t['orgs.delete'])}</button>`, 'row')}`;
-    return `${policies}${domains}${sso}${spend}${danger}`;
+    return { policies, signin: `${domains}${sso}`, spend: `<h3>${e(t['orgs.spendTitle'])}</h3>${spend}`, ...(danger !== undefined && { danger }) };
 }
 
 /** The owner's SCIM section: off, with the button that turns it on; or on, with the base URL, the token once, how it stands, and its buttons */
 function scimSection(t: OrgTexts, view: OrgPageView, scim: EnterpriseView['scim']): string {
     const { org } = view;
-    const head = `<h2>${e(t['orgs.scimTitle'])}</h2><p class="muted">${e(t['orgs.scimText'])}</p>`;
+    const head = `<h3>${e(t['orgs.scimTitle'])}</h3><p class="muted">${e(t['orgs.scimText'])}</p>`;
     const status = scim.status;
     if (status === undefined) return `${head}<p>${e(t['orgs.scimOff'])}</p>${form(org.id, 'scimOn', {}, `<button class="primary">${e(t['orgs.scimEnable'])}</button>`)}`;
     const at = (value: string): string => dateOf(view.look, value, true);
-    const token = view.scimToken === undefined ? '' : `<p class="notice" role="status">${e(t['orgs.scimTokenOnce'])}<br><code class="link">${e(view.scimToken)}</code></p>`;
-    return `${head}<p>${e(t['orgs.ssoOn'])}</p>${token}<p class="muted">${e(t['orgs.scimBaseUrl'])}<br><code class="link">${e(scim.baseUrl)}</code></p>
+    return `${head}<p>${e(t['orgs.ssoOn'])}</p><p class="muted">${e(t['orgs.scimBaseUrl'])}<br><code class="link">${e(scim.baseUrl)}</code></p>
 <p class="muted">${e(fill(t['orgs.scimMade'], { at: at(status.createdAt) }))} ${e(status.lastUsedAt === undefined ? t['orgs.scimNeverUsed'] : fill(t['orgs.scimUsed'], { at: at(status.lastUsedAt) }))}<br>${e(fill(t['orgs.scimCounts'], { users: String(status.users), held: String(status.held), groups: String(status.groups) }))}</p>
 <div class="row">${form(org.id, 'scimToken', {}, `<button>${e(t['orgs.scimNewToken'])}</button>`)}</div>
 <p class="muted">${e(t['orgs.scimDisableText'])}</p>${form(org.id, 'scimOff', {}, `<button class="danger">${e(t['orgs.scimDisable'])}</button>`)}`;
@@ -367,7 +417,7 @@ export function invitePage(view: InvitePageView): string {
     const name = view.signedInAs === true ? '' : `<label>${e(t['orgs.inviteName'])}<input name="name" required maxlength="200" autocomplete="name" value="${e(view.name ?? '')}"></label>`;
     const body =
         invite === undefined
-            ? `${top(t, title, [['/', t['orgs.back']]])}${messages(view)}`
+            ? `${top(t, title, [])}${messages(view)}`
             : `${top(t, title, [])}<p>${e(fill(t['orgs.inviteText'], { org: invite.org.name, role: t[`orgs.role.${invite.role}`], email: invite.email }))}</p>
 <p class="muted">${e(fill(t['orgs.inviteFrom'], { name: view.from }))}</p>${messages(view)}
 <form method="post" action="/invites/${e(view.token)}">${name}<p class="muted">${e(view.signedInAs === true ? t['orgs.inviteSignedIn'] : t['orgs.inviteConfirms'])}</p><button class="primary">${e(t['orgs.accept'])}</button></form>`;
@@ -380,7 +430,7 @@ export function supportPage(view: { readonly look: PageLook; readonly org: Org; 
     const { support } = view;
     const title = fill(t['orgs.supportTitle'], { name: support.name, app: view.appName });
     const data = Object.keys(support.data).length === 0 ? `<p class="muted">${e(t['orgs.supportNoData'])}</p>` : `<pre>${e(JSON.stringify(support.data, null, 2))}</pre>`;
-    const body = `${top(t, title, [[`/settings/orgs/${view.org.id}`, view.org.name]])}<p class="muted">${e(t['orgs.supportText'])}</p>
+    const body = `${top(t, title, [[`/settings/orgs/${view.org.id}`, view.org.name]], `<p class="muted">${e(t['orgs.supportText'])}</p>`)}
 <p class="muted">${e(fill(t['orgs.lastUsed'], { date: dateOf(view.look, support.updatedAt, true) }))}</p>
 <h2>${e(t['orgs.supportInstance'])}</h2><pre>${e(JSON.stringify(support.instance, null, 2))}</pre>
 <h2>${e(t['orgs.supportData'])}</h2>${data}`;
@@ -442,5 +492,5 @@ export function sharedPage(view: SharedPageView): string {
         view.entries.length === 0
             ? `<p class="muted">${e(t['shared.none'])}</p>`
             : `<div class="table"><table><thead><tr><th>${e(t['shared.to'])}</th><th>${e(t['shared.app'])}</th><th>${e(t['shared.what'])}</th><th>${e(t['shared.rights'])}</th><th>${e(t['shared.until'])}</th><th>${e(t['shared.used'])}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
-    return page(view.look, t['shared.pageTitle'], `${top(t, t['shared.title'], [['/', t['shared.back']]])}<p class="muted">${e(t['shared.intro'])}</p>${messages(view)}${table}`);
+    return page(view.look, t['shared.pageTitle'], `${top(t, t['shared.title'], [], `<p class="muted">${e(t['shared.intro'])}</p>`)}${messages(view)}${table}`);
 }

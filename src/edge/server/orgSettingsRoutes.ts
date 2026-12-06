@@ -2,8 +2,8 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { domainToASCII } from 'node:url';
 import { atLeast, isOrgRole, type Org, OrgError } from '../stores/orgs.js';
 import { type User } from '../accounts/identity.js';
-import { orgListPage, orgPage, supportPage } from '../http/orgSettings.js';
-import type { EnterpriseView, OrgAppView } from '../http/orgSettings.js';
+import { orgListPage, orgPage, orgSectionOf, supportPage } from '../http/orgSettings.js';
+import type { EnterpriseView, OrgAppView, OrgSection } from '../http/orgSettings.js';
 import { deleteOrg } from '../orgs/Lifecycle.js';
 import { MAX_METADATA_BYTES } from '../auth/samlMetadata.js';
 import { orgTextsOf } from '../http/orgText.js';
@@ -73,7 +73,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
     }
 
     /** An org's page as the person sees it now */
-    async function render(request: IncomingMessage, response: ServerResponse, user: User, org: Org, extra: { notice?: string; error?: string; invited?: { email: string; link: string }; scimToken?: string } = {}, status = 200): Promise<void> {
+    async function render(request: IncomingMessage, response: ServerResponse, user: User, org: Org, extra: { notice?: string; error?: string; invited?: { email: string; link: string }; scimToken?: string; section?: OrgSection } = {}, status = 200): Promise<void> {
         const look = await context.lookOf(request, user.id);
         const role = await orgs.role(org.id, user.id);
         if (role === undefined) throw new OrgError(404, 'No such org.');
@@ -227,19 +227,23 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             const org = await orgs.get(match[1] as string);
             if (org === undefined) throw new OrgError(404, 'No such org.');
             if (method === 'GET') {
-                await render(request, response, user, org, query.has('done') ? { notice: orgTextsOf((await context.lookOf(request, user.id)).language)['orgs.done'] } : {});
+                const section = orgSectionOf(query.get('done'));
+                await render(request, response, user, org, query.has('done') ? { notice: orgTextsOf((await context.lookOf(request, user.id)).language)['orgs.done'], ...(section !== undefined && { section }) } : {});
                 return true;
             }
             if (method !== 'POST') return false;
             // The SAML form may carry the provider's metadata, which form encoding can make up to three times as long
             const form = await context.readForm(request, 3 * MAX_METADATA_BYTES);
+            // The section of the page the change was made in: Saved lands there. An answer shown straight away (a
+            // refusal, an invite's link, a SCIM token) stays at the top, where the page opens
+            const section = orgSectionOf(text(form, 'do'));
             try {
                 const done = await change(form, user, org);
                 if (done.left === true) context.redirect(response, '/settings/orgs');
                 else if (done.go !== undefined) context.redirect(response, done.go);
                 else if (done.invited !== undefined) await render(request, response, user, org, { invited: done.invited });
                 else if (done.scimToken !== undefined) await render(request, response, user, org, { scimToken: done.scimToken });
-                else context.redirect(response, `/settings/orgs/${org.id}?done`);
+                else context.redirect(response, section === undefined ? `/settings/orgs/${org.id}?done` : `/settings/orgs/${org.id}?done=${section}#${section}`);
             } catch (error) {
                 if (!(error instanceof OrgError)) throw error;
                 await render(request, response, user, org, { error: error.message }, error.status);

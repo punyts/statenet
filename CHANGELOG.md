@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **An org's settings page is in sections, with a menu, and Magnetic's mark leads home.** The page lists People,
+  Apps, Policies, Domains and sign-in, Spend, Audit log, and Export and delete (each as far as the person's role goes)
+  in a menu beside the sections, which sit in panels; on a phone the menu wraps above them. The policy form is grouped
+  into workspaces and sharing, joining and sign-in, the agent, and data. A saved change returns to its own section
+  (`?done=<section>#<section>`) with Saved there; a refusal, an invite's link and a SCIM token show at the top. Every
+  org, invite, support and Shared by me page starts with Magnetic's mark and name, which lead to Your apps, in place
+  of the Your apps button. Fix: each model's box in the policy form posted `on` rather than the model's name, so the
+  server refused every save that ticked a model (the refusal showed at the top of the page, out of sight). Covered by
+  magnetic's `orgSettings.test.ts`.
 - **Fix: the part index is read without copying it.** `PartNamespaces` keeps the index's entries and follows each
   applied change of one entry; it reads the index whole only when it is new or changed otherwise. Every part lookup
   copied the whole index, so the lookups after the library seed's install (2,525 parts) took a hosted server past

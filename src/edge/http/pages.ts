@@ -78,6 +78,33 @@ main.settings .chip { display: inline-flex; align-items: center; gap: 0.25rem; b
 main.settings button.link { border: none; padding: 0 0.25rem; color: var(--accent); background: none; }
 main.settings button.danger { color: var(--bad); }
 main.settings .notice { border: 1px solid var(--accent); border-radius: 0.5rem; padding: 0.6rem 0.8rem; }
+main.settings header.bar { margin-bottom: 1.5rem; }
+main.settings a.home { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+main.settings a.home .mark { width: 2rem; height: 2rem; }
+main.settings div.title { margin-bottom: 1.5rem; }
+main.settings div.title h1 { margin: 0 0 0.25rem; }
+main.settings div.title p { margin: 0; }
+main.settings.org { max-width: 72rem; }
+main.settings div.org { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+main.settings nav.sections { position: sticky; top: 1rem; display: grid; gap: 0.15rem; }
+main.settings nav.sections a { color: var(--ink); text-decoration: none; padding: 0.45rem 0.75rem; border-radius: 0.5rem; }
+main.settings nav.sections a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+main.settings div.panels { display: grid; gap: 1.5rem; min-width: 0; }
+main.settings section.panel { border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.25rem 1.5rem; scroll-margin-top: 1rem; min-width: 0; }
+main.settings section.panel:target { border-color: var(--accent); }
+main.settings section.panel > h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
+main.settings section.panel h3 { font-size: 1rem; margin: 1.75rem 0 0.5rem; }
+main.settings section.panel > h2 + h3, main.settings section.panel > h2 + .notice + h3, main.settings section.panel > h2 + .error + h3 { margin-top: 0; }
+main.settings fieldset.group { display: grid; gap: 0.6rem; padding: 0.75rem 1rem 1rem; margin: 0; }
+main.settings fieldset.group legend { font-weight: 600; padding: 0 0.25rem; }
+main.settings fieldset.group p { margin: 0; }
+main.settings div.checks { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+@media (max-width: 48rem) {
+    main.settings div.org { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    main.settings nav.sections { position: static; display: flex; flex-wrap: wrap; gap: 0.25rem; }
+    main.settings nav.sections a { border: 1px solid var(--line); padding: 0.3rem 0.7rem; }
+    main.settings section.panel { padding: 1rem; }
+}
 main.settings code.link { overflow-wrap: anywhere; user-select: all; }
 main.admin .chip { color: var(--ink); text-decoration: none; }
 main.admin .chip[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
