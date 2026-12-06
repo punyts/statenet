@@ -8,13 +8,7 @@
   "uses": {
     "themes": [
       "magnetic"
-    ],
-    "data": {
-      "screens": {
-        "model": "magnetic-screens",
-        "scope": "person"
-      }
-    }
+    ]
   },
   "start": "home",
   "app": {
@@ -39,20 +33,25 @@
               "height": "calc(100vh - 7px)"
             },
             "_label": "The screens canvas",
-            "<-x": "$.data.screens.view.x",
-            "<-y": "$.data.screens.view.y",
-            "<-zoom": "$.data.screens.view.zoom",
-            "<-inset": "$.data.screens.inset",
-            "<-hand": "$.data.screens.hand",
+            "x": 0,
+            "y": 0,
+            "zoom": 1,
+            "inset": {
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "hand": false,
             "on": {
               "key.space": {
                 "command": "set",
-                "target": "$.data.screens.hand",
+                "target": "$.screens.home.children.canvas.hand",
                 "value": true
               },
               "keyup.space": {
                 "command": "set",
-                "target": "$.data.screens.hand",
+                "target": "$.screens.home.children.canvas.hand",
                 "value": false
               }
             },
@@ -64,9 +63,9 @@
               "orderField": "row",
               "labelField": "title",
               "bare": true,
-              "<-columns": "$.data.screens.lanes",
-              "<-records": "$.data.screens.tiles",
-              "<-movable": "$.data.screens.names",
+              "columns": {},
+              "records": [],
+              "movable": false,
               "card": {
                 "component": "panel",
                 "padding": "none",

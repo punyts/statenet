@@ -11,7 +11,7 @@ import { SCRIPT_TEXTS } from './text.js';
  *   app opens on with `POST /edit/<id>/screens`, through the same tools as the agent's.
  * - **The board** is Magnetic's page `magnetic-screens` (`src/screens/ScreensPage.ts`, `/assets/screens.json`), which
  *   the editor places first on its stage, under its panels, and the shell hands over (`magneticShell.page`). This
- *   script drives it through `$.data.screens` and acts on what it hears from it (`SCREENS_HEARING`). Its canvas pans and zooms itself, and the editor's zoom runs the canvas's commands. Every screen
+ *   script writes its nodes' own state (named by the fields of `$.data.screens`, `SCREENS.own`) and acts on what it hears from it (`SCREENS_HEARING`). Its canvas pans and zooms itself, and the editor's zoom runs the canvas's commands. Every screen
  *   is a card in rows of five (Screens in a row on the panel changes it, kept in this browser), 160px apart. The card
  *   of the screen worked on holds the live app (an `embeddedApp` with `live`, attached through `stateuiHost.apps`);
  *   every other card shows its screen's name. Pressing a card makes its screen the one worked on.
@@ -59,7 +59,7 @@ const editor = shell ? shell.editor : null;
 const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const SCREENS_APP = ${JSON.stringify(SCREENS_APP)};
-/** The board's fields that are a node's own state: the menu's */
+/** The board's fields, every one a node's own state: the canvas's view, inset and hand, the board's cards, columns and names, the menu's */
 const OWN = ${JSON.stringify(SCREENS.own)};
 /** The board page's element while it is mounted: the live embeddedApp's '.app' on the editor's stage */
 let holder = null;
@@ -313,12 +313,12 @@ function boardTheme() {
 function draw() {
     if (!page) return;
     const used = Math.min(columns, Math.max(1, screens.length));
-    page.panel.write([
+    page.panel.write(ownWrites(OWN, [
         { path: S + '.lanes', value: Object.fromEntries(Array.from({ length: used }, (_, index) => [lane(index), { _title: '' }])) },
         { path: S + '.tiles', value: tiles() },
         { path: S + '.names', value: names },
         { path: page.board + '.theme', value: boardTheme() }
-    ]);
+    ]));
     requestAnimationFrame(() => requestAnimationFrame(measure));
 }
 
@@ -425,7 +425,7 @@ function settle() {
     const text = JSON.stringify([next, names, theme]);
     if (text === lastTiles) return;
     lastTiles = text;
-    page.panel.write([{ path: S + '.tiles', value: next }, { path: S + '.names', value: names }, { path: page.board + '.theme', value: theme }]);
+    page.panel.write(ownWrites(OWN, [{ path: S + '.tiles', value: next }, { path: S + '.names', value: names }, { path: page.board + '.theme', value: theme }]));
 }
 
 /** The view kept on the server, read once: the board opens on it, or on the view the address names */

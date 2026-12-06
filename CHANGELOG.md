@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **Sign-in link and invite emails speak the person's language.** Their words are `mail/mailTexts.ts` in en, de, fr
+  and es. Breaking: `InviteMail` and `SignInMail` take `language`, and `InviteMail.role` is the role's name
+  (`builder`), not its words; `ROLE_WORDS` is gone. A sign-in link is in the language the sign-in page spoke, an
+  invite in the inviter's (`lookOf` moves into `OrgRouteContext`, and `mailInvite` takes the language); the server's
+  invites to its admins and feedback to the operator stay English. Covered by magnetic's `mail.test.ts`.
+- **The screens board keeps its state on its nodes.** The canvas's `view`, `inset` and `hand` and the board's
+  `tiles`, `lanes` and `names` are their own state (`PAGE_OWN` `magnetic-screens`), and `screens.ts` writes all of
+  them through `ownWrites`. The board has no data and no model `magnetic-screens`. Covered by magnetic's
+  `ScreensPage.test.ts`.
 - **A page that leads nowhere, is refused or fails is a page.** `startHttpServer` takes `htmlError`, asked for an
   error of a `GET` a browser opens as a page on the main origin; the edge answers it with the seeded app
   `magnetic-error` (`http/errorPage.ts`) in the person's language, with Back to Magnetic and, for a failure, Try

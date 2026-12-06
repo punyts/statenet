@@ -1,14 +1,19 @@
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
+import type { Language } from '../person/settings.js';
+import type { OrgRole } from '../stores/orgs.js';
+import { mailTextsOf } from './mailTexts.js';
 
 /** An invite to an org, as an email says it */
 export interface InviteMail {
     readonly to: string;
     readonly orgName: string;
     readonly inviterName: string;
-    /** The role, in words: "a builder" */
-    readonly role: string;
+    /** The role the invite gives */
+    readonly role: OrgRole;
     readonly link: string;
     readonly expiresAt: string;
+    /** The language the email is written in: the inviter's */
+    readonly language: Language;
 }
 
 /** A one-time sign-in link, asked for on the sign-in page */
@@ -17,6 +22,8 @@ export interface SignInMail {
     readonly link: string;
     /** How long the link works */
     readonly minutes: number;
+    /** The language the email is written in: the one the sign-in page spoke */
+    readonly language: Language;
 }
 
 /** A bug, comment or feature request someone sent from the editor, as the operator gets it */
@@ -59,37 +66,41 @@ export function feedbackMessage(mail: FeedbackMail, service: string): { readonly
     return { subject, text };
 }
 
-/** The words of a sign-in link email under the name of the service that sends it, as plain text and as simple HTML */
-export function signInMessage(mail: SignInMail, service: string): { readonly subject: string; readonly text: string; readonly html: string } {
-    const subject = `Sign in to ${service}`;
-    const said = `It works once, for ${mail.minutes} minutes. If you did not ask for it, you can ignore this email: nobody is signed in until the link is opened and confirmed.`;
-    const text = [`Sign in to ${service} with this link:`, '', mail.link, '', said].join('\n');
-    const e = (value: string): string => value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-    const html = [`<p><a href="${e(mail.link)}">Sign in to ${e(service)}</a></p>`, `<p>${e(said)}</p>`].join('\n');
-    return { subject, text, html };
+/** A text with its `{name}` marks filled; a mark with no value stays as it is */
+function filled(text: string, values: Readonly<Record<string, string | number>>): string {
+    return text.replace(/\{(\w+)\}/g, (mark, name: string) => (values[name] === undefined ? mark : String(values[name])));
 }
 
-/** The words of an invite email under the name of the service that sends it, as plain text and as simple HTML */
+/** A text made safe to put in HTML */
+function escaped(value: string): string {
+    return value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
+/** The words of a sign-in link email under the name of the service that sends it, in the mail's language, as plain text and as simple HTML */
+export function signInMessage(mail: SignInMail, service: string): { readonly subject: string; readonly text: string; readonly html: string } {
+    const t = mailTextsOf(mail.language);
+    const said = filled(t['signIn.said'], { minutes: mail.minutes });
+    const text = [filled(t['signIn.lead'], { service }), '', mail.link, '', said].join('\n');
+    const html = [`<p><a href="${escaped(mail.link)}">${escaped(filled(t['signIn.subject'], { service }))}</a></p>`, `<p>${escaped(said)}</p>`].join('\n');
+    return { subject: filled(t['signIn.subject'], { service }), text, html };
+}
+
+/** The words of an invite email under the name of the service that sends it, in the mail's language, as plain text and as simple HTML */
 export function inviteMessage(mail: InviteMail, service: string): { readonly subject: string; readonly text: string; readonly html: string } {
-    const until = new Date(mail.expiresAt).toUTCString().replace(/ \d\d:\d\d:\d\d GMT$/, '');
-    const subject = `${mail.inviterName} invited you to ${mail.orgName} on ${service}`;
-    const text = [
-        `${mail.inviterName} invited you to join ${mail.orgName} on ${service} as ${mail.role}.`,
-        '',
-        `Join: ${mail.link}`,
-        '',
-        `The link works once, until ${until}. Opening it confirms this email address (${mail.to}); you need no account first. If you already use ${service}, the invite also waits on Your apps.`,
-        '',
-        'If you did not expect this, you can ignore it.'
-    ].join('\n');
-    const e = (value: string): string => value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+    const t = mailTextsOf(mail.language);
+    const until = new Intl.DateTimeFormat(mail.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(mail.expiresAt));
+    const role = t[`role.${mail.role}`];
+    const values = { inviter: mail.inviterName, org: mail.orgName, service, role, until, email: mail.to };
+    const text = [filled(t['invite.lead'], values), '', `${filled(t['invite.join'], values)}: ${mail.link}`, '', filled(t['invite.until'], values), '', t['invite.ignore']].join('\n');
+    // Each text is escaped before the escaped values go in, so nothing a person typed becomes markup
+    const safe = Object.fromEntries(Object.entries(values).map(([key, value]) => [key, escaped(value)]));
     const html = [
-        `<p>${e(mail.inviterName)} invited you to join <strong>${e(mail.orgName)}</strong> on ${e(service)} as ${e(mail.role)}.</p>`,
-        `<p><a href="${e(mail.link)}">Join ${e(mail.orgName)}</a></p>`,
-        `<p>The link works once, until ${e(until)}. Opening it confirms this email address (${e(mail.to)}); you need no account first. If you already use ${e(service)}, the invite also waits on Your apps.</p>`,
-        '<p>If you did not expect this, you can ignore it.</p>'
+        `<p>${filled(escaped(t['invite.lead']), { ...safe, org: `<strong>${safe.org}</strong>` })}</p>`,
+        `<p><a href="${escaped(mail.link)}">${filled(escaped(t['invite.join']), safe)}</a></p>`,
+        `<p>${filled(escaped(t['invite.until']), safe)}</p>`,
+        `<p>${escaped(t['invite.ignore'])}</p>`
     ].join('\n');
-    return { subject, text, html };
+    return { subject: filled(t['invite.subject'], values), text, html };
 }
 
 /**

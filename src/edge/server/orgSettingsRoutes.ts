@@ -17,8 +17,6 @@ import type { OrgRouteContext } from './orgRoutes.js';
 
 /** What the org settings pages work with, beyond the org routes' context */
 export interface OrgSettingsContext extends OrgRouteContext {
-    /** How Magnetic looks and speaks to the person */
-    readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
     /** A form of at most `limit` bytes, a few kilobytes by default */
     readonly readForm: (request: IncomingMessage, limit?: number) => Promise<URLSearchParams>;
     /** Sends an app of the system seed as the page */
@@ -135,7 +133,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
     }
 
     /** Makes the change a form of an org's page asks for; the invite's link when it made one */
-    async function change(form: URLSearchParams, user: User, org: Org): Promise<{ readonly invited?: { email: string; link: string; mailed: boolean }; readonly left?: true; readonly go?: string; readonly scimToken?: string }> {
+    async function change(request: IncomingMessage, form: URLSearchParams, user: User, org: Org): Promise<{ readonly invited?: { email: string; link: string; mailed: boolean }; readonly left?: true; readonly go?: string; readonly scimToken?: string }> {
         const action = text(form, 'do');
         const userId = text(form, 'userId');
         if (action === 'role') {
@@ -158,7 +156,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             const email = text(form, 'email');
             const invite = await orgs.invite(user.id, org.id, { email, role, groups: text(form, 'groups').split(',').filter((group) => group !== '') });
             const link = `${context.origin()}/invites/${invite.token}`;
-            const mailed = await mailInvite(context, user, org.id, invite, email, role, link);
+            const mailed = await mailInvite(context, user, org.id, invite, email, role, link, (await context.lookOf(request, user.id)).language);
             return { invited: { email: email.trim().toLowerCase(), link, mailed } };
         } else if (action === 'access') {
             const appId = text(form, 'appId');
@@ -263,7 +261,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             // refusal, an invite's link, a SCIM token) stays at the top, where the page opens
             const section = orgSectionOf(text(form, 'do'));
             try {
-                const done = await change(form, user, org);
+                const done = await change(request, form, user, org);
                 if (done.left === true) context.redirect(response, '/settings/orgs');
                 else if (done.go !== undefined) context.redirect(response, done.go);
                 // Shown once, straight into the page: the invite's link, the SCIM token

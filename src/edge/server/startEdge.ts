@@ -18,7 +18,7 @@ import { type BudgetLimits, CHAT_SOURCE, DEFAULT_BUDGETS } from '../stores/agent
 import { DEVICE_LINK_MINUTES, SESSION_DAYS, sessionKeyOf } from '../stores/accounts.js';
 import { FEEDBACK_KINDS, FEEDBACK_PER_HOUR, MAX_FEEDBACK_LENGTH } from '../stores/feedback.js';
 import { type Grant, GRANT_RIGHTS, type GrantRight } from '../stores/sharing.js';
-import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, NO_SETTINGS, personaEditChange, personaEditOf, SETTING_KEYS, settingsInUse } from '../person/settings.js';
+import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, type Language, NO_SETTINGS, personaEditChange, personaEditOf, SETTING_KEYS, settingsInUse } from '../person/settings.js';
 import type { PersonSettings, SettingsChange, SettingsSet } from '../person/settings.js';
 import { PersonSettingsNamespaces, PersonSettingsStore, SettingsRefused } from '../person/PersonSettingsNamespaces.js';
 import { msSince, routeOf } from '../http/reporting.js';
@@ -1103,6 +1103,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
 
     const orgContext = {
         stores,
+        lookOf,
         state: stateWriter,
         ...(options.mailer !== undefined && { mailer: options.mailer }),
         report: (message: string, fields?: Record<string, unknown>) => options.report.info(message, fields),
@@ -1135,7 +1136,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const handleScim = scimRoutes({ access, workspaces, closeOrgViews, orgs, scim, directory: scimDirectory, origin: () => publicOrigin ?? origin });
     const handleGrants = grantRoutes({ stores, grants: stateGrants, keys, owners, revoked: (revoked) => sharedData?.revoked(revoked), orgs, signedIn, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), readForm, sendJson, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), lookOf });
     const handleMounts = mountRoutes({ grants: stateGrants, directory: stores.directory, owners, members: (userId, orgId) => orgs.members(userId, orgId), revoked: (revoked) => sharedData?.revoked(revoked), readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), sendJson });
-    const handleOrgSettings = orgSettingsRoutes({ ...orgContext, lookOf, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => turns.models });
+    const handleOrgSettings = orgSettingsRoutes({ ...orgContext, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => turns.models });
     const handleConnections = connectionRoutes({
         connections,
         orgs,
@@ -1242,7 +1243,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     /** Sign-in links mailed per address in the last ten minutes, at most three (on this server) */
     const linksMailed = new Map<string, number[]>();
     /** Mails a sign-in link to the account whose verified email this is, if any and allowed; answers what happened, never said to the person */
-    async function mailSignInLink(email: string): Promise<EmailOutcome> {
+    async function mailSignInLink(email: string, language: Language): Promise<EmailOutcome> {
         const address = email.toLowerCase();
         const now = Date.now();
         const recent = (linksMailed.get(address) ?? []).filter((at) => now - at < DEVICE_LINK_MINUTES * 60_000);
@@ -1253,7 +1254,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         // An org that signs its people in itself refuses other ways for its domains
         if ((await rules.refusal(address, undefined)) !== undefined) return 'email-refused';
         try {
-            await options.mailer?.signInLink({ to: address, link: `${publicOrigin ?? origin}/signin/link/${await deviceLinks.make(user.id)}`, minutes: DEVICE_LINK_MINUTES });
+            await options.mailer?.signInLink({ to: address, link: `${publicOrigin ?? origin}/signin/link/${await deviceLinks.make(user.id)}`, minutes: DEVICE_LINK_MINUTES, language });
             return 'email-sent';
         } catch (error) {
             options.report.info('Sign-in link email failed', { error: error instanceof Error ? error.message : String(error) });
@@ -1850,12 +1851,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             if (provider === undefined && options.mailer !== undefined) {
                 // Any other address: a one-time sign-in link by email, to the account that has it verified. The page says
                 // the same whether or not there is one (docs/design/magnetic-orgs-and-invites.md)
-                const t = textsOf(languageOf(request.headers['accept-language']));
+                const language = languageOf(request.headers['accept-language']);
+                const t = textsOf(language);
                 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                     sendAppPage(request, response, await signInPageOf(request, next, t['signin.emailInvalid']), 400);
                     return true;
                 }
-                signInReport('email', await mailSignInLink(email));
+                signInReport('email', await mailSignInLink(email, language));
                 sendAppPage(request, response, await signInPageOf(request, next, undefined, undefined, fill(t['signin.emailSent'], { email, minutes: String(DEVICE_LINK_MINUTES) })));
                 return true;
             }

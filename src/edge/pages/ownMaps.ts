@@ -258,6 +258,30 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ]
     },
     'magnetic-screens': {
+        '$.data.screens.view.x': [
+            'canvas.x'
+        ],
+        '$.data.screens.view.y': [
+            'canvas.y'
+        ],
+        '$.data.screens.view.zoom': [
+            'canvas.zoom'
+        ],
+        '$.data.screens.inset': [
+            'canvas.inset'
+        ],
+        '$.data.screens.hand': [
+            'canvas.hand'
+        ],
+        '$.data.screens.lanes': [
+            'board.columns'
+        ],
+        '$.data.screens.tiles': [
+            'board.records'
+        ],
+        '$.data.screens.names': [
+            'board.movable'
+        ],
         '$.data.screens.menu.open': [
             'screenMenu.open'
         ],

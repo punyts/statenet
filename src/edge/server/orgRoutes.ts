@@ -1,6 +1,7 @@
 import type { BudgetStore, OrgDomainStore, OrgPolicyStore, OrgSamlStore, OrgScimStore, OrgSsoStore, OrgStore } from '../stores/index.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { isOrgRole, OrgError, type PolicyChange } from '../stores/orgs.js';
+import { isOrgRole, OrgError, type OrgRole, type PolicyChange } from '../stores/orgs.js';
+import type { PageLook } from '../http/pages.js';
 import { type Mailer } from '../mail/Mailer.js';
 import type { StateUiServices } from '../../stateui/index.js';
 import type { UiToolDefinition } from '../../stateui/index.js';
@@ -25,23 +26,21 @@ export async function mailInvite(
     orgId: string,
     invite: { readonly token: string; readonly expiresAt: string },
     email: string,
-    role: string,
-    link: string
+    role: OrgRole,
+    link: string,
+    language: PageLook['language']
 ): Promise<boolean> {
     if (context.mailer === undefined) return false;
     const org = await context.orgs.get(orgId);
     if (org === undefined) return false;
     try {
-        await context.mailer.invite({ to: email.trim().toLowerCase(), orgName: org.name, inviterName: inviter.name, role: ROLE_WORDS[role] ?? role, link, expiresAt: invite.expiresAt });
+        await context.mailer.invite({ to: email.trim().toLowerCase(), orgName: org.name, inviterName: inviter.name, role, link, expiresAt: invite.expiresAt, language });
         return true;
     } catch (error) {
         context.report?.('Invite email failed', { org: orgId, error: error instanceof Error ? error.message : String(error) });
         return false;
     }
 }
-
-/** A role as an invite email says it */
-export const ROLE_WORDS: Readonly<Record<string, string>> = { owner: 'an owner', admin: 'an admin', builder: 'a builder', member: 'a member' };
 
 export interface OrgRouteContext {
     /** False: nobody makes an org (the beta: everyone is in its org); true by default */
@@ -58,6 +57,8 @@ export interface OrgRouteContext {
     readonly instances: AppInstances;
     readonly workspaces: Workspaces;
     readonly toolsOf: (services: StateUiServices) => readonly UiToolDefinition[];
+    /** How Magnetic looks and speaks to the person; an invite email is in the inviter's language */
+    readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
     /** The signed-in person of a request */
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     /** A JSON body of at most `limit` bytes, a few kilobytes by default */
@@ -231,7 +232,7 @@ export function orgRoutes(context: OrgRouteContext): (request: IncomingMessage, 
                 groups: Array.isArray(groups) ? groups.filter((group): group is string => typeof group === 'string') : []
             });
             const link = `${context.origin()}/invites/${invite.token}`;
-            const mailed = await mailInvite(context, user, match[1] as string, invite, text(body, 'email'), role, link);
+            const mailed = await mailInvite(context, user, match[1] as string, invite, text(body, 'email'), role, link, (await context.lookOf(request, user.id)).language);
             sendJson(response, 201, { id: invite.id, link, expiresAt: invite.expiresAt, mailed });
             return true;
         }

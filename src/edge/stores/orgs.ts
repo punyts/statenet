@@ -462,7 +462,7 @@ export async function inviteServerAdmins(
             context.report('Invited an admin to a server org', { org: org.slug });
             if (context.mailer === undefined) continue;
             try {
-                await context.mailer.invite({ to: email, orgName: org.name, inviterName: context.inviterName, role: 'an owner', link: `${context.origin}/invites/${invite.token}`, expiresAt: invite.expiresAt });
+                await context.mailer.invite({ to: email, orgName: org.name, inviterName: context.inviterName, role: 'owner', link: `${context.origin}/invites/${invite.token}`, expiresAt: invite.expiresAt, language: 'en' });
             } catch (error) {
                 context.report('Invite email failed', { org: org.slug, error: error instanceof Error ? error.message : String(error) });
             }
