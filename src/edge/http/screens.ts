@@ -1,5 +1,5 @@
 import { SCREEN_COLUMNS } from '../editor/EditorApp.js';
-import { SCREENS_APP, SCREENS_HEARING, SCREENS_KEYS } from '../screens/ScreensPage.js';
+import { SCREENS, SCREENS_APP, SCREENS_HEARING, SCREENS_KEYS } from '../screens/ScreensPage.js';
 import { HEARING_JS, hearingJs } from './raised.js';
 import { SCRIPT_TEXTS } from './text.js';
 
@@ -28,10 +28,11 @@ import { SCRIPT_TEXTS } from './text.js';
  *   names and the selection.
  * - **Order:** a card dragged to another place in names moves its screen there (the board's `move`). The board moves at
  *   once and `POST /edit/<id>/screens` with `order` follows; a refusal puts it back.
- * - **Menu:** a card's ⋯ button, a right click or the menu key opens its screen's menu by the pointer: work on it, its
- *   title and name, move it earlier or later, open the app on it, copy or delete it. Delete asks first, in the menu (a
- *   page's own dialog, since a browser may not show `confirm`). Any screen may be deleted: the app then opens on the
- *   next one.
+ * - **Menu:** a card's ⋯ button, a right click or the menu key opens its screen's menu, the board's dialog
+ *   `screenMenu`: work on it, its title and name, move it earlier or later, open the app on it, copy or delete it.
+ *   Delete asks first, in the dialog (a browser may not show `confirm`). Any screen may be deleted: the app then opens
+ *   on the next one. The script writes the dialog's fields (`menu`, each a node's own state, `OWN`) and does what
+ *   its buttons ask.
  * - **No screens:** with the last one deleted the board holds one card, Add a screen, which adds `home` (the app opens
  *   on it) and works on it.
  * - **Without the editor** the live app fills the window, attached in `#alone`; the editor showing attaches it on its
@@ -58,6 +59,8 @@ const editor = shell ? shell.editor : null;
 const appId = document.body.dataset.appId;
 const base = '/edit/' + encodeURIComponent(appId);
 const SCREENS_APP = ${JSON.stringify(SCREENS_APP)};
+/** The board's fields that are a node's own state: the menu's */
+const OWN = ${JSON.stringify(SCREENS.own)};
 /** The board page's element while it is mounted: the live embeddedApp's '.app' on the editor's stage */
 let holder = null;
 const alone = document.getElementById('alone');
@@ -119,9 +122,7 @@ let fitted = false;
 const places = new Map();
 /** The live app in the window, without the editor */
 let aloneApp = null;
-/** Where the pointer last went down, where a menu opened from a card goes */
-const pointer = { x: innerWidth / 2, y: innerHeight / 3 };
-addEventListener('pointerdown', (event) => { pointer.x = event.clientX; pointer.y = event.clientY; touched = true; leftCard = null; }, true);
+addEventListener('pointerdown', () => { touched = true; leftCard = null; }, true);
 /** The person has pressed or typed: before that, the live app moving screen is it opening where it was, not a step to go back from */
 let touched = false;
 /**
@@ -133,7 +134,7 @@ addEventListener('keydown', () => { touched = true; leftCard = null; }, true);
 
 function says(message) {
     editor.set({ screensStatus: message || '', noScreensStatus: !message });
-    if (menu.element) menu.status.textContent = message || '';
+    if (menuFor !== null) pageWrite({ menu: { status: message || '', noStatus: !message } });
 }
 
 function routeScreen() {
@@ -213,7 +214,7 @@ function lane(index) { return 'c' + index; }
 /** The page's data at a path below $.data.screens */
 function pageWrite(fields) {
     if (!page) return;
-    page.panel.write(Object.entries(fields).map(([name, value]) => ({ path: S + '.' + name, value })));
+    page.panel.write(ownWrites(OWN, Object.entries(fields).map(([name, value]) => ({ path: S + '.' + name, value }))));
 }
 function pageCommand(command, value) {
     if (page && page.canvas) page.panel.command(page.canvas, command, value);
@@ -607,42 +608,42 @@ async function reorder(order) {
     }
 }
 
-/** The menu of one screen, opened from its card or the panel */
-const menu = { element: null, status: null, name: null };
+/** The screen whose menu is open, or null; what was typed in its title and name fields since it opened */
+let menuFor = null;
+let menuTitle = '';
+let menuName = '';
 
 function closeMenu() {
-    if (!menu.element) return;
-    menu.element.remove();
-    menu.element = null;
-    menu.name = null;
-    removeEventListener('pointerdown', outside, true);
-    removeEventListener('keydown', escape, true);
-}
-function outside(event) { if (menu.element && !event.composedPath().includes(menu.element)) closeMenu(); }
-function escape(event) { if (event.key === 'Escape') { event.stopPropagation(); closeMenu(); } }
-
-function menuButton(text, run, className) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = text;
-    if (className) button.className = className;
-    button.addEventListener('click', () => void run());
-    return button;
+    if (menuFor === null) return;
+    menuFor = null;
+    pageWrite({ menu: { open: false } });
 }
 
-function menuField(label, value, save) {
-    const form = document.createElement('form');
-    const caption = document.createElement('label');
-    const input = document.createElement('input');
-    caption.textContent = label;
-    input.value = value;
-    const go = document.createElement('button');
-    go.type = 'submit';
-    go.textContent = T['screens.save'];
-    caption.append(input);
-    form.append(caption, go);
-    form.addEventListener('submit', (event) => { event.preventDefault(); void save(input.value.trim()); });
-    return form;
+/** Opens a screen's menu, the board's dialog, at its actions or, when confirming, at the question whether to delete it */
+function openMenu(name, confirming = false) {
+    const screen = screens.find((candidate) => candidate.name === name);
+    if (!screen || !page) return;
+    const index = slotOf(name);
+    menuFor = name;
+    menuTitle = screen.title;
+    menuName = name;
+    pageWrite({
+        menu: {
+            open: true,
+            label: fill(T['screens.menu'], { name: screen.title }),
+            workOn: fill(T['screens.workOn'], { name: screen.title }),
+            title: screen.title,
+            name,
+            question: fill(T['screens.deleteConfirm'], { name: screen.title }),
+            status: '',
+            noStatus: true,
+            confirming,
+            notConfirming: !confirming,
+            noEarlier: index <= 0,
+            noLater: index >= screens.length - 1,
+            noHome: name === start
+        }
+    });
 }
 
 /** Deletes a screen; the one worked on goes to the screen the app opens on now, or to none with the last one gone */
@@ -653,29 +654,24 @@ async function remove(name) {
     return true;
 }
 
-/** The menu's parts: its actions, or, when confirming, the question and Delete or Cancel */
-function menuParts(name, confirming) {
+/** What a press in the open menu asks for, of the screen it is open for */
+async function onMenu(heard, payload) {
+    const name = menuFor;
     const screen = screens.find((candidate) => candidate.name === name);
-    if (confirming) {
-        const question = document.createElement('p');
-        question.className = 'screen-menu-question';
-        question.textContent = fill(T['screens.deleteConfirm'], { name: screen.title });
-        const row = document.createElement('div');
-        row.className = 'screen-menu-row';
-        row.append(
-            menuButton(T['screens.delete'], async () => { if (await remove(name)) closeMenu(); }, 'danger'),
-            menuButton(T['screens.cancel'], () => closeMenu())
-        );
-        return [question, row];
-    }
-    const index = slotOf(name);
-    const parts = [
-        menuButton(fill(T['screens.workOn'], { name: screen.title }), () => { closeMenu(); press(name); }),
-        menuField(T['screens.titleLabel'], screen.title, async (title) => {
+    if (heard === 'menuClosed') { menuFor = null; return; }
+    if (heard === 'menuTitleText') { menuTitle = String(valueOf(payload) ?? ''); return; }
+    if (heard === 'menuNameText') { menuName = String(valueOf(payload) ?? ''); return; }
+    if (!screen) { closeMenu(); return; }
+    switch (heard) {
+        case 'menuWorkOn': closeMenu(); press(name); return;
+        case 'menuTitle': {
+            const title = menuTitle.trim();
             if (!title) { says(T['screens.titleRule']); return; }
             if (title !== screen.title && await change({ action: 'title', name, title })) closeMenu();
-        }),
-        menuField(T['screens.nameLabel'], name, async (to) => {
+            return;
+        }
+        case 'menuName': {
+            const to = menuName.trim();
             if (to === name) return;
             if (!NAME.test(to)) { says(T['screens.nameRule']); return; }
             const wasCurrent = current === name;
@@ -685,44 +681,16 @@ function menuParts(name, confirming) {
                 if (wasCurrent) choose(to);
                 closeMenu();
             }
-        })
-    ];
-    if (index > 0) parts.push(menuButton(T['screens.earlier'], async () => { closeMenu(); await reorder(movedTo(name, index - 1)); }));
-    if (index < screens.length - 1) parts.push(menuButton(T['screens.later'], async () => { closeMenu(); await reorder(movedTo(name, index + 1)); }));
-    if (name !== start) parts.push(menuButton(T['screens.makeHome'], async () => { if (await change({ action: 'home', name })) closeMenu(); }));
-    parts.push(menuButton(T['screens.copy'], async () => { if (await change({ action: 'copy', name, to: freeName(name + '-copy') })) closeMenu(); }));
-    parts.push(menuButton(T['screens.delete'], () => { fillMenu(name, true); }, 'danger'));
-    return parts;
-}
-
-function fillMenu(name, confirming) {
-    const status = document.createElement('p');
-    status.className = 'screen-menu-status';
-    status.setAttribute('role', 'status');
-    const parts = menuParts(name, confirming);
-    menu.element.replaceChildren(...parts, status);
-    menu.status = status;
-    const first = menu.element.querySelector('button');
-    if (first) first.focus({ preventScroll: true });
-}
-
-function openMenu(name, x, y, confirming = false) {
-    closeMenu();
-    const screen = screens.find((candidate) => candidate.name === name);
-    if (!screen) return;
-    const element = document.createElement('div');
-    element.className = 'screen-menu';
-    element.setAttribute('role', 'dialog');
-    element.setAttribute('aria-label', fill(T['screens.menu'], { name: screen.title }));
-    document.body.append(element);
-    Object.assign(menu, { element, name });
-    fillMenu(name, confirming);
-    // Inside the window, by the pointer
-    const box = element.getBoundingClientRect();
-    element.style.left = Math.max(8, Math.min(x, innerWidth - box.width - 8)) + 'px';
-    element.style.top = Math.max(8, Math.min(y, innerHeight - box.height - 8)) + 'px';
-    addEventListener('pointerdown', outside, true);
-    addEventListener('keydown', escape, true);
+            return;
+        }
+        case 'menuEarlier': closeMenu(); await reorder(movedTo(name, slotOf(name) - 1)); return;
+        case 'menuLater': closeMenu(); await reorder(movedTo(name, slotOf(name) + 1)); return;
+        case 'menuHome': if (await change({ action: 'home', name })) closeMenu(); return;
+        case 'menuCopy': if (await change({ action: 'copy', name, to: freeName(name + '-copy') })) closeMenu(); return;
+        case 'menuDelete': openMenu(name, true); return;
+        case 'menuConfirm': if (await remove(name)) closeMenu(); return;
+        case 'menuCancel': closeMenu(); return;
+    }
 }
 
 /**
@@ -782,7 +750,7 @@ function screenOf(payload) {
 async function onBoard(name, payload) {
     switch (name) {
         case 'press': { const screen = screenOf(payload); if (screen) press(screen); return; }
-        case 'menu': { const screen = screenOf(payload); if (screen) openMenu(screen, pointer.x, pointer.y); return; }
+        case 'menu': { const screen = screenOf(payload); if (screen) openMenu(screen); return; }
         case 'deselect': deselect(); return;
         case 'canvas': deselect(); return;
         // Space pressed and released on the canvas, whose own bindings set its hand: the inspector's shield lets presses through meanwhile
@@ -812,6 +780,7 @@ async function onBoard(name, payload) {
             followView();
             return;
         }
+        default: if (name.startsWith('menu')) await onMenu(name, payload);
     }
 }
 
@@ -855,9 +824,8 @@ async function onHeard(name, payload) {
             return;
         }
         case 'screenDelete': {
-            // The question is the page's own, by the middle of the window: a browser may not show confirm
-            if (!current) return;
-            openMenu(current, innerWidth / 2 - 130, innerHeight / 3, true);
+            // The question is the board's dialog: a browser may not show confirm
+            if (current && await mountPage()) openMenu(current, true);
             return;
         }
     }

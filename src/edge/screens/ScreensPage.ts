@@ -25,7 +25,20 @@ export const SCREENS_HEARING: Hearing = {
     'canvas.press': { name: 'canvas' },
     'board.move': { name: 'move' },
     'canvas.key.space': { name: 'hand', send: 'on' },
-    'canvas.keyup.space': { name: 'hand', send: 'off' }
+    'canvas.keyup.space': { name: 'hand', send: 'off' },
+    'screenMenu.close': { name: 'menuClosed' },
+    'menuWorkOn.press': { name: 'menuWorkOn' },
+    'menuTitle.change': { name: 'menuTitleText' },
+    'menuTitleSave.press': { name: 'menuTitle' },
+    'menuName.change': { name: 'menuNameText' },
+    'menuNameSave.press': { name: 'menuName' },
+    'menuEarlier.press': { name: 'menuEarlier' },
+    'menuLater.press': { name: 'menuLater' },
+    'menuHome.press': { name: 'menuHome' },
+    'menuCopy.press': { name: 'menuCopy' },
+    'menuDelete.press': { name: 'menuDelete' },
+    'menuConfirm.press': { name: 'menuConfirm' },
+    'menuCancel.press': { name: 'menuCancel' }
 };
 
 /** The screens board's contract with `screens.ts` */

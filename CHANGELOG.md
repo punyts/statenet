@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The screen menu is the board's dialog.** A card's ⋯, a right click and the panel's Delete open `screenMenu` on
+  the `magnetic-screens` page, whose fields are its nodes' own state (`PAGE_OWN`); `screens.ts` writes them and hears
+  its buttons (`SCREENS_HEARING`) instead of drawing a menu with `createElement`. The menu opens in the middle of the
+  window, no longer by the pointer, and its styles in `shell.ts` are gone. Covered by e2e `screens.spec.ts`.
 - **Every page of Magnetic is a StateUI app of the system seed** (docs/design/magnetic-pages-stateui.md). Breaking:
   the pages written as HTML in `src/edge/http/` are gone (`orgSettings.ts`, `billingPage.ts`, `connectionsPage.ts`,
   `dataPage.ts`, `requestsPage.ts`, `betaPage.ts`, `privacy.ts`, `busyPage.ts`, `sendPage`, `MAGNETIC_PAGE_CSP` and

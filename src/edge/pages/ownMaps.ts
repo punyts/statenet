@@ -257,7 +257,47 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'boardPane.hidden'
         ]
     },
-    'magnetic-screens': {},
+    'magnetic-screens': {
+        '$.data.screens.menu.open': [
+            'screenMenu.open'
+        ],
+        '$.data.screens.menu.label': [
+            'screenMenu._title'
+        ],
+        '$.data.screens.menu.confirming': [
+            'actionsPart.hidden'
+        ],
+        '$.data.screens.menu.workOn': [
+            'menuWorkOn._title'
+        ],
+        '$.data.screens.menu.title': [
+            'menuTitle.value'
+        ],
+        '$.data.screens.menu.name': [
+            'menuName.value'
+        ],
+        '$.data.screens.menu.noEarlier': [
+            'menuEarlier.hidden'
+        ],
+        '$.data.screens.menu.noLater': [
+            'menuLater.hidden'
+        ],
+        '$.data.screens.menu.noHome': [
+            'menuHome.hidden'
+        ],
+        '$.data.screens.menu.notConfirming': [
+            'confirmPart.hidden'
+        ],
+        '$.data.screens.menu.question': [
+            'questionPart._text'
+        ],
+        '$.data.screens.menu.status': [
+            'statusPart._text'
+        ],
+        '$.data.screens.menu.noStatus': [
+            'statusPart.hidden'
+        ]
+    },
     'magnetic-statenet': {
         '$.data.statenet.noStatus': [
             'statusPart.hidden'

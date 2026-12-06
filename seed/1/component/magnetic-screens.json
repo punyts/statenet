@@ -189,6 +189,205 @@
               },
               "@id": "board"
             }
+          },
+          "menu": {
+            "component": "modal",
+            "width": "sm",
+            "open": false,
+            "_title": "",
+            "_closeLabel": "Cancel",
+            "@id": "screenMenu",
+            "body": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "column",
+                "gap": "md"
+              },
+              "children": {
+                "actions": {
+                  "component": "panel",
+                  "padding": "none",
+                  "hidden": false,
+                  "layout": {
+                    "type": "column",
+                    "gap": "md"
+                  },
+                  "children": {
+                    "workOn": {
+                      "component": "button",
+                      "variant": "soft",
+                      "_title": "",
+                      "tone": "accent",
+                      "@id": "menuWorkOn"
+                    },
+                    "title": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "end",
+                        "wrap": true
+                      },
+                      "children": {
+                        "field": {
+                          "component": "textField",
+                          "_label": "Title",
+                          "value": "",
+                          "placement": {
+                            "grow": 1
+                          },
+                          "@id": "menuTitle"
+                        },
+                        "save": {
+                          "component": "button",
+                          "variant": "soft",
+                          "_title": "Save",
+                          "@id": "menuTitleSave"
+                        }
+                      }
+                    },
+                    "name": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "end",
+                        "wrap": true
+                      },
+                      "children": {
+                        "field": {
+                          "component": "textField",
+                          "_label": "Name",
+                          "value": "",
+                          "placement": {
+                            "grow": 1
+                          },
+                          "@id": "menuName"
+                        },
+                        "save": {
+                          "component": "button",
+                          "variant": "soft",
+                          "_title": "Save",
+                          "@id": "menuNameSave"
+                        }
+                      }
+                    },
+                    "order": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "end",
+                        "wrap": true
+                      },
+                      "children": {
+                        "earlier": {
+                          "component": "button",
+                          "variant": "soft",
+                          "_title": "Move earlier",
+                          "hidden": true,
+                          "@id": "menuEarlier"
+                        },
+                        "later": {
+                          "component": "button",
+                          "variant": "soft",
+                          "_title": "Move later",
+                          "hidden": true,
+                          "@id": "menuLater"
+                        }
+                      }
+                    },
+                    "more": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "end",
+                        "wrap": true
+                      },
+                      "children": {
+                        "home": {
+                          "component": "button",
+                          "variant": "soft",
+                          "_title": "Open on it",
+                          "hidden": true,
+                          "@id": "menuHome"
+                        },
+                        "copy": {
+                          "component": "button",
+                          "variant": "soft",
+                          "_title": "Copy",
+                          "@id": "menuCopy"
+                        },
+                        "remove": {
+                          "component": "button",
+                          "variant": "soft",
+                          "_title": "Delete",
+                          "tone": "danger",
+                          "@id": "menuDelete"
+                        }
+                      }
+                    }
+                  },
+                  "@id": "actionsPart"
+                },
+                "confirm": {
+                  "component": "panel",
+                  "padding": "none",
+                  "hidden": true,
+                  "layout": {
+                    "type": "column",
+                    "gap": "md"
+                  },
+                  "children": {
+                    "question": {
+                      "component": "text",
+                      "_text": "",
+                      "@id": "questionPart"
+                    },
+                    "answer": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "end",
+                        "wrap": true
+                      },
+                      "children": {
+                        "remove": {
+                          "component": "button",
+                          "variant": "solid",
+                          "_title": "Delete",
+                          "tone": "danger",
+                          "@id": "menuConfirm"
+                        },
+                        "cancel": {
+                          "component": "button",
+                          "variant": "ghost",
+                          "_title": "Cancel",
+                          "@id": "menuCancel"
+                        }
+                      }
+                    }
+                  },
+                  "@id": "confirmPart"
+                },
+                "status": {
+                  "component": "text",
+                  "textRole": "caption",
+                  "tone": "danger",
+                  "_text": "",
+                  "hidden": true,
+                  "@id": "statusPart"
+                }
+              }
+            }
           }
         }
       },
@@ -207,6 +406,84 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            },
+            "menu": {
+              "_title": "",
+              "_closeLabel": "Abbrechen",
+              "body": {
+                "children": {
+                  "actions": {
+                    "children": {
+                      "workOn": {
+                        "_title": ""
+                      },
+                      "title": {
+                        "children": {
+                          "field": {
+                            "_label": "Titel"
+                          },
+                          "save": {
+                            "_title": "Speichern"
+                          }
+                        }
+                      },
+                      "name": {
+                        "children": {
+                          "field": {
+                            "_label": "Name"
+                          },
+                          "save": {
+                            "_title": "Speichern"
+                          }
+                        }
+                      },
+                      "order": {
+                        "children": {
+                          "earlier": {
+                            "_title": "Nach vorn"
+                          },
+                          "later": {
+                            "_title": "Nach hinten"
+                          }
+                        }
+                      },
+                      "more": {
+                        "children": {
+                          "home": {
+                            "_title": "Damit öffnen"
+                          },
+                          "copy": {
+                            "_title": "Kopieren"
+                          },
+                          "remove": {
+                            "_title": "Löschen"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "confirm": {
+                    "children": {
+                      "question": {
+                        "_text": ""
+                      },
+                      "answer": {
+                        "children": {
+                          "remove": {
+                            "_title": "Löschen"
+                          },
+                          "cancel": {
+                            "_title": "Abbrechen"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "status": {
+                    "_text": ""
                   }
                 }
               }
@@ -230,6 +507,84 @@
                   }
                 }
               }
+            },
+            "menu": {
+              "_title": "",
+              "_closeLabel": "Annuler",
+              "body": {
+                "children": {
+                  "actions": {
+                    "children": {
+                      "workOn": {
+                        "_title": ""
+                      },
+                      "title": {
+                        "children": {
+                          "field": {
+                            "_label": "Titre"
+                          },
+                          "save": {
+                            "_title": "Enregistrer"
+                          }
+                        }
+                      },
+                      "name": {
+                        "children": {
+                          "field": {
+                            "_label": "Nom"
+                          },
+                          "save": {
+                            "_title": "Enregistrer"
+                          }
+                        }
+                      },
+                      "order": {
+                        "children": {
+                          "earlier": {
+                            "_title": "Avancer"
+                          },
+                          "later": {
+                            "_title": "Reculer"
+                          }
+                        }
+                      },
+                      "more": {
+                        "children": {
+                          "home": {
+                            "_title": "Ouvrir dessus"
+                          },
+                          "copy": {
+                            "_title": "Copier"
+                          },
+                          "remove": {
+                            "_title": "Supprimer"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "confirm": {
+                    "children": {
+                      "question": {
+                        "_text": ""
+                      },
+                      "answer": {
+                        "children": {
+                          "remove": {
+                            "_title": "Supprimer"
+                          },
+                          "cancel": {
+                            "_title": "Annuler"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "status": {
+                    "_text": ""
+                  }
+                }
+              }
             }
           }
         },
@@ -247,6 +602,84 @@
                         }
                       }
                     }
+                  }
+                }
+              }
+            },
+            "menu": {
+              "_title": "",
+              "_closeLabel": "Cancelar",
+              "body": {
+                "children": {
+                  "actions": {
+                    "children": {
+                      "workOn": {
+                        "_title": ""
+                      },
+                      "title": {
+                        "children": {
+                          "field": {
+                            "_label": "Título"
+                          },
+                          "save": {
+                            "_title": "Guardar"
+                          }
+                        }
+                      },
+                      "name": {
+                        "children": {
+                          "field": {
+                            "_label": "Nombre"
+                          },
+                          "save": {
+                            "_title": "Guardar"
+                          }
+                        }
+                      },
+                      "order": {
+                        "children": {
+                          "earlier": {
+                            "_title": "Mover antes"
+                          },
+                          "later": {
+                            "_title": "Mover después"
+                          }
+                        }
+                      },
+                      "more": {
+                        "children": {
+                          "home": {
+                            "_title": "Abrir en ella"
+                          },
+                          "copy": {
+                            "_title": "Copiar"
+                          },
+                          "remove": {
+                            "_title": "Eliminar"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "confirm": {
+                    "children": {
+                      "question": {
+                        "_text": ""
+                      },
+                      "answer": {
+                        "children": {
+                          "remove": {
+                            "_title": "Eliminar"
+                          },
+                          "cancel": {
+                            "_title": "Cancelar"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "status": {
+                    "_text": ""
                   }
                 }
               }

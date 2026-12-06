@@ -136,20 +136,6 @@ body.shell.editing .alone { display: none; }
 /* The whole page is what a zoom to or from a board grows or shrinks (zoom.ts) */
 body.shell { view-transition-name: zoom; }
 /* A screen's menu, opened from its tile */
-.screen-menu { position: fixed; z-index: 5; display: flex; flex-direction: column; gap: 2px; min-width: 220px; max-width: 280px; padding: 6px; border-radius: 10px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); border: 1px solid var(--dot); font: 13px system-ui, sans-serif; }
-.screen-menu > button { text-align: left; padding: 6px 8px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.screen-menu > button:hover, .screen-menu > button:focus-visible { background: var(--soft); outline: none; }
-.screen-menu form { display: flex; align-items: end; gap: 6px; padding: 4px 8px; }
-.screen-menu label { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; color: var(--muted); font-size: 12px; }
-.screen-menu input { padding: 4px 6px; border: 1px solid var(--dot); border-radius: 6px; background: var(--paper); color: var(--ink); font: 13px system-ui, sans-serif; }
-.screen-menu form button { padding: 4px 8px; border: 0; border-radius: 6px; background: var(--soft); color: var(--accent); font: inherit; cursor: pointer; }
-.screen-menu > button.danger, .screen-menu-row button.danger { color: #c62828; }
-.screen-menu-question { margin: 0; padding: 6px 8px; }
-.screen-menu-row { display: flex; gap: 6px; justify-content: flex-end; padding: 4px 8px; }
-.screen-menu-row button { padding: 6px 10px; border: 1px solid var(--dot); border-radius: 6px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
-.screen-menu-row button.danger { border-color: #c62828; }
-.screen-menu-status { margin: 0; padding: 0 8px; color: #c62828; font-size: 12px; }
-.screen-menu-status:empty { display: none; }
 body.view.shell[data-status]::after { top: 0.9rem; right: auto; left: 50%; transform: translateX(-50%); padding: 0.3rem 0.7rem; border-radius: 1rem; background: var(--paper); box-shadow: var(--shadow); z-index: 3; }
 .hint { position: fixed; z-index: 4; left: 50%; bottom: 1rem; transform: translateX(-50%); margin: 0; padding: 0.45rem 0.9rem; border-radius: 1rem; background: var(--ink); color: var(--paper); font: 0.85rem system-ui, sans-serif; box-shadow: var(--shadow); transition: opacity 0.4s; pointer-events: none; }
 .hint[hidden] { display: none; }
