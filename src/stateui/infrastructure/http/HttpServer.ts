@@ -121,6 +121,11 @@ export interface HttpServerOptions {
      */
     readonly routes?: (request: IncomingMessage, response: ServerResponse) => Promise<boolean>;
     /**
+     * A page in place of the error's JSON, for an error of a `GET` a browser opens as a page (`Accept` names `text/html`):
+     * true when it answered. Absent, or false, or throwing: the JSON answer
+     */
+    readonly htmlError?: (request: IncomingMessage, response: ServerResponse, status: number) => Promise<boolean>;
+    /**
      * Whether a `POST` to this path of the main origin is taken from a page of another origin, such as a SAML identity
      * provider's answer, which the browser posts from the provider's page. Every other request with an `Origin` of
      * another host is refused. The route itself must check what it is sent
@@ -614,7 +619,18 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
         }
     }
 
-    const handler = (handle: (request: IncomingMessage, response: ServerResponse) => Promise<void>) => (request: IncomingMessage, response: ServerResponse) => {
+    /** The error page for a browser opening a page, when the embedding server has one and it answered */
+    async function answeredAsPage(request: IncomingMessage, response: ServerResponse, status: number): Promise<boolean> {
+        if (options.htmlError === undefined || request.method !== 'GET' || !/text\/html/.test(request.headers.accept ?? '')) return false;
+        try {
+            return await options.htmlError(request, response, status);
+        } catch {
+            return false;
+        }
+    }
+
+    /** The answer of a server: `pages` on the main origin, where an error a browser opens as a page may be a page */
+    const handler = (handle: (request: IncomingMessage, response: ServerResponse) => Promise<void>, pages: boolean) => (request: IncomingMessage, response: ServerResponse) => {
         void (async () => {
             try {
                 if (!hostAllowed(request)) throw new HttpError(403, 'The Host header is not one this server answers to', 'forbidden_host');
@@ -625,12 +641,10 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
                     response.end();
                     return;
                 }
-                if (error instanceof HttpError) {
-                    sendError(response, error);
-                    return;
-                }
-                report.info('Request failed', { path: request.url?.split('?')[0], error: error instanceof Error ? error.message : String(error) });
-                sendError(response, new HttpError(500, 'Internal error', 'internal_error'));
+                const failed = error instanceof HttpError ? error : new HttpError(500, 'Internal error', 'internal_error');
+                if (!(error instanceof HttpError)) report.info('Request failed', { path: request.url?.split('?')[0], error: error instanceof Error ? error.message : String(error) });
+                if (pages && (await answeredAsPage(request, response, failed.status))) return;
+                sendError(response, failed);
             }
         })();
     };
@@ -786,8 +800,8 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
         await new Promise<void>((resolve) => target.close(() => resolve()));
     };
 
-    const server: Server = createServer(handler(route));
-    const runtimeServer: Server = createServer(handler(runtimeRoute));
+    const server: Server = createServer(handler(route, true));
+    const runtimeServer: Server = createServer(handler(runtimeRoute, false));
     const upgrade = (request: IncomingMessage, socket: Duplex, head: Buffer): void => {
         socket.on('error', () => socket.destroy());
         syncUpgrade(request, socket, head).catch((error: unknown) => {
@@ -810,8 +824,8 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
     if (options.network !== undefined) {
         // The same two ports on the network address, over TLS
         const tls = { key: options.network.key, cert: options.network.cert };
-        const networkServer = createSecureServer(tls, handler(route)) as unknown as Server;
-        const networkRuntime = createSecureServer(tls, handler(runtimeRoute)) as unknown as Server;
+        const networkServer = createSecureServer(tls, handler(route, true)) as unknown as Server;
+        const networkRuntime = createSecureServer(tls, handler(runtimeRoute, false)) as unknown as Server;
         networkServer.on('upgrade', upgrade);
         try {
             const at = await listen(networkServer, mainPort, options.network.host);

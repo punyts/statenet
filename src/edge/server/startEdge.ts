@@ -60,6 +60,7 @@ import { adminRoutes } from './adminRoutes.js';
 import { betaRoutes } from './betaRoutes.js';
 import { inviteRoutes } from './inviteRoutes.js';
 import { BUSY_TITLES, isInstanceBusy } from '../http/busy.js';
+import { ERROR_PAGE, ERROR_TITLES, errorKindOf, errorPageData } from '../http/errorPage.js';
 import { Stripe } from '../billing/Stripe.js';
 import type { StripeOptions } from '../billing/Stripe.js';
 import { orgTextsOf } from '../http/orgText.js';
@@ -159,6 +160,7 @@ const SEEDED_PAGES: readonly SeededPage[] = [
     { name: 'magnetic-beta', title: 'The beta link' },
     { name: 'magnetic-privacy', title: 'Privacy' },
     { name: 'magnetic-busy', title: 'Busy, try again' },
+    { name: ERROR_PAGE, title: 'Not found, refused or failed' },
     { name: 'magnetic-billing', title: 'Agent use' },
     { name: 'magnetic-connections', title: 'Connections' },
     { name: 'magnetic-data', title: 'Data' },
@@ -2756,6 +2758,16 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 sendAppPage(request, response, appPage({ look, title: `${BUSY_TITLES[look.language] ?? BUSY_TITLES.en} · Magnetic`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app, data }), 503);
                 return true;
             }
+        },
+        // A page a browser opens that leads nowhere, is refused or fails: the seeded page `magnetic-error` in the person's
+        // language, with the way back to Magnetic, in place of the error's JSON
+        htmlError: async (request, response, status) => {
+            const kind = errorKindOf(status);
+            const look: PageLook = { language: languageOf(request.headers['accept-language']), mode: 'system' };
+            const app = await seedPages.document(ERROR_PAGE, { blueprint: wantsDefault(request) });
+            const title = `${ERROR_TITLES[kind][look.language] ?? ERROR_TITLES[kind].en} · Magnetic`;
+            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app, data: errorPageData(kind, safeNext(request.url)) }), status);
+            return true;
         },
         socketMessagesPerSecond: options.socketMessagesPerSecond ?? DEFAULT_SOCKET_MESSAGES_PER_SECOND,
         runtime,

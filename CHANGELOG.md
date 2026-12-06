@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **A page that leads nowhere, is refused or fails is a page.** `startHttpServer` takes `htmlError`, asked for an
+  error of a `GET` a browser opens as a page on the main origin; the edge answers it with the seeded app
+  `magnetic-error` (`http/errorPage.ts`) in the person's language, with Back to Magnetic and, for a failure, Try
+  again. Requests that ask for JSON still get `{ error, message }`. Covered by magnetic's `sitePages.test.ts`.
 - **The screen menu is the board's dialog.** A card's ⋯, a right click and the panel's Delete open `screenMenu` on
   the `magnetic-screens` page, whose fields are its nodes' own state (`PAGE_OWN`); `screens.ts` writes them and hears
   its buttons (`SCREENS_HEARING`) instead of drawing a menu with `createElement`. The menu opens in the middle of the
