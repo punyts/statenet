@@ -1,0 +1,681 @@
+{
+  "@part": {
+    "id": "62ebc215-2eb4-544c-9a3d-3ddc3855579c",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Requests",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "requests": {
+        "model": "magnetic-requests",
+        "scope": "person"
+      },
+      "requestList": {
+        "model": "magnetic-request",
+        "scope": "person"
+      },
+      "changes": {
+        "model": "magnetic-request-change",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Requests",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "lg",
+        "layout": {
+          "type": "grid",
+          "cols": 12,
+          "collapseBelow": "md"
+        },
+        "children": {
+          "page": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "col": 3,
+              "span": 8
+            },
+            "layout": {
+              "type": "column",
+              "gap": "lg"
+            },
+            "children": {
+              "head": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "center"
+                },
+                "children": {
+                  "brand": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": {
+                      "logo": {
+                        "component": "image",
+                        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHRpdGxlPk1hZ25ldGljPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzZDJmZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2EyZmQ2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDwhLS0gVGhlIG1hZ25ldDogYW4gYXJjaCB3aG9zZSBsZWdzIGVuZCBpbiB3YXJtIHBvbGVzIC0tPgogIDxwYXRoIGQ9Ik0xNjYgMzI2IFYyMDYgQTkwIDkwIDAgMCAxIDM0NiAyMDYgVjMyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjcyIi8+CiAgPHJlY3QgeD0iMTMwIiB5PSIyODYiIHdpZHRoPSI3MiIgaGVpZ2h0PSI0NCIgZmlsbD0iI2ZmN2E1OSIvPgogIDxyZWN0IHg9IjMxMCIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iNDQiIGZpbGw9IiNmZjdhNTkiLz4KICA8IS0tIFRoZSBwdWxsOiBhIGJ1aWxkaW5nIGJsb2NrIGRyYXduIHVwIHRvd2FyZCB0aGUgcG9sZXMgLS0+CiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyI+CiAgICA8bGluZSB4MT0iMjI2IiB5MT0iMzUwIiB4Mj0iMjI2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iMzQ0IiB4Mj0iMjU2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjg2IiB5MT0iMzUwIiB4Mj0iMjg2IiB5Mj0iMzY2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjIwNiIgeT0iMzg0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIyMjIiIHk9IjQwMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzNkMmZkNiIvPgogIDxyZWN0IHg9IjIyMiIgeT0iNDIwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjN2EyZmQ2IiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+Cg==",
+                        "decorative": true,
+                        "ratio": "1:1",
+                        "fit": "contain",
+                        "placement": {
+                          "height": "40px"
+                        }
+                      },
+                      "name": {
+                        "component": "text",
+                        "textRole": "display",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "_text": "Magnetic"
+                      }
+                    },
+                    "placement": {
+                      "grow": 1
+                    }
+                  },
+                  "home": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "size": "sm",
+                    "icon": "arrow-left",
+                    "_title": "Your apps"
+                  }
+                }
+              },
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "element": "h1",
+                "_text": "Requests"
+              },
+              "intro": {
+                "component": "text",
+                "muted": true,
+                "_text": "Changes people using your apps asked for. Nothing is saved until you approve it."
+              },
+              "notice": {
+                "component": "alert",
+                "tone": "success",
+                "<-_text": "$.data.requests.notice",
+                "hidden": true
+              },
+              "error": {
+                "component": "alert",
+                "tone": "danger",
+                "<-_text": "$.data.requests.error",
+                "hidden": true
+              },
+              "list": {
+                "component": "table",
+                "<-items": "$.data.requestList",
+                "_empty": "No changes wait for your approval.",
+                "columns": {
+                  "dataset": {
+                    "_title": "Dataset",
+                    "field": "dataset"
+                  },
+                  "by": {
+                    "_title": "Asked by",
+                    "field": "by"
+                  },
+                  "at": {
+                    "_title": "Asked",
+                    "field": "at",
+                    "hideBelow": "md"
+                  },
+                  "until": {
+                    "_title": "Waits until",
+                    "field": "until",
+                    "hideBelow": "md"
+                  },
+                  "open": {
+                    "_title": "",
+                    "width": "96px",
+                    "cell": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "soft",
+                      "_title": "Open",
+                      "on": {
+                        "press": {
+                          "command": "set",
+                          "target": "$.data.requests.go",
+                          "value": "$row.href"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "detail": {
+                "component": "panel",
+                "bordered": true,
+                "hidden": true,
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {
+                  "title": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "element": "h2",
+                    "<-_text": "$.data.requests.detailTitle"
+                  },
+                  "by": {
+                    "component": "text",
+                    "muted": true,
+                    "<-_text": "$.data.requests.detailBy"
+                  },
+                  "heading": {
+                    "component": "text",
+                    "textRole": "label",
+                    "<-_text": "$.data.requests.heading"
+                  },
+                  "changes": {
+                    "component": "table",
+                    "<-items": "$.data.changes",
+                    "columns": {
+                      "name": {
+                        "_title": "Field",
+                        "field": "name"
+                      },
+                      "now": {
+                        "_title": "Now",
+                        "field": "now"
+                      },
+                      "asked": {
+                        "_title": "Asked for",
+                        "field": "asked"
+                      }
+                    }
+                  },
+                  "note": {
+                    "component": "textareaField",
+                    "rows": 2,
+                    "maxLength": 500,
+                    "_label": "A note for them (optional)",
+                    "<-value": "$.data.requests.note"
+                  },
+                  "actions": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "wrap": true
+                    },
+                    "children": {
+                      "approve": {
+                        "component": "button",
+                        "variant": "solid",
+                        "_title": "Approve"
+                      },
+                      "reject": {
+                        "component": "button",
+                        "variant": "outline",
+                        "_title": "Reject"
+                      },
+                      "back": {
+                        "component": "button",
+                        "variant": "ghost",
+                        "_title": "Requests"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Deine Apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Anfragen"
+                },
+                "intro": {
+                  "_text": "Änderungen, um die Personen gebeten haben, die deine Apps nutzen. Nichts wird gespeichert, bevor du zustimmst."
+                },
+                "list": {
+                  "_empty": "Keine Änderungen warten auf deine Zustimmung.",
+                  "columns": {
+                    "dataset": {
+                      "_title": "Datensatz"
+                    },
+                    "by": {
+                      "_title": "Angefragt von"
+                    },
+                    "at": {
+                      "_title": "Angefragt"
+                    },
+                    "until": {
+                      "_title": "Wartet bis"
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Öffnen"
+                      }
+                    }
+                  }
+                },
+                "detail": {
+                  "children": {
+                    "changes": {
+                      "columns": {
+                        "name": {
+                          "_title": "Feld"
+                        },
+                        "now": {
+                          "_title": "Jetzt"
+                        },
+                        "asked": {
+                          "_title": "Angefragt"
+                        }
+                      }
+                    },
+                    "note": {
+                      "_label": "Eine Notiz für sie (optional)"
+                    },
+                    "actions": {
+                      "children": {
+                        "approve": {
+                          "_title": "Zustimmen"
+                        },
+                        "reject": {
+                          "_title": "Ablehnen"
+                        },
+                        "back": {
+                          "_title": "Anfragen"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Vos apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Demandes"
+                },
+                "intro": {
+                  "_text": "Les changements demandés par les personnes qui utilisent vos apps. Rien n’est enregistré avant votre accord."
+                },
+                "list": {
+                  "_empty": "Aucun changement n’attend votre accord.",
+                  "columns": {
+                    "dataset": {
+                      "_title": "Jeu de données"
+                    },
+                    "by": {
+                      "_title": "Demandé par"
+                    },
+                    "at": {
+                      "_title": "Demandé"
+                    },
+                    "until": {
+                      "_title": "Attend jusqu’au"
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Ouvrir"
+                      }
+                    }
+                  }
+                },
+                "detail": {
+                  "children": {
+                    "changes": {
+                      "columns": {
+                        "name": {
+                          "_title": "Champ"
+                        },
+                        "now": {
+                          "_title": "Maintenant"
+                        },
+                        "asked": {
+                          "_title": "Demandé"
+                        }
+                      }
+                    },
+                    "note": {
+                      "_label": "Une note pour eux (facultatif)"
+                    },
+                    "actions": {
+                      "children": {
+                        "approve": {
+                          "_title": "Accepter"
+                        },
+                        "reject": {
+                          "_title": "Refuser"
+                        },
+                        "back": {
+                          "_title": "Demandes"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Tus apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Solicitudes"
+                },
+                "intro": {
+                  "_text": "Los cambios que pidieron las personas que usan tus apps. Nada se guarda hasta que lo apruebes."
+                },
+                "list": {
+                  "_empty": "Ningún cambio espera tu aprobación.",
+                  "columns": {
+                    "dataset": {
+                      "_title": "Conjunto de datos"
+                    },
+                    "by": {
+                      "_title": "Pedido por"
+                    },
+                    "at": {
+                      "_title": "Pedido"
+                    },
+                    "until": {
+                      "_title": "Espera hasta"
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Abrir"
+                      }
+                    }
+                  }
+                },
+                "detail": {
+                  "children": {
+                    "changes": {
+                      "columns": {
+                        "name": {
+                          "_title": "Campo"
+                        },
+                        "now": {
+                          "_title": "Ahora"
+                        },
+                        "asked": {
+                          "_title": "Pedido"
+                        }
+                      }
+                    },
+                    "note": {
+                      "_label": "Una nota para ellos (opcional)"
+                    },
+                    "actions": {
+                      "children": {
+                        "approve": {
+                          "_title": "Aprobar"
+                        },
+                        "reject": {
+                          "_title": "Rechazar"
+                        },
+                        "back": {
+                          "_title": "Solicitudes"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "logic": {
+    "rules": {
+      "home": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.head.children.home.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/"
+          }
+        ]
+      },
+      "show-notice": {
+        "when": {
+          "path": "$.data.requests.notice"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.notice.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-error": {
+        "when": {
+          "path": "$.data.requests.error"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.error.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-list": {
+        "when": {
+          "path": "$.data.requests.listing"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.list.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-detail": {
+        "when": {
+          "path": "$.data.requests.opened"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.detail.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "open": {
+        "when": {
+          "path": "$.data.requests.go",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.requests.go"
+          }
+        ]
+      },
+      "approve": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.detail.children.actions.children.approve.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.requests.decide",
+            "value": {
+              "request": {
+                "w": "{{ $.data.requests.workspace }}",
+                "d": "{{ $.data.requests.dataset }}",
+                "id": "{{ $.data.requests.id }}",
+                "do": "approve",
+                "note": "{{ $.data.requests.note }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "reject": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.detail.children.actions.children.reject.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.requests.decide",
+            "value": {
+              "request": {
+                "w": "{{ $.data.requests.workspace }}",
+                "d": "{{ $.data.requests.dataset }}",
+                "id": "{{ $.data.requests.id }}",
+                "do": "reject",
+                "note": "{{ $.data.requests.note }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "back": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.detail.children.actions.children.back.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/requests"
+          }
+        ]
+      },
+      "decide-next": {
+        "when": {
+          "path": "$.data.requests.decide.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.requests.decide.value.next"
+          }
+        ]
+      },
+      "decide-error": {
+        "when": {
+          "path": "$.data.requests.decide.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.requests.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.requests.notice",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "effects": {
+      "decide": {
+        "request": "$.data.requests.decide.request",
+        "method": "POST",
+        "route": "/requests/{w}/{d}/{id}",
+        "status": "$.data.requests.decide.status",
+        "value": "$.data.requests.decide.value",
+        "error": "$.data.requests.decide.error"
+      }
+    }
+  }
+}

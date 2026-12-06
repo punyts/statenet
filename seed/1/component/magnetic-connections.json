@@ -1,0 +1,2367 @@
+{
+  "@part": {
+    "id": "d8ff746a-9e42-50c8-a4d2-c9cd052136b3",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Connections",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "connectionPage": {
+        "model": "magnetic-connections",
+        "scope": "person"
+      },
+      "workspaces": {
+        "model": "magnetic-connections-workspace",
+        "scope": "person"
+      },
+      "connections": {
+        "model": "magnetic-connection-entry",
+        "scope": "person"
+      },
+      "endpoints": {
+        "model": "magnetic-endpoint",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Connections",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "lg",
+        "layout": {
+          "type": "grid",
+          "cols": 12,
+          "collapseBelow": "md"
+        },
+        "children": {
+          "page": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "col": 3,
+              "span": 8
+            },
+            "layout": {
+              "type": "column",
+              "gap": "lg"
+            },
+            "children": {
+              "head": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "center"
+                },
+                "children": {
+                  "brand": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": {
+                      "logo": {
+                        "component": "image",
+                        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHRpdGxlPk1hZ25ldGljPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzZDJmZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2EyZmQ2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDwhLS0gVGhlIG1hZ25ldDogYW4gYXJjaCB3aG9zZSBsZWdzIGVuZCBpbiB3YXJtIHBvbGVzIC0tPgogIDxwYXRoIGQ9Ik0xNjYgMzI2IFYyMDYgQTkwIDkwIDAgMCAxIDM0NiAyMDYgVjMyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjcyIi8+CiAgPHJlY3QgeD0iMTMwIiB5PSIyODYiIHdpZHRoPSI3MiIgaGVpZ2h0PSI0NCIgZmlsbD0iI2ZmN2E1OSIvPgogIDxyZWN0IHg9IjMxMCIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iNDQiIGZpbGw9IiNmZjdhNTkiLz4KICA8IS0tIFRoZSBwdWxsOiBhIGJ1aWxkaW5nIGJsb2NrIGRyYXduIHVwIHRvd2FyZCB0aGUgcG9sZXMgLS0+CiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyI+CiAgICA8bGluZSB4MT0iMjI2IiB5MT0iMzUwIiB4Mj0iMjI2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iMzQ0IiB4Mj0iMjU2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjg2IiB5MT0iMzUwIiB4Mj0iMjg2IiB5Mj0iMzY2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjIwNiIgeT0iMzg0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIyMjIiIHk9IjQwMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzNkMmZkNiIvPgogIDxyZWN0IHg9IjIyMiIgeT0iNDIwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjN2EyZmQ2IiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+Cg==",
+                        "decorative": true,
+                        "ratio": "1:1",
+                        "fit": "contain",
+                        "placement": {
+                          "height": "40px"
+                        }
+                      },
+                      "name": {
+                        "component": "text",
+                        "textRole": "display",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "_text": "Magnetic"
+                      }
+                    },
+                    "placement": {
+                      "grow": 1
+                    }
+                  },
+                  "home": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "size": "sm",
+                    "icon": "arrow-left",
+                    "_title": "Your apps"
+                  }
+                }
+              },
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "element": "h1",
+                "_text": "Connections"
+              },
+              "intro": {
+                "component": "text",
+                "muted": true,
+                "_text": "Outside APIs the apps of a workspace can call. Their keys and secrets stay on the server: no app, page or agent ever sees them. An app calls only the endpoints named here, on the connection's own host."
+              },
+              "workspace": {
+                "component": "selectField",
+                "hidden": true,
+                "width": "320px",
+                "_label": "Workspace",
+                "<-options": "$.data.workspaces",
+                "optionValue": "id",
+                "optionLabel": "name",
+                "<-value": "$.data.connectionPage.workspace"
+              },
+              "off": {
+                "component": "alert",
+                "tone": "warning",
+                "hidden": true,
+                "<-_text": "$.data.connectionPage.offLine"
+              },
+              "notice": {
+                "component": "alert",
+                "tone": "success",
+                "<-_text": "$.data.connectionPage.notice",
+                "hidden": true
+              },
+              "error": {
+                "component": "alert",
+                "tone": "danger",
+                "<-_text": "$.data.connectionPage.error",
+                "hidden": true
+              },
+              "none": {
+                "component": "text",
+                "muted": true,
+                "hidden": true,
+                "<-_text": "$.data.connectionPage.noneLine"
+              },
+              "connections": {
+                "component": "table",
+                "<-items": "$.data.connections",
+                "columns": {
+                  "name": {
+                    "_title": "Name",
+                    "field": "name"
+                  },
+                  "baseUrl": {
+                    "_title": "Base URL",
+                    "field": "baseUrl",
+                    "hideBelow": "sm"
+                  },
+                  "open": {
+                    "_title": "",
+                    "width": "96px",
+                    "cell": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "soft",
+                      "_title": "Open",
+                      "on": {
+                        "press": {
+                          "command": "set",
+                          "target": "$.data.connectionPage.go",
+                          "value": "$row.href"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "connection": {
+                "component": "panel",
+                "bordered": true,
+                "hidden": true,
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {
+                  "name": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "element": "h2",
+                    "<-_text": "$.data.connectionPage.name"
+                  },
+                  "baseUrl": {
+                    "component": "text",
+                    "truncate": 1,
+                    "<-_text": "$.data.connectionPage.baseUrl"
+                  },
+                  "auth": {
+                    "component": "text",
+                    "muted": true,
+                    "<-_text": "$.data.connectionPage.authLine"
+                  },
+                  "secret": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "end",
+                      "wrap": true
+                    },
+                    "children": {
+                      "value": {
+                        "component": "textField",
+                        "inputType": "password",
+                        "maxLength": 4000,
+                        "placement": {
+                          "grow": 1
+                        },
+                        "<-_label": "$.data.connectionPage.secretLabel",
+                        "<-_placeholder": "$.data.connectionPage.secretPlaceholder",
+                        "<-value": "$.data.connectionPage.secretValue"
+                      },
+                      "keep": {
+                        "component": "button",
+                        "variant": "outline",
+                        "_title": "Keep it"
+                      }
+                    },
+                    "hidden": true
+                  },
+                  "connect": {
+                    "component": "button",
+                    "variant": "solid",
+                    "hidden": true,
+                    "<-_title": "$.data.connectionPage.connectLabel"
+                  },
+                  "endpointsTitle": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "element": "h3",
+                    "_text": "Endpoints"
+                  },
+                  "endpoints": {
+                    "component": "table",
+                    "<-items": "$.data.endpoints",
+                    "_empty": "No endpoints yet: an app can call only the endpoints named here.",
+                    "columns": {
+                      "name": {
+                        "_title": "Name",
+                        "field": "name"
+                      },
+                      "call": {
+                        "_title": "Call",
+                        "field": "call",
+                        "truncate": 2
+                      },
+                      "answers": {
+                        "_title": "Answers",
+                        "field": "answers",
+                        "hideBelow": "md"
+                      },
+                      "remove": {
+                        "_title": "",
+                        "width": "104px",
+                        "cell": {
+                          "component": "button",
+                          "size": "sm",
+                          "variant": "ghost",
+                          "tone": "danger",
+                          "_title": "Remove",
+                          "on": {
+                            "press": {
+                              "command": "set",
+                              "target": "$.data.connectionPage.drop",
+                              "value": "$row.id"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "try": {
+                    "component": "panel",
+                    "padding": "none",
+                    "hidden": true,
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "fields": {
+                        "component": "panel",
+                        "padding": "none",
+                        "layout": {
+                          "type": "row",
+                          "gap": "sm",
+                          "align": "end",
+                          "wrap": true
+                        },
+                        "children": {
+                          "endpoint": {
+                            "component": "selectField",
+                            "width": "200px",
+                            "_label": "Endpoint",
+                            "<-options": "$.data.endpoints",
+                            "optionValue": "id",
+                            "optionLabel": "name",
+                            "<-value": "$.data.connectionPage.endpoint"
+                          },
+                          "params": {
+                            "component": "textField",
+                            "maxLength": 2000,
+                            "placement": {
+                              "grow": 1
+                            },
+                            "_label": "Params, such as city=oslo&units=metric",
+                            "<-value": "$.data.connectionPage.params"
+                          },
+                          "go": {
+                            "component": "button",
+                            "variant": "outline",
+                            "_title": "Try"
+                          }
+                        }
+                      },
+                      "line": {
+                        "component": "text",
+                        "muted": true,
+                        "hidden": true,
+                        "<-_text": "$.data.connectionPage.triedLine"
+                      },
+                      "answer": {
+                        "component": "codeBlock",
+                        "hidden": true,
+                        "wrap": true,
+                        "language": "JSON",
+                        "<-code": "$.data.connectionPage.triedBody"
+                      }
+                    }
+                  },
+                  "add": {
+                    "component": "disclosure",
+                    "_title": "Add an endpoint",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "name": {
+                        "component": "textField",
+                        "required": true,
+                        "maxLength": 40,
+                        "pattern": "^[a-z][a-z0-9-]*$",
+                        "_label": "Name",
+                        "_placeholder": "forecast",
+                        "<-value": "$.data.connectionPage.endpointName"
+                      },
+                      "method": {
+                        "component": "selectField",
+                        "_label": "Method",
+                        "<-value": "$.data.connectionPage.endpointMethod",
+                        "options": {
+                          "GET": {
+                            "_label": "GET"
+                          },
+                          "POST": {
+                            "_label": "POST"
+                          },
+                          "PUT": {
+                            "_label": "PUT"
+                          },
+                          "PATCH": {
+                            "_label": "PATCH"
+                          },
+                          "DELETE": {
+                            "_label": "DELETE"
+                          }
+                        }
+                      },
+                      "path": {
+                        "component": "textField",
+                        "required": true,
+                        "maxLength": 500,
+                        "_label": "Path",
+                        "_placeholder": "/forecast/{city}",
+                        "<-value": "$.data.connectionPage.endpointPath"
+                      },
+                      "query": {
+                        "component": "textareaField",
+                        "rows": 3,
+                        "maxLength": 2000,
+                        "_label": "Query, one per line",
+                        "_placeholder": "units={units}",
+                        "<-value": "$.data.connectionPage.endpointQuery"
+                      },
+                      "body": {
+                        "component": "textareaField",
+                        "rows": 3,
+                        "maxLength": 8000,
+                        "_label": "JSON body (POST, PUT, PATCH)",
+                        "_placeholder": "{\"title\": \"{title}\"}",
+                        "<-value": "$.data.connectionPage.endpointBody"
+                      },
+                      "records": {
+                        "component": "textField",
+                        "maxLength": 200,
+                        "_label": "Records at (a dotted path in the answer; empty for the whole answer)",
+                        "_placeholder": "data.items",
+                        "<-value": "$.data.connectionPage.endpointRecords"
+                      },
+                      "go": {
+                        "component": "button",
+                        "variant": "solid",
+                        "_title": "Add the endpoint"
+                      }
+                    }
+                  },
+                  "change": {
+                    "component": "disclosure",
+                    "_title": "Change the address or sign-in",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "baseUrl": {
+                        "component": "textField",
+                        "inputType": "url",
+                        "required": true,
+                        "maxLength": 500,
+                        "_label": "Base URL",
+                        "<-value": "$.data.connectionPage.editBaseUrl"
+                      },
+                      "kind": {
+                        "component": "selectField",
+                        "_label": "Sign-in",
+                        "<-value": "$.data.connectionPage.editKind",
+                        "options": {
+                          "none": {
+                            "_label": "None"
+                          },
+                          "key": {
+                            "_label": "A key"
+                          },
+                          "oauth-client": {
+                            "_label": "OAuth 2, client credentials"
+                          },
+                          "oauth-code": {
+                            "_label": "OAuth 2, someone signs in (Connect)"
+                          }
+                        }
+                      },
+                      "key": {
+                        "component": "panel",
+                        "bordered": true,
+                        "hidden": true,
+                        "_title": "For a key",
+                        "layout": {
+                          "type": "column",
+                          "gap": "sm"
+                        },
+                        "children": {
+                          "in": {
+                            "component": "selectField",
+                            "_label": "Sent in",
+                            "<-value": "$.data.connectionPage.editKeyIn",
+                            "options": {
+                              "header": {
+                                "_label": "a header"
+                              },
+                              "query": {
+                                "_label": "the query"
+                              }
+                            }
+                          },
+                          "name": {
+                            "component": "textField",
+                            "_label": "Header or parameter name",
+                            "<-value": "$.data.connectionPage.editKeyName",
+                            "maxLength": 64,
+                            "_placeholder": "Authorization"
+                          },
+                          "prefix": {
+                            "component": "textField",
+                            "_label": "Before the key",
+                            "<-value": "$.data.connectionPage.editKeyPrefix",
+                            "maxLength": 40,
+                            "_placeholder": "Bearer "
+                          }
+                        }
+                      },
+                      "oauth": {
+                        "component": "panel",
+                        "bordered": true,
+                        "hidden": true,
+                        "_title": "For OAuth 2",
+                        "layout": {
+                          "type": "column",
+                          "gap": "sm"
+                        },
+                        "children": {
+                          "clientId": {
+                            "component": "textField",
+                            "_label": "Client id",
+                            "<-value": "$.data.connectionPage.editClientId",
+                            "maxLength": 300
+                          },
+                          "tokenUrl": {
+                            "component": "textField",
+                            "_label": "Token URL",
+                            "<-value": "$.data.connectionPage.editTokenUrl",
+                            "inputType": "url",
+                            "maxLength": 500
+                          },
+                          "authorizeUrl": {
+                            "component": "textField",
+                            "_label": "Sign-in URL (for Connect)",
+                            "<-value": "$.data.connectionPage.editAuthorizeUrl",
+                            "inputType": "url",
+                            "maxLength": 500
+                          },
+                          "scope": {
+                            "component": "textField",
+                            "_label": "Scope",
+                            "<-value": "$.data.connectionPage.editScope",
+                            "maxLength": 500
+                          }
+                        }
+                      },
+                      "save": {
+                        "component": "button",
+                        "variant": "outline",
+                        "_title": "Save"
+                      }
+                    }
+                  },
+                  "remove": {
+                    "component": "disclosure",
+                    "_title": "Delete the connection",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "confirm": {
+                        "component": "checkField",
+                        "<-_label": "$.data.connectionPage.deleteBox",
+                        "<-checked": "$.data.connectionPage.confirm"
+                      },
+                      "go": {
+                        "component": "button",
+                        "variant": "solid",
+                        "tone": "danger",
+                        "_title": "Delete"
+                      }
+                    }
+                  }
+                }
+              },
+              "make": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Make a connection",
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "name": {
+                    "component": "textField",
+                    "required": true,
+                    "maxLength": 40,
+                    "pattern": "^[a-z][a-z0-9-]*$",
+                    "_label": "Name",
+                    "_placeholder": "weather",
+                    "<-value": "$.data.connectionPage.newName"
+                  },
+                  "baseUrl": {
+                    "component": "textField",
+                    "inputType": "url",
+                    "required": true,
+                    "maxLength": 500,
+                    "_label": "Base URL",
+                    "_placeholder": "https://api.example.com/v1",
+                    "<-value": "$.data.connectionPage.newBaseUrl"
+                  },
+                  "kind": {
+                    "component": "selectField",
+                    "_label": "Sign-in",
+                    "<-value": "$.data.connectionPage.newKind",
+                    "options": {
+                      "none": {
+                        "_label": "None"
+                      },
+                      "key": {
+                        "_label": "A key"
+                      },
+                      "oauth-client": {
+                        "_label": "OAuth 2, client credentials"
+                      },
+                      "oauth-code": {
+                        "_label": "OAuth 2, someone signs in (Connect)"
+                      }
+                    }
+                  },
+                  "key": {
+                    "component": "panel",
+                    "bordered": true,
+                    "hidden": true,
+                    "_title": "For a key",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "in": {
+                        "component": "selectField",
+                        "_label": "Sent in",
+                        "<-value": "$.data.connectionPage.newKeyIn",
+                        "options": {
+                          "header": {
+                            "_label": "a header"
+                          },
+                          "query": {
+                            "_label": "the query"
+                          }
+                        }
+                      },
+                      "name": {
+                        "component": "textField",
+                        "_label": "Header or parameter name",
+                        "<-value": "$.data.connectionPage.newKeyName",
+                        "maxLength": 64,
+                        "_placeholder": "Authorization"
+                      },
+                      "prefix": {
+                        "component": "textField",
+                        "_label": "Before the key",
+                        "<-value": "$.data.connectionPage.newKeyPrefix",
+                        "maxLength": 40,
+                        "_placeholder": "Bearer "
+                      }
+                    }
+                  },
+                  "oauth": {
+                    "component": "panel",
+                    "bordered": true,
+                    "hidden": true,
+                    "_title": "For OAuth 2",
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "clientId": {
+                        "component": "textField",
+                        "_label": "Client id",
+                        "<-value": "$.data.connectionPage.newClientId",
+                        "maxLength": 300
+                      },
+                      "tokenUrl": {
+                        "component": "textField",
+                        "_label": "Token URL",
+                        "<-value": "$.data.connectionPage.newTokenUrl",
+                        "inputType": "url",
+                        "maxLength": 500
+                      },
+                      "authorizeUrl": {
+                        "component": "textField",
+                        "_label": "Sign-in URL (for Connect)",
+                        "<-value": "$.data.connectionPage.newAuthorizeUrl",
+                        "inputType": "url",
+                        "maxLength": 500
+                      },
+                      "scope": {
+                        "component": "textField",
+                        "_label": "Scope",
+                        "<-value": "$.data.connectionPage.newScope",
+                        "maxLength": 500
+                      }
+                    }
+                  },
+                  "secret": {
+                    "component": "textField",
+                    "inputType": "password",
+                    "maxLength": 4000,
+                    "_label": "Key or client secret",
+                    "<-value": "$.data.connectionPage.newSecret"
+                  },
+                  "redirect": {
+                    "component": "text",
+                    "muted": true,
+                    "_text": "For OAuth sign-in, register this redirect URI with the provider:"
+                  },
+                  "redirectUri": {
+                    "component": "textField",
+                    "readonly": true,
+                    "_label": "For OAuth sign-in, register this redirect URI with the provider:",
+                    "titlePosition": "hidden",
+                    "<-value": "$.data.connectionPage.redirectUri"
+                  },
+                  "go": {
+                    "component": "button",
+                    "variant": "solid",
+                    "_title": "Make the connection"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Deine Apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Verbindungen"
+                },
+                "intro": {
+                  "_text": "Externe APIs, die die Apps eines Bereichs aufrufen können. Ihre Schlüssel und Geheimnisse bleiben auf dem Server: Keine App, keine Seite und kein Agent sieht sie je. Eine App ruft nur die hier genannten Endpunkte auf, auf dem Host der Verbindung."
+                },
+                "workspace": {
+                  "_label": "Arbeitsbereich"
+                },
+                "connections": {
+                  "columns": {
+                    "name": {
+                      "_title": "Name"
+                    },
+                    "baseUrl": {
+                      "_title": "Basis-URL"
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Öffnen"
+                      }
+                    }
+                  }
+                },
+                "connection": {
+                  "children": {
+                    "secret": {
+                      "children": {
+                        "keep": {
+                          "_title": "Behalten"
+                        }
+                      }
+                    },
+                    "endpointsTitle": {
+                      "_text": "Endpunkte"
+                    },
+                    "endpoints": {
+                      "_empty": "Noch keine Endpunkte: Eine App kann nur die hier genannten Endpunkte aufrufen.",
+                      "columns": {
+                        "name": {
+                          "_title": "Name"
+                        },
+                        "call": {
+                          "_title": "Aufruf"
+                        },
+                        "answers": {
+                          "_title": "Antwortet"
+                        },
+                        "remove": {
+                          "_title": "",
+                          "cell": {
+                            "_title": "Entfernen"
+                          }
+                        }
+                      }
+                    },
+                    "try": {
+                      "children": {
+                        "fields": {
+                          "children": {
+                            "endpoint": {
+                              "_label": "Endpunkt"
+                            },
+                            "params": {
+                              "_label": "Parameter, etwa city=oslo&units=metric"
+                            },
+                            "go": {
+                              "_title": "Testen"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "add": {
+                      "_title": "Einen Endpunkt hinzufügen",
+                      "children": {
+                        "name": {
+                          "_label": "Name",
+                          "_placeholder": "forecast"
+                        },
+                        "method": {
+                          "_label": "Methode",
+                          "options": {
+                            "GET": {
+                              "_label": "GET"
+                            },
+                            "POST": {
+                              "_label": "POST"
+                            },
+                            "PUT": {
+                              "_label": "PUT"
+                            },
+                            "PATCH": {
+                              "_label": "PATCH"
+                            },
+                            "DELETE": {
+                              "_label": "DELETE"
+                            }
+                          }
+                        },
+                        "path": {
+                          "_label": "Pfad",
+                          "_placeholder": "/forecast/{city}"
+                        },
+                        "query": {
+                          "_label": "Query, einer pro Zeile",
+                          "_placeholder": "units={units}"
+                        },
+                        "body": {
+                          "_label": "JSON-Body (POST, PUT, PATCH)",
+                          "_placeholder": "{\"title\": \"{title}\"}"
+                        },
+                        "records": {
+                          "_label": "Datensätze unter (ein Pfad mit Punkten in der Antwort; leer für die ganze Antwort)",
+                          "_placeholder": "data.items"
+                        },
+                        "go": {
+                          "_title": "Endpunkt hinzufügen"
+                        }
+                      }
+                    },
+                    "change": {
+                      "_title": "Adresse oder Anmeldung ändern",
+                      "children": {
+                        "baseUrl": {
+                          "_label": "Basis-URL"
+                        },
+                        "kind": {
+                          "_label": "Anmeldung",
+                          "options": {
+                            "none": {
+                              "_label": "Keine"
+                            },
+                            "key": {
+                              "_label": "Ein Schlüssel"
+                            },
+                            "oauth-client": {
+                              "_label": "OAuth 2, Client-Credentials"
+                            },
+                            "oauth-code": {
+                              "_label": "OAuth 2, jemand meldet sich an (Verbinden)"
+                            }
+                          }
+                        },
+                        "key": {
+                          "_title": "Für einen Schlüssel",
+                          "children": {
+                            "in": {
+                              "_label": "Gesendet in",
+                              "options": {
+                                "header": {
+                                  "_label": "einem Header"
+                                },
+                                "query": {
+                                  "_label": "der Query"
+                                }
+                              }
+                            },
+                            "name": {
+                              "_label": "Name des Headers oder Parameters",
+                              "_placeholder": "Authorization"
+                            },
+                            "prefix": {
+                              "_label": "Vor dem Schlüssel",
+                              "_placeholder": "Bearer "
+                            }
+                          }
+                        },
+                        "oauth": {
+                          "_title": "Für OAuth 2",
+                          "children": {
+                            "clientId": {
+                              "_label": "Client-ID"
+                            },
+                            "tokenUrl": {
+                              "_label": "Token-URL"
+                            },
+                            "authorizeUrl": {
+                              "_label": "Anmelde-URL (für Verbinden)"
+                            },
+                            "scope": {
+                              "_label": "Scope"
+                            }
+                          }
+                        },
+                        "save": {
+                          "_title": "Speichern"
+                        }
+                      }
+                    },
+                    "remove": {
+                      "_title": "Die Verbindung löschen",
+                      "children": {
+                        "go": {
+                          "_title": "Löschen"
+                        }
+                      }
+                    }
+                  }
+                },
+                "make": {
+                  "_title": "Eine Verbindung anlegen",
+                  "children": {
+                    "name": {
+                      "_label": "Name",
+                      "_placeholder": "weather"
+                    },
+                    "baseUrl": {
+                      "_label": "Basis-URL",
+                      "_placeholder": "https://api.example.com/v1"
+                    },
+                    "kind": {
+                      "_label": "Anmeldung",
+                      "options": {
+                        "none": {
+                          "_label": "Keine"
+                        },
+                        "key": {
+                          "_label": "Ein Schlüssel"
+                        },
+                        "oauth-client": {
+                          "_label": "OAuth 2, Client-Credentials"
+                        },
+                        "oauth-code": {
+                          "_label": "OAuth 2, jemand meldet sich an (Verbinden)"
+                        }
+                      }
+                    },
+                    "key": {
+                      "_title": "Für einen Schlüssel",
+                      "children": {
+                        "in": {
+                          "_label": "Gesendet in",
+                          "options": {
+                            "header": {
+                              "_label": "einem Header"
+                            },
+                            "query": {
+                              "_label": "der Query"
+                            }
+                          }
+                        },
+                        "name": {
+                          "_label": "Name des Headers oder Parameters",
+                          "_placeholder": "Authorization"
+                        },
+                        "prefix": {
+                          "_label": "Vor dem Schlüssel",
+                          "_placeholder": "Bearer "
+                        }
+                      }
+                    },
+                    "oauth": {
+                      "_title": "Für OAuth 2",
+                      "children": {
+                        "clientId": {
+                          "_label": "Client-ID"
+                        },
+                        "tokenUrl": {
+                          "_label": "Token-URL"
+                        },
+                        "authorizeUrl": {
+                          "_label": "Anmelde-URL (für Verbinden)"
+                        },
+                        "scope": {
+                          "_label": "Scope"
+                        }
+                      }
+                    },
+                    "secret": {
+                      "_label": "Schlüssel oder Client-Secret"
+                    },
+                    "redirect": {
+                      "_text": "Für die OAuth-Anmeldung registriere diese Weiterleitungs-URI beim Anbieter:"
+                    },
+                    "redirectUri": {
+                      "_label": "Für die OAuth-Anmeldung registriere diese Weiterleitungs-URI beim Anbieter:"
+                    },
+                    "go": {
+                      "_title": "Verbindung anlegen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Vos applications"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Connexions"
+                },
+                "intro": {
+                  "_text": "Les API externes que les applications d’un espace peuvent appeler. Leurs clés et secrets restent sur le serveur : aucune application, page ni agent ne les voit jamais. Une application n’appelle que les points d’accès nommés ici, sur l’hôte de la connexion."
+                },
+                "workspace": {
+                  "_label": "Espace"
+                },
+                "connections": {
+                  "columns": {
+                    "name": {
+                      "_title": "Nom"
+                    },
+                    "baseUrl": {
+                      "_title": "URL de base"
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Ouvrir"
+                      }
+                    }
+                  }
+                },
+                "connection": {
+                  "children": {
+                    "secret": {
+                      "children": {
+                        "keep": {
+                          "_title": "Garder"
+                        }
+                      }
+                    },
+                    "endpointsTitle": {
+                      "_text": "Points d’accès"
+                    },
+                    "endpoints": {
+                      "_empty": "Pas encore de point d’accès : une application ne peut appeler que les points d’accès nommés ici.",
+                      "columns": {
+                        "name": {
+                          "_title": "Nom"
+                        },
+                        "call": {
+                          "_title": "Appel"
+                        },
+                        "answers": {
+                          "_title": "Répond"
+                        },
+                        "remove": {
+                          "_title": "",
+                          "cell": {
+                            "_title": "Retirer"
+                          }
+                        }
+                      }
+                    },
+                    "try": {
+                      "children": {
+                        "fields": {
+                          "children": {
+                            "endpoint": {
+                              "_label": "Point d’accès"
+                            },
+                            "params": {
+                              "_label": "Paramètres, par exemple city=oslo&units=metric"
+                            },
+                            "go": {
+                              "_title": "Essayer"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "add": {
+                      "_title": "Ajouter un point d’accès",
+                      "children": {
+                        "name": {
+                          "_label": "Nom",
+                          "_placeholder": "forecast"
+                        },
+                        "method": {
+                          "_label": "Méthode",
+                          "options": {
+                            "GET": {
+                              "_label": "GET"
+                            },
+                            "POST": {
+                              "_label": "POST"
+                            },
+                            "PUT": {
+                              "_label": "PUT"
+                            },
+                            "PATCH": {
+                              "_label": "PATCH"
+                            },
+                            "DELETE": {
+                              "_label": "DELETE"
+                            }
+                          }
+                        },
+                        "path": {
+                          "_label": "Chemin",
+                          "_placeholder": "/forecast/{city}"
+                        },
+                        "query": {
+                          "_label": "Requête, une par ligne",
+                          "_placeholder": "units={units}"
+                        },
+                        "body": {
+                          "_label": "Corps JSON (POST, PUT, PATCH)",
+                          "_placeholder": "{\"title\": \"{title}\"}"
+                        },
+                        "records": {
+                          "_label": "Enregistrements à (un chemin à points dans la réponse ; vide pour toute la réponse)",
+                          "_placeholder": "data.items"
+                        },
+                        "go": {
+                          "_title": "Ajouter le point d’accès"
+                        }
+                      }
+                    },
+                    "change": {
+                      "_title": "Changer l’adresse ou l’authentification",
+                      "children": {
+                        "baseUrl": {
+                          "_label": "URL de base"
+                        },
+                        "kind": {
+                          "_label": "Authentification",
+                          "options": {
+                            "none": {
+                              "_label": "Aucune"
+                            },
+                            "key": {
+                              "_label": "Une clé"
+                            },
+                            "oauth-client": {
+                              "_label": "OAuth 2, identifiants client"
+                            },
+                            "oauth-code": {
+                              "_label": "OAuth 2, quelqu’un se connecte (Connecter)"
+                            }
+                          }
+                        },
+                        "key": {
+                          "_title": "Pour une clé",
+                          "children": {
+                            "in": {
+                              "_label": "Envoyée dans",
+                              "options": {
+                                "header": {
+                                  "_label": "un en-tête"
+                                },
+                                "query": {
+                                  "_label": "la requête"
+                                }
+                              }
+                            },
+                            "name": {
+                              "_label": "Nom de l’en-tête ou du paramètre",
+                              "_placeholder": "Authorization"
+                            },
+                            "prefix": {
+                              "_label": "Avant la clé",
+                              "_placeholder": "Bearer "
+                            }
+                          }
+                        },
+                        "oauth": {
+                          "_title": "Pour OAuth 2",
+                          "children": {
+                            "clientId": {
+                              "_label": "Identifiant client"
+                            },
+                            "tokenUrl": {
+                              "_label": "URL du jeton"
+                            },
+                            "authorizeUrl": {
+                              "_label": "URL de connexion (pour Connecter)"
+                            },
+                            "scope": {
+                              "_label": "Portée"
+                            }
+                          }
+                        },
+                        "save": {
+                          "_title": "Enregistrer"
+                        }
+                      }
+                    },
+                    "remove": {
+                      "_title": "Supprimer la connexion",
+                      "children": {
+                        "go": {
+                          "_title": "Supprimer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "make": {
+                  "_title": "Créer une connexion",
+                  "children": {
+                    "name": {
+                      "_label": "Nom",
+                      "_placeholder": "weather"
+                    },
+                    "baseUrl": {
+                      "_label": "URL de base",
+                      "_placeholder": "https://api.example.com/v1"
+                    },
+                    "kind": {
+                      "_label": "Authentification",
+                      "options": {
+                        "none": {
+                          "_label": "Aucune"
+                        },
+                        "key": {
+                          "_label": "Une clé"
+                        },
+                        "oauth-client": {
+                          "_label": "OAuth 2, identifiants client"
+                        },
+                        "oauth-code": {
+                          "_label": "OAuth 2, quelqu’un se connecte (Connecter)"
+                        }
+                      }
+                    },
+                    "key": {
+                      "_title": "Pour une clé",
+                      "children": {
+                        "in": {
+                          "_label": "Envoyée dans",
+                          "options": {
+                            "header": {
+                              "_label": "un en-tête"
+                            },
+                            "query": {
+                              "_label": "la requête"
+                            }
+                          }
+                        },
+                        "name": {
+                          "_label": "Nom de l’en-tête ou du paramètre",
+                          "_placeholder": "Authorization"
+                        },
+                        "prefix": {
+                          "_label": "Avant la clé",
+                          "_placeholder": "Bearer "
+                        }
+                      }
+                    },
+                    "oauth": {
+                      "_title": "Pour OAuth 2",
+                      "children": {
+                        "clientId": {
+                          "_label": "Identifiant client"
+                        },
+                        "tokenUrl": {
+                          "_label": "URL du jeton"
+                        },
+                        "authorizeUrl": {
+                          "_label": "URL de connexion (pour Connecter)"
+                        },
+                        "scope": {
+                          "_label": "Portée"
+                        }
+                      }
+                    },
+                    "secret": {
+                      "_label": "Clé ou secret client"
+                    },
+                    "redirect": {
+                      "_text": "Pour la connexion OAuth, enregistrez cette URI de redirection auprès du fournisseur :"
+                    },
+                    "redirectUri": {
+                      "_label": "Pour la connexion OAuth, enregistrez cette URI de redirection auprès du fournisseur :"
+                    },
+                    "go": {
+                      "_title": "Créer la connexion"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Tus aplicaciones"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Conexiones"
+                },
+                "intro": {
+                  "_text": "Las API externas que pueden llamar las aplicaciones de un espacio. Sus claves y secretos se quedan en el servidor: ninguna aplicación, página ni agente los ve nunca. Una aplicación solo llama a los puntos de acceso nombrados aquí, en el host de la conexión."
+                },
+                "workspace": {
+                  "_label": "Espacio"
+                },
+                "connections": {
+                  "columns": {
+                    "name": {
+                      "_title": "Nombre"
+                    },
+                    "baseUrl": {
+                      "_title": "URL base"
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Abrir"
+                      }
+                    }
+                  }
+                },
+                "connection": {
+                  "children": {
+                    "secret": {
+                      "children": {
+                        "keep": {
+                          "_title": "Guardar"
+                        }
+                      }
+                    },
+                    "endpointsTitle": {
+                      "_text": "Puntos de acceso"
+                    },
+                    "endpoints": {
+                      "_empty": "Aún no hay puntos de acceso: una aplicación solo puede llamar a los nombrados aquí.",
+                      "columns": {
+                        "name": {
+                          "_title": "Nombre"
+                        },
+                        "call": {
+                          "_title": "Llamada"
+                        },
+                        "answers": {
+                          "_title": "Responde"
+                        },
+                        "remove": {
+                          "_title": "",
+                          "cell": {
+                            "_title": "Quitar"
+                          }
+                        }
+                      }
+                    },
+                    "try": {
+                      "children": {
+                        "fields": {
+                          "children": {
+                            "endpoint": {
+                              "_label": "Endpoint"
+                            },
+                            "params": {
+                              "_label": "Parámetros, por ejemplo city=oslo&units=metric"
+                            },
+                            "go": {
+                              "_title": "Probar"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "add": {
+                      "_title": "Añadir un punto de acceso",
+                      "children": {
+                        "name": {
+                          "_label": "Nombre",
+                          "_placeholder": "forecast"
+                        },
+                        "method": {
+                          "_label": "Método",
+                          "options": {
+                            "GET": {
+                              "_label": "GET"
+                            },
+                            "POST": {
+                              "_label": "POST"
+                            },
+                            "PUT": {
+                              "_label": "PUT"
+                            },
+                            "PATCH": {
+                              "_label": "PATCH"
+                            },
+                            "DELETE": {
+                              "_label": "DELETE"
+                            }
+                          }
+                        },
+                        "path": {
+                          "_label": "Ruta",
+                          "_placeholder": "/forecast/{city}"
+                        },
+                        "query": {
+                          "_label": "Consulta, una por línea",
+                          "_placeholder": "units={units}"
+                        },
+                        "body": {
+                          "_label": "Cuerpo JSON (POST, PUT, PATCH)",
+                          "_placeholder": "{\"title\": \"{title}\"}"
+                        },
+                        "records": {
+                          "_label": "Registros en (una ruta con puntos en la respuesta; vacío para toda la respuesta)",
+                          "_placeholder": "data.items"
+                        },
+                        "go": {
+                          "_title": "Añadir el punto de acceso"
+                        }
+                      }
+                    },
+                    "change": {
+                      "_title": "Cambiar la dirección o la autenticación",
+                      "children": {
+                        "baseUrl": {
+                          "_label": "URL base"
+                        },
+                        "kind": {
+                          "_label": "Autenticación",
+                          "options": {
+                            "none": {
+                              "_label": "Ninguna"
+                            },
+                            "key": {
+                              "_label": "Una clave"
+                            },
+                            "oauth-client": {
+                              "_label": "OAuth 2, credenciales de cliente"
+                            },
+                            "oauth-code": {
+                              "_label": "OAuth 2, alguien inicia sesión (Conectar)"
+                            }
+                          }
+                        },
+                        "key": {
+                          "_title": "Para una clave",
+                          "children": {
+                            "in": {
+                              "_label": "Enviada en",
+                              "options": {
+                                "header": {
+                                  "_label": "un encabezado"
+                                },
+                                "query": {
+                                  "_label": "la consulta"
+                                }
+                              }
+                            },
+                            "name": {
+                              "_label": "Nombre del encabezado o parámetro",
+                              "_placeholder": "Authorization"
+                            },
+                            "prefix": {
+                              "_label": "Antes de la clave",
+                              "_placeholder": "Bearer "
+                            }
+                          }
+                        },
+                        "oauth": {
+                          "_title": "Para OAuth 2",
+                          "children": {
+                            "clientId": {
+                              "_label": "ID de cliente"
+                            },
+                            "tokenUrl": {
+                              "_label": "URL del token"
+                            },
+                            "authorizeUrl": {
+                              "_label": "URL de inicio de sesión (para Conectar)"
+                            },
+                            "scope": {
+                              "_label": "Alcance"
+                            }
+                          }
+                        },
+                        "save": {
+                          "_title": "Guardar"
+                        }
+                      }
+                    },
+                    "remove": {
+                      "_title": "Eliminar la conexión",
+                      "children": {
+                        "go": {
+                          "_title": "Eliminar"
+                        }
+                      }
+                    }
+                  }
+                },
+                "make": {
+                  "_title": "Crear una conexión",
+                  "children": {
+                    "name": {
+                      "_label": "Nombre",
+                      "_placeholder": "weather"
+                    },
+                    "baseUrl": {
+                      "_label": "URL base",
+                      "_placeholder": "https://api.example.com/v1"
+                    },
+                    "kind": {
+                      "_label": "Autenticación",
+                      "options": {
+                        "none": {
+                          "_label": "Ninguna"
+                        },
+                        "key": {
+                          "_label": "Una clave"
+                        },
+                        "oauth-client": {
+                          "_label": "OAuth 2, credenciales de cliente"
+                        },
+                        "oauth-code": {
+                          "_label": "OAuth 2, alguien inicia sesión (Conectar)"
+                        }
+                      }
+                    },
+                    "key": {
+                      "_title": "Para una clave",
+                      "children": {
+                        "in": {
+                          "_label": "Enviada en",
+                          "options": {
+                            "header": {
+                              "_label": "un encabezado"
+                            },
+                            "query": {
+                              "_label": "la consulta"
+                            }
+                          }
+                        },
+                        "name": {
+                          "_label": "Nombre del encabezado o parámetro",
+                          "_placeholder": "Authorization"
+                        },
+                        "prefix": {
+                          "_label": "Antes de la clave",
+                          "_placeholder": "Bearer "
+                        }
+                      }
+                    },
+                    "oauth": {
+                      "_title": "Para OAuth 2",
+                      "children": {
+                        "clientId": {
+                          "_label": "ID de cliente"
+                        },
+                        "tokenUrl": {
+                          "_label": "URL del token"
+                        },
+                        "authorizeUrl": {
+                          "_label": "URL de inicio de sesión (para Conectar)"
+                        },
+                        "scope": {
+                          "_label": "Alcance"
+                        }
+                      }
+                    },
+                    "secret": {
+                      "_label": "Clave o secreto de cliente"
+                    },
+                    "redirect": {
+                      "_text": "Para el inicio de sesión OAuth, registra esta URI de redirección en el proveedor:"
+                    },
+                    "redirectUri": {
+                      "_label": "Para el inicio de sesión OAuth, registra esta URI de redirección en el proveedor:"
+                    },
+                    "go": {
+                      "_title": "Crear la conexión"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "logic": {
+    "rules": {
+      "home": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.head.children.home.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/"
+          }
+        ]
+      },
+      "show-notice": {
+        "when": {
+          "path": "$.data.connectionPage.notice"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.notice.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-error": {
+        "when": {
+          "path": "$.data.connectionPage.error"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.error.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-workspace": {
+        "when": {
+          "path": "$.data.connectionPage.several"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.workspace.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-off": {
+        "when": {
+          "path": "$.data.connectionPage.offLine"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.off.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-none": {
+        "when": {
+          "path": "$.data.connectionPage.noneLine"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.none.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-connection": {
+        "when": {
+          "path": "$.data.connectionPage.opened"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-secret": {
+        "when": {
+          "path": "$.data.connectionPage.hasSecret"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.children.secret.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-connect": {
+        "when": {
+          "path": "$.data.connectionPage.canConnect"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.children.connect.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-try": {
+        "when": {
+          "path": "$.data.connectionPage.canTry"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.children.try.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-try-line": {
+        "when": {
+          "path": "$.data.connectionPage.triedLine"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.children.try.children.line.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-try-answer": {
+        "when": {
+          "path": "$.data.connectionPage.triedLine"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.children.try.children.answer.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "tried": {
+        "when": {
+          "path": "$.data.connectionPage.try.value.line",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.triedLine",
+            "value": "{{ $trigger }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.triedBody",
+            "value": "{{ $.data.connectionPage.try.value.body }}"
+          }
+        ]
+      },
+      "edit-kind": {
+        "when": {
+          "path": "$.data.connectionPage.editKind"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.children.change.children.key.hidden",
+            "value": "{{ $trigger != 'key' }}"
+          },
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.connection.children.change.children.oauth.hidden",
+            "value": "{{ $trigger != 'oauth-client' && $trigger != 'oauth-code' }}"
+          }
+        ]
+      },
+      "new-kind": {
+        "when": {
+          "path": "$.data.connectionPage.newKind"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.make.children.key.hidden",
+            "value": "{{ $trigger != 'key' }}"
+          },
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.make.children.oauth.hidden",
+            "value": "{{ $trigger != 'oauth-client' && $trigger != 'oauth-code' }}"
+          }
+        ]
+      },
+      "workspace": {
+        "when": {
+          "path": "$.data.connectionPage.workspace",
+          "if": "!empty($.data.connectionPage.workspaceNow) && $trigger != $.data.connectionPage.workspaceNow"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/settings/connections",
+            "value": {
+              "w": "{{ $trigger }}"
+            }
+          }
+        ]
+      },
+      "open": {
+        "when": {
+          "path": "$.data.connectionPage.go",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.go"
+          }
+        ]
+      },
+      "connect": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.connection.children.connect.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/settings/connections/connect",
+            "value": {
+              "w": "{{ $.data.connectionPage.workspace }}",
+              "id": "{{ $.data.connectionPage.id }}"
+            }
+          }
+        ]
+      },
+      "secret": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.connection.children.secret.children.keep.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.secret",
+            "value": {
+              "request": {
+                "w": "{{ $.data.connectionPage.workspace }}",
+                "do": "secret",
+                "id": "{{ $.data.connectionPage.id }}",
+                "field": "{{ $.data.connectionPage.secretField }}",
+                "value": "{{ $.data.connectionPage.secretValue }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "try": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.connection.children.try.children.fields.children.go.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.try",
+            "value": {
+              "request": {
+                "w": "{{ $.data.connectionPage.workspace }}",
+                "do": "try",
+                "id": "{{ $.data.connectionPage.id }}",
+                "endpoint": "{{ $.data.connectionPage.endpoint }}",
+                "params": "{{ $.data.connectionPage.params }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "drop": {
+        "when": {
+          "path": "$.data.connectionPage.drop",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.removeEndpoint",
+            "value": {
+              "request": {
+                "w": "{{ $.data.connectionPage.workspace }}",
+                "do": "removeEndpoint",
+                "id": "{{ $.data.connectionPage.id }}",
+                "endpoint": "{{ $trigger }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "add-endpoint": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.connection.children.add.children.go.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.addEndpoint",
+            "value": {
+              "request": {
+                "w": "{{ $.data.connectionPage.workspace }}",
+                "do": "endpoint",
+                "id": "{{ $.data.connectionPage.id }}",
+                "name": "{{ $.data.connectionPage.endpointName }}",
+                "method": "{{ $.data.connectionPage.endpointMethod }}",
+                "path": "{{ $.data.connectionPage.endpointPath }}",
+                "query": "{{ $.data.connectionPage.endpointQuery }}",
+                "body": "{{ $.data.connectionPage.endpointBody }}",
+                "records": "{{ $.data.connectionPage.endpointRecords }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "update": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.connection.children.change.children.save.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.update",
+            "value": {
+              "request": {
+                "w": "{{ $.data.connectionPage.workspace }}",
+                "do": "update",
+                "id": "{{ $.data.connectionPage.id }}",
+                "baseUrl": "{{ $.data.connectionPage.editBaseUrl }}",
+                "kind": "{{ $.data.connectionPage.editKind }}",
+                "keyIn": "{{ $.data.connectionPage.editKeyIn }}",
+                "keyName": "{{ $.data.connectionPage.editKeyName }}",
+                "keyPrefix": "{{ $.data.connectionPage.editKeyPrefix }}",
+                "clientId": "{{ $.data.connectionPage.editClientId }}",
+                "tokenUrl": "{{ $.data.connectionPage.editTokenUrl }}",
+                "authorizeUrl": "{{ $.data.connectionPage.editAuthorizeUrl }}",
+                "scope": "{{ $.data.connectionPage.editScope }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "remove": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.connection.children.remove.children.go.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.remove",
+            "value": {
+              "request": {
+                "w": "{{ $.data.connectionPage.workspace }}",
+                "do": "remove",
+                "id": "{{ $.data.connectionPage.id }}",
+                "confirm": "{{ $.data.connectionPage.confirm }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "create": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.make.children.go.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.create",
+            "value": {
+              "request": {
+                "w": "{{ $.data.connectionPage.workspace }}",
+                "do": "create",
+                "name": "{{ $.data.connectionPage.newName }}",
+                "baseUrl": "{{ $.data.connectionPage.newBaseUrl }}",
+                "kind": "{{ $.data.connectionPage.newKind }}",
+                "keyIn": "{{ $.data.connectionPage.newKeyIn }}",
+                "keyName": "{{ $.data.connectionPage.newKeyName }}",
+                "keyPrefix": "{{ $.data.connectionPage.newKeyPrefix }}",
+                "clientId": "{{ $.data.connectionPage.newClientId }}",
+                "tokenUrl": "{{ $.data.connectionPage.newTokenUrl }}",
+                "authorizeUrl": "{{ $.data.connectionPage.newAuthorizeUrl }}",
+                "scope": "{{ $.data.connectionPage.newScope }}",
+                "secret": "{{ $.data.connectionPage.newSecret }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "create-next": {
+        "when": {
+          "path": "$.data.connectionPage.create.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.create.value.next"
+          }
+        ]
+      },
+      "create-error": {
+        "when": {
+          "path": "$.data.connectionPage.create.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.drop",
+            "value": ""
+          }
+        ]
+      },
+      "secret-next": {
+        "when": {
+          "path": "$.data.connectionPage.secret.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.secret.value.next"
+          }
+        ]
+      },
+      "secret-error": {
+        "when": {
+          "path": "$.data.connectionPage.secret.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.drop",
+            "value": ""
+          }
+        ]
+      },
+      "update-next": {
+        "when": {
+          "path": "$.data.connectionPage.update.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.update.value.next"
+          }
+        ]
+      },
+      "update-error": {
+        "when": {
+          "path": "$.data.connectionPage.update.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.drop",
+            "value": ""
+          }
+        ]
+      },
+      "addEndpoint-next": {
+        "when": {
+          "path": "$.data.connectionPage.addEndpoint.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.addEndpoint.value.next"
+          }
+        ]
+      },
+      "addEndpoint-error": {
+        "when": {
+          "path": "$.data.connectionPage.addEndpoint.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.drop",
+            "value": ""
+          }
+        ]
+      },
+      "removeEndpoint-next": {
+        "when": {
+          "path": "$.data.connectionPage.removeEndpoint.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.removeEndpoint.value.next"
+          }
+        ]
+      },
+      "removeEndpoint-error": {
+        "when": {
+          "path": "$.data.connectionPage.removeEndpoint.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.drop",
+            "value": ""
+          }
+        ]
+      },
+      "remove-next": {
+        "when": {
+          "path": "$.data.connectionPage.remove.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.remove.value.next"
+          }
+        ]
+      },
+      "remove-error": {
+        "when": {
+          "path": "$.data.connectionPage.remove.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.drop",
+            "value": ""
+          }
+        ]
+      },
+      "try-next": {
+        "when": {
+          "path": "$.data.connectionPage.try.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.connectionPage.try.value.next"
+          }
+        ]
+      },
+      "try-error": {
+        "when": {
+          "path": "$.data.connectionPage.try.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.connectionPage.drop",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "effects": {
+      "create": {
+        "request": "$.data.connectionPage.create.request",
+        "method": "POST",
+        "route": "/settings/connections",
+        "status": "$.data.connectionPage.create.status",
+        "value": "$.data.connectionPage.create.value",
+        "error": "$.data.connectionPage.create.error"
+      },
+      "secret": {
+        "request": "$.data.connectionPage.secret.request",
+        "method": "POST",
+        "route": "/settings/connections",
+        "status": "$.data.connectionPage.secret.status",
+        "value": "$.data.connectionPage.secret.value",
+        "error": "$.data.connectionPage.secret.error"
+      },
+      "update": {
+        "request": "$.data.connectionPage.update.request",
+        "method": "POST",
+        "route": "/settings/connections",
+        "status": "$.data.connectionPage.update.status",
+        "value": "$.data.connectionPage.update.value",
+        "error": "$.data.connectionPage.update.error"
+      },
+      "addEndpoint": {
+        "request": "$.data.connectionPage.addEndpoint.request",
+        "method": "POST",
+        "route": "/settings/connections",
+        "status": "$.data.connectionPage.addEndpoint.status",
+        "value": "$.data.connectionPage.addEndpoint.value",
+        "error": "$.data.connectionPage.addEndpoint.error"
+      },
+      "removeEndpoint": {
+        "request": "$.data.connectionPage.removeEndpoint.request",
+        "method": "POST",
+        "route": "/settings/connections",
+        "status": "$.data.connectionPage.removeEndpoint.status",
+        "value": "$.data.connectionPage.removeEndpoint.value",
+        "error": "$.data.connectionPage.removeEndpoint.error"
+      },
+      "remove": {
+        "request": "$.data.connectionPage.remove.request",
+        "method": "POST",
+        "route": "/settings/connections",
+        "status": "$.data.connectionPage.remove.status",
+        "value": "$.data.connectionPage.remove.value",
+        "error": "$.data.connectionPage.remove.error"
+      },
+      "try": {
+        "request": "$.data.connectionPage.try.request",
+        "method": "POST",
+        "route": "/settings/connections",
+        "status": "$.data.connectionPage.try.status",
+        "value": "$.data.connectionPage.try.value",
+        "error": "$.data.connectionPage.try.error"
+      }
+    }
+  }
+}

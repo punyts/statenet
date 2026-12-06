@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SEED_OWNERS, seedDirOf } from '../../seed.js';
-import type { PrivacyContact } from '../http/privacy.js';
+
+/** Who runs a hosted Magnetic, for its privacy page (the system seed's `magnetic-privacy`) */
+export interface PrivacyContact {
+    /** The person or company that runs the server */
+    readonly operator: string;
+    /** Where privacy requests go */
+    readonly email: string;
+}
 
 /**
  * Magnetic's settings as data (docs/design/statenet-seed.md, "Settings as data"): the system owner's dataset `settings`,

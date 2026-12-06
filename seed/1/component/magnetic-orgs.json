@@ -1,0 +1,485 @@
+{
+  "@part": {
+    "id": "04840f86-2ea1-5fa7-b4af-efbff928d3f7",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Your orgs",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "orgs": {
+        "model": "magnetic-orgs",
+        "scope": "person"
+      },
+      "orgList": {
+        "model": "magnetic-org-entry",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Your orgs",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "lg",
+        "layout": {
+          "type": "grid",
+          "cols": 12,
+          "collapseBelow": "md"
+        },
+        "children": {
+          "page": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "col": 4,
+              "span": 6
+            },
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {
+              "head": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "center",
+                  "wrap": true
+                },
+                "children": {
+                  "brand": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": {
+                      "logo": {
+                        "component": "image",
+                        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHRpdGxlPk1hZ25ldGljPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzZDJmZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2EyZmQ2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDwhLS0gVGhlIG1hZ25ldDogYW4gYXJjaCB3aG9zZSBsZWdzIGVuZCBpbiB3YXJtIHBvbGVzIC0tPgogIDxwYXRoIGQ9Ik0xNjYgMzI2IFYyMDYgQTkwIDkwIDAgMCAxIDM0NiAyMDYgVjMyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjcyIi8+CiAgPHJlY3QgeD0iMTMwIiB5PSIyODYiIHdpZHRoPSI3MiIgaGVpZ2h0PSI0NCIgZmlsbD0iI2ZmN2E1OSIvPgogIDxyZWN0IHg9IjMxMCIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iNDQiIGZpbGw9IiNmZjdhNTkiLz4KICA8IS0tIFRoZSBwdWxsOiBhIGJ1aWxkaW5nIGJsb2NrIGRyYXduIHVwIHRvd2FyZCB0aGUgcG9sZXMgLS0+CiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyI+CiAgICA8bGluZSB4MT0iMjI2IiB5MT0iMzUwIiB4Mj0iMjI2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iMzQ0IiB4Mj0iMjU2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjg2IiB5MT0iMzUwIiB4Mj0iMjg2IiB5Mj0iMzY2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjIwNiIgeT0iMzg0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIyMjIiIHk9IjQwMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzNkMmZkNiIvPgogIDxyZWN0IHg9IjIyMiIgeT0iNDIwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjN2EyZmQ2IiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+Cg==",
+                        "decorative": true,
+                        "ratio": "1:1",
+                        "fit": "contain",
+                        "placement": {
+                          "height": "40px"
+                        }
+                      },
+                      "name": {
+                        "component": "text",
+                        "textRole": "display",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "_text": "Magnetic"
+                      }
+                    },
+                    "placement": {
+                      "grow": 1,
+                      "basis": "260px"
+                    }
+                  },
+                  "home": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "size": "sm",
+                    "_title": "Your apps",
+                    "on": {
+                      "press": {
+                        "command": "toggle",
+                        "target": "$.data.orgs.doHome"
+                      }
+                    }
+                  }
+                }
+              },
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "element": "h1",
+                "<-_text": "$.data.orgs.title"
+              },
+              "under": {
+                "component": "text",
+                "textRole": "caption",
+                "<-_text": "$.data.orgs.under",
+                "<-hidden": "$.data.orgs.noUnder"
+              },
+              "notice": {
+                "component": "alert",
+                "tone": "success",
+                "<-_text": "$.data.orgs.notice",
+                "<-hidden": "$.data.orgs.noNotice"
+              },
+              "error": {
+                "component": "alert",
+                "tone": "danger",
+                "<-_text": "$.data.orgs.error",
+                "<-hidden": "$.data.orgs.noError"
+              },
+              "list": {
+                "component": "list",
+                "<-items": "$.data.orgList",
+                "overflow": "visible",
+                "divided": true,
+                "theme": {
+                  "recordlist": {
+                    "row": "calc({size.control.md} * 2)"
+                  }
+                },
+                "_empty": "You are not in an org yet.",
+                "row": {
+                  "component": "panel",
+                  "padding": "sm",
+                  "layout": {
+                    "type": "column",
+                    "gap": "none"
+                  },
+                  "children": {
+                    "entry": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "center"
+                      },
+                      "children": {
+                        "texts": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "column",
+                            "gap": "none"
+                          },
+                          "placement": {
+                            "grow": 1
+                          },
+                          "children": {
+                            "name": {
+                              "component": "text",
+                              "textRole": "heading",
+                              "truncate": 1,
+                              "<-_text": "$row.name"
+                            },
+                            "role": {
+                              "component": "text",
+                              "textRole": "caption",
+                              "truncate": 1,
+                              "<-_text": "$row.role"
+                            }
+                          }
+                        },
+                        "open": {
+                          "component": "button",
+                          "size": "sm",
+                          "_title": "Open",
+                          "on": {
+                            "press": {
+                              "command": "set",
+                              "target": "$.data.orgs.open",
+                              "from": "$row.href"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "make": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Make an org",
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {
+                  "name": {
+                    "component": "textField",
+                    "_label": "Name",
+                    "<-value": "$.data.orgs.name"
+                  },
+                  "slug": {
+                    "component": "textField",
+                    "_label": "Short name: lower-case letters, digits and dashes",
+                    "<-value": "$.data.orgs.slug"
+                  },
+                  "go": {
+                    "component": "button",
+                    "_title": "Make",
+                    "on": {
+                      "press": {
+                        "command": "toggle",
+                        "target": "$.data.orgs.doMake"
+                      }
+                    }
+                  }
+                },
+                "<-hidden": "$.data.orgs.noMaking"
+              }
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Deine Apps"
+                    }
+                  }
+                },
+                "list": {
+                  "_empty": "Du bist noch in keiner Organisation.",
+                  "row": {
+                    "children": {
+                      "entry": {
+                        "children": {
+                          "open": {
+                            "_title": "Öffnen"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "make": {
+                  "_title": "Eine Organisation erstellen",
+                  "children": {
+                    "name": {
+                      "_label": "Name"
+                    },
+                    "slug": {
+                      "_label": "Kurzname: Kleinbuchstaben, Ziffern und Bindestriche"
+                    },
+                    "go": {
+                      "_title": "Erstellen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Vos applications"
+                    }
+                  }
+                },
+                "list": {
+                  "_empty": "Vous n’êtes encore dans aucune organisation.",
+                  "row": {
+                    "children": {
+                      "entry": {
+                        "children": {
+                          "open": {
+                            "_title": "Ouvrir"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "make": {
+                  "_title": "Créer une organisation",
+                  "children": {
+                    "name": {
+                      "_label": "Nom"
+                    },
+                    "slug": {
+                      "_label": "Nom court : lettres minuscules, chiffres et tirets"
+                    },
+                    "go": {
+                      "_title": "Créer"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Tus aplicaciones"
+                    }
+                  }
+                },
+                "list": {
+                  "_empty": "Todavía no estás en ninguna organización.",
+                  "row": {
+                    "children": {
+                      "entry": {
+                        "children": {
+                          "open": {
+                            "_title": "Abrir"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "make": {
+                  "_title": "Crear una organización",
+                  "children": {
+                    "name": {
+                      "_label": "Nombre"
+                    },
+                    "slug": {
+                      "_label": "Nombre corto: minúsculas, dígitos y guiones"
+                    },
+                    "go": {
+                      "_title": "Crear"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "logic": {
+    "rules": {
+      "home": {
+        "when": {
+          "path": "$.data.orgs.doHome",
+          "if": "$trigger == true || $trigger == false"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/"
+          }
+        ]
+      },
+      "open": {
+        "when": {
+          "path": "$.data.orgs.open",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.orgs.open"
+          }
+        ]
+      },
+      "make": {
+        "when": {
+          "path": "$.data.orgs.doMake",
+          "if": "$trigger == true || $trigger == false"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.orgs.make",
+            "value": {
+              "request": {
+                "name": "{{ $.data.orgs.name }}",
+                "slug": "{{ $.data.orgs.slug }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "make-next": {
+        "when": {
+          "path": "$.data.orgs.make.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.orgs.make.value.next"
+          }
+        ]
+      },
+      "make-error": {
+        "when": {
+          "path": "$.data.orgs.make.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.orgs.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.orgs.noError",
+            "value": false
+          },
+          {
+            "command": "set",
+            "target": "$.data.orgs.noNotice",
+            "value": true
+          }
+        ]
+      }
+    },
+    "effects": {
+      "make": {
+        "request": "$.data.orgs.make.request",
+        "method": "POST",
+        "route": "/settings/orgs",
+        "status": "$.data.orgs.make.status",
+        "value": "$.data.orgs.make.value",
+        "error": "$.data.orgs.make.error"
+      }
+    }
+  }
+}

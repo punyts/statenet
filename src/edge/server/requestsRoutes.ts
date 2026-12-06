@@ -4,14 +4,16 @@ import type { StateUiServices } from '../../stateui/index.js';
 import type { EdgeStores } from '../stores/index.js';
 import type { User } from '../accounts/identity.js';
 import type { StateGrants } from '../grants/StateGrants.js';
-import type { ManagedWorkspace } from '../http/connectionsPage.js';
 import type { PageLook } from '../http/pages.js';
-import { requestPage, requestsPage } from '../http/requestsPage.js';
-import type { ListedRequest, RequestsSaid } from '../http/requestsPage.js';
 import { requestsTextsOf } from '../http/requestsText.js';
+import { fill } from '../http/text.js';
+import { REQUESTS_PAGE, requestData, requestsData, requestsTitle } from '../settings/RequestsApp.js';
+import type { ListedRequest, RequestsSaid } from '../settings/RequestsApp.js';
+import type { ManagedWorkspace, SendSeedPage } from '../settings/SettingsPages.js';
 import type { PendingRequests } from '../requests/PendingRequests.js';
 import type { OwnerNumbers } from '../../node/index.js';
-import { managedWorkspaces, principalsOf } from './dataRoutes.js';
+import { principalsOf } from './dataRoutes.js';
+import { managedWorkspaces } from '../settings/SettingsPages.js';
 
 export interface RequestsRouteContext {
     readonly stores: EdgeStores;
@@ -25,7 +27,9 @@ export interface RequestsRouteContext {
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly readForm: (request: IncomingMessage) => Promise<URLSearchParams>;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
-    readonly sendPage: (response: ServerResponse, html: string, status?: number) => void;
+    readonly sendSeedPage: SendSeedPage;
+    readonly wantsJson: (request: IncomingMessage) => boolean;
+    readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
     readonly redirect: (response: ServerResponse, location: string) => void;
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
 }
@@ -34,11 +38,25 @@ export interface RequestsRouteContext {
 export const MAX_NOTE = 500;
 
 const ONE = /^\/requests\/([^/]+)\/([^/]+)\/([^/]+)$/;
+/** A dataset's name or a refusal's code, as the list's `done` names them after a decision */
+const NAMED = /^[\w.-]{1,80}$/;
+
+/** What the list says after a decision, from its address (`?done=approved|rejected|refused&dataset=&code=`) */
+function doneOf(query: URLSearchParams): { notice?: RequestsSaid; error?: RequestsSaid } {
+    const done = query.get('done');
+    const dataset = query.get('dataset') ?? '';
+    const code = query.get('code') ?? '';
+    if (!NAMED.test(dataset)) return {};
+    if (done === 'approved' || done === 'rejected') return { notice: { key: `requests.${done}`, values: { dataset } } };
+    if (done === 'refused' && NAMED.test(code)) return { error: { key: 'requests.refused', values: { dataset, code } } };
+    return {};
+}
 
 /**
  * `GET /requests`, `GET|POST /requests/<workspace>/<dataset>/<id>`: the changes people using the person's apps asked
  * for on the datasets of the workspaces they manage, each opened with the record as it is and as asked, and approved
- * or rejected with an optional note (docs/design/statenet-requests.md, R3c). The decision goes to the dataset's
+ * or rejected with an optional note, answering where to go (`{ next }`) or why not (`{ message }`)
+ * (docs/design/statenet-requests.md, R3c). The decision goes to the dataset's
  * authority as the workspace itself, which decides as it would for any session. Answers true when it handled the request
  */
 export function requestsRoutes(context: RequestsRouteContext) {
@@ -74,7 +92,7 @@ export function requestsRoutes(context: RequestsRouteContext) {
             at: each.at,
             until: each.until
         }));
-        context.sendPage(response, requestsPage({ look, requests, ...extra }), status);
+        await context.sendSeedPage(request, response, look, REQUESTS_PAGE, requestsTitle(look), requestsData({ look, requests, ...(extra.notice !== undefined && { notice: extra.notice }), ...(extra.error !== undefined && { error: extra.error }) }), status);
     }
 
     async function showOne(response: ServerResponse, request: IncomingMessage, user: User, workspace: ManagedWorkspace, dataset: string, id: string): Promise<void> {
@@ -85,9 +103,13 @@ export function requestsRoutes(context: RequestsRouteContext) {
         if (listed === undefined || found === undefined) return showList(response, request, user, { error: { key: 'requests.gone' } }, 404);
         const look = await context.lookOf(request, user.id);
         const by = (await namesOf([found.by], requestsTextsOf(look.language)['requests.someone'])).get(found.by) as string;
-        context.sendPage(
+        await context.sendSeedPage(
+            request,
             response,
-            requestPage({
+            look,
+            REQUESTS_PAGE,
+            requestsTitle(look),
+            requestData({
                 look,
                 workspace,
                 dataset,
@@ -128,13 +150,16 @@ export function requestsRoutes(context: RequestsRouteContext) {
         }
         if (one === null) {
             if (method !== 'GET') return false;
-            await showList(response, request, who.user);
+            const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+            const decided = query.get('decided');
+            await showList(response, request, who.user, { ...doneOf(query), ...(decided !== null && { decided }) });
             return true;
         }
         const [workspaceId, dataset, id] = one.slice(1).map((part) => decodeURIComponent(part)) as [string, string, string];
         const workspace = (await managedWorkspaces(orgs, who.user)).find((each) => each.id === workspaceId);
         if (workspace === undefined) {
-            await showList(response, request, who.user, { error: { key: 'requests.notManaged' } }, 403);
+            if (method === 'POST' && context.wantsJson(request)) context.sendJson(response, 403, { message: requestsTextsOf((await context.lookOf(request, who.user.id)).language)['requests.notManaged'] });
+            else await showList(response, request, who.user, { error: { key: 'requests.notManaged' } }, 403);
             return true;
         }
         if (method === 'GET') {
@@ -143,7 +168,15 @@ export function requestsRoutes(context: RequestsRouteContext) {
         }
         if (method === 'POST') {
             const said = await decide(request, who.user, workspace, dataset, id);
-            await showList(response, request, who.user, { ...said, decided: id }, said.error === undefined || said.error.key === 'requests.refused' ? 200 : 409);
+            const done = said.notice ?? said.error;
+            if (done !== undefined && (said.error === undefined || said.error.key === 'requests.refused')) {
+                const kind = done.key.slice('requests.'.length);
+                const code = done.values?.['code'];
+                context.redirect(response, `/requests?done=${kind}&dataset=${encodeURIComponent(dataset)}${code === undefined ? '' : `&code=${encodeURIComponent(code)}`}&decided=${encodeURIComponent(id)}`);
+            } else if (context.wantsJson(request)) {
+                const t = requestsTextsOf((await context.lookOf(request, who.user.id)).language);
+                context.sendJson(response, 409, { message: fill(t[(said.error ?? { key: 'requests.gone' }).key], { ...said.error?.values }) });
+            } else await showList(response, request, who.user, { ...said, decided: id }, 409);
             return true;
         }
         return false;

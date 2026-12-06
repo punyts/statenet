@@ -4,10 +4,12 @@ import { report } from '@punyts/core';
 import type { User } from '../accounts/identity.js';
 import { PaymentError } from '../billing/Stripe.js';
 import type { Stripe } from '../billing/Stripe.js';
-import { billingPage, usd } from '../http/billingPage.js';
-import type { BillingView } from '../http/billingPage.js';
 import type { BillingSaid } from '../http/billingText.js';
+import { usd } from '../http/money.js';
 import type { PageLook } from '../http/pages.js';
+import { BILLING_PAGE, billingData, billingTitle, CHECKOUT_PATH } from '../settings/BillingApp.js';
+import type { BillingView } from '../settings/BillingApp.js';
+import type { SendSeedPage } from '../settings/SettingsPages.js';
 
 /** The largest webhook body read: Stripe's events are a few kilobytes */
 const MAX_EVENT_BYTES = 256 * 1024;
@@ -20,10 +22,8 @@ export interface BillingRouteContext {
     /** The amounts offered, in dollars: a setting, read at each request */
     readonly topUps: () => readonly number[];
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
-    readonly readForm: (request: IncomingMessage) => Promise<URLSearchParams>;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
-    /** Sends a page; `formTargets` are the origins its forms may go on to besides this one */
-    readonly sendPage: (response: ServerResponse, html: string, status?: number, formTargets?: readonly string[]) => void;
+    readonly sendSeedPage: SendSeedPage;
     readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
     readonly redirect: (response: ServerResponse, location: string) => void;
     /** The origin people reach the server at, for the provider's way back */
@@ -44,24 +44,27 @@ async function readText(request: IncomingMessage, limit: number): Promise<string
 }
 
 /**
- * `GET|POST /settings/billing`: what a person has of agent use and buttons to add more through Stripe Checkout; and
- * `POST /billing/stripe`, the webhook that adds what was paid and takes off what was refunded
+ * `GET /settings/billing`: the Agent use app, what a person has of agent use and the amounts to add through Stripe
+ * Checkout (`GET /settings/billing/pay`); and `POST /billing/stripe`, the webhook that adds what was paid and takes off what was refunded
  * (docs/design/magnetic-payments.md). Answers true when it handled the request
  */
 export function billingRoutes(context: BillingRouteContext) {
     const { budgets, credits, stripe } = context;
     const topUps = (): readonly number[] => (stripe === undefined ? [] : context.topUps());
 
-    async function show(request: IncomingMessage, response: ServerResponse, user: User, extra: Pick<BillingView, 'notice' | 'error' | 'pending'> = {}, status = 200): Promise<void> {
+    async function show(request: IncomingMessage, response: ServerResponse, user: User, extra: Pick<BillingView, 'notice' | 'error' | 'pending'> = {}): Promise<void> {
         const spent = await budgets.spent(user.id);
         const allowance = await budgets.allowanceOf(user.id);
         const full = budgets.limits.perUserTotal;
         const first = budgets.limits.allowanceUsers;
-        context.sendPage(
+        const look = await context.lookOf(request, user.id);
+        await context.sendSeedPage(
+            request,
             response,
-            billingPage({ look: await context.lookOf(request, user.id), ...(allowance !== undefined && { allowance }), ...(allowance === 0 && full !== undefined && { firstOnly: { allowance: full, people: first, full: await budgets.allowanceFull() } }), bought: spent.bought, spent: spent.total, credits: await credits.of(user.id), topUps: topUps(), ...extra }),
-            status,
-            stripe === undefined ? [] : [stripe.checkoutOrigin]
+            look,
+            BILLING_PAGE,
+            billingTitle(look),
+            billingData({ look, ...(allowance !== undefined && { allowance }), ...(allowance === 0 && full !== undefined && { firstOnly: { allowance: full, people: first, full: await budgets.allowanceFull() } }), bought: spent.bought, spent: spent.total, credits: await credits.of(user.id), topUps: topUps(), ...extra })
         );
     }
 
@@ -94,52 +97,61 @@ export function billingRoutes(context: BillingRouteContext) {
         }
     }
 
+    /**
+     * `GET /settings/billing/pay?amount=`: starts a checkout of a top-up and sends the person on to Stripe. The page's
+     * amounts leave for it, as a page may only leave for its own origin; a request from another site is refused, so a
+     * link elsewhere cannot start one
+     */
+    async function checkout(request: IncomingMessage, response: ServerResponse, user: User, amount: number): Promise<void> {
+        const site = request.headers['sec-fetch-site'];
+        if ((site !== 'same-origin' && site !== 'none') || stripe === undefined || !topUps().includes(amount)) {
+            context.redirect(response, '/settings/billing?error=badAmount');
+            return;
+        }
+        const back = `${context.origin()}/settings/billing`;
+        try {
+            const started = await stripe.checkout({
+                userId: user.id,
+                ...(user.email !== undefined && { email: user.email }),
+                dollars: amount,
+                productName: `Magnetic agent use (${usd(amount)})`,
+                success: `${back}?paid={CHECKOUT_SESSION_ID}`,
+                cancel: `${back}?cancelled=1`
+            });
+            context.report('Agent use checkout started', { user: user.id, dollars: amount });
+            context.redirect(response, started.url);
+        } catch (error) {
+            if (!(error instanceof PaymentError)) throw error;
+            context.report('Agent use checkout failed', { reason: error.message });
+            context.redirect(response, '/settings/billing?error=failed');
+        }
+    }
+
     return async (request: IncomingMessage, response: ServerResponse, method: string, path: string, query: URLSearchParams): Promise<boolean> => {
         if (path === '/billing/stripe' && method === 'POST') {
             await webhook(request, response);
             return true;
         }
-        if (path !== '/settings/billing') return false;
+        if (path !== '/settings/billing' && path !== CHECKOUT_PATH) return false;
+        if (method !== 'GET') return false;
         const who = await context.signedIn(request);
         if (who === undefined) {
             context.redirect(response, `/signin?next=${encodeURIComponent('/settings/billing')}`);
             return true;
         }
-        if (method === 'GET') {
-            const session = query.get('paid');
-            if (session !== null && session !== '') {
-                const dollars = await credits.hasSession(who.user.id, session);
-                const notice: BillingSaid = dollars === undefined ? { key: 'billing.pending' } : { key: 'billing.paid', values: { amount: usd(dollars) } };
-                await show(request, response, who.user, { notice, ...(dollars === undefined && { pending: session }) });
-            } else if (query.get('cancelled') !== null) await show(request, response, who.user, { notice: { key: 'billing.cancelled' } });
-            else await show(request, response, who.user);
+        if (path === CHECKOUT_PATH) {
+            await checkout(request, response, who.user, Number(query.get('amount') ?? ''));
             return true;
         }
-        if (method === 'POST') {
-            const amount = Number((await context.readForm(request)).get('amount') ?? '');
-            if (stripe === undefined || !topUps().includes(amount)) {
-                await show(request, response, who.user, { error: { key: 'billing.badAmount' } }, 400);
-                return true;
-            }
-            const back = `${context.origin()}/settings/billing`;
-            try {
-                const checkout = await stripe.checkout({
-                    userId: who.user.id,
-                    ...(who.user.email !== undefined && { email: who.user.email }),
-                    dollars: amount,
-                    productName: `Magnetic agent use (${usd(amount)})`,
-                    success: `${back}?paid={CHECKOUT_SESSION_ID}`,
-                    cancel: `${back}?cancelled=1`
-                });
-                context.report('Agent use checkout started', { user: who.user.id, dollars: amount });
-                context.redirect(response, checkout.url);
-            } catch (error) {
-                if (!(error instanceof PaymentError)) throw error;
-                context.report('Agent use checkout failed', { reason: error.message });
-                await show(request, response, who.user, { error: { key: 'billing.failed' } }, 502);
-            }
-            return true;
-        }
-        return false;
+        const session = query.get('paid');
+        const error = query.get('error');
+        if (session !== null && session !== '') {
+            const dollars = await credits.hasSession(who.user.id, session);
+            const notice: BillingSaid = dollars === undefined ? { key: 'billing.pending' } : { key: 'billing.paid', values: { amount: usd(dollars) } };
+            await show(request, response, who.user, { notice, ...(dollars === undefined && { pending: session }) });
+        } else if (query.get('cancelled') !== null) await show(request, response, who.user, { notice: { key: 'billing.cancelled' } });
+        else if (error === 'badAmount' || error === 'failed') await show(request, response, who.user, { error: { key: `billing.${error}` } });
+        else await show(request, response, who.user);
+        return true;
     };
 }

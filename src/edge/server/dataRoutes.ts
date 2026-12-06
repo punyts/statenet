@@ -7,15 +7,18 @@ import { OrgError } from '../stores/orgs.js';
 import { type User } from '../accounts/identity.js';
 import type { StateGrants } from '../grants/StateGrants.js';
 import { datasetAddress, datasetOf } from '../grants/StateGrants.js';
-import type { ManagedWorkspace } from '../http/connectionsPage.js';
-import { dataPage, principalName } from '../http/dataPage.js';
-import type { OwnDataset, Principal, SharedDataset } from '../http/dataPage.js';
 import { dataTextsOf } from '../http/dataText.js';
 import type { DataSaid, DataTextKey } from '../http/dataText.js';
 import type { PageLook } from '../http/pages.js';
+import { fill } from '../http/text.js';
 import type { PendingRequests } from '../requests/PendingRequests.js';
 import type { SharedData } from '../sharing/SharedData.js';
 import { DEFAULT_DATASET_SETTING } from '../stores/apps.js';
+import { DATA_PAGE, dataData, dataHref, dataTitle, principalName } from '../settings/DataApp.js';
+import type { OwnDataset, Principal, SharedDataset } from '../settings/DataApp.js';
+import { managedWorkspaces } from '../settings/SettingsPages.js';
+import type { ManagedWorkspace, SendSeedPage } from '../settings/SettingsPages.js';
+
 
 export interface DataRouteContext {
     readonly stores: EdgeStores;
@@ -30,7 +33,9 @@ export interface DataRouteContext {
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly readForm: (request: IncomingMessage) => Promise<URLSearchParams>;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
-    readonly sendPage: (response: ServerResponse, html: string, status?: number) => void;
+    readonly sendSeedPage: SendSeedPage;
+    readonly wantsJson: (request: IncomingMessage) => boolean;
+    readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
     readonly redirect: (response: ServerResponse, location: string) => void;
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
 }
@@ -44,6 +49,17 @@ class Refused extends Error {
 
 const refused = (key: DataTextKey, values?: Record<string, string>): Refused => new Refused({ key, ...(values !== undefined && { values }) });
 
+/** What a change did, named in the next page's `done` with the dataset opened and whom it was shared with (`to`) */
+const DONE = ['shared', 'already', 'stopped', 'settingSaved'] as const;
+type Done = (typeof DONE)[number];
+
+/** What a change did: the dataset, and the workspace it was shared with or no longer is */
+interface Changed {
+    readonly done: Done;
+    readonly dataset: string;
+    readonly to?: string;
+}
+
 /** Who ids name: an org's workspace (its org's name) or a person (their name and email) */
 export async function principalsOf(directory: EdgeDirectory, ids: readonly string[]): Promise<Map<string, Principal>> {
     const found = new Map<string, Principal>(await directory.principals(ids));
@@ -51,17 +67,11 @@ export async function principalsOf(directory: EdgeDirectory, ids: readonly strin
     return found;
 }
 
-/** The workspaces whose data a person manages: their own, and the orgs' they own or administer */
-export async function managedWorkspaces(orgs: OrgStore, user: User): Promise<ManagedWorkspace[]> {
-    const own: ManagedWorkspace = { id: user.id, name: 'Yours', own: true };
-    const theirs = (await orgs.of(user.id)).filter((org) => org.role === 'owner' || org.role === 'admin').map((org) => ({ id: org.workspaceId, name: org.name }));
-    return [own, ...theirs];
-}
-
 /**
- * `GET|POST /settings/data` (`?w=<workspace>`): the datasets of a workspace the person manages (their own, or an
- * org's they are an admin or owner of), each with whom it is shared, shared by a person's verified email or an org's
- * short name and stopped with plain forms; and the datasets other owners shared with the workspace
+ * `GET /settings/data` (`?w=<workspace>&d=<dataset>`): the Data app, the datasets of a workspace the person manages
+ * (their own, or an org's they are an admin or owner of), one opened with whom it is shared; and the datasets other
+ * owners shared with the workspace. `POST /settings/data` shares one by a person's verified email or an org's short
+ * name, stops a share or saves a dataset's setting, answering where to go (`{ next }`) or why not (`{ message }`)
  * (docs/design/magnetic-shared-data.md). Answers true when it handled the request
  */
 export function dataRoutes(context: DataRouteContext) {
@@ -114,14 +124,43 @@ export function dataRoutes(context: DataRouteContext) {
         });
     }
 
-    async function show(response: ServerResponse, request: IncomingMessage, user: User, workspaceId: string, extra: { notice?: DataSaid; error?: DataSaid } = {}, status = 200): Promise<void> {
+    async function show(response: ServerResponse, request: IncomingMessage, user: User, workspaceId: string, extra: { opened?: string; done?: URLSearchParams; error?: DataSaid } = {}, status = 200): Promise<void> {
         const workspaces = await managed(user);
         const workspace = workspaces.find((each) => each.id === workspaceId) ?? (workspaces[0] as ManagedWorkspace);
-        context.sendPage(
+        const look = await context.lookOf(request, user.id);
+        const datasets = await datasetsOf(workspace.id);
+        const notice = extra.done === undefined ? undefined : await doneOf(extra.done, datasets, dataTextsOf(look.language));
+        await context.sendSeedPage(
+            request,
             response,
-            dataPage({ look: await context.lookOf(request, user.id), workspaces, workspace, datasets: await datasetsOf(workspace.id), sharedWithUs: await sharedWith(workspace.id), canShare: grants !== undefined, ...extra }),
+            look,
+            DATA_PAGE,
+            dataTitle(look),
+            dataData({
+                look,
+                workspaces,
+                workspace,
+                datasets,
+                ...(extra.opened !== undefined && { opened: extra.opened }),
+                sharedWithUs: await sharedWith(workspace.id),
+                canShare: grants !== undefined,
+                ...(notice !== undefined && { notice }),
+                ...(extra.error !== undefined && { error: extra.error })
+            }),
             status
         );
+    }
+
+    /** What a change did, said on the page it leads to: of a dataset of the workspace, and with whom the directory knows */
+    async function doneOf(query: URLSearchParams, datasets: readonly OwnDataset[], t: ReturnType<typeof dataTextsOf>): Promise<DataSaid | undefined> {
+        const done = query.get('done') as Done | null;
+        const dataset = query.get('d') ?? '';
+        if (done === null || !DONE.includes(done) || !datasets.some((each) => each.name === dataset)) return undefined;
+        if (done === 'settingSaved' || done === 'stopped') return { key: `data.${done}`, values: { dataset } };
+        // a name only of whom the dataset is shared with now: an address must not look up anyone else
+        const to = query.get('to') ?? '';
+        const share = datasets.find((each) => each.name === dataset)?.shares.find((each) => each.with.id === to);
+        return share === undefined ? undefined : { key: `data.${done}`, values: { dataset, name: principalName(t, share.with) } };
     }
 
     /** The workspace a person's words name: a person by verified email, or an org by short name */
@@ -136,11 +175,10 @@ export function dataRoutes(context: DataRouteContext) {
         return { id: org.workspaceId, name: org.name, org: true };
     }
 
-    async function change(request: IncomingMessage, user: User, form: URLSearchParams): Promise<DataSaid> {
+    async function change(user: User, form: URLSearchParams): Promise<Changed> {
         const workspaceId = form.get('w') ?? user.id;
         if (!(await managed(user)).some((each) => each.id === workspaceId)) throw refused('data.notManaged');
         if (grants === undefined) throw refused('data.unavailable');
-        const t = dataTextsOf((await context.lookOf(request, user.id)).language);
         switch (form.get('do')) {
             case 'share': {
                 const dataset = (form.get('dataset') ?? '').trim();
@@ -149,11 +187,10 @@ export function dataRoutes(context: DataRouteContext) {
                 if ((await services.parts.findByName('data', dataset)) === undefined) throw refused('data.noDataset', { dataset });
                 const subject = await recipient(to);
                 if (subject.id === workspaceId) throw refused('data.self');
-                const name = principalName(t, subject);
-                if ((await grants.datasetShare(subject.id, workspaceId, dataset)) !== undefined) return { key: 'data.already', values: { dataset, name } };
+                if ((await grants.datasetShare(subject.id, workspaceId, dataset)) !== undefined) return { done: 'already', dataset, to: subject.id };
                 await grants.issue({ issuer: workspaceId, subject: subject.id, address: datasetAddress(workspaceId, dataset), prefix: '$', rights: ['read'], standing: true, by: user.id });
                 context.report('Dataset shared', { workspace: workspaceId, dataset, with: subject.id });
-                return { key: 'data.shared', values: { dataset, name } };
+                return { done: 'shared', dataset, to: subject.id };
             }
             case 'stop': {
                 const id = form.get('id') ?? '';
@@ -162,9 +199,8 @@ export function dataRoutes(context: DataRouteContext) {
                 if (share === undefined || data === undefined) throw refused('data.noShare');
                 const revoked = await grants.revoke(workspaceId, id, new Date(), user.id);
                 context.sharedData?.revoked(revoked);
-                const name = principalName(t, (await principalsOf(directory, [share.subject])).get(share.subject) as Principal);
                 context.report('Dataset share stopped', { workspace: workspaceId, dataset: data.dataset, with: share.subject });
-                return { key: 'data.stopped', values: { dataset: data.dataset, name } };
+                return { done: 'stopped', dataset: data.dataset };
             }
             case 'setting': {
                 const dataset = (form.get('dataset') ?? '').trim();
@@ -175,7 +211,7 @@ export function dataRoutes(context: DataRouteContext) {
                 if ((await services.parts.findByName('data', dataset)) === undefined) throw refused('data.noDataset', { dataset });
                 const revoked = await grants.setDatasetSetting(workspaceId, dataset, { rights, requestDays }, user.id);
                 context.report('Dataset setting saved', { workspace: workspaceId, dataset, rights, requestDays, revoked });
-                return { key: 'data.settingSaved', values: { dataset } };
+                return { done: 'settingSaved', dataset };
             }
             default:
                 throw refused('data.unknown');
@@ -190,19 +226,25 @@ export function dataRoutes(context: DataRouteContext) {
             return true;
         }
         if (method === 'GET') {
-            const url = new URL(request.url ?? '/', 'http://localhost');
-            await show(response, request, who.user, url.searchParams.get('w') ?? who.user.id);
+            const query = new URL(request.url ?? '/', 'http://localhost').searchParams;
+            const opened = query.get('d');
+            await show(response, request, who.user, query.get('w') ?? who.user.id, { ...(opened !== null && { opened }), done: query });
             return true;
         }
         if (method === 'POST') {
             const form = await context.readForm(request);
             const workspaceId = form.get('w') ?? who.user.id;
             try {
-                await show(response, request, who.user, workspaceId, { notice: await change(request, who.user, form) });
+                const changed = await change(who.user, form);
+                context.redirect(response, `${dataHref(workspaceId, changed.dataset)}&done=${changed.done}${changed.to === undefined ? '' : `&to=${encodeURIComponent(changed.to)}`}`);
             } catch (error) {
-                if (error instanceof Refused) await show(response, request, who.user, workspaceId, { error: error.said }, 400);
-                else if (error instanceof OrgError) await show(response, request, who.user, workspaceId, { error: error.message }, error.status);
-                else throw error;
+                const said = error instanceof Refused ? error.said : error instanceof OrgError ? error.message : undefined;
+                if (said === undefined) throw error;
+                const status = error instanceof OrgError ? error.status : 400;
+                if (context.wantsJson(request)) {
+                    const t = dataTextsOf((await context.lookOf(request, who.user.id)).language);
+                    context.sendJson(response, status, { message: typeof said === 'string' ? said : fill(t[said.key], { ...said.values }) });
+                } else await show(response, request, who.user, workspaceId, { ...(form.get('dataset') !== null && { opened: form.get('dataset') as string }), error: said }, status);
             }
             return true;
         }

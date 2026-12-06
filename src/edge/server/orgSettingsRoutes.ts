@@ -2,8 +2,9 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import { domainToASCII } from 'node:url';
 import { atLeast, isOrgRole, type Org, OrgError } from '../stores/orgs.js';
 import { type User } from '../accounts/identity.js';
-import { orgListPage, orgPage, orgSectionOf, supportPage } from '../http/orgSettings.js';
-import type { EnterpriseView, OrgAppView, OrgSection } from '../http/orgSettings.js';
+import { invitedAnswer, orgListData, orgPageData, orgSectionOf, supportData } from '../orgs/OrgApp.js';
+import type { EnterpriseView, OrgAppView, OrgPageData, OrgSection } from '../orgs/OrgApp.js';
+import type { SendSeedPage } from '../settings/SettingsPages.js';
 import { deleteOrg } from '../orgs/Lifecycle.js';
 import { MAX_METADATA_BYTES } from '../auth/samlMetadata.js';
 import { orgTextsOf } from '../http/orgText.js';
@@ -20,8 +21,10 @@ export interface OrgSettingsContext extends OrgRouteContext {
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
     /** A form of at most `limit` bytes, a few kilobytes by default */
     readonly readForm: (request: IncomingMessage, limit?: number) => Promise<URLSearchParams>;
-    /** Sends one of Magnetic's own script-free pages */
-    readonly sendPage: (response: ServerResponse, html: string, status?: number) => void;
+    /** Sends an app of the system seed as the page */
+    readonly sendSeedPage: SendSeedPage;
+    /** Whether the request asks for a JSON answer: a change posted by the page's app */
+    readonly wantsJson: (request: IncomingMessage) => boolean;
     readonly redirect: (response: ServerResponse, location: string) => void;
     /** The models the server offers, which an org may narrow */
     readonly models: () => readonly string[];
@@ -40,10 +43,10 @@ const PRINCIPAL = new RegExp(`^(user|group):${UUID}$`);
 const text = (form: URLSearchParams, name: string): string => form.get(name) ?? '';
 
 /**
- * The org settings pages, for people to manage their orgs in the browser: `GET /settings/orgs` (their orgs, and making
+ * The org settings pages, apps of the system seed, for people to manage their orgs in the browser: `GET /settings/orgs` (their orgs, and making
  * one), `GET /settings/orgs/<id>` (members, groups, invites, apps and their access and users, the audit log; each part
  * as far as the person's role goes), its form posts, and a member's state read only for support. Each change goes
- * through `Orgs` and `AppAccess`, as the JSON routes do, and a refusal is shown on the page. Answers whether it handled
+ * through `Orgs` and `AppAccess`, as the JSON routes do; the page's app posts it as JSON and is answered where to go next, or why it was refused. Answers whether it handled
  * the request
  */
 export function orgSettingsRoutes(context: OrgSettingsContext): (request: IncomingMessage, response: ServerResponse, method: string, path: string, query: URLSearchParams) => Promise<boolean> {
@@ -72,8 +75,25 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
         };
     }
 
-    /** An org's page as the person sees it now */
-    async function render(request: IncomingMessage, response: ServerResponse, user: User, org: Org, extra: { notice?: string; error?: string; invited?: { email: string; link: string }; scimToken?: string; section?: OrgSection } = {}, status = 200): Promise<void> {
+    /** Sends one of the org apps with its data */
+    async function send(request: IncomingMessage, response: ServerResponse, look: PageLook, name: string, page: OrgPageData, status = 200): Promise<void> {
+        await context.sendSeedPage(request, response, look, name, page.title, { ...page.data }, status, page.start);
+    }
+
+    /** A refusal: a JSON answer to the page's app, or the page it was made on with why */
+    async function refuse(request: IncomingMessage, response: ServerResponse, error: OrgError, page: () => Promise<void>): Promise<void> {
+        if (context.wantsJson(request)) context.sendJson(response, error.status, { message: error.message });
+        else await page();
+    }
+
+    /** The person's orgs, with an error when there is one */
+    async function sendList(request: IncomingMessage, response: ServerResponse, user: User, error?: string, status = 200): Promise<void> {
+        const look = await context.lookOf(request, user.id);
+        await send(request, response, look, 'magnetic-orgs', orgListData({ makeOrgs: context.makeOrgs !== false, look, orgs: await orgs.of(user.id), ...(error !== undefined && { error }) }), status);
+    }
+
+    /** An org's page as the person sees it now, on the screen of their role */
+    async function render(request: IncomingMessage, response: ServerResponse, user: User, org: Org, extra: { notice?: string; error?: string; section?: OrgSection } = {}, status = 200): Promise<void> {
         const look = await context.lookOf(request, user.id);
         const role = await orgs.role(org.id, user.id);
         if (role === undefined) throw new OrgError(404, 'No such org.');
@@ -91,9 +111,12 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             const list = await access.list(user.id, org.workspaceId, app.id);
             apps.push({ id: app.id, name: app.name, permission, openToOrg: list.openToOrg, entries: list.entries, users: await context.instances.list(user.id, org.id, org.workspaceId, app.id) });
         }
-        context.sendPage(
+        await send(
+            request,
             response,
-            orgPage({
+            look,
+            'magnetic-org',
+            orgPageData({
                 look,
                 org,
                 role,
@@ -133,14 +156,15 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             const role = text(form, 'role') || 'member';
             if (!isOrgRole(role)) throw new OrgError(400, 'A role is owner, admin, builder or member.');
             const email = text(form, 'email');
-            const invite = await orgs.invite(user.id, org.id, { email, role, groups: form.getAll('groups') });
+            const invite = await orgs.invite(user.id, org.id, { email, role, groups: text(form, 'groups').split(',').filter((group) => group !== '') });
             const link = `${context.origin()}/invites/${invite.token}`;
             const mailed = await mailInvite(context, user, org.id, invite, email, role, link);
             return { invited: { email: email.trim().toLowerCase(), link, mailed } };
         } else if (action === 'access') {
             const appId = text(form, 'appId');
             const principal = PRINCIPAL.exec(text(form, 'principal'));
-            const permission = text(form, 'permission');
+            // `none` takes the access away
+            const permission = text(form, 'permission') === 'none' ? '' : text(form, 'permission');
             if (principal === null) throw new OrgError(400, 'Name a member or a group.');
             if (permission !== '' && !isAppPermission(permission)) throw new OrgError(400, 'A permission is manage, edit, use or view.');
             const kind = principal[1] as 'user' | 'group';
@@ -157,20 +181,21 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             return { go: `/edit/${moved.appId}` };
         } else if (action === 'policy') {
             const number = (name: string): number | null => (text(form, name).trim() === '' ? null : Number(text(form, name)));
-            const models = form.getAll('agentModels');
+            const models = text(form, 'agentModels').split(',').filter((model) => model !== '');
+            const on = (name: string): boolean => form.get(name) === 'true';
             // One host name per line (or comma), in lower-case ASCII (an internationalised name in its xn-- form, so the
             // admin sees what is stored); Policies checks each
             const domains = [...new Set(text(form, 'agentWebDomains').split(/[\s,]+/).map((domain) => domain.trim().toLowerCase()).filter((domain) => domain !== '').map((domain) => (/^[\x21-\x7e]*$/.test(domain) ? domain : domainToASCII(domain) || domain)))];
             await context.policies.set(user.id, org.id, {
-                personalWorkspaces: form.get('personalWorkspaces') === 'on',
-                externalLinks: form.get('externalLinks') === 'on',
-                grantsInOrg: form.get('grantsInOrg') === 'on',
-                connections: form.get('connections') === 'on',
-                agentWeb: form.get('agentWeb') === 'on',
+                personalWorkspaces: on('personalWorkspaces'),
+                externalLinks: on('externalLinks'),
+                grantsInOrg: on('grantsInOrg'),
+                connections: on('connections'),
+                agentWeb: on('agentWeb'),
                 agentWebDomains: domains.length === 0 ? null : domains,
-                autoJoin: form.get('autoJoin') === 'on',
+                autoJoin: on('autoJoin'),
                 // Only an owner's form offers it; an admin's leaves it as it is
-                ...(form.get('sso') === '1' && { requireSso: form.get('requireSso') === 'on' }),
+                ...(form.get('sso') === '1' && { requireSso: on('requireSso') }),
                 agentModels: models.length === 0 ? null : models,
                 retentionDays: number('retentionDays'),
                 monthlyBudget: number('monthlyBudget')
@@ -182,9 +207,9 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
         } else if (action === 'removeDomain') {
             await context.domains.remove(user.id, org.id, text(form, 'domain'));
         } else if (action === 'sso') {
-            await context.sso.set(user.id, org.id, { issuer: text(form, 'issuer'), clientId: text(form, 'clientId'), clientSecret: text(form, 'clientSecret'), enabled: form.get('enabled') === 'on' });
+            await context.sso.set(user.id, org.id, { issuer: text(form, 'issuer'), clientId: text(form, 'clientId'), clientSecret: text(form, 'clientSecret'), enabled: text(form, 'enabled') === 'true' });
         } else if (action === 'saml') {
-            await context.saml.set(user.id, org.id, { metadataUrl: text(form, 'metadataUrl'), metadataXml: text(form, 'metadataXml'), emailAttribute: text(form, 'emailAttribute'), enabled: form.get('enabled') === 'on' });
+            await context.saml.set(user.id, org.id, { metadataUrl: text(form, 'metadataUrl'), metadataXml: text(form, 'metadataXml'), emailAttribute: text(form, 'emailAttribute'), enabled: text(form, 'enabled') === 'true' });
         } else if (action === 'scimOn') {
             return { scimToken: await context.scim.enable(user.id, org.id) };
         } else if (action === 'scimToken') {
@@ -208,7 +233,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
         let match: RegExpExecArray | null;
         if (LIST.test(path)) {
             if (method === 'GET') {
-                context.sendPage(response, orgListPage({ makeOrgs: context.makeOrgs !== false, look: await context.lookOf(request, user.id), orgs: await orgs.of(user.id) }));
+                await sendList(request, response, user);
                 return true;
             }
             if (method !== 'POST') return false;
@@ -219,7 +244,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
                 context.redirect(response, `/settings/orgs/${org.id}`);
             } catch (error) {
                 if (!(error instanceof OrgError)) throw error;
-                context.sendPage(response, orgListPage({ makeOrgs: context.makeOrgs !== false, look: await context.lookOf(request, user.id), orgs: await orgs.of(user.id), error: error.message }), error.status);
+                await refuse(request, response, error, () => sendList(request, response, user, error.message, error.status));
             }
             return true;
         }
@@ -241,12 +266,13 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
                 const done = await change(form, user, org);
                 if (done.left === true) context.redirect(response, '/settings/orgs');
                 else if (done.go !== undefined) context.redirect(response, done.go);
-                else if (done.invited !== undefined) await render(request, response, user, org, { invited: done.invited });
-                else if (done.scimToken !== undefined) await render(request, response, user, org, { scimToken: done.scimToken });
-                else context.redirect(response, section === undefined ? `/settings/orgs/${org.id}?done` : `/settings/orgs/${org.id}?done=${section}#${section}`);
+                // Shown once, straight into the page: the invite's link, the SCIM token
+                else if (done.invited !== undefined) context.sendJson(response, 200, { invited: invitedAnswer((await context.lookOf(request, user.id)).language, done.invited) });
+                else if (done.scimToken !== undefined) context.sendJson(response, 200, { scimToken: done.scimToken });
+                else context.redirect(response, section === undefined ? `/settings/orgs/${org.id}?done` : `/settings/orgs/${org.id}?done=${section}`);
             } catch (error) {
                 if (!(error instanceof OrgError)) throw error;
-                await render(request, response, user, org, { error: error.message }, error.status);
+                await refuse(request, response, error, () => render(request, response, user, org, { error: error.message }, error.status));
             }
             return true;
         }
@@ -256,7 +282,8 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
             if (org === undefined) throw new OrgError(404, 'No such org.');
             const support = await context.instances.view(user.id, org.id, org.workspaceId, appId, userId);
             const app = await (await context.workspaces.get(org.workspaceId)).instanceViews.find(appId);
-            context.sendPage(response, supportPage({ look: await context.lookOf(request, user.id), org, appName: app?.name ?? appId, support }));
+            const look = await context.lookOf(request, user.id);
+            await send(request, response, look, 'magnetic-support', supportData({ look, org, appName: app?.name ?? appId, support }));
             return true;
         }
         return false;
@@ -275,7 +302,7 @@ export function orgSettingsRoutes(context: OrgSettingsContext): (request: Incomi
         } catch (error) {
             if (!(error instanceof OrgError)) throw error;
             // Refused before there was an org page to show it on: the list of the person's orgs, with why
-            context.sendPage(response, orgListPage({ makeOrgs: context.makeOrgs !== false, look: await context.lookOf(request, who.user.id), orgs: await orgs.of(who.user.id), error: error.message }), error.status);
+            await refuse(request, response, error, () => sendList(request, response, who.user, error.message, error.status));
             return true;
         }
     };

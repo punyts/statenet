@@ -1,0 +1,728 @@
+{
+  "@part": {
+    "id": "70c7f604-c628-533d-98ec-8237f649beba",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Agent use",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "billing": {
+        "model": "magnetic-billing",
+        "scope": "person"
+      },
+      "topUps": {
+        "model": "magnetic-top-up",
+        "scope": "person"
+      },
+      "payments": {
+        "model": "magnetic-payment",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Agent use",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "lg",
+        "layout": {
+          "type": "grid",
+          "cols": 12,
+          "collapseBelow": "md"
+        },
+        "children": {
+          "page": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "col": 3,
+              "span": 8
+            },
+            "layout": {
+              "type": "column",
+              "gap": "lg"
+            },
+            "children": {
+              "head": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "center"
+                },
+                "children": {
+                  "brand": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": {
+                      "logo": {
+                        "component": "image",
+                        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHRpdGxlPk1hZ25ldGljPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzZDJmZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2EyZmQ2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDwhLS0gVGhlIG1hZ25ldDogYW4gYXJjaCB3aG9zZSBsZWdzIGVuZCBpbiB3YXJtIHBvbGVzIC0tPgogIDxwYXRoIGQ9Ik0xNjYgMzI2IFYyMDYgQTkwIDkwIDAgMCAxIDM0NiAyMDYgVjMyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjcyIi8+CiAgPHJlY3QgeD0iMTMwIiB5PSIyODYiIHdpZHRoPSI3MiIgaGVpZ2h0PSI0NCIgZmlsbD0iI2ZmN2E1OSIvPgogIDxyZWN0IHg9IjMxMCIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iNDQiIGZpbGw9IiNmZjdhNTkiLz4KICA8IS0tIFRoZSBwdWxsOiBhIGJ1aWxkaW5nIGJsb2NrIGRyYXduIHVwIHRvd2FyZCB0aGUgcG9sZXMgLS0+CiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyI+CiAgICA8bGluZSB4MT0iMjI2IiB5MT0iMzUwIiB4Mj0iMjI2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iMzQ0IiB4Mj0iMjU2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjg2IiB5MT0iMzUwIiB4Mj0iMjg2IiB5Mj0iMzY2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjIwNiIgeT0iMzg0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIyMjIiIHk9IjQwMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzNkMmZkNiIvPgogIDxyZWN0IHg9IjIyMiIgeT0iNDIwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjN2EyZmQ2IiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+Cg==",
+                        "decorative": true,
+                        "ratio": "1:1",
+                        "fit": "contain",
+                        "placement": {
+                          "height": "40px"
+                        }
+                      },
+                      "name": {
+                        "component": "text",
+                        "textRole": "display",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "_text": "Magnetic"
+                      }
+                    },
+                    "placement": {
+                      "grow": 1
+                    }
+                  },
+                  "home": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "size": "sm",
+                    "icon": "arrow-left",
+                    "_title": "Your apps"
+                  }
+                }
+              },
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "element": "h1",
+                "_text": "Agent use"
+              },
+              "intro": {
+                "component": "text",
+                "muted": true,
+                "_text": "The agent is the only part of Magnetic that costs money. Everything else stays free: your apps, editing by hand, sharing and data."
+              },
+              "notice": {
+                "component": "alert",
+                "tone": "success",
+                "<-_text": "$.data.billing.notice",
+                "hidden": true
+              },
+              "error": {
+                "component": "alert",
+                "tone": "danger",
+                "<-_text": "$.data.billing.error",
+                "hidden": true
+              },
+              "check": {
+                "component": "button",
+                "variant": "soft",
+                "size": "sm",
+                "hidden": true,
+                "_title": "Check again"
+              },
+              "firstOnly": {
+                "component": "alert",
+                "tone": "info",
+                "<-_text": "$.data.billing.firstOnly",
+                "hidden": true
+              },
+              "noLimit": {
+                "component": "text",
+                "muted": true,
+                "hidden": true,
+                "_text": "Agent use has no limit per person on this server."
+              },
+              "balance": {
+                "component": "panel",
+                "padding": "none",
+                "hidden": true,
+                "layout": {
+                  "type": "grid",
+                  "cols": 4,
+                  "gap": "md",
+                  "collapseBelow": "sm"
+                },
+                "children": {
+                  "included": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "none"
+                    },
+                    "children": {
+                      "label": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "muted": true,
+                        "_text": "Included with your account"
+                      },
+                      "value": {
+                        "component": "text",
+                        "textRole": "title",
+                        "<-_text": "$.data.billing.included"
+                      }
+                    }
+                  },
+                  "added": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "none"
+                    },
+                    "children": {
+                      "label": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "muted": true,
+                        "_text": "Added"
+                      },
+                      "value": {
+                        "component": "text",
+                        "textRole": "title",
+                        "<-_text": "$.data.billing.added"
+                      }
+                    }
+                  },
+                  "used": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "none"
+                    },
+                    "children": {
+                      "label": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "muted": true,
+                        "_text": "Used"
+                      },
+                      "value": {
+                        "component": "text",
+                        "textRole": "title",
+                        "<-_text": "$.data.billing.used"
+                      }
+                    }
+                  },
+                  "left": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "column",
+                      "gap": "none"
+                    },
+                    "children": {
+                      "label": {
+                        "component": "text",
+                        "textRole": "caption",
+                        "muted": true,
+                        "_text": "Left"
+                      },
+                      "value": {
+                        "component": "text",
+                        "textRole": "title",
+                        "<-_text": "$.data.billing.left"
+                      }
+                    }
+                  }
+                }
+              },
+              "add": {
+                "component": "panel",
+                "bordered": true,
+                "hidden": true,
+                "_title": "Add agent use",
+                "_description": "You pay on Stripe's page: Magnetic never sees your card. Each dollar adds a dollar of agent use, spent at the prices of the models.",
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "amounts": {
+                    "component": "list",
+                    "<-items": "$.data.topUps",
+                    "overflow": "visible",
+                    "rowHeight": "md",
+                    "row": {
+                      "component": "button",
+                      "variant": "solid",
+                      "<-_title": "$row.label",
+                      "on": {
+                        "press": {
+                          "command": "set",
+                          "target": "$.data.billing.go",
+                          "value": "$row.href"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "unavailable": {
+                "component": "alert",
+                "tone": "info",
+                "hidden": true,
+                "_text": "Adding agent use is not available on this server."
+              },
+              "history": {
+                "component": "text",
+                "textRole": "heading",
+                "element": "h2",
+                "_text": "Payments"
+              },
+              "payments": {
+                "component": "table",
+                "<-items": "$.data.payments",
+                "_empty": "No payments yet.",
+                "columns": {
+                  "date": {
+                    "_title": "Date",
+                    "field": "date"
+                  },
+                  "what": {
+                    "_title": "What",
+                    "field": "what"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount",
+                    "align": "end"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Deine Apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Agentennutzung"
+                },
+                "intro": {
+                  "_text": "Der Agent ist der einzige Teil von Magnetic, der Geld kostet. Alles andere bleibt kostenlos: deine Apps, Bearbeiten von Hand, Teilen und Daten."
+                },
+                "check": {
+                  "_title": "Erneut prüfen"
+                },
+                "noLimit": {
+                  "_text": "Auf diesem Server ist die Agentennutzung pro Person nicht begrenzt."
+                },
+                "balance": {
+                  "children": {
+                    "included": {
+                      "children": {
+                        "label": {
+                          "_text": "In deinem Konto enthalten"
+                        }
+                      }
+                    },
+                    "added": {
+                      "children": {
+                        "label": {
+                          "_text": "Hinzugefügt"
+                        }
+                      }
+                    },
+                    "used": {
+                      "children": {
+                        "label": {
+                          "_text": "Verbraucht"
+                        }
+                      }
+                    },
+                    "left": {
+                      "children": {
+                        "label": {
+                          "_text": "Übrig"
+                        }
+                      }
+                    }
+                  }
+                },
+                "add": {
+                  "_title": "Agentennutzung hinzufügen",
+                  "_description": "Du bezahlst auf der Seite von Stripe: Magnetic sieht deine Karte nie. Jeder Dollar fügt einen Dollar Agentennutzung hinzu, verbraucht zu den Preisen der Modelle."
+                },
+                "unavailable": {
+                  "_text": "Auf diesem Server kann keine Agentennutzung hinzugefügt werden."
+                },
+                "history": {
+                  "_text": "Zahlungen"
+                },
+                "payments": {
+                  "_empty": "Noch keine Zahlungen.",
+                  "columns": {
+                    "date": {
+                      "_title": "Datum"
+                    },
+                    "what": {
+                      "_title": "Was"
+                    },
+                    "amount": {
+                      "_title": "Betrag"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Vos applications"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Utilisation de l’agent"
+                },
+                "intro": {
+                  "_text": "L’agent est la seule partie de Magnetic qui coûte de l’argent. Tout le reste reste gratuit : vos applications, la modification à la main, le partage et les données."
+                },
+                "check": {
+                  "_title": "Vérifier à nouveau"
+                },
+                "noLimit": {
+                  "_text": "L’utilisation de l’agent n’a pas de limite par personne sur ce serveur."
+                },
+                "balance": {
+                  "children": {
+                    "included": {
+                      "children": {
+                        "label": {
+                          "_text": "Inclus avec votre compte"
+                        }
+                      }
+                    },
+                    "added": {
+                      "children": {
+                        "label": {
+                          "_text": "Ajouté"
+                        }
+                      }
+                    },
+                    "used": {
+                      "children": {
+                        "label": {
+                          "_text": "Utilisé"
+                        }
+                      }
+                    },
+                    "left": {
+                      "children": {
+                        "label": {
+                          "_text": "Restant"
+                        }
+                      }
+                    }
+                  }
+                },
+                "add": {
+                  "_title": "Ajouter de l’utilisation de l’agent",
+                  "_description": "Vous payez sur la page de Stripe : Magnetic ne voit jamais votre carte. Chaque dollar ajoute un dollar d’utilisation de l’agent, dépensé aux prix des modèles."
+                },
+                "unavailable": {
+                  "_text": "Ce serveur ne permet pas d’ajouter de l’utilisation de l’agent."
+                },
+                "history": {
+                  "_text": "Paiements"
+                },
+                "payments": {
+                  "_empty": "Aucun paiement pour l’instant.",
+                  "columns": {
+                    "date": {
+                      "_title": "Date"
+                    },
+                    "what": {
+                      "_title": "Quoi"
+                    },
+                    "amount": {
+                      "_title": "Montant"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Tus aplicaciones"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Uso del agente"
+                },
+                "intro": {
+                  "_text": "El agente es la única parte de Magnetic que cuesta dinero. Todo lo demás sigue siendo gratis: tus aplicaciones, la edición a mano, compartir y los datos."
+                },
+                "check": {
+                  "_title": "Comprobar de nuevo"
+                },
+                "noLimit": {
+                  "_text": "En este servidor el uso del agente no tiene límite por persona."
+                },
+                "balance": {
+                  "children": {
+                    "included": {
+                      "children": {
+                        "label": {
+                          "_text": "Incluido con tu cuenta"
+                        }
+                      }
+                    },
+                    "added": {
+                      "children": {
+                        "label": {
+                          "_text": "Añadido"
+                        }
+                      }
+                    },
+                    "used": {
+                      "children": {
+                        "label": {
+                          "_text": "Usado"
+                        }
+                      }
+                    },
+                    "left": {
+                      "children": {
+                        "label": {
+                          "_text": "Disponible"
+                        }
+                      }
+                    }
+                  }
+                },
+                "add": {
+                  "_title": "Añadir uso del agente",
+                  "_description": "Pagas en la página de Stripe: Magnetic nunca ve tu tarjeta. Cada dólar añade un dólar de uso del agente, gastado a los precios de los modelos."
+                },
+                "unavailable": {
+                  "_text": "En este servidor no se puede añadir uso del agente."
+                },
+                "history": {
+                  "_text": "Pagos"
+                },
+                "payments": {
+                  "_empty": "Aún no hay pagos.",
+                  "columns": {
+                    "date": {
+                      "_title": "Fecha"
+                    },
+                    "what": {
+                      "_title": "Qué"
+                    },
+                    "amount": {
+                      "_title": "Importe"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "logic": {
+    "rules": {
+      "home": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.head.children.home.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/"
+          }
+        ]
+      },
+      "show-notice": {
+        "when": {
+          "path": "$.data.billing.notice"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.notice.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-error": {
+        "when": {
+          "path": "$.data.billing.error"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.error.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-check": {
+        "when": {
+          "path": "$.data.billing.pending"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.check.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-first-only": {
+        "when": {
+          "path": "$.data.billing.firstOnly"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.firstOnly.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-no-limit": {
+        "when": {
+          "path": "$.data.billing.noLimit"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.noLimit.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-balance": {
+        "when": {
+          "path": "$.data.billing.limited"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.balance.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-add": {
+        "when": {
+          "path": "$.data.billing.canAdd"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.add.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-unavailable": {
+        "when": {
+          "path": "$.data.billing.unavailable"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.unavailable.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "check": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.check.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.billing.pending"
+          }
+        ]
+      },
+      "amount": {
+        "when": {
+          "path": "$.data.billing.go",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.billing.go"
+          }
+        ]
+      }
+    }
+  }
+}

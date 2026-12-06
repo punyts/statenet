@@ -5,7 +5,7 @@ import { type FeedbackFilter } from '../stores/admin.js';
 import { type User } from '../accounts/identity.js';
 import { ADMIN_PAGE, adminData } from '../admin/AdminApp.js';
 import type { AdminSection, AllowanceInfo, BetaInfo } from '../admin/AdminApp.js';
-import { usd } from '../http/billingPage.js';
+import { usd } from '../http/money.js';
 import type { SeedPages } from '../pages/SeedPages.js';
 import { type Settings, SettingsError, type SettingsRecord } from '../settings/Settings.js';
 

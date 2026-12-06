@@ -1,0 +1,1200 @@
+{
+  "@part": {
+    "id": "a43ac901-84f3-538b-8a74-6d4f16260010",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Data",
+  "uses": {
+    "themes": [
+      "magnetic"
+    ],
+    "data": {
+      "dataPage": {
+        "model": "magnetic-data-page",
+        "scope": "person"
+      },
+      "workspaces": {
+        "model": "magnetic-data-workspace",
+        "scope": "person"
+      },
+      "datasets": {
+        "model": "magnetic-dataset",
+        "scope": "person"
+      },
+      "shares": {
+        "model": "magnetic-data-share",
+        "scope": "person"
+      },
+      "theirs": {
+        "model": "magnetic-data-theirs",
+        "scope": "person"
+      }
+    }
+  },
+  "start": "home",
+  "app": {
+    "_title": "Data",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "lg",
+        "layout": {
+          "type": "grid",
+          "cols": 12,
+          "collapseBelow": "md"
+        },
+        "children": {
+          "page": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "col": 3,
+              "span": 8
+            },
+            "layout": {
+              "type": "column",
+              "gap": "lg"
+            },
+            "children": {
+              "head": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "center"
+                },
+                "children": {
+                  "brand": {
+                    "component": "panel",
+                    "padding": "none",
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "center"
+                    },
+                    "children": {
+                      "logo": {
+                        "component": "image",
+                        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CiAgPHRpdGxlPk1hZ25ldGljPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0idGlsZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzZDJmZDYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2EyZmQ2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCN0aWxlKSIvPgogIDwhLS0gVGhlIG1hZ25ldDogYW4gYXJjaCB3aG9zZSBsZWdzIGVuZCBpbiB3YXJtIHBvbGVzIC0tPgogIDxwYXRoIGQ9Ik0xNjYgMzI2IFYyMDYgQTkwIDkwIDAgMCAxIDM0NiAyMDYgVjMyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjcyIi8+CiAgPHJlY3QgeD0iMTMwIiB5PSIyODYiIHdpZHRoPSI3MiIgaGVpZ2h0PSI0NCIgZmlsbD0iI2ZmN2E1OSIvPgogIDxyZWN0IHg9IjMxMCIgeT0iMjg2IiB3aWR0aD0iNzIiIGhlaWdodD0iNDQiIGZpbGw9IiNmZjdhNTkiLz4KICA8IS0tIFRoZSBwdWxsOiBhIGJ1aWxkaW5nIGJsb2NrIGRyYXduIHVwIHRvd2FyZCB0aGUgcG9sZXMgLS0+CiAgPGcgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNyI+CiAgICA8bGluZSB4MT0iMjI2IiB5MT0iMzUwIiB4Mj0iMjI2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjU2IiB5MT0iMzQ0IiB4Mj0iMjU2IiB5Mj0iMzY2Ii8+CiAgICA8bGluZSB4MT0iMjg2IiB5MT0iMzUwIiB4Mj0iMjg2IiB5Mj0iMzY2Ii8+CiAgPC9nPgogIDxyZWN0IHg9IjIwNiIgeT0iMzg0IiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiLz4KICA8cmVjdCB4PSIyMjIiIHk9IjQwMCIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iIzNkMmZkNiIvPgogIDxyZWN0IHg9IjIyMiIgeT0iNDIwIiB3aWR0aD0iNjgiIGhlaWdodD0iMTAiIHJ4PSI1IiBmaWxsPSIjN2EyZmQ2IiBvcGFjaXR5PSIwLjYiLz4KPC9zdmc+Cg==",
+                        "decorative": true,
+                        "ratio": "1:1",
+                        "fit": "contain",
+                        "placement": {
+                          "height": "40px"
+                        }
+                      },
+                      "name": {
+                        "component": "text",
+                        "textRole": "display",
+                        "placement": {
+                          "grow": 1
+                        },
+                        "_text": "Magnetic"
+                      }
+                    },
+                    "placement": {
+                      "grow": 1
+                    }
+                  },
+                  "home": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "size": "sm",
+                    "icon": "arrow-left",
+                    "_title": "Your apps"
+                  }
+                }
+              },
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "element": "h1",
+                "_text": "Data"
+              },
+              "intro": {
+                "component": "text",
+                "muted": true,
+                "_text": "Share a dataset with another person or org: their apps can read it, live, but never change it. You can stop sharing it at any time."
+              },
+              "workspace": {
+                "component": "selectField",
+                "hidden": true,
+                "width": "320px",
+                "_label": "Workspace",
+                "<-options": "$.data.workspaces",
+                "optionValue": "id",
+                "optionLabel": "name",
+                "<-value": "$.data.dataPage.workspace"
+              },
+              "unavailable": {
+                "component": "alert",
+                "tone": "info",
+                "hidden": true,
+                "_text": "This server cannot share data: it has no signing key."
+              },
+              "notice": {
+                "component": "alert",
+                "tone": "success",
+                "<-_text": "$.data.dataPage.notice",
+                "hidden": true
+              },
+              "error": {
+                "component": "alert",
+                "tone": "danger",
+                "<-_text": "$.data.dataPage.error",
+                "hidden": true
+              },
+              "ours": {
+                "component": "text",
+                "textRole": "heading",
+                "element": "h2",
+                "_text": "This workspace's datasets"
+              },
+              "none": {
+                "component": "text",
+                "muted": true,
+                "hidden": true,
+                "<-_text": "$.data.dataPage.noneLine"
+              },
+              "datasets": {
+                "component": "table",
+                "<-items": "$.data.datasets",
+                "columns": {
+                  "name": {
+                    "_title": "Dataset",
+                    "field": "name"
+                  },
+                  "summary": {
+                    "_title": "",
+                    "field": "summary",
+                    "hideBelow": "sm"
+                  },
+                  "open": {
+                    "_title": "",
+                    "width": "96px",
+                    "cell": {
+                      "component": "button",
+                      "size": "sm",
+                      "variant": "soft",
+                      "_title": "Open",
+                      "on": {
+                        "press": {
+                          "command": "set",
+                          "target": "$.data.dataPage.go",
+                          "value": "$row.href"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "dataset": {
+                "component": "panel",
+                "bordered": true,
+                "hidden": true,
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {
+                  "name": {
+                    "component": "text",
+                    "textRole": "heading",
+                    "element": "h3",
+                    "<-_text": "$.data.dataPage.dataset"
+                  },
+                  "summary": {
+                    "component": "text",
+                    "muted": true,
+                    "<-_text": "$.data.dataPage.summary"
+                  },
+                  "sharedWith": {
+                    "component": "text",
+                    "textRole": "label",
+                    "_text": "Shared with"
+                  },
+                  "shares": {
+                    "component": "list",
+                    "<-items": "$.data.shares",
+                    "overflow": "visible",
+                    "divided": true,
+                    "_empty": "Not shared with anyone.",
+                    "row": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "gap": "sm",
+                        "align": "center"
+                      },
+                      "children": {
+                        "name": {
+                          "component": "text",
+                          "truncate": 1,
+                          "placement": {
+                            "grow": 1
+                          },
+                          "<-_text": "$row.name"
+                        },
+                        "stop": {
+                          "component": "button",
+                          "size": "sm",
+                          "variant": "ghost",
+                          "tone": "danger",
+                          "_title": "Stop sharing",
+                          "on": {
+                            "press": {
+                              "command": "set",
+                              "target": "$.data.dataPage.stop",
+                              "value": "$row.id"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "share": {
+                    "component": "panel",
+                    "padding": "none",
+                    "hidden": true,
+                    "layout": {
+                      "type": "row",
+                      "gap": "sm",
+                      "align": "end",
+                      "wrap": true
+                    },
+                    "children": {
+                      "to": {
+                        "component": "textField",
+                        "maxLength": 200,
+                        "placement": {
+                          "grow": 1
+                        },
+                        "_label": "Share with (an email, or an org's short name)",
+                        "<-value": "$.data.dataPage.to"
+                      },
+                      "go": {
+                        "component": "button",
+                        "variant": "solid",
+                        "_title": "Share"
+                      }
+                    }
+                  },
+                  "users": {
+                    "component": "panel",
+                    "padding": "none",
+                    "hidden": true,
+                    "layout": {
+                      "type": "column",
+                      "gap": "sm"
+                    },
+                    "children": {
+                      "title": {
+                        "component": "text",
+                        "textRole": "label",
+                        "_text": "People using your apps"
+                      },
+                      "waiting": {
+                        "component": "panel",
+                        "padding": "none",
+                        "hidden": true,
+                        "layout": {
+                          "type": "row",
+                          "gap": "sm",
+                          "align": "center",
+                          "wrap": true
+                        },
+                        "children": {
+                          "line": {
+                            "component": "alert",
+                            "tone": "warning",
+                            "placement": {
+                              "grow": 1
+                            },
+                            "<-_text": "$.data.dataPage.waitingLine"
+                          },
+                          "review": {
+                            "component": "button",
+                            "size": "sm",
+                            "variant": "soft",
+                            "_title": "Review them"
+                          }
+                        }
+                      },
+                      "rights": {
+                        "component": "radioField",
+                        "_label": "People using your apps",
+                        "titlePosition": "hidden",
+                        "<-value": "$.data.dataPage.rights",
+                        "options": {
+                          "write": {
+                            "_label": "Their changes are saved at once"
+                          },
+                          "request": {
+                            "_label": "Their changes wait for your approval"
+                          }
+                        }
+                      },
+                      "days": {
+                        "component": "numberField",
+                        "width": "200px",
+                        "min": 1,
+                        "max": 30,
+                        "step": 1,
+                        "_label": "A change waits up to (days)",
+                        "<-value": "$.data.dataPage.days"
+                      },
+                      "save": {
+                        "component": "button",
+                        "variant": "outline",
+                        "_title": "Save"
+                      }
+                    }
+                  }
+                }
+              },
+              "theirs": {
+                "component": "text",
+                "textRole": "heading",
+                "element": "h2",
+                "_text": "Shared with this workspace"
+              },
+              "theirsLine": {
+                "component": "text",
+                "muted": true,
+                "hidden": true,
+                "<-_text": "$.data.dataPage.theirsLine"
+              },
+              "theirsIntro": {
+                "component": "text",
+                "muted": true,
+                "hidden": true,
+                "_text": "Ask the agent to use one in an app: it reads the records, and sees each change."
+              },
+              "shared": {
+                "component": "table",
+                "hidden": true,
+                "<-items": "$.data.theirs",
+                "columns": {
+                  "dataset": {
+                    "_title": "Dataset",
+                    "field": "dataset"
+                  },
+                  "owner": {
+                    "_title": "Shared by",
+                    "field": "owner"
+                  },
+                  "read": {
+                    "_title": "How an app reads it",
+                    "field": "read",
+                    "hideBelow": "md",
+                    "truncate": 2
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "locales": {
+        "de": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Deine Apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Daten"
+                },
+                "intro": {
+                  "_text": "Teile einen Datensatz mit einer anderen Person oder Organisation: Ihre Apps können ihn live lesen, aber nie ändern. Du kannst das Teilen jederzeit beenden."
+                },
+                "workspace": {
+                  "_label": "Arbeitsbereich"
+                },
+                "unavailable": {
+                  "_text": "Dieser Server kann keine Daten teilen: Er hat keinen Signaturschlüssel."
+                },
+                "ours": {
+                  "_text": "Die Datensätze dieses Arbeitsbereichs"
+                },
+                "datasets": {
+                  "columns": {
+                    "name": {
+                      "_title": "Datensatz"
+                    },
+                    "summary": {
+                      "_title": ""
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Öffnen"
+                      }
+                    }
+                  }
+                },
+                "dataset": {
+                  "children": {
+                    "sharedWith": {
+                      "_text": "Geteilt mit"
+                    },
+                    "shares": {
+                      "_empty": "Mit niemandem geteilt.",
+                      "row": {
+                        "children": {
+                          "stop": {
+                            "_title": "Nicht mehr teilen"
+                          }
+                        }
+                      }
+                    },
+                    "share": {
+                      "children": {
+                        "to": {
+                          "_label": "Teilen mit (einer E-Mail oder dem Kurznamen einer Organisation)"
+                        },
+                        "go": {
+                          "_title": "Teilen"
+                        }
+                      }
+                    },
+                    "users": {
+                      "children": {
+                        "title": {
+                          "_text": "Personen, die deine Apps nutzen"
+                        },
+                        "waiting": {
+                          "children": {
+                            "review": {
+                              "_title": "Ansehen"
+                            }
+                          }
+                        },
+                        "rights": {
+                          "_label": "Personen, die deine Apps nutzen",
+                          "options": {
+                            "write": {
+                              "_label": "Ihre Änderungen werden sofort gespeichert"
+                            },
+                            "request": {
+                              "_label": "Ihre Änderungen warten auf deine Zustimmung"
+                            }
+                          }
+                        },
+                        "days": {
+                          "_label": "Eine Änderung wartet höchstens (Tage)"
+                        },
+                        "save": {
+                          "_title": "Speichern"
+                        }
+                      }
+                    }
+                  }
+                },
+                "theirs": {
+                  "_text": "Mit diesem Arbeitsbereich geteilt"
+                },
+                "theirsIntro": {
+                  "_text": "Bitte den Agenten, einen davon in einer App zu verwenden: Sie liest die Einträge und sieht jede Änderung."
+                },
+                "shared": {
+                  "columns": {
+                    "dataset": {
+                      "_title": "Datensatz"
+                    },
+                    "owner": {
+                      "_title": "Geteilt von"
+                    },
+                    "read": {
+                      "_title": "So liest eine App ihn"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Vos apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Données"
+                },
+                "intro": {
+                  "_text": "Partagez un jeu de données avec une autre personne ou organisation : ses apps peuvent le lire, en direct, mais jamais le modifier. Vous pouvez arrêter de le partager à tout moment."
+                },
+                "workspace": {
+                  "_label": "Espace"
+                },
+                "unavailable": {
+                  "_text": "Ce serveur ne peut pas partager de données : il n’a pas de clé de signature."
+                },
+                "ours": {
+                  "_text": "Les jeux de données de cet espace"
+                },
+                "datasets": {
+                  "columns": {
+                    "name": {
+                      "_title": "Jeu de données"
+                    },
+                    "summary": {
+                      "_title": ""
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Ouvrir"
+                      }
+                    }
+                  }
+                },
+                "dataset": {
+                  "children": {
+                    "sharedWith": {
+                      "_text": "Partagé avec"
+                    },
+                    "shares": {
+                      "_empty": "Partagé avec personne.",
+                      "row": {
+                        "children": {
+                          "stop": {
+                            "_title": "Arrêter le partage"
+                          }
+                        }
+                      }
+                    },
+                    "share": {
+                      "children": {
+                        "to": {
+                          "_label": "Partager avec (un e-mail, ou le nom court d’une organisation)"
+                        },
+                        "go": {
+                          "_title": "Partager"
+                        }
+                      }
+                    },
+                    "users": {
+                      "children": {
+                        "title": {
+                          "_text": "Les personnes qui utilisent vos apps"
+                        },
+                        "waiting": {
+                          "children": {
+                            "review": {
+                              "_title": "Les voir"
+                            }
+                          }
+                        },
+                        "rights": {
+                          "_label": "Les personnes qui utilisent vos apps",
+                          "options": {
+                            "write": {
+                              "_label": "Leurs changements sont enregistrés tout de suite"
+                            },
+                            "request": {
+                              "_label": "Leurs changements attendent votre accord"
+                            }
+                          }
+                        },
+                        "days": {
+                          "_label": "Un changement attend au plus (jours)"
+                        },
+                        "save": {
+                          "_title": "Enregistrer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "theirs": {
+                  "_text": "Partagé avec cet espace"
+                },
+                "theirsIntro": {
+                  "_text": "Demandez à l’agent d’en utiliser un dans une app : elle lit les enregistrements et voit chaque changement."
+                },
+                "shared": {
+                  "columns": {
+                    "dataset": {
+                      "_title": "Jeu de données"
+                    },
+                    "owner": {
+                      "_title": "Partagé par"
+                    },
+                    "read": {
+                      "_title": "Comment une app le lit"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "children": {
+            "page": {
+              "children": {
+                "head": {
+                  "children": {
+                    "brand": {
+                      "children": {
+                        "name": {
+                          "_text": "Magnetic"
+                        }
+                      }
+                    },
+                    "home": {
+                      "_title": "Tus apps"
+                    }
+                  }
+                },
+                "title": {
+                  "_text": "Datos"
+                },
+                "intro": {
+                  "_text": "Comparte un conjunto de datos con otra persona u organización: sus apps pueden leerlo, en vivo, pero nunca cambiarlo. Puedes dejar de compartirlo en cualquier momento."
+                },
+                "workspace": {
+                  "_label": "Espacio"
+                },
+                "unavailable": {
+                  "_text": "Este servidor no puede compartir datos: no tiene clave de firma."
+                },
+                "ours": {
+                  "_text": "Los conjuntos de datos de este espacio"
+                },
+                "datasets": {
+                  "columns": {
+                    "name": {
+                      "_title": "Conjunto de datos"
+                    },
+                    "summary": {
+                      "_title": ""
+                    },
+                    "open": {
+                      "_title": "",
+                      "cell": {
+                        "_title": "Abrir"
+                      }
+                    }
+                  }
+                },
+                "dataset": {
+                  "children": {
+                    "sharedWith": {
+                      "_text": "Compartido con"
+                    },
+                    "shares": {
+                      "_empty": "No compartido con nadie.",
+                      "row": {
+                        "children": {
+                          "stop": {
+                            "_title": "Dejar de compartir"
+                          }
+                        }
+                      }
+                    },
+                    "share": {
+                      "children": {
+                        "to": {
+                          "_label": "Compartir con (un correo, o el nombre corto de una organización)"
+                        },
+                        "go": {
+                          "_title": "Compartir"
+                        }
+                      }
+                    },
+                    "users": {
+                      "children": {
+                        "title": {
+                          "_text": "Las personas que usan tus apps"
+                        },
+                        "waiting": {
+                          "children": {
+                            "review": {
+                              "_title": "Verlos"
+                            }
+                          }
+                        },
+                        "rights": {
+                          "_label": "Las personas que usan tus apps",
+                          "options": {
+                            "write": {
+                              "_label": "Sus cambios se guardan al momento"
+                            },
+                            "request": {
+                              "_label": "Sus cambios esperan tu aprobación"
+                            }
+                          }
+                        },
+                        "days": {
+                          "_label": "Un cambio espera como mucho (días)"
+                        },
+                        "save": {
+                          "_title": "Guardar"
+                        }
+                      }
+                    }
+                  }
+                },
+                "theirs": {
+                  "_text": "Compartido con este espacio"
+                },
+                "theirsIntro": {
+                  "_text": "Pide al agente que use uno en una app: lee los registros y ve cada cambio."
+                },
+                "shared": {
+                  "columns": {
+                    "dataset": {
+                      "_title": "Conjunto de datos"
+                    },
+                    "owner": {
+                      "_title": "Compartido por"
+                    },
+                    "read": {
+                      "_title": "Cómo lo lee una app"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "logic": {
+    "rules": {
+      "home": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.head.children.home.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/"
+          }
+        ]
+      },
+      "show-notice": {
+        "when": {
+          "path": "$.data.dataPage.notice"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.notice.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-error": {
+        "when": {
+          "path": "$.data.dataPage.error"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.error.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-workspace": {
+        "when": {
+          "path": "$.data.dataPage.several"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.workspace.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-unavailable": {
+        "when": {
+          "path": "$.data.dataPage.unavailable"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.unavailable.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-none": {
+        "when": {
+          "path": "$.data.dataPage.noneLine"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.none.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-dataset": {
+        "when": {
+          "path": "$.data.dataPage.opened"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.dataset.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-share": {
+        "when": {
+          "path": "$.data.dataPage.canShare"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.dataset.children.share.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-users": {
+        "when": {
+          "path": "$.data.dataPage.canShare"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.dataset.children.users.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-waiting": {
+        "when": {
+          "path": "$.data.dataPage.waitingLine"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.dataset.children.users.children.waiting.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-theirs-line": {
+        "when": {
+          "path": "$.data.dataPage.theirsLine"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.theirsLine.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-theirs-intro": {
+        "when": {
+          "path": "$.data.dataPage.hasTheirs"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.theirsIntro.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "show-shared": {
+        "when": {
+          "path": "$.data.dataPage.hasTheirs"
+        },
+        "onLoad": true,
+        "do": [
+          {
+            "command": "set",
+            "target": "$.screens.home.children.page.children.shared.hidden",
+            "value": "{{ empty($trigger) || $trigger == false }}"
+          }
+        ]
+      },
+      "workspace": {
+        "when": {
+          "path": "$.data.dataPage.workspace",
+          "if": "!empty($.data.dataPage.workspaceNow) && $trigger != $.data.dataPage.workspaceNow"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/settings/data",
+            "value": {
+              "w": "{{ $trigger }}"
+            }
+          }
+        ]
+      },
+      "open": {
+        "when": {
+          "path": "$.data.dataPage.go",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.dataPage.go"
+          }
+        ]
+      },
+      "review": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.dataset.children.users.children.waiting.children.review.press"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "/requests"
+          }
+        ]
+      },
+      "share": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.dataset.children.share.children.go.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.dataPage.share",
+            "value": {
+              "request": {
+                "w": "{{ $.data.dataPage.workspace }}",
+                "do": "share",
+                "dataset": "{{ $.data.dataPage.dataset }}",
+                "to": "{{ $.data.dataPage.to }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "stop": {
+        "when": {
+          "path": "$.data.dataPage.stop",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.dataPage.stopShare",
+            "value": {
+              "request": {
+                "w": "{{ $.data.dataPage.workspace }}",
+                "do": "stop",
+                "id": "{{ $trigger }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "setting": {
+        "when": {
+          "path": "$.raised.screens.home.children.page.children.dataset.children.users.children.save.press"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.dataPage.setting",
+            "value": {
+              "request": {
+                "w": "{{ $.data.dataPage.workspace }}",
+                "do": "setting",
+                "dataset": "{{ $.data.dataPage.dataset }}",
+                "rights": "{{ $.data.dataPage.rights }}",
+                "days": "{{ $.data.dataPage.days }}",
+                "at": "{{ now() }}"
+              }
+            }
+          }
+        ]
+      },
+      "share-next": {
+        "when": {
+          "path": "$.data.dataPage.share.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.dataPage.share.value.next"
+          }
+        ]
+      },
+      "share-error": {
+        "when": {
+          "path": "$.data.dataPage.share.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.dataPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.dataPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.dataPage.stop",
+            "value": ""
+          }
+        ]
+      },
+      "stopShare-next": {
+        "when": {
+          "path": "$.data.dataPage.stopShare.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.dataPage.stopShare.value.next"
+          }
+        ]
+      },
+      "stopShare-error": {
+        "when": {
+          "path": "$.data.dataPage.stopShare.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.dataPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.dataPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.dataPage.stop",
+            "value": ""
+          }
+        ]
+      },
+      "setting-next": {
+        "when": {
+          "path": "$.data.dataPage.setting.value.next",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "navigate",
+            "target": "$.data.dataPage.setting.value.next"
+          }
+        ]
+      },
+      "setting-error": {
+        "when": {
+          "path": "$.data.dataPage.setting.error",
+          "if": "!empty($trigger)"
+        },
+        "do": [
+          {
+            "command": "set",
+            "target": "$.data.dataPage.error",
+            "value": "{{ $trigger.reason }}"
+          },
+          {
+            "command": "set",
+            "target": "$.data.dataPage.notice",
+            "value": ""
+          },
+          {
+            "command": "set",
+            "target": "$.data.dataPage.stop",
+            "value": ""
+          }
+        ]
+      }
+    },
+    "effects": {
+      "share": {
+        "request": "$.data.dataPage.share.request",
+        "method": "POST",
+        "route": "/settings/data",
+        "status": "$.data.dataPage.share.status",
+        "value": "$.data.dataPage.share.value",
+        "error": "$.data.dataPage.share.error"
+      },
+      "stopShare": {
+        "request": "$.data.dataPage.stopShare.request",
+        "method": "POST",
+        "route": "/settings/data",
+        "status": "$.data.dataPage.stopShare.status",
+        "value": "$.data.dataPage.stopShare.value",
+        "error": "$.data.dataPage.stopShare.error"
+      },
+      "setting": {
+        "request": "$.data.dataPage.setting.request",
+        "method": "POST",
+        "route": "/settings/data",
+        "status": "$.data.dataPage.setting.status",
+        "value": "$.data.dataPage.setting.value",
+        "error": "$.data.dataPage.setting.error"
+      }
+    }
+  }
+}

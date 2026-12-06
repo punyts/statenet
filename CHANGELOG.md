@@ -1,15 +1,22 @@
 # Changelog
 
 ## Unreleased
-- **An org's settings page is in sections, with a menu, and Magnetic's mark leads home.** The page lists People,
-  Apps, Policies, Domains and sign-in, Spend, Audit log, and Export and delete (each as far as the person's role goes)
-  in a menu beside the sections, which sit in panels; on a phone the menu wraps above them. The policy form is grouped
-  into workspaces and sharing, joining and sign-in, the agent, and data. A saved change returns to its own section
-  (`?done=<section>#<section>`) with Saved there; a refusal, an invite's link and a SCIM token show at the top. Every
-  org, invite, support and Shared by me page starts with Magnetic's mark and name, which lead to Your apps, in place
-  of the Your apps button. Fix: each model's box in the policy form posted `on` rather than the model's name, so the
-  server refused every save that ticked a model (the refusal showed at the top of the page, out of sight). Covered by
-  magnetic's `orgSettings.test.ts`.
+- **Every page of Magnetic is a StateUI app of the system seed** (docs/design/magnetic-pages-stateui.md). Breaking:
+  the pages written as HTML in `src/edge/http/` are gone (`orgSettings.ts`, `billingPage.ts`, `connectionsPage.ts`,
+  `dataPage.ts`, `requestsPage.ts`, `betaPage.ts`, `privacy.ts`, `busyPage.ts`, `sendPage`, `MAGNETIC_PAGE_CSP` and
+  `/assets/magnetic.css`). Your orgs, an org, a member's state for support, an invite, Shared by me, Agent use,
+  Connections, Data, Requests, the beta link, Privacy and Busy are the apps `magnetic-orgs`, `magnetic-org`,
+  `magnetic-support`, `magnetic-invite`, `magnetic-shared`, `magnetic-billing`, `magnetic-connections`,
+  `magnetic-data`, `magnetic-requests`, `magnetic-beta`, `magnetic-privacy` and `magnetic-busy`, listed in
+  `SEEDED_PAGES` so admins can edit them. Each route sends its app with `sendSeedPage` and the data it builds in the
+  person's language (`orgs/OrgApp.ts`, `settings/BillingApp.ts`, `ConnectionsApp.ts`, `DataApp.ts`,
+  `RequestsApp.ts`); a page's change is a JSON request answered `{ next }`, `{ message }` with the refusal's status,
+  or, shown once, an invite's `{ invited }` or a SCIM `{ scimToken }`. An org's page opens on the screen of the
+  person's role (`home` for members and builders, `admin`, `owner`), with its sections as tabs and Your apps in its
+  head. Checkout and a connection's sign-in leave through `GET /settings/billing/pay` and
+  `/settings/connections/connect`, which refuse a request from another site. The texts tables keep only what the
+  server writes. Covered by magnetic's `orgSettings.test.ts`, `scim.test.ts`, `billing.test.ts`,
+  `requests.test.ts`, `sharedData.test.ts`, `beta.test.ts` and `busy.test.ts`.
 - **Fix: the part index is read without copying it.** `PartNamespaces` keeps the index's entries and follows each
   applied change of one entry; it reads the index whole only when it is new or changed otherwise. Every part lookup
   copied the whole index, so the lookups after the library seed's install (2,525 parts) took a hosted server past

@@ -7,10 +7,13 @@ import type { OrgStore } from '../stores/orgs.js';
 import { CallRefused, guardedCall } from '../connections/guard.js';
 import type { GuardOptions } from '../connections/guard.js';
 import { callEndpoint } from '../connections/httpEffect.js';
-import { connectionsPage } from '../http/connectionsPage.js';
-import type { ManagedWorkspace } from '../http/connectionsPage.js';
+import { connectionTextsOf } from '../http/connectionText.js';
 import type { Said } from '../http/connectionText.js';
 import type { PageLook } from '../http/pages.js';
+import { fill } from '../http/text.js';
+import { CONNECTIONS_PAGE, connectionsData, connectionsHref, connectionsTitle } from '../settings/ConnectionsApp.js';
+import { managedWorkspaces } from '../settings/SettingsPages.js';
+import type { ManagedWorkspace, SendSeedPage } from '../settings/SettingsPages.js';
 
 export interface ConnectionRouteContext {
     readonly connections: ConnectionStore;
@@ -21,7 +24,9 @@ export interface ConnectionRouteContext {
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly readForm: (request: IncomingMessage) => Promise<URLSearchParams>;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
-    readonly sendPage: (response: ServerResponse, html: string, status?: number) => void;
+    readonly sendSeedPage: SendSeedPage;
+    readonly wantsJson: (request: IncomingMessage) => boolean;
+    readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
     readonly redirect: (response: ServerResponse, location: string) => void;
     /** Where the OAuth providers send the person back to: `<origin>/connections/oauth/callback` */
     readonly origin: () => string;
@@ -32,37 +37,48 @@ export interface ConnectionRouteContext {
 const OAUTH_MINUTES = 10;
 /** How much of a Try's answer the page shows */
 const TRY_SHOWN = 4000;
+/** The page that starts an OAuth sign-in and sends the person on to the provider: a page may only leave for its own origin */
+const CONNECT_PATH = '/settings/connections/connect';
+/** What a change did, named in the next page's `done`, which says it in the person's language */
+const DONE = ['made', 'kept', 'saved', 'endpointAdded', 'endpointRemoved', 'deleted'] as const;
+type Done = (typeof DONE)[number];
+/** A connection's name, as one is made: a `deleted` notice names the connection, which is gone */
+const NAME = /^[a-z][a-z0-9-]{0,39}$/;
+
+/** What a change did: what the page says after it, the connection to open, a Try's answer or the provider's sign-in */
+interface Changed {
+    readonly done?: Done;
+    readonly name?: string;
+    readonly opened?: string;
+    readonly tried?: { readonly connection: string; readonly endpoint: string; readonly status: string; readonly body: string };
+    readonly continueTo?: { readonly url: string; readonly host: string };
+}
 
 /**
- * `GET|POST /settings/connections` (`?w=<workspace>`): the connections of a workspace the person manages (their own,
- * or an org's they are an admin or owner of), made, changed, tried and deleted with plain forms; `POST … do=connect`
- * starts an OAuth sign-in and `GET /connections/oauth/callback` ends it. Answers true when it handled the request
+ * `GET /settings/connections` (`?w=<workspace>&c=<connection>`): the Connections app, the connections of a workspace
+ * the person manages (their own, or an org's they are an admin or owner of); `POST /settings/connections` makes,
+ * changes, tries and deletes one, answering where to go (`{ next }`) or a Try's answer (`{ line, body }`);
+ * `GET /settings/connections/connect` starts an OAuth sign-in and `GET /connections/oauth/callback` ends it. Answers
+ * true when it handled the request
  */
 export function connectionRoutes(context: ConnectionRouteContext) {
     const { connections, orgs } = context;
     const redirectUri = (): string => `${context.origin()}/connections/oauth/callback`;
 
-    /** The workspaces whose connections a person manages: their own, then their orgs' where they are an admin or owner */
-    async function managed(user: User): Promise<ManagedWorkspace[]> {
-        const own: ManagedWorkspace = { id: user.id, name: 'Yours', own: true };
-        const theirs = (await orgs.of(user.id)).filter((org) => org.role === 'owner' || org.role === 'admin').map((org) => ({ id: org.workspaceId, name: org.name }));
-        return [own, ...theirs];
-    }
+    const managed = (user: User): Promise<ManagedWorkspace[]> => managedWorkspaces(orgs, user);
 
-    async function show(
-        response: ServerResponse,
-        request: IncomingMessage,
-        user: User,
-        workspaceId: string,
-        extra: { notice?: Said; error?: Said; tried?: { connection: string; endpoint: string; status: string; body: string }; continueTo?: { url: string; host: string } } = {},
-        status = 200
-    ): Promise<void> {
+    async function show(response: ServerResponse, request: IncomingMessage, user: User, workspaceId: string, extra: { opened?: string; notice?: Said; error?: Said } = {}, status = 200): Promise<void> {
         const workspaces = await managed(user);
         const workspace = workspaces.find((each) => each.id === workspaceId) ?? (workspaces[0] as ManagedWorkspace);
         const off = context.allowed !== undefined && !(await context.allowed(workspace.id));
-        context.sendPage(
+        const look = await context.lookOf(request, user.id);
+        await context.sendSeedPage(
+            request,
             response,
-            connectionsPage({ look: await context.lookOf(request, user.id), workspaces, workspace, connections: await connections.list(workspace.id), redirectUri: redirectUri(), off, ...extra }),
+            look,
+            CONNECTIONS_PAGE,
+            connectionsTitle(look),
+            connectionsData({ look, workspaces, workspace, connections: await connections.list(workspace.id), redirectUri: redirectUri(), off, ...extra }),
             status
         );
     }
@@ -120,8 +136,8 @@ export function connectionRoutes(context: ConnectionRouteContext) {
         };
     }
 
-    /** Makes the change a form asks for; what the page says after it */
-    async function change(user: User, form: URLSearchParams): Promise<{ notice?: Said; tried?: { connection: string; endpoint: string; status: string; body: string }; continueTo?: { url: string; host: string } }> {
+    /** Makes the change a form asks for; what it did */
+    async function change(user: User, form: URLSearchParams): Promise<Changed> {
         const workspaceId = form.get('w') ?? user.id;
         const action = form.get('do') ?? '';
         if (action === 'create') {
@@ -129,26 +145,26 @@ export function connectionRoutes(context: ConnectionRouteContext) {
             const made = await connections.create(workspaceId, user.id, { name: (form.get('name') ?? '').trim(), baseUrl: form.get('baseUrl') ?? '', auth: authFrom(form) });
             const secret = (form.get('secret') ?? '').trim();
             if (secret !== '' && made.auth.kind !== 'none') await connections.setSecret(made.id, made.auth.kind === 'key' ? 'key' : 'clientSecret', secret);
-            return { notice: { key: 'connections.made', values: { name: made.name } } };
+            return { done: 'made', opened: made.id };
         }
         const connection = await connectionFor(user, workspaceId, form.get('id') ?? '');
         switch (action) {
             case 'secret':
                 await connections.setSecret(connection.id, form.get('field') === 'clientSecret' ? 'clientSecret' : 'key', form.get('value') ?? '');
-                return { notice: { key: 'connections.kept' } };
+                return { done: 'kept', opened: connection.id };
             case 'update':
                 await connections.update(connection.id, { baseUrl: form.get('baseUrl') ?? '', auth: authFrom(form) });
-                return { notice: { key: 'connections.saved' } };
+                return { done: 'saved', opened: connection.id };
             case 'endpoint':
                 await connections.setEndpoint(connection.id, endpointFrom(form));
-                return { notice: { key: 'connections.endpointAdded' } };
+                return { done: 'endpointAdded', opened: connection.id };
             case 'removeEndpoint':
                 await connections.removeEndpoint(connection.id, form.get('endpoint') ?? '');
-                return { notice: { key: 'connections.endpointRemoved' } };
+                return { done: 'endpointRemoved', opened: connection.id };
             case 'remove':
-                if (form.get('confirm') !== 'yes') throw new CallRefused('Tick the box to delete it.');
+                if (form.get('confirm') !== 'true') throw new CallRefused('Tick the box to delete it.');
                 await connections.remove(connection.id);
-                return { notice: { key: 'connections.deleted', values: { name: connection.name } } };
+                return { done: 'deleted', name: connection.name };
             case 'try': {
                 const endpoint = connection.endpoints.find((each) => each.name === form.get('endpoint'));
                 if (endpoint === undefined) throw new CallRefused('No such endpoint.');
@@ -160,7 +176,7 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                     const answer = await callEndpoint(connections, connection, endpoint, params, context.guard);
                     status = String(answer.status);
                     const body = answer.body.length > TRY_SHOWN ? `${answer.body.slice(0, TRY_SHOWN)}…` : answer.body;
-                    return { tried: { connection: connection.name, endpoint: endpoint.name, status, body } };
+                    return { opened: connection.id, tried: { connection: connection.name, endpoint: endpoint.name, status, body } };
                 } finally {
                     context.report('Connection tried', { workspace: workspaceId, connection: connection.name, endpoint: endpoint.name, status, ms: Date.now() - started });
                 }
@@ -228,36 +244,80 @@ export function connectionRoutes(context: ConnectionRouteContext) {
                 ...(expiresIn !== undefined && { expiresAt: new Date(Date.now() + Math.max(0, expiresIn - 30) * 1000).toISOString() })
             });
             context.report('Connection connected', { workspace: workspaceId, connection: connection.name });
-            await show(response, request, user, workspaceId, { notice: { key: 'connections.connected', values: { name: connection.name } } });
+            await show(response, request, user, workspaceId, { opened: connection.id, notice: { key: 'connections.connected', values: { name: connection.name } } });
         } catch (error) {
-            await show(response, request, user, workspaceId, { error: error instanceof CallRefused ? error.message : { key: 'connections.notFinished' } }, 400);
+            await show(response, request, user, workspaceId, { opened: connection.id, error: error instanceof CallRefused ? error.message : { key: 'connections.notFinished' } }, 400);
+        }
+    }
+
+    /** What a change did, said on the page it leads to: a `deleted` names the connection, which is gone */
+    function doneOf(query: URLSearchParams, opened: Connection | undefined): Said | undefined {
+        const done = query.get('done') as Done | null;
+        if (done === null || !DONE.includes(done)) return undefined;
+        if (done === 'made') return opened === undefined ? undefined : { key: 'connections.made', values: { name: opened.name } };
+        if (done === 'deleted') {
+            const name = query.get('name') ?? '';
+            return NAME.test(name) ? { key: 'connections.deleted', values: { name } } : undefined;
+        }
+        return { key: `connections.${done}` };
+    }
+
+    /** `GET /settings/connections/connect?w=&id=`: starts the sign-in, and sends the person on to the provider */
+    async function connect(request: IncomingMessage, response: ServerResponse, user: User, query: URLSearchParams): Promise<void> {
+        const workspaceId = query.get('w') ?? user.id;
+        const id = query.get('id') ?? '';
+        const site = request.headers['sec-fetch-site'];
+        try {
+            // Another site's link must not start a sign-in in the person's name
+            if ((site !== 'same-origin' && site !== 'none')) throw new CallRefused('Press Connect on the Connections page.');
+            const changed = await change(user, new URLSearchParams({ w: workspaceId, do: 'connect', id }));
+            context.redirect(response, changed.continueTo?.url ?? connectionsHref(workspaceId, id));
+        } catch (error) {
+            if (!(error instanceof CallRefused)) throw error;
+            await show(response, request, user, workspaceId, { opened: id, error: error.message }, 400);
         }
     }
 
     const route = async (request: IncomingMessage, response: ServerResponse, method: string, path: string): Promise<boolean> => {
-        if (path !== '/settings/connections' && path !== '/connections/oauth/callback') return false;
+        if (path !== '/settings/connections' && path !== CONNECT_PATH && path !== '/connections/oauth/callback') return false;
         const who = await context.signedIn(request);
         if (who === undefined) {
             context.redirect(response, `/signin?next=${encodeURIComponent('/settings/connections')}`);
             return true;
         }
         const url = new URL(request.url ?? '/', 'http://localhost');
-        if (path === '/connections/oauth/callback' && method === 'GET') {
+        if (method === 'GET' && path === '/connections/oauth/callback') {
             await callback(request, response, who.user, url);
             return true;
         }
+        if (method === 'GET' && path === CONNECT_PATH) {
+            await connect(request, response, who.user, url.searchParams);
+            return true;
+        }
+        if (path !== '/settings/connections') return false;
         if (method === 'GET') {
-            await show(response, request, who.user, url.searchParams.get('w') ?? who.user.id);
+            const workspaceId = url.searchParams.get('w') ?? who.user.id;
+            const opened = url.searchParams.get('c') ?? undefined;
+            const notice = doneOf(url.searchParams, opened === undefined ? undefined : await connections.byId(opened));
+            await show(response, request, who.user, workspaceId, { ...(opened !== undefined && { opened }), ...(notice !== undefined && { notice }) });
             return true;
         }
         if (method === 'POST') {
             const form = await context.readForm(request);
             const workspaceId = form.get('w') ?? who.user.id;
             try {
-                await show(response, request, who.user, workspaceId, await change(who.user, form));
+                const changed = await change(who.user, form);
+                if (changed.tried !== undefined) {
+                    const line = fill(connectionTextsOf((await context.lookOf(request, who.user.id)).language)['connections.answered'], { status: changed.tried.status });
+                    context.sendJson(response, 200, { line, body: changed.tried.body });
+                    return true;
+                }
+                const said = changed.done === undefined ? '' : `&done=${changed.done}${changed.name === undefined ? '' : `&name=${encodeURIComponent(changed.name)}`}`;
+                context.redirect(response, `${connectionsHref(workspaceId, changed.opened)}${said}`);
             } catch (error) {
                 if (!(error instanceof CallRefused)) throw error;
-                await show(response, request, who.user, workspaceId, { error: error.message }, 400);
+                if (context.wantsJson(request)) context.sendJson(response, 400, { message: error.message });
+                else await show(response, request, who.user, workspaceId, { ...(form.get('id') !== null && { opened: form.get('id') as string }), error: error.message }, 400);
             }
             return true;
         }

@@ -1,16 +1,30 @@
 import type { BetaStore, BudgetStore } from '../stores/index.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { User } from '../accounts/identity.js';
-import { betaPage } from '../http/betaPage.js';
-import type { BetaView } from '../http/betaPage.js';
+import { usd } from '../http/money.js';
 import type { PageLook } from '../http/pages.js';
+import type { Language } from '../person/settings.js';
+
+/** The beta page's title, in each language Magnetic speaks; its own words are the system seed's `magnetic-beta` */
+const TITLES: Readonly<Record<Language, string>> = { en: 'The Magnetic beta', de: 'Die Magnetic-Beta', fr: 'La bêta de Magnetic', es: 'La beta de Magnetic' };
+
+/** What the beta link shows a signed-in person: in the beta (with the free agent use, in dollars), running it, or full */
+type BetaView = { readonly state: 'in'; readonly amount?: number } | { readonly state: 'runs' } | { readonly state: 'full'; readonly places: number };
+
+/** The page's data (`$.data.beta`): the state and the values its texts fill in */
+function betaData(view: BetaView): Record<string, unknown> {
+    if (view.state === 'in') return { state: 'in', values: view.amount === undefined || view.amount === 0 ? {} : { amount: usd(view.amount) } };
+    if (view.state === 'full') return { state: 'full', values: { places: String(view.places) } };
+    return { state: 'runs', values: {} };
+}
 
 export interface BetaRouteContext {
     readonly beta: BetaStore;
     readonly budgets: BudgetStore;
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
-    readonly sendPage: (response: ServerResponse, html: string, status?: number) => void;
+    /** Sends the seeded page `magnetic-beta` with its title and data */
+    readonly sendBetaPage: (request: IncomingMessage, response: ServerResponse, look: PageLook, title: string, data: Record<string, unknown>) => Promise<void>;
     readonly redirect: (response: ServerResponse, location: string) => void;
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
 }
@@ -53,7 +67,8 @@ export function betaRoutes(context: BetaRouteContext) {
             context.redirect(response, '/');
             return true;
         }
-        context.sendPage(response, betaPage(await context.lookOf(request, who.user.id), await viewOf(who.user.id)));
+        const look = await context.lookOf(request, who.user.id);
+        await context.sendBetaPage(request, response, look, `${TITLES[look.language] ?? TITLES.en} · Magnetic`, { '$.data.beta': betaData(await viewOf(who.user.id)) });
         return true;
     };
 }

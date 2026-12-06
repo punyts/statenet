@@ -36,8 +36,8 @@ import { NO_WEB } from '../agent/webTools.js';
 import type { AgentWeb, TurnWeb } from '../agent/webTools.js';
 import { APPS_PAGE, appsBoard } from '../apps/AppsBoard.js';
 import type { AppTile } from '../apps/AppsBoard.js';
-import { privacyPage } from '../http/privacy.js';
 import { Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECORD } from '../settings/Settings.js';
+import type { SendSeedPage } from '../settings/SettingsPages.js';
 import { LAYERS_CSS, SHELL_CSS, SHELL_JS, shellPage } from '../http/shell.js';
 import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '../home/HomeApp.js';
 import { fill, textsOf } from '../http/text.js';
@@ -51,14 +51,15 @@ import type { GuardOptions } from '../connections/guard.js';
 import { CallLimits, httpCatalog } from '../connections/httpEffect.js';
 import { connectionRoutes } from './connectionRoutes.js';
 import { viewRoutes } from './viewRoutes.js';
-import { dataRoutes, managedWorkspaces } from './dataRoutes.js';
+import { dataRoutes } from './dataRoutes.js';
+import { managedWorkspaces } from '../settings/SettingsPages.js';
 import { requestsRoutes } from './requestsRoutes.js';
 import { PendingRequests } from '../requests/PendingRequests.js';
 import { billingRoutes } from './billingRoutes.js';
 import { adminRoutes } from './adminRoutes.js';
 import { betaRoutes } from './betaRoutes.js';
 import { inviteRoutes } from './inviteRoutes.js';
-import { busyPage, isInstanceBusy } from '../http/busyPage.js';
+import { BUSY_TITLES, isInstanceBusy } from '../http/busy.js';
 import { Stripe } from '../billing/Stripe.js';
 import type { StripeOptions } from '../billing/Stripe.js';
 import { orgTextsOf } from '../http/orgText.js';
@@ -92,10 +93,9 @@ import { OidcSignIn, safeNext, SignInError } from '../auth/OidcSignIn.js';
 import type { OidcProvider } from '../auth/OidcSignIn.js';
 import { httpOnlyCookie, PERSONA_COOKIE, readCookie, SESSION_COOKIE, sessionCookie, SIGN_IN_COOKIE } from '../http/cookies.js';
 import { LOGO_SVG } from '../http/logo.js';
-import { MAGNETIC_CSS, MAGNETIC_PAGE_CSP } from '../http/pages.js';
 import type { PageLook, SharedApp } from '../http/pages.js';
 import { EditorViews } from '../editor/EditorViews.js';
-import { usd } from '../http/billingPage.js';
+import { usd } from '../http/money.js';
 import { Workspaces } from '../workspaces/Workspaces.js';
 import { SharedData } from '../sharing/SharedData.js';
 import { sharedDataFacts, sharedWithWorkspace } from '../sharing/facts.js';
@@ -156,6 +156,18 @@ const SEEDED_PAGES: readonly SeededPage[] = [
     { name: HOME_PAGE, title: 'Your apps' },
     { name: ADMIN_PAGE, title: 'Admin' },
     { name: APPS_PAGE, title: 'The apps boards' },
+    { name: 'magnetic-beta', title: 'The beta link' },
+    { name: 'magnetic-privacy', title: 'Privacy' },
+    { name: 'magnetic-busy', title: 'Busy, try again' },
+    { name: 'magnetic-billing', title: 'Agent use' },
+    { name: 'magnetic-connections', title: 'Connections' },
+    { name: 'magnetic-data', title: 'Data' },
+    { name: 'magnetic-requests', title: 'Requests' },
+    { name: 'magnetic-orgs', title: 'Your orgs' },
+    { name: 'magnetic-org', title: 'An org' },
+    { name: 'magnetic-support', title: "A member's state, for support" },
+    { name: 'magnetic-invite', title: 'An invite' },
+    { name: 'magnetic-shared', title: 'Shared by me' },
     ...[EDITOR, SCREENS, STATENET, THEME, LOGIC, LOCALE, SIDE].map((contract) => ({ name: contract.name, title: contract.title, contract }))
 ];
 /** The editor's pages that `views.ts` and `screens.ts` mount, by the path each is served at to a signed-in person */
@@ -396,23 +408,6 @@ function redirect(response: ServerResponse, location: string, cookie?: string | 
     }
     response.writeHead(303, { ...COMMON_HEADERS, Location: location, 'Cache-Control': 'no-store', ...(cookie !== undefined && { 'Set-Cookie': cookie }) });
     response.end();
-}
-
-/**
- * Sends one of Magnetic's own pages. Their forms post to this server, and a browser sends `Origin: null` with a form
- * post from a page whose referrer policy is `no-referrer`, which the same-origin check refuses: these pages send their
- * origin to themselves only (`same-origin`)
- */
-function sendPage(response: ServerResponse, html: string, status = 200, cookie?: string, formTargets: readonly string[] = []): void {
-    response.writeHead(status, {
-        ...(cookie !== undefined && { 'Set-Cookie': cookie }),
-        ...COMMON_HEADERS,
-        'Referrer-Policy': 'same-origin',
-        'Content-Type': 'text/html; charset=utf-8',
-        'Content-Security-Policy': formTargets.length === 0 ? MAGNETIC_PAGE_CSP : MAGNETIC_PAGE_CSP.replace("form-action 'self'", "form-action 'self' " + formTargets.join(' ')),
-        'Cache-Control': 'no-store'
-    });
-    response.end(html);
 }
 
 /** The persona this device uses, from its cookie; undefined for the base settings */
@@ -931,6 +926,11 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const pagesWorkspaceId = serverOrgs.find((org) => org.pages === true)?.workspaceId ?? PAGES_WORKSPACE_ID;
     /** Magnetic's pages of the system seed, as the seed has them or as an admin published them */
     const seedPages = new SeedPages(fixedWorkspace(SYSTEM_USER_ID), stores.pages, pagesWorkspaceId, fixedWorkspace(pagesWorkspaceId), toolsOf, stamps, SEEDED_PAGES, exclusive);
+    /** Sends a page of the system seed in the person's look, with its data, on its screen `start` when given */
+    const sendSeedPage: SendSeedPage = async (request, response, look, name, title, data, status, start) => {
+        const app = await seedPages.document(name, { blueprint: wantsDefault(request) });
+        sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: start === undefined ? app : { ...app, document: { ...app.document, start } }, data }), status);
+    };
     /** Each person's editor, made from Magnetic's version and kept when they change it */
     const editors = new EditorApps(toolsOf, stamps, () => seedPages, exclusive);
     /** Each person's Your apps once they edit it, made from Magnetic's version and kept when they change it */
@@ -1131,9 +1131,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     };
     const handleOrgRoute = orgRoutes(orgContext);
     const handleScim = scimRoutes({ access, workspaces, closeOrgViews, orgs, scim, directory: scimDirectory, origin: () => publicOrigin ?? origin });
-    const handleGrants = grantRoutes({ stores, grants: stateGrants, keys, owners, revoked: (revoked) => sharedData?.revoked(revoked), orgs, signedIn, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), readForm, sendJson, sendPage, redirect: (response, location) => redirect(response, location), lookOf });
+    const handleGrants = grantRoutes({ stores, grants: stateGrants, keys, owners, revoked: (revoked) => sharedData?.revoked(revoked), orgs, signedIn, readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), readForm, sendJson, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), lookOf });
     const handleMounts = mountRoutes({ grants: stateGrants, directory: stores.directory, owners, members: (userId, orgId) => orgs.members(userId, orgId), revoked: (revoked) => sharedData?.revoked(revoked), readJson: (request) => readJsonBody(request, MAX_FORM_BYTES), sendJson });
-    const handleOrgSettings = orgSettingsRoutes({ ...orgContext, lookOf, readForm, sendPage, redirect: (response, location) => redirect(response, location), models: () => turns.models });
+    const handleOrgSettings = orgSettingsRoutes({ ...orgContext, lookOf, readForm, sendSeedPage, wantsJson, redirect: (response, location) => redirect(response, location), models: () => turns.models });
     const handleConnections = connectionRoutes({
         connections,
         orgs,
@@ -1142,7 +1142,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         signedIn,
         readForm,
         lookOf,
-        sendPage,
+        sendSeedPage,
+        wantsJson,
+        sendJson,
         redirect: (response, location) => redirect(response, location),
         origin: () => publicOrigin ?? origin,
         report: (message, fields) => options.report.info(message, fields)
@@ -1211,7 +1213,15 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const handleBeta =
         beta === undefined
             ? async () => false
-            : betaRoutes({ beta, budgets, signedIn, lookOf, sendPage: (response, html, status) => sendPage(response, html, status), redirect: (response, location) => redirect(response, location), report: (message, fields) => options.report.info(message, fields) });
+            : betaRoutes({
+                  beta,
+                  budgets,
+                  signedIn,
+                  lookOf,
+                  sendBetaPage: (request, response, look, title, data) => sendSeedPage(request, response, look, 'magnetic-beta', title, data),
+                  redirect: (response, location) => redirect(response, location),
+                  report: (message, fields) => options.report.info(message, fields)
+              });
     // An invite's link, signed in or not (docs/design/magnetic-orgs-and-invites.md)
     const handleInvite = inviteRoutes({
         orgs,
@@ -1219,7 +1229,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         signedIn,
         lookOf: async (request, userId) => (userId === undefined ? { language: languageOf(request.headers['accept-language']), mode: 'system' } : lookOf(request, userId)),
         readForm: (request) => readForm(request),
-        sendPage: (response, html, status) => sendPage(response, html, status),
+        sendSeedPage,
+        wantsJson,
+        sendJson,
         redirect: (response, location, cookie) => redirect(response, location, cookie),
         serverName: () => settings.current.name,
         startSession: async (request, userId) => sessionCookie(await sessions.start(userId), { maxAge: SESSION_DAYS * 24 * 60 * 60, secure: secure || fromNetwork(request) }),
@@ -1262,7 +1274,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         sendSeedPage: async (request, response, name, title, data, status) => {
             // Admin pages are English only
             const look: PageLook = { language: 'en', mode: (await lookOf(request, (await signedIn(request))?.user.id ?? '')).mode };
-            sendAppPage(request, response, appPage({ look, title, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document(name, { blueprint: wantsDefault(request) }), data }), status);
+            await sendSeedPage(request, response, look, name, title, data, status);
         },
         wantsJson,
         sendJson,
@@ -1275,9 +1287,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         ...(stripe !== undefined && { stripe }),
         topUps: () => settings.current.topUps,
         signedIn,
-        readForm,
         lookOf,
-        sendPage: (response, html, status, formTargets) => sendPage(response, html, status, undefined, formTargets),
+        sendSeedPage,
         sendJson,
         redirect: (response, location) => redirect(response, location),
         origin: () => publicOrigin ?? origin,
@@ -1294,7 +1305,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         signedIn,
         readForm,
         lookOf,
-        sendPage,
+        sendSeedPage,
+        wantsJson,
+        sendJson,
         redirect: (response, location) => redirect(response, location),
         report: (message, fields) => options.report.info(message, fields)
     });
@@ -1308,7 +1321,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         signedIn,
         readForm,
         lookOf,
-        sendPage,
+        sendSeedPage,
+        wantsJson,
+        sendJson,
         redirect: (response, location) => redirect(response, location),
         report: (message, fields) => options.report.info(message, fields)
     });
@@ -1737,14 +1752,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             response.end(LOGO_SVG);
             return true;
         }
-        if (method === 'GET' && path === '/assets/magnetic.css') {
-            response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'text/css; charset=utf-8', 'Cache-Control': 'no-cache' });
-            response.end(MAGNETIC_CSS);
-            return true;
-        }
         const privacy = settings.current.privacy;
         if (method === 'GET' && path === '/privacy' && privacy !== undefined) {
-            sendPage(response, privacyPage(privacy, settings.current.name));
+            // In English, as its words are; readable signed out, since a sign-in provider links to it
+            const name = settings.current.name;
+            const look: PageLook = { language: 'en', mode: 'system' };
+            const data = { '$.data.privacy': { name, values: { brand: name, operator: privacy.operator, email: privacy.email } } };
+            sendAppPage(request, response, appPage({ look, title: `Privacy - ${name}`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app: await seedPages.document('magnetic-privacy', { blueprint: wantsDefault(request) }), data }));
             return true;
         }
         if (method === 'GET' && path === '/signin') {
@@ -2728,8 +2742,18 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 // loads again in a moment, not a bare error
                 if (!isInstanceBusy(error) || response.headersSent || request.method !== 'GET' || !/text\/html/.test(request.headers.accept ?? '')) throw error;
                 options.report.info('A page waited for an instance on another server', { path: request.url?.split('?')[0] });
+                // The seeded page `magnetic-busy` loads the same address again after three seconds; a page that cannot
+                // be had either leaves the error as it was
+                const look: PageLook = { language: languageOf(request.headers['accept-language']), mode: 'system' };
+                let app: Awaited<ReturnType<typeof seedPages.document>>;
+                try {
+                    app = await seedPages.document('magnetic-busy', { blueprint: wantsDefault(request) });
+                } catch {
+                    throw error;
+                }
+                const data = { '$.data.busy': { again: safeNext(request.url), phase: 'waiting' } };
                 response.setHeader('Retry-After', '3');
-                sendPage(response, busyPage(languageOf(request.headers['accept-language'])), 503);
+                sendAppPage(request, response, appPage({ look, title: `${BUSY_TITLES[look.language] ?? BUSY_TITLES.en} · Magnetic`, runtimeUrl: `${runtimeOriginOf(request)}/runtime/${runtime.hash}.html`, pageBundle, app, data }), 503);
                 return true;
             }
         },

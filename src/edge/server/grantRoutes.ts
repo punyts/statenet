@@ -6,7 +6,8 @@ import { OrgError } from '../stores/orgs.js';
 import { type Permission } from '../stores/permissions.js';
 import { type User } from '../accounts/identity.js';
 import { subjectName, type StateGrants } from '../grants/StateGrants.js';
-import { sharedPage } from '../http/orgSettings.js';
+import { sharedData } from '../orgs/OrgApp.js';
+import type { SendSeedPage } from '../settings/SettingsPages.js';
 import { orgTextsOf } from '../http/orgText.js';
 import type { PageLook } from '../http/pages.js';
 import type { OwnerNumbers } from '../../node/index.js';
@@ -23,7 +24,9 @@ export interface GrantRouteContext {
     readonly readJson: (request: IncomingMessage) => Promise<unknown>;
     readonly readForm: (request: IncomingMessage) => Promise<URLSearchParams>;
     readonly sendJson: (response: ServerResponse, status: number, body: unknown) => void;
-    readonly sendPage: (response: ServerResponse, html: string, status?: number) => void;
+    /** Sends an app of the system seed as the page */
+    readonly sendSeedPage: SendSeedPage;
+    readonly wantsJson: (request: IncomingMessage) => boolean;
     readonly redirect: (response: ServerResponse, location: string) => void;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
     /** Tells the relays of revoked grant ids, each with when its tokens would have expired */
@@ -77,7 +80,8 @@ export function grantRoutes(context: GrantRouteContext): (request: IncomingMessa
         const look = await context.lookOf(request, user.id);
         const entries = grants === undefined ? [] : await grants.sharedBy(user.id);
         const { names, apps } = await namesOf(user, entries);
-        context.sendPage(response, sharedPage({ look, entries, names, apps, ...extra, ...(grants === undefined && { error: GRANTS_UNAVAILABLE }) }), status);
+        const page = sharedData({ look, entries, names, apps, ...extra, ...(grants === undefined && { error: GRANTS_UNAVAILABLE }) });
+        await context.sendSeedPage(request, response, look, 'magnetic-shared', page.title, { ...page.data }, status);
     }
 
     async function handle(request: IncomingMessage, response: ServerResponse, method: string, path: string, query: URLSearchParams, user: User): Promise<boolean> {
@@ -94,7 +98,8 @@ export function grantRoutes(context: GrantRouteContext): (request: IncomingMessa
                 context.redirect(response, '/settings/shared?done');
             } catch (error) {
                 if (!(error instanceof OrgError)) throw error;
-                await showShared(request, response, user, { error: error.message }, error.status);
+                if (context.wantsJson(request)) context.sendJson(response, error.status, { message: error.message });
+                else await showShared(request, response, user, { error: error.message }, error.status);
             }
             return true;
         }

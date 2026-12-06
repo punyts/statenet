@@ -1,4 +1,4 @@
-import { usd } from '../http/billingPage.js';
+import { usd } from '../http/money.js';
 import type { PageStatus } from '../pages/SeedPages.js';
 import type { SettingsRecord } from '../settings/Settings.js';
 import type { FeedbackFilter, FeedbackRow, Overview, PersonRow } from '../stores/admin.js';
