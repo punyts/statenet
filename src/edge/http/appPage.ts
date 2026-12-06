@@ -25,6 +25,12 @@ export interface AppPageOptions {
      * nodes `settingsMode`, `settingsMotion`, `settingsLanguage` and `settingsPersona` write them
      */
     readonly settings?: boolean;
+    /**
+     * Where a `POST` opens this page's app in the editor, answering `{ id }` or `{ next }`: the person's own copy (`/home`), or for an
+     * admin the draft of one of Magnetic's pages (`/admin/pages/<name>/edit`). With it, Ctrl+Shift+- (Cmd on a Mac)
+     * zooms out to the editor, as it does from any app
+     */
+    readonly edit?: string;
 }
 
 /** JSON in a page, never run: `<` is escaped so nothing in it can close the block */
@@ -51,7 +57,7 @@ export function appPage(options: AppPageOptions): string {
         '<link rel="stylesheet" href="/assets/app-page.css">',
         ...(options.zoom === true ? ['<link rel="stylesheet" href="/assets/zoom.css">'] : []),
         '</head>',
-        `<body class="view app-page" data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page" data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${options.look.language}">`,
+        `<body class="view app-page" data-runtime-url="${escapeHtml(options.runtimeUrl)}" data-surface="page" data-mode="${options.look.mode}" data-motion="${options.look.motion ?? 'system'}" data-locale="${options.look.language}"${options.edit === undefined ? '' : ` data-edit="${escapeHtml(options.edit)}"`}>`,
         '<div class="page-app" id="page-app"></div>',
         block('page-app-document', options.app),
         block('page-app-data', options.data),
@@ -98,6 +104,21 @@ holder.addEventListener('stateui:raised', (event) => {
         panel.view({ mode: document.documentElement.dataset.mode || 'system', motion: document.documentElement.dataset.motion || 'system' });
     });
 });
+// Ctrl+Shift+- (Cmd on a Mac) zooms out from the page to its app in the editor, as from any app, where the page names
+// how (data-edit): asked for once, then the editor opens on the app
+let editing = false;
+window.addEventListener('keydown', (event) => {
+    const edit = document.body.dataset.edit;
+    if (!edit || !(event.ctrlKey || event.metaKey) || !event.shiftKey || event.altKey) return;
+    if (event.key !== '_' && event.key !== '-' && event.code !== 'NumpadSubtract') return;
+    event.preventDefault();
+    if (editing) return;
+    editing = true;
+    fetch(edit, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: '{}' })
+        .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+        .then((body) => { location.assign(typeof body.next === 'string' ? body.next : '/edit/' + encodeURIComponent(body.id)); })
+        .catch(() => { editing = false; });
+}, true);
 window.addEventListener('magnetic:settings', (event) => {
     const changed = event.detail.changed;
     if (Object.keys(changed).length > 0) panel.view(changed);

@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Ctrl+Shift+- opens a seeded page in the editor.** `appPage` takes `edit`, where a `POST` opens the page's app in
+  the editor (`data-edit`); `/assets/app-page.js` posts there on Ctrl+Shift+- (Cmd on a Mac) and opens the `next` or
+  `/edit/<id>` it answers, so the page loads no editor before. Your apps names `/home`, the person's own copy; every
+  other seeded page names `/admin/pages/<name>/edit` to an admin only (`pageEdit` in `startEdge.ts`). Covered by
+  magnetic's `sitePages.test.ts`.
 - **Sign-in link and invite emails speak the person's language.** Their words are `mail/mailTexts.ts` in en, de, fr
   and es. Breaking: `InviteMail` and `SignInMail` take `language`, and `InviteMail.role` is the role's name
   (`builder`), not its words; `ROLE_WORDS` is gone. A sign-in link is in the language the sign-in page spoke, an
