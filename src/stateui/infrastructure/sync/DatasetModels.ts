@@ -184,8 +184,9 @@ export class DatasetModels {
     private async readModel(name: string): Promise<ModelPart | undefined> {
         const model = await this.parts.findByName('models', name);
         const fields = model === undefined ? undefined : await this.resolve(name, readModel(model.body as unknown as LibraryJsonValue).model);
-        this.models.set(name, fields);
-        return fields;
+        // a body `prepare` set meanwhile is the one a step is about to write, newer than the stored one read here
+        if (!this.models.has(name)) this.models.set(name, fields);
+        return this.models.get(name);
     }
 
     /**

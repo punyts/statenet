@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **A seed update checks its datasets against the models it updates with them.** Fix: a restarted server updating a
+  seed owner whose model gained a field refused the dataset that uses it ("the token ended fenced"), since the dataset
+  authority checked a whole replace against the model it had cached for the dataset, and priming that cache overwrote
+  the body `prepare` had read from the step. A whole replace is now checked with the prepared model, also under the
+  dataset's own model name, and a read keeps a body `prepare` set meanwhile (`DatasetNamespaces`, `DatasetModels`).
+  Covered by `StatenetPartRepository.test.ts` ("should check the records of an updated seed against the new body of
+  the model it updates with them").
 - **Ctrl+Shift+- opens a seeded page in the editor.** `appPage` takes `edit`, where a `POST` opens the page's app in
   the editor (`data-edit`); `/assets/app-page.js` posts there on Ctrl+Shift+- (Cmd on a Mac) and opens the `next` or
   `/edit/<id>` it answers, so the page loads no editor before. Your apps names `/home`, the person's own copy; every

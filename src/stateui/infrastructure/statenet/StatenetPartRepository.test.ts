@@ -3,6 +3,9 @@ import type { EpochStorage } from '@punyts/state-sync/authority';
 import { afterEach, describe, expect, it } from 'vitest';
 import { PartsUnavailableError } from '../../application/ports/UiPartRepository.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
+import { partState } from '../../domain/PartNamespace.js';
+import { starterId } from '../../domain/starterId.js';
+import type { Seed } from '../../../index.js';
 import { createStatenetParts } from '../../config/statenetParts.js';
 import type { PartNode } from '../../application/ports/PartNode.js';
 import { INDEX_DERIVED, PART_HEADER_FIXED } from './PartNamespaces.js';
@@ -177,6 +180,28 @@ describe('StatenetPartRepository', () => {
         expect(wrong.kind).not.toBe('created');
         expect(await made.parts.findByName('data', 'products')).toMatchObject({ body: { model: 'product', records: { p1: { title: 'Lamp' } } } });
         expect(right.kind).toBe('created');
+    });
+
+    it('should check the records of an updated seed against the new body of the model it updates with them', async () => {
+        // Arrange
+        const storage = createMemoryEpochStorage();
+        const createdAt = '2026-12-06T00:00:00.000Z';
+        const seed = (fields: object, record: object): Seed => [
+            { path: 'data/products', state: partState({ id: starterId('data/products'), kind: 'data', createdAt }, { model: 'product', records: { p1: record } }) as Seed[number]['state'] },
+            { path: 'model/product', state: partState({ id: starterId('models/product'), kind: 'models', createdAt }, { fields }) as Seed[number]['state'] }
+        ];
+        const first = parts(storage);
+        await first.parts.installSeed(async () => seed({ title: { type: 'string' }, grain: { type: 'number' } }, { title: 'Lamp', grain: 3 }), { update: true });
+        await first.close();
+        // a restarted server reads the dataset's model from what is stored: the old body
+        const made = parts(storage);
+
+        // Act
+        const updated = await made.parts.installSeed(async () => seed({ title: { type: 'string' }, grain: { type: 'string' } }, { title: 'Lamp', grain: 'fine' }), { update: true });
+
+        // Assert
+        expect(updated).toEqual({ result: 'updated', namespaces: 2 });
+        expect(await made.parts.findByName('data', 'products')).toMatchObject({ body: { records: { p1: { title: 'Lamp', grain: 'fine' } } } });
     });
 
     it('should answer conflict to a rename that a record write overtook, and keep the record and the old name', async () => {

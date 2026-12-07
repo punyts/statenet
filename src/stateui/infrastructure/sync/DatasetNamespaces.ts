@@ -150,12 +150,14 @@ export class DatasetNamespaces {
                     const write = change.path === '$' ? { path: RECORDS_PATH, op: 'set', value: recordsOf(change.value) } : change;
                     const named = change.path === '$' ? modelNamed(change.value) : undefined;
                     let model = models?.fields(name);
-                    if (models !== undefined && named !== undefined && named !== models.modelOf(name)) {
-                        // a handler cannot wait for a read: the part store reads the model before it writes (`prepare`),
-                        // so a model not read yet is a writer that did not, refused rather than left unchecked
-                        const fields = models.fieldsOfModel(named);
-                        if (fields === 'unread') return { result: 'reject', reason: modelUnread(named) };
-                        model = fields;
+                    // a handler cannot wait for a read: the part store reads the model a replace names before it writes
+                    // (`prepare`), from the same step when it writes the model too, so that read is what the records are
+                    // checked with, even when the model's name is the dataset's own
+                    const prepared = models !== undefined && named !== undefined ? models.fieldsOfModel(named) : 'unread';
+                    if (prepared !== 'unread') model = prepared;
+                    else if (models !== undefined && named !== undefined && named !== models.modelOf(name)) {
+                        // another model not read yet is a writer that did not prepare, refused rather than left unchecked
+                        return { result: 'reject', reason: modelUnread(named) };
                     } else if (models !== undefined && !models.loaded(name)) {
                         void models.load(name);
                         return { result: 'reject', reason: MODEL_NOT_READ };
