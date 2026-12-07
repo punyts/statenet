@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **An instance keeps only its own roots.** Fix: saving an instance kept every root of its running state but the
+  server's, the data and the route, so a page's raised events (`$.raised`) were stored, and the next load ignored the
+  whole instance ("the key "raised" is not part of an instance"). It now keeps `app`, `screens` and `theme` beside
+  the route and data. Test: `src/stateui/infrastructure/sync/InstanceNamespaceStorage.test.ts`.
 - **The agent picks a shell for an app instead of a side menu.** Build step 1 of the StateUI guide decides the shell
   (how people move between screens, suited to the app and its device; a side menu only for many sections), step 4
   searches patterns with it, and `ui_app_create`, `ui_patterns_search` and the `home` parameter no longer name

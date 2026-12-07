@@ -19,6 +19,12 @@ export function appNamespace(key: InstanceKey): string {
 /** Reports a stored instance or person dataset that was ignored, or a value of the instance that no longer fits */
 export type InstanceProblemReport = (message: string, fields: Readonly<Record<string, string>>) => void;
 
+/**
+ * The roots of the state an instance keeps besides its route and data (`AppInstance`): never `$.raised` (the events the
+ * pages raised), `$.server` or another root the running state holds
+ */
+const KEPT_ROOTS: readonly string[] = ['app', 'screens', 'theme'];
+
 function without(data: JsonObject, keys: readonly string[]): JsonObject {
     return Object.fromEntries(Object.entries(data).filter(([key]) => !keys.includes(key)));
 }
@@ -183,7 +189,9 @@ export class InstanceNamespaceStorage implements NamespaceStorage {
     async save(namespace: string, stored: StoredNamespace): Promise<void> {
         this.check(namespace);
         const { appId } = this.start.key;
-        const { server: _server, data, route, ...rest } = stored.state as JsonObject;
+        const state = stored.state as JsonObject;
+        const { data, route } = state;
+        const rest: JsonObject = Object.fromEntries(KEPT_ROOTS.filter((root) => state[root] !== undefined).map((root) => [root, state[root] as JsonValue]));
         const allData = this.values ? {} : objectOr(data);
         // The route and the theme are kept whole, so a stored route always has its screen and params together
         const start = initialRoute(this.start.document as unknown as AppDocument);
