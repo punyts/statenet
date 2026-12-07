@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **The agent picks a shell for an app instead of a side menu.** Build step 1 of the StateUI guide decides the shell
+  (how people move between screens, suited to the app and its device; a side menu only for many sections), step 4
+  searches patterns with it, and `ui_app_create`, `ui_patterns_search` and the `home` parameter no longer name
+  side-navigation as the example; `ui_patterns_search` lists the shell patterns. Tests:
+  `stateui-mcp/test/toolSet.test.ts`, `stateui-mcp/src/infrastructure/mcp/guide.test.ts`,
+  `stateui-mcp/src/infrastructure/StateUiPatternCatalog.test.ts`.
 - **A guide topic for 3D shapes from parameters.** `scene3d-shapes` shows `loft`, `revolve`, `customOf`, `mirror`
   and `combine` and the rule that sets a geometry from parameters in data. `scene3d-modeling` names the `mirror`
   operation and says undo is the scene's `undo` and `redo` commands in their own page, and that an agent takes back
