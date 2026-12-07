@@ -14,6 +14,7 @@ import { releasedBodyOf } from '../../domain/releasedBody.js';
 import { isPartAddress, OWNER_IDS, PART_KEYS, parseAddress, partIndexAddress } from '../../domain/StateAddress.js';
 import type { OwnerNames } from '../../domain/StateAddress.js';
 import { syncNamespaceOf } from '../sync/DatasetNamespaces.js';
+import { SEED_HASH_PATH } from '../../../seed.js';
 
 /** How many changes a part's namespace keeps, for sync; a released body is kept apart, by version (`ReleasedBodies`) */
 export const PART_LOG_LENGTH = 50;
@@ -94,9 +95,14 @@ export class PartNamespaces {
         return partIndexAddress(this.ownerId, this.owners);
     }
 
-    /** True for a namespace this host starts: a part of the owner (datasets aside) or its index */
+    /** The address of the hash of the seed a seed owner was last brought up to (`SEED_HASH_PATH`) */
+    seedHashAddress(): string {
+        return `${this.owners.of(this.ownerId)}/${SEED_HASH_PATH}`;
+    }
+
+    /** True for a namespace this host starts: a part of the owner (datasets aside), its index or its seed hash */
     holds(address: string): boolean {
-        if (address === this.indexAddress()) return true;
+        if (address === this.indexAddress() || address === this.seedHashAddress()) return true;
         return isPartAddress(address, this.ownerId, this.owners) && parseAddress(address)?.branch !== 'data';
     }
 
@@ -107,6 +113,8 @@ export class PartNamespaces {
         if (authority === undefined) {
             if (this.closed) return Promise.reject(new Error('The parts are closed'));
             const index = address === this.indexAddress();
+            // the seed hash is plain state, not a part: nothing is derived from it
+            const plain = address === this.seedHashAddress();
             authority = createAuthority({
                 namespace: syncNamespaceOf(address),
                 createParents: true,
@@ -114,7 +122,7 @@ export class PartNamespaces {
                 storage: { load: () => this.store.load(address), save: (_namespace, stored) => this.store.save(address, stored, epoch) }
             }).then((made) => {
                 if (index) this.guardIndex(made);
-                else this.attach(address, made);
+                else if (!plain) this.attach(address, made);
                 return made;
             });
             const made = authority;

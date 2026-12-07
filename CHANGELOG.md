@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **A seed owner whose seed is unchanged is not compared at each start.** The batch that installs or updates a seed
+  owner writes the seed's hash at `<owner>/seed/installed` (`SEED_HASH_PATH`, `seedHashOf`); an update whose seed has
+  that hash compares only the kept datasets. Magnetic's seed step drops from about 30 s to about 3 s, since the library
+  (2,526 namespaces) is no longer loaded one by one. An edit made in a seed owner now stays until its seed changes.
+  `PartNamespaces` hosts the hash as plain state. Covered by `src/seed.test.ts` ("should leave a seed owner whose seed
+  is unchanged alone, keeping an edit made in it, until its seed changes", and the update test's batches).
 - **A seed update checks its datasets against the models it updates with them.** Fix: a restarted server updating a
   seed owner whose model gained a field refused the dataset that uses it ("the token ended fenced"), since the dataset
   authority checked a whole replace against the model it had cached for the dataset, and priming that cache overwrote

@@ -13,7 +13,7 @@ import { createLocalNode, createLocalOwnershipStore } from './mesh/LocalNode.js'
 import type { LocalNode } from './mesh/LocalNode.js';
 import { BATCH_FILE } from './FileEpochStorage.js';
 import { createFileStreamStore } from './streams/FileStreamStore.js';
-import { exportSeed, fileSeedSource, holdsUnder, installSeed, installSeedStreams, readSeed, readSeedStreams, seedStreamsOf, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
+import { exportSeed, fileSeedSource, holdsUnder, installSeed, installSeedStreams, readSeed, readSeedStreams, seedHashOf, seedStreamsOf, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
 import type { Seed, SeedTarget } from './seed.js';
 import { parseSeedOptions, runSeed } from './seedCli.js';
 
@@ -116,6 +116,37 @@ describe('installSeed', () => {
         expect(exported).toEqual([released]);
     });
 
+    it("should leave a seed owner whose seed is unchanged alone, keeping an edit made in it, until its seed changes", async () => {
+        // Arrange
+        const node = await nodeOver();
+        const options = { checkRelease: () => undefined, update: true };
+        // installed without a hash, as before seed owners kept one: the first update compares and writes only the hash
+        await installSeed(SEED, node.target('4'));
+        await stored(node.storage, '4/theme/tide');
+        const hashed = await installSeed(SEED, node.target('4'), options);
+        await stored(node.storage, '4/seed/installed');
+        const edit = await node.target('4').take([{ prefix: '4/', pattern: '$', addresses: ['4/theme/tide'] }]);
+        edit.order('4/theme/tide', { id: 'edit', path: '$.color', op: 'replace', value: { accent: { base: '#000000' } } });
+        await edit.return();
+        await expect.poll(async () => (await node.storage.load('4/theme/tide'))?.revision, { timeout: 5000 }).toBe(2);
+        const changed = [SEED[0], SEED[1], { path: 'theme/tide', state: { ...(SEED[2] as Seed[number]).state, color: { accent: { base: '#ffffff' } } } }] as Seed;
+
+        // Act
+        const unchanged = await installSeed(SEED, node.target('4'), options);
+        const editKept = (await node.storage.load('4/theme/tide'))?.state;
+        const updated = await installSeed(changed, node.target('4'), options);
+        await expect.poll(async () => (await node.storage.load('4/theme/tide'))?.revision, { timeout: 5000 }).toBe(3);
+
+        // Assert
+        expect(hashed).toEqual({ result: 'present' });
+        expect((await node.storage.load('4/seed/installed'))?.state).toEqual({ hash: seedHashOf(changed) });
+        expect(unchanged).toEqual({ result: 'present' });
+        expect(editKept).toEqual({ ...(SEED[2] as Seed[number]).state, color: { accent: { base: '#000000' } } });
+        expect(updated).toEqual({ result: 'updated', namespaces: 1 });
+        expect((await node.storage.load('4/theme/tide'))?.state).toEqual((changed[2] as Seed[number]).state);
+        expect(await seedOf(node.storage, '4')).toEqual(changed);
+    });
+
     it('should refuse a seed with a release unless a checkRelease passes it, installing nothing', async () => {
         // Arrange
         const node = await nodeOver();
@@ -153,8 +184,11 @@ describe('installSeed', () => {
         expect(updated).toEqual({ result: 'updated', namespaces: 1 });
         expect(again).toEqual({ result: 'present' });
         expect(person).toEqual({ result: 'present' });
-        // one namespace changed, so the update is that one replace (a batch of one is saved on its own)
-        expect(node.batches.map((batch) => batch.map((save) => save.address).sort())).toEqual([['4/model/task', '4/theme/tide']]);
+        // one namespace changed, so the update is that one replace and the seed's new hash
+        expect(node.batches.map((batch) => batch.map((save) => save.address).sort())).toEqual([
+            ['4/model/task', '4/seed/installed', '4/theme/tide'],
+            ['4/model/task', '4/seed/installed']
+        ]);
         expect((await node.storage.load('4/model/task'))?.state).toEqual({ ...changed.state, '@version': { version: '1.1.0', hash: 'sha256:bb', revision: 2 } });
         expect((await node.storage.load('4/theme/tide'))?.revision).toBe(1);
     });

@@ -467,13 +467,35 @@ export interface InstallSeedOptions {
     /**
      * The target is the seed's own owner (a seed owner, 1 to 99, never a person's or an org's): an owner that holds
      * parts already gets every namespace whose state differs from the seed's replaced, in one batch (`updated`), so a
-     * changed seed reaches it. A namespace the seed no longer holds is left as it is
+     * changed seed reaches it. A namespace the seed no longer holds is left as it is. The batch also writes the seed's
+     * hash (`SEED_HASH_PATH`); an update whose seed has the hash the owner holds compares only the seed's kept datasets,
+     * so an edit made elsewhere in a seed owner stays until its seed changes
      */
     readonly update?: boolean;
 }
 
 /** The revision a namespace that was never written lands at with its first change */
 const FIRST_REVISION = 1;
+
+/**
+ * Where a seed owner keeps the hash of the seed it was last brought up to (`{ hash }`), under a key no seed holds, so
+ * an export leaves it out. An update whose seed has that hash loads only the seed's kept datasets, not the rest of
+ * its namespaces
+ */
+export const SEED_HASH_PATH = "seed/installed";
+
+/** The hash of a seed: its namespaces' paths, states and kept marks, in the seed's order */
+export const seedHashOf = (seed: Seed): string =>
+    `sha256:${createHash("sha256").update(JSON.stringify(seed.map((namespace) => [namespace.path, namespace.state, namespace.kept === true]))).digest("hex")}`;
+
+/** The seed hash a seed owner holds, read under a write token over that one namespace */
+const heldSeedHash = async (target: SeedTarget, address: string): Promise<string | undefined> => {
+    const held = await target.take([{ prefix: `${target.owner}/`, pattern: "$", addresses: [address] }]);
+    const hash = held.state(address)?.["hash"];
+    const end = await held.return();
+    if (end.result !== "returned") throw new SeedNotInstalledError(target.owner, `the token ended ${end.result}`);
+    return typeof hash === "string" ? hash : undefined;
+};
 
 /** Whether a stored namespace holds the seed's state: the same JSON, its release stamp's revision aside */
 const holdsSeedState = (stored: JsonObject | undefined, seeded: JsonObject): boolean =>
@@ -503,8 +525,15 @@ export const installSeed = async (seed: Seed, target: SeedTarget, options: Insta
     }
     const update = options.update === true;
     if (!update && (await target.holdsAnything?.()) === true) return { result: "present" };
-    const addresses = seed.map((namespace) => `${target.owner}/${namespace.path}`);
-    const held = await target.take([{ prefix: `${target.owner}/`, pattern: "$", addresses }]);
+    const hashAddress = `${target.owner}/${SEED_HASH_PATH}`;
+    const hash = update ? seedHashOf(seed) : undefined;
+    // an owner brought up to this seed before compares only its kept datasets, which the seed fills again once emptied
+    const current = hash !== undefined && (await heldSeedHash(target, hashAddress)) === hash;
+    const pending = current ? seed.filter((namespace) => namespace.kept === true) : seed;
+    if (pending.length === 0) return { result: "present" };
+    const writesHash = hash !== undefined && !current;
+    const addresses = pending.map((namespace) => `${target.owner}/${namespace.path}`);
+    const held = await target.take([{ prefix: `${target.owner}/`, pattern: "$", addresses: writesHash ? [...addresses, hashAddress] : addresses }]);
     const giveBack = async (): Promise<void> => {
         const end = await held.return();
         if (end.result !== "returned") throw new SeedNotInstalledError(target.owner, `the token ended ${end.result}`);
@@ -518,7 +547,7 @@ export const installSeed = async (seed: Seed, target: SeedTarget, options: Insta
     let ordered = 0;
     try {
         // ordered in one task: a throw half way is discarded before anything ordered is streamed to the node
-        for (const [index, namespace] of seed.entries()) {
+        for (const [index, namespace] of pending.entries()) {
             const address = addresses[index] as string;
             if (written === undefined) {
                 // nothing of the seed was written, so each replace lands at the first revision, the one its release names
@@ -534,6 +563,8 @@ export const installSeed = async (seed: Seed, target: SeedTarget, options: Insta
             held.order(address, { id: randomUUID(), path: "$", op: "replace", value: atRevision(namespace.state, (held.revision(address) ?? 0) + 1) });
             ordered++;
         }
+        // the seed's hash lands in the same batch, so the next update of an unchanged seed loads none of its namespaces
+        if (writesHash) held.order(hashAddress, { id: randomUUID(), path: "$", op: "replace", value: { hash } });
     } catch (error) {
         await held.discard();
         throw new SeedNotInstalledError(target.owner, error instanceof Error ? error.message : String(error));
