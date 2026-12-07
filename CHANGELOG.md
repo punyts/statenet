@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **A guide topic for 3D shapes from parameters.** `scene3d-shapes` shows `loft`, `revolve`, `customOf`, `mirror`
+  and `combine` and the rule that sets a geometry from parameters in data. `scene3d-modeling` names the `mirror`
+  operation and says undo is the scene's `undo` and `redo` commands in their own page, and that an agent takes back
+  its change by writing the geometry it had. Tests: `stateui-mcp/test/toolSet.test.ts`,
+  `stateui-mcp/src/infrastructure/mcp/instructions.test.ts`.
 - **A seed owner whose seed is unchanged is not compared at each start.** The batch that installs or updates a seed
   owner writes the seed's hash at `<owner>/seed/installed` (`SEED_HASH_PATH`, `seedHashOf`); an update whose seed has
   that hash compares only the kept datasets. Magnetic's seed step drops from about 30 s to about 3 s, since the library
