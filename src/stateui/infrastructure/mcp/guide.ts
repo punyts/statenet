@@ -169,9 +169,19 @@ const SCENE3D_MODELING = [
     '- Save a finished model as a GLB with the exportRequest of the scene3d (topic scene3d-models). Try it with ui_interact (press to pick, press the buttons), then ui_state_get.'
 ].join('\n');
 
+/** Staging a scene3d: shadows, a ground, fog, the background, a reference picture, colours and a walk */
+const SCENE3D_STAGING = [
+    '- Shadows: a directional or spot light with shadows: true casts them from meshes with castShadow: true onto meshes with receiveShadow: true. A ground is a plane mesh rotated [-90, 0, 0], receiveShadow: true, its material.map an uploaded picture of grass or stone.',
+    '- environment: studio is a soft key, fill and rim light; daylight a sky colour and a sun; neutral even light; none only your lights. fog { color, near, far } fades what is far into the colour (the background by default). backgroundImage is an uploaded picture behind the scene, filling it and cut to its shape (a sky, a backdrop); background is the colour behind it.',
+    '- A reference photo: a plane mesh with material { map: <its file>, opacity: 0.5 }, placed and turned to face the camera you model from (a side view at x = 0, rotation [0, 90, 0]), not interactive; set visible: false when done. ui_state_get of the path where a person uploaded a picture shows you the picture.',
+    '- Several colours: one mesh per part (body, eyes, nose), each with its own material, in a group3d that moves them together. The parts can share data: each "<-geometry" links its own record.',
+    '- A walk of rigid parts: a group3d per leg with transition { duration: 300 } on it, its rotation linked to data; a machine with two states whose transitions have after: 300 swaps the legs\' rotations in data ([20, 0, 0] and [-20, 0, 0]), and moves the body\'s position a step each turn.'
+].join('\n');
+
 /** The mesh generators (docs/design/stateui-mesh-editor.md, V5): a shape from parameters, through logic */
 const SCENE3D_SHAPES = [
     '- Build a custom mesh from parameters, not vertex by vertex, with built-in logic functions any expression calls: loft({ path: [[x, y, z], ...], radii, sides?: 12, caps?: true }) is a tube along the path, radii one number or one per point (a number or [width, height]; 0 closes an end to a tip); revolve({ profile: [[radius, y], ...] bottom to top, sides?: 16, angle?: 360 }) turns a profile about y (radius 0 closes it); customOf({ kind: "sphere", radius, segments? }) makes any primitive a custom mesh; mirror(geometry, "x") adds the mirror image, joined on the plane; combine(a, b, ...) makes one mesh of several.',
+    '- loft takes up ([x, y, z], one or one per point: where the height of each oval faces) and twist (degrees, one or one per point). loft and revolve take a list or keyed map of their inputs for one mesh, each with mirror: "x" to add its mirror image: loft({ body: {...}, leg: { ..., mirror: "x" } }). scatter(geometry, count, seed?) gives count points { at, rotation } on the surface (at most 2,000), the rotation standing a copy\'s +y on it: records for a repeat3d of grass, spikes or stones.',
     '- Keep the parameters in data and let a rule set the geometry: { when: { path: "$.data.dog.shape" }, do: [{ command: "set", target: "$.data.dog.geometry", value: "{{ combine(loft($.data.dog.shape.body), mirror(loft($.data.dog.shape.leg), \'x\')) }}" }] }, with the mesh "<-geometry": "$.data.dog.geometry". ui_state_set of a parameter runs it with no page open; a bad input fails the rule with the reason (ui_logic_trace).',
     '- A set value is a path only when it is a bare "$.path"; arithmetic goes in {{ }}: "{{ $.data.n - 1 }}". increment takes its step as value.'
 ].join('\n');
@@ -252,7 +262,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'keys', when: 'you name an icon or token, give a record key or set a value under a path', text: fixed(KEYS), alwaysOn: true },
     { name: 'modules', when: 'a logic module or the params of a screen', text: fixed(MODULES), alwaysOn: false },
     { name: 'logic', when: 'a machine or rule', text: fixed(LOGIC), alwaysOn: false },
-    { name: 'saving', when: 'a save the person waits for, a change that waits for the owner, or shared state such as a pointer that is never stored', text: fixed(SAVING), alwaysOn: false },
+    { name: 'saving', when: 'a save the person waits for, a change awaiting the owner, or shared state never stored (a pointer)', text: fixed(SAVING), alwaysOn: false },
     { name: 'similar', when: 'records found by meaning (an embed field and the similar call)', text: fixed(SIMILAR), alwaysOn: false },
     { name: 'tables', when: 'a lookup table (its inputs, outputs and rows)', text: fixed(TABLES), alwaysOn: false },
     { name: 'effects', when: 'a compute unit, an effect, a request token or paged records', text: fixed(EFFECTS), alwaysOn: false },
@@ -263,13 +273,14 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'paint-field', when: 'a paintField (a painted signature or sketch)', text: fixed(PAINT_FIELD), alwaysOn: false },
     { name: 'scene3d', when: 'a scene3d, its node values and its camera', text: fixed(SCENE3D), alwaysOn: false },
     { name: 'scene3d-models', when: 'a 3D model file, a texture, a repeat3d or a GLB export', text: fixed(SCENE3D_MODELS), alwaysOn: false },
-    { name: 'scene3d-behavior', when: 'a pressable 3D node, keys over a scene, a label3d, 3D motion or the check of a scene', text: fixed(SCENE3D_BEHAVIOR), alwaysOn: false },
+    { name: 'scene3d-behavior', when: 'a pressable 3D node, scene keys, a label3d, 3D motion or checking a scene', text: fixed(SCENE3D_BEHAVIOR), alwaysOn: false },
     { name: 'scene3d-play', when: 'a real-time game in a scene3d (play, body, velocity, contact)', text: fixed(SCENE3D_PLAY), alwaysOn: false },
-    { name: 'scene3d-modeling', when: 'a custom 3D shape a person or you model (vertices, faces, edit mode, extrude and the other operations)', text: fixed(SCENE3D_MODELING), alwaysOn: false },
-    { name: 'scene3d-shapes', when: 'a 3D shape built from parameters (loft, revolve, mirror, combine, a primitive made editable)', text: fixed(SCENE3D_SHAPES), alwaysOn: false },
+    { name: 'scene3d-modeling', when: 'a custom 3D shape modelled by vertices and faces (edit mode, extrude and the rest)', text: fixed(SCENE3D_MODELING), alwaysOn: false },
+    { name: 'scene3d-shapes', when: 'a 3D shape from parameters (loft, revolve, mirror, combine, scatter)', text: fixed(SCENE3D_SHAPES), alwaysOn: false },
+    { name: 'scene3d-staging', when: 'staging a 3D scene (shadows, ground, fog, backdrop, reference photo, a walk)', text: fixed(SCENE3D_STAGING), alwaysOn: false },
     { name: 'requests', when: 'a request effect that calls a route of the server', text: fixed(REQUESTS), alwaysOn: false },
     { name: 'frames', when: 'an appFrame, a message or grant sent into an app, or a screen with keep', text: fixed(FRAMES), alwaysOn: false },
-    { name: 'shortcuts', when: 'a keyboard shortcut (a key binding on a node or the app, on press or release), or logic that runs a command of a node (node-command)', text: fixed(SHORTCUTS), alwaysOn: false },
+    { name: 'shortcuts', when: 'a keyboard shortcut (a key binding, on press or release), or logic running a node-command', text: fixed(SHORTCUTS), alwaysOn: false },
     { name: 'texts', when: 'a text with values filled in (placeholders, number and date formats, plural forms, translations of it)', text: fixed(TEXTS), alwaysOn: false },
     { name: 'safety', when: 'you delete or rename a part', text: fixed(SAFETY), alwaysOn: false }
 ] satisfies GuideTopic[]);

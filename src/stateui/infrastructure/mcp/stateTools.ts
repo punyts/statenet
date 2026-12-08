@@ -1,8 +1,10 @@
+import { hashOfSource, isStreamRecord, readAll } from '../../../index.js';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
+import type { StreamEdge } from '../http/StreamEdge.js';
 import type { InstanceViews } from '../preview/InstanceViews.js';
 import { isRunTarget, RUN_APP_FIELDS, runName, runTargets } from './runTarget.js';
 import { defineInput, fail, READ_ONLY, statePath, succeed, WRITES } from './toolKit.js';
-import type { ToolOutcome, UiToolDefinition } from './toolKit.js';
+import type { ToolImage, ToolImageType, ToolOutcome, UiToolDefinition } from './toolKit.js';
 
 const EXPECTED_REVISION = {
     type: 'integer',
@@ -54,6 +56,25 @@ function elideLong(value: unknown): unknown {
     return value;
 }
 
+/** The picture types ui_state_get shows as an image when the path holds a stream record of one */
+const IMAGE_TYPES: readonly ToolImageType[] = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
+/** The largest picture ui_state_get shows, in bytes: a model takes images up to about 5 MB */
+export const MAX_STATE_IMAGE_BYTES = 4 * 1024 * 1024;
+
+/**
+ * The image of a stream record, read from the owner's stream store: undefined for a value that is no picture's record;
+ * a note instead of the image when the picture is too large or its bytes are not stored
+ */
+async function imageOf(value: unknown, streams: Pick<StreamEdge, 'open'> | undefined): Promise<{ image?: ToolImage; note?: string } | undefined> {
+    if (streams === undefined || !isStreamRecord(value) || !IMAGE_TYPES.includes(value.type as ToolImageType)) return undefined;
+    if (value.size > MAX_STATE_IMAGE_BYTES) return { note: `The picture is ${value.size} bytes; at most ${MAX_STATE_IMAGE_BYTES} are shown` };
+    const hash = hashOfSource(value.source);
+    const content = hash === undefined ? undefined : await streams.open(hash);
+    if (content === undefined) return { note: 'The picture is not in the stream store' };
+    const bytes = await readAll(content);
+    return { image: { data: Buffer.from(bytes).toString('base64'), mimeType: value.type as ToolImageType } };
+}
+
 function invalidArgument(parsed: { argument: string; message: string }): ToolOutcome {
     return fail('invalid-argument', parsed.message, { argument: parsed.argument });
 }
@@ -65,17 +86,19 @@ function conflict(named: Record<string, unknown>, currentRevision: number): Tool
 export interface StateToolDependencies {
     readonly useCases: Pick<UiBuilderUseCases, 'findPartApp' | 'getPartState' | 'setPartState' | 'resetInstance'>;
     readonly instanceViews: Pick<InstanceViews, 'view'>;
+    /** The owner's streams: ui_state_get shows a picture's record as the image; absent, it returns the record only */
+    readonly streams?: Pick<StreamEdge, 'open'>;
 }
 
 /** The run-time state tools: read, set and reset the state of an app part's instance */
 export function createStateTools(dependencies: StateToolDependencies): readonly UiToolDefinition[] {
-    const { useCases, instanceViews } = dependencies;
+    const { useCases, instanceViews, streams } = dependencies;
     const resolve = runTargets({ useCases, instanceViews });
     return [
         {
             name: 'ui_state_get',
             description:
-                'Run time: read the app state as { data, app } (and screens and route for an app with screens): the data, and what users typed, picked or opened. It reads the instance of the app part from the server (source "instance"). path reads one part; a node property the instance has not changed is read from the definition (source "definition"). Long strings are shortened unless full is true. Reading changes nothing. Returns { app, revision, source, state, preview }, or with path { app, revision, source, path, value, preview }; revision is the definition\'s, preview says whether a view is open and lists its runtime errors.',
+                'Run time: read the app state as { data, app } (and screens and route for an app with screens): the data, and what users typed, picked or opened. It reads the instance of the app part from the server (source "instance"). path reads one part; a node property the instance has not changed is read from the definition (source "definition"). Long strings are shortened unless full is true. A path holding a stored png, jpeg, gif or webp (a stream record) also returns the picture as an image, so you can see an upload. Reading changes nothing. Returns { app, revision, source, state, preview }, or with path { app, revision, source, path, value, preview }; revision is the definition\'s, preview says whether a view is open and lists its runtime errors.',
             inputSchema: STATE_GET.schema,
             annotations: READ_ONLY,
             run: async (args) => {
@@ -93,7 +116,9 @@ export function createStateTools(dependencies: StateToolDependencies): readonly 
                     const closest = at?.closest ?? '$';
                     return fail('unknown-path', `Nothing is at ${path}; the closest part that exists is ${closest}`, { ...named, path, closest });
                 }
-                return succeed({ ...named, revision: read.revision, source: at.source, path, value: shown(at.value), preview: read.preview });
+                const picture = await imageOf(at.value, streams);
+                const body = { ...named, revision: read.revision, source: at.source, path, value: shown(at.value), preview: read.preview };
+                return succeed(picture?.note === undefined ? body : { ...body, image: picture.note }, picture?.image === undefined ? [] : [picture.image]);
             }
         },
         {

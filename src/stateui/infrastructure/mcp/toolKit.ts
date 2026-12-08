@@ -222,10 +222,13 @@ export function defineInput<const T extends FieldTable>(
     return { schema: tableSchema(fields), parse };
 }
 
+/** The media types of the images a tool returns */
+export type ToolImageType = 'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp';
+
 /** An image the tool returns next to its text, as MCP image content: base64 data and a media type */
 export interface ToolImage {
     readonly data: string;
-    readonly mimeType: 'image/png';
+    readonly mimeType: ToolImageType;
 }
 
 /** What a tool run produces: a JSON body, whether it is an error, and optional images. The server turns it into MCP content */

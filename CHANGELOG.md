@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- **ui_state_get shows a stored picture.** With a path that holds the stream record of a png, jpeg, gif or webp (at
+  most `MAX_STATE_IMAGE_BYTES`, 4 MiB), the answer carries the picture as image content beside the record, so an
+  agent sees what a person uploaded; a larger picture gets a note instead. Tool images may be any of those types
+  (`ToolImageType`). Test: `stateui-mcp/test/glbUpload.test.ts` ("should return a stored picture at the path as an
+  image").
+- **The guide stages a 3D scene.** New topic `scene3d-staging`: shadows, a ground, the environment presets, fog,
+  `backgroundImage`, a reference photo, one mesh per colour, and a walk with `transition` and a machine's `after`.
+  `scene3d-shapes` gains loft `up` and `twist`, pieces with `mirror`, and `scatter`. Some pointer lines are
+  shorter to keep the instructions under their cap. Tests: `stateui-mcp/test/toolSet.test.ts`,
+  `stateui-mcp/src/infrastructure/mcp/instructions.test.ts`.
 - **An instance keeps only its own roots.** Fix: saving an instance kept every root of its running state but the
   server's, the data and the route, so a page's raised events (`$.raised`) were stored, and the next load ignored the
   whole instance ("the key "raised" is not part of an instance"). It now keeps `app`, `screens` and `theme` beside
