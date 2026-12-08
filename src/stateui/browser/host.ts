@@ -367,47 +367,54 @@ const VIEW_BRANCHES: readonly string[] = ['data', 'app', 'screens', 'route', 'th
 /** The branches a view state holds whole or not at all */
 const WHOLE_BRANCHES: readonly string[] = ['route', 'defaults', 'mounts', 'mounted'];
 
-/** Applies one change to a view state in place, as the sync client does: missing parents are created, a delete below one does nothing */
-function applyTo(state: ViewState, path: string, op: ChangeOp, value: Json | undefined): void {
+/**
+ * One change applied to a view state, as the sync client does: missing parents are created, a delete below one does
+ * nothing. Copy on write: the result shares every branch and record off the change's path with `state`, which it never
+ * changes, so a change costs the depth of its path, not the size of the state, and `deepEqual` skips what it shares
+ */
+function applyTo(state: ViewState, path: string, op: ChangeOp, value: Json | undefined): ViewState {
     const [, branch, ...rest] = path.split('.') as [string, keyof ViewState, ...string[]];
     // The view holds what the frame shows; a synced branch it does not show (`$.raised`, the events) stays out of it
-    if (!VIEW_BRANCHES.includes(branch)) return;
+    if (!VIEW_BRANCHES.includes(branch)) return state;
     if (WHOLE_BRANCHES.includes(branch) && rest.length === 0) {
-        if (op === 'delete' || value === undefined) delete state[branch];
-        else (state as unknown as Record<string, Json | undefined>)[branch] = copy(value);
-        return;
+        const next: ViewState = { ...state };
+        if (op === 'delete' || value === undefined) delete next[branch];
+        else (next as unknown as Record<string, Json | undefined>)[branch] = copy(value);
+        return next;
     }
-    if (rest.length === 0) {
-        state[branch as 'data' | 'app' | 'screens'] = op === 'delete' || !isRecord(value) ? {} : copy(value);
-        return;
-    }
-    if (branch === 'route' && !isRecord(state.route)) {
-        if (op === 'delete') return;
-        state.route = {};
-    }
-    if ((branch === 'theme' || branch === 'defaults' || branch === 'mounts' || branch === 'mounted') && !isRecord(state[branch])) {
-        if (op === 'delete') return;
-        state[branch] = {};
-    }
-    let container: Record<string, unknown> = state[branch] as Record<string, unknown>;
-    for (const segment of rest.slice(0, -1)) {
-        let child = container[segment];
-        if (typeof child !== 'object' || child === null) {
-            if (op === 'delete') return;
-            child = {};
-            container[segment] = child;
+    if (rest.length === 0) return { ...state, [branch]: op === 'delete' || !isRecord(value) ? {} : copy(value) };
+    const top = state[branch];
+    if (!isRecord(top) && op === 'delete') return state;
+    /** The container at `steps` below `container`, copied, with the change applied; undefined when a delete finds nothing */
+    const put = (container: unknown, steps: readonly string[]): unknown => {
+        const [step, ...below] = steps as [string, ...string[]];
+        const at = (container as Record<string, unknown>)[step];
+        let changed: unknown;
+        if (below.length > 0) {
+            if (typeof at !== 'object' || at === null) {
+                if (op === 'delete') return undefined;
+                changed = put({}, below);
+            } else changed = put(at, below);
+            if (changed === undefined) return undefined;
         }
-        container = child as Record<string, unknown>;
-    }
-    const last = rest[rest.length - 1] as string;
-    if (op === 'delete') {
-        if (Array.isArray(container) && /^\d+$/.test(last)) container.splice(Number(last), 1);
-        else delete container[last];
-    } else if (op === 'merge' && isRecord(container[last]) && isRecord(value)) {
-        container[last] = { ...(container[last] as JsonRecord), ...copy(value) };
-    } else {
-        container[last] = copy(value);
-    }
+        if (Array.isArray(container)) {
+            const next = [...container];
+            if (below.length > 0) next[Number(step)] = changed;
+            else if (op === 'delete') {
+                if (/^\d+$/.test(step)) next.splice(Number(step), 1);
+                else return container;
+            } else next[Number(step)] = copy(value);
+            return next;
+        }
+        const next: Record<string, unknown> = { ...(container as Record<string, unknown>) };
+        if (below.length > 0) next[step] = changed;
+        else if (op === 'delete') delete next[step];
+        else if (op === 'merge' && isRecord(at) && isRecord(value)) next[step] = { ...at, ...copy(value) };
+        else next[step] = copy(value);
+        return next;
+    };
+    const changed = put(isRecord(top) ? top : {}, rest);
+    return changed === undefined ? state : { ...state, [branch]: changed };
 }
 
 /** An org's team defaults as the runtime lays them: an instance with values only (no data, no route) */
@@ -679,8 +686,7 @@ export class LiveView {
                 changed('$.data', next.data, 'server');
             },
             write: (path, value) => {
-                const next = copy(this.synced ?? this.shown);
-                applyTo(next, path, value === undefined ? 'delete' : 'set', value);
+                const next = applyTo(this.synced ?? this.shown, path, value === undefined ? 'delete' : 'set', value);
                 this.showState(next);
                 changed(path, value, 'server');
             },
@@ -898,7 +904,8 @@ export class LiveView {
         }
         const moved = this.instance && !deepEqual(this.shown.route, next.route) && isRecord(next.route) && typeof next.route['screen'] === 'string';
         if (this.instance) themeWrites(this.shown.theme, next.theme, writes);
-        this.shown = copy(next);
+        // The view states are never changed in place (applyTo copies on write): shown shares what did not change
+        this.shown = next;
         if (writes.length > 0) this.post({ type: 'write', writes });
         // The runtime protects $.route: a route another view moved is followed with navigate
         if (moved && isRecord(next.route)) {
@@ -1221,10 +1228,10 @@ export class LiveView {
                 else this.post({ type: 'write', writes: [{ path: synced.path, value: shown }] });
                 return;
             }
-            applyTo(this.shown, synced.path, synced.op, synced.value);
+            this.shown = applyTo(this.shown, synced.path, synced.op, synced.value);
             synced = { ...synced, path: `$.mounted.${mounts.keys[layer] as string}${synced.path.slice(mount.path.length)}` };
-        } else applyTo(this.shown, synced.path, synced.op, synced.value);
-        if (this.synced !== undefined) applyTo(this.synced, synced.path, synced.op, synced.value);
+        } else this.shown = applyTo(this.shown, synced.path, synced.op, synced.value);
+        if (this.synced !== undefined) this.synced = applyTo(this.synced, synced.path, synced.op, synced.value);
         const local: LocalChange = { id: randomId(), ...synced };
         for (const listener of [...this.listeners]) listener([local]);
         changed(synced.path, synced.value, 'user');

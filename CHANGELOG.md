@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Fix: the live view copies only what a write touches.** `applyTo` in `src/stateui/browser/host.ts` copied the whole
+  view state for each write; it now copies the containers along the written path (docs/design/stateui-3d-fur-and-speed.md).
+  Covered by the magnetic route tests and the e2e suite.
+- **Guide: fur.** The scene3d-surface topic says what `material.fur` takes.
 - **Fix: a dataset no longer deadlocks the server that opens it after its model changed.** A model change reloads
   each dataset with a model, and the reload reads the dataset's part. When the dataset's namespace was not open on that
   server, the read started its authority, which primed the model by waiting for that same reload. The server kept
