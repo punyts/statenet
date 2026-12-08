@@ -108,11 +108,13 @@ export class DatasetModels {
 
     /**
      * Reads the model a dataset names, known from its namespace's state as its authority starts: the dataset's own part
-     * is not read, since that read would wait for the authority being started. A failed read leaves the dataset unread,
-     * so a later `load` reads it again
+     * is not read, since that read would wait for the authority being started. A read of it under way (a `load`, or a
+     * reload after a model changed) waits for that authority too, so it is not waited for: the entry is replaced, and
+     * the read under way lands on the old one. A failed read leaves the dataset unread, so a later `load` reads it again
      */
     prime(dataset: string, model: string | undefined): Promise<void> {
-        if (this.entries.has(dataset)) return this.load(dataset);
+        const current = this.entries.get(dataset);
+        if (current?.ready === true && current.model === model) return Promise.resolve();
         const entry: Entry = { model, fields: undefined, ready: false, loading: Promise.resolve() };
         this.entries.set(dataset, entry);
         entry.loading = (async () => {

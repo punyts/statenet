@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **Fix: a dataset no longer deadlocks the server that opens it after its model changed.** A model change reloads
+  each dataset with a model, and the reload reads the dataset's part. When the dataset's namespace was not open on that
+  server, the read started its authority, which primed the model by waiting for that same reload. The server kept
+  renewing the namespace's lease and refused every handoff, so every other server's write to the dataset and every read
+  of an instance bound to it failed with "The part is busy on another server". `DatasetModels.prime` now reads only the
+  model the namespace's state names and never waits for a read under way.
+  `src/stateui/infrastructure/sync/DatasetModels.test.ts`; magnetic's `statenet.test.ts` covers the two servers.
 - **Guide topics scene3d-surface and scene3d-character** (docs/design/stateui-mesh-editor.md, V7): uvs, the bump
   map, sculpt mode and `sculpt`, `displace` and `blend`; skeletons, `posedBones`, `reach`, springs, keyframes,
   paths, camera motion, the animated GLB and `recordRequest`. Four pointer lines are shorter to keep the instructions
