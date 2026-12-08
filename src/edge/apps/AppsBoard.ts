@@ -1,6 +1,6 @@
 import { APPS_BOARD } from '../http/zoom.js';
 
-/** The system seed's app of the boards of apps (stateui-mcp's `scripts/system/apps.mjs`) */
+/** The system seed's app of the boards of apps (magnetic's `scripts/system/apps.mjs`) */
 export const APPS_PAGE = 'magnetic-apps';
 
 /** One tile on a board: an app on a workspace's board, or a workspace on the Orgs level */

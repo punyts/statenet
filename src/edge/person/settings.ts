@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkRecord, layValues, localFields, readModel } from '@punyts/stateui-app/core';
 import type { JsonObject, JsonValue, ModelPart } from '@punyts/stateui-app/core';
-import { SEED_OWNERS, seedDirOf } from '../../seed.js';
 
 /**
  * A person's settings as state (docs/design/person-settings.md): a closed list (`mode`, `motion`, `language`) at
@@ -108,17 +107,18 @@ export function languageOf(acceptLanguage: string | undefined): Language {
     return ranked.map((entry) => entry.primary).find(isLanguage) ?? 'en';
 }
 
-let seeded: ModelPart | undefined;
+const seeded = new Map<string, ModelPart>();
 
-/** The `personSettings` model of the system seed, read once */
-export function personSettingsModel(): ModelPart {
-    if (seeded !== undefined) return seeded;
-    const file = join(seedDirOf(SEED_OWNERS.system), 'model', `${PERSON_SETTINGS_MODEL}.json`);
+/** The `personSettings` model of a system seed (its folder, `systemSeed`), read once */
+export function personSettingsModel(systemSeed: string): ModelPart {
+    const known = seeded.get(systemSeed);
+    if (known !== undefined) return known;
+    const file = join(systemSeed, 'model', `${PERSON_SETTINGS_MODEL}.json`);
     const { ['@part']: _part, ...body } = JSON.parse(readFileSync(file, 'utf8')) as Record<string, unknown>;
     const read = readModel(body as JsonValue);
     if (read.model === undefined) throw new Error(`The system seed's ${PERSON_SETTINGS_MODEL} model is not a model (${file})`);
-    seeded = read.model;
-    return seeded;
+    seeded.set(systemSeed, read.model);
+    return read.model;
 }
 
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -168,7 +168,7 @@ export function lookOf(set: SettingsSet, acceptLanguage: string | undefined): Lo
  * against the model; a field the model keeps on the device (`@local`, the persona in use) and any key outside the
  * closed list are refused, and a persona's name must be a key name that is not integer-like. Names keys, never values
  */
-export function settingsProblem(state: unknown, model: ModelPart = personSettingsModel()): string | undefined {
+export function settingsProblem(state: unknown, model: ModelPart): string | undefined {
     if (!isObject(state)) return 'The settings must be an object';
     const local = new Set(localFields(model));
     const check = (set: unknown, at: string): string | undefined => {

@@ -4,7 +4,7 @@ import type { PageLook } from '../http/pages.js';
 import { isLanguage, LANGUAGE_NAMES, SETTING_KEYS } from '../person/settings.js';
 import type { SettingKey, SettingsSet } from '../person/settings.js';
 
-/** The system seed's app of "Your apps" (stateui-mcp's `scripts/system/home.mjs`), served at `/` */
+/** The system seed's app of "Your apps" (magnetic's `scripts/system/home.mjs`), served at `/` */
 export const HOME_PAGE = 'magnetic-home';
 
 /** The persona menu's option for the base settings: never a persona's name, which starts with a letter */

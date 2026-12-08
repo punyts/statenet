@@ -110,7 +110,7 @@ const hashOf = (document: Record<string, unknown>): string => createHash('sha256
 
 /**
  * The pages of the system seed (docs/design/statenet-seed.md, stage 4): Magnetic's pages as apps of owner 1, built by
- * stateui-mcp's `scripts/buildSystemSeed.mjs` and installed at each start, each the **blueprint** of its page. Admins
+ * magnetic's `scripts/buildSystemSeed.mjs` and installed at each start, each the **blueprint** of its page. Admins
  * edit them as before (docs/design/magnetic-editable.md, owner 2026-12-01): Edit copies the blueprint into a draft in
  * the pages workspace, opened in the editor like any app; Publish keeps the draft's page in `magnetic_page`, which the
  * page serves from then on. A seed update does not change a published edit; the Pages list says the seed is newer, and

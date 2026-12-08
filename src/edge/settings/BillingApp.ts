@@ -6,7 +6,7 @@ import { fill } from '../http/text.js';
 import type { Credit } from '../stores/billing.js';
 import { recordKey } from './SettingsPages.js';
 
-/** The system seed's Agent use app (stateui-mcp's `scripts/system/billing.mjs`), served at `/settings/billing` */
+/** The system seed's Agent use app (magnetic's `scripts/system/billing.mjs`), served at `/settings/billing` */
 export const BILLING_PAGE = 'magnetic-billing';
 
 /** The page that starts a checkout of an amount and sends the person on to the provider */

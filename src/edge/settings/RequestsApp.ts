@@ -6,7 +6,7 @@ import { fill } from '../http/text.js';
 import { recordKey } from './SettingsPages.js';
 import type { ManagedWorkspace } from './SettingsPages.js';
 
-/** The system seed's Requests app (stateui-mcp's `scripts/system/requests.mjs`), served at `/requests` */
+/** The system seed's Requests app (magnetic's `scripts/system/requests.mjs`), served at `/requests` */
 export const REQUESTS_PAGE = 'magnetic-requests';
 
 /** What the page says after a decision: a text of its own with values */

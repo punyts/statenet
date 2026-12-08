@@ -6,7 +6,7 @@ import type { DatasetSetting } from '../stores/apps.js';
 import { recordKey, workspaceRecords } from './SettingsPages.js';
 import type { ManagedWorkspace } from './SettingsPages.js';
 
-/** The system seed's Data app (stateui-mcp's `scripts/system/data.mjs`), served at `/settings/data` */
+/** The system seed's Data app (magnetic's `scripts/system/data.mjs`), served at `/settings/data` */
 export const DATA_PAGE = 'magnetic-data';
 
 /** Who a dataset is shared with, or who shared one: a person (name and email) or an org */

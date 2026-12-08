@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { SEED_OWNERS, seedDirOf } from '../../seed.js';
 
 /** Who runs a hosted Magnetic, for its privacy page (the system seed's `magnetic-privacy`) */
 export interface PrivacyContact {
@@ -107,9 +106,9 @@ export function siteSettingsOf(record: SettingsRecord, defaults: SettingsRecord)
     };
 }
 
-/** The record the system seed fills the dataset with: the defaults before the database holds any */
-export function seedSettings(): SettingsRecord {
-    const file = join(seedDirOf(SEED_OWNERS.system), 'data', `${SETTINGS_DATASET}.json`);
+/** The record the system seed (its folder, `systemSeed`) fills the dataset with: the defaults before the database holds any */
+export function seedSettings(systemSeed: string): SettingsRecord {
+    const file = join(systemSeed, 'data', `${SETTINGS_DATASET}.json`);
     const part = JSON.parse(readFileSync(file, 'utf8')) as { data?: { records?: Record<string, unknown> } };
     const record = part.data?.records?.[SETTINGS_RECORD];
     if (typeof record !== 'object' || record === null) throw new Error(`The system seed has no settings record (${file})`);
@@ -132,7 +131,7 @@ export class Settings {
     private saves = 0;
 
     constructor(
-        private readonly defaults: SettingsRecord = seedSettings(),
+        private readonly defaults: SettingsRecord,
         private readonly now: () => number = Date.now,
         private readonly onError: (error: unknown) => void = () => {}
     ) {

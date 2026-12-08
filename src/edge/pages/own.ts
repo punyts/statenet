@@ -1,6 +1,6 @@
 /**
  * A node's own state that a field of a page decides (docs/design/state-definitions-and-instances.md): the system seed's
- * editor pages mark such nodes with an `@id` (stateui-mcp's `scripts/system/editor/own.mjs`), and a page script's writes
+ * editor pages mark such nodes with an `@id` (magnetic's `scripts/system/editor/own.mjs`), and a page script's writes
  * of the field reach the node by its id
  */
 

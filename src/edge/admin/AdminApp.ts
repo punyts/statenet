@@ -3,7 +3,7 @@ import type { PageStatus } from '../pages/SeedPages.js';
 import type { SettingsRecord } from '../settings/Settings.js';
 import type { FeedbackFilter, FeedbackRow, Overview, PersonRow } from '../stores/admin.js';
 
-/** The system seed's admin app (stateui-mcp's `scripts/system/admin.mjs`), served at `/admin` and its sections */
+/** The system seed's admin app (magnetic's `scripts/system/admin.mjs`), served at `/admin` and its sections */
 export const ADMIN_PAGE = 'magnetic-admin';
 
 /** The admin pages' tabs, each served at its own path (`/admin` is the overview) */

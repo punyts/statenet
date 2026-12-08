@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The edge serves the product's system seed.** `EdgeOptions.systemSeed` is the folder of owner 1's seed, installed
+  at every start; `seedSettings(dir)` and `personSettingsModel(dir)` read it, `settingsProblem` takes the model and
+  `PersonSettingsNamespaces` is given it, and `Settings` takes its defaults. Breaking: `seed/1` and
+  `seed/1.embeddings.json` moved to `@punyts/magnetic` (`seed/`, `seed.embeddings.json`). Tests:
+  `Settings.test.ts`, `settings.test.ts`, `PersonSettingsNamespaces.test.ts` over `src/edge/testing/systemSeed/`.
 - **Fix: the dataset write guard reads only what a write touches.** `recordsReason` (the instance's guard in
   `DatasetHub`, and the dataset authority's) copied the dataset's whole records map for every change, then checked
   every touched record whole. A record holding a 4,000-vertex mesh geometry (about 175 KB) cost about 16 ms per

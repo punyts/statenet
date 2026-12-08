@@ -1,4 +1,5 @@
 import { Settings, SettingsError, type SettingsReach, type SettingsRecord, seedSettings, settingsProblems } from './Settings.js';
+import { TEST_SYSTEM_SEED } from '../testing/systemSeed.js';
 
 const DEFAULTS: SettingsRecord = { name: 'Magnetic', places: 100, topUps: '10, 25, 50', betaOrgName: 'Magnetic beta', companyOrgName: '', operator: '', contactEmail: '' };
 
@@ -21,7 +22,7 @@ function memoryReach(stored?: unknown): SettingsReach & { reads: number; stored:
 describe('Settings', () => {
     it("should take the system seed's record as the defaults, with Magnetic's name and no privacy contact", () => {
         // Arrange and Act
-        const record = seedSettings();
+        const record = seedSettings(TEST_SYSTEM_SEED);
 
         // Assert
         expect(record).toEqual(DEFAULTS);

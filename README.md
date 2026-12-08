@@ -63,7 +63,7 @@ namespaces, close }`; `close` closes the connections, waits for the pending save
 A seed is one owner's state as files: `seed/<owner>/<key>/<name>.json`, one per namespace at its address relative to
 the owner, the state as two-space JSON with a closing newline. A dotted part name keeps its dots in the file name
 (`model/common.party.person.json`); a step may not start or end with a dot or hold two in a row. The package ships the seed owners' seeds: `seed/2` (the
-demo apps), `seed/3` (the component showcase) and `seed/4` (the pattern library); seed owners are numbered 1 to 99. A seed holds only part namespaces
+demo apps), `seed/3` (the component showcase), `seed/4` (the pattern library) and `seed/5` (the theme org); seed owners are numbered 1 to 99. Owner 1, the system seed, is the product's (`EdgeOptions.systemSeed`; Magnetic's is `@punyts/magnetic`'s `seed/`). A seed holds only part namespaces
 (`SEED_KEYS`): it leaves out `system/` (the part index, which the node derives), `instance/` (what people did) and any
 other key, and never holds a root `server` or `runtime`. A released part keeps its `@version` (version, hash, base)
 without `revision`, the revision of the statenet it was released in.
@@ -155,7 +155,7 @@ It keeps a directory of the apps in the namespace `stateui.apps`. `$.server` nev
 (docs/design/statenet-seed.md, "The browser edge"). It never imports stateui-mcp, which is the agents' edge, nor any
 Postgres code.
 
-- `startEdge(options)`: the server. Sign-in (OIDC, LinkedIn, SAML, email links), sessions and device links; orgs,
+- `startEdge(options)`: the server, serving the product whose system seed `options.systemSeed` names. Sign-in (OIDC, LinkedIn, SAML, email links), sessions and device links; orgs,
   domains, policies, SSO, SCIM; grants, requests, share answers and permissions; connections and their calls; search,
   streams, billing (Stripe), budgets and credits; datasets, live views and the editor's server; the write tokens'
   socket; the seed pages (`SeedPages`: home, sign-in, admin, the apps boards, the editor's pages) and the person

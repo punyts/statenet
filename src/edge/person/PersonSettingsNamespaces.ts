@@ -5,6 +5,7 @@ import type { JsonValue } from '@punyts/state-sync';
 import type { ServerNamespaces } from '../../node/StatenetNode.js';
 import { changedSettings, isSettingsAddress, NO_SETTINGS, personSettingsOf, settingsAddress, settingsProblem, settingsState } from './settings.js';
 import type { PersonSettings, SettingsChange } from './settings.js';
+import type { ModelPart } from '@punyts/stateui-app/core';
 
 /** A person's settings keep a short catch-up log: they change seldom, and no device syncs them */
 const SETTINGS_LOG_LENGTH = 50;
@@ -22,8 +23,14 @@ export class PersonSettingsNamespaces implements ServerNamespaces {
     private readonly authorities = new Map<string, Promise<Authority>>();
     private closed = false;
 
-    /** `storage` is where an address's namespace is saved: the person's workspace, through the aggregate */
-    constructor(private readonly storage: (address: string) => Promise<EpochStorage>) {}
+    /**
+     * `storage` is where an address's namespace is saved: the person's workspace, through the aggregate; `model` is the
+     * system seed's `personSettings` model the settings are checked against
+     */
+    constructor(
+        private readonly storage: (address: string) => Promise<EpochStorage>,
+        private readonly model: ModelPart
+    ) {}
 
     holds(address: string): boolean {
         return isSettingsAddress(address);
@@ -43,7 +50,7 @@ export class PersonSettingsNamespaces implements ServerNamespaces {
                 });
                 opened.onChange('$', ({ change }) => {
                     if (change.path !== '$' || change.op !== 'replace') return { result: 'reject', reason: 'The settings are replaced whole' };
-                    const problem = settingsProblem(change.value);
+                    const problem = settingsProblem(change.value, this.model);
                     return problem === undefined ? undefined : { result: 'reject', reason: problem };
                 });
                 return opened;

@@ -18,7 +18,7 @@ import { type BudgetLimits, CHAT_SOURCE, DEFAULT_BUDGETS } from '../stores/agent
 import { DEVICE_LINK_MINUTES, SESSION_DAYS, sessionKeyOf } from '../stores/accounts.js';
 import { FEEDBACK_KINDS, FEEDBACK_PER_HOUR, MAX_FEEDBACK_LENGTH } from '../stores/feedback.js';
 import { type Grant, GRANT_RIGHTS, type GrantRight } from '../stores/sharing.js';
-import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, type Language, NO_SETTINGS, personaEditChange, personaEditOf, SETTING_KEYS, settingsInUse } from '../person/settings.js';
+import { isLanguage, isMode, isMotion, isPersonaName, isSettingsAddress, languageOf, lookOf as lookOfSettings, type Language, NO_SETTINGS, personaEditChange, personSettingsModel, personaEditOf, SETTING_KEYS, settingsInUse } from '../person/settings.js';
 import type { PersonSettings, SettingsChange, SettingsSet } from '../person/settings.js';
 import { PersonSettingsNamespaces, PersonSettingsStore, SettingsRefused } from '../person/PersonSettingsNamespaces.js';
 import { msSince, routeOf } from '../http/reporting.js';
@@ -36,7 +36,7 @@ import { NO_WEB } from '../agent/webTools.js';
 import type { AgentWeb, TurnWeb } from '../agent/webTools.js';
 import { APPS_PAGE, appsBoard } from '../apps/AppsBoard.js';
 import type { AppTile } from '../apps/AppsBoard.js';
-import { Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECORD } from '../settings/Settings.js';
+import { seedSettings, Settings, SETTINGS_DATASET, SETTINGS_MODEL, SETTINGS_RECORD } from '../settings/Settings.js';
 import type { SendSeedPage } from '../settings/SettingsPages.js';
 import { LAYERS_CSS, SHELL_CSS, SHELL_JS, shellPage } from '../http/shell.js';
 import { HOME_MODELS, HOME_PAGE, homeData, isTabKey, keepTab, keptTab } from '../home/HomeApp.js';
@@ -198,8 +198,6 @@ const SEED_WORKSPACES: ReadonlyArray<readonly [string, string]> = [
     [LIBRARY_WORKSPACE_ID, SEED_OWNERS.library],
     [THEMES_WORKSPACE_ID, SEED_OWNERS.themes]
 ];
-/** The system seed's owner: Magnetic's own pages (owner 1), installed at every start, whatever the starter */
-const SYSTEM_SEED: readonly [string, string] = [SYSTEM_USER_ID, SEED_OWNERS.system];
 /**
  * The app a request is about: `/apps/<id>…`, or a stream record of an instance of it by its statenet path,
  * `/paths/<owner>/instance/<id>[.test]/…`
@@ -264,6 +262,11 @@ export interface EdgeOptions {
      * by that email). Without one, a development user is their name and has no email
      */
     readonly devProfiles?: Readonly<Record<string, { readonly name: string; readonly email?: string; readonly label?: string }>>;
+    /**
+     * The folder of the product's system seed (owner 1): its pages, theme, settings dataset and `personSettings` model,
+     * installed at every start whatever the starter. Magnetic's is `@punyts/magnetic`'s `seed`
+     */
+    readonly systemSeed: string;
     /** What a new user's workspace starts with: the component showcase (default) or nothing */
     readonly starter?: 'showcase' | 'none';
     /** The folder of the built runtime bundle; default the one in `@punyts/stateui-app` */
@@ -535,8 +538,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const hostScript = loadHostScript();
     await backend.assertReady();
     const box = options.secretKey === undefined ? undefined : new SecretBox(options.secretKey);
-    // Magnetic's settings: the system seed's until the seed owners are installed below, then the dataset's
-    const settings = new Settings(undefined, Date.now, (error) => options.report.info('Reading the settings failed', { error: error instanceof Error ? error.message : String(error) }));
+    // The product's settings: the system seed's until the seed owners are installed below, then the dataset's
+    const settings = new Settings(seedSettings(options.systemSeed), Date.now, (error) => options.report.info('Reading the settings failed', { error: error instanceof Error ? error.message : String(error) }));
     const budgetOptions = options.agent?.budgets ?? DEFAULT_BUDGETS;
     /** The budgets, with the beta's places read from the settings each time */
     const budgetLimits: BudgetLimits & { readonly canBuy: boolean } = {
@@ -660,7 +663,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
      * People's settings, `<person>/settings` (docs/design/person-settings.md): hosted by the server itself and saved
      * through the aggregate in the person's own workspace (its id is the person's)
      */
-    const settingsNamespaces: PersonSettingsNamespaces = new PersonSettingsNamespaces(async (address): Promise<EpochStorage> => stateWriter.forWorkspace(await owners.idOfName(address.split('/')[0] ?? '')));
+    const settingsNamespaces: PersonSettingsNamespaces = new PersonSettingsNamespaces(async (address): Promise<EpochStorage> => stateWriter.forWorkspace(await owners.idOfName(address.split('/')[0] ?? '')), personSettingsModel(options.systemSeed));
     /** This server's node of the statenet, when it is one of several on the database */
     const statenet =
         options.statenet === undefined || box === undefined
@@ -892,13 +895,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     // The seed owners hold their seeds (docs/design/statenet-seed.md): installed when they hold nothing, and at each
     // start what changed in a seed replaced (the owner is the seed's own, never a person's)
     {
-        const seedWorkspaces = [SYSTEM_SEED, ...((options.starter ?? 'showcase') === 'showcase' ? SEED_WORKSPACES : [])];
+        // the system seed's owner (owner 1, the product's pages) at every start, whatever the starter
+        const seedWorkspaces: ReadonlyArray<readonly [string, string, string]> = [
+            [SYSTEM_USER_ID, SEED_OWNERS.system, options.systemSeed],
+            ...((options.starter ?? 'showcase') === 'showcase' ? SEED_WORKSPACES.map(([workspaceId, owner]) => [workspaceId, owner, seedDirOf(owner)] as const) : [])
+        ];
         await exclusive('seed-owners', async () => {
-            for (const [workspaceId, owner] of seedWorkspaces) {
+            for (const [workspaceId, owner, dir] of seedWorkspaces) {
                 const { services, release } = await fixedWorkspace(workspaceId)();
                 try {
                     // the showcase's owner gets its streams too; a seed that is not valid is reported and the owner opens without it
-                    if (await installStarters({ parts: services.parts, streams: { store: services.streams.store, owner: services.streamEdge.storeOwner }, report: options.report, seedDirs: [seedDirOf(owner)], seedOwner: true })) options.report.info('Installed or updated a seed owner', { owner });
+                    if (await installStarters({ parts: services.parts, streams: { store: services.streams.store, owner: services.streamEdge.storeOwner }, report: options.report, seedDirs: [dir], seedOwner: true })) options.report.info('Installed or updated a seed owner', { owner });
                 } finally {
                     release();
                 }

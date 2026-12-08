@@ -4,7 +4,7 @@ import type { OwnMap } from './own.js';
 /**
  * What a page script needs of the app it mounts (the editor and the views on its canvas): the ids it hears, the node
  * keys it finds, and where it writes a node's own state. The apps are pages of the system seed (owner 1), built by
- * stateui-mcp's `scripts/system/editor`; an admin's edit is published only while it keeps the contract
+ * magnetic's `scripts/system/editor`; an admin's edit is published only while it keeps the contract
  */
 export interface PageContract {
     /** The app's name, in every workspace that has it */

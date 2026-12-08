@@ -1,9 +1,10 @@
 import { changedSettings, personaEditChange, personaEditOf, isSettingsAddress, languageOf, lookOf, NO_SETTINGS, personSettingsModel, personSettingsOf, settingsAddress, settingsInUse, settingsProblem, settingsState } from './settings.js';
+import { TEST_SYSTEM_SEED } from '../testing/systemSeed.js';
 
 describe("a person's settings", () => {
     it('should read the system seed\'s model, whose persona stays on the device', () => {
         // Act
-        const model = personSettingsModel();
+        const model = personSettingsModel(TEST_SYSTEM_SEED);
 
         // Assert
         expect(Object.keys(model.fields)).toEqual(['mode', 'motion', 'language', 'persona']);
@@ -13,17 +14,18 @@ describe("a person's settings", () => {
     it('should take settings and personas the model allows, and refuse a value, a key or a name it does not', () => {
         // Arrange
         const good = { mode: 'dark', language: 'de', personas: { work: { mode: 'light' }, home: {} } };
+        const model = personSettingsModel(TEST_SYSTEM_SEED);
 
         // Act
         const problems = [
-            settingsProblem(good),
-            settingsProblem({ mode: 'sepia' }),
-            settingsProblem({ persona: 'work' }),
-            settingsProblem({ colour: 'red' }),
-            settingsProblem({ personas: { '12': { mode: 'dark' } } }),
-            settingsProblem({ personas: { work: { language: 'xx' } } }),
-            settingsProblem({ personas: { work: { persona: 'home' } } }),
-            settingsProblem(['dark'])
+            settingsProblem(good, model),
+            settingsProblem({ mode: 'sepia' }, model),
+            settingsProblem({ persona: 'work' }, model),
+            settingsProblem({ colour: 'red' }, model),
+            settingsProblem({ personas: { '12': { mode: 'dark' } } }, model),
+            settingsProblem({ personas: { work: { language: 'xx' } } }, model),
+            settingsProblem({ personas: { work: { persona: 'home' } } }, model),
+            settingsProblem(['dark'], model)
         ];
 
         // Assert

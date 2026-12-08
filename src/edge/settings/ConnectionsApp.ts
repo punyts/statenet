@@ -6,7 +6,7 @@ import type { Connection, Endpoint } from '../stores/connections.js';
 import { recordKey, workspaceRecords } from './SettingsPages.js';
 import type { ManagedWorkspace } from './SettingsPages.js';
 
-/** The system seed's Connections app (stateui-mcp's `scripts/system/connections.mjs`), served at `/settings/connections` */
+/** The system seed's Connections app (magnetic's `scripts/system/connections.mjs`), served at `/settings/connections` */
 export const CONNECTIONS_PAGE = 'magnetic-connections';
 
 /** What `GET /settings/connections` shows */

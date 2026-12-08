@@ -1,6 +1,8 @@
 import type { EpochStorage, StoredNamespace } from '@punyts/state-sync/authority';
 import { PersonSettingsNamespaces, PersonSettingsStore, SettingsRefused } from './PersonSettingsNamespaces.js';
 import type { PersonSettings } from './settings.js';
+import { personSettingsModel } from './settings.js';
+import { TEST_SYSTEM_SEED } from '../testing/systemSeed.js';
 
 /** Storage in memory, by address */
 function memory(): { storage: EpochStorage; saved: Map<string, StoredNamespace> } {
@@ -24,7 +26,7 @@ describe("people's settings namespaces", () => {
     beforeEach(() => {
         const kept = memory();
         saved = kept.saved;
-        namespaces = new PersonSettingsNamespaces(async () => kept.storage);
+        namespaces = new PersonSettingsNamespaces(async () => kept.storage, personSettingsModel(TEST_SYSTEM_SEED));
         store = new PersonSettingsStore(async (address) => (namespaces.holds(address) ? namespaces.hosted(address, 1) : undefined));
     });
 

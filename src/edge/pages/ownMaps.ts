@@ -1,7 +1,7 @@
 /**
  * Where each field the page scripts write that is a node's own state goes, by page: its data path to the places
  * (`<id>.<property>`) a write there reaches (src/pages/own.ts, `ownWrites`). The pages are apps of the system seed, built by
- * stateui-mcp's `scripts/system/editor` from the same maps; `pageContracts.test.ts` checks the seed carries every id
+ * magnetic's `scripts/system/editor` from the same maps; `pageContracts.test.ts` checks the seed carries every id
  */
 export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly string[]>>>> = {
     'magnetic-editor': {
