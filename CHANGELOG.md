@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The scene3d-surface topic names fur droop and bones.** The `material.fur` line gives `droop`, `bones` (a short face
+  under a long coat) and a density that reads as hair, in fewer words. Fix: the scene3d-character topic had grown to
+  2,159 characters with the look and heading lines, over the 2,000 cap; it is worded shorter. Test: stateui-mcp
+  `test/toolSet.test.ts` (every topic under the cap).
 - **Theme facets in the tools, the theme org and the Theme page.** `ui_theme_write` with `facet` creates a facet, and
   its operations `set-facet` and `remove-facet` name or drop a theme's facet of a kind; a facet is checked through a
   probe theme, and the contrast report measures the theme with its facets applied. `ui_theme_create` takes `facets`,
