@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- **Fix: the dataset write guard reads only what a write touches.** `recordsReason` (the instance's guard in
+  `DatasetHub`, and the dataset authority's) copied the dataset's whole records map for every change, then checked
+  every touched record whole. A record holding a 4,000-vertex mesh geometry (about 175 KB) cost about 16 ms per
+  change, so a stream of small writes (a pose, a pick, a slider) kept a shared daemon at full CPU. Writes of a whole
+  record now read that record; writes that set or reach below fields of an existing record read only those fields
+  (with the subtype, the dates and one required field when the check needs them) and check those fields with the
+  messages a whole check gives. Writes at or above the map are checked as before. A record the model requires
+  fields of and that holds none of them is still checked whole. A problem in a field no write touches no longer
+  refuses the write. Such a change now costs under 1 ms in the guard. `src/stateui/infrastructure/sync/DatasetModels.test.ts`
+  ("should rewrite a 4,000-vertex geometry and write a pose without copying the record or the records").
 - **Fix: the live view copies only what a write touches.** `applyTo` in `src/stateui/browser/host.ts` copied the whole
   view state for each write; it now copies the containers along the written path (docs/design/stateui-3d-fur-and-speed.md).
   Covered by the magnetic route tests and the e2e suite.

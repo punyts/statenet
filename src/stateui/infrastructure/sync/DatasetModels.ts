@@ -1,6 +1,6 @@
 import type { ServerWrite } from '@punyts/state-sync/authority';
-import { checkRecord, localPartName, readModel, resolveModel } from '@punyts/stateui-app/core';
-import type { JsonValue as LibraryJsonValue, ModelPart } from '@punyts/stateui-app/core';
+import { checkRecord, localPartName, modelFields, readModel, resolveModel, SUBTYPE_KEY } from '@punyts/stateui-app/core';
+import type { JsonValue as LibraryJsonValue, ModelField, ModelPart } from '@punyts/stateui-app/core';
 import type { PartChangeListener } from '../../application/IndexedUiPartRepository.js';
 import type { UiPartRepository } from '../../application/ports/UiPartRepository.js';
 import { isJsonObject } from '../../domain/JsonValue.js';
@@ -34,10 +34,83 @@ export function descend(value: JsonValue | undefined, segments: readonly string[
 
 /**
  * Why writes leave records of a dataset invalid, or undefined: the writes that reach `base` (the records' map, at,
- * below or above it) are applied to the records `get` reads, and each record they touch is checked against the model.
- * Without a model nothing is checked but that the records are an object
+ * below or above it) are applied to what `get` reads, and each record they touch is checked against the model.
+ * Without a model nothing is checked but that the records are an object.
+ *
+ * `get` copies what it reads, and a record can be large (a mesh's geometry), so writes below the map read no more
+ * than they need: writes of a whole record read that record; writes that set or reach below fields of a record that
+ * exists read only those fields (and the record's subtype and dates when the check needs them), and those fields are
+ * checked, with the same messages a check of the whole record gives for them. A problem in a field no write touches
+ * does not refuse the write
  */
 export function recordsReason(model: ModelPart | undefined, dataset: string, base: string, get: (path: string) => JsonValue | undefined, writes: readonly ServerWrite[]): string | undefined {
+    const reaching = writes.filter((write) => isAtOrBelow(write.path, base) || isAtOrBelow(base, write.path));
+    if (reaching.length === 0) return undefined;
+    if (reaching.some((write) => isAtOrBelow(base, write.path))) return mapReason(model, dataset, base, get, reaching);
+    // every write is below a record, so the records stay an object
+    if (model === undefined) return undefined;
+    const byKey = new Map<string, ServerWrite[]>();
+    for (const write of reaching) {
+        const [key] = segmentsBetween(base, write.path) as [string];
+        byKey.set(key, [...(byKey.get(key) ?? []), write]);
+    }
+    const errors: string[] = [];
+    for (const [key, keyed] of byKey) {
+        const record = `${base}.${key}`;
+        const whole = keyed.some((write) => {
+            const [field] = segmentsBetween(record, write.path);
+            return field === undefined || field === SUBTYPE_KEY;
+        });
+        errors.push(...((whole ? undefined : fieldErrors(model, key, record, get, keyed)) ?? recordErrors(model, key, record, get, keyed)));
+    }
+    return errors.length === 0 ? undefined : errors.join('; ');
+}
+
+/** The problems of one record after writes to it, read and checked whole */
+function recordErrors(model: ModelPart, key: string, record: string, get: (path: string) => JsonValue | undefined, writes: readonly ServerWrite[]): string[] {
+    let value = get(record);
+    for (const write of writes) value = applyAt(value, segmentsBetween(record, write.path), write.op, write.value as JsonValue | undefined);
+    return value === undefined ? [] : checkRecord(model, value as LibraryJsonValue, key).map((error) => error.message);
+}
+
+function isAbsent(value: JsonValue | undefined): boolean {
+    return value === undefined || value === null;
+}
+
+/**
+ * The problems of the fields writes set or reach below, each read only when a write reaches below it, checked with a
+ * model of only those fields; undefined when the record may not exist (the model requires fields and the record holds
+ * none of them), so it is checked whole
+ */
+function fieldErrors(model: ModelPart, key: string, record: string, get: (path: string) => JsonValue | undefined, writes: readonly ServerWrite[]): string[] | undefined {
+    const values = new Map<string, JsonValue | undefined>();
+    for (const write of writes) {
+        const [field, ...rest] = segmentsBetween(record, write.path) as [string, ...string[]];
+        const reads = rest.length > 0 || write.op === 'merge';
+        const current = values.has(field) ? values.get(field) : reads ? get(`${record}.${field}`) : undefined;
+        values.set(field, applyAt(current, rest, write.op, write.value as JsonValue | undefined));
+    }
+    const subtype = Object.keys(model.subtypes ?? {}).length > 0 ? get(`${record}.${SUBTYPE_KEY}`) : undefined;
+    const fields = modelFields(model, typeof subtype === 'string' ? subtype : undefined);
+    const required = Object.entries(fields).filter(([name, field]) => field.required === true && field.default === undefined && !values.has(name));
+    if (required.length > 0 && required.every(([name]) => isAbsent(get(`${record}.${name}`)))) return undefined;
+    const checked = new Set(values.keys());
+    // thruDate is checked against fromDate: either written brings the other
+    if (Object.hasOwn(fields, 'thruDate') && (checked.has('fromDate') || checked.has('thruDate'))) {
+        for (const date of ['fromDate', 'thruDate']) {
+            if (!checked.has(date)) values.set(date, get(`${record}.${date}`));
+            checked.add(date);
+        }
+    }
+    const picked: Record<string, ModelField> = {};
+    for (const [name, field] of Object.entries(fields)) if (checked.has(name)) picked[name] = field;
+    const partial: Record<string, JsonValue> = {};
+    for (const [name, value] of values) if (value !== undefined) partial[name] = value;
+    return checkRecord({ fields: picked }, partial as LibraryJsonValue, key).map((error) => error.message);
+}
+
+/** Why writes at or above the records' map leave it, or a record in it, invalid: the whole map is read */
+function mapReason(model: ModelPart | undefined, dataset: string, base: string, get: (path: string) => JsonValue | undefined, writes: readonly ServerWrite[]): string | undefined {
     let records = get(base);
     const touched = new Set<string>();
     let whole = false;
