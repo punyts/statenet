@@ -16,6 +16,9 @@ import type { ContrastPair, UiAppValidator } from '../ports/UiAppValidator.js';
 import { tokenReach } from '../tokenReach.js';
 import type { TokenReach } from '../tokenReach.js';
 import type { AppWarning, WritePart } from './WritePart.js';
+import { isFacetKind, namedFacets, resolveTheme } from '@punyts/stateui-app/core';
+import type { FacetKind, FacetedTheme } from '@punyts/stateui-app/core';
+import type { TakeLibraryPart } from './TakeLibraryPart.js';
 
 type ThemeBody = UiPartBodies['themes'];
 
@@ -27,7 +30,10 @@ export type ThemeOperation =
     | { readonly op: 'set'; readonly path: string; readonly value: JsonValue; readonly overlay?: string }
     | { readonly op: 'remove'; readonly path: string; readonly overlay?: string }
     | { readonly op: 'add-overlay'; readonly overlay: string; readonly kind: ThemeOverlayKind }
-    | { readonly op: 'remove-overlay'; readonly overlay: string };
+    | { readonly op: 'remove-overlay'; readonly overlay: string }
+    /** Names the facet of a kind the theme applies under its own tokens */
+    | { readonly op: 'set-facet'; readonly facet: FacetKind; readonly name: string }
+    | { readonly op: 'remove-facet'; readonly facet: FacetKind };
 
 /** What a theme write reports beside its revision */
 export interface ThemeReport {
@@ -47,6 +53,8 @@ export type CreateThemeResult =
     /** `from` names no theme of the owner */
     | { readonly kind: 'not-found'; readonly nearest: readonly string[] }
     | { readonly kind: 'unknown-preset'; readonly preset: string }
+    /** A facet named by a theme org address could not be linked */
+    | { readonly kind: 'facet-not-taken'; readonly facet: FacetKind; readonly reason: string }
     | { readonly kind: 'invalid'; readonly errors: readonly UiBuildError[] };
 
 export type WriteThemeResult =
@@ -57,31 +65,74 @@ export type WriteThemeResult =
     | { readonly kind: 'invalid-operation'; readonly index: number; readonly error: UiBuildError }
     | { readonly kind: 'invalid'; readonly errors: readonly UiBuildError[] };
 
-function report(written: { revision: number; warnings: readonly AppWarning[]; moreApps: number }, body: ThemeBody, validator: UiAppValidator, reaches: readonly TokenReach[]): ThemeReport {
-    return { revision: written.revision, warnings: written.warnings, moreApps: written.moreApps, contrast: validator.themeContrast(body), reaches };
+/** The theme as its contrast is measured: with its facets applied, read from the owner's parts */
+async function resolved(parts: UiPartRepository, body: ThemeBody): Promise<ThemeBody> {
+    const names = Object.values(namedFacets(body as FacetedTheme));
+    if (names.length === 0) return body;
+    const facets: Record<string, FacetedTheme> = {};
+    for (const name of names) {
+        const found = await parts.findByName('themes', name);
+        if (found !== undefined) facets[name] = found.body as FacetedTheme;
+    }
+    return resolveTheme('', body as FacetedTheme, facets, '$').theme as unknown as ThemeBody;
 }
 
-/** Creates a theme as a copy of another theme of the owner (`from`) or of a theme org preset; the base tokens and overlays are copied whole */
+async function report(written: { revision: number; warnings: readonly AppWarning[]; moreApps: number }, body: ThemeBody, parts: UiPartRepository, validator: UiAppValidator, reaches: readonly TokenReach[]): Promise<ThemeReport> {
+    return { revision: written.revision, warnings: written.warnings, moreApps: written.moreApps, contrast: validator.themeContrast(await resolved(parts, body)), reaches };
+}
+
+/** True for a facet given as a theme org address (`themes.theme.universal.palette.nord@^1.0.0`) rather than a part name here */
+function isAddress(value: string): boolean {
+    return value.includes('@') || value.startsWith('themes.');
+}
+
+/** What `CreateTheme` starts from: a theme of the owner, a theme org preset, or facets by kind */
+export type CreateThemeInput =
+    | { readonly name: string; readonly from: string }
+    | { readonly name: string; readonly preset: string }
+    | { readonly name: string; readonly facets: Readonly<Partial<Record<FacetKind, string>>> };
+
+/**
+ * Creates a theme as a copy of another theme of the owner (`from`) or of a theme org preset, the base tokens and overlays
+ * copied whole, or as a theme of no tokens of its own over the facets named by kind (`facets`). A facet given as a theme
+ * org address is linked first (`TakeLibraryPart`), under its org name, and the theme names it so
+ */
 export class CreateTheme {
     constructor(
         private readonly parts: UiPartRepository,
         private readonly writePart: WritePart,
         private readonly validator: UiAppValidator,
         private readonly presets: ThemePresets,
-        private readonly log: UseCaseReport
+        private readonly log: UseCaseReport,
+        private readonly take?: TakeLibraryPart
     ) {}
 
-    async execute(input: { readonly name: string; readonly from: string } | { readonly name: string; readonly preset: string }): Promise<CreateThemeResult> {
+    async execute(input: CreateThemeInput): Promise<CreateThemeResult> {
         const result = await this.create(input);
-        this.log.info('Theme create', { source: 'from' in input ? 'theme' : 'preset', outcome: result.kind });
+        this.log.info('Theme create', { source: 'from' in input ? 'theme' : 'preset' in input ? 'preset' : 'facets', outcome: result.kind });
         return result;
     }
 
-    private async create(input: { readonly name: string; readonly from: string } | { readonly name: string; readonly preset: string }): Promise<CreateThemeResult> {
+    private async create(input: CreateThemeInput): Promise<CreateThemeResult> {
         const problem = partNameProblem(input.name);
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
         let body: ThemeBody;
-        if ('from' in input) {
+        if ('facets' in input) {
+            // Nothing is linked for a theme that cannot be written
+            if ((await this.parts.findByName('themes', input.name)) !== undefined) return { kind: 'duplicate-name' };
+            const facets: Partial<Record<FacetKind, string>> = {};
+            for (const [kind, facet] of Object.entries(input.facets) as [FacetKind, string][]) {
+                if (!isAddress(facet) || (await this.parts.findByName('themes', facet)) !== undefined) {
+                    facets[kind] = facet;
+                    continue;
+                }
+                if (this.take === undefined) return { kind: 'facet-not-taken', facet: kind, reason: 'This owner reads no theme org' };
+                const taken = await this.take.execute({ take: 'link', from: facet, kind: 'themes' });
+                if (taken.kind !== 'taken') return { kind: 'facet-not-taken', facet: kind, reason: 'reason' in taken ? taken.reason : taken.kind };
+                facets[kind] = taken.parts[0]?.name ?? facet;
+            }
+            body = { facets, tokens: {} } as ThemeBody;
+        } else if ('from' in input) {
             const source = await this.parts.findByName('themes', input.from);
             if (source === undefined) return { kind: 'not-found', nearest: nearestNames(input.from, (await this.parts.list('themes')).map((summary) => summary.name)) };
             body = structuredClone(source.body);
@@ -94,7 +145,7 @@ export class CreateTheme {
         const written = await this.writePart.execute({ kind: 'themes', name: input.name, body });
         switch (written.kind) {
             case 'written':
-                return { kind: 'created', overlays: overlayKinds(body), ...report(written, body, this.validator, []) };
+                return { kind: 'created', overlays: overlayKinds(body), ...(await report(written, body, this.parts, this.validator, [])) };
             case 'duplicate-name':
             case 'invalid':
                 return written;
@@ -121,7 +172,7 @@ function tokenPrefix(overlay: string | undefined): string[] {
 
 /**
  * Writes a theme token by token: tokens set or removed at the base or in one overlay, overlays added with their kind or
- * removed. The theme is checked on its own (token names and values, the groups each overlay kind may touch) and every
+ * removed, facets named by kind or dropped. A theme created with `facet` is a facet. The theme is checked on its own (token names and values, the groups each overlay kind may touch) and every
  * app that uses it is checked after; the result reports the contrast of the text tokens and the components each token reaches.
  * Without `expectedRevision` the write creates the theme, starting from no tokens, so a first theme needs no preset
  */
@@ -129,6 +180,8 @@ export interface WriteThemeInput {
     readonly theme: string;
     /** The revision the caller read; absent, the write creates the theme */
     readonly expectedRevision?: number;
+    /** Creating only: the theme is a facet of this kind, which may set only its groups (`FACET_GROUPS`) */
+    readonly facet?: FacetKind;
     readonly operations: readonly ThemeOperation[];
 }
 
@@ -164,9 +217,12 @@ export class WriteTheme {
         } else {
             if (theme === undefined) return { kind: 'not-found', nearest: nearestNames(input.theme, (await this.parts.list('themes')).map((summary) => summary.name)) };
             if (theme.revision !== input.expectedRevision) return { kind: 'conflict', currentRevision: theme.revision };
+            if (input.facet !== undefined && input.facet !== theme.body.facet) {
+                return { kind: 'invalid', errors: [{ code: 'SUI-DOC-OPERATION', message: "facet is given only when creating a theme; a theme's kind of facet does not change", statePath: '$.facet' }] };
+            }
         }
 
-        let body = (theme === undefined ? { tokens: {} } : structuredClone(theme.body)) as unknown as JsonObject;
+        let body = (theme === undefined ? { ...(input.facet !== undefined && { facet: input.facet }), tokens: {} } : structuredClone(theme.body)) as unknown as JsonObject;
         const written: string[] = [];
         for (const [index, operation] of operations.entries()) {
             const applied = this.apply(body, operation, index);
@@ -183,7 +239,7 @@ export class WriteTheme {
         });
         switch (stored.kind) {
             case 'written':
-                return { kind: 'written', created: theme === undefined, ...report(stored, next, this.validator, tokenReach(this.catalog, written)) };
+                return { kind: 'written', created: theme === undefined, ...(await report(stored, next, this.parts, this.validator, tokenReach(this.catalog, written))) };
             case 'conflict':
             case 'invalid':
                 return stored;
@@ -199,7 +255,7 @@ export class WriteTheme {
 
     private apply(body: JsonObject, operation: ThemeOperation, index: number): { readonly body: JsonObject } | WriteThemeResult {
         const overlays = isJsonObject(body['overlays']) ? body['overlays'] : {};
-        const overlay = operation.overlay;
+        const overlay = 'overlay' in operation ? operation.overlay : undefined;
         if (overlay !== undefined && operation.op !== 'add-overlay' && !Object.hasOwn(overlays, overlay)) {
             const nearest = nearestNames(overlay, Object.keys(overlays));
             return failure(index, 'SUI-DOC-PATH', `The theme has no overlay "${overlay}"${nearest.length > 0 ? `; nearest: ${nearest.join(', ')}` : ''}`, `$.overlays.${overlay}`);
@@ -208,6 +264,19 @@ export class WriteTheme {
             case 'add-overlay': {
                 if (Object.hasOwn(overlays, operation.overlay)) return failure(index, 'SUI-DOC-PATH', `The theme already has an overlay "${operation.overlay}"`, `$.overlays.${operation.overlay}`);
                 return { body: { ...body, overlays: { ...overlays, [operation.overlay]: { kind: operation.kind, tokens: {} } } } };
+            }
+            case 'set-facet': {
+                if (body['facet'] !== undefined) return failure(index, 'SUI-THEME-FACET', 'A facet names no facets of its own', '$.facets');
+                if (!isFacetKind(operation.facet)) return failure(index, 'SUI-THEME-FACET', 'facet must be one of palette, typography, spacing, shape, elevation, motion', '$.facets');
+                const facets = isJsonObject(body['facets']) ? body['facets'] : {};
+                return { body: { ...body, facets: { ...facets, [operation.facet]: operation.name } } };
+            }
+            case 'remove-facet': {
+                const facets = isJsonObject(body['facets']) ? body['facets'] : {};
+                if (!Object.hasOwn(facets, operation.facet)) return failure(index, 'SUI-DOC-PATH', `The theme names no ${operation.facet} facet`, `$.facets.${operation.facet}`);
+                const { [operation.facet]: _removed, ...rest } = facets;
+                const { facets: _old, ...others } = body;
+                return { body: Object.keys(rest).length > 0 ? { ...others, facets: rest } : others };
             }
             case 'remove-overlay': {
                 const { [operation.overlay]: _removed, ...rest } = overlays;

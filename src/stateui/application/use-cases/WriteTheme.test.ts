@@ -45,7 +45,7 @@ const CATALOG = {
     listTokens: () => []
 } as unknown as ComponentCatalog;
 
-const PRESETS: ThemePresets = { preset: (name) => (name === 'calm' ? (PRESET as never) : undefined), presets: () => [{ name: 'calm', summary: '', address: 'themes.theme.universal.editor.calm' }] };
+const PRESETS: ThemePresets = { preset: (name) => (name === 'calm' ? (PRESET as never) : undefined), presets: () => [{ name: 'calm', summary: '', address: 'themes.theme.universal.editor.calm' }], facets: () => [] };
 
 async function setUp() {
     let next = 0;
@@ -145,5 +145,49 @@ describe('CreateTheme', () => {
         expect(await createTheme.execute({ name: 'two', from: 'stor' })).toEqual({ kind: 'not-found', nearest: ['store'] });
         expect(await createTheme.execute({ name: 'two', preset: 'loud' })).toEqual({ kind: 'unknown-preset', preset: 'loud' });
         expect(await createTheme.execute({ name: 'store', from: 'store' })).toEqual({ kind: 'duplicate-name' });
+    });
+});
+
+describe('theme facets', () => {
+    it('should create a facet, name it in a theme and drop it again', async () => {
+        // Arrange
+        const { parts, writeTheme } = await setUp();
+
+        // Act
+        const facet = await writeTheme.execute({ theme: 'nord', facet: 'palette', operations: [{ op: 'set', path: 'color.accent.base', value: '#5e81ac' }] });
+        const named = await writeTheme.execute({ theme: 'store', expectedRevision: 1, operations: [{ op: 'set-facet', facet: 'palette', name: 'nord' }] });
+        const dropped = await writeTheme.execute({ theme: 'store', expectedRevision: 2, operations: [{ op: 'remove-facet', facet: 'palette' }] });
+
+        // Assert
+        expect(facet).toMatchObject({ kind: 'written', created: true });
+        expect((await parts.findByName('themes', 'nord'))?.body).toEqual({ facet: 'palette', tokens: { color: { accent: { base: '#5e81ac' } } } });
+        expect(named).toMatchObject({ kind: 'written', revision: 2 });
+        expect(dropped).toMatchObject({ kind: 'written', revision: 3 });
+        expect((await parts.findByName('themes', 'store'))?.body).toEqual(STORE);
+    });
+
+    it('should refuse a facet that names facets of its own', async () => {
+        // Arrange
+        const { writeTheme } = await setUp();
+        await writeTheme.execute({ theme: 'nord', facet: 'palette', operations: [{ op: 'set', path: 'color.accent.base', value: '#5e81ac' }] });
+
+        // Act
+        const result = await writeTheme.execute({ theme: 'nord', expectedRevision: 1, operations: [{ op: 'set-facet', facet: 'shape', name: 'soft' }] });
+
+        // Assert
+        expect(result).toMatchObject({ kind: 'invalid-operation', index: 0, error: { code: 'SUI-THEME-FACET' } });
+    });
+
+    it('should create a theme from facets of the owner', async () => {
+        // Arrange
+        const { parts, writeTheme, createTheme } = await setUp();
+        await writeTheme.execute({ theme: 'nord', facet: 'palette', operations: [{ op: 'set', path: 'color.accent.base', value: '#5e81ac' }] });
+
+        // Act
+        const result = await createTheme.execute({ name: 'mixed', facets: { palette: 'nord' } });
+
+        // Assert
+        expect(result).toMatchObject({ kind: 'created', revision: 1 });
+        expect((await parts.findByName('themes', 'mixed'))?.body).toEqual({ facets: { palette: 'nord' }, tokens: {} });
     });
 });

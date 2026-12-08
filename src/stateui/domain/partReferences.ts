@@ -84,7 +84,7 @@ function readLoosely(kind: 'models' | 'lenses', body: unknown): { models: string
 }
 
 /**
- * The parts a part names directly, once each, in the order found. An app: its themes, its datasets (a person
+ * The parts a part names directly, once each, in the order found. A theme: the facets it names; an app: its themes, its datasets (a person
  * binding names a model), its logic modules and the components in its app node and screens; a logic module: the models of
  * its `needs`; a dataset: its model; a model: the models and reference sets its form, base and fields name, and the datasets it composes; a lens: its two
  * models and the unit sets it converts with; a component or a pattern: the components in its tree; a bundle: every part it
@@ -95,6 +95,10 @@ function readLoosely(kind: 'models' | 'lenses', body: unknown): { models: string
 export function partReferences<K extends PartKind>(kind: K, body: UiPartBodies[K]): PartRef[] {
     const refs = new Refs();
     if (kind === 'apps') appReferences(body as UiPartBodies['apps'], refs);
+    else if (kind === 'themes') {
+        const facets = isRecord(body) ? body['facets'] : undefined;
+        for (const facet of Object.values(isRecord(facets) ? facets : {})) refs.add('themes', facet);
+    }
     else if (kind === 'logic') {
         const needs = (body as UiPartBodies['logic']).needs;
         for (const need of Object.values(isRecord(needs) ? needs : {})) {

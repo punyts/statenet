@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { JsonObject, ThemePart } from '@punyts/stateui-app/core';
+import { resolveTheme } from '@punyts/stateui-app/core';
+import type { FacetedTheme, JsonObject, ThemePart } from '@punyts/stateui-app/core';
 import { SEED_OWNERS, seedDirOf } from '../../seed.js';
 import { THEMES_ADDRESS_OWNER } from '../application/LibraryReleases.js';
-import type { ThemePresetEntry, ThemePresets, ThemePresetSummary } from '../application/ports/ThemePresets.js';
+import type { ThemeFacetSummary, ThemePresetEntry, ThemePresets, ThemePresetSummary } from '../application/ports/ThemePresets.js';
 
 /** The preset listed first, which a new theme starts from when none is chosen: the neutral one */
 export const DEFAULT_PRESET = 'zinc';
@@ -18,12 +19,16 @@ function isObject(value: unknown): value is JsonObject {
 /**
  * The theme org's themes as presets, read once from its seed (`seed/5/theme/<name>.json`): a seed owner always holds its
  * seed, so the seed is what the org has, whether or not this server installed it. A preset's name is the last segment
- * of the theme's name, which is unique in the org
+ * of the theme's name, which is unique in the org. A preset is its theme with its facets applied, so a copy has every
+ * token; the org's facets are no presets
  */
 export class ThemeOrgPresets implements ThemePresets {
     private readonly byName: ReadonlyMap<string, ThemePresetEntry>;
 
-    constructor(entries: readonly ThemePresetEntry[]) {
+    constructor(
+        entries: readonly ThemePresetEntry[],
+        private readonly facetList: readonly ThemeFacetSummary[] = []
+    ) {
         this.byName = new Map(entries.map((entry) => [entry.name, entry]));
     }
 
@@ -36,15 +41,25 @@ export class ThemeOrgPresets implements ThemePresets {
         } catch {
             return new ThemeOrgPresets([]);
         }
-        const entries: ThemePresetEntry[] = [];
+        const states = new Map<string, JsonObject>();
         for (const file of files) {
-            const partName = file.slice(0, -'.json'.length);
             const state: unknown = JSON.parse(readFileSync(join(folder, file), 'utf8'));
-            if (!isObject(state) || !isObject(state['tokens'])) continue;
+            if (isObject(state) && isObject(state['tokens'])) states.set(file.slice(0, -'.json'.length), state);
+        }
+        const byPart = Object.fromEntries(states) as Record<string, FacetedTheme>;
+        const entries: ThemePresetEntry[] = [];
+        const facets: ThemeFacetSummary[] = [];
+        for (const [partName, state] of states) {
+            if (typeof state['facet'] === 'string') {
+                const summary = typeof state['summary'] === 'string' ? state['summary'] : '';
+                facets.push({ name: partName, address: `${THEMES_ADDRESS_OWNER}.theme.${partName}`, kind: state['facet'], summary });
+                continue;
+            }
             const summary = typeof state['summary'] === 'string' ? state['summary'] : '';
-            const overlays = isObject(state['overlays']) ? (state['overlays'] as unknown as ThemePart['overlays']) : undefined;
+            const theme = resolveTheme(partName, state as FacetedTheme, byPart, '$').theme;
+            const overlays = theme.overlays as ThemePart['overlays'] | undefined;
             const name = partName.split('.').at(-1) as string;
-            entries.push({ name, address: `${THEMES_ADDRESS_OWNER}.theme.${partName}`, summary, tokens: state['tokens'], ...(overlays !== undefined && { overlays }) });
+            entries.push({ name, address: `${THEMES_ADDRESS_OWNER}.theme.${partName}`, summary, tokens: theme.tokens, ...(overlays !== undefined && { overlays }) });
         }
         const rank = (entry: ThemePresetEntry): number => {
             if (entry.name === DEFAULT_PRESET) return -1;
@@ -53,11 +68,16 @@ export class ThemeOrgPresets implements ThemePresets {
             return at === -1 ? SUBJECT_ORDER.length : at;
         };
         entries.sort((a, b) => rank(a) - rank(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-        return new ThemeOrgPresets(entries);
+        facets.sort((a, b) => (a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+        return new ThemeOrgPresets(entries, facets);
     }
 
     preset(name: string): ThemePresetEntry | undefined {
         return this.byName.get(name);
+    }
+
+    facets(): readonly ThemeFacetSummary[] {
+        return this.facetList;
     }
 
     presets(): readonly ThemePresetSummary[] {

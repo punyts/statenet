@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **Theme facets in the tools, the theme org and the Theme page.** `ui_theme_write` with `facet` creates a facet, and
+  its operations `set-facet` and `remove-facet` name or drop a theme's facet of a kind; a facet is checked through a
+  probe theme, and the contrast report measures the theme with its facets applied. `ui_theme_create` takes `facets`,
+  linking theme org addresses first. `ui_tokens_list` gives each token its facet. A theme references its facets, so
+  linking, rename and usage follow them. The theme org seed (`seed/5`) holds 99 facets, and its 23 themes are
+  compositions of them, released as 2.0.0; presets stay flat copies, and `ThemePresets.facets()` lists the org's
+  facets. The Theme page has one picker per kind (the workspace's facets and the org's, an org facet linked on choice),
+  shows token values with the facets applied, and leaves facets out of its theme lists. Tests:
+  `src/stateui/application/use-cases/WriteTheme.test.ts`, stateui-mcp `test/themeTools.test.ts`.
 - **The scene3d-character topic names look.** The guide's skeleton line tells a builder that `look { bone, most }` turns a
   bone toward the camera. Test: none; the topic is text.
 - **A synced list that grows or shrinks no longer loads the app again.** Fix: the browser host's `diffComplete` wrote

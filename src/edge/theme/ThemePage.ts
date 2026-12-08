@@ -1,6 +1,7 @@
 import { contractOf } from '../pages/contracts.js';
 import type { PageContract } from '../pages/contracts.js';
 import { hearingIds } from '../http/raised.js';
+import { FACET_KINDS } from '@punyts/stateui-app/core';
 import { DEFAULT_PRESET, themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
 import type { Hearing } from '../http/raised.js';
 
@@ -27,6 +28,22 @@ export function themePresetChoices(): readonly ThemePresetChoice[] {
         .map(({ name, summary }) => ({ name, title: summary.includes(':') ? summary.slice(0, summary.indexOf(':')) : name }));
 }
 
+/** A theme org facet a theme may name (docs/design/theme-facets.md): its part name, its address and its kind */
+export interface ThemeFacetChoice {
+    readonly name: string;
+    readonly address: string;
+    readonly kind: string;
+    /** Its title: the summary up to the colon, or the last segment of its name */
+    readonly title: string;
+}
+
+/** The theme org's facets, by kind and then name */
+export function themeFacetChoices(): readonly ThemeFacetChoice[] {
+    return themeOrgPresets()
+        .facets()
+        .map(({ name, address, kind, summary }) => ({ name, address, kind, title: summary.includes(':') ? summary.slice(0, summary.indexOf(':')) : name.slice(name.lastIndexOf('.') + 1) }));
+}
+
 /**
  * What the page script hears of the Theme view (src/http/raised.ts): a token's value cell sends its row with the new
  * value in the field of its column, and the preset and the new theme's name are kept as they change, for Create and Clone
@@ -44,6 +61,7 @@ export const THEME_HEARING: Hearing = {
     'create.press': { name: 'create', from: '$.data.theme.preset' },
     'editAll.press': { name: 'editAll' },
     'refused.close': { name: 'dismiss' },
+    ...Object.fromEntries(FACET_KINDS.map((kind) => [`${kind}Facet.change`, { name: `${kind}Facet` }])),
     ...Object.fromEntries(['all', ...THEME_MODES].map((column) => [`${column}Value.change`, { name: 'token', from: 'row', merge: column }]))
 };
 

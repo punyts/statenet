@@ -19,8 +19,18 @@ export interface ThemePresetSummary {
     readonly address: string;
 }
 
-/** The theme org's themes as presets (docs/design/shared-themes.md), in the org's order */
+/** A facet of the theme org (docs/design/theme-facets.md): its part name, its address to link it by, its kind and summary */
+export interface ThemeFacetSummary {
+    readonly name: string;
+    readonly address: string;
+    readonly kind: string;
+    readonly summary: string;
+}
+
+/** The theme org's themes as presets (docs/design/shared-themes.md), in the org's order, and its facets */
 export interface ThemePresets {
     preset(name: string): ThemePresetEntry | undefined;
     presets(): readonly ThemePresetSummary[];
+    /** The org's facets by kind and then name */
+    facets(): readonly ThemeFacetSummary[];
 }

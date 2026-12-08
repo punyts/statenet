@@ -137,6 +137,7 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
     const runCommand = new RunCommand(catalog, previewLog, now, newId, report);
     const writePart = new WritePart(parts, parts, validator, report);
     const releasePart = new ReleasePart(parts, writePart, report);
+    const takeLibraryPart = new TakeLibraryPart(parts, writePart, releasePart, ports.library, report);
     return reportedUseCases({
         searchComponents: new SearchComponents(catalog, parts, ports.meanings),
         searchPatterns: new SearchPatterns(patterns, parts, ports.meanings),
@@ -145,14 +146,14 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
         listTokens: new ListTokens(catalog),
         recordPreviewErrors: new RecordPreviewErrors(previewLog, now, report),
         recordPreviewLoad: new RecordPreviewLoad(previewLog, report),
-        createTheme: new CreateTheme(parts, writePart, validator, ports.themePresets ?? themeOrgPresets(), report),
+        createTheme: new CreateTheme(parts, writePart, validator, ports.themePresets ?? themeOrgPresets(), report, takeLibraryPart),
         writeTheme: new WriteTheme(parts, writePart, validator, catalog, report),
         writeModel: new WriteModel(parts, parts, writePart, report),
         writeLibraryPart: new WriteLibraryPart(parts, writePart, report),
         applyLens: new ApplyLens(parts, report),
         releasePart,
         searchParts: new SearchParts(parts, ports.library?.releases),
-        takeLibraryPart: new TakeLibraryPart(parts, writePart, releasePart, ports.library, report),
+        takeLibraryPart,
         readComposed: new ReadComposed(parts, report),
         writeLogic: new WriteLogic(parts, validator, writePart, report),
         writeComposed: new WriteComposed(parts, writePart, catalog, report),

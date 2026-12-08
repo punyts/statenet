@@ -173,7 +173,7 @@ function writesApp(what, body) {
     if (what === 'locale') return true;
     if (what === 'logic') return body.module === undefined;
     if (what === 'add') return body.what !== 'model';
-    if (what === 'theme') return body.action !== 'write';
+    if (what === 'theme') return body.action !== 'write' && body.action !== 'facet';
     return false;
 }
 
@@ -1321,6 +1321,14 @@ async function loadTheme(name) {
         noRemove: !current,
         noOthers: others.length === 0
     };
+    for (const kind of Object.keys(theme.facetChoices || {})) {
+        // A facet the theme names that no choice lists (a part since removed) still shows, so the field is not blank
+        const named = theme.facets && theme.facets[kind] || '';
+        const choices = theme.facetChoices[kind].map((each) => [each.name, { _label: each.title }]);
+        if (named && !choices.some(([each]) => each === named)) choices.unshift([named, { _label: named }]);
+        fields[kind + 'Facets'] = Object.fromEntries([['-', { _label: T['views.facetNone'] }], ...choices]);
+        fields[kind + 'Facet'] = named || '-';
+    }
     if (!theme.theme) { themeRows = new Map(); pageWrite({ ...fields, tokens: [], notShared: true }); return; }
     const locked = theme.usedBy.length > 0 && !editShared.has(theme.theme);
     const specimens = Object.fromEntries(THEME_MODES.map((mode) => [mode, {
@@ -1350,7 +1358,7 @@ async function loadTheme(name) {
     });
     // Copies: the page writes a field typed into the record it was given, which would leave nothing to compare with
     themeRows = new Map(tokens.map((row) => [row.id, { ...row }]));
-    pageWrite({ ...fields, specimens, tokens, notShared: !locked, sharedText: locked ? fill(T['views.sharedTheme'], { apps: theme.usedBy.join(', ') }) : '' });
+    pageWrite({ ...fields, specimens, tokens, facetsLocked: locked, notShared: !locked, sharedText: locked ? fill(T['views.sharedTheme'], { apps: theme.usedBy.join(', ') }) : '' });
 }
 
 async function themeHeard(name, payload) {
@@ -1363,6 +1371,16 @@ async function themeHeard(name, payload) {
     switch (name) {
         case 'choose': if (value && (!theme || value !== theme.theme)) await loadTheme(value); return;
         case 'token': if (payload && typeof payload === 'object') await tokenChanged(payload); return;
+        case 'paletteFacet': case 'typographyFacet': case 'spacingFacet': case 'shapeFacet': case 'elevationFacet': case 'motionFacet': {
+            // A facet chosen for its kind; the empty choice takes the kind's facet away
+            const kind = name.slice(0, -'Facet'.length);
+            const chosen = value === '-' ? '' : value;
+            if (!theme || !theme.theme || chosen === ((theme.facets || {})[kind] || '')) return;
+            const answer = await change('theme', { action: 'facet', theme: theme.theme, facet: kind, name: chosen, revision: theme.revision });
+            await loadTheme(theme.theme);
+            if (answer) shell.editorChanged();
+            return;
+        }
         case 'editAll': if (theme && theme.theme) { editShared.add(theme.theme); await loadTheme(theme.theme); } return;
         case 'clone': if (theme && theme.theme) await cloneTheme(); return;
         case 'default': if (theme && theme.theme) await act('default'); return;
@@ -1432,7 +1450,7 @@ async function writeTheme(operations) {
 }
 
 function freeThemeName(stem) {
-    const names = new Set([...theme.workspaceThemes, ...theme.themes.map((each) => each.name)]);
+    const names = new Set([...theme.workspaceThemes, ...(theme.workspaceFacets || []), ...theme.themes.map((each) => each.name)]);
     let name = stem;
     for (let count = 2; names.has(name); count++) name = stem + '-' + count;
     return name;

@@ -120,7 +120,7 @@ export function createCatalogTools(
         {
             name: 'ui_tokens_list',
             description:
-                'List the theme tokens a "theme" override may set, with type, default value and a one-line description, filtered by group or words, and optionally the shipped theme overlays by kind (mode, brand, motion). Token names for theme overrides and overlay names for theme switches come from this tool; component token names come from ui_component_get. Values are checked when the document is written.',
+                'List the theme tokens a "theme" override may set, with type, default value, a one-line description and the kind of facet that sets it (facet), filtered by group or words, and optionally the shipped theme overlays by kind (mode, brand, motion). Token names for theme overrides and overlay names for theme switches come from this tool; component token names come from ui_component_get. Values are checked when the document is written.',
             inputSchema: TOKENS_LIST.schema,
             annotations: READ_ONLY,
             run: (args) => {

@@ -4,6 +4,10 @@ import { MAX_OPERATIONS_PER_WRITE } from '../../domain/limits.js';
 import { CREATES, WRITES, defineInput, fail, succeed, withGuides } from './toolKit.js';
 import type { ParsedArguments, ToolOutcome, UiToolDefinition } from './toolKit.js';
 import type { ThemePresetSummary } from '../../application/ports/ThemePresets.js';
+import { FACET_KINDS, isFacetKind } from '@punyts/stateui-app/core';
+import type { FacetKind } from '@punyts/stateui-app/core';
+
+const FACET_WORDS = 'palette (palette, color; mode overlays), typography (font, text), spacing (scale, space, size, density), shape (radius, border, focus, icon and component radii), elevation (elevation; mode overlays), motion (motion; motion overlays)';
 
 /** The input of ui_theme_create: `preset` is an enum of the theme org's themes, each described, when there are any */
 function themeCreateInput(presets: readonly ThemePresetSummary[]) {
@@ -16,6 +20,10 @@ function themeCreateInput(presets: readonly ThemePresetSummary[]) {
             type: 'string',
             ...(names.length > 0 && { enum: names }),
             description: names.length > 0 ? `A theme of the theme org to copy: ${described}. To follow a theme org theme's updates instead of copying it, link it with ui_version take from its address (themes.theme.universal.<subject>.<name>)` : 'A theme of the theme org to copy; this server has none'
+        },
+        facets: {
+            type: 'json',
+            description: `Facets by kind, to mix a theme from parts: { "palette": "...", "shape": "..." }, each a facet of yours or a theme org address (themes.theme.universal.<kind>.<name>, linked for you). Kinds and what each sets: ${FACET_WORDS}. ui_parts_search with library: true finds facets`
         }
     });
 }
@@ -24,9 +32,11 @@ const THEME_ITEMS = {
     op: {
         type: 'string',
         required: true,
-        enum: ['set', 'remove', 'add-overlay', 'remove-overlay'],
-        description: 'set writes a token, remove takes one out (the default value applies again), add-overlay creates an empty overlay of a kind, remove-overlay deletes one with its tokens'
+        enum: ['set', 'remove', 'add-overlay', 'remove-overlay', 'set-facet', 'remove-facet'],
+        description: 'set writes a token, remove takes one out (the default value applies again), add-overlay creates an empty overlay of a kind, remove-overlay deletes one with its tokens, set-facet names the facet of a kind the theme uses under its own tokens, remove-facet drops it'
     },
+    facet: { type: 'string', enum: [...FACET_KINDS], description: 'set-facet and remove-facet: the kind of facet' },
+    name: { type: 'string', description: 'set-facet only: the facet, a theme of yours made with facet' },
     path: { type: 'string', description: 'set and remove: a token path from ui_tokens_list, such as "color.accent.base", or a component token from ui_component_get, such as "image.fill"' },
     value: { type: 'json', description: 'set only: the value, such as "#204080" or "{palette.blue.600}" for a reference to another token' },
     overlay: { type: 'string', description: 'set and remove: the overlay to write in, else the base tokens. add-overlay and remove-overlay: the overlay name' },
@@ -36,6 +46,7 @@ const THEME_ITEMS = {
 const THEME_WRITE = defineInput({
     theme: { type: 'string', required: true, description: 'The theme name from ui_list (kind "themes")' },
     expectedRevision: { type: 'integer', minimum: 1, description: 'The theme revision you last read; when it has changed since, nothing is written. Leave it out to create the theme, starting with no tokens' },
+    facet: { type: 'string', enum: [...FACET_KINDS], description: `Creating only: make the theme a facet of this kind, a reusable part other themes name in their facets; it may set only its kind's groups: ${FACET_WORDS}. A facet is never listed in an app's themes` },
     operations: {
         type: 'list',
         required: true,
@@ -66,13 +77,17 @@ function toOperation(item: ThemeItem, index: number): ThemeOperation | ToolOutco
     const overlay = item.overlay === undefined ? {} : { overlay: item.overlay };
     switch (item.op) {
         case 'set':
-            return need('path') ?? need('value') ?? forbid(['kind']) ?? { op: 'set', path: item.path!, value: item.value!, ...overlay };
+            return need('path') ?? need('value') ?? forbid(['kind', 'facet', 'name']) ?? { op: 'set', path: item.path!, value: item.value!, ...overlay };
         case 'remove':
-            return need('path') ?? forbid(['value', 'kind']) ?? { op: 'remove', path: item.path!, ...overlay };
+            return need('path') ?? forbid(['value', 'kind', 'facet', 'name']) ?? { op: 'remove', path: item.path!, ...overlay };
         case 'add-overlay':
-            return need('overlay') ?? need('kind') ?? forbid(['path', 'value']) ?? { op: 'add-overlay', overlay: item.overlay!, kind: item.kind! };
+            return need('overlay') ?? need('kind') ?? forbid(['path', 'value', 'facet', 'name']) ?? { op: 'add-overlay', overlay: item.overlay!, kind: item.kind! };
+        case 'set-facet':
+            return need('facet') ?? need('name') ?? forbid(['path', 'value', 'kind', 'overlay']) ?? { op: 'set-facet', facet: item.facet as FacetKind, name: item.name! };
+        case 'remove-facet':
+            return need('facet') ?? forbid(['path', 'value', 'kind', 'overlay', 'name']) ?? { op: 'remove-facet', facet: item.facet as FacetKind };
         default:
-            return need('overlay') ?? forbid(['path', 'value', 'kind']) ?? { op: 'remove-overlay', overlay: item.overlay! };
+            return need('overlay') ?? forbid(['path', 'value', 'kind', 'facet', 'name']) ?? { op: 'remove-overlay', overlay: item.overlay! };
     }
 }
 
@@ -99,15 +114,24 @@ export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme'
     return [
         {
             name: 'ui_theme_create',
-            description: `Build time: create a theme as a copy of one of yours (from) or of a theme org theme (preset); give exactly one. The copy has its own id and starts at revision 1; change it with ui_theme_write, and an app uses it by naming it in its themes. Returns { theme, revision, warnings, contrast, reaches, overlays }: overlays names the overlays the copy already has, with their kind (a preset's dark mode), which ui_theme_write changes rather than adds. ${REPORT_TEXT}.`,
+            description: `Build time: create a theme as a copy of one of yours (from) or of a theme org theme (preset), or mix one from facets by kind (facets); give exactly one. The copy has its own id and starts at revision 1; change it with ui_theme_write, and an app uses it by naming it in its themes. Returns { theme, revision, warnings, contrast, reaches, overlays }: overlays names the overlays the copy already has, with their kind (a preset's dark mode), which ui_theme_write changes rather than adds. ${REPORT_TEXT}.`,
             inputSchema: THEME_CREATE.schema,
             annotations: CREATES,
             run: async (args) => {
                 const parsed = THEME_CREATE.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { name, from, preset } = parsed.value;
-                if ((from === undefined) === (preset === undefined)) return fail('invalid-argument', 'Give exactly one of from and preset', { argument: from === undefined ? 'from' : 'preset' });
-                const result = await createTheme.execute(from !== undefined ? { name, from } : { name, preset: preset! });
+                const { name, from, preset, facets } = parsed.value;
+                const given = [from, preset, facets].filter((value) => value !== undefined).length;
+                if (given !== 1) return fail('invalid-argument', 'Give exactly one of from, preset and facets', { argument: from === undefined ? 'from' : 'preset' });
+                let mixed: Partial<Record<FacetKind, string>> | undefined;
+                if (facets !== undefined) {
+                    const entries = typeof facets === 'object' && facets !== null && !Array.isArray(facets) ? Object.entries(facets) : [];
+                    if (entries.length === 0 || entries.some(([kind, value]) => !isFacetKind(kind) || typeof value !== 'string')) {
+                        return fail('invalid-argument', `facets must map facet kinds (${FACET_KINDS.join(', ')}) to facet names or theme org addresses`, { argument: 'facets' });
+                    }
+                    mixed = Object.fromEntries(entries) as Partial<Record<FacetKind, string>>;
+                }
+                const result = await createTheme.execute(mixed !== undefined ? { name, facets: mixed } : from !== undefined ? { name, from } : { name, preset: preset! });
                 switch (result.kind) {
                     case 'created':
                         return succeed({ ...reportBody(name, result), overlays: result.overlays });
@@ -125,6 +149,8 @@ export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme'
                             argument: 'preset',
                             allowed: presetNames
                         });
+                    case 'facet-not-taken':
+                        return fail('not-found', `The ${result.facet} facet could not be linked: ${result.reason}`, { argument: `facets.${result.facet}` });
                     case 'invalid':
                         return fail('invalid-theme', 'The theme has blocking errors; nothing was written', { errors: result.errors });
                 }
@@ -132,20 +158,20 @@ export function createThemeTools(useCases: Pick<UiBuilderUseCases, 'createTheme'
         },
         {
             name: 'ui_theme_write',
-            description: `Build time: change a theme token by token, with up to ${MAX_OPERATIONS_PER_WRITE} operations applied in order: set or remove a token at the base or in one overlay (overlay), add an overlay with its kind or remove one. Token names come from ui_tokens_list and component token names from ui_component_get; never guess one. Each overlay kind may touch only its groups (mode: color, elevation; brand: palette, font.family, radius, icon; motion: motion). The theme is checked on its own and written as one change, or not at all; then every app that uses it is checked. Pass expectedRevision; leave it out to create a theme from no tokens (ui_theme_create copies one instead). Returns { theme, revision, created, warnings, contrast, reaches }. ${REPORT_TEXT}.`,
+            description: `Build time: change a theme token by token, with up to ${MAX_OPERATIONS_PER_WRITE} operations applied in order: set or remove a token at the base or in one overlay (overlay), add an overlay with its kind or remove one, name a facet of a kind or drop it. Token names come from ui_tokens_list and component token names from ui_component_get; never guess one. Each overlay kind may touch only its groups (mode: color, elevation; brand: palette, font.family, radius, icon; motion: motion). The theme is checked on its own and written as one change, or not at all; then every app that uses it is checked. Pass expectedRevision; leave it out to create a theme from no tokens (ui_theme_create copies one instead). Returns { theme, revision, created, warnings, contrast, reaches }. ${REPORT_TEXT}.`,
             inputSchema: THEME_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {
                 const parsed = THEME_WRITE.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { theme, expectedRevision } = parsed.value;
+                const { theme, expectedRevision, facet } = parsed.value;
                 const operations: ThemeOperation[] = [];
                 for (const [index, item] of parsed.value.operations.entries()) {
                     const converted = toOperation(item, index);
                     if (!('op' in converted)) return converted;
                     operations.push(converted);
                 }
-                const result = await writeTheme.execute({ theme, ...(expectedRevision !== undefined && { expectedRevision }), operations });
+                const result = await writeTheme.execute({ theme, ...(expectedRevision !== undefined && { expectedRevision }), ...(facet !== undefined && { facet: facet as FacetKind }), operations });
                 switch (result.kind) {
                     case 'written':
                         return succeed({ ...reportBody(theme, result), created: result.created });

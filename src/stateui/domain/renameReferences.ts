@@ -108,7 +108,7 @@ function lensWithReferences(lens: Record<string, Json>, kind: PartKind, from: st
  * The body of a part of kind `of` with every reference to the part `kind`/`from` naming `to` instead, or undefined
  * when the body names no such part. What is rewritten: an app's theme list, its bindings' `dataset` or `model`, its
  * `uses.logic` key (in its place) and the `component` of its app node and screen nodes; a logic module's `needs` models; a
- * dataset's `model`; a model's form ends, base, composed sources (models and datasets) and field targets and a lens's models and unit sets; the `component` of the nodes of a component's or a pattern's tree; a bundle's name of the part. The input is not changed and
+ * theme's `facets`; a dataset's `model`; a model's form ends, base, composed sources (models and datasets) and field targets and a lens's models and unit sets; the `component` of the nodes of a component's or a pattern's tree; a bundle's name of the part. The input is not changed and
  * every key keeps its place
  */
 export function bodyWithRenamedPart<K extends PartKind>(of: K, body: UiPartBodies[K], kind: PartKind, from: string, to: string): UiPartBodies[K] | undefined {
@@ -121,6 +121,9 @@ export function bodyWithRenamedPart<K extends PartKind>(of: K, body: UiPartBodie
         );
         next = { ...source, needs };
     } else if (of === 'data' && kind === 'models' && source['model'] === from) next = { ...source, model: to };
+    else if (of === 'themes' && kind === 'themes' && isRecord(source['facets']) && Object.values(source['facets']).includes(from)) {
+        next = { ...source, facets: Object.fromEntries(Object.entries(source['facets']).map(([facet, name]) => [facet, name === from ? to : name])) };
+    }
     else if (of === 'models' && kind === 'data' && isRecord(source['composes'])) {
         next = { ...source, composes: mapSources(source['composes'], (item) => (item['dataset'] === from ? { ...item, dataset: to } : item)) };
     } else if ((of === 'models' || of === 'lenses') && (kind === 'models' || kind === 'references')) {

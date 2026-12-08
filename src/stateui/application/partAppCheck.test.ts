@@ -24,6 +24,7 @@ const PATTERNS: PatternCatalog = Object.freeze({
     search: () => ({ results: [], weak: true }),
     preset: () => undefined,
     presets: () => [],
+    facets: () => [],
     withOwner: () => PATTERNS
 });
 

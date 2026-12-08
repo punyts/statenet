@@ -1,4 +1,4 @@
-import { APP_COMPONENT, buildError, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
+import { APP_COMPONENT, buildError, facetProblems, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
 import type { AppBlueprint, ComponentLibrary, JsonObject as LibraryJsonObject, FunctionLookup, JsonValue as LibraryJsonValue, LibraryEntry, Node, PartSource, PatternKind } from '@punyts/stateui-app/core';
 import type { UiPartError } from '../application/ports/UiAppValidator.js';
 import { PART_KIND_WORDS } from '../domain/partReferences.js';
@@ -54,8 +54,18 @@ function themeErrors(name: string, body: UiPartBodies['themes'], parts: PartSour
     if (version.length > 0) return version;
     if (!isJsonObject(body.tokens)) return [shapeError('themes', name, '$.tokens', 'needs an object of tokens')];
     if (body.overlays !== undefined && !isJsonObject(body.overlays)) return [shapeError('themes', name, '$.overlays', 'must be an object of overlays by name')];
+    const facets = facetProblems(name, body);
+    if (facets.length > 0) return facets;
     const themes = { ...parts.themes, [name]: body };
-    return probeErrors('themes', name, { themes: [name] }, { component: 'panel' } as Node, { ...parts, themes }, context);
+    if (body.facet === undefined) return probeErrors('themes', name, { themes: [name] }, { component: 'panel' } as Node, { ...parts, themes }, context);
+    // A facet is checked as the one facet of a probe theme; the probe's errors are the facet's
+    const probe = `probe-facet-${name}`;
+    const probed = { ...themes, [probe]: { facets: { [body.facet]: name }, tokens: {} } };
+    const app: Node = { component: APP_COMPONENT } as Node;
+    const blueprint: AppBlueprint = { start: 'main', app, screens: { main: { root: { component: 'panel' } as Node } }, uses: { themes: [probe] } };
+    return assembledErrors(blueprint, { ...parts, themes: probed }, `probe-${name}`, context)
+        .filter((error) => error.part.kind === 'themes' && (error.part.name === name || error.part.name === probe))
+        .map(({ part: _part, ...error }) => error);
 }
 
 function componentErrors(name: string, body: UiPartBodies['components'], parts: PartSource, context: PartCheckContext): UiBuildError[] {
@@ -197,8 +207,8 @@ function patternErrors(name: string, body: UiPartBodies['patterns'], parts: Part
 
 /**
  * The errors of one part on its own. Apps, logic modules, models, reference sets and lenses have readers in the library
- * (a model or a lens also warns of the parts it names that the owner lacks); a theme and a
- * component are checked as a probe app that uses them would be, keeping only the errors the part holds; a dataset's
+ * (a model or a lens also warns of the parts it names that the owner lacks); a theme (its facets' shape first; a facet
+ * as the one facet of a probe theme) and a component are checked as a probe app that uses them would be, keeping only the errors the part holds; a dataset's
  * records are checked against its model, each error at `$.records.{key}`; a pattern as the library build checks one; a
  * bundle by its reader (the parts it names are the write's check)
  */
