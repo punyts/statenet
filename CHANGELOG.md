@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Guide topics scene3d-surface and scene3d-character** (docs/design/stateui-mesh-editor.md, V7): uvs, the bump
+  map, sculpt mode and `sculpt`, `displace` and `blend`; skeletons, `posedBones`, `reach`, springs, keyframes,
+  paths, camera motion, the animated GLB and `recordRequest`. Four pointer lines are shorter to keep the instructions
+  under their cap. Tests: `stateui-mcp/test/toolSet.test.ts`, `stateui-mcp/src/infrastructure/mcp/instructions.test.ts`.
 - **ui_state_get shows a stored picture.** With a path that holds the stream record of a png, jpeg, gif or webp (at
   most `MAX_STATE_IMAGE_BYTES`, 4 MiB), the answer carries the picture as image content beside the record, so an
   agent sees what a person uploaded; a larger picture gets a note instead. Tool images may be any of those types

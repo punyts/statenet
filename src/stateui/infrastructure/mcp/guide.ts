@@ -178,6 +178,22 @@ const SCENE3D_STAGING = [
     '- A walk of rigid parts: a group3d per leg with transition { duration: 300 } on it, its rotation linked to data; a machine with two states whose transitions have after: 300 swaps the legs\' rotations in data ([20, 0, 0] and [-20, 0, 0]), and moves the body\'s position a step each turn.'
 ].join('\n');
 
+/** Surfaces (docs/design/stateui-mesh-editor.md, V7): texture coordinates, the bump map, sculpting, noise and the smooth merge */
+const SCENE3D_SURFACE = [
+    '- A texture on a custom mesh: uvs [[u, v], ...], one per vertex (0 to 1 across the picture), lays material.map on it; loft, revolve and customOf give them (a ring repeats its first vertex with u 1, the seam). Without uvs a custom mesh draws its colour only. material.bumpMap is an uploaded greyscale picture whose light parts stand out under the light (bumpScale 0 to 10, 1 by default): skin, bark, brick, with no more vertices.',
+    '- Sculpt in the page: edit { mode: "sculpt", brush: { kind: raise, lower, smooth or pinch, radius (0.2), amount (0.05) } } on an interactive custom mesh; a drag across it is one stroke, written to geometry once on release and undone as one step with Ctrl+Z. Link edit to data so buttons set the brush.',
+    '- Sculpt from logic: sculpt(geometry, { at: [x, y, z], radius, amount, brush }) or sculpt(geometry, [dab, ...]) (at most 256) moves the vertices within radius of at along their normals. displace(geometry, amount, scale?: 0.5, seed?: 0) moves every vertex along its normal by a smooth noise: bumpy skin, rough stone; the same seed gives the same mesh. Add vertices first (subdivide, or more sides) so they have something to move.',
+    '- blend(pieces, { smooth?: 0.2, cell? }) melts spheres, boxes and capsules into one closed mesh, as clay: { kind: "sphere", at, radius }, { kind: "box", at, size: [x, y, z] }, { kind: "capsule", at, to, radius }, at most 64 in a list or keyed map; smooth is how far apart they start to join (0 a plain union). A cartoon body is a blend of a capsule body, a sphere head and capsule legs, set by a rule as for loft (topic scene3d-shapes).'
+].join('\n');
+
+/** Characters and motion (docs/design/stateui-mesh-editor.md, V7): skeletons, keyframes, paths, the animated GLB and the video */
+const SCENE3D_CHARACTER = [
+    '- A skeleton: skin { bones: { <name>: { parent?, head: [x, y, z], tail: [x, y, z] } } } on a custom mesh (at most 32 bones, in the mesh\'s own units). pose { <bone>: [x, y, z] degrees } turns each bone about its head, with every bone below it; each vertex follows its two nearest bones. springs { <bone>: { stiffness: 120, damping: 12 } } makes a tail or ear lag behind its pose and swing into it.',
+    '- posedBones(skin, pose) gives each bone\'s posed { head, tail } in the mesh\'s space; reach(skin, pose, ["hip", "knee", "paw"], [x, y, z]) gives the pose with that chain turned so the last bone\'s tail reaches the target (a paw on the ground, a hand on a cup), the other bones kept. A rule sets pose with them.',
+    '- animate { name: "keyframes", duration, loop, keys: [{ at: 0 to 1, position?, rotation?, scale?, pose? }, ...] } plays the values between keys (at most 256), pose blending bone by bone: a walk cycle is four keys of the legs\' bones. animate { name: "path", path: [[x, y, z], ...], smooth, closed, face, duration, loop } moves the node along the points at an even speed, face turning it the way it goes. A camera plays both, keys with target too (a fly-through), a path with face looking ahead. Neither writes state; reduced motion plays none.',
+    '- exportRequest { animated: true } saves the scene as a GLB whose animate motion and poses are sampled at 30 frames a second (up to 10 s, the longest animation), a skinned mesh with its bones. recordRequest { seconds } (5 by default, at most 30) records the scene as <_title>.webm in the app\'s files, then writes recorded { request, file } and raises recorded, or recorded { request, error } (unsupported_type where the browser cannot record).'
+].join('\n');
+
 /** The mesh generators (docs/design/stateui-mesh-editor.md, V5): a shape from parameters, through logic */
 const SCENE3D_SHAPES = [
     '- Build a custom mesh from parameters, not vertex by vertex, with built-in logic functions any expression calls: loft({ path: [[x, y, z], ...], radii, sides?: 12, caps?: true }) is a tube along the path, radii one number or one per point (a number or [width, height]; 0 closes an end to a tip); revolve({ profile: [[radius, y], ...] bottom to top, sides?: 16, angle?: 360 }) turns a profile about y (radius 0 closes it); customOf({ kind: "sphere", radius, segments? }) makes any primitive a custom mesh; mirror(geometry, "x") adds the mirror image, joined on the plane; combine(a, b, ...) makes one mesh of several.',
@@ -255,10 +271,10 @@ function fixed(text: string): (context: GuideContext) => string {
 export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'start', when: 'you build an app, only if your client did not show you the server instructions (it repeats them in full; skip it when you have them)', text: startText, alwaysOn: true },
     { name: 'sections', when: 'you fill the sections of a screen, add logic or check an app (the later build steps, the theme presets and the component categories)', text: sectionsText, alwaysOn: true },
-    { name: 'parts', when: 'you plan the parts of an app (what a part is, how apps share them, build time and run time)', text: fixed(PARTS), alwaysOn: false },
+    { name: 'parts', when: 'you plan the parts of an app', text: fixed(PARTS), alwaysOn: false },
     { name: 'paths', when: 'you write a node, screen or route path, or look at a running app with ui_tree', text: fixed(PATHS), alwaysOn: false },
     { name: 'revisions', when: 'you change a part that exists', text: fixed(REVISIONS), alwaysOn: false },
-    { name: 'spacing', when: 'you lay out a screen (padding, gaps, insets, sizing children and overflow)', text: fixed(SPACING), alwaysOn: false },
+    { name: 'spacing', when: 'you lay out a screen (padding, gaps, sizing, overflow)', text: fixed(SPACING), alwaysOn: false },
     { name: 'keys', when: 'you name an icon or token, give a record key or set a value under a path', text: fixed(KEYS), alwaysOn: true },
     { name: 'modules', when: 'a logic module or the params of a screen', text: fixed(MODULES), alwaysOn: false },
     { name: 'logic', when: 'a machine or rule', text: fixed(LOGIC), alwaysOn: false },
@@ -266,7 +282,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'similar', when: 'records found by meaning (an embed field and the similar call)', text: fixed(SIMILAR), alwaysOn: false },
     { name: 'tables', when: 'a lookup table (its inputs, outputs and rows)', text: fixed(TABLES), alwaysOn: false },
     { name: 'effects', when: 'a compute unit, an effect, a request token or paged records', text: fixed(EFFECTS), alwaysOn: false },
-    { name: 'functions', when: 'a function you call from an expression or name in a compute or effect (built in, and what this server runs)', text: functionsText, alwaysOn: false },
+    { name: 'functions', when: 'a function an expression, compute or effect calls', text: functionsText, alwaysOn: false },
     { name: 'live-view', when: 'you preview, test or watch a running app', text: fixed(LIVE_VIEW), alwaysOn: false },
     { name: 'files', when: 'you read a file a user uploaded, or bind a node to one', text: fixed(FILES), alwaysOn: false },
     { name: 'drawing', when: 'a drawing and its shapes', text: fixed(DRAWING), alwaysOn: false },
@@ -278,10 +294,12 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'scene3d-modeling', when: 'a custom 3D shape modelled by vertices and faces (edit mode, extrude and the rest)', text: fixed(SCENE3D_MODELING), alwaysOn: false },
     { name: 'scene3d-shapes', when: 'a 3D shape from parameters (loft, revolve, mirror, combine, scatter)', text: fixed(SCENE3D_SHAPES), alwaysOn: false },
     { name: 'scene3d-staging', when: 'staging a 3D scene (shadows, ground, fog, backdrop, reference photo, a walk)', text: fixed(SCENE3D_STAGING), alwaysOn: false },
+    { name: 'scene3d-surface', when: 'a mesh texture, bump map or sculpting', text: fixed(SCENE3D_SURFACE), alwaysOn: false },
+    { name: 'scene3d-character', when: 'a 3D character, keyframes, a path or a video', text: fixed(SCENE3D_CHARACTER), alwaysOn: false },
     { name: 'requests', when: 'a request effect that calls a route of the server', text: fixed(REQUESTS), alwaysOn: false },
     { name: 'frames', when: 'an appFrame, a message or grant sent into an app, or a screen with keep', text: fixed(FRAMES), alwaysOn: false },
     { name: 'shortcuts', when: 'a keyboard shortcut (a key binding, on press or release), or logic running a node-command', text: fixed(SHORTCUTS), alwaysOn: false },
-    { name: 'texts', when: 'a text with values filled in (placeholders, number and date formats, plural forms, translations of it)', text: fixed(TEXTS), alwaysOn: false },
+    { name: 'texts', when: 'a text with values filled in (placeholders, formats, plurals)', text: fixed(TEXTS), alwaysOn: false },
     { name: 'safety', when: 'you delete or rename a part', text: fixed(SAFETY), alwaysOn: false }
 ] satisfies GuideTopic[]);
 
