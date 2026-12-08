@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The guide's scene3d-character topic tells of `heading`**, and of sending a character to a clicked floor point.
+  Tests: the topics in stateui-mcp's `test/toolSet.test.ts`.
 - **The statenet view page takes a streams URL.** `data-streams` on the body (`{app}` is the app's id) becomes the
   view's `data-paths`, so the runtime's `streams` names it and a media player loads stored audio and video by URL.
   Covered by stateui-mcp's `streamRoute.test.ts` and the preview.
