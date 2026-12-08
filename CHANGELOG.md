@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **The statenet view page takes a streams URL.** `data-streams` on the body (`{app}` is the app's id) becomes the
+  view's `data-paths`, so the runtime's `streams` names it and a media player loads stored audio and video by URL.
+  Covered by stateui-mcp's `streamRoute.test.ts` and the preview.
 - **The edge serves the product's system seed.** `EdgeOptions.systemSeed` is the folder of owner 1's seed, installed
   at every start; `seedSettings(dir)` and `personSettingsModel(dir)` read it, `settingsProblem` takes the model and
   `PersonSettingsNamespaces` is given it, and `Settings` takes its defaults. Breaking: `seed/1` and

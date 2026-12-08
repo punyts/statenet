@@ -13,6 +13,9 @@
  * - the runtime frame: `data-runtime-url` on the body, which the Vite plugin writes (`{host}` is the page's host
  *   name), else `./runtime/runtime.html`
  * - the 3D chunk: `data-chunk-3d` on the body, from the Vite plugin
+ * - the stored streams the frame loads by URL (audio, video, pictures): `data-streams` on the body (`{app}` is the app's
+ *   id), from the Vite plugin when the dev server forwards them; it becomes the view's `data-paths`. Without it the
+ *   frame has no streams URL, and pictures and uploads go over the relay
  *
  * `?kind=headless` (or a HeadlessChrome user agent) marks the view of the server's own headless browser.
  */
@@ -191,6 +194,8 @@ function appPage(url: string, appId: string): void {
             body.dataset['namespace'] = entry.namespace;
             body.dataset['viewKind'] = headless ? 'headless' : 'browser';
             body.dataset['runtimeUrl'] = runtimeUrl();
+            const streams = body.dataset['streams'];
+            if (streams !== undefined && streams !== '') body.dataset['paths'] = streams.replace('{app}', encodeURIComponent(appId.toLowerCase()));
             const live = new LiveView(body);
             installHostApi(live);
             live.start((view) => statenetChannel({ statenetUrl: url, appId, viewId: view.viewId, viewKind: view.viewKind }));
