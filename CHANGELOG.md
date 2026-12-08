@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The scene3d-character topic names look.** The guide's skeleton line tells a builder that `look { bone, most }` turns a
+  bone toward the camera. Test: none; the topic is text.
 - **A synced list that grows or shrinks no longer loads the app again.** Fix: the browser host's `diffComplete` wrote
   lists only item by item, and gave up on one whose length changed, so the view mounted the whole app afresh: a 3D
   scene was made again and every animation in it started over (a keyframes `animate` whose key count changed played
