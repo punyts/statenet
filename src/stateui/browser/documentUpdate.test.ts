@@ -132,6 +132,24 @@ describe('the live view host turning a document change into writes', () => {
         expect(plan).toBe('load');
     });
 
+    it('should write a list of the synced data that grew or shrank whole, not load the app again', () => {
+        // Arrange
+        const writes: PathWrite[] = [];
+        const before = { rex: { trail: { name: 'keyframes', keys: [{ at: 0 }, { at: 1 }] }, spot: [0, 0, 0] } };
+        const after = { rex: { trail: { name: 'keyframes', keys: [{ at: 0 }, { at: 0.5 }, { at: 1 }] }, spot: [1, 0, 2] } };
+
+        // Act
+        const complete = diffComplete('$.data', before, after, writes);
+
+        // Assert
+        expect(complete).toBe(true);
+        expect(writes).toEqual([
+            { path: '$.data.rex.trail.keys', value: [{ at: 0 }, { at: 0.5 }, { at: 1 }] },
+            { path: '$.data.rex.spot.0', value: 1 },
+            { path: '$.data.rex.spot.2', value: 2 }
+        ]);
+    });
+
     it('should keep ignoring key order in a diff of the synced data', () => {
         // Arrange
         const writes: PathWrite[] = [];

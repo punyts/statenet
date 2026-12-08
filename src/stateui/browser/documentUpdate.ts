@@ -100,8 +100,8 @@ export function diffComplete(path: string, a: unknown, b: unknown, writes: PathW
         }
         return writes.length <= MAX_WRITES;
     }
-    if (Array.isArray(a) && Array.isArray(b)) {
-        if (a.length !== b.length) return false;
+    // A list of the same length is written item by item; one that grew or shrank is written whole, like any other value
+    if (Array.isArray(a) && Array.isArray(b) && a.length === b.length) {
         return a.every((item, index) => diffComplete(`${path}.${index}`, item, b[index], writes, reordered));
     }
     if (TREE_ROOT.test(path) || !isJson(b)) return false;

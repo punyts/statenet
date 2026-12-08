@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **A synced list that grows or shrinks no longer loads the app again.** Fix: the browser host's `diffComplete` wrote
+  lists only item by item, and gave up on one whose length changed, so the view mounted the whole app afresh: a 3D
+  scene was made again and every animation in it started over (a keyframes `animate` whose key count changed played
+  late and from its start). A list of another length is now one write of the whole list. Test:
+  `src/stateui/browser/documentUpdate.test.ts` ("grew or shrank").
 - **The guide's scene3d-character topic tells of `heading`**, and of sending a character to a clicked floor point.
   Tests: the topics in stateui-mcp's `test/toolSet.test.ts`.
 - **The statenet view page takes a streams URL.** `data-streams` on the body (`{app}` is the app's id) becomes the
