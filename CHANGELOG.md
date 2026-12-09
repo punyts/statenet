@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The guide has a scene3d-travel topic.** It says how a character walks to a spot along `route` (mesh nodes and
+  groups as obstacles, a run timed by its length), how a key raises a marker, what settle carries, how layers play on
+  some bones, how `overlaps` and `hits` check nodes against each other, and that sin, cos and atan2 work in degrees
+  and nowMs is the clock. The character topic points to it, and the logic topic is back under its size cap. Tests:
+  stateui-mcp `src/infrastructure/mcp/guide.test.ts` (every topic under its size cap), `test/toolSet.test.ts`.
 - **The guide tells agents to stack for a phone.** The spacing topic says which components take `stackBelow`, what
   each does while stacked (a table's cards, sort bar and filters; a form's titles on top) and what a horizontal card
   does. Test: stateui-mcp `src/infrastructure/mcp/guide.test.ts` (every topic under its size cap).
