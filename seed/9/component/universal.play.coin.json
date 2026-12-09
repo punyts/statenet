@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "434ffb2f-4a3f-5b17-8dac-8d1e67ef50c9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "coin": {
+        "component": "group3d",
+        "position": [
+          0,
+          0.5,
+          0
+        ],
+        "animate": {
+          "name": "spin",
+          "duration": 2000,
+          "loop": true
+        },
+        "children": {
+          "disc": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.15,
+              "radiusBottom": 0.15,
+              "height": 0.03
+            },
+            "material": {
+              "color": "{material.metal.color}",
+              "roughness": "{material.metal.roughness}",
+              "metalness": "{material.metal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              90,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Coin: a spinning coin 0.3 m across, floating 0.5 m up, to collect",
+  "category": "graphics",
+  "purposes": [
+    "coin to collect",
+    "spinning pick-up",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "sockets": {
+    "centre": {
+      "at": [
+        0,
+        0.5,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce1c35b438f0fc260599d8d71ee1c165983b88cb2c3bba25077c56163d853adc"
+  }
+}

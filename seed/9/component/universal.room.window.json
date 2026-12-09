@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "6458a7cf-33ec-520c-913e-ed2c60db13cc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "frameTop": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1,
+          "height": 0.06,
+          "depth": 0.1
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          1.07,
+          0
+        ]
+      },
+      "frameBottom": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1,
+          "height": 0.06,
+          "depth": 0.1
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.03,
+          0
+        ]
+      },
+      "frameLeft": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.06,
+          "height": 1.1,
+          "depth": 0.1
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          -0.47,
+          0.55,
+          0
+        ]
+      },
+      "frameRight": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.06,
+          "height": 1.1,
+          "depth": 0.1
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0.47,
+          0.55,
+          0
+        ]
+      },
+      "pane": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.88,
+          "height": 0.98,
+          "depth": 0.01
+        },
+        "material": {
+          "color": "{material.glass.color}",
+          "roughness": "{material.glass.roughness}",
+          "metalness": "{material.glass.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.55,
+          0
+        ]
+      },
+      "sill": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1.1,
+          "height": 0.04,
+          "depth": 0.22
+        },
+        "material": {
+          "color": "{material.stone.color}",
+          "roughness": "{material.stone.roughness}",
+          "metalness": "{material.stone.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          -0.02,
+          0.06
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Window: a 1 × 1.1 m window: a frame, a glass pane and a sill",
+  "category": "graphics",
+  "purposes": [
+    "glazed window",
+    "window pane in a frame",
+    "build a room in a 3D scene",
+    "walls and floors for an interior"
+  ],
+  "sockets": {
+    "sill": {
+      "at": [
+        0,
+        0,
+        0.12
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:61c22a0e12b9d98af2323f0e3401723b13e029aa642043502e5241be77a90fc2"
+  }
+}

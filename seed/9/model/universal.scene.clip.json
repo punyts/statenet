@@ -1,0 +1,47 @@
+{
+  "@part": {
+    "id": "4546b466-e339-59fc-8d56-f8cc60890484",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A clip: keyframes of a rig family's bone turns, or of a moving part's rotation or position",
+  "purposes": [
+    "animation clip for a rigged figure",
+    "walk cycle as data",
+    "keyframes a rule plays on a mesh"
+  ],
+  "fields": {
+    "rig": {
+      "type": "string",
+      "label": "Rig family",
+      "description": "The rig family whose bones the keys turn (biped, quadruped, bird, chain, hand, arm); none for a clip of a part's rotation or position"
+    },
+    "duration": {
+      "type": "number",
+      "required": true,
+      "label": "Duration",
+      "description": "Milliseconds from the first key to the last"
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false,
+      "label": "Loop"
+    },
+    "blend": {
+      "type": "number",
+      "default": 200,
+      "label": "Blend",
+      "description": "Milliseconds to ease from the clip it replaces"
+    },
+    "keys": {
+      "type": "array",
+      "required": true,
+      "label": "Keys",
+      "description": "Keyframes { at: 0 to 1, pose?, rotation?, position?, event? }, at most 256"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5941b300cfa2a90ff91348a349a1e48d9480aed1a3d137b963a4ebd2cf92d53d"
+  }
+}

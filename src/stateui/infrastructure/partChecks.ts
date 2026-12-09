@@ -1,4 +1,4 @@
-import { APP_COMPONENT, buildError, facetProblems, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
+import { APP_COMPONENT, buildError, clipRigErrors, facetProblems, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
 import type { AppBlueprint, ComponentLibrary, JsonObject as LibraryJsonObject, FunctionLookup, JsonValue as LibraryJsonValue, LibraryEntry, Node, PartSource, PatternKind } from '@punyts/stateui-app/core';
 import type { UiPartError } from '../application/ports/UiAppValidator.js';
 import { PART_KIND_WORDS } from '../domain/partReferences.js';
@@ -92,6 +92,9 @@ function datasetErrors(name: string, body: UiPartBodies['data'], parts: PartSour
         return [shapeError('data', name, '$.model', `the owner has no model "${body.model}"; nearest names: ${near.length > 0 ? near.join(', ') : '(none)'}`)];
     }
     if (model.composes !== undefined) return [shapeError('data', name, '$.model', `"${body.model}" is a composed model, whose records are computed on read and never stored`)];
+    // A clip (docs/design/scene-org.md) keys only its rig family's bones
+    const clips = clipRigErrors(body.records as unknown as LibraryJsonValue, '$.records');
+    if (clips.length > 0) return clips;
     const resolved = resolveModel(model, (target) => (localPartName(target) === undefined ? undefined : parts.models?.[localPartName(target) as string]));
     if (resolved.model === undefined) return resolved.errors.map((error) => ({ ...error, statePath: '$.model' }));
     const fit = resolved.model;

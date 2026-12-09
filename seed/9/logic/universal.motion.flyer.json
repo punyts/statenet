@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "0ed394f2-8f3c-591f-95f7-6ca0c7b7a66d",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "flyer": {
+      "model": "universal.motion.mover"
+    },
+    "clips": {
+      "model": "universal.scene.clip"
+    }
+  },
+  "params": {},
+  "tables": {
+    "mode": {
+      "inputs": {
+        "airborne": {
+          "path": "$.data.flyer.{id}.airborne",
+          "values": [
+            true,
+            "*"
+          ]
+        },
+        "rise": {
+          "path": "$.data.flyer.{id}.vy",
+          "breaks": [
+            0
+          ]
+        },
+        "speed": {
+          "path": "$.data.flyer.{id}.speed",
+          "breaks": [
+            0.1
+          ]
+        }
+      },
+      "outputs": {
+        "mode": "$.data.flyer.{id}.mode"
+      },
+      "rows": [
+        {
+          "airborne": true,
+          "rise": ">=0",
+          "mode": "flap"
+        },
+        {
+          "airborne": true,
+          "rise": "<0",
+          "mode": "glide"
+        },
+        {
+          "speed": ">=0.1",
+          "mode": "hop"
+        },
+        {
+          "mode": "idle"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "playIdle": {
+      "when": {
+        "path": "$.data.flyer.{id}.mode",
+        "is": "idle"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.flyer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.idle.duration }}",
+            "loop": "{{ $.data.clips.idle.loop }}",
+            "blend": "{{ $.data.clips.idle.blend }}",
+            "keys": "{{ $.data.clips.idle.keys }}"
+          }
+        }
+      ]
+    },
+    "playHop": {
+      "when": {
+        "path": "$.data.flyer.{id}.mode",
+        "is": "hop"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.flyer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.hop.duration }}",
+            "loop": "{{ $.data.clips.hop.loop }}",
+            "blend": "{{ $.data.clips.hop.blend }}",
+            "keys": "{{ $.data.clips.hop.keys }}"
+          }
+        }
+      ]
+    },
+    "playFlap": {
+      "when": {
+        "path": "$.data.flyer.{id}.mode",
+        "is": "flap"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.flyer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.flap.duration }}",
+            "loop": "{{ $.data.clips.flap.loop }}",
+            "blend": "{{ $.data.clips.flap.blend }}",
+            "keys": "{{ $.data.clips.flap.keys }}"
+          }
+        }
+      ]
+    },
+    "playGlide": {
+      "when": {
+        "path": "$.data.flyer.{id}.mode",
+        "is": "glide"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.flyer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.glide.duration }}",
+            "loop": "{{ $.data.clips.glide.loop }}",
+            "blend": "{{ $.data.clips.glide.blend }}",
+            "keys": "{{ $.data.clips.glide.keys }}"
+          }
+        }
+      ]
+    },
+    "face": {
+      "when": {
+        "path": "$.data.flyer.{id}.target",
+        "if": "!!$.data.flyer.{id}.at"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.flyer.{id}.heading",
+          "value": "{{ heading($.data.flyer.{id}.at, $trigger) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9c0efaf9ae624af567caaa42dbff0d7ab9ea2d70042c03f71a76b5b7676fc58f"
+  }
+}

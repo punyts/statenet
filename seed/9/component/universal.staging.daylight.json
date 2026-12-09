@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "911d68d0-0759-5318-82ed-778264144269",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "sun": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.amber.50}",
+        "intensity": 2.5,
+        "position": [
+          6,
+          12,
+          4
+        ],
+        "shadows": true
+      },
+      "sky": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.blue.200}",
+        "intensity": 0.7,
+        "position": [
+          -4,
+          6,
+          -4
+        ]
+      },
+      "ambient": {
+        "component": "light",
+        "kind": "ambient",
+        "color": "{palette.blue.100}",
+        "intensity": 0.45
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "rotation",
+      "description": "The rig's turn about y: where its key light comes from"
+    },
+    {
+      "path": "scale",
+      "description": "Its spread, [1, 1, 1] for a scene about 10 m across"
+    },
+    {
+      "path": "children.sun.intensity",
+      "description": "The sun light's brightness"
+    },
+    {
+      "path": "children.sky.intensity",
+      "description": "The sky light's brightness"
+    },
+    {
+      "path": "children.ambient.intensity",
+      "description": "The ambient light's brightness"
+    }
+  ],
+  "summary": "Daylight: a high warm sun with shadows and a blue sky fill",
+  "category": "graphics",
+  "purposes": [
+    "sunny outdoor scene",
+    "midday sun",
+    "light a 3D scene",
+    "lighting set-up for a scene"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c1576b9c8170e66c5e5a91b7311d196c8f8998e29ea6f7cbd829854b2de25c04"
+  }
+}

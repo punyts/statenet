@@ -1,0 +1,215 @@
+{
+  "@part": {
+    "id": "3a161d41-0f69-551d-92ba-e249748d89c6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "wheels": {
+        "component": "group3d",
+        "position": [
+          0,
+          0.15,
+          0
+        ],
+        "children": {
+          "axle": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.015,
+              "radiusBottom": 0.015,
+              "height": 0.56
+            },
+            "material": {
+              "color": "{material.metal.color}",
+              "roughness": "{material.metal.roughness}",
+              "metalness": "{material.metal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          "left": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.15,
+              "radiusBottom": 0.15,
+              "height": 0.05
+            },
+            "material": {
+              "color": "{material.rubber.color}",
+              "roughness": "{material.rubber.roughness}",
+              "metalness": "{material.rubber.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              -0.25,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          "right": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.15,
+              "radiusBottom": 0.15,
+              "height": 0.05
+            },
+            "material": {
+              "color": "{material.rubber.color}",
+              "roughness": "{material.rubber.roughness}",
+              "metalness": "{material.rubber.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0.25,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          "hubLeft": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.05,
+              "radiusBottom": 0.05,
+              "height": 0.06
+            },
+            "material": {
+              "color": "{material.metal.color}",
+              "roughness": "{material.metal.roughness}",
+              "metalness": "{material.metal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              -0.25,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          },
+          "hubRight": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.05,
+              "radiusBottom": 0.05,
+              "height": 0.06
+            },
+            "material": {
+              "color": "{material.metal.color}",
+              "roughness": "{material.metal.roughness}",
+              "metalness": "{material.metal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0.25,
+              0,
+              0
+            ],
+            "rotation": [
+              0,
+              0,
+              90
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    },
+    {
+      "path": "children.wheels.rotation",
+      "description": "The wheels's rotation, the value a clip moves"
+    },
+    {
+      "path": "children.wheels.animate",
+      "description": "A keyframes clip of the wheels's rotation, from the mechanisms clips"
+    }
+  ],
+  "summary": "Wheel set: an axle with two wheels 0.5 m apart, turning about x; play wheelSpin on children.wheels",
+  "category": "graphics",
+  "purposes": [
+    "wheels of a cart",
+    "turning axle and wheels",
+    "moving part in a 3D scene",
+    "mechanism that opens, slides or turns"
+  ],
+  "sockets": {
+    "mount": {
+      "at": [
+        0,
+        0.3,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a89817841200d8a6f9589e633cad2e6426c93d8bc17ceff2105894d11abcbbcf"
+  }
+}

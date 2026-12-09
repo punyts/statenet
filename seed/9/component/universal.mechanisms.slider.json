@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "fef8a39e-8ee1-5966-bcf7-37fad8d462fe",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "case": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.5,
+          "height": 0.25,
+          "depth": 0.45
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.125,
+          -0.02
+        ]
+      },
+      "drawer": {
+        "component": "group3d",
+        "position": [
+          0,
+          0.03,
+          0
+        ],
+        "children": {
+          "front": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "box",
+              "width": 0.48,
+              "height": 0.2,
+              "depth": 0.02
+            },
+            "material": {
+              "color": "{material.wood.color}",
+              "roughness": "{material.wood.roughness}",
+              "metalness": "{material.wood.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0,
+              0.1,
+              0.22
+            ]
+          },
+          "knob": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "sphere",
+              "radius": 0.015
+            },
+            "material": {
+              "color": "{material.brushedmetal.color}",
+              "roughness": "{material.brushedmetal.roughness}",
+              "metalness": "{material.brushedmetal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0,
+              0.11,
+              0.24
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    },
+    {
+      "path": "children.drawer.position",
+      "description": "The drawer's position, the value a clip moves"
+    },
+    {
+      "path": "children.drawer.animate",
+      "description": "A keyframes clip of the drawer's position, from the mechanisms clips"
+    }
+  ],
+  "summary": "Slider: a drawer unit 0.5 m wide whose drawer slides out along +z; play slideOpen on children.drawer",
+  "category": "graphics",
+  "purposes": [
+    "drawer that slides out",
+    "sliding part on rails",
+    "moving part in a 3D scene",
+    "mechanism that opens, slides or turns"
+  ],
+  "sockets": {
+    "pull": {
+      "at": [
+        0,
+        0.14,
+        0.26
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:53f4aa0658bf8c61f86130b076232df8f0fc2d9ba4c5d4367998179aa00bff26"
+  }
+}

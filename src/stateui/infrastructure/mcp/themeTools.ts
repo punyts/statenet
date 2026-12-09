@@ -7,7 +7,7 @@ import type { ThemePresetSummary } from '../../application/ports/ThemePresets.js
 import { FACET_KINDS, isFacetKind } from '@punyts/stateui-app/core';
 import type { FacetKind } from '@punyts/stateui-app/core';
 
-const FACET_WORDS = 'palette (palette, color; mode overlays), typography (font, text), spacing (scale, space, size, density), shape (radius, border, focus, icon and component radii), elevation (elevation; mode overlays), motion (motion; motion overlays)';
+const FACET_WORDS = 'palette (palette, color; mode overlays), typography (font, text), spacing (scale, space, size, density), shape (radius, border, focus, icon and component radii), elevation (elevation; mode overlays), motion (motion; motion overlays), material (material: colour, roughness and metalness of 3D surfaces)';
 
 /** The input of ui_theme_create: `preset` is an enum of the theme org's themes, each described, when there are any */
 function themeCreateInput(presets: readonly ThemePresetSummary[]) {

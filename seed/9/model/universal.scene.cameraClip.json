@@ -1,0 +1,36 @@
+{
+  "@part": {
+    "id": "8267e93c-1245-5aa3-8080-84133c995f46",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A camera move: keyframes of the camera's position and target",
+  "purposes": [
+    "camera move for a scene",
+    "orbit or dolly the camera",
+    "fly-through of a 3D scene"
+  ],
+  "fields": {
+    "duration": {
+      "type": "number",
+      "required": true,
+      "label": "Duration",
+      "description": "Milliseconds from the first key to the last"
+    },
+    "loop": {
+      "type": "boolean",
+      "default": false,
+      "label": "Loop"
+    },
+    "keys": {
+      "type": "array",
+      "required": true,
+      "label": "Keys",
+      "description": "Keyframes { at: 0 to 1, position, target }"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2d5bcefb3fa68a490f3f8ec8abb7417666ef73ef8a235dc0237eb8dfe1a4381d"
+  }
+}

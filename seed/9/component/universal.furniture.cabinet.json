@@ -1,0 +1,159 @@
+{
+  "@part": {
+    "id": "dd8de778-a5f2-5234-b3ec-5bd5f93ddc7b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "body": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.9,
+          "height": 0.9,
+          "depth": 0.45
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.45,
+          0
+        ]
+      },
+      "seam": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.005,
+          "height": 0.86,
+          "depth": 0.005
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.45,
+          0.226
+        ]
+      },
+      "knobLeft": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "sphere",
+          "radius": 0.015
+        },
+        "material": {
+          "color": "{material.brushedmetal.color}",
+          "roughness": "{material.brushedmetal.roughness}",
+          "metalness": "{material.brushedmetal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          -0.05,
+          0.6,
+          0.235
+        ]
+      },
+      "knobRight": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "sphere",
+          "radius": 0.015
+        },
+        "material": {
+          "color": "{material.brushedmetal.color}",
+          "roughness": "{material.brushedmetal.roughness}",
+          "metalness": "{material.brushedmetal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0.05,
+          0.6,
+          0.235
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Cabinet: a closed cabinet 0.9 × 0.45 m and 0.9 m high with two doors",
+  "category": "graphics",
+  "purposes": [
+    "kitchen cabinet",
+    "cupboard with doors",
+    "furnish a room in a 3D scene",
+    "interior furniture to place"
+  ],
+  "sockets": {
+    "top": {
+      "at": [
+        0,
+        0.9,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    },
+    "front": {
+      "at": [
+        0,
+        0,
+        0.3
+      ],
+      "facing": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:549c46698878fb9d12a638c399b1aa1311a8f968df68df656dad226fa254cc7b"
+  }
+}

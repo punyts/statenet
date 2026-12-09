@@ -85,6 +85,15 @@ const KEYS = [
     'ui_get with resolved: true is read only. Never write a resolved value back; write only what you change.'
 ].join('\n\n');
 
+const SCENE3D_BLOCKS = [
+    '- The scene org (owner scene, library: true in ui_parts_search) holds ready parts to take with ui_version take: rigged figures (components), their clips (datasets), walker, pacer, flyer and swimmer logic, prop kits, light rigs and camera moves, and a pack (bundle) per family and kit.',
+    '- A figure keeps to one rig family (rig on ui_composed_write: biped, quadruped, bird, chain, hand or arm): the family\'s bones by name and parent, each within 20 degrees of its rest direction (a biped stands facing +z, arms down). A bone of its own starts with x (xCape). So any clip of the family plays on any figure of it; a clip keying a bone outside the family is SUI-RIG-CLIP, a skin that breaks the family SUI-RIG-BONES.',
+    '- A figure exposes position, rotation, scale and children.body.{material, pose, animate}. Its attach groups (head, handL, handR, back, hips) are siblings of body that follow a bone: put a hat in children.head.children, a tool in children.handR.children.',
+    '- Play a clip: bind the family\'s clips dataset as clips and set children.body.animate from a record. A controller (walker for bipeds, pacer for quadrupeds, flyer for birds, swimmer for chains) needs clips and a dataset of the mover model under its own name (walker): write each figure\'s speed, vy and airborne there, and link the figure\'s children.body.animate and rotation to its record\'s animate and heading.',
+    '- A prop names its sockets (sockets { seat: { at, facing } } on ui_composed_write): where a figure sits, a hand holds or another prop stands. A light rig is a group of lights to drop in a scene; a camera move is a keyframes record for the camera.',
+    '- Material tokens: a mesh\'s material takes {material.wood.color}, {material.wood.roughness} and {material.wood.metalness}; a theme\'s material facet restyles every prop at once.'
+].join('\n');
+
 const MODULES = 'Modules and params: a logic module names no node or screen and touches only the data in its needs; an app uses it by name with values for its params ("uses.logic"), and every data name a module needs must be bound under "uses.data". A screen declares params by name and type; a pattern or a link passes them.';
 
 const TABLES = 'A table (logic.tables.<name>: { inputs, outputs, rows }) is a lookup table that only writes values: an input is a path (read in output values as $name) or { path or value (one {{ }} expression), values (a list, "*" for any other, or { keys: a data map }) or breaks (ascending numbers that split it into buckets) }; outputs name the paths they write; a row gives conditions for inputs (a value, a list, "*", ">=50" or "<100" with a break) and values for outputs, and the first matching row wins. A change to an input runs the table (per record when its paths capture {id}), and only outputs that change are written. Every combination needs a row (SUI-LOGIC-GAP names the missing ones; a last row with no conditions is the default), a row that never wins is a warning, and tables that feed each other are SUI-LOGIC-CYCLE. rows: { from: a data map } keeps the rows in data that users edit. lookup(\'name\', inputs...) in an expression gives the outputs of the winning row. Side effects (notify, save-data) go in rules that listen to the outputs of a table. Example: { "inputs": { "country": { "path": "$.data.order.country", "values": ["NL", "*"] }, "total": { "path": "$.data.order.total", "breaks": [50] } }, "outputs": { "fee": "$.data.order.shipping" }, "rows": [{ "country": "NL", "total": ">=50", "fee": 0 }, { "fee": 5 }] }.';
@@ -297,8 +306,8 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'modules', when: 'a logic module or the params of a screen', text: fixed(MODULES), alwaysOn: false },
     { name: 'logic', when: 'a machine or rule', text: fixed(LOGIC), alwaysOn: false },
     { name: 'saving', when: 'a save the person waits for, a change awaiting the owner, or shared state never stored (a pointer)', text: fixed(SAVING), alwaysOn: false },
-    { name: 'similar', when: 'records found by meaning (an embed field and the similar call)', text: fixed(SIMILAR), alwaysOn: false },
-    { name: 'tables', when: 'a lookup table (its inputs, outputs and rows)', text: fixed(TABLES), alwaysOn: false },
+    { name: 'similar', when: 'records found by meaning', text: fixed(SIMILAR), alwaysOn: false },
+    { name: 'tables', when: 'a lookup table', text: fixed(TABLES), alwaysOn: false },
     { name: 'effects', when: 'a compute unit, an effect, a request token or paged records', text: fixed(EFFECTS), alwaysOn: false },
     { name: 'functions', when: 'a function an expression, compute or effect calls', text: functionsText, alwaysOn: false },
     { name: 'live-view', when: 'you preview, test or watch a running app', text: fixed(LIVE_VIEW), alwaysOn: false },
@@ -316,6 +325,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'scene3d-surface', when: 'a mesh texture, bump map or sculpting', text: fixed(SCENE3D_SURFACE), alwaysOn: false },
     { name: 'scene3d-character', when: 'a 3D character, keyframes, a path or a video', text: fixed(SCENE3D_CHARACTER), alwaysOn: false },
     { name: 'scene3d-travel', when: 'a 3D walk, leap or hit check', text: fixed(SCENE3D_TRAVEL), alwaysOn: false },
+    { name: 'scene3d-blocks', when: 'ready 3D parts', text: fixed(SCENE3D_BLOCKS), alwaysOn: false },
     { name: 'requests', when: 'a request effect that calls a route of the server', text: fixed(REQUESTS), alwaysOn: false },
     { name: 'frames', when: 'an appFrame, a message or grant sent into an app, or a screen with keep', text: fixed(FRAMES), alwaysOn: false },
     { name: 'shortcuts', when: 'a keyboard shortcut (a key binding) or logic running a node-command', text: fixed(SHORTCUTS), alwaysOn: false },

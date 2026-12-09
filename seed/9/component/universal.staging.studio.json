@@ -1,0 +1,105 @@
+{
+  "@part": {
+    "id": "e44382da-7d16-5063-a2a8-661fc72c482a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "key": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.white}",
+        "intensity": 2.2,
+        "position": [
+          4,
+          6,
+          5
+        ],
+        "shadows": true
+      },
+      "fill": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.blue.100}",
+        "intensity": 0.8,
+        "position": [
+          -5,
+          3,
+          3
+        ]
+      },
+      "rim": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.white}",
+        "intensity": 1.2,
+        "position": [
+          0,
+          5,
+          -6
+        ]
+      },
+      "ambient": {
+        "component": "light",
+        "kind": "ambient",
+        "color": "{palette.white}",
+        "intensity": 0.3
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "rotation",
+      "description": "The rig's turn about y: where its key light comes from"
+    },
+    {
+      "path": "scale",
+      "description": "Its spread, [1, 1, 1] for a scene about 10 m across"
+    },
+    {
+      "path": "children.key.intensity",
+      "description": "The key light's brightness"
+    },
+    {
+      "path": "children.fill.intensity",
+      "description": "The fill light's brightness"
+    },
+    {
+      "path": "children.rim.intensity",
+      "description": "The rim light's brightness"
+    },
+    {
+      "path": "children.ambient.intensity",
+      "description": "The ambient light's brightness"
+    }
+  ],
+  "summary": "Studio lights: a key, a fill and a rim light, soft and neutral, for showing a model",
+  "category": "graphics",
+  "purposes": [
+    "three-point lighting",
+    "light a product or figure",
+    "light a 3D scene",
+    "lighting set-up for a scene"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f2a61fd108f48d99977be7bcbec6da1957862f33749915f878cb94b061e91cd7"
+  }
+}

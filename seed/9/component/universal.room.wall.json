@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "649b3fba-2d63-5418-b318-1f2910eddbb5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "wall": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 2,
+          "height": 2.5,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          1.25,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Wall: a plain wall 2 m wide and 2.5 m high, 15 cm thick",
+  "category": "graphics",
+  "purposes": [
+    "straight wall section",
+    "enclose a room",
+    "build a room in a 3D scene",
+    "walls and floors for an interior"
+  ],
+  "sockets": {
+    "left": {
+      "at": [
+        -1,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "right": {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "facing": [
+        1,
+        0,
+        0
+      ]
+    },
+    "front": {
+      "at": [
+        0,
+        1.2,
+        0.075
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2667416b15cb4f82d8e1a9bf44c01b7d32ad0a3fbb0f7ea03086cf3f764eff2e"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "00dfe641-3e5a-5c95-8356-8dc39499d0fe",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "walker": {
+      "model": "universal.motion.mover"
+    },
+    "clips": {
+      "model": "universal.scene.clip"
+    }
+  },
+  "params": {},
+  "tables": {
+    "mode": {
+      "inputs": {
+        "airborne": {
+          "path": "$.data.walker.{id}.airborne",
+          "values": [
+            true,
+            "*"
+          ]
+        },
+        "rise": {
+          "path": "$.data.walker.{id}.vy",
+          "breaks": [
+            0
+          ]
+        },
+        "speed": {
+          "path": "$.data.walker.{id}.speed",
+          "breaks": [
+            0.2,
+            3
+          ]
+        }
+      },
+      "outputs": {
+        "mode": "$.data.walker.{id}.mode"
+      },
+      "rows": [
+        {
+          "airborne": true,
+          "rise": ">=0",
+          "mode": "jump"
+        },
+        {
+          "airborne": true,
+          "rise": "<0",
+          "mode": "fall"
+        },
+        {
+          "speed": ">=3",
+          "mode": "run"
+        },
+        {
+          "speed": ">=0.2",
+          "mode": "walk"
+        },
+        {
+          "mode": "idle"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "playIdle": {
+      "when": {
+        "path": "$.data.walker.{id}.mode",
+        "is": "idle"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.walker.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.idle.duration }}",
+            "loop": "{{ $.data.clips.idle.loop }}",
+            "blend": "{{ $.data.clips.idle.blend }}",
+            "keys": "{{ $.data.clips.idle.keys }}"
+          }
+        }
+      ]
+    },
+    "playWalk": {
+      "when": {
+        "path": "$.data.walker.{id}.mode",
+        "is": "walk"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.walker.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.walk.duration }}",
+            "loop": "{{ $.data.clips.walk.loop }}",
+            "blend": "{{ $.data.clips.walk.blend }}",
+            "keys": "{{ $.data.clips.walk.keys }}"
+          }
+        }
+      ]
+    },
+    "playRun": {
+      "when": {
+        "path": "$.data.walker.{id}.mode",
+        "is": "run"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.walker.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.run.duration }}",
+            "loop": "{{ $.data.clips.run.loop }}",
+            "blend": "{{ $.data.clips.run.blend }}",
+            "keys": "{{ $.data.clips.run.keys }}"
+          }
+        }
+      ]
+    },
+    "playJump": {
+      "when": {
+        "path": "$.data.walker.{id}.mode",
+        "is": "jump"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.walker.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.jumpAir.duration }}",
+            "loop": "{{ $.data.clips.jumpAir.loop }}",
+            "blend": "{{ $.data.clips.jumpAir.blend }}",
+            "keys": "{{ $.data.clips.jumpAir.keys }}"
+          }
+        }
+      ]
+    },
+    "playFall": {
+      "when": {
+        "path": "$.data.walker.{id}.mode",
+        "is": "fall"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.walker.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.fall.duration }}",
+            "loop": "{{ $.data.clips.fall.loop }}",
+            "blend": "{{ $.data.clips.fall.blend }}",
+            "keys": "{{ $.data.clips.fall.keys }}"
+          }
+        }
+      ]
+    },
+    "face": {
+      "when": {
+        "path": "$.data.walker.{id}.target",
+        "if": "!!$.data.walker.{id}.at"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.walker.{id}.heading",
+          "value": "{{ heading($.data.walker.{id}.at, $trigger) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:60b19d848a3c244cfc5a5ba1a681ab7b815dee8306e63999eb7ab4ab07a49954"
+  }
+}

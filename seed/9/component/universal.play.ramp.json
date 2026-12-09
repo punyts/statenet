@@ -1,0 +1,155 @@
+{
+  "@part": {
+    "id": "ca4465fa-39ad-5ad7-9a8c-00b02b9f8980",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "ramp": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "custom",
+          "vertices": [
+            [
+              -0.5,
+              0,
+              0.75
+            ],
+            [
+              0.5,
+              0,
+              0.75
+            ],
+            [
+              0.5,
+              0,
+              -0.75
+            ],
+            [
+              -0.5,
+              0,
+              -0.75
+            ],
+            [
+              -0.5,
+              0.5,
+              -0.75
+            ],
+            [
+              0.5,
+              0.5,
+              -0.75
+            ]
+          ],
+          "faces": [
+            [
+              0,
+              3,
+              2,
+              1
+            ],
+            [
+              0,
+              1,
+              5,
+              4
+            ],
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              5
+            ]
+          ],
+          "shading": "flat"
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Ramp: a ramp 1 m wide rising 0.5 m over 1.5 m towards -z",
+  "category": "graphics",
+  "purposes": [
+    "ramp to jump from",
+    "slope up to a platform",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "sockets": {
+    "bottom": {
+      "at": [
+        0,
+        0,
+        0.75
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    },
+    "top": {
+      "at": [
+        0,
+        0.5,
+        -0.75
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:16faa2100923d9f2595d866a189f2de7faec8c6158008ff06d0e77eacf241edb"
+  }
+}

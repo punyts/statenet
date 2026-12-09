@@ -2,6 +2,10 @@ import { contractOf } from '../pages/contracts.js';
 import type { PageContract } from '../pages/contracts.js';
 import { hearingIds } from '../http/raised.js';
 import { FACET_KINDS } from '@punyts/stateui-app/core';
+import type { FacetKind } from '@punyts/stateui-app/core';
+
+/** The facet kinds the Theme page picks: every kind but material, which restyles 3D scenes and is set with ui_theme_write */
+export const PAGE_FACET_KINDS: readonly FacetKind[] = FACET_KINDS.filter((kind) => kind !== 'material');
 import { DEFAULT_PRESET, themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
 import type { Hearing } from '../http/raised.js';
 
@@ -61,7 +65,7 @@ export const THEME_HEARING: Hearing = {
     'create.press': { name: 'create', from: '$.data.theme.preset' },
     'editAll.press': { name: 'editAll' },
     'refused.close': { name: 'dismiss' },
-    ...Object.fromEntries(FACET_KINDS.map((kind) => [`${kind}Facet.change`, { name: `${kind}Facet` }])),
+    ...Object.fromEntries(PAGE_FACET_KINDS.map((kind) => [`${kind}Facet.change`, { name: `${kind}Facet` }])),
     ...Object.fromEntries(['all', ...THEME_MODES].map((column) => [`${column}Value.change`, { name: 'token', from: 'row', merge: column }]))
 };
 

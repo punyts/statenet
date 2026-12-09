@@ -1,0 +1,151 @@
+{
+  "@part": {
+    "id": "883b46de-99cc-54bf-bc6c-9681bbb26f0c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "base": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.3,
+          "height": 0.1,
+          "depth": 0.2
+        },
+        "material": {
+          "color": "{material.metal.color}",
+          "roughness": "{material.metal.roughness}",
+          "metalness": "{material.metal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.05,
+          0
+        ]
+      },
+      "arm": {
+        "component": "group3d",
+        "position": [
+          0,
+          0.1,
+          0
+        ],
+        "rotation": [
+          -30,
+          0,
+          0
+        ],
+        "children": {
+          "rod": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "cylinder",
+              "radiusTop": 0.02,
+              "radiusBottom": 0.02,
+              "height": 0.7
+            },
+            "material": {
+              "color": "{material.metal.color}",
+              "roughness": "{material.metal.roughness}",
+              "metalness": "{material.metal.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0,
+              0.35,
+              0
+            ]
+          },
+          "grip": {
+            "component": "mesh",
+            "geometry": {
+              "kind": "sphere",
+              "radius": 0.05
+            },
+            "material": {
+              "color": "{material.rubber.color}",
+              "roughness": "{material.rubber.roughness}",
+              "metalness": "{material.rubber.metalness}"
+            },
+            "castShadow": true,
+            "receiveShadow": true,
+            "position": [
+              0,
+              0.72,
+              0
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    },
+    {
+      "path": "children.arm.rotation",
+      "description": "The arm's rotation, the value a clip moves"
+    },
+    {
+      "path": "children.arm.animate",
+      "description": "A keyframes clip of the arm's rotation, from the mechanisms clips"
+    }
+  ],
+  "summary": "Lever: a floor lever 0.8 m long on a pivot; play leverPull on children.arm",
+  "category": "graphics",
+  "purposes": [
+    "lever to pull",
+    "switch that opens a gate",
+    "moving part in a 3D scene",
+    "mechanism that opens, slides or turns"
+  ],
+  "sockets": {
+    "grip": {
+      "at": [
+        0,
+        0.72,
+        -0.36
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:55bff46053a4de29eb739a60b191ae6d7f0ee4d3b2341dc77c38809f41d9ab66"
+  }
+}

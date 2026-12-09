@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "2ad12b46-edb7-504e-af09-d8d312f7d679",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "seat": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1.6,
+          "height": 0.05,
+          "depth": 0.45
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.45,
+          0
+        ]
+      },
+      "back": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1.6,
+          "height": 0.35,
+          "depth": 0.04
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.72,
+          -0.22
+        ],
+        "rotation": [
+          -10,
+          0,
+          0
+        ]
+      },
+      "legLeft": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.06,
+          "height": 0.43,
+          "depth": 0.45
+        },
+        "material": {
+          "color": "{material.metal.color}",
+          "roughness": "{material.metal.roughness}",
+          "metalness": "{material.metal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          -0.7,
+          0.215,
+          0
+        ]
+      },
+      "legRight": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.06,
+          "height": 0.43,
+          "depth": 0.45
+        },
+        "material": {
+          "color": "{material.metal.color}",
+          "roughness": "{material.metal.roughness}",
+          "metalness": "{material.metal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0.7,
+          0.215,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Bench: a park bench 1.6 m long, seat 0.45 m high, back to -z",
+  "category": "graphics",
+  "purposes": [
+    "park bench",
+    "bench a figure sits on",
+    "landscape an outdoor 3D scene",
+    "garden or park scenery"
+  ],
+  "sockets": {
+    "seat1": {
+      "at": [
+        -0.4,
+        0.475,
+        0.03
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    },
+    "seat2": {
+      "at": [
+        0.4,
+        0.475,
+        0.03
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:04d66c5417187d2d8d5f94531082a5821384e772c9cfad5ef5e285abcd7d5f5c"
+  }
+}

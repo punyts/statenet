@@ -1,0 +1,80 @@
+{
+  "@part": {
+    "id": "07828f13-e979-5cf3-86de-1923825c19bf",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "spot": {
+        "component": "light",
+        "kind": "spot",
+        "color": "{palette.white}",
+        "intensity": 6,
+        "position": [
+          0,
+          8,
+          3
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "shadows": true
+      },
+      "fill": {
+        "component": "light",
+        "kind": "ambient",
+        "color": "{palette.neutral.800}",
+        "intensity": 0.2
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "rotation",
+      "description": "The rig's turn about y: where its key light comes from"
+    },
+    {
+      "path": "scale",
+      "description": "Its spread, [1, 1, 1] for a scene about 10 m across"
+    },
+    {
+      "path": "children.spot.intensity",
+      "description": "The spot light's brightness"
+    },
+    {
+      "path": "children.fill.intensity",
+      "description": "The fill light's brightness"
+    }
+  ],
+  "summary": "Stage spot: one bright spot from above at the centre and a dim fill",
+  "category": "graphics",
+  "purposes": [
+    "spotlight on a stage",
+    "theatre lighting",
+    "light a 3D scene",
+    "lighting set-up for a scene"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d52a9a142ee048564979ac3dc41a1d55c86afbffa8bb0bc5e28e3d2b3414aad8"
+  }
+}

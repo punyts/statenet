@@ -352,7 +352,7 @@ describe('seed folders', () => {
 
     it('should ship the seed owners in the reserved range, each folder under seed/', () => {
         // Assert
-        expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3', library: '4', themes: '5', shapes: '6', images: '8' });
+        expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3', library: '4', themes: '5', shapes: '6', images: '8', scene: '9' });
         expect(seedDirOf('2')).toBe(join(SEED_DIR, '2'));
     });
 });

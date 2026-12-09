@@ -21,7 +21,7 @@ import { DatasetNamespaces } from '../infrastructure/sync/DatasetNamespaces.js';
 import { StreamAdmissions } from '../infrastructure/sync/streamGuard.js';
 import { PartNamespaces } from '../infrastructure/statenet/PartNamespaces.js';
 import { FileReleasedBodies } from '../infrastructure/storage/releasedBodyStores.js';
-import { IMAGES_ADDRESS_OWNER, LIBRARY_ADDRESS_OWNER, LibraryReleases, SHAPES_ADDRESS_OWNER, THEMES_ADDRESS_OWNER } from '../application/LibraryReleases.js';
+import { IMAGES_ADDRESS_OWNER, LIBRARY_ADDRESS_OWNER, LibraryReleases, SCENE_ADDRESS_OWNER, SHAPES_ADDRESS_OWNER, THEMES_ADDRESS_OWNER } from '../application/LibraryReleases.js';
 import type { PublicOwner } from '../application/LibraryReleases.js';
 import type { ReleasedBodies } from '../application/ports/ReleasedBodies.js';
 import { partNodeOf } from '../infrastructure/statenet/partNode.js';
@@ -83,8 +83,14 @@ export const SHAPES_OWNER_ID = '00000000-0000-4000-8000-000000000006';
  */
 export const IMAGES_OWNER_ID = '00000000-0000-4000-8000-000000000008';
 
+/**
+ * The id of the scene org's seed owner (statenet's `SEED_OWNERS.scene`, 9): the 3D figures, clips, controllers, props
+ * and staging every owner may link or copy (docs/design/scene-org.md), installed there and never copied into an owner
+ */
+export const SCENE_OWNER_ID = '00000000-0000-4000-8000-000000000009';
+
 /** The public owners' ids: every other owner reads their releases */
-export const PUBLIC_OWNER_IDS: readonly string[] = Object.freeze([LIBRARY_OWNER_ID, THEMES_OWNER_ID, SHAPES_OWNER_ID, IMAGES_OWNER_ID]);
+export const PUBLIC_OWNER_IDS: readonly string[] = Object.freeze([LIBRARY_OWNER_ID, THEMES_OWNER_ID, SHAPES_OWNER_ID, IMAGES_OWNER_ID, SCENE_OWNER_ID]);
 
 /** The one owner of a local server: the owner of the parts and, as the person of its own instances, their one user */
 export const LOCAL_OWNER_ID = '00000000-0000-4000-8000-000000000001';
@@ -525,6 +531,7 @@ export function publicOwners(owners: OwnerNames): readonly PublicOwner[] {
         { id: LIBRARY_OWNER_ID, address: LIBRARY_ADDRESS_OWNER, names: [LIBRARY_ADDRESS_OWNER, SEED_OWNERS.library, owners.of(LIBRARY_OWNER_ID)] },
         { id: THEMES_OWNER_ID, address: THEMES_ADDRESS_OWNER, names: [THEMES_ADDRESS_OWNER, SEED_OWNERS.themes, owners.of(THEMES_OWNER_ID)] },
         { id: SHAPES_OWNER_ID, address: SHAPES_ADDRESS_OWNER, names: [SHAPES_ADDRESS_OWNER, SEED_OWNERS.shapes, owners.of(SHAPES_OWNER_ID)] },
-        { id: IMAGES_OWNER_ID, address: IMAGES_ADDRESS_OWNER, names: [IMAGES_ADDRESS_OWNER, SEED_OWNERS.images, owners.of(IMAGES_OWNER_ID)] }
+        { id: IMAGES_OWNER_ID, address: IMAGES_ADDRESS_OWNER, names: [IMAGES_ADDRESS_OWNER, SEED_OWNERS.images, owners.of(IMAGES_OWNER_ID)] },
+        { id: SCENE_OWNER_ID, address: SCENE_ADDRESS_OWNER, names: [SCENE_ADDRESS_OWNER, SEED_OWNERS.scene, owners.of(SCENE_OWNER_ID)] }
     ];
 }

@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "8e03601c-0261-5c93-8788-5c4f8276c45c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "frame": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1.6,
+          "height": 0.3,
+          "depth": 2.1
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.2,
+          0
+        ]
+      },
+      "mattress": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1.5,
+          "height": 0.2,
+          "depth": 2
+        },
+        "material": {
+          "color": "{material.fabric.color}",
+          "roughness": "{material.fabric.roughness}",
+          "metalness": "{material.fabric.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.45,
+          0.02
+        ]
+      },
+      "headboard": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1.6,
+          "height": 0.9,
+          "depth": 0.06
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.65,
+          -1.02
+        ]
+      },
+      "pillow": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1.2,
+          "height": 0.1,
+          "depth": 0.35
+        },
+        "material": {
+          "color": "{material.fabric.color}",
+          "roughness": "{material.fabric.roughness}",
+          "metalness": "{material.fabric.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.6,
+          -0.75
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Bed: a double bed 1.6 × 2.1 m, mattress top 0.55 m, headboard at -z",
+  "category": "graphics",
+  "purposes": [
+    "bedroom bed",
+    "bed a figure lies on",
+    "furnish a room in a 3D scene",
+    "interior furniture to place"
+  ],
+  "sockets": {
+    "lie": {
+      "at": [
+        0,
+        0.55,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    },
+    "sit": {
+      "at": [
+        0,
+        0.55,
+        0.85
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af7a2d3fb8704c08c2a759f76d3b63469acb2b24faaf29bc0a876de08d175ca7"
+  }
+}

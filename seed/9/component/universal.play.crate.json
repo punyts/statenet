@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "9b2ea19f-af91-5b48-9587-e6e7a14d3026",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "box": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.6,
+          "height": 0.6,
+          "depth": 0.6
+        },
+        "material": {
+          "color": "{material.wood.color}",
+          "roughness": "{material.wood.roughness}",
+          "metalness": "{material.wood.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.3,
+          0
+        ]
+      },
+      "bandTop": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.62,
+          "height": 0.05,
+          "depth": 0.62
+        },
+        "material": {
+          "color": "{material.metal.color}",
+          "roughness": "{material.metal.roughness}",
+          "metalness": "{material.metal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.52,
+          0
+        ]
+      },
+      "bandLow": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.62,
+          "height": 0.05,
+          "depth": 0.62
+        },
+        "material": {
+          "color": "{material.metal.color}",
+          "roughness": "{material.metal.roughness}",
+          "metalness": "{material.metal.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.08,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Crate: a wooden crate 0.6 m on a side, banded",
+  "category": "graphics",
+  "purposes": [
+    "crate to push or stack",
+    "wooden box",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "sockets": {
+    "top": {
+      "at": [
+        0,
+        0.6,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    },
+    "push": {
+      "at": [
+        0,
+        0.3,
+        0.3
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9729a3ee348308faa7094119a6dd4787156b6f909bd3fa831ec543445148629f"
+  }
+}

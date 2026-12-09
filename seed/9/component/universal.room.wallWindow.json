@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "88b22fca-6968-5f35-ad41-56cfd5b57071",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "left": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.5,
+          "height": 2.5,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          -0.75,
+          1.25,
+          0
+        ]
+      },
+      "right": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 0.5,
+          "height": 2.5,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0.75,
+          1.25,
+          0
+        ]
+      },
+      "top": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1,
+          "height": 0.5,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "bottom": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 1,
+          "height": 0.9,
+          "depth": 0.15
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.45,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Wall with window: a 2 m wall with a 1 × 1.1 m opening from 0.9 m up, for the window prop",
+  "category": "graphics",
+  "purposes": [
+    "wall with a window opening",
+    "let light into a room",
+    "build a room in a 3D scene",
+    "walls and floors for an interior"
+  ],
+  "sockets": {
+    "left": {
+      "at": [
+        -1,
+        0,
+        0
+      ],
+      "facing": [
+        -1,
+        0,
+        0
+      ]
+    },
+    "right": {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "facing": [
+        1,
+        0,
+        0
+      ]
+    },
+    "window": {
+      "at": [
+        0,
+        0.9,
+        0
+      ],
+      "facing": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a23d1c9430685d520b9e208d25ca14a8d2a6546503f615349e15a27c7c418658"
+  }
+}

@@ -16,7 +16,7 @@ import type { ContrastPair, UiAppValidator } from '../ports/UiAppValidator.js';
 import { tokenReach } from '../tokenReach.js';
 import type { TokenReach } from '../tokenReach.js';
 import type { AppWarning, WritePart } from './WritePart.js';
-import { isFacetKind, namedFacets, resolveTheme } from '@punyts/stateui-app/core';
+import { FACET_REASONS, isFacetKind, namedFacets, resolveTheme } from '@punyts/stateui-app/core';
 import type { FacetKind, FacetedTheme } from '@punyts/stateui-app/core';
 import type { TakeLibraryPart } from './TakeLibraryPart.js';
 
@@ -267,7 +267,7 @@ export class WriteTheme {
             }
             case 'set-facet': {
                 if (body['facet'] !== undefined) return failure(index, 'SUI-THEME-FACET', 'A facet names no facets of its own', '$.facets');
-                if (!isFacetKind(operation.facet)) return failure(index, 'SUI-THEME-FACET', 'facet must be one of palette, typography, spacing, shape, elevation, motion', '$.facets');
+                if (!isFacetKind(operation.facet)) return failure(index, 'SUI-THEME-FACET', FACET_REASONS.kind, '$.facets');
                 const facets = isJsonObject(body['facets']) ? body['facets'] : {};
                 return { body: { ...body, facets: { ...facets, [operation.facet]: operation.name } } };
             }

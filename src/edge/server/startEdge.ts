@@ -67,7 +67,7 @@ import { orgTextsOf } from '../http/orgText.js';
 import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, scopePartsFor, layoutTypeOf, logicOf, nameClashes, nodeAt, ownSettings, parentPath, appScopeOf, scopeOf, screensOf, slotsOf, titleOf, treeOf } from '../inspector/editInfo.js';
 import type { ScopeParts } from '../inspector/editInfo.js';
 import type { Shapes } from '../inspector/editInfo.js';
-import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, SHAPES_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
+import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, SCENE_WORKSPACE_ID, SHAPES_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
 import { appLanguages, isLanguageCode, LAYOUTS, matchLanguage } from '@punyts/stateui-app/core';
 import { EDITOR, EDITOR_APP, EDITOR_MODELS, EditorApps } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
@@ -190,7 +190,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** The workspaces no person owns, which never get the starters */
-const FIXED_WORKSPACES: ReadonlySet<string> = new Set([SYSTEM_USER_ID, PAGES_WORKSPACE_ID, DEMO_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, LIBRARY_WORKSPACE_ID, THEMES_WORKSPACE_ID, SHAPES_WORKSPACE_ID, IMAGES_WORKSPACE_ID]);
+const FIXED_WORKSPACES: ReadonlySet<string> = new Set([SYSTEM_USER_ID, PAGES_WORKSPACE_ID, DEMO_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, LIBRARY_WORKSPACE_ID, THEMES_WORKSPACE_ID, SHAPES_WORKSPACE_ID, IMAGES_WORKSPACE_ID, SCENE_WORKSPACE_ID]);
 /** The seed owners' workspaces and the seed each holds; the library's and the orgs' parts keep their releases (`@version`) */
 const SEED_WORKSPACES: ReadonlyArray<readonly [string, string]> = [
     [DEMO_WORKSPACE_ID, SEED_OWNERS.demo],
@@ -198,7 +198,8 @@ const SEED_WORKSPACES: ReadonlyArray<readonly [string, string]> = [
     [LIBRARY_WORKSPACE_ID, SEED_OWNERS.library],
     [THEMES_WORKSPACE_ID, SEED_OWNERS.themes],
     [SHAPES_WORKSPACE_ID, SEED_OWNERS.shapes],
-    [IMAGES_WORKSPACE_ID, SEED_OWNERS.images]
+    [IMAGES_WORKSPACE_ID, SEED_OWNERS.images],
+    [SCENE_WORKSPACE_ID, SEED_OWNERS.scene]
 ];
 /**
  * The app a request is about: `/apps/<id>…`, or a stream record of an instance of it by its statenet path,

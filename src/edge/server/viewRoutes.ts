@@ -8,7 +8,7 @@ import { CallRefused } from '../connections/guard.js';
 import { isKeptView, keptPlaceOf } from '../editor/EditorViews.js';
 import type { EditorViews } from '../editor/EditorViews.js';
 import { LOGIC_GROUPS as GROUPS } from '../logic/LogicPage.js';
-import { THEME_DEFAULT_PRESET, themeFacetChoices, themePresetChoices } from '../theme/ThemePage.js';
+import { PAGE_FACET_KINDS, THEME_DEFAULT_PRESET, themeFacetChoices, themePresetChoices } from '../theme/ThemePage.js';
 import { ownerTreeOf, screenInfoOf, themeTokensOf, unitFailures, unitsOf } from '../inspector/viewInfo.js';
 import type { GraphConnection, PartHeaderView, StatenetInput, ThemeBody } from '../inspector/viewInfo.js';
 import { heldContent, logicDataProblems, scopePartsFor } from '../inspector/editInfo.js';
@@ -419,7 +419,7 @@ export function viewRoutes(context: ViewRouteContext) {
         const workspaceThemes = [...bodies].filter(([, each]) => each.facet === undefined).map(([each]) => each);
         const workspaceFacets = [...bodies].filter(([, each]) => each.facet !== undefined).map(([each]) => each);
         const name = wanted !== null && themes.includes(wanted) ? wanted : themes[0];
-        const facetChoices = Object.fromEntries(FACET_KINDS.map((kind) => {
+        const facetChoices = Object.fromEntries(PAGE_FACET_KINDS.map((kind) => {
             const own = [...bodies].filter(([, each]) => each.facet === kind).map(([each]) => ({ name: each, title: each }));
             const org = themeFacetChoices().filter((each) => each.kind === kind && !bodies.has(each.name)).map((each) => ({ name: each.name, title: each.title }));
             return [kind, [...own, ...org]];
@@ -463,7 +463,7 @@ export function viewRoutes(context: ViewRouteContext) {
                 const kind = typeof body['facet'] === 'string' ? body['facet'] : '';
                 const facet = typeof body['name'] === 'string' ? body['name'] : '';
                 if (!themes.includes(name)) throw new Refused(404, 'The app does not use that theme.');
-                if (!isFacetKind(kind)) throw new Refused(400, 'Say which facet: palette, typography, spacing, shape, elevation or motion.');
+                if (!isFacetKind(kind)) throw new Refused(400, `Say which facet: ${FACET_KINDS.join(', ')}.`);
                 const current = await place.services.parts.findByName('themes', name);
                 if (current === undefined) throw new Refused(404, 'No theme with that name.');
                 // A theme written since the page read it is read again before anything is linked for it

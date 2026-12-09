@@ -1,0 +1,151 @@
+{
+  "@part": {
+    "id": "2b88a772-77b1-5db1-87af-81b600775b20",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "swimmer": {
+      "model": "universal.motion.mover"
+    },
+    "clips": {
+      "model": "universal.scene.clip"
+    }
+  },
+  "params": {},
+  "tables": {
+    "mode": {
+      "inputs": {
+        "grounded": {
+          "path": "$.data.swimmer.{id}.grounded",
+          "values": [
+            true,
+            "*"
+          ]
+        },
+        "speed": {
+          "path": "$.data.swimmer.{id}.speed",
+          "breaks": [
+            0.1
+          ]
+        }
+      },
+      "outputs": {
+        "mode": "$.data.swimmer.{id}.mode"
+      },
+      "rows": [
+        {
+          "grounded": true,
+          "speed": ">=0.1",
+          "mode": "slither"
+        },
+        {
+          "grounded": true,
+          "mode": "coil"
+        },
+        {
+          "speed": ">=0.1",
+          "mode": "swim"
+        },
+        {
+          "mode": "sway"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "playSlither": {
+      "when": {
+        "path": "$.data.swimmer.{id}.mode",
+        "is": "slither"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.swimmer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.slither.duration }}",
+            "loop": "{{ $.data.clips.slither.loop }}",
+            "blend": "{{ $.data.clips.slither.blend }}",
+            "keys": "{{ $.data.clips.slither.keys }}"
+          }
+        }
+      ]
+    },
+    "playCoil": {
+      "when": {
+        "path": "$.data.swimmer.{id}.mode",
+        "is": "coil"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.swimmer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.coil.duration }}",
+            "loop": "{{ $.data.clips.coil.loop }}",
+            "blend": "{{ $.data.clips.coil.blend }}",
+            "keys": "{{ $.data.clips.coil.keys }}"
+          }
+        }
+      ]
+    },
+    "playSwim": {
+      "when": {
+        "path": "$.data.swimmer.{id}.mode",
+        "is": "swim"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.swimmer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.swim.duration }}",
+            "loop": "{{ $.data.clips.swim.loop }}",
+            "blend": "{{ $.data.clips.swim.blend }}",
+            "keys": "{{ $.data.clips.swim.keys }}"
+          }
+        }
+      ]
+    },
+    "playSway": {
+      "when": {
+        "path": "$.data.swimmer.{id}.mode",
+        "is": "sway"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.swimmer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.sway.duration }}",
+            "loop": "{{ $.data.clips.sway.loop }}",
+            "blend": "{{ $.data.clips.sway.blend }}",
+            "keys": "{{ $.data.clips.sway.keys }}"
+          }
+        }
+      ]
+    },
+    "face": {
+      "when": {
+        "path": "$.data.swimmer.{id}.target",
+        "if": "!!$.data.swimmer.{id}.at"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.swimmer.{id}.heading",
+          "value": "{{ heading($.data.swimmer.{id}.at, $trigger) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:59cdd1c8cbe8a8787a762f6ac8cb0ea236dfec020a2458393d7a91f35346c41a"
+  }
+}

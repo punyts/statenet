@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "101e7f0e-fa6b-5b8f-a200-5da2e489e725",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "rug": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 2,
+          "height": 0.01,
+          "depth": 1.4
+        },
+        "material": {
+          "color": "{material.fabric.color}",
+          "roughness": "{material.fabric.roughness}",
+          "metalness": "{material.fabric.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.005,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Rug: a rug 2 × 1.4 m, 1 cm thick",
+  "category": "graphics",
+  "purposes": [
+    "rug on the floor",
+    "carpet under a table",
+    "furnish a room in a 3D scene",
+    "interior furniture to place"
+  ],
+  "sockets": {
+    "centre": {
+      "at": [
+        0,
+        0.01,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7d87453b0b34c7aabc3093d42e6ab219a6405772d19353aedf2d29a33e85ba49"
+  }
+}

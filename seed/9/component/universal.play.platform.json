@@ -1,0 +1,88 @@
+{
+  "@part": {
+    "id": "fffced56-06a8-5e28-b752-d0e0f13f436e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "top": {
+        "component": "mesh",
+        "geometry": {
+          "kind": "box",
+          "width": 2,
+          "height": 0.5,
+          "depth": 2
+        },
+        "material": {
+          "color": "{material.concrete.color}",
+          "roughness": "{material.concrete.roughness}",
+          "metalness": "{material.concrete.metalness}"
+        },
+        "castShadow": true,
+        "receiveShadow": true,
+        "position": [
+          0,
+          0.25,
+          0
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "position",
+      "description": "Where the prop stands, [x, y, z]: its base centre"
+    },
+    {
+      "path": "rotation",
+      "description": "Its turn in degrees about x, y and z"
+    },
+    {
+      "path": "scale",
+      "description": "Its size, [1, 1, 1] at its real size in metres"
+    }
+  ],
+  "summary": "Platform: a platform 2 × 2 m, its top 0.5 m up, to jump onto",
+  "category": "graphics",
+  "purposes": [
+    "platform to stand on",
+    "level for a platform game",
+    "game object in a 3D scene",
+    "pick-up or obstacle for a game"
+  ],
+  "sockets": {
+    "top": {
+      "at": [
+        0,
+        0.5,
+        0
+      ],
+      "facing": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:05462d6e73cf7263bd10ee8ee99b08d235c2a5675ffe1a96f1694bab88347f69"
+  }
+}

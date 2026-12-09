@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "0425c376-ea67-52a9-be56-78867de22182",
+    "kind": "logic",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "needs": {
+    "pacer": {
+      "model": "universal.motion.mover"
+    },
+    "clips": {
+      "model": "universal.scene.clip"
+    }
+  },
+  "params": {},
+  "tables": {
+    "mode": {
+      "inputs": {
+        "airborne": {
+          "path": "$.data.pacer.{id}.airborne",
+          "values": [
+            true,
+            "*"
+          ]
+        },
+        "speed": {
+          "path": "$.data.pacer.{id}.speed",
+          "breaks": [
+            0.2,
+            1.5,
+            4
+          ]
+        }
+      },
+      "outputs": {
+        "mode": "$.data.pacer.{id}.mode"
+      },
+      "rows": [
+        {
+          "airborne": true,
+          "mode": "jump"
+        },
+        {
+          "speed": ">=4",
+          "mode": "gallop"
+        },
+        {
+          "speed": ">=1.5",
+          "mode": "trot"
+        },
+        {
+          "speed": ">=0.2",
+          "mode": "walk"
+        },
+        {
+          "mode": "idle"
+        }
+      ]
+    }
+  },
+  "rules": {
+    "playIdle": {
+      "when": {
+        "path": "$.data.pacer.{id}.mode",
+        "is": "idle"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.pacer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.idle.duration }}",
+            "loop": "{{ $.data.clips.idle.loop }}",
+            "blend": "{{ $.data.clips.idle.blend }}",
+            "keys": "{{ $.data.clips.idle.keys }}"
+          }
+        }
+      ]
+    },
+    "playWalk": {
+      "when": {
+        "path": "$.data.pacer.{id}.mode",
+        "is": "walk"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.pacer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.walk.duration }}",
+            "loop": "{{ $.data.clips.walk.loop }}",
+            "blend": "{{ $.data.clips.walk.blend }}",
+            "keys": "{{ $.data.clips.walk.keys }}"
+          }
+        }
+      ]
+    },
+    "playTrot": {
+      "when": {
+        "path": "$.data.pacer.{id}.mode",
+        "is": "trot"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.pacer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.trot.duration }}",
+            "loop": "{{ $.data.clips.trot.loop }}",
+            "blend": "{{ $.data.clips.trot.blend }}",
+            "keys": "{{ $.data.clips.trot.keys }}"
+          }
+        }
+      ]
+    },
+    "playGallop": {
+      "when": {
+        "path": "$.data.pacer.{id}.mode",
+        "is": "gallop"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.pacer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.gallop.duration }}",
+            "loop": "{{ $.data.clips.gallop.loop }}",
+            "blend": "{{ $.data.clips.gallop.blend }}",
+            "keys": "{{ $.data.clips.gallop.keys }}"
+          }
+        }
+      ]
+    },
+    "playJump": {
+      "when": {
+        "path": "$.data.pacer.{id}.mode",
+        "is": "jump"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.pacer.{id}.animate",
+          "value": {
+            "name": "keyframes",
+            "duration": "{{ $.data.clips.jump.duration }}",
+            "loop": "{{ $.data.clips.jump.loop }}",
+            "blend": "{{ $.data.clips.jump.blend }}",
+            "keys": "{{ $.data.clips.jump.keys }}"
+          }
+        }
+      ]
+    },
+    "face": {
+      "when": {
+        "path": "$.data.pacer.{id}.target",
+        "if": "!!$.data.pacer.{id}.at"
+      },
+      "do": [
+        {
+          "command": "set",
+          "target": "$.data.pacer.{id}.heading",
+          "value": "{{ heading($.data.pacer.{id}.at, $trigger) }}"
+        }
+      ]
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:baa55f1879993a79552f738a48458379204a24baa30eb260e2161a911b545180"
+  }
+}

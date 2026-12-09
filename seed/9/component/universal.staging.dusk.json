@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "44f16666-8aa9-52c6-81eb-26b8ea05785d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "group3d",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "children": {
+      "sun": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.amber.400}",
+        "intensity": 1.8,
+        "position": [
+          -8,
+          2,
+          3
+        ],
+        "shadows": true
+      },
+      "sky": {
+        "component": "light",
+        "kind": "directional",
+        "color": "{palette.violet.300}",
+        "intensity": 0.6,
+        "position": [
+          4,
+          6,
+          -3
+        ]
+      },
+      "ambient": {
+        "component": "light",
+        "kind": "ambient",
+        "color": "{palette.violet.200}",
+        "intensity": 0.35
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "rotation",
+      "description": "The rig's turn about y: where its key light comes from"
+    },
+    {
+      "path": "scale",
+      "description": "Its spread, [1, 1, 1] for a scene about 10 m across"
+    },
+    {
+      "path": "children.sun.intensity",
+      "description": "The sun light's brightness"
+    },
+    {
+      "path": "children.sky.intensity",
+      "description": "The sky light's brightness"
+    },
+    {
+      "path": "children.ambient.intensity",
+      "description": "The ambient light's brightness"
+    }
+  ],
+  "summary": "Dusk: a low orange sun and a violet sky, long shadows",
+  "category": "graphics",
+  "purposes": [
+    "sunset scene",
+    "golden hour light",
+    "light a 3D scene",
+    "lighting set-up for a scene"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:90c3dd9fc0902d0ea7c2c541e4ee6d20763aebc47751c6f3b26187e8c464722f"
+  }
+}

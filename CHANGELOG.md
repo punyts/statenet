@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **Owner 9, the scene org, seeds figures, clips and props.** `SEED_OWNERS.scene` is `9` and `seed/9` holds the
+  scene org's 89 parts (docs/design/scene-org.md), built by stateui-mcp's `npm run scene:build`. Test:
+  `src/seed.test.ts`.
+- **ui_composed_write stores a figure's rig and a prop's sockets.** `rig` names a rig family and `sockets` the named
+  points of a 3D prop; both are kept when a write leaves them out and removed given empty. Test: stateui-mcp's
+  `test/composedTools.test.ts`.
+- **The guide has a scene3d-blocks topic.** It says how to find and use the scene org's parts: figures and their attach
+  groups, rig families and extra bones, playing clips, the walker, pacer, flyer and swimmer controllers, sockets, light
+  rigs, camera moves and material tokens. Test: stateui-mcp's `src/infrastructure/mcp/instructions.test.ts`.
 - **The images org, owner 8.** `SEED_OWNERS.images` is `"8"` (workspace `00000000-0000-4000-8000-000000000008`,
   address owner `images`), a public owner installed with the seed owners and fixed in the edge's workspaces. A built
   seed in `seed/built/<owner>` (git-ignored, `builtSeedDirOf`) is installed in place of the committed `seed/<owner>`

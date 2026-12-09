@@ -1,0 +1,68 @@
+{
+  "@part": {
+    "id": "43ceb6f5-119c-5ba0-8b9e-6ac3bc4d8182",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "How a figure is moving: its speed and rise, the mode a controller gives it, and the clip it plays",
+  "purposes": [
+    "state of a walking figure",
+    "character controller record",
+    "where a figure is heading"
+  ],
+  "fields": {
+    "speed": {
+      "type": "number",
+      "default": 0,
+      "label": "Speed",
+      "description": "Metres a second along the floor, from the game loop's velocity"
+    },
+    "vy": {
+      "type": "number",
+      "default": 0,
+      "label": "Rise",
+      "description": "Metres a second up; below 0 it is falling"
+    },
+    "airborne": {
+      "type": "boolean",
+      "default": false,
+      "label": "Airborne"
+    },
+    "grounded": {
+      "type": "boolean",
+      "default": true,
+      "label": "On the ground",
+      "description": "For a swimmer: on land, where it slithers"
+    },
+    "mode": {
+      "type": "string",
+      "label": "Mode",
+      "description": "The controller's mode, the name of the clip it plays"
+    },
+    "at": {
+      "type": "array",
+      "label": "At",
+      "description": "Where the figure stands, [x, y, z]"
+    },
+    "target": {
+      "type": "array",
+      "label": "Target",
+      "description": "A floor point it heads for, [x, y, z]"
+    },
+    "heading": {
+      "type": "number",
+      "default": 0,
+      "label": "Heading",
+      "description": "Its turn about y in degrees, facing the target"
+    },
+    "animate": {
+      "type": "object",
+      "label": "Animate",
+      "description": "The keyframes animate the figure's body links to"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:132257c5d8bfc32365d1ff6b2ff44df00281d1263a6bdd84f08c8c29e4f9d235"
+  }
+}
