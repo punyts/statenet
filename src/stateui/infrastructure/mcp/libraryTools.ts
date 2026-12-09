@@ -37,7 +37,7 @@ const BUNDLE_WRITE = defineInput({
         type: 'object',
         required: true,
         description:
-            'The whole bundle: { title, summary, sources: [text], fits?: { form?, field?, jurisdiction? }, parts: { <kind>: [part name] } }. parts names the parts of the subject by kind (models, references, lenses, data, logic, patterns, components, themes, apps), each one the owner has; never a bundle'
+            'The whole bundle: { title, summary, sources: [text], fits?: { form?, field?, jurisdiction? }, parts: { <kind>: [part name] }, terms?: { licence: free | sale | lease, credit?, price?: { amount, currency, period? } } }. parts names the parts of the subject by kind (models, references, lenses, data, logic, patterns, components, themes, apps), each one the owner has; never a bundle. terms makes it a pack: credit is the attribution its sources ask for; only a free pack can be taken until payments are built'
     }
 });
 
@@ -94,7 +94,9 @@ function writeOutcome(result: WriteLibraryPartResult, name: string, created: boo
 function takeOutcome(result: TakeLibraryPartResult, from: string | undefined): ToolOutcome {
     switch (result.kind) {
         case 'taken':
-            return succeed({ parts: result.parts, version: result.version, conflicts: result.conflicts, warnings: result.warnings });
+            return succeed({ parts: result.parts, version: result.version, conflicts: result.conflicts, warnings: result.warnings, ...(result.credit !== undefined && { credit: result.credit }) });
+        case 'refused':
+            return fail('pack-terms', 'The pack is not free: only a free pack can be taken until payments are built. Nothing was written', { errors: result.errors });
         case 'invalid':
             return fail('invalid-argument', from === undefined && result.argument === 'from' ? 'from is required with take' : result.reason, { argument: result.argument });
         case 'not-found':
@@ -144,7 +146,7 @@ export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibra
         {
             name: 'ui_bundle_write',
             description:
-                'Build time: write a bundle whole: the parts of one subject named together by kind (its models, reference sets, datasets, logic, patterns, preview app), with a title, summary and sources. It holds no content; the owner must have every part it names. ui_version take of a bundle takes every part it names. Returns { name, revision, created, warnings, partWarnings? }.',
+                'Build time: write a bundle whole: the parts of one subject named together by kind (its models, reference sets, datasets, logic, patterns, preview app), with a title, summary and sources. It holds no content; the owner must have every part it names. ui_version take of a bundle takes every part it names; with terms it is a pack (only a free one can be taken now). Returns { name, revision, created, warnings, partWarnings? }.',
             inputSchema: BUNDLE_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {
@@ -180,7 +182,7 @@ export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibra
         {
             name: 'ui_version',
             description:
-                'Build time: plan or publish a release of a part of any kind, or take a library part (take, from). The version follows what the change does to data written against the last release: a removed or retyped field, a removed code or a changed lens is major; an optional field or a code added minor; words a patch. A first release is 1.0.0 with first: true and no bump; a part derived from a base (base, owner) gets <base version>+<owner>.<n>. Publishing is refused while the part names a model, reference set or dataset the owner lacks (a bundle: any part). Returns { version, hash, bump?, first?, unchanged, changes, previous?, revision, released }. With take: link makes a read-only part that reads the newest library release in the range; copy makes your own part, released as <version>+<owner>.1, and taken again merges the newer release into your edits; what the part needs is linked too, and a bundle takes every part it names. Returns { parts: [{ kind, name, take, from, version, kept? }], version, conflicts, warnings }.',
+                'Build time: plan or publish a release of a part of any kind, or take a library part (take, from). The version follows what the change does to data written against the last release: a removed or retyped field, a removed code or a changed lens is major; an optional field or a code added minor; words a patch. A first release is 1.0.0 with first: true and no bump; a part derived from a base (base, owner) gets <base version>+<owner>.<n>. Publishing is refused while the part names a model, reference set or dataset the owner lacks (a bundle: any part). Returns { version, hash, bump?, first?, unchanged, changes, previous?, revision, released }. With take: link makes a read-only part that reads the newest library release in the range; copy makes your own part, released as <version>+<owner>.1, and taken again merges the newer release into your edits; what the part needs is linked too, and a bundle takes every part it names (a pack only when free; credit is its attribution, to show where the parts are used). Returns { parts: [{ kind, name, take, from, version, kept? }], version, conflicts, warnings, credit? }.',
             inputSchema: VERSION.schema,
             annotations: WRITES,
             run: async (args) => {
@@ -220,7 +222,7 @@ export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibra
         },
         {
             name: 'ui_parts_search',
-            description: 'Build time: search the owner\'s models, reference sets, lenses and bundles by need in plain words, before writing a new one; library: true searches the library\'s released models, reference sets, lenses, logic, patterns, components, themes and bundles (kind bundles lists its subjects), to take with ui_version. Returns { hits: [{ kind, name, summary?, score, matched, from?, version? }] }, best first; a library hit\'s from is what ui_version takes.',
+            description: 'Build time: search the owner\'s models, reference sets, lenses and bundles by need in plain words, before writing a new one; library: true searches the library\'s released models, reference sets, lenses, logic, patterns, components, themes and bundles (kind bundles lists its subjects), to take with ui_version. Returns { hits: [{ kind, name, summary?, score, matched, from?, version?, terms? }] }, best first (terms: the licence and credit of a pack); a library hit\'s from is what ui_version takes.',
             inputSchema: PARTS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {

@@ -233,6 +233,8 @@ export interface PartHit {
     /** A library hit: what `ui_version` takes it from, its address (or name) at its newest version */
     readonly from?: string;
     readonly version?: string;
+    /** A pack: its terms (licence, credit, price) */
+    readonly terms?: JsonObject;
 }
 
 function strings(value: unknown): string[] {
@@ -279,6 +281,7 @@ export class SearchParts {
         if (input.library === true) return this.searchLibrary(input);
         const entries: SearchEntry[] = [];
         const summaries = new Map<string, string | undefined>();
+        const termsOf = new Map<string, JsonObject>();
         for (const kind of input.kinds ?? OWN_KINDS) {
             for (const summary of await this.parts.list(kind)) {
                 const part = await this.parts.findByName(kind, summary.name);
@@ -286,6 +289,7 @@ export class SearchParts {
                 const body = part.body as unknown as JsonObject;
                 entries.push(entryOf(kind, summary.name, body));
                 summaries.set(`${kind}/${summary.name}`, typeof body['summary'] === 'string' ? body['summary'] : undefined);
+                if (isJsonObject(body['terms'])) termsOf.set(`${kind}/${summary.name}`, body['terms']);
             }
         }
         return createSearchIndex(entries)
@@ -293,7 +297,8 @@ export class SearchParts {
             .map((hit) => {
                 const [kind, name] = hit.id.split('/') as [LibraryKind, string];
                 const summary = summaries.get(hit.id);
-                return { kind, name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched };
+                const terms = termsOf.get(hit.id);
+                return { kind, name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched, ...(terms !== undefined && { terms }) };
             });
     }
 
@@ -309,7 +314,8 @@ export class SearchParts {
                 if (release === undefined) return [];
                 const summary = typeof release.body['summary'] === 'string' ? release.body['summary'] : undefined;
                 const from = (this.library as LibraryReleases).fromOf(release);
-                return [{ kind: release.kind as LibraryKind, name: release.name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched, from, version: release.version }];
+                const terms = release.body['terms'];
+                return [{ kind: release.kind as LibraryKind, name: release.name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched, from, version: release.version, ...(isJsonObject(terms) && { terms }) }];
             });
     }
 }

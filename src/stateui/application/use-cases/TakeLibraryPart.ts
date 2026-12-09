@@ -1,5 +1,5 @@
-import { mergeDerived, parsePartReference, VERSION_KEY } from '@punyts/stateui-app/core';
-import type { JsonObject as LibraryJsonObject } from '@punyts/stateui-app/core';
+import { buildError, isTakeable, mergeDerived, parsePartReference, VERSION_KEY } from '@punyts/stateui-app/core';
+import type { BundleTerms, JsonObject as LibraryJsonObject } from '@punyts/stateui-app/core';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import { parseLibraryTarget } from '../LibraryReleases.js';
 import { linkBody } from '../../domain/partLink.js';
@@ -56,7 +56,10 @@ export type TakeLibraryPartResult =
           readonly conflicts: readonly UiBuildError[];
           /** Why a copy was not released, when it was not */
           readonly warnings: readonly string[];
+          /** A pack taken: the attribution its terms ask for, to show where its parts are used */
+          readonly credit?: string;
       }
+    | { readonly kind: 'refused'; readonly errors: readonly UiBuildError[] }
     | { readonly kind: 'invalid'; readonly reason: string; readonly argument: 'from' | 'name' | 'kind' | 'take' }
     | { readonly kind: 'not-found'; readonly reason: string }
     | { readonly kind: 'name-taken'; readonly part: { readonly kind: PartKind; readonly name: string } }
@@ -100,6 +103,11 @@ export class TakeLibraryPart {
         if (entry.kind === 'data' && input.take === 'link') return { kind: 'invalid', reason: 'A dataset is copied, never linked', argument: 'take' };
         const release = await library.releases.newest(entry.kind, entry.id, target.range);
         if (release === undefined) return { kind: 'not-found', reason: `The library part "${target.name}" has no release in ${target.range}` };
+        const terms = release.kind === 'bundles' ? (release.body['terms'] as BundleTerms | undefined) : undefined;
+        if (!isTakeable({ terms })) {
+            this.log.info('Pack take refused', { licence: terms?.licence });
+            return { kind: 'refused', errors: [buildError('SUI-BUNDLE-TERMS', { name: release.name, other: terms?.licence ?? '' }) as UiBuildError] };
+        }
         const name = input.name ?? release.name;
         const problem = partNameProblem(name);
         if (problem !== undefined) return { kind: 'invalid', reason: problem, argument: 'name' };
@@ -128,7 +136,8 @@ export class TakeLibraryPart {
             ...(planned !== top && planned.existing !== undefined && { kept: true as const })
         }));
         this.log.info('Library part taken', { kind: release.kind, take: top.take, partCount: parts.length, conflictCount: done.conflicts.length });
-        return { kind: 'taken', parts, version: done.version, conflicts: done.conflicts, warnings: done.warnings };
+        const credit = terms?.credit;
+        return { kind: 'taken', parts, version: done.version, conflicts: done.conflicts, warnings: done.warnings, ...(credit !== undefined && { credit }) };
     }
 
     /** The part of a kind and name here, if any */
