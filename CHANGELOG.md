@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **The guide tells agents to stack for a phone.** The spacing topic says which components take `stackBelow`, what
+  each does while stacked (a table's cards, sort bar and filters; a form's titles on top) and what a horizontal card
+  does. Test: stateui-mcp `src/infrastructure/mcp/guide.test.ts` (every topic under its size cap).
 - **The character guide names the animation blend.** The `scene3d-character` topic says `blend` eases from the
   clip an `animate` replaces into it. Covered by stateui-mcp's `test/toolSet.test.ts`.
 - **The character guide names the look chain.** The `character` topic gives `look { bone, most?, chain? }`: the
