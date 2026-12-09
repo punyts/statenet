@@ -12,10 +12,10 @@ import { report as reportArea } from '@punyts/core';
 import { isAppId } from '../storage/PartFolders.js';
 import type { InstanceViews } from '../preview/InstanceViews.js';
 import type { PreviewHub, ViewConnection, ViewMessage } from '../preview/PreviewHub.js';
-import type { StreamEdge, StreamPlace, StreamUploadAnswer } from './StreamEdge.js';
+import type { MediaEdge, MediaPlace, MediaUploadAnswer } from './MediaEdge.js';
 import type { UseCaseReport } from '../../application/ports/UseCaseReport.js';
-import { MAX_STREAM_BYTES } from '../../../index.js';
-import type { StreamRange } from '../../../index.js';
+import type { ByteRange } from '@punyts/state-sync/authority';
+import { MAX_MEDIA_BYTES } from '@punyts/stateui-app/core';
 import { buildRecordsCsv, csvHeaders } from '../../application/recordsCsv.js';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import type { LiveViews } from '../preview/LiveViews.js';
@@ -42,7 +42,7 @@ export interface HttpTenant {
     /** The views of the owner's apps (parts): what a view is sent and the authority its socket talks to */
     readonly instances: InstanceViews;
     /** The owner's stored media, read and uploaded by record path under `/paths`; absent: `/paths` answers 404 */
-    readonly streams?: StreamEdge;
+    readonly streams?: MediaEdge;
     /**
      * Told when a view's socket opens, with a function that closes it (with 1008 and the reason given, such as on
      * sign-out; with `revoked`, the view is first sent the sync error `revoked`, so it deletes what it keeps of the
@@ -480,13 +480,13 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
 
     /**
      * The place a `/paths` URL names and the tenant that may reach it: the segments must be a view's instance and a
-     * state path in it (`StreamEdge.place`). With a token (`?g=`), checked first, the tenant of the owner who signed
+     * state path in it (`MediaEdge.place`). With a token (`?g=`), checked first, the tenant of the owner who signed
      * it, when it lets its holder read that path; without, the tenant of the request's session (`401` before the path
      * is looked at), when the instance is the one its views sync with: the person's own, or the owner's test runs
      * (`.test`) for a session that may edit the app. Anything else is `404`, so the route does not tell which paths
      * exist. The query is only a token, `g`
      */
-    async function placeOf(request: IncomingMessage, url: URL, segments: readonly string[], write: boolean): Promise<{ readonly tenant: HttpTenant; readonly streams: StreamEdge; readonly place: StreamPlace }> {
+    async function placeOf(request: IncomingMessage, url: URL, segments: readonly string[], write: boolean): Promise<{ readonly tenant: HttpTenant; readonly streams: MediaEdge; readonly place: MediaPlace }> {
         const notFound = (): HttpError => new HttpError(404, 'Not found', 'not_found');
         const grant = url.searchParams.getAll('g');
         if ([...url.searchParams.keys()].some((key) => key !== 'g') || grant.length > 1) throw new HttpError(400, 'A /paths URL takes no query but its grant, g', 'bad_query');
@@ -518,40 +518,39 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
     }
 
     /**
-     * `GET` or `HEAD` of `/paths/<owner>/instance/<app>/<steps>`: the bytes of the stream record at that state path of the
-     * instance, read through its authority (a node property it does not hold from the app's definition). The record's
-     * type with `nosniff` and the file policy; inline for pictures, audio and video, an attachment otherwise; one byte
-     * range (`206`, `416`); immutable, with the hash as the `ETag` (`304`). A path that holds no stream record is `404`:
-     * a hash alone reads nothing
+     * `GET` or `HEAD` of `/paths/<owner>/instance/<app>/<steps>`: the media record at that state path of the instance
+     * (or of the app's definition), its `init` and segments joined, their bytes read from the owner's byte tier. The
+     * record's type with `nosniff` and the file policy; inline for pictures, audio and video, an attachment otherwise; one
+     * byte range (`206`, `416`); revalidated, with a tag of the pieces' hashes as the `ETag` (`304`), since a live record
+     * grows. A path that holds no media record is `404`: a hash alone reads nothing
      */
     async function pathsRoute(request: IncomingMessage, response: ServerResponse, url: URL, segments: readonly string[], head: boolean): Promise<void> {
         const { streams, place } = await placeOf(request, url, segments, false);
         const found = await streams.read(place);
         if (found.kind === 'not-found') throw new HttpError(404, 'Not found', 'not_found');
-        const { record, hash } = found;
-        const cache = { ETag: `"${hash}"`, 'Cache-Control': 'private, max-age=31536000, immutable' };
-        if (request.headers['if-none-match'] === `"${hash}"`) {
+        const cache = { ETag: `"${found.tag}"`, 'Cache-Control': 'private, no-cache' };
+        if (request.headers['if-none-match'] === `"${found.tag}"`) {
             response.writeHead(304, { ...COMMON_HEADERS, ...cache });
             response.end();
             return;
         }
-        const asked = byteRange(request.headers.range, record.size);
+        const asked = byteRange(request.headers.range, found.size);
         if (asked === 'unsatisfiable') {
-            response.writeHead(416, { ...COMMON_HEADERS, 'Content-Range': `bytes */${record.size}` });
+            response.writeHead(416, { ...COMMON_HEADERS, 'Content-Range': `bytes */${found.size}` });
             response.end();
             return;
         }
-        const range: StreamRange | undefined = asked;
-        const length = range === undefined ? record.size : range.end - range.start + 1;
-        const content = head ? undefined : await streams.open(hash, range);
+        const range: ByteRange | undefined = asked;
+        const length = range === undefined ? found.size : range.end - range.start + 1;
+        const content = head ? undefined : await streams.open(found, range);
         if (!head && content === undefined) throw new HttpError(404, 'Not found', 'not_found');
         response.writeHead(range === undefined ? 200 : 206, {
-            'Content-Type': record.type,
+            'Content-Type': found.type,
             'Content-Length': String(length),
-            'Content-Disposition': `${found.inline ? 'inline' : 'attachment'}; filename*=UTF-8''${dispositionName(record.name ?? 'file')}`,
+            'Content-Disposition': `${found.inline ? 'inline' : 'attachment'}; filename*=UTF-8''${dispositionName('file')}`,
             'Content-Security-Policy': FILE_CSP,
             'Accept-Ranges': 'bytes',
-            ...(range !== undefined && { 'Content-Range': `bytes ${range.start}-${range.end}/${record.size}` }),
+            ...(range !== undefined && { 'Content-Range': `bytes ${range.start}-${range.end}/${found.size}` }),
             ...cache,
             ...COMMON_HEADERS
         });
@@ -561,23 +560,23 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
         }
         // a reader that goes away ends the read of the store too
         pipeline(Readable.from(content), response, (error) => {
-            if (error !== undefined && error !== null && (error as NodeJS.ErrnoException).code !== 'ERR_STREAM_PREMATURE_CLOSE') report.info('A stream read failed', { error: error.name });
+            if (error !== undefined && error !== null && (error as NodeJS.ErrnoException).code !== 'ERR_STREAM_PREMATURE_CLOSE') report.info('A media read failed', { error: error.name });
         });
     }
 
     /**
      * `POST /paths/<owner>/instance/<app>/<steps>`: an upload (multipart, one field `file`) to a state path of the
      * session's own instance; a view that may only look (`view`) is refused. The record is written at the path, or
-     * appended to the list there, through the instance's authority (`StreamEdge.upload`). `201 { path, record }`
+     * appended to the list there, through the instance's authority (`MediaEdge.upload`). `201 { path, record }`
      */
     async function uploadRoute(request: IncomingMessage, response: ServerResponse, url: URL, segments: readonly string[]): Promise<void> {
         const { tenant, streams, place } = await placeOf(request, url, segments, true);
         if (tenant.access === 'view') throw new HttpError(403, 'This app is shared with you to look at only', 'forbidden');
         const contentType = request.headers['content-type'] ?? '';
         if (!/^multipart\/form-data/i.test(contentType)) throw new HttpError(400, 'Send multipart/form-data with one field named file', 'invalid_upload');
-        const result = await new Promise<StreamUploadAnswer | undefined>((resolve, reject) => {
-            const parser = busboy({ headers: request.headers, limits: { files: 1, fields: 0, parts: 2, fileSize: MAX_STREAM_BYTES + 1 } });
-            let upload: Promise<StreamUploadAnswer> | undefined;
+        const result = await new Promise<MediaUploadAnswer | undefined>((resolve, reject) => {
+            const parser = busboy({ headers: request.headers, limits: { files: 1, fields: 0, parts: 2, fileSize: MAX_MEDIA_BYTES + 1 } });
+            let upload: Promise<MediaUploadAnswer> | undefined;
             let file: NodeJS.ReadableStream & { destroy(error?: Error): void } | undefined;
             parser.on('file', (field, stream, info) => {
                 if (field !== 'file' || upload !== undefined) {

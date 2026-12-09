@@ -2,9 +2,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import { link, mkdir, open, readdir, rm, stat, utimes } from 'node:fs/promises';
 import { join } from 'node:path';
-import { STREAM_HASH } from './records.js';
-import { chunksOf, isStreamOwner, STREAM_HEAD_BYTES } from './StreamStore.js';
-import type { StoredStream, StreamPut, StreamRange, StreamStore } from './StreamStore.js';
+import { BYTES_HASH, BYTES_HEAD, chunksOf, isBytesOwner } from '@punyts/state-sync/authority';
+import type { ByteRange, ByteStore, BytesPut, StoredBytes } from '@punyts/state-sync/authority';
 
 const TEMPORARY = 'tmp';
 
@@ -27,21 +26,21 @@ const retried = async <T>(work: () => Promise<T>): Promise<T> => {
 };
 
 const checked = (owner: string, hash?: string): void => {
-    if (!isStreamOwner(owner)) throw new Error('A stream owner is letters, digits, _ and -');
-    if (hash !== undefined && !STREAM_HASH.test(hash)) throw new Error('A stream hash is 64 lower-case hex digits');
+    if (!isBytesOwner(owner)) throw new Error('A byte owner is letters, digits, _ and -');
+    if (hash !== undefined && !BYTES_HASH.test(hash)) throw new Error('A byte hash is 64 lower-case hex digits');
 };
 
 /**
- * The stream store over files: `<dir>/<owner>/<hash[0..2]>/<hash>`, each written to `<dir>/<owner>/tmp/` first and
+ * The warm byte store over files: `<dir>/<owner>/<hash[0..2]>/<hash>`, each written to `<dir>/<owner>/tmp/` first and
  * linked into place once its hash is known (the temporary name is then removed), so a stream is there whole or not at all. A stream's modification time is
  * when it was stored, set in whole milliseconds. Two puts of the same bytes at once both answer stored (the second as
  * not created); an operation on a file Windows holds busy is tried again. `cleanUp` removes what a put cut short left
  * in `tmp/`
  */
-export const createFileStreamStore = (dir: string): StreamStore => {
+export const createFileByteStore = (dir: string): ByteStore => {
     const fileOf = (owner: string, hash: string): string => join(dir, owner, hash.slice(0, 2), hash);
 
-    const statOf = async (owner: string, hash: string): Promise<StoredStream | undefined> => {
+    const statOf = async (owner: string, hash: string): Promise<StoredBytes | undefined> => {
         try {
             const found = await stat(fileOf(owner, hash));
             return { hash, size: found.size, storedAt: Math.floor(found.mtimeMs) };
@@ -52,13 +51,13 @@ export const createFileStreamStore = (dir: string): StreamStore => {
     };
 
     return {
-        put: async (owner, content, maxBytes): Promise<StreamPut> => {
+        put: async (owner, content, maxBytes): Promise<BytesPut> => {
             checked(owner);
             const temporaryDir = join(dir, owner, TEMPORARY);
             await mkdir(temporaryDir, { recursive: true });
             const temporary = join(temporaryDir, randomUUID());
             const hasher = createHash('sha256');
-            const head = new Uint8Array(STREAM_HEAD_BYTES);
+            const head = new Uint8Array(BYTES_HEAD);
             let headLength = 0;
             let size = 0;
             const file = await open(temporary, 'w');
@@ -66,8 +65,8 @@ export const createFileStreamStore = (dir: string): StreamStore => {
                 for await (const chunk of chunksOf(content)) {
                     size += chunk.byteLength;
                     if (size > maxBytes) return { kind: 'too-large' };
-                    if (headLength < STREAM_HEAD_BYTES) {
-                        const part = chunk.subarray(0, STREAM_HEAD_BYTES - headLength);
+                    if (headLength < BYTES_HEAD) {
+                        const part = chunk.subarray(0, BYTES_HEAD - headLength);
                         head.set(part, headLength);
                         headLength += part.byteLength;
                     }
@@ -105,7 +104,7 @@ export const createFileStreamStore = (dir: string): StreamStore => {
             checked(owner, hash);
             return statOf(owner, hash);
         },
-        open: async (owner, hash, range?: StreamRange) => {
+        open: async (owner, hash, range?: ByteRange) => {
             checked(owner, hash);
             if ((await statOf(owner, hash)) === undefined) return undefined;
             return createReadStream(fileOf(owner, hash), range === undefined ? {} : { start: range.start, end: range.end });
@@ -148,11 +147,11 @@ export const createFileStreamStore = (dir: string): StreamStore => {
                 if (errorCode(error) === 'ENOENT') return [];
                 throw error;
             }
-            const streams: StoredStream[] = [];
+            const streams: StoredBytes[] = [];
             for (const folder of folders) {
                 if (!folder.isDirectory() || folder.name === TEMPORARY) continue;
                 for (const name of await readdir(join(dir, owner, folder.name))) {
-                    if (!STREAM_HASH.test(name)) continue;
+                    if (!BYTES_HASH.test(name)) continue;
                     const found = await statOf(owner, name);
                     if (found !== undefined) streams.push(found);
                 }

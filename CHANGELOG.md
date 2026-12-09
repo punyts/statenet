@@ -1,6 +1,24 @@
 # Changelog
 
 ## Unreleased
+- **Media records replace stream records.** An upload to `POST /paths/<owner>/<path>` is checked by magic number and
+  split without transcoding into a media record `{ type, codec, size, duration?, width?, height?, init?, segments }`
+  whose byte values the owner's byte tier keeps (`MediaEdge`); a file is at most 100 MiB. `GET /paths` joins
+  `init` and the segments in order, with byte ranges, and revalidates with a tag of the pieces' hashes, since a live
+  record grows. `ui_state_get` shows a picture's record joined. Breaking: `StreamEdge`, `StreamStore`,
+  `FileStreamStore`, stream records (`source: 'sha256:…'`), `guardStreamRecords`, `StreamAdmissions` and
+  `<owner>/system/streams` are removed. Tests: `src/media/media.test.ts`, statenet-server's `src/server/sharing.test.ts`.
+- **The owner's bytes are a byte tier over `FileByteStore`.** Every authority of a workspace (parts, datasets,
+  instances) shares one `ByteTier` (`WorkspaceServices.bytes`); the file store keeps `bytes/<owner>/<hash>`.
+  `ByteCollection` removes bytes no state, history, change or pending request refers to after the 24 h grace
+  (`collectBytes`); the grace restarts with the process. Tests: `src/stateui/infrastructure/statenet/ByteCollection.test.ts`,
+  `src/media/media.test.ts` ("collectBytes").
+- **Seeds carry byte values inline.** `statenet seed export --bytes-dir` resolves an owner's references to their bytes
+  (`resolveSeedBytes`); a seed's inline values become references when an authority loads them. Breaking: the
+  `streams/` folder of a seed, `readSeedStreams`, `installSeedStreams`, `seedStreamsOf` and `--streams-dir` are
+  removed. Tests: `src/seed.test.ts` ("seed bytes").
+- **Imported JSON may not hold a byte reference.** `importedJsonProblem` refuses an `@bytes` key. Tests:
+  `src/media/media.test.ts`.
 - **Taking a pack honours its terms.** `TakeLibraryPart` reads the terms of the bundle that releases a part: a sale or
   lease pack is refused with `SUI-BUNDLE-TERMS` (`ui_version` take answers `pack-terms`), and a taken part carries the
   pack's `credit`. `ui_bundle_write` writes `terms`, and `ui_parts_search` hits show them. Covered by stateui-mcp's

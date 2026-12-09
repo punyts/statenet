@@ -5,7 +5,7 @@
  * frame is sandboxed without `allow-downloads`, so it could not. `host.ts` bundles it.
  */
 
-import type { FileFetch } from './streamRead.js';
+import type { FileFetch } from './mediaWindow.js';
 
 /** Which of the owner's instances a view runs besides the tenant's: the test runs', or an org's team defaults */
 export type ViewRun = 'test' | 'defaults';

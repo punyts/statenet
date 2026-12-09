@@ -1,4 +1,4 @@
-import type { StreamRange as ByteRange } from '../../../index.js';
+import type { ByteRange } from '@punyts/state-sync/authority';
 
 const ONE_RANGE = /^bytes=(\d*)-(\d*)$/;
 

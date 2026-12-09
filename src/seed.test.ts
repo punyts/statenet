@@ -12,8 +12,8 @@ import type { FileEpochStorage } from './FileEpochStorage.js';
 import { createLocalNode, createLocalOwnershipStore } from './mesh/LocalNode.js';
 import type { LocalNode } from './mesh/LocalNode.js';
 import { BATCH_FILE } from './FileEpochStorage.js';
-import { createFileStreamStore } from './streams/FileStreamStore.js';
-import { exportSeed, fileSeedSource, holdsUnder, installSeed, installSeedStreams, readSeed, readSeedStreams, seedHashOf, seedStreamsOf, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
+import { createFileByteStore } from './media/FileByteStore.js';
+import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, seedHashOf, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
 import type { Seed, SeedTarget } from './seed.js';
 import { parseSeedOptions, runSeed } from './seedCli.js';
 
@@ -571,61 +571,28 @@ describe('seed checks', () => {
     });
 });
 
-describe('seed streams', () => {
-    it('should write, read and install the streams a seed carries', async () => {
-        // Arrange
-        const dir = join(await folder(), 'seed');
-        const data = new TextEncoder().encode('glb bytes');
-        const hash = createHash('sha256').update(data).digest('hex');
-        const seed: Seed = [{ path: 'data/media', state: { records: { r1: { clip: { type: 'audio/mpeg', size: data.length, source: `sha256:${hash}` } } } } }];
-        const store = createFileStreamStore(await folder());
-
-        // Act
-        await writeSeed(dir, seed, { streams: [{ hash, bytes: data }] });
-        const read = await readSeed(dir);
-        const streams = await readSeedStreams(dir);
-        const created = await installSeedStreams(store, '3', streams);
-
-        // Assert
-        expect(read).toEqual(seed);
-        expect(streams).toEqual([{ hash, bytes: data }]);
-        expect(created).toBe(1);
-        expect(await seedStreamsOf(seed, store, '3')).toEqual([{ hash, bytes: data }]);
-    });
-
-    it("should export the bytes of the seed's stream records from the stream store named, and refuse such a seed without one", async () => {
+describe('seed bytes', () => {
+    it("should export the owner's byte references as their bytes from the byte store named, and refuse such a seed without one", async () => {
         // Arrange
         const node = await nodeOver();
-        const data = new TextEncoder().encode('glb bytes');
-        const hash = createHash('sha256').update(data).digest('hex');
-        const streamsDir = await folder();
-        await installSeedStreams(createFileStreamStore(streamsDir), '5', [{ hash, bytes: data }]);
-        await installSeed([{ path: 'data/media', state: { records: { r1: { clip: { type: 'audio/mpeg', size: data.length, source: `sha256:${hash}` } } } } }], node.target('5'));
+        const data = new Uint8Array(3000).map((_, index) => index % 251);
+        const bytesDir = await folder();
+        const put = await createFileByteStore(bytesDir).put('5', data, data.length);
+        const hash = put.kind === 'stored' ? put.hash : '';
+        await installSeed([{ path: 'data/media', state: { records: { r1: { clip: { type: 'model/gltf-binary', codec: '', size: data.length, segments: { s0: { at: 0, bytes: { '@bytes': hash, size: data.length } } } } } } } }], node.target('5'));
         await stored(node.storage, '5/data/media');
         const out = join(await folder(), 'seed');
         const errors: string[] = [];
 
         // Act
         const refused = await runSeed(['export', '5', join(await folder(), 'none'), '--data-dir', node.dir], {}, () => undefined, (text) => errors.push(text));
-        const code = await runSeed(['export', '5', out, '--data-dir', node.dir, '--streams-dir', streamsDir], {}, () => undefined, () => undefined);
+        const code = await runSeed(['export', '5', out, '--data-dir', node.dir, '--bytes-dir', bytesDir], {}, () => undefined, () => undefined);
 
         // Assert
         expect(refused).toBe(1);
-        expect(errors.join('')).toContain('holds stream records');
+        expect(errors.join('')).toContain('holds byte references');
         expect(code).toBe(0);
-        expect(await readSeedStreams(out)).toEqual([{ hash, bytes: data }]);
-    });
-
-    it('should refuse a seed stream whose bytes are not its hash', async () => {
-        // Arrange
-        const dir = await folder();
-        await mkdir(join(dir, 'streams'), { recursive: true });
-        await writeFile(join(dir, 'streams', 'a'.repeat(64)), 'other');
-
-        // Act
-        const reading = readSeedStreams(dir);
-
-        // Assert
-        await expect(reading).rejects.toThrow(/does not hold the bytes of its hash/);
+        const [media] = await readSeed(out);
+        expect((media?.state as { records: { r1: { clip: { segments: { s0: { bytes: unknown } } } } } }).records.r1.clip.segments.s0.bytes).toBe(Buffer.from(data).toString('base64url'));
     });
 });

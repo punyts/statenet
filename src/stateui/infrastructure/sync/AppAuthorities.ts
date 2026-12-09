@@ -3,7 +3,7 @@ import { FunctionTable } from '@punyts/stateui-app/core';
 import type { ComponentLibrary, FunctionCatalog, FunctionCode, LogicEffectInfo, LogicTraceRun } from '@punyts/stateui-app/core';
 import type { JsonValue as SyncValue } from '@punyts/state-sync';
 import { createAuthority } from '@punyts/state-sync/authority';
-import type { Authority, NamespaceStorage, ServerWrite } from '@punyts/state-sync/authority';
+import type { Authority, AuthorityOptions, NamespaceStorage, ServerWrite } from '@punyts/state-sync/authority';
 import { ownerOfDefaultsPerson } from '../../domain/InstanceKey.js';
 import type { InstanceKey } from '../../domain/InstanceKey.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
@@ -17,8 +17,6 @@ import { appNamespace } from './FileNamespaceStorage.js';
 import type { InstanceStart } from './InstanceStart.js';
 import { PeerShares } from './PeerShares.js';
 import type { PeerMeeting } from './PeerShares.js';
-import { guardStreamRecords } from './streamGuard.js';
-import type { StreamAdmissions } from './streamGuard.js';
 import type { InstanceWriteValue } from '../../application/ports/InstanceStates.js';
 
 /** A client emit, with the app and the id of the view that raised it */
@@ -146,8 +144,8 @@ export class AppAuthorities {
         private readonly logic?: AppLogicOptions,
         /** Shared datasets (`DatasetHub`): asked before each server write of an instance and told after */
         private readonly dataGate?: InstanceDataGate,
-        /** The records the owner's upload edge wrote lately, which an instance's stream guard lets through */
-        private readonly streamAdmissions?: StreamAdmissions,
+        /** Where the instances keep their byte values: the node's byte tier and the owner it keeps them for */
+        private readonly bytes?: AuthorityOptions['bytes'],
         /** Where this server meets the others of a placement to see peers running elsewhere; absent on one server */
         peerMeeting?: PeerMeeting
     ) {
@@ -186,6 +184,7 @@ export class AppAuthorities {
             createParents: true,
             history: INSTANCE_HISTORY,
             logLength: INSTANCE_HISTORY,
+            ...(this.bytes !== undefined && { bytes: this.bytes }),
             ...(this.serverKey !== undefined && { serverKey: this.serverKey }),
             ephemeral: [...ephemeralOf(document), '$.route', '$.raised'],
             ...(noHistoryOf(document).length > 0 && { noHistory: noHistoryOf(document) })
@@ -252,6 +251,7 @@ export class AppAuthorities {
                 logLength: INSTANCE_HISTORY,
                 // the mounts are the mount routes' to change, never undone with the app's own changes
                 noHistory: [...noHistoryOf(document), MOUNTS_PATH],
+                ...(this.bytes !== undefined && { bytes: this.bytes }),
                 ...(this.serverKey !== undefined && { serverKey: this.serverKey }),
                 // The app's ephemeral paths are shared like any change but never saved, and never hold up a durable save;
                 // so are the org's defaults layer and the mounts' branches, which are given again when the instance starts
@@ -259,7 +259,6 @@ export class AppAuthorities {
                 ...(secretOf(document).length > 0 && { secret: secretOf(document) })
             }).then((created) => {
                 created.onEmit((name, value, clientId) => this.onEmit(appId, name, value as JsonValue | undefined, clientId));
-                guardStreamRecords(created, this.streamAdmissions);
                 this.startLogic(namespace, appId, created, document, derive, person);
                 if (person !== undefined && group !== undefined) this.leaving.set(namespace, this.peers.join(group, namespace, person, created, document));
                 return created;

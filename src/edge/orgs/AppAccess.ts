@@ -1,4 +1,4 @@
-import { streamReferencesIn } from '../../index.js';
+import { addByteHashes } from '@punyts/state-sync';
 import { copyAppParts } from '../../stateui/index.js';
 import type { UiPartRepository } from '../../stateui/index.js';
 import type { FunctionEntry } from '@punyts/stateui-app/core';
@@ -209,8 +209,8 @@ export type AppMoveStores = Pick<EdgeStores, 'orgs' | 'permissions' | 'appMoves'
  * Moves an app from a person's own workspace into an org's: the app keeps its id (so its URLs and links keep working).
  * Everything is checked first: the org, the person's role in it, the app, and both owners' numbers. Then a pending move
  * is written (`app_move`); the parts the app reaches are copied into the org as one batch under one write token (all or
- * none; the personal workspace keeps its copies, so its other apps keep working); one transaction copies the streams
- * (stored media) the app, its copied parts and its instances hold into the org's stream store, moves its preview errors,
+ * none; the personal workspace keeps its copies, so its other apps keep working); one transaction copies the bytes
+ * the app, its copied parts and its instances refer to into the org's byte store, moves its preview errors,
  * chats and links, and marks the move done; the aggregate then moves people's state of the
  * app (each instance is a namespace of its own, moved after the commit); and the personal app is deleted last. A move
  * cut short is finished from its row when tried again. The owner's own instance becomes their instance as a member: it
@@ -260,7 +260,7 @@ export async function moveAppToOrg(
     const result = moved;
 
     if (pending?.moved !== true) {
-        // the streams the app and the parts copied with it hold, as the org has them now
+        // the bytes the app and the parts copied with it refer to, as the org has them now
         const into = await partsOf(target);
         const bodies: unknown[] = [];
         const movedApp = await into.findById('apps', appId);
@@ -269,7 +269,7 @@ export async function moveAppToOrg(
             const found = await into.findByName(part.kind as never, part.name);
             if (found !== undefined) bodies.push(found.body);
         }
-        const partHashes = [...streamReferencesIn(...bodies).keys()];
+        const partHashes = [...bodies.reduce<Map<string, number>>((found, body) => addByteHashes(body, found), new Map()).keys()];
         await stores.appMoves.move({
             userId: personal,
             appId,

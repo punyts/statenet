@@ -832,7 +832,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     opening.set(workspaceId, services);
                     try {
                         // two servers opening the same new workspace install it once: the second finds the parts there
-                        await exclusive(`starters:${workspaceId}`, () => installStarters({ parts: services.parts, streams: { store: services.streams.store, owner: services.streamEdge.storeOwner }, report: options.report }));
+                        await exclusive(`starters:${workspaceId}`, () => installStarters({ parts: services.parts, report: options.report }));
                     } finally {
                         opening.delete(workspaceId);
                     }
@@ -909,7 +909,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                 const { services, release } = await fixedWorkspace(workspaceId)();
                 try {
                     // the showcase's owner gets its streams too; a seed that is not valid is reported and the owner opens without it
-                    if (await installStarters({ parts: services.parts, streams: { store: services.streams.store, owner: services.streamEdge.storeOwner }, report: options.report, seedDirs: [dir], seedOwner: true })) options.report.info('Installed or updated a seed owner', { owner });
+                    if (await installStarters({ parts: services.parts, report: options.report, seedDirs: [dir], seedOwner: true })) options.report.info('Installed or updated a seed owner', { owner });
                 } finally {
                     release();
                 }
@@ -1396,7 +1396,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const appId = APP_PATH.exec(new URL(request.url ?? '/', 'http://localhost').pathname)?.[1]?.toLowerCase();
         const services = await workspaces.get(workspaceId);
         if (appId === undefined || (await services.instanceViews.find(appId)) === undefined) return { refuse: 404 };
-        return { tenant: { useCases: services.useCases, hub: services.hub, liveViews: services.liveViews, instances: services.instanceViews, streams: services.streamEdge, retain: () => workspaces.retain(workspaceId) } };
+        return { tenant: { useCases: services.useCases, hub: services.hub, liveViews: services.liveViews, instances: services.instanceViews, streams: services.mediaEdge, retain: () => workspaces.retain(workspaceId) } };
     }
 
     /**
@@ -1434,7 +1434,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     hub: place.services.hub,
                     liveViews: place.services.liveViews,
                     instances: place.services.instanceViews,
-                    streams: place.services.streamEdge,
+                    streams: place.services.mediaEdge,
                     // the org's team defaults, for someone who may edit the app, in the editor's "Team defaults" mode
                     ...(allows(place.permission, 'edit') && defaultsRun(request) ? { person: defaultsPersonOf(place.workspaceId) } : !(allows(place.permission, 'edit') && testRun(request)) && { person: who.user.id }),
                     access: allows(place.permission, 'edit') ? 'owner' : place.permission === 'use' ? 'use' : 'view',
@@ -1471,7 +1471,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             hub: services.hub,
             liveViews: services.liveViews,
             instances: services.instanceViews,
-            streams: services.streamEdge,
+            streams: services.mediaEdge,
             ...(!testRun(request) && { person: who.user.id }),
             retain: (close) => {
                 const release = workspaces.retain(who.user.id);
@@ -1497,7 +1497,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             hub: owner.hub,
             liveViews: owner.liveViews,
             instances: owner.instanceViews,
-            streams: owner.streamEdge,
+            streams: owner.mediaEdge,
             person: grant.right === 'use' ? userId : grant.ownerId,
             access: grant.right,
             ...(forgetUse && { forget: [appNamespace({ person: userId, ownerId: grant.ownerId, appId: grant.appId })] }),
@@ -2276,7 +2276,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const locale = editing || languages.includes(look.language) ? undefined : matchLanguage(request.headers['accept-language'], languages);
         // the page reads and uploads the stream records of the instance it syncs with: the test run's in the editor
         const instancePerson = editing ? undefined : person;
-        const streams = services.streamEdge;
+        const streams = services.mediaEdge;
         const reader = org === undefined ? undefined : { subject: await owners.nameOf(person) };
         const grant = await pathTokens.issue(services.instanceViews.owner, streams.addressOf(app.id, instancePerson), reader);
         return shellPage({
@@ -2748,7 +2748,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const workspaceId = owners.idOf(owner);
             if (workspaceId === undefined) return undefined;
             const services = await workspaces.get(workspaceId);
-            return { useCases: services.useCases, hub: services.hub, liveViews: services.liveViews, instances: services.instanceViews, streams: services.streamEdge };
+            return { useCases: services.useCases, hub: services.hub, liveViews: services.liveViews, instances: services.instanceViews, streams: services.mediaEdge };
         },
         // The tokens of /paths are signed with the owners' keys, so both servers of a host accept each other's (without a
         // secret key, with keys this server keeps in memory), and checked against the permission table

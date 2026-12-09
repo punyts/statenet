@@ -69,16 +69,16 @@ other key, and never holds a root `server` or `runtime`. A released part keeps i
 without `revision`, the revision of the statenet it was released in.
 
 ```sh
-statenet seed export <owner> <dir> [--data-dir ./data] [--streams-dir ./streams] [--allow-empty]
+statenet seed export <owner> <dir> [--data-dir ./data] [--bytes-dir ./bytes] [--allow-empty]
 ```
 
 `seed export` writes an owner's part namespaces from a statenet's data folder (`--data-dir`, or `STATENET_DATA_DIR`)
 into `<dir>`, replacing it: it writes `<dir>.tmp` and renames it into place, and refuses the data folder, the working
 folder, a drive's root and any folder holding them. It reads what the running statenet saved and takes no lock, waiting
 up to 2 seconds while a batch journal is there. An owner that holds nothing is refused unless `--allow-empty`. Skipped
-keys are reported; a `@version` loses its `revision`. The bytes of the seed's stream records are read from the owner's
-file stream store (`--streams-dir`, or `STATENET_STREAMS_DIR`) into `<dir>/streams`; a seed that holds stream records
-is refused without it. A seed is changed in a statenet and exported, never edited by hand.
+keys are reported; a `@version` loses its `revision`. A seed carries its byte values inline as text: each byte
+reference is replaced by its bytes, read from the owner's file byte store (`--bytes-dir`, or `STATENET_BYTES_DIR`); a
+seed that holds a reference is refused without it. A seed is changed in a statenet and exported, never edited by hand.
 
 From code, `installSeed(seed, target)` installs a seed (`readSeed(dir)`) for an owner that holds nothing, as one batch
 under a write token over its addresses, and answers `present` without writing anything when the owner holds a
@@ -88,27 +88,37 @@ the installed body, and the next release diffs against it.
 `exportSeed(storage, owner, dir)` exports over any storage with `addresses(prefix)`, Postgres included (one
 `REPEATABLE READ` snapshot).
 
-A seed may carry the bytes of its stream records in `streams/<hash>`, each named by the SHA-256 of its bytes:
-`writeSeed(dir, seed, { streams })` writes them, `readSeedStreams(dir)` reads and checks them and
-`installSeedStreams(store, owner, streams)` puts them in an owner's stream store. `seed/3` carries the showcase's two
-files. `exportSeed(storage, owner, dir, { streamStore })` exports the bytes of the records it holds from a stream store.
+`exportSeed(storage, owner, dir, { bytes })` writes the seed's byte references as their bytes from a `ByteStore`
+(`resolveSeedBytes(seed, store, owner)`); a reference whose bytes the owner does not hold is refused. An authority that
+loads a seed's inline byte text keeps it as references again. `seed/3` holds the showcase's two files (`landscape.png`
+and `box.glb`) as media records with their bytes inline.
 
-## Streams
+## Media and bytes
 
-Stored media (pictures, audio, video, PDF, Word, Excel, GLB) are streams (docs/design/statenet-media.md). State holds
-the record, `{ type, size, source: 'sha256:<hex>', name?, duration?, width?, height? }` (`isStreamRecord`); the bytes
-are in the owner's `StreamStore`, keyed by owner and hash and never shared across owners. `createFileStreamStore(dir)`
-keeps them as files, `<dir>/<owner>/<hash[0..2]>/<hash>`; statenet-pg's `PgStreamStore` keeps them in Postgres. A
-stream is at most 100 MiB and an owner's at most 1 GiB.
+Every byte an app uses is state at a path (docs/design/statenet-media.md). Pictures, audio, video, PDF, Word, Excel and
+GLB are media records, `{ type, codec, size, duration?, width?, height?, init?, segments: { s<n>: { at, bytes } }, live? }`
+(stateui-app's `MediaRecord`), and a raster image keeps its blocks. A string over 1 KiB at a byte path (`init`, a
+segment's `bytes`, an image block) is a byte value: the authority keeps it as a reference by hash in state, the change
+log, history and sync, and the owner's byte tier (state-sync's `ByteTier`) keeps the bytes. A record is at most
+100 MiB and an owner's byte values at most 1 GiB.
 
-- `detectStreamType` checks a type by magic number, never by the claimed type or the name; HTML, XML, SVG and
-  executables are refused. Text (`.txt`, `.md`, `.csv`, `.json`, at most 1 MiB) is imported as state by `importText`
-  (CSV as `{ columns, records: { r1… } }`, Markdown and text as `{ paragraphs }`, JSON as it is) and keeps no stream.
-- `streamReferencesIn(state)` counts the records that hold each hash. `collectStreams` derives the owner's index,
-  `<owner>/system/streams`, and names the streams no record has held for the grace (`STREAM_GRACE_MS`, 24 hours),
-  which only the owner's node removes.
-- A stream is read by the path of the record that holds it, under that path's grants; a hash alone reads nothing. The
-  edge that serves and uploads them is `StreamEdge` (`@punyts/statenet/stateui`).
+- `createFileByteStore(dir)` is state-sync's `ByteStore` over files, `<dir>/<owner>/<hash[0..2]>/<hash>`, the warm tier
+  under the hot one; statenet-pg's `PgByteStore` keeps the same in Postgres. The authorities of a workspace (parts,
+  datasets, instances) share one tier, `WorkspaceServices.bytes`.
+- `detectMagicType` and `detectMediaType` check a type by magic number, never by the claimed type or the name;
+  `detectBodyType` recognises Word, Excel and text; HTML, XML, SVG and executables are refused. Text (`.txt`, `.md`,
+  `.csv`, `.json`, at most 1 MiB) is imported as state by `importText` (CSV as `{ columns, records: { r1… } }`,
+  Markdown and text as `{ paragraphs }`, JSON as it is); imported JSON may not hold an `@bytes` key
+  (`importedJsonProblem`).
+- `collectBytes` names the stored bytes no reference in the owner's state, history, logged changes or pending requests
+  has held for the grace (state-sync's `BYTES_GRACE_MS`, 24 hours). `ByteCollection` (`@punyts/statenet/stateui`)
+  runs it after uploads, removes those bytes from the store and the hot tier, and removes puts cut short; without a
+  list of the states it removes nothing. The grace is kept in memory, so a restart starts it over.
+- `MediaEdge` (`@punyts/statenet/stateui`) serves and uploads media by path, under that path's grants.
+  `POST /paths/<owner>/<path>` checks the magic number and splits the file without transcoding into a media record
+  written through the instance's authority (a list at the path gets it appended); `GET /paths/<owner>/<path>` joins
+  `init` and the segments in key order, with one byte range, `private, no-cache` and a tag of the pieces' hashes. In
+  the browser, the page's host fills the runtime's media windows (the `mediaWindow` message) from `/paths`.
 
 ## How it works
 
@@ -157,7 +167,7 @@ Postgres code.
 
 - `startEdge(options)`: the server, serving the product whose system seed `options.systemSeed` names. Sign-in (OIDC, LinkedIn, SAML, email links), sessions and device links; orgs,
   domains, policies, SSO, SCIM; grants, requests, share answers and permissions; connections and their calls; search,
-  streams, billing (Stripe), budgets and credits; datasets, live views and the editor's server; the write tokens'
+  media, billing (Stripe), budgets and credits; datasets, live views and the editor's server; the write tokens'
   socket; the seed pages (`SeedPages`: home, sign-in, admin, the apps boards, the editor's pages) and the person
   pages (`PersonPages`); the agent service (`AgentSessions`, `AgentTurns`, the model, web tools), which runs the
   StateUI tools of `@punyts/statenet/stateui` in process.
@@ -206,7 +216,7 @@ Their storage is behind interfaces declared here (`NodeDirectory`, `AuthorityKey
 `NamespaceWorkspaces`, `PartChangeFeed`) and kept in Postgres by `@punyts/statenet-pg`.
 
 `@punyts/statenet/stateui` holds the StateUI services of one workspace: `createWorkspaceServices` builds the parts
-and the part index, the people's instances and their views, the preview hub, datasets and their sessions, the stream
+and the part index, the people's instances and their views, the preview hub, datasets and their sessions, the media
 edge and library releases over a `ServicesStorage`. It takes the component library, the icon catalog and the
 component functions from its caller, so statenet depends on stateui-app (the logic engine) but not on
 stateui-components. A person's instance is laid over their org's team defaults (`DefaultsLayer`, at `$.defaults`) and under

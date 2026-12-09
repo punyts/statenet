@@ -2,8 +2,8 @@ export * from "./FileNamespaceStorage.js";
 export * from "./loopback.js";
 export * from "./Statenet.js";
 /** Seeds: an owner's state as a folder, installed for an owner with nothing (docs/design/statenet-seed.md) */
-export { exportSeed, fileSeedSource, holdsUnder, installSeed, installSeedStreams, readSeed, readSeedStreams, builtSeedDirOf, installedSeedDirOf, SEED_HASH_PATH, seedHashOf, SEED_STREAMS, seedStreamsOf, RESERVED_OWNERS, SEED_DIR, SEED_KEYS, SEED_LEFT_OUT, SEED_OWNERS, SEED_REVISION_KEY, SEED_VERSION_KEY, seedDirOf, seedFileText, seedNamespaceProblem, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from "./seed.js";
-export type { ExportSeedOptions, InstallSeedOptions, Seed, SeedInstall, SeedNamespace, SeedStream, SeedSource, SeedTarget, WriteSeedOptions } from "./seed.js";
+export { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, resolveSeedBytes, builtSeedDirOf, installedSeedDirOf, SEED_HASH_PATH, seedHashOf, RESERVED_OWNERS, SEED_DIR, SEED_KEYS, SEED_LEFT_OUT, SEED_OWNERS, SEED_REVISION_KEY, SEED_VERSION_KEY, seedDirOf, seedFileText, seedNamespaceProblem, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from "./seed.js";
+export type { ExportSeedOptions, InstallSeedOptions, Seed, SeedInstall, SeedNamespace, SeedSource, SeedTarget, WriteSeedOptions } from "./seed.js";
 export { parseSeedOptions, runSeed, SEED_HELP_TEXT } from "./seedCli.js";
 export type { SeedExportOptions, SeedOptions } from "./seedCli.js";
 /** The mesh of owner nodes and relays (docs/design/statenet-relays.md, S6) */
@@ -39,13 +39,9 @@ export { startRelayNode } from "./mesh/RelayNode.js";
 export type { RelayNode, RelayNodeOptions } from "./mesh/RelayNode.js";
 export { createPeerLinks, createPlacedUpstream, startOwnerMesh } from "./mesh/OwnerMesh.js";
 export type { OwnerMesh, OwnerMeshOptions, PeerLinks, PeerLinksOptions, PlacedUpstreamOptions } from "./mesh/OwnerMesh.js";
-/** Stored media as streams (docs/design/statenet-media.md, "Stored media are streams") */
-export { ALLOWED_STREAM_TYPES, DEFAULT_STREAM_NAME, detectBodyType, detectMagicType, detectMediaType, detectStreamType, GLB_TYPE, IMPORTED_TEXT_TYPES, isAllowedStreamType, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, MAX_STREAM_NAME_LENGTH, normaliseStreamName, zipEntryNames } from "./streams/detect.js";
-export { addStreamReferences, hashOfSource, isStreamRecord, sourceOf, STREAM_HASH, STREAM_SOURCE, streamReferencesIn } from "./streams/records.js";
-export type { ImportedTextRecord, StreamRecord, StreamReferences } from "./streams/records.js";
-export { chunksOf, isStreamOwner, MAX_OWNER_STREAM_BYTES, MAX_STREAM_BYTES, readAll, STREAM_GRACE_MS, STREAM_HEAD_BYTES, STREAM_PARTIAL_MS, streamUsage } from "./streams/StreamStore.js";
-export type { StoredStream, StreamPut, StreamRange, StreamStore } from "./streams/StreamStore.js";
-export { createFileStreamStore } from "./streams/FileStreamStore.js";
-export { collectStreams, STREAM_INDEX_KEY, streamIndexKey } from "./streams/collection.js";
-export type { CollectedStreams, CollectStreamsInput, StreamIndex, StreamIndexEntry } from "./streams/collection.js";
-export { importCsv, importedJsonProblem, importParagraphs, importText, MAX_IMPORTED_DEPTH, MAX_IMPORTED_ROWS, parseCsv } from "./streams/textImport.js";
+/** Byte values and uploads (docs/design/statenet-media.md, "Every byte is state") */
+export { ALLOWED_STREAM_TYPES, DEFAULT_STREAM_NAME, detectBodyType, detectMagicType, detectMediaType, detectStreamType, GLB_TYPE, IMPORTED_TEXT_TYPES, isAllowedStreamType, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, MAX_STREAM_NAME_LENGTH, normaliseStreamName, zipEntryNames } from "./media/detect.js";
+export { createFileByteStore } from "./media/FileByteStore.js";
+export { collectBytes } from "./media/collection.js";
+export type { CollectBytesInput, CollectedBytes } from "./media/collection.js";
+export { importCsv, importedJsonProblem, importParagraphs, importText, MAX_IMPORTED_DEPTH, MAX_IMPORTED_ROWS, parseCsv } from "./media/textImport.js";

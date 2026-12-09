@@ -7,9 +7,9 @@ import { report } from "@punyts/core";
 import type { HeldToken, JsonValue, TokenScope } from "@punyts/state-sync";
 import { BATCH_FILE } from "./FileEpochStorage.js";
 import { addressOfFolder } from "./FileNamespaceStorage.js";
-import { readAll, MAX_STREAM_BYTES } from "./streams/StreamStore.js";
-import type { StreamStore } from "./streams/StreamStore.js";
-import { STREAM_HASH, streamReferencesIn } from "./streams/records.js";
+import { byteRefsIn, hashOfRef, textOfBytes } from "@punyts/state-sync";
+import { readAll } from "@punyts/state-sync/authority";
+import type { ByteStore } from "@punyts/state-sync/authority";
 
 /** The category of the seeds' reports: owners, paths and counts, never values */
 const CATEGORY = "statenet.seed";
@@ -44,15 +44,6 @@ export const SEED_VERSION_KEY = "@version";
 
 /** The key of a release stamp that names a revision of the statenet it was cut in, which a seed never holds */
 export const SEED_REVISION_KEY = "revision";
-
-/** The folder of a seed that holds the bytes of its stream records, one file per hash: `streams/<hash>` */
-export const SEED_STREAMS = "streams";
-
-/** A stream a seed carries: the bytes a stream record of its state names by hash */
-export interface SeedStream {
-    readonly hash: string;
-    readonly bytes: Uint8Array;
-}
 
 /** A namespace's file in a seed folder: `<key>/<name>.json` */
 const FILE_SUFFIX = ".json";
@@ -156,7 +147,7 @@ export const readSeed = async (dir: string): Promise<Seed> => {
     for (const entry of entries) {
         if (!entry.isFile() || !entry.name.endsWith(FILE_SUFFIX)) continue;
         const file = join(entry.parentPath, entry.name);
-        if (relative(dir, file).split(sep)[0] === SEED_STREAMS || relative(dir, file) === SEED_KEPT_FILE) continue;
+        if (relative(dir, file) === SEED_KEPT_FILE) continue;
         const path = relative(dir, file).split(sep).join("/").slice(0, -FILE_SUFFIX.length);
         const problem = seedPathProblem(path);
         if (problem !== undefined) throw new Error(`The seed in ${dir}: ${problem}`);
@@ -205,8 +196,6 @@ export interface WriteSeedOptions {
      * statenet's data folder when one is exported from
      */
     readonly protect?: readonly string[];
-    /** The streams the seed carries, written to `streams/<hash>` */
-    readonly streams?: readonly SeedStream[];
 }
 
 /**
@@ -233,65 +222,35 @@ export const writeSeed = async (dir: string, seed: Seed, options: WriteSeedOptio
     }
     const keptPaths = [...seed].sort(byPath).filter((namespace) => namespace.kept === true).map((namespace) => namespace.path);
     if (keptPaths.length > 0) await writeFile(join(temporary, SEED_KEPT_FILE), `${JSON.stringify(keptPaths, null, 2)}\n`, "utf8");
-    if ((options.streams ?? []).length > 0) {
-        await mkdir(join(temporary, SEED_STREAMS), { recursive: true });
-        for (const stream of options.streams ?? []) {
-            if (!STREAM_HASH.test(stream.hash) || hashOf(stream.bytes) !== stream.hash) throw new Error("A seed stream is named by the SHA-256 of its bytes");
-            await writeFile(join(temporary, SEED_STREAMS, stream.hash), stream.bytes);
-        }
-    }
     await rm(target, { recursive: true, force: true });
     await rename(temporary, target);
 };
 
-const hashOf = (bytes: Uint8Array): string => createHash("sha256").update(bytes).digest("hex");
-
 /**
- * The streams a seed folder carries (`streams/<hash>`), each checked against its name. A folder without streams carries
- * none
+ * A seed's state with every byte reference replaced by its bytes as text (docs/design/statenet-media.md): a seed folder
+ * carries byte values inline, and the authority that installs it keeps them as references again. A reference whose
+ * bytes the owner does not hold is refused
  */
-export const readSeedStreams = async (dir: string): Promise<SeedStream[]> => {
-    let names: string[];
-    try {
-        names = await readdir(join(dir, SEED_STREAMS));
-    } catch (error) {
-        if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
-        throw error;
+export const resolveSeedBytes = async (seed: Seed, store: ByteStore, owner: string): Promise<Seed> => {
+    const out: SeedNamespace[] = [];
+    for (const namespace of seed) {
+        const refs = byteRefsIn(namespace.state);
+        if (refs.length === 0) {
+            out.push(namespace);
+            continue;
+        }
+        const state = JSON.parse(JSON.stringify(namespace.state)) as { [key: string]: JsonValue };
+        for (const { path, ref } of refs) {
+            const content = await store.open(owner, hashOfRef(ref));
+            if (content === undefined) throw new Error(`The seed of ${owner} holds a byte reference at ${namespace.path} ${path} whose bytes ${owner} does not hold`);
+            const steps = path.split(".").slice(1);
+            let node = state as Record<string, unknown>;
+            for (const step of steps.slice(0, -1)) node = node[step] as Record<string, unknown>;
+            node[steps[steps.length - 1] as string] = textOfBytes(await readAll(content), ref.prefix);
+        }
+        out.push({ ...namespace, state });
     }
-    const streams: SeedStream[] = [];
-    for (const name of names.sort()) {
-        if (!STREAM_HASH.test(name)) throw new Error(`The seed in ${dir}: ${SEED_STREAMS}/${name} is not named by a hash`);
-        const bytes = new Uint8Array(await readFile(join(dir, SEED_STREAMS, name)));
-        if (hashOf(bytes) !== name) throw new Error(`The seed in ${dir}: ${SEED_STREAMS}/${name} does not hold the bytes of its hash`);
-        streams.push({ hash: name, bytes });
-    }
-    return streams;
-};
-
-/**
- * Puts a seed's streams in the owner's stream store, before its namespaces are installed so no record lands without its
- * bytes. A stream the owner holds already is stored again (its grace starts over). Answers how many were new
- */
-export const installSeedStreams = async (store: StreamStore, owner: string, streams: readonly SeedStream[]): Promise<number> => {
-    let created = 0;
-    for (const stream of streams) {
-        const put = await store.put(owner, stream.bytes, MAX_STREAM_BYTES);
-        if (put.kind !== "stored" || put.hash !== stream.hash) throw new Error(`A stream of the seed of ${owner} was not stored`);
-        if (put.created) created++;
-    }
-    if (streams.length > 0) report(CATEGORY, "Stored the streams of the seed of %s: %s of %s new", [owner, created, streams.length]);
-    return created;
-};
-
-/** The streams a store holds for the stream records of a seed's state; a record whose bytes are not there is refused */
-export const seedStreamsOf = async (seed: Seed, store: StreamStore, owner: string): Promise<SeedStream[]> => {
-    const streams: SeedStream[] = [];
-    for (const hash of [...streamReferencesIn(...seed.map((namespace) => namespace.state)).keys()].sort()) {
-        const content = await store.open(owner, hash);
-        if (content === undefined) throw new Error(`The seed of ${owner} holds a stream record whose bytes ${owner} does not hold`);
-        streams.push({ hash, bytes: await readAll(content) });
-    }
-    return streams;
+    return out;
 };
 
 /** Where a seed is exported from: the addresses saved under a prefix, and what each holds */
@@ -356,8 +315,8 @@ export const seedOf = async (source: SeedSource, owner: string): Promise<Seed> =
 export interface ExportSeedOptions extends WriteSeedOptions {
     /** Writes an owner that holds nothing as an empty folder; refused otherwise, since an empty export is most likely the wrong owner or data folder */
     readonly allowEmpty?: boolean;
-    /** The owner's stream store: the bytes of the seed's stream records are exported beside it. A seed that holds a stream record and no store is refused */
-    readonly streamStore?: StreamStore;
+    /** The owner's byte store: the seed's byte references are written as their bytes. A seed that holds a reference and no store is refused */
+    readonly bytes?: ByteStore;
     /** Datasets to mark kept (`data/<name>`), besides those the folder it replaces keeps already */
     readonly kept?: readonly string[];
 }
@@ -368,9 +327,10 @@ export const exportSeed = async (source: SeedSource, owner: string, dir: string,
     const keep = new Set([...(await readKept(dir).catch(() => new Set<string>())), ...(options.kept ?? [])]);
     const seed = (await seedOf(source, owner)).map((namespace) => (keep.has(namespace.path) ? { ...namespace, kept: true as const } : namespace));
     if (seed.length === 0 && options.allowEmpty !== true) throw new Error(`The owner ${owner} holds nothing to export; allow an empty seed to write one`);
-    if (options.streamStore === undefined && streamReferencesIn(...seed.map((namespace) => namespace.state)).size > 0) throw new Error(`The seed of ${owner} holds stream records: name the owner's stream store to export their bytes`);
-    const streams = options.streamStore === undefined ? [] : await seedStreamsOf(seed, options.streamStore, owner);
-    await writeSeed(dir, seed, { ...(options.protect !== undefined && { protect: options.protect }), streams });
+    const held = seed.some((namespace) => byteRefsIn(namespace.state).length > 0);
+    if (held && options.bytes === undefined) throw new Error(`The seed of ${owner} holds byte references: name the owner's byte store to export their bytes`);
+    const written = held ? await resolveSeedBytes(seed, options.bytes as ByteStore, owner) : seed;
+    await writeSeed(dir, written, { ...(options.protect !== undefined && { protect: options.protect }) });
     report(CATEGORY, "Exported the seed of %s: %s namespaces", [owner, seed.length]);
     return seed.length;
 };

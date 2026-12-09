@@ -1,5 +1,5 @@
 /**
- * Text uploads are imported as state, and no stream is kept (docs/design/statenet-media.md, "What it replaces"): CSV to
+ * Text uploads are imported as state, and no bytes are kept (docs/design/statenet-media.md, "What it replaces"): CSV to
  * records, Markdown and plain text to paragraphs, JSON as it is. Keys are made so none is integer-like.
  */
 
@@ -107,8 +107,8 @@ export const MAX_IMPORTED_DEPTH = 64;
 
 /**
  * Why imported JSON may not be state, or undefined when it may: a key that is integer-like (a JSON object would reorder
- * it) or reaches a prototype (`__proto__`, `constructor`, `prototype`), an object with a stream source (`sha256:<hex>`,
- * a forged stream record would read bytes by their hash), or more than `MAX_IMPORTED_DEPTH` levels. The reason names a
+ * it) or reaches a prototype (`__proto__`, `constructor`, `prototype`), a byte reference (`@bytes`, which
+ * would name bytes by their hash), or more than `MAX_IMPORTED_DEPTH` levels. The reason names a
  * path, never a value
  */
 export const importedJsonProblem = (value: unknown): string | undefined => {
@@ -125,7 +125,7 @@ export const importedJsonProblem = (value: unknown): string | undefined => {
         for (const [key, child] of Object.entries(node)) {
             if (FORBIDDEN_KEYS.has(key)) return `${path} has a key that is not allowed`;
             if (INTEGER_LIKE.test(key)) return `${path} has an integer-like key`;
-            if (key === 'source' && typeof child === 'string' && /^sha256:/i.test(child)) return `${path} holds a stream source`;
+            if (key === '@bytes') return `${path} holds a byte reference`;
             const found = visit(child, `${path}.${key}`, depth + 1);
             if (found !== undefined) return found;
         }

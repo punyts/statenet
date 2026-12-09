@@ -3,8 +3,10 @@ import { join } from 'node:path';
 import { createAuthorityUpstream, createMemoryOwnershipStore, createRelay } from '@punyts/state-sync/authority';
 import type { Access, Authority, EpochStorage, GrantContext, OwnerNode, RequestOptions, Upstream } from '@punyts/state-sync/authority';
 import type { TokenDevice } from '@punyts/state-sync';
-import { createFileEpochStorage, createFileStreamStore, createLocalNode, createLocalOwnershipStore, SEED_OWNERS } from '../../index.js';
-import type { LocalNode, Seed, SeedInstall, StreamStore } from '../../index.js';
+import { ByteTier } from '@punyts/state-sync/authority';
+import type { ByteStore } from '@punyts/state-sync/authority';
+import { createFileByteStore, createFileEpochStorage, createLocalNode, createLocalOwnershipStore, SEED_OWNERS } from '../../index.js';
+import type { LocalNode, Seed, SeedInstall } from '../../index.js';
 import type { ComponentLibrary, OwnerLocale } from '@punyts/stateui-app/core';
 import type { InstancePlacement } from '../application/ports/InstancePlacement.js';
 import type { ComponentCatalog } from '../application/ports/ComponentCatalog.js';
@@ -18,7 +20,6 @@ import { InstanceViews } from '../infrastructure/preview/InstanceViews.js';
 import { PreviewHub } from '../infrastructure/preview/PreviewHub.js';
 import { FileUiInstanceRepository } from '../infrastructure/storage/FileUiInstanceRepository.js';
 import { DatasetNamespaces } from '../infrastructure/sync/DatasetNamespaces.js';
-import { StreamAdmissions } from '../infrastructure/sync/streamGuard.js';
 import { PartNamespaces } from '../infrastructure/statenet/PartNamespaces.js';
 import { FileReleasedBodies } from '../infrastructure/storage/releasedBodyStores.js';
 import { ICONS_ADDRESS_OWNER, IMAGES_ADDRESS_OWNER, LIBRARY_ADDRESS_OWNER, LibraryReleases, SCENE_ADDRESS_OWNER, SHAPES_ADDRESS_OWNER, THEMES_ADDRESS_OWNER } from '../application/LibraryReleases.js';
@@ -30,9 +31,9 @@ import { PartFolders } from '../infrastructure/storage/PartFolders.js';
 import { FileUiErrorLog } from '../infrastructure/storage/FileUiErrorLog.js';
 import type { AppStored } from '../infrastructure/storage/FileUiErrorLog.js';
 import { FsAppFolderStore } from '../infrastructure/storage/FsAppFolderStore.js';
-import { StreamEdge } from '../infrastructure/http/StreamEdge.js';
-import { StreamCollection } from '../infrastructure/statenet/StreamCollection.js';
-import type { StreamStates } from '../infrastructure/statenet/StreamCollection.js';
+import { MediaEdge } from '../infrastructure/http/MediaEdge.js';
+import { ByteCollection } from '../infrastructure/statenet/ByteCollection.js';
+import type { ByteStates } from '../infrastructure/statenet/ByteCollection.js';
 import { jsonStatesUnder } from '../infrastructure/storage/jsonStatesUnder.js';
 import { KeyedLock } from '../infrastructure/storage/KeyedLock.js';
 import { DEMO_PROCEDURES } from './demoProcedures.js';
@@ -138,10 +139,10 @@ export interface ServicesStorage {
     /** The instances and person datasets of one person of the owner's apps */
     instances(person: string): UiInstanceRepository;
     /**
-     * The owner's stream store (docs/design/statenet-media.md, "Stored media are streams") and every stored state that
-     * can hold a stream record, which the collection counts references in
+     * The owner's warm byte store (docs/design/statenet-media.md, "Every byte is state") and every stored state that can
+     * hold a byte reference, which the collection counts
      */
-    readonly streams: StreamStates & { readonly store: StreamStore };
+    readonly bytes: ByteStates & { readonly store: ByteStore };
     readonly errorLog: UiErrorLog;
     readonly appFolders: AppFolderStore;
     /**
@@ -183,6 +184,11 @@ export interface WorkspaceServicesOptions {
     readonly functions: readonly InstanceCatalog[];
     /** The key that encrypts `$.server` at rest */
     readonly serverKey?: Uint8Array;
+    /**
+     * The node's byte tier, shared by every owner the process serves so a record carried between owners keeps its bytes
+     * (`ByteTier.adopt`); one over the storage's byte store by default. Its store must be the storage's
+     */
+    readonly bytes?: ByteTier;
     /** The server procedures Full-mode logic `call`s by name, beside the demo seed's (`DEMO_PROCEDURES`); other names wait for the agent */
     readonly procedures?: Readonly<Record<string, AppProcedure>>;
     /** The id of the local owner, whose own instances are stored under it; default `LOCAL_OWNER_ID` */
@@ -254,10 +260,10 @@ export interface WorkspaceServices {
     readonly storage: ServicesStorage;
     /** The public owners' releases (the library, the theme org), read by every owner but those two */
     readonly libraryReleases?: LibraryReleases;
-    /** The owner's stored media: the stream store, the edge that reads and uploads by record path, and the collection */
-    readonly streams: Pick<ServicesStorage['streams'], 'store'>;
-    readonly streamEdge: StreamEdge;
-    readonly streamCollection: StreamCollection;
+    /** The owner's byte values: the tier its authorities keep them in, the media edge that reads and uploads by record path, and the collection */
+    readonly bytes: { readonly tier: ByteTier; readonly owner: string };
+    readonly mediaEdge: MediaEdge;
+    readonly byteCollection: ByteCollection;
     /**
      * The authority of the namespace at an address of this owner (an instance at `<person>/instance/<appId>`, a part at
      * `<owner>/<key>/<name>`, the part index), started here under `epoch`: for the owner node when this server takes the
@@ -294,7 +300,7 @@ function fileStorage(dataDir: string, ownerId: string, appStored: AppStored): Se
         namespaces: createFileEpochStorage({ dataDir: join(dataDir, 'state'), lock: true }),
         instances: (person) => new FileUiInstanceRepository(folders, lock, ownerId, person),
         // every JSON file of the data folder: parts, datasets, instances and their logs, more than holds a record, never less
-        streams: { store: createFileStreamStore(join(dataDir, 'streams')), states: () => jsonStatesUnder(dataDir, ['streams']) },
+        bytes: { store: createFileByteStore(join(dataDir, 'bytes')), states: () => jsonStatesUnder(dataDir, ['bytes']) },
         errorLog: new FileUiErrorLog(folders, lock, appStored),
         appFolders: new FsAppFolderStore(folders, lock),
         releases: new FileReleasedBodies(join(dataDir, 'releases'))
@@ -316,17 +322,17 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
      * by the owner's node, and the index the node derives from them. A dataset is the part with its records, checked
      * against its model by its authority (docs/design/statenet-requests.md, R3a, R3b)
      */
-    const partNamespaces = new PartNamespaces(storage.namespaces, ownerId, owners, now, storage.releases);
+    // the node's byte tier, shared by every owner of the process when the host gives one: the owner's authorities keep their byte values in it
+    const bytes = { tier: options.bytes ?? new ByteTier(storage.bytes.store), owner: owners.of(ownerId) };
+    const partNamespaces = new PartNamespaces(storage.namespaces, ownerId, owners, now, storage.releases, bytes);
     // every owner but the public ones reads the library's and the theme org's releases: links resolve to them, and
     // ui_version takes them
     const libraryReleases = PUBLIC_OWNER_IDS.includes(ownerId) ? undefined : new LibraryReleases(storage.releases, publicOwners(owners));
     const models = new DatasetModels({ findByName: (kind, name) => (partStore as StatenetPartRepository).findByName(kind, name) });
     const access = options.datasetAccess;
-    // the records the upload edge writes, let through by the stream guards of instances and datasets
-    const streamAdmissions = new StreamAdmissions();
     const datasetNamespaces = new DatasetNamespaces(storage.namespaces, ownerId, {
         owners,
-        streamAdmissions,
+        bytes,
         models,
         parts: partNamespaces,
         ...(access !== undefined && { context: () => access.context() }),
@@ -406,7 +412,7 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
             ...(options.logicLimits !== undefined && { limits: options.logicLimits })
         },
         datasets,
-        streamAdmissions,
+        bytes,
         options.placement === undefined
             ? undefined
             : new SyncPeerMeeting({
@@ -427,7 +433,7 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
         await datasetNamespaces.close();
         await partNamespaces.close();
         // declared below; the task runs only once the services close
-        await streamCollection.close();
+        await byteCollection.close();
         storage.namespaces.close?.();
     });
     const instances = instancesOf(ownerId);
@@ -472,9 +478,9 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     instanceHost = (address) => instanceStates.hosted(address);
     instanceRelease = (address) => instanceStates.release(address);
     const instanceViews = new InstanceViews(parts, parts, instanceStates, options.icons, options.coreIconNames, ownerId, owners.of(ownerId));
-    const streamCollection = new StreamCollection(storage.streams.store, owners.of(ownerId), storage.namespaces, storage.streams, options.report);
-    const streamEdge = new StreamEdge(instanceViews, storage.streams.store, ownerId, owners, options.report, () => streamCollection.schedule(), streamAdmissions);
-    streamCollection.schedule();
+    const byteCollection = new ByteCollection(storage.bytes.store, bytes.tier, bytes.owner, storage.bytes, options.report);
+    const mediaEdge = new MediaEdge(instanceViews, bytes.tier, ownerId, owners, options.report, () => byteCollection.schedule());
+    byteCollection.schedule();
     // With a placement the views of an instance may all be at other servers, so its own server restarts it at a part change
     if (options.placement !== undefined) {
         parts.onChange((kind, name) => {
@@ -497,9 +503,9 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
         ownInstances: instances,
         storage,
         ...(libraryReleases !== undefined && { libraryReleases }),
-        streams: storage.streams,
-        streamEdge,
-        streamCollection,
+        bytes,
+        mediaEdge,
+        byteCollection,
         hostInstance: hostNamespace,
         releaseInstance: releaseNamespace,
         partChangedElsewhere: (kind, name) => parts.changedElsewhere(kind, name),

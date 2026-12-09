@@ -1,6 +1,6 @@
 /**
  * How a live view reaches its server. The view (`host.ts`) is the same either way; a channel carries the sync
- * protocol, the server's view messages, the view's reports and app events, and the stream uploads and reads:
+ * protocol, the server's view messages, the view's reports and app events, and the media uploads and windows:
  *
  * - `directChannel`: the page's own server (an embedding server such as Magnetic, `startHttpServer`): one WebSocket
  *   `/apps/:appId/sync` with the sync protocol and `{ type: 'view' }` frames, `POST /report`, and the `/paths` routes of the view's instance.
@@ -9,8 +9,8 @@
  */
 
 import type { RejectionCode, SyncClient, SyncStatus, SyncTransport } from '@punyts/state-sync';
-import { readStoredStream, streamPathUrl } from './streamRead.js';
-import type { FileFetch, StreamReadOutcome } from './streamRead.js';
+import { fillPieces, mediaPathUrl } from './mediaWindow.js';
+import type { FileFetch, MediaPiece, MediaWindowOutcome } from './mediaWindow.js';
 import { exportRecordsFile } from './fileExport.js';
 import type { FileExportOutcome, ViewRun } from './fileExport.js';
 import type { Json, JsonRecord } from './documentUpdate.js';
@@ -54,8 +54,8 @@ export interface ViewChannel {
     event(name: string, value: Json | undefined): void;
     upload(requestId: number, file: UploadInput, onProgress: (loaded: number, total: number) => void): Promise<UploadOutcome>;
     cancelUpload(requestId: number): void;
-    /** Reads the stream whose record is at a state path of the view's instance */
-    readStream(path: unknown): Promise<StreamReadOutcome>;
+    /** Fetches the bytes of the referenced pieces of the record at a state path of the view's instance, as the text to write (`mediaWindow.ts`) */
+    fillWindow(recordPath: string, pieces: readonly MediaPiece[]): Promise<MediaWindowOutcome>;
     /** Has the server build the CSV of a `fileExport` (`source`, `name`, `request`) and saves it */
     exportFile(message: { source: unknown; name: unknown; request: unknown }): Promise<FileExportOutcome>;
 }
@@ -79,7 +79,7 @@ const VIEW_FRAME = '{"type":"view"';
 
 /**
  * The channel to the page's own server: the WebSocket, report and `/paths` routes of `startHttpServer`. `paths` is the
- * `/paths` URL of the view's instance (`data-paths`), under which its streams are uploaded and read; `run` (`test`) asks for the owner's test runs'
+ * `/paths` URL of the view's instance (`data-paths`), under which its media are uploaded and read; `run` (`test`) asks for the owner's test runs'
  * instance, which the server gives only to whoever may edit the app
  */
 export function directChannel(appId: string, viewId: string, viewKind: string, paths: string, run?: ViewRun): ViewChannel {
@@ -137,9 +137,9 @@ export function directChannel(appId: string, viewId: string, viewKind: string, p
         },
         upload: (requestId, file, onProgress) =>
             new Promise<UploadOutcome>((resolve) => {
-                const target = streamPathUrl(paths, file.path);
+                const target = mediaPathUrl(paths, file.path);
                 if (target === undefined) {
-                    resolve({ ok: false, code: 'not_found', message: 'No stream is uploaded at this path' });
+                    resolve({ ok: false, code: 'not_found', message: 'No record is uploaded at this path' });
                     return;
                 }
                 const form = new FormData();
@@ -171,7 +171,7 @@ export function directChannel(appId: string, viewId: string, viewKind: string, p
                 request.send(form);
             }),
         cancelUpload: (requestId) => uploads.get(requestId)?.abort(),
-        readStream: (path) => readStoredStream(paths, path, fetcher),
+        fillWindow: (recordPath, pieces) => fillPieces(paths, recordPath, pieces, fetcher),
         exportFile: (message) => exportRecordsFile(appId, message, fetcher, undefined, run)
     };
 }

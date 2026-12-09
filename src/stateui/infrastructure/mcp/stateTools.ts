@@ -1,6 +1,6 @@
-import { hashOfSource, isStreamRecord, readAll } from '../../../index.js';
+import { isMediaRecord } from '@punyts/stateui-app/core';
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
-import type { StreamEdge } from '../http/StreamEdge.js';
+import type { MediaEdge } from '../http/MediaEdge.js';
 import type { InstanceViews } from '../preview/InstanceViews.js';
 import { isRunTarget, RUN_APP_FIELDS, runName, runTargets } from './runTarget.js';
 import { defineInput, fail, READ_ONLY, statePath, succeed, WRITES } from './toolKit.js';
@@ -56,22 +56,21 @@ function elideLong(value: unknown): unknown {
     return value;
 }
 
-/** The picture types ui_state_get shows as an image when the path holds a stream record of one */
+/** The picture types ui_state_get shows as an image when the path holds a media record of one */
 const IMAGE_TYPES: readonly ToolImageType[] = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
 /** The largest picture ui_state_get shows, in bytes: a model takes images up to about 5 MB */
 export const MAX_STATE_IMAGE_BYTES = 4 * 1024 * 1024;
 
 /**
- * The image of a stream record, read from the owner's stream store: undefined for a value that is no picture's record;
+ * The image of a media record, its bytes read from the owner's byte tier: undefined for a value that is no picture's record;
  * a note instead of the image when the picture is too large or its bytes are not stored
  */
-async function imageOf(value: unknown, streams: Pick<StreamEdge, 'open'> | undefined): Promise<{ image?: ToolImage; note?: string } | undefined> {
-    if (streams === undefined || !isStreamRecord(value) || !IMAGE_TYPES.includes(value.type as ToolImageType)) return undefined;
-    if (value.size > MAX_STATE_IMAGE_BYTES) return { note: `The picture is ${value.size} bytes; at most ${MAX_STATE_IMAGE_BYTES} are shown` };
-    const hash = hashOfSource(value.source);
-    const content = hash === undefined ? undefined : await streams.open(hash);
-    if (content === undefined) return { note: 'The picture is not in the stream store' };
-    const bytes = await readAll(content);
+async function imageOf(value: unknown, streams: Pick<MediaEdge, 'found' | 'joined'> | undefined): Promise<{ image?: ToolImage; note?: string } | undefined> {
+    if (streams === undefined || !isMediaRecord(value) || !IMAGE_TYPES.includes(value.type as ToolImageType)) return undefined;
+    const size = streams.found(value)?.size ?? 0;
+    if (size > MAX_STATE_IMAGE_BYTES) return { note: `The picture is ${size} bytes; at most ${MAX_STATE_IMAGE_BYTES} are shown` };
+    const bytes = await streams.joined(value);
+    if (bytes === undefined) return { note: 'The bytes of the picture are not held' };
     return { image: { data: Buffer.from(bytes).toString('base64'), mimeType: value.type as ToolImageType } };
 }
 
@@ -86,8 +85,8 @@ function conflict(named: Record<string, unknown>, currentRevision: number): Tool
 export interface StateToolDependencies {
     readonly useCases: Pick<UiBuilderUseCases, 'findPartApp' | 'getPartState' | 'setPartState' | 'resetInstance'>;
     readonly instanceViews: Pick<InstanceViews, 'view'>;
-    /** The owner's streams: ui_state_get shows a picture's record as the image; absent, it returns the record only */
-    readonly streams?: Pick<StreamEdge, 'open'>;
+    /** The owner's media: ui_state_get shows a picture's media record as the image; absent, it returns the record only */
+    readonly streams?: Pick<MediaEdge, 'found' | 'joined'>;
 }
 
 /** The run-time state tools: read, set and reset the state of an app part's instance */

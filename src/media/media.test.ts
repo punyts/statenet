@@ -3,11 +3,10 @@ import { mkdir, mkdtemp, readdir, rm, utimes, writeFile } from 'node:fs/promises
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { collectStreams, streamIndexKey } from './collection.js';
-import { createFileStreamStore } from './FileStreamStore.js';
-import { hashOfSource, isStreamRecord, sourceOf, streamReferencesIn } from './records.js';
-import { readAll, STREAM_GRACE_MS, streamUsage } from './StreamStore.js';
-import type { StreamStore } from './StreamStore.js';
+import { BYTES_GRACE_MS, readAll } from '@punyts/state-sync/authority';
+import type { ByteStore } from '@punyts/state-sync/authority';
+import { collectBytes } from './collection.js';
+import { createFileByteStore } from './FileByteStore.js';
 import { importCsv, importedJsonProblem, importParagraphs, importText, parseCsv } from './textImport.js';
 
 const closers: Array<() => Promise<void>> = [];
@@ -16,11 +15,13 @@ afterEach(async () => {
     for (const close of closers.splice(0)) await close();
 });
 
-const fileStore = async (): Promise<{ store: StreamStore; dir: string }> => {
-    const dir = await mkdtemp(join(tmpdir(), 'streams-'));
+const fileStore = async (): Promise<{ store: ByteStore; dir: string }> => {
+    const dir = await mkdtemp(join(tmpdir(), 'bytes-'));
     closers.push(() => rm(dir, { recursive: true, force: true }));
-    return { store: createFileStreamStore(dir), dir };
+    return { store: createFileByteStore(dir), dir };
 };
+
+const usageOf = async (store: ByteStore, owner: string): Promise<number> => (await store.list(owner)).reduce((sum, stored) => sum + stored.size, 0);
 
 const bytes = (text: string): Uint8Array => new TextEncoder().encode(text);
 const sha = (data: Uint8Array): string => createHash('sha256').update(data).digest('hex');
@@ -29,40 +30,8 @@ async function* chunked(data: Uint8Array, size: number): AsyncIterable<Uint8Arra
     for (let offset = 0; offset < data.length; offset += size) yield data.subarray(offset, offset + size);
 }
 
-describe('stream records', () => {
-    it('should accept a record and refuse an old file reference, a bad source and extra keys', () => {
-        // Arrange
-        const hash = 'a'.repeat(64);
-        const record = { type: 'image/png', size: 10, source: sourceOf(hash), name: 'a.png', width: 2, height: 2 };
-
-        // Act
-        const accepted = isStreamRecord(record);
-
-        // Assert
-        expect(accepted).toBe(true);
-        expect(hashOfSource(record.source)).toBe(hash);
-        expect(isStreamRecord({ id: 'f1', name: 'a.png', size: 10, type: 'image/png' })).toBe(false);
-        expect(isStreamRecord({ ...record, source: `sha256:${'A'.repeat(64)}` })).toBe(false);
-        expect(isStreamRecord({ ...record, url: 'https://example.com' })).toBe(false);
-        expect(isStreamRecord({ ...record, size: -1 })).toBe(false);
-    });
-
-    it('should count the records that hold each hash anywhere in state', () => {
-        // Arrange
-        const one = { type: 'audio/mpeg', size: 4, source: sourceOf('1'.repeat(64)) };
-        const two = { type: 'model/gltf-binary', size: 8, source: sourceOf('2'.repeat(64)) };
-
-        // Act
-        const found = streamReferencesIn({ data: { media: { records: { r1: { clip: one }, r2: { clip: one } } } } }, { screens: { home: { children: { m: { src: two, list: [one] } } } } });
-
-        // Assert
-        expect(found.get('1'.repeat(64))).toEqual({ type: 'audio/mpeg', size: 4, count: 3 });
-        expect(found.get('2'.repeat(64))).toEqual({ type: 'model/gltf-binary', size: 8, count: 1 });
-    });
-});
-
-describe('file stream store', () => {
-    it('should put, stat, read and list a stream by owner and hash', async () => {
+describe('file byte store', () => {
+    it('should put, stat, read and list bytes by owner and hash', async () => {
         // Arrange
         const { store } = await fileStore();
         const data = bytes('hello streams');
@@ -103,11 +72,11 @@ describe('file stream store', () => {
         // Assert
         expect(again).toMatchObject({ kind: 'stored', created: false });
         expect(await store.list('7')).toHaveLength(1);
-        expect(await streamUsage(store, '7')).toBe(4);
+        expect(await usageOf(store, '7')).toBe(4);
         expect(await readdir(join(dir, '7', 'tmp'))).toEqual([]);
     });
 
-    it('should keep nothing of a stream over the limit or of an empty one', async () => {
+    it('should keep nothing of bytes over the limit or of an empty one', async () => {
         // Arrange
         const { store, dir } = await fileStore();
 
@@ -122,7 +91,7 @@ describe('file stream store', () => {
         expect(await readdir(join(dir, '7', 'tmp'))).toEqual([]);
     });
 
-    it('should remove a stream and refuse an owner or hash that is not a safe name', async () => {
+    it('should remove bytes and refuse an owner or hash that is not a safe name', async () => {
         // Arrange
         const { store } = await fileStore();
         const put = await store.put('7', bytes('gone'), 100);
@@ -139,7 +108,7 @@ describe('file stream store', () => {
     });
 });
 
-describe('file stream store under contention', () => {
+describe('file byte store under contention', () => {
     it('should keep bytes a later put stored again when a removal names the earlier put', async () => {
         // Arrange
         const { store } = await fileStore();
@@ -190,62 +159,47 @@ describe('file stream store under contention', () => {
     });
 });
 
-describe('collectStreams', () => {
+describe('collectBytes', () => {
     const stored = (hash: string, storedAt: number) => ({ hash, size: 10, storedAt });
     const now = Date.parse('2026-11-30T12:00:00.000Z');
 
-    it('should index held streams with their references and type', () => {
+    it('should keep referenced bytes and count them in the usage', () => {
         // Arrange
-        const references = new Map([['a'.repeat(64), { type: 'audio/mpeg', size: 10, count: 2 }]]);
+        const hash = 'a'.repeat(64);
 
         // Act
-        const collected = collectStreams({ previous: {}, references, stored: [stored('a'.repeat(64), now)], now });
+        const collected = collectBytes({ unreferencedSince: new Map(), referenced: new Set([hash]), stored: [stored(hash, now - 5 * BYTES_GRACE_MS)], now });
 
         // Assert
-        expect(collected.index).toEqual({ [streamIndexKey('a'.repeat(64))]: { size: 10, type: 'audio/mpeg', references: 2 } });
         expect(collected.remove).toEqual([]);
+        expect(collected.unreferencedSince.size).toBe(0);
         expect(collected.usage).toBe(10);
     });
 
-    it('should keep an unreferenced stream through the grace and remove it after', () => {
+    it('should keep unreferenced bytes through the grace and remove them after', () => {
         // Arrange
         const hash = 'b'.repeat(64);
-        const first = collectStreams({ previous: {}, references: new Map(), stored: [stored(hash, now - 2 * STREAM_GRACE_MS)], now });
+        const first = collectBytes({ unreferencedSince: new Map(), referenced: new Set(), stored: [stored(hash, now - 2 * BYTES_GRACE_MS)], now });
 
         // Act
-        const within = collectStreams({ previous: first.index, references: new Map(), stored: [stored(hash, now - 2 * STREAM_GRACE_MS)], now: now + STREAM_GRACE_MS - 1 });
-        const after = collectStreams({ previous: within.index, references: new Map(), stored: [stored(hash, now - 2 * STREAM_GRACE_MS)], now: now + STREAM_GRACE_MS });
+        const within = collectBytes({ unreferencedSince: first.unreferencedSince, referenced: new Set(), stored: [stored(hash, now - 2 * BYTES_GRACE_MS)], now: now + BYTES_GRACE_MS - 1 });
+        const after = collectBytes({ unreferencedSince: within.unreferencedSince, referenced: new Set(), stored: [stored(hash, now - 2 * BYTES_GRACE_MS)], now: now + BYTES_GRACE_MS });
 
         // Assert
-        expect(first.index[streamIndexKey(hash)]).toEqual({ size: 10, references: 0, unreferencedSince: new Date(now).toISOString() });
+        expect(first.unreferencedSince.get(hash)).toBe(now);
         expect(within.remove).toEqual([]);
         expect(after.remove).toEqual([hash]);
-        expect(after.index).toEqual({});
     });
 
-    it('should keep a stream stored within the grace even when it was unreferenced long before', () => {
+    it('should keep bytes stored within the grace even when they were unreferenced long before', () => {
         // Arrange
         const hash = 'c'.repeat(64);
-        const previous = { [streamIndexKey(hash)]: { size: 10, references: 0, unreferencedSince: new Date(now - 3 * STREAM_GRACE_MS).toISOString() } };
 
         // Act
-        const collected = collectStreams({ previous, references: new Map(), stored: [stored(hash, now - 1000)], now });
+        const collected = collectBytes({ unreferencedSince: new Map([[hash, now - 3 * BYTES_GRACE_MS]]), referenced: new Set(), stored: [stored(hash, now - 1000)], now });
 
         // Assert
         expect(collected.remove).toEqual([]);
-    });
-
-    it('should start the grace again when a stream is held again and then let go', () => {
-        // Arrange
-        const hash = 'd'.repeat(64);
-        const previous = { [streamIndexKey(hash)]: { size: 10, references: 1, type: 'video/mp4' } };
-
-        // Act
-        const collected = collectStreams({ previous, references: new Map(), stored: [stored(hash, now - 5 * STREAM_GRACE_MS)], now });
-
-        // Assert
-        expect(collected.remove).toEqual([]);
-        expect(collected.index[streamIndexKey(hash)]).toEqual({ size: 10, type: 'video/mp4', references: 0, unreferencedSince: new Date(now).toISOString() });
     });
 });
 
@@ -285,15 +239,15 @@ describe('text imports', () => {
         expect(importText('text/plain', 'just text')).toEqual({ paragraphs: { p1: 'just text' } });
     });
 
-    it('should refuse imported JSON that forges a stream record or has keys that reorder or reach a prototype', () => {
+    it('should refuse imported JSON that forges a byte reference or has keys that reorder or reach a prototype', () => {
         // Arrange
-        const forged = JSON.parse(`{"photo":{"type":"image/png","size":4,"source":"sha256:${'a'.repeat(64)}"}}`);
+        const forged = JSON.parse(`{"photo":{"type":"image/png","init":{"@bytes":"${'a'.repeat(64)}","size":4}}}`);
 
         // Act
         const problem = importedJsonProblem(forged);
 
         // Assert
-        expect(problem).toBe('$.photo holds a stream source');
+        expect(problem).toBe('$.photo.init holds a byte reference');
         expect(importedJsonProblem(JSON.parse('{"list":[{"__proto__":{"x":1}}]}'))).toBe('$.list[0] has a key that is not allowed');
         expect(importedJsonProblem({ items: { '1': 'one' } })).toBe('$.items has an integer-like key');
         expect(importedJsonProblem({ constructor: 1 })).toBe('$ has a key that is not allowed');

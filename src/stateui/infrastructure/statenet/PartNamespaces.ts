@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { report } from '@punyts/core';
 import { createAuthority } from '@punyts/state-sync/authority';
-import type { Authority, EpochStorage } from '@punyts/state-sync/authority';
+import type { Authority, AuthorityOptions, EpochStorage } from '@punyts/state-sync/authority';
 import type { Change, JsonValue as SyncValue } from '@punyts/state-sync';
 import type { PartNode } from '../../application/ports/PartNode.js';
 import { VERSION_KEY } from '@punyts/stateui-app/core';
@@ -80,7 +80,9 @@ export class PartNamespaces {
         private readonly ownerId: string,
         owners: OwnerNames = OWNER_IDS,
         private readonly now: () => Date = () => new Date(),
-        private readonly releases?: ReleasedBodies
+        private readonly releases?: ReleasedBodies,
+        /** Where the parts keep their byte values: the node's byte tier and the owner it keeps them for */
+        private readonly bytes?: AuthorityOptions['bytes']
     ) {
         this.owners = owners;
     }
@@ -119,7 +121,8 @@ export class PartNamespaces {
                 namespace: syncNamespaceOf(address),
                 createParents: true,
                 logLength: index ? 10 : PART_LOG_LENGTH,
-                storage: { load: () => this.store.load(address), save: (_namespace, stored) => this.store.save(address, stored, epoch) }
+                storage: { load: () => this.store.load(address), save: (_namespace, stored) => this.store.save(address, stored, epoch) },
+                ...(this.bytes !== undefined && { bytes: this.bytes })
             }).then((made) => {
                 if (index) this.guardIndex(made);
                 else if (!plain) this.attach(address, made);

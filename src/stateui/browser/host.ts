@@ -26,13 +26,16 @@
  * view moved arrives as a `navigate` command, since the runtime protects `$.route`. `?screen=<name>&params=<json>` in
  * the page URL navigates there once the app is ready.
  *
- * Streams (docs/design/statenet-media.md): an `upload` from the runtime goes through the channel to the `/paths` URL of
- * its state path (answered with `uploadProgress` and `uploaded`, the record's path and the record the server wrote), a
- * `streamRead` is read through it (`streamRead.ts`) and answered with `streamData`, its bytes in the transfer list, and a
+ * Media (docs/design/statenet-media.md, "Every byte is state"): an `upload` from the runtime goes through the channel to
+ * the `/paths` URL of its state path (answered with `uploadProgress` and `uploaded`, the record's path and the media
+ * record the server wrote). A `mediaWindow` over a record's segments is filled through it (`mediaWindow.ts`): the
+ * referenced segments in the window (and `init`) are fetched as one byte range and their base64url text written to the
+ * frame, one `write` each, then answered with `mediaWindowed`; while the window is open, segments appended in it are
+ * filled as they arrive, until `mediaWindowClose` or a new `load`. A
  * `fileExport` (`fileExport.ts`) is answered with `fileExported` once the page has saved the CSV the server built. An
  * upload and an export wait until the sync client has no change waiting for its ack (at most `SETTLE_MS`), so the
  * write before them (the list item an upload goes into, the edit an export shows) reaches the server first. The
- * runtime's `load` names the view's instance on `/paths` as `streams`, for the URLs of pictures, audio and video.
+ * runtime's `load` names the view's instance on `/paths` as `paths`, for the URLs of pictures, audio and video.
  * Ready, rendered and errors go to the server as reports.
  *
  * The page it runs in can take part: `data-host-keys` on the body names key chords (`mod+shift+e`, space-separated)
@@ -98,7 +101,8 @@ import { forgetListed } from './forgetListed.js';
 import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, isJson, isRecord, planDocumentUpdate } from './documentUpdate.js';
 import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
-import { streamsSource } from './streamRead.js';
+import { mediaPieces, pathsSource, windowPieces } from './mediaWindow.js';
+import type { MediaWindowOutcome } from './mediaWindow.js';
 import { BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
 import { renderedReport } from './renderedReport.js';
 import type { ServerMessage, ViewChannel } from './viewChannel.js';
@@ -212,6 +216,23 @@ function composed(state: ViewState): ViewState {
     return view;
 }
 
+/** The value at a path of a view state's `data`, `app` or `screens` */
+function stateValueAt(state: ViewState, path: string): Json | undefined {
+    const [, root, ...steps] = path.split('.');
+    let value: Json | undefined = root === 'data' ? state.data : root === 'app' ? state.app : root === 'screens' ? state.screens : undefined;
+    for (const step of steps) value = isRecord(value) ? value[step] : undefined;
+    return value;
+}
+
+/** A window the frame holds open over a record's segments: its range, the pieces filled by their reference, and whether a fill runs */
+interface OpenWindow {
+    from: string;
+    count: number;
+    readonly filled: Map<string, string>;
+    filling: boolean;
+    again: boolean;
+}
+
 /** The value at a path of a view state's `app` or `screens` */
 function valueAt(state: ViewState, path: string): Json | undefined {
     const [, root, ...steps] = path.split('.');
@@ -223,8 +244,12 @@ function valueAt(state: ViewState, path: string): Json | undefined {
 type ChangeOp = 'set' | 'replace' | 'merge' | 'delete';
 
 const PROTOCOL_VERSION = 1;
-/** The largest upload the runtime posts, its `MAX_STREAM_BYTES` */
-const MAX_STREAM_BYTES = 100 * 1024 * 1024;
+/** The largest upload the runtime posts, its `MAX_UPLOAD_BYTES` */
+const MAX_UPLOAD_BYTES = 100 * 1024 * 1024;
+/** The most segments one window holds, the runtime's `MAX_WINDOW_SEGMENTS` */
+const MAX_WINDOW_SEGMENTS = 64;
+/** A key of a segment */
+const SEGMENT_KEY = /^s(?:0|[1-9][0-9]*)$/;
 /** The hash that names a chunk script beside the runtime page, as `load.chunks` takes it */
 const CHUNK_HASH = /^[0-9a-f]{16}$/;
 /** Keys of a node that belong to the document, never to the synced state */
@@ -492,7 +517,7 @@ export class LiveView {
     readonly appId: string;
     readonly viewId = randomId();
     readonly viewKind: 'browser' | 'headless';
-    /** The `/paths` URL of the view's instance (`data-paths`), under which its streams are uploaded and read */
+    /** The `/paths` URL of the view's instance (`data-paths`), under which its media are uploaded and read */
     readonly paths: string;
     private readonly runtimeUrl: string;
     private readonly runtimeOrigin: string;
@@ -513,6 +538,8 @@ export class LiveView {
     private openAt: { screen: string; params?: Json } | undefined;
     /** The device's store, memory until `start` has opened IndexedDB */
     private store: LocalStore = createMemoryLocalStore();
+    /** The windows the frame holds open over records' segments, by their `segments` path (`onMediaWindow`) */
+    private readonly windows = new Map<string, OpenWindow>();
     private readonly nonce = createNonce();
     private client: SyncClient | undefined;
     private frame: HTMLIFrameElement | undefined;
@@ -708,7 +735,7 @@ export class LiveView {
         this.channel.report({ viewId: this.viewId, ...body });
     }
 
-    /** Posts to the runtime; the buffers in `transfer` move to the frame (`streamData`); in the page it takes the message as it is */
+    /** Posts to the runtime; the buffers in `transfer` move to the frame; in the page it takes the message as it is */
     private post(message: Record<string, unknown>, transfer: Transferable[] = []): void {
         if (this.surface === 'page') {
             this.runtime?.handle({ v: PROTOCOL_VERSION, nonce: this.nonce, ...message });
@@ -907,6 +934,7 @@ export class LiveView {
         // The view states are never changed in place (applyTo copies on write): shown shares what did not change
         this.shown = next;
         if (writes.length > 0) this.post({ type: 'write', writes });
+        if (this.windows.size > 0) this.refillWindows();
         // The runtime protects $.route: a route another view moved is followed with navigate
         if (moved && isRecord(next.route)) {
             const params = next.route['params'];
@@ -942,7 +970,9 @@ export class LiveView {
         // The mode, the language and the screen to open go with the document, so the first frame painted shows them
         const at = this.openAt;
         this.openAt = undefined;
-        const streams = streamsSource(this.body.dataset['paths'], this.body.dataset['grant'], window.location.href);
+        const paths = pathsSource(this.body.dataset['paths'], this.body.dataset['grant'], window.location.href);
+        // The windows of the frame before this load are gone with it
+        this.windows.clear();
         // The person's settings sit under their instance of the app: a mode or motion chosen inside it wins there
         const active: Record<string, string> = {};
         if (this.mode !== undefined && (this.modeAsked || !this.instanceChose('mode'))) active['mode'] = this.mode;
@@ -960,7 +990,7 @@ export class LiveView {
             ...(Object.keys(active).length > 0 && { active }),
             ...(this.locale !== undefined && { locale: this.locale }),
             ...(at !== undefined && { open: at }),
-            ...(streams !== undefined && { streams })
+            ...(paths !== undefined && { paths })
         });
         this.post({ type: 'write', writes: [{ path: '$.runtime.sync', value: this.syncStatus }, { path: '$.runtime.requests', value: this.requests }] });
         this.loaded = true;
@@ -1051,8 +1081,11 @@ export class LiveView {
             case 'uploadCancel':
                 if (typeof message['requestId'] === 'number') this.channel.cancelUpload(message['requestId']);
                 break;
-            case 'streamRead':
-                this.onStreamRead(message);
+            case 'mediaWindow':
+                this.onMediaWindow(message);
+                break;
+            case 'mediaWindowClose':
+                if (typeof message['path'] === 'string') this.windows.delete(message['path']);
                 break;
             case 'fileExport':
                 this.onFileExport(message);
@@ -1285,7 +1318,7 @@ export class LiveView {
         const data = message['data'];
         if (typeof requestId !== 'number' || typeof path !== 'string' || typeof name !== 'string' || typeof size !== 'number' || typeof mediaType !== 'string') return;
         if (!(data instanceof ArrayBuffer)) return;
-        if (size > MAX_STREAM_BYTES) {
+        if (size > MAX_UPLOAD_BYTES) {
             this.uploadFailed(requestId, 'too_large', 'The file is larger than 100 MiB');
             return;
         }
@@ -1300,14 +1333,64 @@ export class LiveView {
             });
     }
 
-    /** A component reads the stream of a record: fetched from the page's own origin and posted back as `streamData` with the bytes moved */
-    private onStreamRead(message: RuntimeMessage): void {
+    /**
+     * A component opens a window over the segments of a record (`<record>.segments`): the page fetches the referenced
+     * pieces in it and writes their text to the frame, then answers `mediaWindowed`. The runtime sends the union of its
+     * windows over a path, so a new range replaces the one before
+     */
+    private onMediaWindow(message: RuntimeMessage): void {
         const requestId = message['requestId'];
-        if (typeof requestId !== 'number') return;
-        void this.channel.readStream(message['path']).then((outcome) => {
-            if (outcome.ok) this.post({ type: 'streamData', requestId, ok: true, record: { ...outcome.record }, data: outcome.data }, [outcome.data]);
-            else this.post({ type: 'streamData', requestId, ok: false, code: outcome.code, message: outcome.message });
+        const path = message['path'];
+        const from = message['from'];
+        const count = message['count'];
+        if (typeof requestId !== 'number' || typeof path !== 'string' || !path.endsWith('.segments')) return;
+        if (typeof from !== 'string' || !SEGMENT_KEY.test(from) || typeof count !== 'number' || !Number.isInteger(count) || count < 1 || count > MAX_WINDOW_SEGMENTS) return;
+        const open = this.windows.get(path);
+        if (open === undefined) this.windows.set(path, { from, count, filled: new Map(), filling: false, again: false });
+        else {
+            open.from = from;
+            open.count = count;
+        }
+        void this.fillWindow(path).then((outcome) => {
+            if (outcome.ok) this.post({ type: 'mediaWindowed', requestId, ok: true });
+            else this.post({ type: 'mediaWindowed', requestId, ok: false, code: outcome.code, message: outcome.message });
         });
+    }
+
+    /**
+     * Fills the referenced pieces of an open window the frame does not have yet, by their reference: each piece's text in
+     * its own `write`. A fill asked for while one runs runs again after it
+     */
+    private async fillWindow(path: string): Promise<MediaWindowOutcome> {
+        const open = this.windows.get(path);
+        if (open === undefined) return { ok: true, writes: [] };
+        if (open.filling) {
+            open.again = true;
+            return { ok: true, writes: [] };
+        }
+        const recordPath = path.slice(0, -'.segments'.length);
+        const pieces = mediaPieces(stateValueAt(this.shown, recordPath));
+        if (pieces === undefined) return { ok: false, code: 'not_found', message: 'No record is at this path' };
+        const wanted = windowPieces(pieces, open.from, open.count).filter((piece) => open.filled.get(piece.key) !== piece.hash);
+        if (wanted.length === 0) return { ok: true, writes: [] };
+        open.filling = true;
+        const outcome = await this.channel.fillWindow(recordPath, wanted);
+        open.filling = false;
+        if (this.windows.get(path) !== open) return outcome;
+        if (outcome.ok) {
+            for (const piece of wanted) open.filled.set(piece.key, piece.hash ?? '');
+            for (const write of outcome.writes) this.post({ type: 'write', writes: [write] });
+        }
+        if (open.again) {
+            open.again = false;
+            void this.fillWindow(path);
+        }
+        return outcome;
+    }
+
+    /** After a synced state is shown: the open windows take the segments appended or replaced in them */
+    private refillWindows(): void {
+        for (const path of this.windows.keys()) void this.fillWindow(path);
     }
 
     /**

@@ -3,7 +3,7 @@ import type { ThemePresetSummary } from '../../application/ports/ThemePresets.js
 import type { UiBuilderUseCases } from '../../config/createUiBuilder.js';
 import { msSince } from '../msSince.js';
 import type { InstanceViews } from '../preview/InstanceViews.js';
-import type { StreamEdge } from '../http/StreamEdge.js';
+import type { MediaEdge } from '../http/MediaEdge.js';
 import type { LiveViews } from '../preview/LiveViews.js';
 import type { PreviewHub } from '../preview/PreviewHub.js';
 import type { PreviewBrowser } from '../preview/previewBrowser.js';
@@ -43,8 +43,8 @@ export interface WorkspaceToolDependencies {
     readonly instanceViews: Pick<InstanceViews, 'view' | 'namespace'>;
     /** The headless page, for ui_tree with rendered: true; absent, that answers browser-unavailable */
     readonly browser?: Pick<PreviewBrowser, 'rendered' | 'open'>;
-    /** The owner's streams, which ui_state_get reads a picture from */
-    readonly streamEdge?: Pick<StreamEdge, 'open'>;
+    /** The owner's media edge, which ui_state_get reads a picture from */
+    readonly mediaEdge?: Pick<MediaEdge, 'found' | 'joined'>;
 }
 
 /**
@@ -67,7 +67,7 @@ export function createWorkspaceTools(dependencies: WorkspaceToolDependencies): r
         ...createLogicTools(useCases),
         ...createComposedTools(useCases),
         ...createPatternTools(useCases),
-        ...createStateTools({ useCases, instanceViews, ...(dependencies.streamEdge !== undefined && { streams: dependencies.streamEdge }) }),
+        ...createStateTools({ useCases, instanceViews, ...(dependencies.mediaEdge !== undefined && { streams: dependencies.mediaEdge }) }),
         ...createRunTools({ useCases, hub, liveViews, calls, ...(effects !== undefined && { effects }), instanceViews, ...(authorities !== undefined && { logic: authorities }) })
     ].map(reportedTool);
 }

@@ -1,11 +1,11 @@
 import { resolve } from "node:path";
 import { exportSeed, fileSeedSource } from "./seed.js";
-import { createFileStreamStore } from "./streams/FileStreamStore.js";
+import { createFileByteStore } from "./media/FileByteStore.js";
 import { UsageError } from "./options.js";
 
 export const SEED_HELP_TEXT = `statenet seed: an owner's state as a seed folder (docs/design/statenet-seed.md)
 
-Usage: statenet seed export <owner> <dir> [--data-dir <dir>] [--streams-dir <dir>] [--allow-empty]
+Usage: statenet seed export <owner> <dir> [--data-dir <dir>] [--bytes-dir <dir>] [--allow-empty]
 
   export <owner> <dir>   Writes every namespace of <owner> that holds state to <dir>, one JSON file each
                          (<key>/<name>.json), replacing what <dir> held. Only the parts' keys are
@@ -15,10 +15,9 @@ Usage: statenet seed export <owner> <dir> [--data-dir <dir>] [--streams-dir <dir
                          <dir> may not be or hold the working folder or the data folder
   --data-dir <dir>       The statenet's data folder to read, which may be in use: what it saved is read
                          (env STATENET_DATA_DIR, default ./data)
-  --streams-dir <dir>    The owner's stream store (a file stream store, such as a stateui-mcp data
-                         folder's streams/): the bytes of the seed's stream records are written to
-                         <dir>/streams/<hash>. A seed that holds a stream record needs it
-                         (env STATENET_STREAMS_DIR)
+  --bytes-dir <dir>      The owner's byte store (a file byte store, such as a stateui-mcp data
+                         folder's bytes/): the seed's byte references are written as their bytes.
+                         A seed that holds a byte reference needs it (env STATENET_BYTES_DIR)
   --allow-empty          Write an owner that holds nothing as an empty folder (refused otherwise)
   -h, --help             Show this help
 `;
@@ -28,7 +27,7 @@ export interface SeedExportOptions {
     readonly owner: string;
     readonly dir: string;
     readonly dataDir: string;
-    readonly streamsDir?: string;
+    readonly bytesDir?: string;
     readonly allowEmpty: boolean;
 }
 
@@ -40,7 +39,7 @@ const OWNER = /^[0-9A-Za-z_-]{1,200}$/;
 /** Reads `statenet seed …` (the arguments after `seed`) and the environment */
 export const parseSeedOptions = (argv: readonly string[], env: Readonly<Record<string, string | undefined>>): SeedOptions => {
     let dataDir = env["STATENET_DATA_DIR"] ?? "./data";
-    let streamsDir = env["STATENET_STREAMS_DIR"];
+    let bytesDir = env["STATENET_BYTES_DIR"];
     let allowEmpty = false;
     const positional: string[] = [];
     for (let index = 0; index < argv.length; index++) {
@@ -52,10 +51,10 @@ export const parseSeedOptions = (argv: readonly string[], env: Readonly<Record<s
             dataDir = value;
             continue;
         }
-        if (argument === "--streams-dir" || argument.startsWith("--streams-dir=")) {
+        if (argument === "--bytes-dir" || argument.startsWith("--bytes-dir=")) {
             const value = argument.includes("=") ? argument.slice(argument.indexOf("=") + 1) : argv[++index];
-            if (value === undefined || value === "") throw new UsageError("--streams-dir needs a value");
-            streamsDir = value;
+            if (value === undefined || value === "") throw new UsageError("--bytes-dir needs a value");
+            bytesDir = value;
             continue;
         }
         if (argument === "--allow-empty") {
@@ -69,7 +68,7 @@ export const parseSeedOptions = (argv: readonly string[], env: Readonly<Record<s
     if (command !== "export") throw new UsageError(command === undefined ? "Name a seed command: export" : `Unknown seed command: ${command}`);
     if (owner === undefined || dir === undefined || rest.length > 0) throw new UsageError("seed export takes an owner and a folder");
     if (!OWNER.test(owner)) throw new UsageError(`Invalid owner: ${owner}`);
-    return { command, owner, dir: resolve(dir), dataDir: resolve(dataDir), ...(streamsDir !== undefined && streamsDir !== "" && { streamsDir: resolve(streamsDir) }), allowEmpty };
+    return { command, owner, dir: resolve(dir), dataDir: resolve(dataDir), ...(bytesDir !== undefined && bytesDir !== "" && { bytesDir: resolve(bytesDir) }), allowEmpty };
 };
 
 /** Runs `statenet seed …`; answers the exit code */
@@ -92,8 +91,8 @@ export const runSeed = async (argv: readonly string[], env: Readonly<Record<stri
     try {
         count = await exportSeed(fileSeedSource(options.dataDir), options.owner, options.dir, {
             allowEmpty: options.allowEmpty,
-            protect: [options.dataDir, ...(options.streamsDir === undefined ? [] : [options.streamsDir])],
-            ...(options.streamsDir !== undefined && { streamStore: createFileStreamStore(options.streamsDir) })
+            protect: [options.dataDir, ...(options.bytesDir === undefined ? [] : [options.bytesDir])],
+            ...(options.bytesDir !== undefined && { bytes: createFileByteStore(options.bytesDir) })
         });
     } catch (error) {
         err(`statenet seed export: ${error instanceof Error ? error.message : String(error)}\n`);

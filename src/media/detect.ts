@@ -42,7 +42,7 @@ export const ALLOWED_STREAM_TYPES: readonly string[] = Object.freeze([
     'video/webm'
 ]);
 
-/** The text types an upload is imported as state from, keeping no stream (`importText`) */
+/** The text types an upload is imported as state from, keeping no bytes (`importText`) */
 export const IMPORTED_TEXT_TYPES: readonly string[] = Object.freeze(['text/plain', 'text/csv', 'text/markdown', 'application/json']);
 
 /** Most bytes of text an upload imports as state (1 MiB); a larger text file is refused */
