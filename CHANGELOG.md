@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **The character guide names the look chain.** The `character` topic gives `look { bone, most?, chain? }`: the
+  look eases the bone and `chain - 1` bones above it to the camera and lets go of one behind. Covered by stateui-mcp's
+  `test/toolSet.test.ts`.
 - **The scene3d-surface topic names fur droop and bones.** The `material.fur` line gives `droop`, `bones` (a short face
   under a long coat) and a density that reads as hair, in fewer words. Fix: the scene3d-character topic had grown to
   2,159 characters with the look and heading lines, over the 2,000 cap; it is worded shorter. Test: stateui-mcp
