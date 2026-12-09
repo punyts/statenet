@@ -2,7 +2,7 @@ export * from "./FileNamespaceStorage.js";
 export * from "./loopback.js";
 export * from "./Statenet.js";
 /** Seeds: an owner's state as a folder, installed for an owner with nothing (docs/design/statenet-seed.md) */
-export { exportSeed, fileSeedSource, holdsUnder, installSeed, installSeedStreams, readSeed, readSeedStreams, SEED_HASH_PATH, seedHashOf, SEED_STREAMS, seedStreamsOf, RESERVED_OWNERS, SEED_DIR, SEED_KEYS, SEED_LEFT_OUT, SEED_OWNERS, SEED_REVISION_KEY, SEED_VERSION_KEY, seedDirOf, seedFileText, seedNamespaceProblem, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from "./seed.js";
+export { exportSeed, fileSeedSource, holdsUnder, installSeed, installSeedStreams, readSeed, readSeedStreams, builtSeedDirOf, installedSeedDirOf, SEED_HASH_PATH, seedHashOf, SEED_STREAMS, seedStreamsOf, RESERVED_OWNERS, SEED_DIR, SEED_KEYS, SEED_LEFT_OUT, SEED_OWNERS, SEED_REVISION_KEY, SEED_VERSION_KEY, seedDirOf, seedFileText, seedNamespaceProblem, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from "./seed.js";
 export type { ExportSeedOptions, InstallSeedOptions, Seed, SeedInstall, SeedNamespace, SeedStream, SeedSource, SeedTarget, WriteSeedOptions } from "./seed.js";
 export { parseSeedOptions, runSeed, SEED_HELP_TEXT } from "./seedCli.js";
 export type { SeedExportOptions, SeedOptions } from "./seedCli.js";

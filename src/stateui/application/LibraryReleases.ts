@@ -16,9 +16,12 @@ export const THEMES_ADDRESS_OWNER = 'themes';
 /** The shapes org's owner in a dotted address (`shapes.component.universal.bpmn.userTask`, docs/design/shapes-org.md) */
 export const SHAPES_ADDRESS_OWNER = 'shapes';
 
+/** The images org's owner in a dotted address (`images.bundle.textures`, docs/design/packs.md, "Images") */
+export const IMAGES_ADDRESS_OWNER = 'images';
+
 /**
  * An owner whose releases every other owner reads (docs/design/statenet-library.md, "Library reading across owners"):
- * the library (4), the theme org (5) and the shapes org (6)
+ * the library (4), the theme org (5), the shapes org (6) and the images org (8)
  */
 export interface PublicOwner {
     /** The owner's id */

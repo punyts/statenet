@@ -1,7 +1,7 @@
 import { report } from '@punyts/core';
-import { installSeedStreams, readSeed, readSeedStreams, SEED_OWNERS, seedDirOf } from '../../index.js';
+import { installedSeedDirOf, installSeedStreams, readSeed, readSeedStreams, SEED_OWNERS, seedDirOf } from '../../index.js';
 import type { Seed, SeedInstall, SeedStream, StreamStore } from '../../index.js';
-import { LIBRARY_OWNER_ID, SHAPES_OWNER_ID, THEMES_OWNER_ID } from './workspaceServices.js';
+import { IMAGES_OWNER_ID, LIBRARY_OWNER_ID, SHAPES_OWNER_ID, THEMES_OWNER_ID } from './workspaceServices.js';
 import { SeedPartError } from '../domain/starterId.js';
 import type { SeedInstallOptions } from '../domain/starterId.js';
 import type { UiPartRepository } from '../application/ports/UiPartRepository.js';
@@ -16,11 +16,12 @@ export const SHOWCASE_APP = 'component-showcase';
  */
 export const STARTER_SEEDS: readonly string[] = Object.freeze([SEED_OWNERS.showcase, SEED_OWNERS.demo]);
 
-/** The seed owners a stateui-mcp server installs beside its own owner (the library, the theme org, the shapes org): the owner's id and the seed it holds */
+/** The seed owners a stateui-mcp server installs beside its own owner (the library, the theme org, the shapes org, the images org): the owner's id and the seed it holds */
 export const SEED_OWNER_IDS: ReadonlyArray<readonly [string, string]> = Object.freeze([
     [LIBRARY_OWNER_ID, SEED_OWNERS.library] as const,
     [THEMES_OWNER_ID, SEED_OWNERS.themes] as const,
-    [SHAPES_OWNER_ID, SEED_OWNERS.shapes] as const
+    [SHAPES_OWNER_ID, SEED_OWNERS.shapes] as const,
+    [IMAGES_OWNER_ID, SEED_OWNERS.images] as const
 ]);
 
 /**
@@ -114,7 +115,7 @@ export interface SeedOwnerServices {
 export async function installSeedOwners(
     services: SeedOwnerServices,
     report: UseCaseReport,
-    owners: ReadonlyArray<readonly [string, string]> = SEED_OWNER_IDS.map(([ownerId, owner]) => [ownerId, seedDirOf(owner)] as const)
+    owners: ReadonlyArray<readonly [string, string]> = SEED_OWNER_IDS.map(([ownerId, owner]) => [ownerId, installedSeedDirOf(owner)] as const)
 ): Promise<boolean> {
     const install = services.installSeedOwner;
     if (install === undefined) return false;

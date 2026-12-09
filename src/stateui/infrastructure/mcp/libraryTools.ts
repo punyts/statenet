@@ -60,7 +60,7 @@ const VERSION = defineInput({
 
 const PARTS_SEARCH = defineInput({
     need: { type: 'string', required: true, description: 'What the records are for, in plain words ("the people a company deals with", "units of length")' },
-    kinds: { type: 'json', schema: { type: 'array', items: { type: 'string', enum: LIBRARY_KINDS } }, description: 'The kinds to search; models, references, lenses and bundles by default, every kind in the library' },
+    kinds: { type: 'json', schema: { type: 'array', items: { type: 'string', enum: LIBRARY_KINDS } }, description: 'The kinds to search; models, references, lenses and bundles by default, every kind in the library (of datasets only the images org images, unless data is asked for)' },
     library: { type: 'boolean', description: 'true searches the library\'s released parts (any owner may take them with ui_version take) instead of your own' },
     limit: { type: 'integer', minimum: 1, maximum: 50, description: 'At most this many hits (10 by default)' }
 });

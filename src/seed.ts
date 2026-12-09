@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
 import { access, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -17,7 +18,7 @@ const CATEGORY = "statenet.seed";
  * The seed owners (docs/design/statenet-seed.md, "Seeds"): numbers 1 to 99 of the reserved range below
  * `RESERVED_OWNERS`, which no person or org is given. An edge keeps its own owners from 100 up (Magnetic's pages are 100)
  */
-export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3", library: "4", themes: "5", shapes: "6" });
+export const SEED_OWNERS = Object.freeze({ system: "1", demo: "2", showcase: "3", library: "4", themes: "5", shapes: "6", images: "8" });
 
 /** Owners below this number are the statenet's own: seed owners and those an edge keeps for itself */
 export const RESERVED_OWNERS = 1_000_000_000;
@@ -97,6 +98,18 @@ export const SEED_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "
 
 /** The folder of a seed owner's snapshot in the package: `seed/<owner>` */
 export const seedDirOf = (owner: string): string => join(SEED_DIR, owner);
+
+/**
+ * The folder of a seed built on this machine and never committed (`seed/built/<owner>`, ignored by git): the images
+ * org's whole seed, too large for git, is built there by stateui-mcp's `images:build` (docs/design/packs.md, "Images")
+ */
+export const builtSeedDirOf = (owner: string): string => join(SEED_DIR, "built", owner);
+
+/**
+ * The folder a seed owner is installed from: its built seed when one was built here (`builtSeedDirOf`), else its
+ * committed seed (`seedDirOf`), which for the images org is a small sample
+ */
+export const installedSeedDirOf = (owner: string): string => (existsSync(builtSeedDirOf(owner)) ? builtSeedDirOf(owner) : seedDirOf(owner));
 
 const isObject = (value: unknown): value is JsonObject => typeof value === "object" && value !== null && !Array.isArray(value);
 

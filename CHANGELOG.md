@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **The images org, owner 8.** `SEED_OWNERS.images` is `"8"` (workspace `00000000-0000-4000-8000-000000000008`,
+  address owner `images`), a public owner installed with the seed owners and fixed in the edge's workspaces. A built
+  seed in `seed/built/<owner>` (git-ignored, `builtSeedDirOf`) is installed in place of the committed `seed/<owner>`
+  (`installedSeedDirOf`); `seed/8` is the committed sample. Library search with no kinds reads the images org's
+  images (datasets of `universal.media.image`), named by title, summarized by alt text, with their purposes and tags;
+  other datasets only when `data` is asked for. Tests: `src/seed.test.ts`; stateui-mcp `test/images.test.ts`.
 - **The guide has a scene3d-travel topic.** It says how a character walks to a spot along `route` (mesh nodes and
   groups as obstacles, a run timed by its length), how a key raises a marker, what settle carries, how layers play on
   some bones, how `overlaps` and `hits` check nodes against each other, and that sin, cos and atan2 work in degrees

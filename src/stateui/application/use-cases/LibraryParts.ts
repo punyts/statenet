@@ -16,8 +16,15 @@ import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import type { WritePart, WritePartResult } from './WritePart.js';
 
-/** The kinds `ui_parts_search` reads: the owner's models, reference sets, lenses and bundles by default, the public owners' (the library, the theme org) all eight */
-export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'bundles'] as const;
+/**
+ * The kinds `ui_parts_search` reads: the owner's models, reference sets, lenses and bundles by default; the public
+ * owners' (the library, the orgs) every kind but datasets, and of datasets only the images org's images (datasets of the
+ * `image` model) unless `data` is asked for
+ */
+export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'bundles', 'data'] as const;
+
+/** The model of the images org's records: a dataset of it is an image, searched by its title, alt text, tags and purposes */
+export const IMAGE_MODEL = 'universal.media.image';
 
 /** The kinds an owner's own search reads by default */
 const OWN_KINDS: readonly LibraryKind[] = ['models', 'references', 'lenses', 'bundles'];
@@ -241,9 +248,40 @@ function strings(value: unknown): string[] {
     return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 
-/** The search texts of one part: its purposes, name (and a bundle's title), summary, and field names, codes and labels; a bundle's sources and the names of its parts */
+/** The records of a dataset's body (`records`, or `data.records` as a namespace holds them), or none */
+function recordsOf(body: JsonObject): JsonObject[] {
+    const data = body['data'];
+    const records = isJsonObject(body['records']) ? body['records'] : isJsonObject(data) ? data['records'] : undefined;
+    return isJsonObject(records) ? Object.values(records).filter(isJsonObject) : [];
+}
+
+/** The summary of a part: its `summary`, or for an image (a dataset of `image` records) its first record's title and alt text */
+function summaryOf(body: JsonObject): string | undefined {
+    if (typeof body['summary'] === 'string') return body['summary'];
+    const record = recordsOf(body)[0];
+    if (body['model'] !== IMAGE_MODEL || record === undefined) return undefined;
+    const text = [record['title'], record['alt']].filter((item): item is string => typeof item === 'string' && item !== '');
+    return text.length > 0 ? text.join(': ') : undefined;
+}
+
+/**
+ * The search texts of one part: its purposes, name (and a bundle's title), summary, and field names, codes and labels; a
+ * bundle's sources and the names of its parts; an image's (a dataset of `image` records) title, alt text, tags and
+ * purposes
+ */
 function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry {
     const properties: string[] = [];
+    const purposes = strings(body['purposes']);
+    const names = typeof body['title'] === 'string' ? [name, body['title']] : [name];
+    const summaries = typeof body['summary'] === 'string' ? [body['summary']] : [];
+    if (kind === 'data' && body['model'] === IMAGE_MODEL) {
+        for (const record of recordsOf(body)) {
+            if (typeof record['title'] === 'string') names.push(record['title']);
+            if (typeof record['alt'] === 'string') summaries.push(record['alt']);
+            purposes.push(...strings(record['purposes']));
+            properties.push(...strings(record['tags']));
+        }
+    }
     const words = (holder: unknown): void => {
         if (!isJsonObject(holder as JsonValue)) return;
         for (const [key, value] of Object.entries(holder as JsonObject)) {
@@ -262,7 +300,7 @@ function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry
     for (const names of Object.values(isJsonObject(body['parts']) ? body['parts'] : {})) properties.push(...strings(names));
     return {
         id: `${kind}/${name}`,
-        fields: { purposes: strings(body['purposes']), name: typeof body['title'] === 'string' ? [name, body['title']] : [name], summary: typeof body['summary'] === 'string' ? [body['summary']] : [], properties }
+        fields: { purposes, name: names, summary: summaries, properties }
     };
 }
 
@@ -288,7 +326,7 @@ export class SearchParts {
                 if (part === undefined) continue;
                 const body = part.body as unknown as JsonObject;
                 entries.push(entryOf(kind, summary.name, body));
-                summaries.set(`${kind}/${summary.name}`, typeof body['summary'] === 'string' ? body['summary'] : undefined);
+                summaries.set(`${kind}/${summary.name}`, summaryOf(body));
                 if (isJsonObject(body['terms'])) termsOf.set(`${kind}/${summary.name}`, body['terms']);
             }
         }
@@ -305,14 +343,18 @@ export class SearchParts {
     private async searchLibrary(input: { readonly need: string; readonly kinds?: readonly LibraryKind[]; readonly limit?: number }): Promise<readonly PartHit[] | undefined> {
         if (this.library === undefined) return undefined;
         const releases = new Map<string, ReleasedBody>();
-        for (const release of await this.library.latest(input.kinds ?? LIBRARY_KINDS)) releases.set(`${release.kind}/${release.name}`, release);
+        for (const release of await this.library.latest(input.kinds ?? LIBRARY_KINDS)) {
+            // without kinds, a dataset is searched only when it is an image: the library's sample datasets are found through their bundles
+            if (input.kinds === undefined && release.kind === 'data' && release.body['model'] !== IMAGE_MODEL) continue;
+            releases.set(`${release.kind}/${release.name}`, release);
+        }
         const entries = [...releases.values()].map((release) => entryOf(release.kind as LibraryKind, release.name, release.body));
         return createSearchIndex(entries)
             .search(input.need, input.limit ?? 10)
             .flatMap((hit) => {
                 const release = releases.get(hit.id);
                 if (release === undefined) return [];
-                const summary = typeof release.body['summary'] === 'string' ? release.body['summary'] : undefined;
+                const summary = summaryOf(release.body);
                 const from = (this.library as LibraryReleases).fromOf(release);
                 const terms = release.body['terms'];
                 return [{ kind: release.kind as LibraryKind, name: release.name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched, from, version: release.version, ...(isJsonObject(terms) && { terms }) }];

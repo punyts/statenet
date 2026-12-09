@@ -8,7 +8,7 @@ import type { StateUiServices } from '../../stateui/index.js';
 import type { EdgeBackend, EdgeSearch } from './backend.js';
 import type { AccountStore, BudgetStore, ConnectionStore, EdgeStores, GrantStore, OrgDomainStore, OrgPolicyStore, OrgSamlStore, OrgSsoStore, OrgStore, OwnerKeyStore, SessionStore } from '../stores/index.js';
 import type { AppLogicLimits, InstanceNamespaceStore, PartKind, ServicesStorage } from '../../stateui/index.js';
-import { createAggregate, createLocalNode, SEED_OWNERS, seedDirOf } from '../../index.js';
+import { createAggregate, createLocalNode, installedSeedDirOf, SEED_OWNERS } from '../../index.js';
 import type { LocalNode, WriteTokenPolicy } from '../../index.js';
 import type { Authority, EpochStorage } from '@punyts/state-sync/authority';
 import { isReported, report } from '@punyts/core';
@@ -67,7 +67,7 @@ import { orgTextsOf } from '../http/orgText.js';
 import { bindingsOf, childPlacements, copiedTree, isUnsafeOperation, scopePartsFor, layoutTypeOf, logicOf, nameClashes, nodeAt, ownSettings, parentPath, appScopeOf, scopeOf, screensOf, slotsOf, titleOf, treeOf } from '../inspector/editInfo.js';
 import type { ScopeParts } from '../inspector/editInfo.js';
 import type { Shapes } from '../inspector/editInfo.js';
-import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, SHAPES_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
+import { COMPONENT_CATEGORIES, DEMO_WORKSPACE_ID, IMAGES_WORKSPACE_ID, isMadeAppId, LIBRARY_WORKSPACE_ID, SHAPES_WORKSPACE_ID, THEMES_WORKSPACE_ID, MAX_NODE_OPERATIONS, PAGES_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, SYSTEM_USER_ID } from '../inspector/constants.js';
 import { appLanguages, isLanguageCode, LAYOUTS, matchLanguage } from '@punyts/stateui-app/core';
 import { EDITOR, EDITOR_APP, EDITOR_MODELS, EditorApps } from '../editor/EditorApp.js';
 import { isBlankApp, STARTER_APP_LAYOUT, starterScreen } from '../editor/StarterScreen.js';
@@ -190,14 +190,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** The workspaces no person owns, which never get the starters */
-const FIXED_WORKSPACES: ReadonlySet<string> = new Set([SYSTEM_USER_ID, PAGES_WORKSPACE_ID, DEMO_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, LIBRARY_WORKSPACE_ID, THEMES_WORKSPACE_ID, SHAPES_WORKSPACE_ID]);
+const FIXED_WORKSPACES: ReadonlySet<string> = new Set([SYSTEM_USER_ID, PAGES_WORKSPACE_ID, DEMO_WORKSPACE_ID, SHOWCASE_WORKSPACE_ID, LIBRARY_WORKSPACE_ID, THEMES_WORKSPACE_ID, SHAPES_WORKSPACE_ID, IMAGES_WORKSPACE_ID]);
 /** The seed owners' workspaces and the seed each holds; the library's and the orgs' parts keep their releases (`@version`) */
 const SEED_WORKSPACES: ReadonlyArray<readonly [string, string]> = [
     [DEMO_WORKSPACE_ID, SEED_OWNERS.demo],
     [SHOWCASE_WORKSPACE_ID, SEED_OWNERS.showcase],
     [LIBRARY_WORKSPACE_ID, SEED_OWNERS.library],
     [THEMES_WORKSPACE_ID, SEED_OWNERS.themes],
-    [SHAPES_WORKSPACE_ID, SEED_OWNERS.shapes]
+    [SHAPES_WORKSPACE_ID, SEED_OWNERS.shapes],
+    [IMAGES_WORKSPACE_ID, SEED_OWNERS.images]
 ];
 /**
  * The app a request is about: `/apps/<id>…`, or a stream record of an instance of it by its statenet path,
@@ -899,7 +900,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         // the system seed's owner (owner 1, the product's pages) at every start, whatever the starter
         const seedWorkspaces: ReadonlyArray<readonly [string, string, string]> = [
             [SYSTEM_USER_ID, SEED_OWNERS.system, options.systemSeed],
-            ...((options.starter ?? 'showcase') === 'showcase' ? SEED_WORKSPACES.map(([workspaceId, owner]) => [workspaceId, owner, seedDirOf(owner)] as const) : [])
+            ...((options.starter ?? 'showcase') === 'showcase' ? SEED_WORKSPACES.map(([workspaceId, owner]) => [workspaceId, owner, installedSeedDirOf(owner)] as const) : [])
         ];
         await exclusive('seed-owners', async () => {
             for (const [workspaceId, owner, dir] of seedWorkspaces) {

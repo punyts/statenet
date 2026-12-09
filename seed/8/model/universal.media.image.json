@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "f625834f-914d-5d20-91c8-c33a3e79cea1",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A picture in state: its title, alt text, tags and purposes, its source and licence, and its raster blocks",
+  "purposes": [
+    "picture",
+    "texture",
+    "background",
+    "pattern",
+    "photo"
+  ],
+  "fields": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "embed": true
+    },
+    "alt": {
+      "type": "string",
+      "default": "",
+      "embed": true
+    },
+    "tags": {
+      "type": "array",
+      "default": []
+    },
+    "purposes": {
+      "type": "array",
+      "default": []
+    },
+    "focal": {
+      "type": "object",
+      "default": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "description": "The point to keep in view when the picture is cropped, in 0..1 of its width and height"
+    },
+    "colors": {
+      "type": "array",
+      "default": [],
+      "description": "The most common colours, #rrggbb, most common first"
+    },
+    "source": {
+      "type": "string",
+      "default": ""
+    },
+    "licence": {
+      "type": "string",
+      "default": ""
+    },
+    "credit": {
+      "type": "string",
+      "default": ""
+    },
+    "width": {
+      "type": "integer",
+      "required": true
+    },
+    "height": {
+      "type": "integer",
+      "required": true
+    },
+    "block": {
+      "type": "integer",
+      "required": true
+    },
+    "pixel": {
+      "type": "string",
+      "required": true
+    },
+    "pixels": {
+      "type": "object",
+      "required": true,
+      "description": "The blocks, r<row>.c<col>: #rrggbbaa, deflate: or webp: and base64url"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d35c54255e00d9a82722b78bd566fd5b514697c975b0188a4dad1ad440e1609f"
+  }
+}
