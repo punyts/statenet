@@ -21,7 +21,7 @@ import type { WritePart, WritePartResult } from './WritePart.js';
  * owners' (the library, the orgs) every kind but datasets, and of datasets only the images org's images (datasets of the
  * `image` model) unless `data` is asked for
  */
-export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'bundles', 'data'] as const;
+export const LIBRARY_KINDS = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'icons', 'bundles', 'data'] as const;
 
 /** The model of the images org's records: a dataset of it is an image, searched by its title, alt text, tags and purposes */
 export const IMAGE_MODEL = 'universal.media.image';
@@ -267,7 +267,7 @@ function summaryOf(body: JsonObject): string | undefined {
 /**
  * The search texts of one part: its purposes, name (and a bundle's title), summary, and field names, codes and labels; a
  * bundle's sources and the names of its parts; an image's (a dataset of `image` records) title, alt text, tags and
- * purposes
+ * purposes; an icon's tags and category
  */
 function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry {
     const properties: string[] = [];
@@ -296,7 +296,8 @@ function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry
         if (isJsonObject(subtype[1])) words(subtype[1]['fields']);
     }
     for (const key of ['from', 'to', 'roleOf', 'extends']) if (typeof body[key] === 'string') properties.push(body[key] as string);
-    properties.push(...strings(body['sources']));
+    properties.push(...strings(body['sources']), ...strings(body['tags']));
+    if (typeof body['category'] === 'string') properties.push(body['category']);
     for (const names of Object.values(isJsonObject(body['parts']) ? body['parts'] : {})) properties.push(...strings(names));
     return {
         id: `${kind}/${name}`,

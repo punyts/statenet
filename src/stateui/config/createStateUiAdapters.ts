@@ -34,7 +34,7 @@ export interface StateUiAdapterOptions {
 /** The adapters over one loaded component library (`StateUiLibrary`) */
 export function createStateUiAdapters(components: StateUiLibrary, options: StateUiAdapterOptions = {}): StateUiAdapters {
     const catalogFile = components.catalog;
-    const catalog = new StateUiComponentCatalog(catalogFile, components.icons, components.iconNames);
+    const catalog = new StateUiComponentCatalog(catalogFile, components.icons);
     const functions = new FunctionTable(options.functions ?? []);
     const validator = new StateUiAppValidator(catalogFile, (name) => catalog.isIconName(name), (name, code) => components.overlay(name, code), functions);
     // The catalog file is the library's own `catalog.json`: each entry fits `CatalogComponent`

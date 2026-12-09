@@ -1,4 +1,4 @@
-import type { PartRef, PartSource } from '@punyts/stateui-app/core';
+import { MAX_APP_ICONS, type PartRef, type PartSource } from '@punyts/stateui-app/core';
 import type { PartKind } from '../domain/partName.js';
 import { partReferences } from '../domain/partReferences.js';
 import type { UiPartRepository } from './ports/UiPartRepository.js';
@@ -18,9 +18,10 @@ const SOURCE_KEYS: Partial<Record<PartKind, keyof PartSource>> = {
  * The owner parts reachable from `start`, loaded into a `PartSource`: each part found brings in the parts it names
  * (a module's models, a dataset's model, a component's nested components). Names the owner has no part of (library
  * components, missing parts) are left out, so assembling reports them; when one is missing, every part of its kind is
- * loaded too, so the error can name the nearest names the owner has
+ * loaded too, so the error can name the nearest names the owner has. Given the body being assembled (an app, or the
+ * component or pattern a probe app holds), the owner's icon parts it or any loaded part names are loaded too (`icons`)
  */
-export async function loadPartSource(parts: UiPartRepository, start: readonly PartRef[]): Promise<PartSource> {
+export async function loadPartSource(parts: UiPartRepository, start: readonly PartRef[], body?: unknown): Promise<PartSource> {
     const source: Record<string, Record<string, unknown>> = {};
     const seen = new Set<string>();
     // The names of each kind, listed once: a name the owner has no part of is known without reading it
@@ -49,5 +50,36 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
         (source[key] ??= {})[ref.name] = part.body;
         queue.push(...partReferences(ref.kind, part.body));
     }
+    if (body !== undefined) {
+        const icons = await namedIcons(parts, [body, ...Object.values(source).flatMap((kind) => Object.values(kind))]);
+        if (Object.keys(icons).length > 0) source['icons'] = icons;
+    }
     return source as PartSource;
+}
+
+/** Every string under `value`: the candidates for icon names, as a node may name an icon under any icon-typed property */
+export function stringsOf(value: unknown, into: Set<string>): void {
+    if (typeof value === 'string') into.add(value);
+    else if (Array.isArray(value)) for (const item of value) stringsOf(item, into);
+    else if (typeof value === 'object' && value !== null) for (const item of Object.values(value)) stringsOf(item, into);
+}
+
+/**
+ * The owner's icon parts (their own and the ones they link) that the bodies name: a string anywhere in them that is the
+ * name of an icon part. They ride in the assembled document's `icons`, so they win over the icons org's of the same name.
+ * The owner's own come before the ones they link (a taken pack), up to `MAX_APP_ICONS`: a linked org icon the cap leaves
+ * out still resolves through the org
+ */
+async function namedIcons(parts: UiPartRepository, bodies: readonly unknown[]): Promise<Record<string, unknown>> {
+    const owned = (await parts.list('icons')).map(({ name }) => name);
+    if (owned.length === 0) return {};
+    const strings = new Set<string>();
+    for (const body of bodies) stringsOf(body, strings);
+    const own: [string, unknown][] = [];
+    const linked: [string, unknown][] = [];
+    for (const name of owned.filter((icon) => strings.has(icon)).sort()) {
+        const part = await parts.findByName('icons', name);
+        if (part !== undefined) (part.link === undefined ? own : linked).push([name, part.body]);
+    }
+    return Object.fromEntries([...own, ...linked].slice(0, MAX_APP_ICONS));
 }

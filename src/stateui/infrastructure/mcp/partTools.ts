@@ -13,7 +13,7 @@ const KIND = {
     type: 'string',
     enum: LIST_KINDS,
     required: true,
-    description: 'apps, themes, logic (modules), models, references (reference sets), lenses, data (datasets), components, patterns, bundles, or screens (of the app named by app)'
+    description: 'apps, themes, logic (modules), models, references (reference sets), lenses, data (datasets), components, patterns, icons, bundles, or screens (of the app named by app)'
 } as const;
 const NAME = { type: 'string', required: true, description: 'The part name (a slug such as "order-form", or dotted such as "common.party.person"), or the screen name with kind "screens"' } as const;
 const APP = { type: 'string', description: 'With kind "screens": the app whose screens these are' } as const;

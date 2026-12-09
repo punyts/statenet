@@ -42,7 +42,7 @@ export class ValidatePartApp {
             this.report.info('Part app validate', { app, outcome: 'not-found' });
             return { kind: 'not-found', app };
         }
-        const source = await loadPartSource(this.parts, partReferences('apps', part.body));
+        const source = await loadPartSource(this.parts, partReferences('apps', part.body), part.body);
         const all = this.validator.validateAssembled(part.body, source, app);
         const errors = all.filter(isBlockingError);
         const warnings = all.filter((error) => !isBlockingError(error));

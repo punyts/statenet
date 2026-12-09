@@ -15,6 +15,7 @@ export const PART_KIND_WORDS: Readonly<Record<PartKind, string>> = {
     data: 'dataset',
     components: 'component',
     patterns: 'pattern',
+    icons: 'icon',
     bundles: 'bundle'
 };
 

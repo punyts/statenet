@@ -1,3 +1,6 @@
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { SEED_OWNERS, seedDirOf } from '../../seed.js';
 import type { JsonObject } from '../domain/JsonValue.js';
 import type { InstanceCatalog } from './sync/AppAuthorities.js';
 
@@ -63,15 +66,9 @@ export function isCatalogFile(value: unknown): value is CatalogFile {
     return typeof theme === 'object' && theme !== null && Array.isArray(theme.tokens) && typeof theme.overlays === 'object' && theme.overlays !== null;
 }
 
-export function isIconsFile(value: unknown): value is IconsFile {
-    if (typeof value !== 'object' || value === null) return false;
-    const file = value as { icons?: unknown; aliases?: unknown };
-    return typeof file.icons === 'object' && file.icons !== null && typeof file.aliases === 'object' && file.aliases !== null;
-}
-
 /**
- * One path of an icon (the shape of `icons.json` of `@punyts/stateui-components`). A plain string is the path data;
- * the object form styles one outline path on its own
+ * One path of an icon (an icon part's `outline` or `filled`). A plain string is the path data; the object form styles
+ * one outline path on its own
  */
 export type IconPath = string | { readonly d: string; readonly fill?: true; readonly stroke?: false; readonly opacity?: number };
 
@@ -83,21 +80,14 @@ export interface IconEntry {
     readonly filled?: readonly IconPath[];
 }
 
-/** The shape of `icons.json`. The icon name is the key of `icons` */
+/**
+ * The icons org's icons (`SEED_OWNERS.icons`), read from its seed: every icon part by name, and the packs (its bundles)
+ * by name with the icon names each holds. An app takes every pack of the icons org: a name an app sets is the owner's
+ * icon part, or one of these
+ */
 export interface IconsFile {
-    readonly tablerVersion: string;
-    readonly aliases: Readonly<Record<string, string>>;
     readonly icons: Readonly<Record<string, IconEntry>>;
-}
-
-/** The name lookups over one `icons.json` (`createIconNames` of `@punyts/stateui-components`) */
-export interface IconNames {
-    /** True for an icon name or an alias */
-    isIconName(name: string): boolean;
-    /** The icon name a name draws: the name itself, or the target of an alias; undefined for an unknown name */
-    resolve(name: string): string | undefined;
-    /** True when the name (or its alias target) has a filled variant */
-    hasFilled(name: string): boolean;
+    readonly packs: Readonly<Record<string, readonly string[]>>;
 }
 
 /**
@@ -107,11 +97,9 @@ export interface IconNames {
 export interface StateUiLibrary {
     /** `catalog.json`: the components, the theme tokens and overlays and the patterns */
     readonly catalog: CatalogFile;
-    /** `icons.json` */
+    /** The icons org's icons and packs, read from its seed (`readIconSeed`) */
     readonly icons: IconsFile;
-    /** The name lookups over `icons` */
-    readonly iconNames: IconNames;
-    /** The icons the runtime page ships, so an app response leaves their path data out */
+    /** The icons the runtime page ships (the core pack), so an app response leaves their path data out */
     readonly coreIconNames: readonly string[];
     /** The components' own function catalog, installed before the operator's */
     readonly functions: InstanceCatalog;
@@ -126,24 +114,21 @@ export interface StateUiLibrary {
 export interface ComponentPackage {
     readonly COMPONENT_FUNCTIONS: InstanceCatalog;
     readonly CORE_ICON_NAMES: readonly string[];
-    createIconNames(icons: IconsFile): IconNames;
 }
 
 /**
  * Reads the component library from its package: `json(file)` reads one of the package's JSON files (`catalog.json`,
- * `icons.json`, `components/<name>.locale.<code>.json`) and throws when it is missing. Each file is read once
+ * `components/<name>.locale.<code>.json`) and throws when it is missing. Each file is read once. The icons are the icons
+ * org's, from its seed (`icons`, `readIconSeed` by default)
  */
-export function readStateUiLibrary(components: ComponentPackage, json: (file: string) => unknown): StateUiLibrary {
+export function readStateUiLibrary(components: ComponentPackage, json: (file: string) => unknown, icons: IconsFile = readIconSeed()): StateUiLibrary {
     const catalog = json('catalog.json');
     if (!isCatalogFile(catalog)) throw new Error('@punyts/stateui-components/catalog.json has no components list, patterns list and theme section; rebuild @punyts/stateui-components');
     if (!hasSearchKeys(catalog.components)) throw new Error('@punyts/stateui-components/catalog.json has components without "category" or "purposes"; rebuild @punyts/stateui-components');
-    const icons = json('icons.json');
-    if (!isIconsFile(icons)) throw new Error('@punyts/stateui-components/icons.json has no icons list');
     const overlays = new Map<string, JsonObject | undefined>();
     return {
         catalog,
         icons,
-        iconNames: components.createIconNames(icons),
         coreIconNames: components.CORE_ICON_NAMES,
         functions: components.COMPONENT_FUNCTIONS,
         overlay: (name, code) => {
@@ -161,4 +146,40 @@ export function readStateUiLibrary(components: ComponentPackage, json: (file: st
             return overlays.get(key);
         }
     };
+}
+
+function isPathList(value: unknown): value is readonly IconPath[] {
+    return Array.isArray(value) && value.length > 0;
+}
+
+/**
+ * Reads the icons org's seed (`<dir>/icon/<name>.json` and its packs, `<dir>/bundle/<name>.json`) into an `IconsFile`.
+ * The seed is statenet's own (`seed/7`), committed; an icon without outline paths is left out, and a folder that is not
+ * there gives no icons
+ */
+export function readIconSeed(dir: string = seedDirOf(SEED_OWNERS.icons)): IconsFile {
+    const read = (key: string): [string, Record<string, unknown>][] => {
+        const folder = join(dir, key);
+        if (!existsSync(folder)) return [];
+        return readdirSync(folder)
+            .filter((file) => file.endsWith('.json'))
+            .sort()
+            .map((file) => [file.slice(0, -'.json'.length), JSON.parse(readFileSync(join(folder, file), 'utf8')) as Record<string, unknown>]);
+    };
+    const icons: Record<string, IconEntry> = {};
+    for (const [name, body] of read('icon')) {
+        if (!isPathList(body['outline'])) continue;
+        icons[name] = {
+            category: typeof body['category'] === 'string' ? body['category'] : '',
+            tags: Array.isArray(body['tags']) ? body['tags'].filter((tag): tag is string => typeof tag === 'string') : [],
+            outline: body['outline'],
+            ...(isPathList(body['filled']) && { filled: body['filled'] })
+        };
+    }
+    const packs: Record<string, readonly string[]> = {};
+    for (const [name, body] of read('bundle')) {
+        const parts = body['parts'] as { icons?: unknown } | undefined;
+        if (Array.isArray(parts?.icons)) packs[name] = parts.icons.filter((icon): icon is string => typeof icon === 'string');
+    }
+    return { icons, packs };
 }

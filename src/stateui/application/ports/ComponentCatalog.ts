@@ -57,9 +57,11 @@ export interface ShapeComponentEntry extends ComponentEntryBase {
 export type ComponentEntry = RootComponentEntry | ComposedComponentEntry | ShapeComponentEntry;
 
 export interface IconQuery {
-    /** Words that must each appear in the icon name, one of its tags or an alias that names it */
+    /** Words that must each appear in the icon name, one of its tags or its category */
     readonly query?: string;
     readonly category?: string;
+    /** Only the icons of this pack of the icons org (`core`, `tabler.arrows`) */
+    readonly pack?: string;
     readonly filled?: boolean;
     readonly limit?: number;
 }
@@ -176,6 +178,8 @@ export interface ComponentCatalog {
     /** One entry per category that has members, in the order of `COMPONENT_CATEGORIES` */
     categoryIndex(): readonly CategoryIndexEntry[];
     searchIcons(query: IconQuery): IconSearchResult;
+    /** The icons org's packs by name, with how many icons each holds */
+    iconPacks(): Readonly<Record<string, number>>;
     /** The semantic tokens, in the order of the default token tree; primitive and component tokens are not here */
     listTokens(): readonly ThemeToken[];
     /** The shipped overlays, by kind (`mode`, `brand`, `motion`) and in the order the library ships them */

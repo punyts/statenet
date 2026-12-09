@@ -57,7 +57,7 @@ export function bindingScopes(start: InstanceStart): InstanceShape['bindings'] {
  * instance's path lists
  */
 export async function assembleInstance(parts: UiPartRepository, app: UiPart<'apps'>, key: InstanceKey, library: ComponentLibrary, ownerLocale?: OwnerLocale): Promise<InstanceStart> {
-    const source = await loadPartSource(parts, partReferences('apps', app.body));
+    const source = await loadPartSource(parts, partReferences('apps', app.body), app.body);
     const assembled = assembleApp(app.body, source, { library }).document;
     // The owner's texts lie under the app's own translations (docs/design/magnetic-boards.md, Locale in layers)
     const document = ownerLocale === undefined ? assembled : applyOwnerLocale(assembled, ownerLocale, { library });

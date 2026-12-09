@@ -222,7 +222,7 @@ export function createLibraryTools(useCases: Pick<UiBuilderUseCases, 'writeLibra
         },
         {
             name: 'ui_parts_search',
-            description: 'Build time: search the owner\'s models, reference sets, lenses and bundles by need in plain words, before writing a new one; library: true searches the library\'s released models, reference sets, lenses, logic, patterns, components, themes and bundles (kind bundles lists its subjects), to take with ui_version. Returns { hits: [{ kind, name, summary?, score, matched, from?, version?, terms? }] }, best first (terms: the licence and credit of a pack); a library hit\'s from is what ui_version takes.',
+            description: 'Build time: search the owner\'s models, reference sets, lenses and bundles by need in plain words, before writing a new one; library: true searches the library\'s released models, reference sets, lenses, logic, patterns, components, themes, icons and bundles (kind bundles lists its subjects), to take with ui_version. Returns { hits: [{ kind, name, summary?, score, matched, from?, version?, terms? }] }, best first (terms: the licence and credit of a pack); a library hit\'s from is what ui_version takes.',
             inputSchema: PARTS_SEARCH.schema,
             annotations: READ_ONLY,
             run: async (args) => {

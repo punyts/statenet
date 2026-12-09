@@ -24,6 +24,7 @@ export const PART_KEYS: { readonly [K in PartKind]: StateBranch } = {
     references: 'reference',
     lenses: 'lens',
     data: 'data',
+    icons: 'icon',
     bundles: 'bundle'
 };
 

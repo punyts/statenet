@@ -96,7 +96,7 @@ export class GetPart {
             body = part.body as unknown as JsonValue;
             if (input.resolved === true && input.kind === 'apps') {
                 const app = part.body as Parameters<UiAppValidator['assembleApp']>[0];
-                body = this.validator.assembleApp(app, await loadPartSource(this.parts, partReferences('apps', app))) as unknown as JsonValue;
+                body = this.validator.assembleApp(app, await loadPartSource(this.parts, partReferences('apps', app), app)) as unknown as JsonValue;
             }
         }
 

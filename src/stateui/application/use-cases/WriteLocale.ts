@@ -180,7 +180,7 @@ export class WriteLocale {
         stored: { readonly target: TreeTarget; readonly language: string; readonly overlay: JsonObject },
         written: JsonObject
     ): Promise<{ readonly kind: 'adds'; readonly errors: readonly UiBuildError[] } | { readonly kind: 'stale'; readonly tolerate: (error: UiBuildError) => boolean } | undefined> {
-        const source = await loadPartSource(this.parts, partReferences('apps', app.body));
+        const source = await loadPartSource(this.parts, partReferences('apps', app.body), app.body);
         const errors = [...this.validator.validatePart('apps', app.name, app.body, source), ...this.validator.validateAssembled(app.body, source, app.name, isLocalePath)];
         const stale = new Set(errors.filter(isLocalePath).map(staleKey));
         if (stale.size === 0) return undefined;

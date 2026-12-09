@@ -1,6 +1,7 @@
 import { functionPaths } from '@punyts/stateui-app/core';
 import type { FunctionEntry, PartRef } from '@punyts/stateui-app/core';
 import { partReferences } from '../domain/partReferences.js';
+import { stringsOf } from './partSource.js';
 import type { CreateUiPartInput, UiPartRepository } from './ports/UiPartRepository.js';
 import type { PartKind } from '../domain/partName.js';
 import type { UiPart, UiPartBodies } from '../domain/UiPart.js';
@@ -51,15 +52,17 @@ function freeName(name: string, taken: (candidate: string) => boolean): string {
 
 /**
  * Copies an app and every part it reaches (its themes, datasets and models, logic modules and composed components,
- * and what those reach in turn) from one owner's parts to another's, as a remix does. The copy is the definition only:
+ * and what those reach in turn, and the icon parts any of them names) from one owner's parts to another's, as a remix does. The copy is the definition only:
  * no person's state and none of the app's uploaded files come along.
  *
  * A reached part the target already has under its name with the same body is reused. One whose name the target uses for
- * something else is copied under a free name (`theme-2`), and every copied body that names it is rewritten to match.
+ * something else is copied under a free name (`theme-2`), and every copied body that names it is rewritten to match;
+ * an icon part is the exception, as a node names an icon by a plain string: the target's own icon of that name stays and
+ * wins.
  * The parts and the app are made together (`createAll`): all of them, or none
  */
 export async function copyAppParts(
-    from: Pick<UiPartRepository, 'findById' | 'findByName'>,
+    from: Pick<UiPartRepository, 'findById' | 'findByName' | 'list'>,
     to: Pick<UiPartRepository, 'findByName' | 'createAll'>,
     appId: string,
     options: CopyAppOptions = {}
@@ -82,6 +85,17 @@ export async function copyAppParts(
         queue.push(...partReferences(part.kind, part.body as never));
     }
 
+    // The source's icon parts that the app or a reached part names: a string anywhere in them that is an icon part's name
+    const iconNames = (await from.list('icons')).map(({ name }) => name);
+    if (iconNames.length > 0) {
+        const strings = new Set<string>();
+        for (const body of [app.body, ...reached.map((part) => part.body)]) stringsOf(body, strings);
+        for (const name of iconNames.filter((icon) => strings.has(icon)).sort()) {
+            const icon = await from.findByName('icons', name);
+            if (icon !== undefined) reached.push(icon);
+        }
+    }
+
     // What each reached part is called in the target
     const planned = new Set<string>();
     const sourceNames = new Set(reached.map((part) => `${part.kind}/${part.name}`));
@@ -89,7 +103,7 @@ export async function copyAppParts(
     const toMake: UiPart[] = [];
     for (const part of reached) {
         const existing = await to.findByName(part.kind, part.name);
-        if (existing !== undefined && JSON.stringify(existing.body) === JSON.stringify(part.body)) continue;
+        if (existing !== undefined && (part.kind === 'icons' || JSON.stringify(existing.body) === JSON.stringify(part.body))) continue;
         let name = part.name;
         if (existing !== undefined) {
             const names: string[] = [];

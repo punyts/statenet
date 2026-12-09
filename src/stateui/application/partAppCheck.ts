@@ -53,7 +53,7 @@ export async function checkPartApp(parts: UiPartRepository, validator: UiAppVali
         missing.push({ kind: reference.kind, name: reference.name, nearest: nearestNames(reference.name, known) });
     }
     if (missing.length > 0) return { kind: 'missing-parts', missing };
-    const source = await loadPartSource(parts, references);
+    const source = await loadPartSource(parts, references, body);
     const own = tolerating(validator.validatePart('apps', name, body, source), options.tolerate);
     if (!isValid(own)) return { kind: 'invalid', errors: own };
     const all = tolerating(validator.validateAssembled(body, source, name, options.tolerate), options.tolerate);

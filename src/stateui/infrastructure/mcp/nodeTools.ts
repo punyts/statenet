@@ -83,11 +83,11 @@ const LOCALE_WRITE = defineInput({
 });
 
 const ICON_ITEMS = {
-    op: { type: 'string', required: true, enum: ['set', 'remove'], description: 'set adds the icon or replaces it whole, remove takes it out of the app' },
+    op: { type: 'string', required: true, enum: ['set', 'remove'], description: 'set adds the icon or replaces it whole, remove deletes it' },
     name: {
         type: 'string',
         required: true,
-        description: 'The icon name: lower-case letters, digits and dashes, such as "chat" or "zoom-fit". It wins over an icon of the same name in ui_icons_list'
+        description: 'The icon name: lower-case letters, digits and dashes, such as "chat" or "zoom-fit". It wins over the icons org icon of the same name'
     },
     outline: {
         type: 'json',
@@ -95,12 +95,12 @@ const ICON_ITEMS = {
         description:
             'set only: the outline paths in a 24×24 view box, each the d of an SVG <path> ("M4 5h16v11H9l-5 4z") or { d, fill: true, stroke: false, opacity } for a part the icon fills. They are stroked round with the icon stroke of the theme. Path data only: a circle or rect is written as a path (a circle of radius 8 at 12,12 is "M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0")'
     },
-    filled: { type: 'json', schema: { type: 'array', items: {} }, description: 'set only, optional: the paths of a filled variant, drawn when a node sets filled: true' }
+    filled: { type: 'json', schema: { type: 'array', items: {} }, description: 'set only, optional: the paths of a filled variant, drawn when a node sets filled: true' },
+    category: { type: 'string', description: 'set only, optional: the category ui_icons_list files it under' },
+    tags: { type: 'json', schema: { type: 'array', items: { type: 'string' } }, description: 'set only, optional: the words ui_icons_list finds it by' }
 } as const;
 
 const ICONS_WRITE = defineInput({
-    app: APP,
-    expectedRevision: EXPECTED,
     operations: {
         type: 'list',
         required: true,
@@ -116,12 +116,20 @@ type IconItem = ParsedArguments<typeof ICON_ITEMS>;
 /** One parsed item as an icon operation, or the argument error for a field the operation does not take */
 function toIconOperation(item: IconItem, index: number): IconOperation | ToolOutcome {
     if (item.op === 'remove') {
-        for (const name of ['outline', 'filled'] as const) if (item[name] !== undefined) return misplaced(index, name, 'is not allowed for remove');
+        for (const name of ['outline', 'filled', 'category', 'tags'] as const) if (item[name] !== undefined) return misplaced(index, name, 'is not allowed for remove');
         return { op: 'remove', name: item.name };
     }
     if (!Array.isArray(item.outline)) return misplaced(index, 'outline', 'is required for set: a list of path data');
     if (item.filled !== undefined && !Array.isArray(item.filled)) return misplaced(index, 'filled', 'must be a list of path data');
-    return { op: 'set', name: item.name, outline: item.outline as never, ...(item.filled !== undefined && { filled: item.filled as never }) };
+    if (item.tags !== undefined && !Array.isArray(item.tags)) return misplaced(index, 'tags', 'must be a list of words');
+    return {
+        op: 'set',
+        name: item.name,
+        outline: item.outline as never,
+        ...(item.filled !== undefined && { filled: item.filled as never }),
+        ...(item.category !== undefined && { category: item.category }),
+        ...(item.tags !== undefined && { tags: item.tags as never })
+    };
 }
 
 function invalidArgument(parsed: { argument: string; message: string }): ToolOutcome {
@@ -272,22 +280,22 @@ export function createNodeTools(useCases: Pick<UiBuilderUseCases, 'writeNodes' |
         },
         {
             name: 'ui_icons_write',
-            description: `Build time: write the app's own icons, for a glyph the icon set does not have: up to ${MAX_OPERATIONS_PER_WRITE} operations that set an icon by name (its outline paths in a 24×24 view box, as SVG path data, and optionally a filled variant) or remove one. A node names an app icon as it names any icon (icon: "chat"), and an app icon wins over an icon of the same name in ui_icons_list, which lists the app's icons when given app. Path data only: no markup, url( or other attributes, and a circle or rect is written as a path. The app is checked as a whole and written as one change, or not at all. Pass expectedRevision, the app's. Returns { app, revision, icons (the app's icon names), warnings }.`,
+            description: `Build time: write the owner's icon parts, for a glyph the icons org does not have: up to ${MAX_OPERATIONS_PER_WRITE} operations that set an icon by name (its outline paths in a 24×24 view box, as SVG path data, optionally a filled variant, a category and tags) or remove one. Any app of the owner names it as it names any icon (icon: "chat"), and it wins over the icons org's icon of the same name; ui_icons_list lists it. Path data only: no markup, url( or other attributes, and a circle or rect is written as a path. The operations apply in order; the first that fails stops the write. Returns { set, removed (icon names), warnings }.`,
             inputSchema: ICONS_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {
                 const parsed = ICONS_WRITE.parse(args);
                 if (!parsed.ok) return invalidArgument(parsed);
-                const { app, expectedRevision } = parsed.value;
                 const operations: IconOperation[] = [];
                 for (const [index, item] of parsed.value.operations.entries()) {
                     const converted = toIconOperation(item, index);
                     if (!('op' in converted)) return converted;
                     operations.push(converted);
                 }
-                const result = await writeIcons.execute({ app, expectedRevision, operations });
-                if (result.kind === 'written') return succeed({ app, revision: result.revision, icons: result.icons, warnings: withGuides(result.warnings) });
-                return sharedOutcome(result, app, 'app');
+                const result = await writeIcons.execute({ operations });
+                if (result.kind === 'written') return succeed({ set: result.set, removed: result.removed, warnings: withGuides(result.warnings) });
+                if (result.kind === 'invalid-operation') return fail('invalid-operation', `Operation ${result.index} could not be applied: ${result.error.message}`, { index: result.index, errors: [result.error], set: result.set, removed: result.removed });
+                return fail('invalid', 'The write is not valid', { errors: result.errors });
             }
         }
     ];

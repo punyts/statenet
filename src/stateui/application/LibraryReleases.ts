@@ -16,6 +16,9 @@ export const THEMES_ADDRESS_OWNER = 'themes';
 /** The shapes org's owner in a dotted address (`shapes.component.universal.bpmn.userTask`, docs/design/shapes-org.md) */
 export const SHAPES_ADDRESS_OWNER = 'shapes';
 
+/** The icons org's owner in a dotted address (`icons.icon.arrow-up`, docs/design/packs.md) */
+export const ICONS_ADDRESS_OWNER = 'icons';
+
 /** The images org's owner in a dotted address (`images.bundle.textures`, docs/design/packs.md, "Images") */
 export const IMAGES_ADDRESS_OWNER = 'images';
 
@@ -24,7 +27,7 @@ export const SCENE_ADDRESS_OWNER = 'scene';
 
 /**
  * An owner whose releases every other owner reads (docs/design/statenet-library.md, "Library reading across owners"):
- * the library (4), the theme org (5), the shapes org (6), the images org (8) and the scene org (9)
+ * the library (4), the theme org (5), the shapes org (6), the icons org (7), the images org (8) and the scene org (9)
  */
 export interface PublicOwner {
     /** The owner's id */
@@ -35,7 +38,7 @@ export interface PublicOwner {
     readonly names: readonly string[];
 }
 
-/** The part kinds of each address kind; locales and icons are no parts */
+/** The part kinds of each address kind; locales are no parts */
 const ADDRESS_PART_KINDS: Readonly<Partial<Record<AddressKind, readonly PartKind[]>>> = {
     component: ['patterns', 'components', 'apps'],
     model: ['models'],
@@ -43,6 +46,7 @@ const ADDRESS_PART_KINDS: Readonly<Partial<Record<AddressKind, readonly PartKind
     reference: ['references'],
     lens: ['lenses'],
     theme: ['themes'],
+    icon: ['icons'],
     bundle: ['bundles']
 };
 
@@ -224,4 +228,4 @@ function newestOf(entries: readonly ReleasedEntry[]): ReleasedEntry {
 }
 
 /** The PART_KINDS that can be searched among the public owners' parts */
-export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'bundles'];
+export const LIBRARY_SEARCH_KINDS: readonly PartKind[] = ['models', 'references', 'lenses', 'logic', 'patterns', 'components', 'themes', 'icons', 'bundles'];

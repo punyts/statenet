@@ -1,4 +1,4 @@
-import { APP_COMPONENT, buildError, clipRigErrors, facetProblems, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
+import { APP_COMPONENT, buildError, clipRigErrors, facetProblems, iconPartProblems, isAppIconName, MAX_APP_ICON_NAME_LENGTH, checkPattern, checkRecord, composedSourceProblems, lensTargets, sensitiveFields, localPartName, modelTargets, nearestNames, readBlueprint, readLens, readModel, readModule, readBundle, readPattern, readReference, isSubstitute, resolveModel, validateApp, versionProblems } from '@punyts/stateui-app/core';
 import type { AppBlueprint, ComponentLibrary, JsonObject as LibraryJsonObject, FunctionLookup, JsonValue as LibraryJsonValue, LibraryEntry, Node, PartSource, PatternKind } from '@punyts/stateui-app/core';
 import type { UiPartError } from '../application/ports/UiAppValidator.js';
 import { PART_KIND_WORDS } from '../domain/partReferences.js';
@@ -238,6 +238,9 @@ export function partErrors<K extends PartKind>(kind: K, name: string, body: UiPa
             return readBundle(body as unknown as LibraryJsonValue).errors;
         case 'patterns':
             return patternErrors(name, body as UiPartBodies['patterns'], parts, context);
+        case 'icons':
+            if (!isAppIconName(name)) return [shapeError(kind, name, '$', `the name "${name}" must be lower-case letters, digits and hyphens, at most ${MAX_APP_ICON_NAME_LENGTH} characters`)];
+            return [...iconPartProblems(body as unknown as LibraryJsonValue).map((problem) => shapeError(kind, name, problem.path, problem.reason)), ...(isJsonObject(body as never) ? versionProblems(body as unknown as LibraryJsonObject, 'icons') : [])];
         default:
             return [shapeError(kind, name, '$', 'its kind has no check')];
     }
