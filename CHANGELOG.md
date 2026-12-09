@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The character guide names the animation blend.** The `scene3d-character` topic says `blend` eases from the
+  clip an `animate` replaces into it. Covered by stateui-mcp's `test/toolSet.test.ts`.
 - **The character guide names the look chain.** The `character` topic gives `look { bone, most?, chain? }`: the
   look eases the bone and `chain - 1` bones above it to the camera and lets go of one behind. Covered by stateui-mcp's
   `test/toolSet.test.ts`.
