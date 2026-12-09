@@ -1,3 +1,4 @@
+import { anchorsProblem } from '@punyts/stateui-app/core';
 import { mergeSearch, isSearchable, searchFieldProblem } from '../../domain/composedSearch.js';
 import type { ComposedSearch } from '../../domain/composedSearch.js';
 import { nearestNames } from '../../domain/nearestNames.js';
@@ -32,6 +33,8 @@ export interface WriteComposedInput {
     readonly category?: string;
     /** Kept when absent; an empty list removes them */
     readonly purposes?: readonly string[];
+    /** A shape's named points a line attaches to (docs/design/shapes-org.md). Kept when absent; an empty map removes them */
+    readonly anchors?: Readonly<Record<string, readonly [number, number]>>;
 }
 
 export type WriteComposedResult =
@@ -55,8 +58,8 @@ export type WriteComposedResult =
 
 /**
  * Writes an owner component: its tree and exposed paths, and the search fields `summary`, `category` and `purposes`
- * that the component search reads. The search fields are stored beside the tree, never in it, and a write that leaves
- * one out keeps the stored value. The first write creates the component. The part is checked through `WritePart`: the
+ * that the component search reads, and a shape's `anchors`. The search fields and anchors are stored beside the tree,
+ * never in it, and a write that leaves one out keeps the stored value. The first write creates the component. The part is checked through `WritePart`: the
  * tree resolves as a composed component (a component that contains itself is `SUI-NODE-CYCLE`), and the apps it breaks
  * come back as warnings. A name the library's catalog has is refused: the library reserves its component names
  */
@@ -80,6 +83,8 @@ export class WriteComposed {
     private async write(input: WriteComposedInput): Promise<WriteComposedResult> {
         const problem = searchFieldProblem(input);
         if (problem !== undefined) return { kind: 'invalid-argument', argument: problem.field, reason: `${problem.field} ${problem.reason}` };
+        const anchorProblem = input.anchors === undefined ? undefined : anchorsProblem(input.anchors);
+        if (anchorProblem !== undefined) return { kind: 'invalid-argument', argument: 'anchors', reason: `anchors ${anchorProblem}` };
 
         let stored: ComposedBody | undefined;
         if (input.expectedRevision === undefined) {
@@ -98,10 +103,12 @@ export class WriteComposed {
         }
 
         const search = mergeSearch((stored ?? {}) as ComposedSearch, input);
+        const anchors = input.anchors ?? (stored as { anchors?: Readonly<Record<string, readonly [number, number]>> } | undefined)?.anchors;
         const body = {
             tree: input.tree ?? stored?.tree,
             exposes: input.exposes ?? stored?.exposes ?? [],
-            ...search
+            ...search,
+            ...(anchors !== undefined && Object.keys(anchors).length > 0 && { anchors })
         } as unknown as ComposedBody;
         const written = await this.writePart.execute({ kind: 'components', name: input.name, body, ...(input.expectedRevision !== undefined && { expectedRevision: input.expectedRevision }) });
         switch (written.kind) {

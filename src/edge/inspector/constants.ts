@@ -18,14 +18,15 @@ export const COMPONENT_CATEGORIES = ['layout', 'navigation', 'forms', 'data', 'f
 
 /**
  * The workspaces of the seed owners (docs/design/statenet-seed.md, "Seeds"): the demo apps (owner 2), the component
- * showcase (owner 3), the pattern library (owner 4) and the theme org (owner 5), each installed from its seed at start.
- * A person's own workspace starts with copies of the demo apps and the showcase; the library and the theme org are read,
- * never copied
+ * showcase (owner 3), the pattern library (owner 4), the theme org (owner 5) and the shapes org (owner 6), each installed
+ * from its seed at start. A person's own workspace starts with copies of the demo apps and the showcase; the library and
+ * the orgs are read, never copied
  */
 export const DEMO_WORKSPACE_ID = '00000000-0000-4000-8000-000000000002';
 export const SHOWCASE_WORKSPACE_ID = '00000000-0000-4000-8000-000000000003';
 export const LIBRARY_WORKSPACE_ID = '00000000-0000-4000-8000-000000000004';
 export const THEMES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000005';
+export const SHAPES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000006';
 
 /**
  * A random (version 4) UUID: the id of an app made in a workspace, which no other workspace has. A starter app has the

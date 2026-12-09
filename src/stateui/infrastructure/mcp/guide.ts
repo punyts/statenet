@@ -121,6 +121,16 @@ const DRAWING = [
     '- Check a drawing with ui_screenshot of its path. ui_tree with rendered: true lists its interactive shapes with their paths (...rows.<recordKey> for a repeat copy), and ui_interact takes click, press, hover, focus, key and drag on those paths (drag value "+dx,+dy" moves it by page pixels, such as "+40,0").'
 ].join('\n');
 
+/** The shapes org's diagram shapes and how to place and join them (docs/design/shapes-org.md) */
+const DRAWING_SHAPES = [
+    'Diagram shapes: the shapes org (address owner shapes) has about 400 ready-made shapes in 19 notations: flowchart, bpmn, uml, c4, er, dataflow, statechart, network, floorplan, seating, electrical, logic, pid, lean, org, genogram, thinking, safety and lines (line ends). Find one with ui_parts_search and library: true ("a BPMN user task", "a pump for a P&ID"), link it with ui_version take "link" from shapes.component.universal.<notation>.<name>@^1.0.0, then put it in a drawing as a node whose component is that name.',
+    '- A shape is drawn round its centre: x and y place the centre in the drawing\'s units, rotate turns it.',
+    '- children.body.scale sizes the outline (1 is its own size, [sx, sy] stretches it); the label keeps its size. children.label._text is its text (empty shows none); a label placed off the centre moves with children.label.x and y, times sx and sy.',
+    '- children.body.children.outline.fill and stroke recolour it, with theme tokens only.',
+    '- Anchors (value.anchors of ui_get on the part) are where lines attach, [ax, ay] in the unscaled outline: a line between two shapes runs between [x + ax × sx, y + ay × sy] of each.',
+    '- A line end (lines notation) points right with its tip at its centre: place it at the end of a line and rotate it to the line\'s angle in degrees. Put lines first in the children and line ends last.'
+].join('\n');
+
 /** The painting field (G2.11 of the graphics epic 2) */
 const PAINT_FIELD = [
     'Painting: paintField (category forms) is a form field where a person paints a signature or a sketch with a pointer; it saves itself as a PNG in the app\'s file store and its value is that file\'s reference { id, name, size, type } (link it with "<-value"), and a form waits for the save before it submits.',
@@ -286,19 +296,20 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'live-view', when: 'you preview, test or watch a running app', text: fixed(LIVE_VIEW), alwaysOn: false },
     { name: 'files', when: 'you read a file a user uploaded, or bind a node to one', text: fixed(FILES), alwaysOn: false },
     { name: 'drawing', when: 'a drawing and its shapes', text: fixed(DRAWING), alwaysOn: false },
+    { name: 'drawing-shapes', when: 'a diagram shape', text: fixed(DRAWING_SHAPES), alwaysOn: false },
     { name: 'paint-field', when: 'a paintField (a painted signature or sketch)', text: fixed(PAINT_FIELD), alwaysOn: false },
     { name: 'scene3d', when: 'a scene3d, its node values and its camera', text: fixed(SCENE3D), alwaysOn: false },
     { name: 'scene3d-models', when: 'a 3D model file, a texture, a repeat3d or a GLB export', text: fixed(SCENE3D_MODELS), alwaysOn: false },
-    { name: 'scene3d-behavior', when: 'a pressable 3D node, scene keys, a label3d, 3D motion or checking a scene', text: fixed(SCENE3D_BEHAVIOR), alwaysOn: false },
+    { name: 'scene3d-behavior', when: 'a pressable 3D node, scene keys, a label3d, motion or a scene check', text: fixed(SCENE3D_BEHAVIOR), alwaysOn: false },
     { name: 'scene3d-play', when: 'a real-time game in a scene3d (play, body, velocity, contact)', text: fixed(SCENE3D_PLAY), alwaysOn: false },
-    { name: 'scene3d-modeling', when: 'a custom 3D shape modelled by vertices and faces (edit mode, extrude and the rest)', text: fixed(SCENE3D_MODELING), alwaysOn: false },
+    { name: 'scene3d-modeling', when: 'a 3D shape modelled by vertices and faces (edit mode, extrude)', text: fixed(SCENE3D_MODELING), alwaysOn: false },
     { name: 'scene3d-shapes', when: 'a 3D shape from parameters (loft, revolve, mirror, combine, scatter)', text: fixed(SCENE3D_SHAPES), alwaysOn: false },
-    { name: 'scene3d-staging', when: 'staging a 3D scene (shadows, ground, fog, backdrop, reference photo, a walk)', text: fixed(SCENE3D_STAGING), alwaysOn: false },
+    { name: 'scene3d-staging', when: 'staging a 3D scene (shadows, ground, fog, backdrop, a photo, a walk)', text: fixed(SCENE3D_STAGING), alwaysOn: false },
     { name: 'scene3d-surface', when: 'a mesh texture, bump map or sculpting', text: fixed(SCENE3D_SURFACE), alwaysOn: false },
     { name: 'scene3d-character', when: 'a 3D character, keyframes, a path or a video', text: fixed(SCENE3D_CHARACTER), alwaysOn: false },
     { name: 'requests', when: 'a request effect that calls a route of the server', text: fixed(REQUESTS), alwaysOn: false },
     { name: 'frames', when: 'an appFrame, a message or grant sent into an app, or a screen with keep', text: fixed(FRAMES), alwaysOn: false },
-    { name: 'shortcuts', when: 'a keyboard shortcut (a key binding, on press or release), or logic running a node-command', text: fixed(SHORTCUTS), alwaysOn: false },
+    { name: 'shortcuts', when: 'a keyboard shortcut (a key binding) or logic running a node-command', text: fixed(SHORTCUTS), alwaysOn: false },
     { name: 'texts', when: 'a text with values filled in (placeholders, formats, plurals)', text: fixed(TEXTS), alwaysOn: false },
     { name: 'safety', when: 'you delete or rename a part', text: fixed(SAFETY), alwaysOn: false }
 ] satisfies GuideTopic[]);

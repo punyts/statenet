@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "70eb9df6-683a-5f7e-9896-57c1a20f1706",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "drawGroup",
+    "x": 0,
+    "y": 0,
+    "children": {
+      "body": {
+        "component": "drawGroup",
+        "scale": 1,
+        "children": {
+          "outline": {
+            "component": "circle",
+            "cx": -6,
+            "cy": 0,
+            "r": 6,
+            "fill": "{color.surface.raised}",
+            "stroke": "{color.border.strong}",
+            "strokeWidth": 1.5
+          }
+        }
+      },
+      "label": {
+        "component": "drawText",
+        "_text": "",
+        "x": 0,
+        "y": 0,
+        "anchor": "middle",
+        "baseline": "middle",
+        "font": "{font.family.sans}",
+        "fontSize": 11,
+        "fill": "{color.text.base}"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "x",
+      "description": "Where the shape's centre is across, in the drawing's units"
+    },
+    {
+      "path": "y",
+      "description": "Where the shape's centre is down, in the drawing's units"
+    },
+    {
+      "path": "rotate",
+      "description": "The turn in degrees, clockwise, about the centre"
+    },
+    {
+      "path": "children.body.scale",
+      "description": "The outline's size, 1 for 24 × 16; [sx, sy] stretches it, the label stays as it is"
+    },
+    {
+      "path": "children.label._text",
+      "description": "The text the shape shows; empty shows none"
+    },
+    {
+      "path": "children.label.x",
+      "description": "Where the label sits across from the centre; times sx when the outline is stretched"
+    },
+    {
+      "path": "children.label.y",
+      "description": "Where the label sits down from the centre; times sy when the outline is stretched"
+    },
+    {
+      "path": "children.body.children.outline.fill",
+      "description": "The outline's fill: a theme colour such as {color.accent.soft}"
+    },
+    {
+      "path": "children.body.children.outline.stroke",
+      "description": "The outline's line colour: a theme colour such as {color.accent.base}"
+    }
+  ],
+  "summary": "Line end ball: show a provided interface ball in UML",
+  "category": "graphics",
+  "purposes": [
+    "Show a provided interface ball in UML",
+    "put an arrowhead on the end of a line",
+    "mark a connector end in a diagram"
+  ],
+  "anchors": {
+    "tip": [
+      0,
+      0
+    ],
+    "tail": [
+      -12,
+      0
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2b48d16f30559963835850bff4952855ba242cd59df618d33108514904c2f312"
+  }
+}

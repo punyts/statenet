@@ -1,0 +1,99 @@
+{
+  "@part": {
+    "id": "d4463e56-3967-5cf1-bdf5-3c443cf7db58",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "drawGroup",
+    "x": 0,
+    "y": 0,
+    "children": {
+      "body": {
+        "component": "drawGroup",
+        "scale": 1,
+        "children": {
+          "outline": {
+            "component": "path",
+            "d": "M -8 -8 L -8 8 M -14 -8 L -14 8",
+            "fill": "transparent",
+            "stroke": "{color.text.base}",
+            "strokeWidth": 1.5,
+            "cap": "round",
+            "join": "round"
+          }
+        }
+      },
+      "label": {
+        "component": "drawText",
+        "_text": "",
+        "x": 0,
+        "y": 0,
+        "anchor": "middle",
+        "baseline": "middle",
+        "font": "{font.family.sans}",
+        "fontSize": 11,
+        "fill": "{color.text.base}"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "x",
+      "description": "Where the shape's centre is across, in the drawing's units"
+    },
+    {
+      "path": "y",
+      "description": "Where the shape's centre is down, in the drawing's units"
+    },
+    {
+      "path": "rotate",
+      "description": "The turn in degrees, clockwise, about the centre"
+    },
+    {
+      "path": "children.body.scale",
+      "description": "The outline's size, 1 for 32 × 16; [sx, sy] stretches it, the label stays as it is"
+    },
+    {
+      "path": "children.label._text",
+      "description": "The text the shape shows; empty shows none"
+    },
+    {
+      "path": "children.label.x",
+      "description": "Where the label sits across from the centre; times sx when the outline is stretched"
+    },
+    {
+      "path": "children.label.y",
+      "description": "Where the label sits down from the centre; times sy when the outline is stretched"
+    },
+    {
+      "path": "children.body.children.outline.fill",
+      "description": "The outline's fill: a theme colour such as {color.accent.soft}"
+    },
+    {
+      "path": "children.body.children.outline.stroke",
+      "description": "The outline's line colour: a theme colour such as {color.accent.base}"
+    }
+  ],
+  "summary": "Line end one: show crow's foot exactly one",
+  "category": "graphics",
+  "purposes": [
+    "Show crow's foot exactly one",
+    "put an arrowhead on the end of a line",
+    "mark a connector end in a diagram"
+  ],
+  "anchors": {
+    "tip": [
+      0,
+      0
+    ],
+    "tail": [
+      -16,
+      0
+    ]
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:86b60901536d270dd12c3101cda17fac3150f053e64dc2e621c76b89d8c91a94"
+  }
+}

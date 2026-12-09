@@ -1,7 +1,7 @@
 import { report } from '@punyts/core';
 import { installSeedStreams, readSeed, readSeedStreams, SEED_OWNERS, seedDirOf } from '../../index.js';
 import type { Seed, SeedInstall, SeedStream, StreamStore } from '../../index.js';
-import { LIBRARY_OWNER_ID, THEMES_OWNER_ID } from './workspaceServices.js';
+import { LIBRARY_OWNER_ID, SHAPES_OWNER_ID, THEMES_OWNER_ID } from './workspaceServices.js';
 import { SeedPartError } from '../domain/starterId.js';
 import type { SeedInstallOptions } from '../domain/starterId.js';
 import type { UiPartRepository } from '../application/ports/UiPartRepository.js';
@@ -16,8 +16,12 @@ export const SHOWCASE_APP = 'component-showcase';
  */
 export const STARTER_SEEDS: readonly string[] = Object.freeze([SEED_OWNERS.showcase, SEED_OWNERS.demo]);
 
-/** The seed owners a stateui-mcp server installs beside its own owner (the library, the theme org): the owner's id and the seed it holds */
-export const SEED_OWNER_IDS: ReadonlyArray<readonly [string, string]> = Object.freeze([[LIBRARY_OWNER_ID, SEED_OWNERS.library] as const, [THEMES_OWNER_ID, SEED_OWNERS.themes] as const]);
+/** The seed owners a stateui-mcp server installs beside its own owner (the library, the theme org, the shapes org): the owner's id and the seed it holds */
+export const SEED_OWNER_IDS: ReadonlyArray<readonly [string, string]> = Object.freeze([
+    [LIBRARY_OWNER_ID, SEED_OWNERS.library] as const,
+    [THEMES_OWNER_ID, SEED_OWNERS.themes] as const,
+    [SHAPES_OWNER_ID, SEED_OWNERS.shapes] as const
+]);
 
 /**
  * A part storage that installs seeds through the owner's node, reading the seed only for an owner with no part, or on

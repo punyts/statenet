@@ -6,6 +6,18 @@
 - **The character guide names the look chain.** The `character` topic gives `look { bone, most?, chain? }`: the
   look eases the bone and `chain - 1` bones above it to the camera and lets go of one behind. Covered by stateui-mcp's
   `test/toolSet.test.ts`.
+- **The shapes org, seed owner 6.** `SEED_OWNERS.shapes` holds 405 diagram shapes in 19 notations (flowchart, BPMN,
+  UML, C4, ER, data flow, statechart, network, floor plan, seating, electrical, logic, P&ID, lean, org, genogram,
+  thinking, safety, line ends) as composed components named `universal.<notation>.<name>`, addressed
+  `shapes.component.…`. The edge installs it in its own workspace beside the library and the theme org, and the take
+  links or copies a shape as any library part (docs/design/shapes-org.md). Covered by `src/seed.test.ts` and
+  stateui-mcp's `test/shapes.test.ts` and `test/libraryTake.test.ts`.
+- **`ui_composed_write` takes a shape's anchors.** `anchors` (`{ <name>: [x, y] }`, at most 32) are stored beside the
+  tree as the search fields are, kept when a write leaves them out and removed by `{}`; a bad map is
+  `invalid-argument` naming `anchors`. Covered by stateui-mcp's `test/composedTools.test.ts`.
+- **The guide topic drawing-shapes.** How to find, link and place a shapes org shape: its centre, `children.body.scale`,
+  its label, its anchors and line ends. Four other pointer lines are shorter to keep the instructions under their cap.
+  Covered by stateui-mcp's `test/toolSet.test.ts` and `instructions.test.ts`.
 - **The scene3d-surface topic names fur droop and bones.** The `material.fur` line gives `droop`, `bones` (a short face
   under a long coat) and a density that reads as hair, in fewer words. Fix: the scene3d-character topic had grown to
   2,159 characters with the look and heading lines, over the 2,000 cap; it is worded shorter. Test: stateui-mcp
