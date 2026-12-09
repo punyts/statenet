@@ -14,7 +14,7 @@
   `test/patternCreate.test.ts`.
 - **The seeds hold the packs.** The library seed (4) has 167 free packs, among them `universal.screen` (22 patterns) and
   `universal.composed` (8 composed components), with a credit where a CC BY source asks for one; the themes seed (5)
-  nine packs and the shapes seed (6) one per notation. The demo seed (2) owns the `confirmDialog` its apps place. The
+  ten packs and the shapes seed (6) one per notation. The demo seed (2) owns the `confirmDialog` its apps place. The
   showcase (3) no longer shows the composed components.
 - **Owner 9, the scene org, seeds figures, clips and props.** `SEED_OWNERS.scene` is `9` and `seed/9` holds the
   scene org's 89 parts (docs/design/scene-org.md), built by stateui-mcp's `npm run scene:build`. Test:
