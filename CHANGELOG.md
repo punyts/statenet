@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **`SYSTEM_OWNERS` lists every owner that is nobody's account.** The system owner, the seed owners and Magnetic's
+  pages, with their names and numbers, from `SEED_OWNERS`; `EdgeBackend.assertReady` makes them known to its storage.
+  Covered by statenet-server's `src/storage/ownerNumbers.test.ts`.
 - **Media records replace stream records.** An upload to `POST /paths/<owner>/<path>` is checked by magic number and
   split without transcoding into a media record `{ type, codec, size, duration?, width?, height?, init?, segments }`
   whose byte values the owner's byte tier keeps (`MediaEdge`); a file is at most 100 MiB. `GET /paths` joins

@@ -90,7 +90,10 @@ export interface AgentBrowsers {
  * storage, search and the component library. stateui-pg builds one over Postgres (`pgEdgeBackend`)
  */
 export interface EdgeBackend {
-    /** Throws when the storage is not ready, such as a database behind its migrations */
+    /**
+     * Throws when the storage is not ready, such as a database behind its migrations; otherwise makes the system and
+     * seed owners (`SYSTEM_OWNERS`) known to it
+     */
     assertReady(): Promise<void>;
     stores(context: EdgeStoreContext): EdgeStores;
     /** Work no two servers on the same storage do at once, by key */

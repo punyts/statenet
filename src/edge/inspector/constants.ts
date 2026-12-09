@@ -1,3 +1,5 @@
+import { SEED_OWNERS } from '../../seed.js';
+
 /**
  * The workspace of Magnetic's own page-driven apps (the default editor, the sign-in and link pages). No account has
  * this id (accounts get random ones), so no person signs in to it and none of its apps is served at `/apps`
@@ -30,6 +32,31 @@ export const SHAPES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000006';
 export const ICONS_WORKSPACE_ID = '00000000-0000-4000-8000-000000000007';
 export const IMAGES_WORKSPACE_ID = '00000000-0000-4000-8000-000000000008';
 export const SCENE_WORKSPACE_ID = '00000000-0000-4000-8000-000000000009';
+
+/** An owner of the edge that is nobody's account: its id (also its workspace), its name and its owner number */
+export interface SystemOwner {
+    readonly id: string;
+    readonly name: string;
+    readonly number: number;
+}
+
+/**
+ * Every owner that is nobody's account, the same numbers on every database: the system owner 1, the seed owners
+ * (statenet's `SEED_OWNERS`, 1 to 99 are kept for seeds) and Magnetic's pages at 100. A backend makes sure each one
+ * is known at start, so a new seed owner needs no change to a database
+ */
+export const SYSTEM_OWNERS: readonly SystemOwner[] = Object.freeze([
+    { id: SYSTEM_USER_ID, name: 'Magnetic', number: Number(SEED_OWNERS.system) },
+    { id: DEMO_WORKSPACE_ID, name: 'Demo', number: Number(SEED_OWNERS.demo) },
+    { id: SHOWCASE_WORKSPACE_ID, name: 'Showcase', number: Number(SEED_OWNERS.showcase) },
+    { id: LIBRARY_WORKSPACE_ID, name: 'Library', number: Number(SEED_OWNERS.library) },
+    { id: THEMES_WORKSPACE_ID, name: 'Themes', number: Number(SEED_OWNERS.themes) },
+    { id: SHAPES_WORKSPACE_ID, name: 'Shapes', number: Number(SEED_OWNERS.shapes) },
+    { id: ICONS_WORKSPACE_ID, name: 'Icons', number: Number(SEED_OWNERS.icons) },
+    { id: IMAGES_WORKSPACE_ID, name: 'Images', number: Number(SEED_OWNERS.images) },
+    { id: SCENE_WORKSPACE_ID, name: 'Scene', number: Number(SEED_OWNERS.scene) },
+    { id: PAGES_WORKSPACE_ID, name: 'Magnetic pages', number: 100 }
+]);
 
 /**
  * A random (version 4) UUID: the id of an app made in a workspace, which no other workspace has. A starter app has the
