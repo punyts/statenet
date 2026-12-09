@@ -1,22 +1,13 @@
 import type { JsonValue, PatternKind, PatternPart } from '@punyts/stateui-app/core';
 import type { CatalogMeaning } from './CatalogMeanings.js';
 
-/** Where a pattern comes from: the component library, or the owner's `patterns` parts */
-export type PatternSource = 'library' | 'owner';
-
-/** A pattern by name: a screen tree with its slots and params (the `*.pattern.json` format) */
+/** A pattern part by name: a screen tree with its slots and params, the owner's own or a public owner's release */
 export interface PatternEntry extends PatternPart {
     readonly name: string;
-    /** The names of the components the tree uses, sorted; the build lists them */
+    /** The names of the components the tree uses, sorted */
     readonly components?: readonly string[];
-    /** Absent: `library` */
-    readonly source?: PatternSource;
-}
-
-/** An owner's pattern part: its name and stored body */
-export interface OwnerPattern {
-    readonly name: string;
-    readonly body: PatternPart;
+    /** A public owner's release (the library's): its address at its version, as `ui_version` takes it; absent for the owner's own */
+    readonly from?: string;
 }
 
 /** What a person needs a screen for, in plain words, with an optional kind */
@@ -49,8 +40,8 @@ export interface PatternSearchHit {
     readonly slots: Readonly<Record<string, string>>;
     readonly params: Readonly<Record<string, PatternParamView>>;
     readonly components: readonly string[];
-    /** Where the pattern comes from: the library, or the owner (`ui_pattern_write`) */
-    readonly source: PatternSource;
+    /** A library pattern: its address at its version; absent for the owner's own (`ui_pattern_write`, or taken) */
+    readonly from?: string;
 }
 
 /**
@@ -64,22 +55,19 @@ export interface PatternSearchResult {
 }
 
 /**
- * The screen patterns of the library, and with `withOwner` of the owner too, read only. `search` ranks patterns for a need and
- * throws `InvalidSearchArgumentError` for an unknown kind
+ * The pattern parts an owner can start a screen from, read only: its own and the library's released ones, an own
+ * pattern winning over a library pattern of its name. `search` ranks patterns for a need and throws
+ * `InvalidSearchArgumentError` for an unknown kind
  */
 export interface PatternCatalog {
     get(name: string): PatternEntry | undefined;
-    /** Every pattern name, of both kinds, in catalog order */
+    /** Every pattern name */
     names(): readonly string[];
+    /** Every pattern */
+    entries(): readonly PatternEntry[];
     /**
      * Given the library ranked by the need's meaning, a weak keyword result is merged with it by reciprocal rank, and is
      * weak only when the meaning is not close
      */
     search(query: PatternSearchQuery, meaning?: CatalogMeaning): PatternSearchResult;
-    /**
-     * The library's patterns and these owner patterns together, ranked as one, each hit with its `source`. An owner
-     * pattern whose name a library pattern has is left out (`ui_pattern_write` refuses such a name), so `get` never
-     * meets two patterns of one name. Owner patterns may repeat a library pattern's purposes; both rank
-     */
-    withOwner(owner: readonly OwnerPattern[]): PatternCatalog;
 }

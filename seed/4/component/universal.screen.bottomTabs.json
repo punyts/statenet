@@ -1,0 +1,97 @@
+{
+  "@part": {
+    "id": "d78874d6-0a8d-5cf2-b4d4-e6551d5517a5",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A phone-first app: a short header, the content and a bar of tabs pinned to the bottom on every width",
+  "purposes": [
+    "phone app with tabs at the bottom",
+    "mobile first app used on the go",
+    "personal tracker with a tab bar",
+    "app with three to five main screens of equal weight"
+  ],
+  "tree": {
+    "component": "panel",
+    "padding": "none",
+    "layout": {
+      "type": "column",
+      "gap": "none"
+    },
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "My app"
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        },
+        "placement": {
+          "shrink": 0
+        }
+      },
+      "content": {
+        "component": "panel",
+        "placement": {
+          "grow": 1
+        },
+        "children": {}
+      },
+      "tabs": {
+        "component": "nav",
+        "orientation": "horizontal",
+        "pin": "bottom",
+        "justify": "fill",
+        "overflow": "scroll",
+        "collapseBelow": "none",
+        "placement": {
+          "shrink": 0
+        },
+        "children": {
+          "home": {
+            "component": "menuItem",
+            "_label": "Home",
+            "screen": "home"
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "menu": {
+      "path": "children.tabs.children",
+      "description": "Three to five tabs, one menuItem per screen: its screen, a short _label and an icon"
+    },
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "content": {
+      "path": "children.content.children",
+      "description": "The content of this screen"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.header.children.title._text"
+      ],
+      "description": "The name of the app in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fe9465443e896dbae5fdbe6244b742bed9d767bd868c133e9f54ac74fa640908"
+  }
+}

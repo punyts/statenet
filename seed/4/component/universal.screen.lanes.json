@@ -1,0 +1,118 @@
+{
+  "@part": {
+    "id": "a971cf68-2ca7-5827-94fb-96a8bdb3b93c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Lanes side by side that scroll sideways, each a titled column of cards, under a header",
+  "purposes": [
+    "columns of stages that scroll sideways",
+    "trip plan with a column per day",
+    "sales pipeline in lanes",
+    "planner of lanes with cards"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "My app"
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
+      "lanes": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "md",
+          "align": "start",
+          "overflow": "scroll"
+        },
+        "children": {
+          "first": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "To do",
+            "placement": {
+              "basis": "18rem",
+              "shrink": 0
+            },
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {}
+          },
+          "second": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Doing",
+            "placement": {
+              "basis": "18rem",
+              "shrink": 0
+            },
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {}
+          },
+          "third": {
+            "component": "panel",
+            "bordered": true,
+            "_title": "Done",
+            "placement": {
+              "basis": "18rem",
+              "shrink": 0
+            },
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {}
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "lanes": {
+      "path": "children.lanes.children",
+      "description": "The lanes, each a bordered panel with a _title, a basis and shrink 0, holding cards; for records that move between lanes use one board instead"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.header.children.title._text"
+      ],
+      "description": "The name of the app in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:544e0b37a1aaedafe4996561e2404321095e798599649e37b9d6e0e3354ee0ea"
+  }
+}

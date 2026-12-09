@@ -1,4 +1,3 @@
-import type { PatternEntry } from '../application/ports/PatternCatalog.js';
 import type { JsonObject } from '../domain/JsonValue.js';
 import type { InstanceCatalog } from './sync/AppAuthorities.js';
 
@@ -46,8 +45,6 @@ export interface CatalogFileTheme {
 export interface CatalogFile {
     readonly components: readonly CatalogFileComponent[];
     readonly theme: CatalogFileTheme;
-    /** The library's screen patterns, sorted by kind then name (search epic 2 S2.1b builds them) */
-    readonly patterns: readonly PatternEntry[];
 }
 
 /** True when every component carries the search keys `category` and `purposes` */
@@ -60,8 +57,8 @@ export function hasSearchKeys(components: readonly unknown[]): boolean {
 
 export function isCatalogFile(value: unknown): value is CatalogFile {
     if (typeof value !== 'object' || value === null) return false;
-    const file = value as { components?: unknown; theme?: unknown; patterns?: unknown };
-    if (!Array.isArray(file.components) || !Array.isArray(file.patterns)) return false;
+    const file = value as { components?: unknown; theme?: unknown };
+    if (!Array.isArray(file.components)) return false;
     const theme = file.theme as { tokens?: unknown; overlays?: unknown } | null | undefined;
     return typeof theme === 'object' && theme !== null && Array.isArray(theme.tokens) && typeof theme.overlays === 'object' && theme.overlays !== null;
 }

@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "ab1eb031-362b-5ec3-a07e-8ae849a3f17f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "modal",
+    "width": "sm",
+    "_title": "Are you sure?",
+    "body": {
+      "component": "text",
+      "_text": "This cannot be undone."
+    },
+    "footer": {
+      "component": "toolbar",
+      "align": "end",
+      "children": {
+        "cancel": {
+          "component": "button",
+          "variant": "ghost",
+          "_title": "Cancel",
+          "on": {
+            "press": [
+              {
+                "command": "close",
+                "target": "#confirmDialog"
+              }
+            ]
+          }
+        },
+        "confirm": {
+          "component": "button",
+          "tone": "danger",
+          "_title": "Delete",
+          "on": {
+            "press": [
+              {
+                "command": "close",
+                "target": "#confirmDialog"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "Dialog title"
+    },
+    {
+      "path": "body._text",
+      "description": "The question the dialog asks"
+    },
+    {
+      "path": "footer.children.confirm._title",
+      "description": "Confirm button text"
+    },
+    {
+      "path": "footer.children.confirm.tone",
+      "description": "Confirm button tone"
+    },
+    {
+      "path": "footer.children.confirm.on.press",
+      "description": "What confirming does: a list that replaces the default whole, so a minion keeps the close command (target #confirmDialog) first and adds its own commands after it"
+    }
+  ],
+  "summary": "A small dialog that asks the user to confirm or cancel before an action goes ahead",
+  "category": "overlays",
+  "purposes": [
+    "ask the user to confirm before deleting",
+    "confirm before a cancellation goes ahead",
+    "warn before an action that cannot be undone"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e9596235d4265322b126236f7713784160e52bff3fd159da850448b0a33603ad"
+  }
+}

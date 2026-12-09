@@ -1,0 +1,102 @@
+{
+  "@part": {
+    "id": "b3af2998-c481-5000-bf49-788fda8cd497",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A conversation in the middle of the screen with its context in a side panel that folds away; stacks on a phone",
+  "purposes": [
+    "assistant app built around a chat",
+    "support desk conversation with customer details",
+    "chat with a side panel of context",
+    "conversation as the main screen"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "row",
+      "gap": "lg",
+      "align": "stretch",
+      "collapseBelow": "md"
+    },
+    "children": {
+      "main": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "placement": {
+          "grow": 1
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "conversation": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "grow": 1
+            },
+            "children": {}
+          }
+        }
+      },
+      "context": {
+        "component": "panel",
+        "bordered": true,
+        "collapsible": true,
+        "_title": "Details",
+        "placement": {
+          "basis": "20rem",
+          "shrink": 0
+        },
+        "children": {}
+      }
+    }
+  },
+  "slots": {
+    "headerActions": {
+      "path": "children.main.children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "conversation": {
+      "path": "children.main.children.conversation.children",
+      "description": "The conversation: one universal.composed.chatView, or a messageList over a composer"
+    },
+    "context": {
+      "path": "children.context.children",
+      "description": "What the conversation is about: the record, its details, sources or steps"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.main.children.header.children.title._text"
+      ],
+      "description": "The name of the app in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c49db117eb88f28bd1eaaa29fb2d5c0730128d53413db0e1c0f9265fcec7f005"
+  }
+}

@@ -27,7 +27,7 @@ export const APP_ARGUMENT = {
 
 export const HOME_ARGUMENT = {
     type: 'object',
-    description: `The root of the first screen, home: ${TREE_TEXT}. An app is its screens, with no frame around them: a shell screen pattern (bottom-tabs, feed, home-tiles, three-pane, canvas-workspace, top-navigation, side-navigation and others) brings a header and a menu, and a header or menu shared by several screens is placed in each (ui_composed_write makes it one composed component). A bare panel when left out`
+    description: `The root of the first screen, home: ${TREE_TEXT}. An app is its screens, with no frame around them: a shell screen pattern (universal.screen.bottomTabs, feed, homeTiles, threePane, canvasWorkspace, topNavigation, sideNavigation and others) brings a header and a menu, and a header or menu shared by several screens is placed in each (ui_composed_write makes it one composed component). A bare panel when left out`
 } as const;
 
 /** The `ui_app_create` arguments of an app of parts, beside `name` */

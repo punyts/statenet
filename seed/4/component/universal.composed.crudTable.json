@@ -1,0 +1,147 @@
+{
+  "@part": {
+    "id": "43a19e10-6413-5fa8-b0ce-9f9f7411a63a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "actions": {
+      "component": "toolbar",
+      "children": {
+        "search": {
+          "component": "searchBox"
+        },
+        "add": {
+          "component": "button",
+          "_title": "Add",
+          "on": {
+            "press": {
+              "command": "open",
+              "target": "#crudTable.children.form"
+            }
+          }
+        }
+      }
+    },
+    "children": {
+      "table": {
+        "component": "table",
+        "stackBelow": "sm",
+        "selectable": "single",
+        "columns": {
+          "name": {
+            "_title": "Name",
+            "field": "name",
+            "sortable": true
+          },
+          "actions": {
+            "_title": "Actions",
+            "align": "end",
+            "width": "120px",
+            "cell": {
+              "component": "button",
+              "variant": "ghost",
+              "tone": "danger",
+              "_title": "Delete",
+              "on": {
+                "press": [
+                  {
+                    "command": "set",
+                    "target": "#crudTable.children.table.selected",
+                    "value": "$row.id"
+                  },
+                  {
+                    "command": "open",
+                    "target": "#crudTable.children.confirm"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "on": {
+          "activate": [
+            {
+              "command": "open",
+              "target": "#crudTable.children.form"
+            }
+          ]
+        }
+      },
+      "form": {
+        "component": "universal.composed.formDialog",
+        "_title": "Edit record",
+        "body": {
+          "on": {
+            "submitted": [
+              {
+                "command": "close",
+                "target": "#formDialog"
+              }
+            ]
+          }
+        }
+      },
+      "confirm": {
+        "component": "universal.composed.confirmDialog",
+        "_title": "Delete record?",
+        "footer": {
+          "children": {
+            "confirm": {
+              "on": {
+                "press": [
+                  {
+                    "command": "close",
+                    "target": "#confirmDialog"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.table.items",
+      "description": "The records shown in the table: link it with <-items to an array in $.data; each record needs a key field (id by default)"
+    },
+    {
+      "path": "children.table.columns",
+      "description": "The columns, keyed by name: replace the map (null removes a column) and keep a delete button in a cell node that sets the table's selected to the row key and opens the confirm dialog"
+    },
+    {
+      "path": "children.form.body.children",
+      "description": "The fields of the add and edit form, keyed by the name that appears in the saved values: link each field's value to $.data"
+    },
+    {
+      "path": "children.form._title",
+      "description": "Title of the add and edit dialog"
+    },
+    {
+      "path": "children.confirm._title",
+      "description": "Title of the delete confirmation dialog"
+    },
+    {
+      "path": "children.form.body.on",
+      "description": "What saving does besides closing the dialog: add commands to submitted, or give the form an @id so the host is told of each submit with the values"
+    },
+    {
+      "path": "children.confirm.footer.children.confirm.on",
+      "description": "What deleting does besides closing the dialog: add commands to press that remove the selected record, or give the button an @id so the host is told"
+    }
+  ],
+  "summary": "A table of records with search, add, edit and delete around it",
+  "category": "data",
+  "purposes": [
+    "edit records in a table",
+    "manage a list of records",
+    "add, edit and remove rows with a search"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6e74dcf59044d4b70affd5133309555597f85ebfdcbe5741dcfe4432727b46e1"
+  }
+}

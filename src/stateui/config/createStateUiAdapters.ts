@@ -2,19 +2,16 @@ import { FunctionTable, libraryFromCatalog } from '@punyts/stateui-app/core';
 import type { CatalogSource, ComponentLibrary, FunctionCatalog } from '@punyts/stateui-app/core';
 import type { ComponentCatalog } from '../application/ports/ComponentCatalog.js';
 import type { UseCaseReport } from '../application/ports/UseCaseReport.js';
-import type { PatternCatalog, ToolCallLog, UiAppValidator } from '../application/ports/index.js';
+import type { ToolCallLog, UiAppValidator } from '../application/ports/index.js';
 import { FileToolCallLog } from '../infrastructure/storage/FileToolCallLog.js';
 import { StateUiAppValidator } from '../infrastructure/StateUiAppValidator.js';
 import { StateUiComponentCatalog } from '../infrastructure/StateUiComponentCatalog.js';
-import { StateUiPatternCatalog } from '../infrastructure/StateUiPatternCatalog.js';
 import type { StateUiLibrary } from '../infrastructure/stateUiLibrary.js';
 
 /** The validator and the catalog, both over the files of the component library */
 export interface StateUiAdapters {
     readonly validator: UiAppValidator;
     readonly catalog: ComponentCatalog;
-    /** The library's patterns and theme presets */
-    readonly patterns: PatternCatalog;
     /** The icons the runtime page ships, so an app response leaves their path data out */
     readonly coreIconNames: readonly string[];
     /** The component library, for running app logic on the server */
@@ -47,7 +44,6 @@ export function createStateUiAdapters(components: StateUiLibrary, options: State
     return {
         validator,
         catalog,
-        patterns: new StateUiPatternCatalog(catalogFile, library),
         coreIconNames: components.coreIconNames,
         library,
         functions,

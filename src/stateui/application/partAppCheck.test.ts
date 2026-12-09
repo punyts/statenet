@@ -25,7 +25,7 @@ const PATTERNS: PatternCatalog = Object.freeze({
     preset: () => undefined,
     presets: () => [],
     facets: () => [],
-    withOwner: () => PATTERNS
+    entries: () => [CHECKOUT]
 });
 
 describe('treeOf', () => {

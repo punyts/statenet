@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "4f24d7d0-5b67-56a3-8c63-e3dec0fc2901",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "An editorial front page: a header with links, a large lead story beside two smaller ones, and a grid of stories below",
+  "purposes": [
+    "magazine front page with a lead story",
+    "recipe or portfolio site with a featured item",
+    "editorial layout of stories of different sizes",
+    "blog home with a featured post"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "lg"
+    },
+    "children": {
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md"
+        },
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "The magazine"
+          },
+          "menu": {
+            "component": "nav",
+            "orientation": "horizontal",
+            "collapseBelow": "md",
+            "children": {
+              "home": {
+                "component": "menuItem",
+                "_label": "Home",
+                "screen": "home"
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
+      "feature": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "lg",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "lead": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "span": 2
+            },
+            "children": {}
+          },
+          "side": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {}
+          }
+        }
+      },
+      "stories": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {}
+      }
+    }
+  },
+  "slots": {
+    "menu": {
+      "path": "children.header.children.menu.children",
+      "description": "One menuItem per section: its screen and _label"
+    },
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "lead": {
+      "path": "children.feature.children.lead.children",
+      "description": "The lead story: a card with a large image in its media, a title and a line"
+    },
+    "side": {
+      "path": "children.feature.children.side.children",
+      "description": "Two smaller stories beside the lead, one under the other"
+    },
+    "stories": {
+      "path": "children.stories.children",
+      "description": "More stories as cards, or one recordGrid over a dataset"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "The magazine",
+      "paths": [
+        "children.header.children.title._text"
+      ],
+      "description": "The name of the site in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5a171d1a3573ae511cf784375513c84dbc575b26e9a5af0a9b04f4a0f4496787"
+  }
+}

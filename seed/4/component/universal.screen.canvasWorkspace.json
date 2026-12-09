@@ -1,0 +1,142 @@
+{
+  "@part": {
+    "id": "13c999e5-bf4b-542d-9790-cfb9b5d4affc",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A workspace: a toolbar on top, a large canvas with a floating tool bar over it and an inspector panel at the side",
+  "purposes": [
+    "editor with a canvas and floating tools",
+    "drawing or design tool with an inspector",
+    "map or 3D view that fills the screen",
+    "whiteboard workspace with properties at the side"
+  ],
+  "tree": {
+    "component": "panel",
+    "padding": "none",
+    "layout": {
+      "type": "column",
+      "gap": "none"
+    },
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "My app"
+          },
+          "tools": {
+            "component": "toolbar",
+            "children": {}
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "none",
+          "align": "stretch",
+          "collapseBelow": "md"
+        },
+        "placement": {
+          "grow": 1
+        },
+        "children": {
+          "canvas": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "adhoc",
+              "clip": true
+            },
+            "placement": {
+              "grow": 1,
+              "height": "max(24rem, 70vh)"
+            },
+            "children": {
+              "surface": {
+                "component": "panel",
+                "padding": "none",
+                "placement": {
+                  "x": "0px",
+                  "y": "0px",
+                  "width": "100%",
+                  "height": "100%",
+                  "z": 0
+                },
+                "children": {}
+              },
+              "floating": {
+                "component": "toolbar",
+                "placement": {
+                  "x": "16px",
+                  "y": "16px",
+                  "z": 10
+                },
+                "children": {}
+              }
+            }
+          },
+          "inspector": {
+            "component": "panel",
+            "bordered": true,
+            "overflow": "scroll",
+            "_title": "Properties",
+            "placement": {
+              "basis": "18rem",
+              "shrink": 0
+            },
+            "children": {}
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "tools": {
+      "path": "children.header.children.tools.children",
+      "description": "The main tools in the top bar: buttons, a segmented choice of tool"
+    },
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "canvas": {
+      "path": "children.body.children.canvas.children.surface.children",
+      "description": "The one node that fills the canvas: a drawing, scene3d, map, viewport or board"
+    },
+    "floating": {
+      "path": "children.body.children.canvas.children.floating.children",
+      "description": "Buttons floating over the top left of the canvas, such as zoom"
+    },
+    "inspector": {
+      "path": "children.body.children.inspector.children",
+      "description": "The fields of the picked thing, beside the canvas; stacks under it on a phone"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.header.children.title._text"
+      ],
+      "description": "The name of the app in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e97ac40c8a073e005d718f5997051f4e8d18f709339c8764d0e5b17e6de1f0e"
+  }
+}

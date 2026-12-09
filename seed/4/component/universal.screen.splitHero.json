@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "b8c6c9a5-e35f-56d9-a93a-0e0b7153243c",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A picture on one half, a big headline, a line of text and the content on the other; stacks on a phone",
+  "purposes": [
+    "welcome screen with a picture beside the text",
+    "sign up page split with an image",
+    "first screen of a product with a big headline",
+    "half picture half form layout"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "gap": "lg",
+      "collapseBelow": "md"
+    },
+    "children": {
+      "media": {
+        "component": "panel",
+        "padding": "none",
+        "children": {}
+      },
+      "side": {
+        "component": "panel",
+        "padding": "lg",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "display",
+            "element": "h1",
+            "_text": "Welcome"
+          },
+          "intro": {
+            "component": "text",
+            "element": "p",
+            "muted": true,
+            "_text": "What this is and why it is worth a look."
+          },
+          "content": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {}
+          },
+          "actions": {
+            "component": "toolbar",
+            "children": {
+              "start": {
+                "component": "button",
+                "_title": "Get started"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "media": {
+      "path": "children.media.children",
+      "description": "An image with fit cover filling its half, or a drawing or scene3d"
+    },
+    "content": {
+      "path": "children.side.children.content.children",
+      "description": "A form or a few points under the headline"
+    },
+    "actions": {
+      "path": "children.side.children.actions.children",
+      "description": "The call to action: give the button an on press"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Welcome",
+      "paths": [
+        "children.side.children.title._text"
+      ],
+      "description": "The headline"
+    },
+    "intro": {
+      "type": "string",
+      "default": "What this is and why it is worth a look.",
+      "paths": [
+        "children.side.children.intro._text"
+      ],
+      "description": "The line under the headline"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3e2f53c7bb47b69ee2443a746142b128819a5bb3e4b74bbc8cf434047628f6ba"
+  }
+}

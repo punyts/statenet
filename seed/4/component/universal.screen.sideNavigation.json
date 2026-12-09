@@ -1,0 +1,111 @@
+{
+  "@part": {
+    "id": "81b1af76-1ed5-56df-95ed-b76f8419362d",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A header across the top, a side menu of screens beside the content and a footer; the menu folds on a phone",
+  "purposes": [
+    "app with a menu down the left side",
+    "admin tool with a sidebar of sections",
+    "back office layout with a side menu"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "lg"
+    },
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "My app"
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "start",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "menu": {
+            "component": "nav",
+            "collapseBelow": "md",
+            "children": {
+              "home": {
+                "component": "menuItem",
+                "_label": "Home",
+                "screen": "home"
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "placement": {
+              "grow": 1
+            },
+            "children": {}
+          }
+        }
+      },
+      "footer": {
+        "component": "toolbar",
+        "children": {
+          "note": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "My app"
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "menu": {
+      "path": "children.body.children.menu.children",
+      "description": "One menuItem per screen: set its screen to the screen name, its _label and an icon"
+    },
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "content": {
+      "path": "children.body.children.content.children",
+      "description": "The content of this screen"
+    },
+    "footer": {
+      "path": "children.footer.children",
+      "description": "The content of the footer, such as a version line"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.header.children.title._text",
+        "children.footer.children.note._text"
+      ],
+      "description": "The name of the app in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ea6a4f30091abb56a489e9c033c11ef1b54dfdd4c8288e2bbf38c8dd1d7fae7d"
+  }
+}

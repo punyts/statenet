@@ -50,7 +50,7 @@ function startText({ presets }: GuideContext): string {
             `2. Theme: ui_theme_create (from another theme${presets.length > 0 ? ', or from a preset' : ''}) or ui_theme_write without expectedRevision (a first theme); token names come from ui_tokens_list.`,
             '3. Data: ui_parts_search for a model the owner has (library: true searches the library, ui_version take takes from it), else ui_model_write for the fields of a record (ui_reference_write for its code and unit sets), ui_data_write for a dataset of that model with seed records.',
             '4. App: ui_patterns_search with the shell in plain words ("phone app with bottom tabs"), then ui_app_create with home { pattern, params } and the themes, data bindings and logic it uses. An app is its screens, with no frame: a header or menu shared by screens is best one composed component (ui_composed_write) in each. The result lists the slots of home: the node paths to fill.',
-            '5. Screens: ui_patterns_search with kind screen and each screen of the plan ("finance dashboard with totals and a trend"), then ui_screen_create with pattern and patternParams (the path params of a pattern name the datasets bound in uses.data). The result lists the slots of the screen. With no pattern that fits, give the screen a root node.'
+            '5. Screens: ui_patterns_search with kind screen and each screen of the plan ("finance dashboard with totals and a trend"), then ui_screen_create with pattern and patternParams (the path params of a pattern name the datasets bound in uses.data). The result lists the slots of the screen. With no pattern that fits, give a root node.'
         ].join('\n')
     ].join('\n\n');
 }

@@ -1,0 +1,75 @@
+{
+  "@part": {
+    "id": "1b84b767-6d13-50d2-a461-8c873028efb5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "padding": "none",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md"
+    },
+    "children": {
+      "revenue": {
+        "component": "card",
+        "_title": "Revenue",
+        "children": {
+          "stat": {
+            "component": "stat",
+            "_label": "This month",
+            "format": "number",
+            "value": 0
+          }
+        }
+      },
+      "orders": {
+        "component": "card",
+        "_title": "Orders",
+        "children": {
+          "stat": {
+            "component": "stat",
+            "_label": "This month",
+            "format": "number",
+            "value": 0
+          }
+        }
+      },
+      "customers": {
+        "component": "card",
+        "_title": "Customers",
+        "children": {
+          "stat": {
+            "component": "stat",
+            "_label": "Active",
+            "format": "number",
+            "value": 0
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children",
+      "description": "The cards of the dashboard in display order: replace the map to show other numbers, or add a card with a stat for another key figure"
+    },
+    {
+      "path": "layout.cols",
+      "description": "The number of columns above the collapse width (the grid stacks to one column below 768 px)"
+    }
+  ],
+  "summary": "A grid of headline figures and charts that stacks into one column on a phone",
+  "category": "layout",
+  "purposes": [
+    "lay out headline figures and charts in a grid",
+    "build an overview dashboard",
+    "arrange cards in columns that stack on a phone"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b60d03169b57829bae6713e2f651408fa565a9e53bb976a9fdc4662485bbc845"
+  }
+}

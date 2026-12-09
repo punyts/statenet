@@ -1,0 +1,130 @@
+{
+  "@part": {
+    "id": "fe15e9cc-bf3a-5e74-99e8-5a5a828af6dd",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A dense grid of bordered panels with no menu under a bar of live status, to watch many things at once",
+  "purposes": [
+    "monitoring screen of many panels",
+    "operations view with live status",
+    "control room wall of figures, alerts and logs",
+    "dense overview with no navigation"
+  ],
+  "tree": {
+    "component": "panel",
+    "padding": "sm",
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "My app"
+          },
+          "status": {
+            "component": "toolbar",
+            "children": {}
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
+      "panels": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "sm",
+          "collapseBelow": "lg"
+        },
+        "children": {
+          "overview": {
+            "component": "panel",
+            "bordered": true,
+            "padding": "sm",
+            "_title": "Overview",
+            "placement": {
+              "span": 2,
+              "rowSpan": 2
+            },
+            "children": {}
+          },
+          "alerts": {
+            "component": "panel",
+            "bordered": true,
+            "padding": "sm",
+            "_title": "Alerts",
+            "placement": {
+              "span": 2
+            },
+            "children": {}
+          },
+          "activity": {
+            "component": "panel",
+            "bordered": true,
+            "padding": "sm",
+            "_title": "Activity",
+            "children": {}
+          },
+          "queue": {
+            "component": "panel",
+            "bordered": true,
+            "padding": "sm",
+            "_title": "Queue",
+            "children": {}
+          },
+          "log": {
+            "component": "panel",
+            "bordered": true,
+            "padding": "sm",
+            "_title": "Log",
+            "placement": {
+              "span": 4
+            },
+            "children": {}
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "status": {
+      "path": "children.header.children.status.children",
+      "description": "Live status in the top bar: badges, a clock, a connection state"
+    },
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "panels": {
+      "path": "children.panels.children",
+      "description": "The bordered panels of the grid of four columns: rename, fill or replace them, each with a _title and a span"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Operations",
+      "paths": [
+        "children.header.children.title._text"
+      ],
+      "description": "The name of the screen in the top bar"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b8d8d1002490c586025555fdb7dd239f4de51a6192cc0a91ab200cef7e454d4f"
+  }
+}

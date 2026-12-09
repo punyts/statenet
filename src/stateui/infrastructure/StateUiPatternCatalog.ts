@@ -1,9 +1,8 @@
-import { PATTERN_KINDS, createSearchIndex, patternComponents } from '@punyts/stateui-app/core';
-import type { ComponentLibrary, SearchEntry, SearchIndex } from '@punyts/stateui-app/core';
+import { PATTERN_KINDS, createSearchIndex } from '@punyts/stateui-app/core';
+import type { SearchEntry, SearchIndex } from '@punyts/stateui-app/core';
 import { InvalidSearchArgumentError } from '../application/ports/ComponentCatalog.js';
 import type { CatalogMeaning } from '../application/ports/CatalogMeanings.js';
 import type {
-    OwnerPattern,
     PatternCatalog,
     PatternEntry,
     PatternParamView,
@@ -13,18 +12,22 @@ import type {
 } from '../application/ports/PatternCatalog.js';
 import { fuseRanks } from './fuseRanks.js';
 import { DEFAULT_SEARCH_LIMIT, MAX_SEARCH_LIMIT } from './StateUiComponentCatalog.js';
-import type { CatalogFile } from './stateUiLibrary.js';
+
+/** The words of a part name: its dotted segments, each camelCase word apart (`universal.screen.bottomTabs` → universal screen bottom tabs) */
+function nameWords(name: string): string[] {
+    return name.split(/[.-]/).flatMap((segment) => segment.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase().split(' '));
+}
 
 /**
  * The four search fields of a pattern, for the engine of `ui_components_search`: purposes (weight 3), the words of
- * its hyphenated name (2), summary (1), and the names of its slots and params (0.5)
+ * its name (2), summary (1), and the names of its slots and params (0.5)
  */
 function searchEntry(pattern: PatternEntry): SearchEntry {
     return {
         id: pattern.name,
         fields: {
             purposes: pattern.purposes,
-            name: pattern.name.split('-'),
+            name: nameWords(pattern.name),
             summary: pattern.summary === '' ? [] : [pattern.summary],
             properties: [...Object.keys(pattern.slots), ...Object.keys(pattern.params)]
         }
@@ -49,37 +52,24 @@ function toHit(pattern: PatternEntry, matched: readonly string[]): PatternSearch
         slots: Object.fromEntries(Object.entries(pattern.slots).map(([name, slot]) => [name, slot.description])),
         params: Object.fromEntries(Object.entries(pattern.params).map(([name, param]) => [name, paramView(param)])),
         components: [...(pattern.components ?? [])],
-        source: pattern.source ?? 'library'
+        ...(pattern.from !== undefined && { from: pattern.from })
     };
 }
 
 /**
- * `PatternCatalog` over the `patterns` section of `catalog.json`. Search uses the
- * engine of the component search. A pattern catalog is small, so the component catalog's score floor does not carry
- * over: a result is weak when nothing matched or when the best match holds none of its purpose phrases. `withOwner`
- * adds the owner's patterns, their components listed through the library (an owner component counts as its own name)
+ * `PatternCatalog` over pattern parts (`PartPatterns` reads them). Search uses the engine of the component search. A
+ * result is weak when nothing matched or when the best match holds none of its purpose phrases. An entry given twice
+ * keeps the first
  */
 export class StateUiPatternCatalog implements PatternCatalog {
-    private readonly catalog: Pick<CatalogFile, 'patterns'>;
-    private readonly library: ComponentLibrary;
     private readonly patterns: ReadonlyMap<string, PatternEntry>;
     /** One search index per kind (`''` for both), built on first use */
     private readonly indexes = new Map<string, SearchIndex>();
 
-    constructor(
-        catalog: Pick<CatalogFile, 'patterns'>,
-        library: ComponentLibrary = {},
-        owner: readonly OwnerPattern[] = []
-    ) {
-        this.catalog = catalog;
-        this.library = library;
-        const entries: [string, PatternEntry][] = catalog.patterns.map((pattern) => [pattern.name, pattern]);
-        const libraryNames = new Set(catalog.patterns.map((pattern) => pattern.name));
-        for (const { name, body } of owner) {
-            if (libraryNames.has(name)) continue;
-            entries.push([name, { ...body, name, source: 'owner', components: patternComponents(body, library) }]);
-        }
-        this.patterns = new Map(entries);
+    constructor(entries: readonly PatternEntry[]) {
+        const patterns = new Map<string, PatternEntry>();
+        for (const entry of entries) if (!patterns.has(entry.name)) patterns.set(entry.name, entry);
+        this.patterns = patterns;
     }
 
     get(name: string): PatternEntry | undefined {
@@ -90,13 +80,17 @@ export class StateUiPatternCatalog implements PatternCatalog {
         return [...this.patterns.keys()];
     }
 
+    entries(): readonly PatternEntry[] {
+        return [...this.patterns.values()];
+    }
+
     search(query: PatternSearchQuery, meaning?: CatalogMeaning): PatternSearchResult {
         const keyword = this.searchByWords(query);
         if (!keyword.weak || meaning === undefined) return keyword;
         const limit = Math.min(Math.max(Math.trunc(query.limit ?? DEFAULT_SEARCH_LIMIT), 1), MAX_SEARCH_LIMIT);
         const fits = (name: string): boolean => {
             const pattern = this.patterns.get(name);
-            return pattern !== undefined && (pattern.source ?? 'library') === 'library' && (query.kind === undefined || pattern.kind === query.kind);
+            return pattern !== undefined && pattern.from !== undefined && (query.kind === undefined || pattern.kind === query.kind);
         };
         const byMeaning = meaning.ranked.filter(fits);
         if (byMeaning.length === 0) return keyword;
@@ -127,12 +121,7 @@ export class StateUiPatternCatalog implements PatternCatalog {
         return { results, weak: !best.matched.some((phrase) => purposes.includes(phrase)) };
     }
 
-
-    withOwner(owner: readonly OwnerPattern[]): PatternCatalog {
-        return owner.length === 0 ? this : new StateUiPatternCatalog(this.catalog, this.library, owner);
-    }
-
-    /** The patterns of a kind, or of both kinds, in catalog order (kind, then name) */
+    /** The patterns of a kind, or of every kind, in the order given */
     private candidates(kind: string | undefined): readonly PatternEntry[] {
         return [...this.patterns.values()].filter((pattern) => kind === undefined || pattern.kind === kind);
     }

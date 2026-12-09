@@ -44,7 +44,7 @@ export function createPatternTools(useCases: Pick<UiBuilderUseCases, 'writePatte
     return [
         {
             name: 'ui_pattern_write',
-            description: `Build time: write an owner pattern, a screen that ui_screen_create (pattern) starts from, in the format of the library's patterns. Give the tree, or copy it once from a screen of an owner app with from: { app, screen }, then name its slots and params as paths of that tree. It is checked as the library checks its patterns: every node and every slot and param path; a failure writes nothing and names its path. A name of a library pattern is refused (invalid-name). Leave expectedRevision out to create the pattern. Returns { name, revision, created }.`,
+            description: `Build time: write an owner pattern, a screen that ui_screen_create (pattern) starts from, in the format of the library's pattern parts. Give the tree, or copy it once from a screen of an owner app with from: { app, screen }, then name its slots and params as paths of that tree. It is checked as the library checks its patterns: every node and every slot and param path; a failure writes nothing and names its path. A pattern of a library pattern's name is the one ui_app_create and ui_screen_create start from. Leave expectedRevision out to create the pattern. Returns { name, revision, created }.`,
             inputSchema: PATTERN_WRITE.schema,
             annotations: WRITES,
             run: async (args) => {

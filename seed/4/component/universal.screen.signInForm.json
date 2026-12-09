@@ -1,0 +1,95 @@
+{
+  "@part": {
+    "id": "71c7dd29-188e-5b7d-8222-16546d4a3457",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A sign-in form with an email address, a password and a sign-in button, in a box centred on the screen",
+  "purposes": [
+    "sign in with an email and password",
+    "log in to an account",
+    "ask for login details"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "lg"
+    },
+    "children": {
+      "box": {
+        "component": "panel",
+        "bordered": true,
+        "_title": "Sign in",
+        "placement": {
+          "col": 2
+        },
+        "children": {
+          "form": {
+            "component": "form",
+            "children": {
+              "email": {
+                "component": "textField",
+                "_label": "Email address",
+                "inputType": "email",
+                "pattern": "email",
+                "required": true,
+                "<-value": "$.data.signIn.email"
+              },
+              "password": {
+                "component": "textField",
+                "_label": "Password",
+                "inputType": "password",
+                "required": true
+              }
+            },
+            "actions": {
+              "component": "button",
+              "_title": "Sign in",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "fields": {
+      "path": "children.box.children.form.children",
+      "description": "More fields of the form, such as a remember me switch"
+    },
+    "help": {
+      "path": "children.box.children",
+      "description": "Links below the form, such as forgot password or create an account"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Sign in",
+      "paths": [
+        "children.box._title"
+      ],
+      "description": "The heading of the form"
+    },
+    "email": {
+      "type": "path",
+      "default": "$.data.signIn.email",
+      "paths": [
+        "children.box.children.form.children.email.<-value"
+      ],
+      "description": "Where the email address is read from and written to"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:847fcd8c3777fba197e6367f068ddcbf464b0a3a00dbb7bfd6ce055920bde354"
+  }
+}

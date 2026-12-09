@@ -64,7 +64,7 @@
             "children": {
               "intro": {
                 "component": "markdown",
-                "_text": "Every component of the StateUI library, **133** in all, each with a live example. Pick a category in the menu, or one of the cards below.\n\nThis showcase is an ordinary app of parts: open it with `ui_get` to see how each example is built, or copy a node into your own app. Switch the theme in the header to see every component in another preset."
+                "_text": "Every component of the StateUI library, **125** in all, each with a live example. Pick a category in the menu, or one of the cards below.\n\nThis showcase is an ordinary app of parts: open it with `ui_get` to see how each example is built, or copy a node into your own app. Switch the theme in the header to see every component in another preset."
               },
               "categories": {
                 "component": "panel",
@@ -83,7 +83,7 @@
                       "count": {
                         "component": "stat",
                         "_label": "Components",
-                        "value": 12
+                        "value": 10
                       },
                       "open": {
                         "component": "link",
@@ -117,7 +117,7 @@
                       "count": {
                         "component": "stat",
                         "_label": "Components",
-                        "value": 36
+                        "value": 34
                       },
                       "open": {
                         "component": "link",
@@ -134,7 +134,7 @@
                       "count": {
                         "component": "stat",
                         "_label": "Components",
-                        "value": 18
+                        "value": 16
                       },
                       "open": {
                         "component": "link",
@@ -168,7 +168,7 @@
                       "count": {
                         "component": "stat",
                         "_label": "Components",
-                        "value": 9
+                        "value": 8
                       },
                       "open": {
                         "component": "link",
@@ -202,7 +202,7 @@
                       "count": {
                         "component": "stat",
                         "_label": "Components",
-                        "value": 6
+                        "value": 5
                       },
                       "open": {
                         "component": "link",
@@ -283,7 +283,7 @@
           "content": {
             "component": "panel",
             "_title": "Layout",
-            "_description": "Boxes, rows, folding sections, and settings and dashboard panels that hold other components. 12 components.",
+            "_description": "Boxes, rows, folding sections, and settings and dashboard panels that hold other components. 10 components.",
             "layout": {
               "type": "grid",
               "cols": 2,
@@ -630,86 +630,6 @@
                         "_text": "On a desktop with an adhoc layout this window is dragged by its title bar and resized by its edge. Here it holds its content as a framed panel."
                       }
                     }
-                  }
-                }
-              },
-              "dashboardGrid": {
-                "component": "card",
-                "_title": "dashboardGrid",
-                "_subtitle": "A grid of headline figures and charts that stacks into one column on a phone",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "placement": {
-                  "span": 2
-                },
-                "children": {
-                  "example": {
-                    "component": "dashboardGrid",
-                    "children": {
-                      "revenue": {
-                        "_title": "Revenue",
-                        "children": {
-                          "stat": {
-                            "_label": "November",
-                            "format": "currency",
-                            "currency": "EUR",
-                            "fractionDigits": 0,
-                            "value": 31200,
-                            "delta": 3300,
-                            "trend": "up",
-                            "tone": "success"
-                          }
-                        }
-                      },
-                      "orders": {
-                        "_title": "Orders",
-                        "children": {
-                          "stat": {
-                            "_label": "November",
-                            "value": 1284,
-                            "delta": 64,
-                            "trend": "up",
-                            "tone": "success"
-                          }
-                        }
-                      },
-                      "customers": {
-                        "_title": "Customers",
-                        "children": {
-                          "stat": {
-                            "_label": "Active",
-                            "value": 412,
-                            "delta": -6,
-                            "trend": "down",
-                            "tone": "danger"
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              },
-              "settingsPanel": {
-                "component": "card",
-                "_title": "settingsPanel",
-                "_subtitle": "A settings panel: a menu of sections beside a form for the chosen section; the menu folds behind a button on a phone",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "placement": {
-                  "span": 2
-                },
-                "children": {
-                  "example": {
-                    "component": "settingsPanel",
-                    "_title": "Account settings"
                   }
                 }
               }
@@ -1080,7 +1000,7 @@
           "content": {
             "component": "panel",
             "_title": "Forms",
-            "_description": "Buttons, fields and whole forms that collect, check and submit what the user enters. 36 components.",
+            "_description": "Buttons, fields and whole forms that collect, check and submit what the user enters. 34 components.",
             "layout": {
               "type": "grid",
               "cols": 2,
@@ -1879,79 +1799,6 @@
                   }
                 }
               },
-              "formDialog": {
-                "component": "card",
-                "_title": "formDialog",
-                "_subtitle": "A dialog holding a form, with save and cancel, that closes when the form is submitted",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "children": {
-                  "open": {
-                    "component": "button",
-                    "icon": "user-plus",
-                    "_title": "Add a person",
-                    "on": {
-                      "press": {
-                        "command": "open",
-                        "target": "$.screens.forms.children.content.children.formDialog.children.dialog"
-                      }
-                    }
-                  },
-                  "dialog": {
-                    "component": "formDialog",
-                    "_title": "Add a person",
-                    "body": {
-                      "children": {
-                        "name": {
-                          "_label": "Full name"
-                        },
-                        "email": {
-                          "component": "textField",
-                          "_label": "Email address",
-                          "inputType": "email",
-                          "pattern": "email"
-                        }
-                      },
-                      "on": {
-                        "submitted": [
-                          {
-                            "command": "close",
-                            "target": "#formDialog"
-                          },
-                          {
-                            "command": "show",
-                            "target": "$.app.toasts",
-                            "value": "saved"
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              },
-              "wizard": {
-                "component": "card",
-                "_title": "wizard",
-                "_subtitle": "A step-by-step flow: a stepper above one screen of questions at a time, with back and next",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "placement": {
-                  "span": 2
-                },
-                "children": {
-                  "example": {
-                    "component": "wizard"
-                  }
-                }
-              },
               "toggleButton": {
                 "component": "card",
                 "_title": "toggleButton",
@@ -2039,7 +1886,7 @@
           "content": {
             "component": "panel",
             "_title": "Data",
-            "_description": "Tables, lists, charts, boards and calendars over the records of a dataset. 18 components.",
+            "_description": "Tables, lists, charts, boards and calendars over the records of a dataset. 16 components.",
             "layout": {
               "type": "grid",
               "cols": 2,
@@ -2431,110 +2278,6 @@
                         "value": 11,
                         "format": "number",
                         "align": "end"
-                      }
-                    }
-                  }
-                }
-              },
-              "crudTable": {
-                "component": "card",
-                "_title": "crudTable",
-                "_subtitle": "A table of records with search, add, edit and delete around it",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "placement": {
-                  "span": 2
-                },
-                "children": {
-                  "example": {
-                    "component": "crudTable",
-                    "children": {
-                      "table": {
-                        "<-items": "$.data.people",
-                        "columns": {
-                          "role": {
-                            "_title": "Role",
-                            "field": "role"
-                          },
-                          "city": {
-                            "_title": "City",
-                            "field": "city",
-                            "sortable": true
-                          }
-                        }
-                      },
-                      "form": {
-                        "_title": "Edit person",
-                        "body": {
-                          "children": {
-                            "role": {
-                              "component": "textField",
-                              "_label": "Role"
-                            }
-                          }
-                        }
-                      },
-                      "confirm": {
-                        "_title": "Delete this person?"
-                      }
-                    }
-                  }
-                }
-              },
-              "masterDetail": {
-                "component": "card",
-                "_title": "masterDetail",
-                "_subtitle": "A list of records beside the details of the one that is picked; stacks on a phone",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "placement": {
-                  "span": 2
-                },
-                "children": {
-                  "example": {
-                    "component": "masterDetail",
-                    "children": {
-                      "list": {
-                        "<-items": "$.data.people"
-                      },
-                      "detail": {
-                        "children": {
-                          "view": {
-                            "items": {
-                              "description": null,
-                              "role": {
-                                "_term": "Role",
-                                "field": "role"
-                              },
-                              "email": {
-                                "_term": "Email",
-                                "field": "email"
-                              },
-                              "team": {
-                                "_term": "Team",
-                                "field": "team"
-                              }
-                            }
-                          },
-                          "form": {
-                            "children": {
-                              "description": null,
-                              "role": {
-                                "component": "textField",
-                                "_label": "Role",
-                                "<-value": "#masterDetail.children.list.current.role"
-                              }
-                            }
-                          }
-                        }
                       }
                     }
                   }
@@ -2940,7 +2683,7 @@
           "content": {
             "component": "panel",
             "_title": "Overlays",
-            "_description": "Dialogs, drawers, popovers and tooltips that open above the page. 9 components.",
+            "_description": "Dialogs, drawers, popovers and tooltips that open above the page. 8 components.",
             "layout": {
               "type": "grid",
               "cols": 2,
@@ -3239,59 +2982,6 @@
                         "side": "end",
                         "_title": "Come back any time",
                         "_text": "This button starts the tour again."
-                      }
-                    }
-                  }
-                }
-              },
-              "confirmDialog": {
-                "component": "card",
-                "_title": "confirmDialog",
-                "_subtitle": "A small dialog that asks the user to confirm or cancel before an action goes ahead",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "children": {
-                  "open": {
-                    "component": "button",
-                    "tone": "danger",
-                    "variant": "soft",
-                    "icon": "trash",
-                    "_title": "Delete project",
-                    "on": {
-                      "press": {
-                        "command": "open",
-                        "target": "$.screens.overlays.children.content.children.confirmDialog.children.confirm"
-                      }
-                    }
-                  },
-                  "confirm": {
-                    "component": "confirmDialog",
-                    "_title": "Delete the project?",
-                    "body": {
-                      "_text": "Moonshot and its 14 tasks will be deleted. This cannot be undone."
-                    },
-                    "footer": {
-                      "children": {
-                        "confirm": {
-                          "_title": "Delete project",
-                          "on": {
-                            "press": [
-                              {
-                                "command": "close",
-                                "target": "#confirmDialog"
-                              },
-                              {
-                                "command": "show",
-                                "target": "$.app.toasts",
-                                "value": "deleted"
-                              }
-                            ]
-                          }
-                        }
                       }
                     }
                   }
@@ -3868,7 +3558,7 @@
           "content": {
             "component": "panel",
             "_title": "Conversation",
-            "_description": "Chat screens, the composer, citations, an agent's steps and actions to approve. 6 components.",
+            "_description": "Chat screens, the composer, citations, an agent's steps and actions to approve. 5 components.",
             "layout": {
               "type": "grid",
               "cols": 2,
@@ -3886,33 +3576,6 @@
                   "example": {
                     "component": "messageList",
                     "<-records": "$.data.messages"
-                  }
-                }
-              },
-              "chatView": {
-                "component": "card",
-                "_title": "chatView",
-                "_subtitle": "A chat screen: the conversation above and a composer to write and send the next message",
-                "actions": {
-                  "component": "badge",
-                  "size": "sm",
-                  "tone": "accent",
-                  "_text": "Composed"
-                },
-                "placement": {
-                  "span": 2
-                },
-                "children": {
-                  "example": {
-                    "component": "chatView",
-                    "children": {
-                      "messages": {
-                        "<-records": "$.data.messages"
-                      },
-                      "composer": {
-                        "_placeholder": "Reply to Grace"
-                      }
-                    }
                   }
                 }
               },

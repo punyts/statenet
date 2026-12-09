@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "ba3ec168-e4d3-5647-b728-1cbb1efa6d9d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "modal",
+    "_title": "Edit",
+    "body": {
+      "component": "form",
+      "children": {
+        "name": {
+          "component": "textField",
+          "_label": "Name",
+          "required": true
+        }
+      },
+      "on": {
+        "submitted": [
+          {
+            "command": "close",
+            "target": "#formDialog"
+          }
+        ]
+      }
+    },
+    "footer": {
+      "component": "toolbar",
+      "align": "end",
+      "children": {
+        "cancel": {
+          "component": "button",
+          "variant": "ghost",
+          "_title": "Cancel",
+          "on": {
+            "press": [
+              {
+                "command": "close",
+                "target": "#formDialog"
+              }
+            ]
+          }
+        },
+        "save": {
+          "component": "button",
+          "_title": "Save",
+          "on": {
+            "press": [
+              {
+                "command": "submit",
+                "target": "#formDialog.body"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "Dialog title"
+    },
+    {
+      "path": "body.children",
+      "description": "The fields of the form, keyed by the name that appears in the submitted values: replace the map (null removes the default field) and link each field's value to $.data"
+    },
+    {
+      "path": "footer.children.save._title",
+      "description": "Save button text"
+    }
+  ],
+  "summary": "A dialog holding a form, with save and cancel, that closes when the form is submitted",
+  "category": "forms",
+  "purposes": [
+    "add a new record in a dialog with a save button",
+    "edit an item in a popup form",
+    "collect a few fields without leaving the page"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fdcd95b7457bf904b43a4af13f0b2b39e554d21055b2db28f3495e0dcdc2ec77"
+  }
+}

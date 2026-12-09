@@ -12,7 +12,7 @@ export * from './application/outline/formatLogic.js';
 export * from './application/outline/formatOutline.js';
 export * from './application/outline/formatRenderedTree.js';
 export * from './application/outline/formatTree.js';
-export * from './application/ownerPatterns.js';
+export * from './application/partPatterns.js';
 export * from './application/partAppCheck.js';
 export * from './application/partSource.js';
 export * from './application/permissions.js';

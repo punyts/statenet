@@ -15,7 +15,7 @@ export function componentTexts(components: readonly ComponentSummary[]): Catalog
     return components.map((component) => ({ name: component.name, text: textOf(component.name, component.summary, component.purposes) }));
 }
 
-/** The library's patterns as they are embedded, in catalog order; owner patterns are left out */
+/** The library's patterns as they are embedded, in the order given; the owner's own are left out */
 export function patternTexts(patterns: readonly PatternEntry[]): CatalogText[] {
-    return patterns.filter((pattern) => (pattern.source ?? 'library') === 'library').map((pattern) => ({ name: pattern.name, text: textOf(pattern.name, pattern.summary, pattern.purposes) }));
+    return patterns.filter((pattern) => pattern.from !== undefined).map((pattern) => ({ name: pattern.name, text: textOf(pattern.name, pattern.summary, pattern.purposes) }));
 }

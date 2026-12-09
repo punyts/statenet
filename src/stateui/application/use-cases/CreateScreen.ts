@@ -8,10 +8,9 @@ import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
 import { APP_TREE } from '../../domain/nodeOperations.js';
 import { hasScreen } from '../../domain/renameReferences.js';
-import { withOwnerPatterns } from '../ownerPatterns.js';
 import { checkPartApp, treeOf } from '../partAppCheck.js';
 import type { MissingPart, PatternSlot, TreeChoice, TreeOutcome } from '../partAppCheck.js';
-import type { PatternCatalog } from '../ports/PatternCatalog.js';
+import type { PartPatterns } from '../partPatterns.js';
 import type { UiAppValidator } from '../ports/UiAppValidator.js';
 
 export interface CreateScreenInput {
@@ -46,7 +45,7 @@ export class CreateScreen {
     constructor(
         private readonly parts: UiPartRepository,
         private readonly validator: UiAppValidator,
-        private readonly patterns: PatternCatalog,
+        private readonly patterns: Pick<PartPatterns, 'catalog'>,
         private readonly report: UseCaseReport
     ) {}
 
@@ -64,7 +63,7 @@ export class CreateScreen {
         if (app === undefined) return { kind: 'not-found', nearest: nearestNames(input.app, (await this.parts.list('apps')).map((summary) => summary.name)) };
         if (app.revision !== input.expectedRevision) return { kind: 'conflict', currentRevision: app.revision };
         if (hasScreen(app.body, input.name)) return { kind: 'duplicate-name' };
-        const root = treeOf(input.root, await withOwnerPatterns(this.patterns, this.parts), `$.screens.${input.name}`);
+        const root = treeOf(input.root, await this.patterns.catalog(), `$.screens.${input.name}`);
         if (root.kind !== 'tree') return root;
         const screen = {
             ...(input.title !== undefined && { title: input.title }),

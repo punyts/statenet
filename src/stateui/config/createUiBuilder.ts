@@ -10,7 +10,10 @@ import type { InstanceStates } from '../application/ports/InstanceStates.js';
 import type { UiInstanceRepository } from '../application/ports/UiInstanceRepository.js';
 import type { UiPartRepository } from '../application/ports/UiPartRepository.js';
 import type { UiPreviewLog } from '../application/ports/UiPreviewLog.js';
-import type { PatternCatalog, UiAppValidator } from '../application/ports/index.js';
+import type { ComponentLibrary } from '@punyts/stateui-app/core';
+import type { UiAppValidator } from '../application/ports/index.js';
+import { PartPatterns } from '../application/partPatterns.js';
+import { StateUiPatternCatalog } from '../infrastructure/StateUiPatternCatalog.js';
 import type { ThemePresets } from '../application/ports/ThemePresets.js';
 import { themeOrgPresets } from '../infrastructure/ThemeOrgPresets.js';
 import { OutlinePartApp } from '../application/use-cases/OutlinePartApp.js';
@@ -64,8 +67,8 @@ export interface UiBuilderPorts {
     readonly validator: UiAppValidator;
     readonly previewLog: UiPreviewLog;
     readonly catalog: ComponentCatalog;
-    /** The library's patterns, which `ui_app_create` and `ui_screen_create` may start from */
-    readonly patterns: PatternCatalog;
+    /** The component library, which lists the components a pattern's tree uses */
+    readonly components: ComponentLibrary;
     /** The theme org's themes, which `ui_theme_create` copies as presets; the org's seed by default */
     readonly themePresets?: ThemePresets;
     /** The side folders of app parts, removed with the app */
@@ -132,15 +135,16 @@ export interface UiBuilderUseCases {
 
 /** The use cases over their ports. Plain factories, no container */
 export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilderOptions): UiBuilderUseCases {
-    const { parts, instances, instanceStates, validator, previewLog, catalog, patterns, appFolders } = ports;
+    const { parts, instances, instanceStates, validator, previewLog, catalog, appFolders } = ports;
     const { now, newId, report } = options;
     const runCommand = new RunCommand(catalog, previewLog, now, newId, report);
     const writePart = new WritePart(parts, parts, validator, report);
     const releasePart = new ReleasePart(parts, writePart, report);
     const takeLibraryPart = new TakeLibraryPart(parts, writePart, releasePart, ports.library, report);
+    const patterns = new PartPatterns(parts, ports.components, (entries) => new StateUiPatternCatalog(entries), ports.library?.releases);
     return reportedUseCases({
         searchComponents: new SearchComponents(catalog, parts, ports.meanings),
-        searchPatterns: new SearchPatterns(patterns, parts, ports.meanings),
+        searchPatterns: new SearchPatterns(patterns, ports.meanings),
         getComponent: new GetComponent(catalog),
         listIcons: new ListIcons(catalog, parts),
         listTokens: new ListTokens(catalog),
@@ -157,7 +161,7 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
         readComposed: new ReadComposed(parts, report),
         writeLogic: new WriteLogic(parts, validator, writePart, report),
         writeComposed: new WriteComposed(parts, writePart, catalog, report),
-        writePattern: new WritePattern(parts, writePart, patterns, report),
+        writePattern: new WritePattern(parts, writePart, report),
         createPartApp: new CreatePartApp(parts, validator, patterns, report),
         configureApp: new ConfigureApp(parts, validator, report),
         createScreen: new CreateScreen(parts, validator, patterns, report),

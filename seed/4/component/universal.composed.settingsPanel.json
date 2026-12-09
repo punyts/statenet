@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "5644d594-3f96-501a-be44-d6c4f3cdae42",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "_title": "Settings",
+    "layout": {
+      "type": "row",
+      "collapseBelow": "md"
+    },
+    "children": {
+      "menu": {
+        "component": "nav",
+        "children": {
+          "general": {
+            "component": "menuItem",
+            "_label": "General",
+            "on": {
+              "press": [
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.general.hidden",
+                  "value": false
+                },
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.notifications.hidden",
+                  "value": true
+                },
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.appearance.hidden",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "notifications": {
+            "component": "menuItem",
+            "_label": "Notifications",
+            "on": {
+              "press": [
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.general.hidden",
+                  "value": true
+                },
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.notifications.hidden",
+                  "value": false
+                },
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.appearance.hidden",
+                  "value": true
+                }
+              ]
+            }
+          },
+          "appearance": {
+            "component": "menuItem",
+            "_label": "Appearance",
+            "on": {
+              "press": [
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.general.hidden",
+                  "value": true
+                },
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.notifications.hidden",
+                  "value": true
+                },
+                {
+                  "command": "set",
+                  "target": "#settingsPanel.children.sections.children.appearance.hidden",
+                  "value": false
+                }
+              ]
+            }
+          }
+        },
+        "collapseBelow": "md"
+      },
+      "sections": {
+        "component": "panel",
+        "padding": "none",
+        "placement": {
+          "grow": 1
+        },
+        "children": {
+          "general": {
+            "component": "panel",
+            "_title": "General",
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "name": {
+                    "component": "textField",
+                    "_label": "Display name",
+                    "required": true
+                  },
+                  "email": {
+                    "component": "textField",
+                    "_label": "Email address"
+                  }
+                },
+                "actions": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "notifications": {
+            "component": "panel",
+            "_title": "Notifications",
+            "hidden": true,
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "email": {
+                    "component": "switchField",
+                    "_label": "Email me about activity"
+                  },
+                  "digest": {
+                    "component": "textField",
+                    "_label": "Digest time",
+                    "required": true
+                  }
+                },
+                "actions": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "appearance": {
+            "component": "panel",
+            "_title": "Appearance",
+            "hidden": true,
+            "children": {
+              "form": {
+                "component": "form",
+                "children": {
+                  "theme": {
+                    "component": "selectField",
+                    "_label": "Theme",
+                    "value": "light",
+                    "options": {
+                      "light": {
+                        "_label": "Light"
+                      },
+                      "dark": {
+                        "_label": "Dark"
+                      }
+                    }
+                  }
+                },
+                "actions": {
+                  "component": "button",
+                  "_title": "Save",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "_title",
+      "description": "Panel title"
+    },
+    {
+      "path": "children.menu.children",
+      "description": "The navigation items, one per section. Each item press shows its panel and hides the others, so a new section needs a nav item, a panel and a line in every item on list"
+    },
+    {
+      "path": "children.sections.children",
+      "description": "The section panels, each holding a form: replace a form children to change its settings, link each field value to $.data, and act on the form submitted event with on"
+    }
+  ],
+  "summary": "A settings panel: a menu of sections beside a form for the chosen section; the menu folds behind a button on a phone",
+  "category": "layout",
+  "purposes": [
+    "build a settings screen with sections",
+    "change account preferences",
+    "group options under a side menu"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:90bc531b587e201fcfa481f4a082fe7385c0c77898490cfca93bd2407d3bbdd3"
+  }
+}

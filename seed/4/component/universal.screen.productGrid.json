@@ -1,0 +1,85 @@
+{
+  "@part": {
+    "id": "62d383d2-eb25-51a1-a8e2-c00f8952e73e",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A grid of product cards with the picture, title, price and description of each product in a dataset",
+  "purposes": [
+    "show products for sale in a grid",
+    "browse a shop catalog",
+    "list the items a store sells"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Products",
+    "children": {
+      "grid": {
+        "component": "recordGrid",
+        "<-records": "$.data.products",
+        "row": {
+          "component": "card",
+          "<-_title": "$row.title",
+          "media": {
+            "component": "image",
+            "<-src": "$row.image",
+            "<-_alt": "$row.title",
+            "ratio": "4:3"
+          },
+          "children": {
+            "price": {
+              "component": "descriptionList",
+              "<-record": "$row",
+              "items": {
+                "price": {
+                  "_term": "Price",
+                  "field": "price",
+                  "format": "currency",
+                  "currency": "USD"
+                }
+              }
+            },
+            "description": {
+              "component": "text",
+              "<-_text": "$row.description",
+              "truncate": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "actions": {
+      "path": "actions",
+      "description": "Controls beside the title, such as a search box or a sort"
+    },
+    "card": {
+      "path": "children.grid.row.children",
+      "description": "More content on each product card, linked to $row fields"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Products",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading over the grid"
+    },
+    "products": {
+      "type": "path",
+      "default": "$.data.products",
+      "paths": [
+        "children.grid.<-records"
+      ],
+      "description": "The dataset of products: records with id, title, price, description and image (an https: or data: picture URL; empty shows no picture)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1e0ee8842758901318d94c7c8774da8c717177b41abcf5e46546a1d564f7828e"
+  }
+}

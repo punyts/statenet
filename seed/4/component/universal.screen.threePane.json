@@ -1,0 +1,116 @@
+{
+  "@part": {
+    "id": "cf7dab88-2c16-553d-a043-b2bb50fd3603",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "Three panes side by side: a menu of folders, a list of items and the reader of the picked item; stacks on a phone",
+  "purposes": [
+    "mail or messages with folders, a list and a reader",
+    "notes app with notebooks, notes and the open note",
+    "inbox with three columns",
+    "library browser with categories, items and details"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "My app"
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "md",
+          "align": "stretch",
+          "collapseBelow": "md"
+        },
+        "placement": {
+          "grow": 1
+        },
+        "children": {
+          "menu": {
+            "component": "nav",
+            "collapseBelow": "md",
+            "children": {
+              "home": {
+                "component": "menuItem",
+                "_label": "Home",
+                "screen": "home"
+              }
+            }
+          },
+          "list": {
+            "component": "panel",
+            "bordered": true,
+            "padding": "sm",
+            "overflow": "scroll",
+            "placement": {
+              "basis": "20rem",
+              "shrink": 0
+            },
+            "children": {}
+          },
+          "reader": {
+            "component": "panel",
+            "placement": {
+              "grow": 1
+            },
+            "children": {}
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "menu": {
+      "path": "children.body.children.menu.children",
+      "description": "One menuItem per folder or screen: its screen or params, and a _label"
+    },
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "list": {
+      "path": "children.body.children.list.children",
+      "description": "The items of the open folder: a list over a dataset, its current record the picked one"
+    },
+    "reader": {
+      "path": "children.body.children.reader.children",
+      "description": "The picked item in full, linked to the current record of the list"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.header.children.title._text"
+      ],
+      "description": "The name of the app in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d9034bc46ce4a7e492be1f8993e35ba4a6a5e275dbb4c8a328688e037bb9f079"
+  }
+}

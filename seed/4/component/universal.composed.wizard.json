@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "9c4d0bbf-f136-5564-ae40-cdc9070bf3b9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "children": {
+      "stepper": {
+        "component": "stepper",
+        "steps": {
+          "details": {
+            "_label": "Details"
+          },
+          "options": {
+            "_label": "Options"
+          },
+          "review": {
+            "_label": "Review"
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "strip": "hidden",
+        "children": {
+          "details": {
+            "component": "form",
+            "placement": {
+              "_tab": "Details"
+            },
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "required": true
+              },
+              "email": {
+                "component": "textField",
+                "_label": "Email address",
+                "pattern": "email"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "next": {
+                  "component": "button",
+                  "_title": "Next",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            },
+            "on": {
+              "submitted": [
+                {
+                  "command": "complete",
+                  "target": "#wizard.children.stepper",
+                  "value": "details"
+                },
+                {
+                  "command": "set",
+                  "target": "#wizard.children.stepper.active",
+                  "value": "options"
+                },
+                {
+                  "command": "select",
+                  "target": "#wizard.children.tabs",
+                  "value": "options"
+                }
+              ]
+            }
+          },
+          "options": {
+            "component": "form",
+            "placement": {
+              "_tab": "Options"
+            },
+            "children": {
+              "plan": {
+                "component": "selectField",
+                "_label": "Plan",
+                "required": true,
+                "options": {
+                  "basic": {
+                    "_label": "Basic"
+                  },
+                  "pro": {
+                    "_label": "Pro"
+                  }
+                }
+              },
+              "newsletter": {
+                "component": "switchField",
+                "_label": "Send me the newsletter"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "back": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Back",
+                  "on": {
+                    "press": [
+                      {
+                        "command": "set",
+                        "target": "#wizard.children.stepper.active",
+                        "value": "details"
+                      },
+                      {
+                        "command": "select",
+                        "target": "#wizard.children.tabs",
+                        "value": "details"
+                      }
+                    ]
+                  }
+                },
+                "next": {
+                  "component": "button",
+                  "_title": "Next",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            },
+            "on": {
+              "submitted": [
+                {
+                  "command": "complete",
+                  "target": "#wizard.children.stepper",
+                  "value": "options"
+                },
+                {
+                  "command": "set",
+                  "target": "#wizard.children.stepper.active",
+                  "value": "review"
+                },
+                {
+                  "command": "select",
+                  "target": "#wizard.children.tabs",
+                  "value": "review"
+                }
+              ]
+            }
+          },
+          "review": {
+            "component": "form",
+            "placement": {
+              "_tab": "Review"
+            },
+            "children": {
+              "confirm": {
+                "component": "checkField",
+                "_label": "The details are correct",
+                "required": true
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "children": {
+                "back": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Back",
+                  "on": {
+                    "press": [
+                      {
+                        "command": "set",
+                        "target": "#wizard.children.stepper.active",
+                        "value": "options"
+                      },
+                      {
+                        "command": "select",
+                        "target": "#wizard.children.tabs",
+                        "value": "options"
+                      }
+                    ]
+                  }
+                },
+                "next": {
+                  "component": "button",
+                  "_title": "Finish",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tabs.children",
+      "description": "The step forms, keyed by name (details, options, review): replace the fields of a form, link each field value to $.data, and act on the last form's submitted values with on, or give it an @id so the host is told. A new step needs a stepper step, a form here and the Back and Next lines of its neighbours"
+    },
+    {
+      "path": "children.stepper.steps",
+      "description": "The step labels shown above the forms, one per form key in the same order"
+    }
+  ],
+  "summary": "A step-by-step flow: a stepper above one screen of questions at a time, with back and next",
+  "category": "forms",
+  "purposes": [
+    "walk a person through questions one screen at a time",
+    "collect a booking or sign-up in steps",
+    "go back and next through a long form"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bff633c05bf05403b0dd08bae600090fccba741455914163c2c627d5d48b56f3"
+  }
+}

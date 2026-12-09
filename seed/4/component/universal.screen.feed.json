@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "9e22597c-2190-572b-a3eb-fcd1ec7fdbf6",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One narrow column centred on the screen: a header, a row of links and a stream of entries, easy to read on any width",
+  "purposes": [
+    "feed of posts in one column",
+    "journal or diary with entries one under another",
+    "reading app with a narrow centred column",
+    "changelog or news stream"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "row",
+      "justify": "center"
+    },
+    "children": {
+      "column": {
+        "component": "panel",
+        "padding": "none",
+        "placement": {
+          "grow": 1,
+          "maxWidth": "42rem"
+        },
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "menu": {
+            "component": "nav",
+            "orientation": "horizontal",
+            "overflow": "scroll",
+            "children": {
+              "home": {
+                "component": "menuItem",
+                "_label": "Home",
+                "screen": "home"
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {}
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "menu": {
+      "path": "children.column.children.menu.children",
+      "description": "One menuItem per screen: its screen and _label; leave one item for an app of one screen"
+    },
+    "headerActions": {
+      "path": "children.column.children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "content": {
+      "path": "children.column.children.content.children",
+      "description": "The entries, one under another: cards, or a list over a dataset"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.column.children.header.children.title._text"
+      ],
+      "description": "The name of the app in the header"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:46e600ebb03e1116ef812195338067a7f47425f2bead3f5351de4d00d2195ebe"
+  }
+}

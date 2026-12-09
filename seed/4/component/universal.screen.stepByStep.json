@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "2944c9d8-0de6-561f-9f40-485d0423ec39",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "One task in steps: a centred card with the title, a step indicator, the current step and back and next buttons",
+  "purposes": [
+    "onboarding in a few steps",
+    "intake or application form split into steps",
+    "configurator that asks one thing at a time",
+    "guided setup with back and next"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "row",
+      "justify": "center"
+    },
+    "children": {
+      "card": {
+        "component": "panel",
+        "bordered": true,
+        "padding": "lg",
+        "placement": {
+          "grow": 1,
+          "maxWidth": "36rem"
+        },
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Get started"
+          },
+          "steps": {
+            "component": "stepper",
+            "linear": true,
+            "overflow": "shrink",
+            "steps": {
+              "first": {
+                "_label": "About you"
+              },
+              "second": {
+                "_label": "Details"
+              },
+              "done": {
+                "_label": "Done"
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {}
+          },
+          "footer": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "back": {
+                "component": "button",
+                "variant": "ghost",
+                "_title": "Back"
+              },
+              "next": {
+                "component": "button",
+                "_title": "Next"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "content": {
+      "path": "children.card.children.content.children",
+      "description": "The fields or text of the steps, each shown while the stepper's active is its step (if)"
+    },
+    "actions": {
+      "path": "children.card.children.footer.children",
+      "description": "Back and next: give each an on press that moves the stepper's active step"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Get started",
+      "paths": [
+        "children.card.children.title._text"
+      ],
+      "description": "What the steps are for, at the top of the card"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4146b534efece3f2bed51898f2812010bf37a39539c7e18cd9b21dfe6418ff00"
+  }
+}

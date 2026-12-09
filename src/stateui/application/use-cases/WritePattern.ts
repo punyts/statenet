@@ -7,7 +7,6 @@ import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
 import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
-import type { PatternCatalog } from '../ports/PatternCatalog.js';
 import type { WritePart } from './WritePart.js';
 
 type PatternBody = UiPartBodies['patterns'];
@@ -53,14 +52,13 @@ export type WritePatternResult =
  * tree is given, or copied once from a screen of an owner app (`from`), and the slots and params name
  * paths of that copy. The part is checked through `WritePart`, which runs the library build's pattern checks, so a
  * slot or param path that is not in the tree or a node that fails its shape fails
- * the write and nothing is stored. A name the library's patterns have is refused, so a `pattern` argument names one
- * pattern. `ui_patterns_search`, `ui_app_create` and `ui_screen_create` read the stored patterns
+ * the write and nothing is stored. An own pattern of a library pattern's name is the one `ui_app_create` and
+ * `ui_screen_create` start from. `ui_patterns_search`, `ui_app_create` and `ui_screen_create` read the stored patterns
  */
 export class WritePattern {
     constructor(
         private readonly parts: UiPartRepository,
         private readonly writePart: WritePart,
-        private readonly patterns: Pick<PatternCatalog, 'get'>,
         private readonly report: UseCaseReport
     ) {}
 
@@ -79,9 +77,6 @@ export class WritePattern {
         if (input.expectedRevision === undefined) {
             const nameProblem = partNameProblem(input.name);
             if (nameProblem !== undefined) return { kind: 'invalid-name', reason: nameProblem };
-            if (this.patterns.get(input.name) !== undefined) {
-                return { kind: 'invalid-name', reason: `"${input.name}" is a library pattern; a pattern argument names one pattern, so pick another name` };
-            }
             if ((await this.parts.findByName('patterns', input.name)) !== undefined) return { kind: 'duplicate-name' };
             for (const argument of ['kind', 'summary', 'purposes'] as const) {
                 if (input[argument] === undefined) return { kind: 'invalid-argument', argument, reason: `${argument} is required to create a pattern` };

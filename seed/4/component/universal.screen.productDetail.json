@@ -1,0 +1,104 @@
+{
+  "@part": {
+    "id": "0fe8cd7f-59f5-561d-9d4b-0b0aac6cc01a",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "The picture, name, price and description of one product, with a button to add it to the bag",
+  "purposes": [
+    "show the details of one product",
+    "open a product page",
+    "product page of an online store",
+    "add one item to the shopping bag"
+  ],
+  "tree": {
+    "component": "panel",
+    "_title": "Product",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "collapseBelow": "md"
+    },
+    "actions": {
+      "component": "button",
+      "_title": "Add to bag"
+    },
+    "children": {
+      "picture": {
+        "component": "image",
+        "<-src": "$.data.products.0.image",
+        "<-_alt": "$.data.products.0.title",
+        "ratio": "4:3"
+      },
+      "detail": {
+        "component": "descriptionList",
+        "<-record": "$.data.products.0",
+        "items": {
+          "title": {
+            "_term": "Name",
+            "field": "title"
+          },
+          "price": {
+            "_term": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "description": {
+            "_term": "Description",
+            "field": "description"
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "detail": {
+      "path": "children",
+      "description": "More views of the product beside its picture and details, such as reviews"
+    },
+    "actions": {
+      "path": "actions",
+      "description": "The add to bag button: give it an on press that writes the product to the bag"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "Product",
+      "paths": [
+        "_title"
+      ],
+      "description": "The heading of the page"
+    },
+    "product": {
+      "type": "path",
+      "default": "$.data.products.0",
+      "paths": [
+        "children.detail.<-record"
+      ],
+      "description": "The product record shown: a path to one record with title, price and description (point picture and pictureText at the same record)"
+    },
+    "picture": {
+      "type": "path",
+      "default": "$.data.products.0.image",
+      "paths": [
+        "children.picture.<-src"
+      ],
+      "description": "The product picture: a path to an https: or data: URL, usually the image field of the product record"
+    },
+    "pictureText": {
+      "type": "path",
+      "default": "$.data.products.0.title",
+      "paths": [
+        "children.picture.<-_alt"
+      ],
+      "description": "What the picture shows, for screen readers: a path to text, usually the title field of the product record"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6e270cf1e801a4657589cdeb3523e4afe0f553ef61b1f0bd50dcbe936cd4de68"
+  }
+}

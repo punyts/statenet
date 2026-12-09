@@ -1,0 +1,1412 @@
+{
+  "@part": {
+    "id": "6d23b340-4aa2-55c0-8aef-84b031b5f23a",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Screens and shells",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {
+      "products": {
+        "dataset": "business.product.sampleProducts"
+      },
+      "rooms": {
+        "dataset": "personal.home.sampleRooms"
+      },
+      "availability": {
+        "dataset": "personal.calendar.sampleAvailability"
+      },
+      "bookings": {
+        "dataset": "science.instrument.sampleBookings"
+      },
+      "items": {
+        "dataset": "universal.status.sampleItems"
+      }
+    },
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Screens and shells",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            },
+            "placement": {
+              "shrink": 0
+            }
+          },
+          "content": {
+            "component": "panel",
+            "placement": {
+              "grow": 1
+            },
+            "children": {}
+          },
+          "tabs": {
+            "component": "nav",
+            "orientation": "horizontal",
+            "pin": "bottom",
+            "justify": "fill",
+            "overflow": "scroll",
+            "collapseBelow": "none",
+            "placement": {
+              "shrink": 0
+            },
+            "children": {
+              "home": {
+                "component": "menuItem",
+                "_label": "Home",
+                "screen": "home"
+              }
+            }
+          }
+        }
+      }
+    },
+    "canvas-workspace": {
+      "title": "A workspace: a toolbar on top, a large canvas with a floating tool bar over it a",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "tools": {
+                "component": "toolbar",
+                "children": {}
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "none",
+              "align": "stretch",
+              "collapseBelow": "md"
+            },
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "canvas": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "adhoc",
+                  "clip": true
+                },
+                "placement": {
+                  "grow": 1,
+                  "height": "max(24rem, 70vh)"
+                },
+                "children": {
+                  "surface": {
+                    "component": "panel",
+                    "padding": "none",
+                    "placement": {
+                      "x": "0px",
+                      "y": "0px",
+                      "width": "100%",
+                      "height": "100%",
+                      "z": 0
+                    },
+                    "children": {}
+                  },
+                  "floating": {
+                    "component": "toolbar",
+                    "placement": {
+                      "x": "16px",
+                      "y": "16px",
+                      "z": 10
+                    },
+                    "children": {}
+                  }
+                }
+              },
+              "inspector": {
+                "component": "panel",
+                "bordered": true,
+                "overflow": "scroll",
+                "_title": "Properties",
+                "placement": {
+                  "basis": "18rem",
+                  "shrink": 0
+                },
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "chat-first": {
+      "title": "A conversation in the middle of the screen with its context in a side panel that",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "stretch",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "main": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "header": {
+                "component": "toolbar",
+                "align": "between",
+                "children": {
+                  "title": {
+                    "component": "text",
+                    "textRole": "title",
+                    "_text": "My app"
+                  },
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {}
+                  }
+                }
+              },
+              "conversation": {
+                "component": "panel",
+                "padding": "none",
+                "placement": {
+                  "grow": 1
+                },
+                "children": {}
+              }
+            }
+          },
+          "context": {
+            "component": "panel",
+            "bordered": true,
+            "collapsible": true,
+            "_title": "Details",
+            "placement": {
+              "basis": "20rem",
+              "shrink": 0
+            },
+            "children": {}
+          }
+        }
+      }
+    },
+    "control-room": {
+      "title": "A dense grid of bordered panels with no menu under a bar of live status, to watc",
+      "root": {
+        "component": "panel",
+        "padding": "sm",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Operations"
+              },
+              "status": {
+                "component": "toolbar",
+                "children": {}
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "panels": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 4,
+              "gap": "sm",
+              "collapseBelow": "lg"
+            },
+            "children": {
+              "overview": {
+                "component": "panel",
+                "bordered": true,
+                "padding": "sm",
+                "_title": "Overview",
+                "placement": {
+                  "span": 2,
+                  "rowSpan": 2
+                },
+                "children": {}
+              },
+              "alerts": {
+                "component": "panel",
+                "bordered": true,
+                "padding": "sm",
+                "_title": "Alerts",
+                "placement": {
+                  "span": 2
+                },
+                "children": {}
+              },
+              "activity": {
+                "component": "panel",
+                "bordered": true,
+                "padding": "sm",
+                "_title": "Activity",
+                "children": {}
+              },
+              "queue": {
+                "component": "panel",
+                "bordered": true,
+                "padding": "sm",
+                "_title": "Queue",
+                "children": {}
+              },
+              "log": {
+                "component": "panel",
+                "bordered": true,
+                "padding": "sm",
+                "_title": "Log",
+                "placement": {
+                  "span": 4
+                },
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "feed": {
+      "title": "One narrow column centred on the screen: a header, a row of links and a stream o",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "justify": "center"
+        },
+        "children": {
+          "column": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "grow": 1,
+              "maxWidth": "42rem"
+            },
+            "layout": {
+              "type": "column",
+              "gap": "lg"
+            },
+            "children": {
+              "header": {
+                "component": "toolbar",
+                "align": "between",
+                "children": {
+                  "title": {
+                    "component": "text",
+                    "textRole": "title",
+                    "_text": "My app"
+                  },
+                  "actions": {
+                    "component": "toolbar",
+                    "align": "end",
+                    "children": {}
+                  }
+                }
+              },
+              "menu": {
+                "component": "nav",
+                "orientation": "horizontal",
+                "overflow": "scroll",
+                "children": {
+                  "home": {
+                    "component": "menuItem",
+                    "_label": "Home",
+                    "screen": "home"
+                  }
+                }
+              },
+              "content": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "home-tiles": {
+      "title": "A home screen of large tiles, each a card that opens a screen, under a title and",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "intro": {
+            "component": "text",
+            "element": "p",
+            "muted": true,
+            "_text": "Pick what you want to do."
+          },
+          "tiles": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "home": {
+                "component": "card",
+                "interactive": true,
+                "_title": "Home",
+                "_subtitle": "What this part of the app is for",
+                "on": {
+                  "press": {
+                    "command": "navigate",
+                    "target": "home"
+                  }
+                },
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "lanes": {
+      "title": "Lanes side by side that scroll sideways, each a titled column of cards, under a ",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "lanes": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "md",
+              "align": "start",
+              "overflow": "scroll"
+            },
+            "children": {
+              "first": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "To do",
+                "placement": {
+                  "basis": "18rem",
+                  "shrink": 0
+                },
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {}
+              },
+              "second": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Doing",
+                "placement": {
+                  "basis": "18rem",
+                  "shrink": 0
+                },
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {}
+              },
+              "third": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Done",
+                "placement": {
+                  "basis": "18rem",
+                  "shrink": 0
+                },
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "magazine": {
+      "title": "An editorial front page: a header with links, a large lead story beside two smal",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children": {
+          "header": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "The magazine"
+              },
+              "menu": {
+                "component": "nav",
+                "orientation": "horizontal",
+                "collapseBelow": "md",
+                "children": {
+                  "home": {
+                    "component": "menuItem",
+                    "_label": "Home",
+                    "screen": "home"
+                  }
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "feature": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "lg",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "lead": {
+                "component": "panel",
+                "padding": "none",
+                "placement": {
+                  "span": 2
+                },
+                "children": {}
+              },
+              "side": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {}
+              }
+            }
+          },
+          "stories": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {}
+          }
+        }
+      }
+    },
+    "marketing": {
+      "title": "A website screen: a header with page links and a call to action, the content and",
+      "root": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column"
+        },
+        "children": {
+          "header": {
+            "component": "panel",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Our company"
+              },
+              "menu": {
+                "component": "nav",
+                "orientation": "horizontal",
+                "collapseBelow": "md",
+                "children": {
+                  "home": {
+                    "component": "menuItem",
+                    "_label": "Home",
+                    "screen": "home"
+                  }
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {
+                  "start": {
+                    "component": "button",
+                    "_title": "Get started"
+                  }
+                }
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "placement": {
+              "grow": 1
+            },
+            "children": {}
+          },
+          "footer": {
+            "component": "panel",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md"
+            },
+            "children": {
+              "about": {
+                "component": "panel",
+                "_title": "About",
+                "children": {
+                  "text": {
+                    "component": "text",
+                    "element": "p",
+                    "_text": "Who we are and what we make."
+                  }
+                }
+              },
+              "links": {
+                "component": "panel",
+                "_title": "Links",
+                "children": {
+                  "home": {
+                    "component": "link",
+                    "_text": "Home",
+                    "screen": "home"
+                  }
+                }
+              },
+              "contact": {
+                "component": "panel",
+                "_title": "Contact",
+                "children": {
+                  "email": {
+                    "component": "text",
+                    "element": "p",
+                    "_text": "hello@example.com"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "master-detail": {
+      "title": "A list of records beside the details of the picked one, with an edit form; stack",
+      "root": {
+        "component": "panel",
+        "_title": "Records",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "collapseBelow": "md",
+          "gap": "lg"
+        },
+        "children": {
+          "list": {
+            "component": "list",
+            "placement": {
+              "span": 1
+            },
+            "selectable": "single",
+            "divided": true,
+            "<-items": "$.data.items",
+            "row": {
+              "component": "text",
+              "<-_text": "$row.title"
+            }
+          },
+          "detail": {
+            "component": "panel",
+            "placement": {
+              "span": 2
+            },
+            "_title": "Details",
+            "actions": {
+              "component": "button",
+              "variant": "outline",
+              "_title": "Edit",
+              "on": {
+                "press": [
+                  {
+                    "command": "set",
+                    "target": "#view.hidden",
+                    "value": true
+                  },
+                  {
+                    "command": "set",
+                    "target": "#editor.hidden",
+                    "value": false
+                  }
+                ]
+              }
+            },
+            "children": {
+              "view": {
+                "component": "descriptionList",
+                "<-record": "#list.current",
+                "items": {
+                  "title": {
+                    "_term": "Title",
+                    "field": "title"
+                  },
+                  "description": {
+                    "_term": "Description",
+                    "field": "description"
+                  }
+                }
+              },
+              "editor": {
+                "component": "form",
+                "hidden": true,
+                "children": {
+                  "title": {
+                    "component": "textField",
+                    "_label": "Title",
+                    "required": true,
+                    "<-value": "#list.current.title"
+                  },
+                  "description": {
+                    "component": "textField",
+                    "_label": "Description",
+                    "<-value": "#list.current.description"
+                  }
+                },
+                "actions": {
+                  "component": "button",
+                  "_title": "Done",
+                  "on": {
+                    "press": {
+                      "command": "submit",
+                      "target": "$parent"
+                    }
+                  }
+                },
+                "on": {
+                  "submitted": [
+                    {
+                      "command": "set",
+                      "target": "#editor.hidden",
+                      "value": true
+                    },
+                    {
+                      "command": "set",
+                      "target": "#view.hidden",
+                      "value": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "product-grid": {
+      "title": "A grid of product cards with the picture, title, price and description of each p",
+      "root": {
+        "component": "panel",
+        "_title": "Products",
+        "children": {
+          "grid": {
+            "component": "recordGrid",
+            "<-records": "$.data.products",
+            "row": {
+              "component": "card",
+              "<-_title": "$row.title",
+              "media": {
+                "component": "image",
+                "<-src": "$row.image",
+                "<-_alt": "$row.title",
+                "ratio": "4:3"
+              },
+              "children": {
+                "price": {
+                  "component": "descriptionList",
+                  "<-record": "$row",
+                  "items": {
+                    "price": {
+                      "_term": "Price",
+                      "field": "price",
+                      "format": "currency",
+                      "currency": "USD"
+                    }
+                  }
+                },
+                "description": {
+                  "component": "text",
+                  "<-_text": "$row.description",
+                  "truncate": 3
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "settings": {
+      "title": "A settings screen: a side menu of sections, each a form with a save button",
+      "root": {
+        "component": "panel",
+        "_title": "Settings",
+        "layout": {
+          "type": "row",
+          "collapseBelow": "md",
+          "gap": "lg",
+          "align": "start"
+        },
+        "children": {
+          "menu": {
+            "component": "nav",
+            "children": {
+              "general": {
+                "component": "menuItem",
+                "_label": "General",
+                "on": {
+                  "press": [
+                    {
+                      "command": "set",
+                      "target": "#generalSection.hidden",
+                      "value": false
+                    },
+                    {
+                      "command": "set",
+                      "target": "#notificationsSection.hidden",
+                      "value": true
+                    },
+                    {
+                      "command": "set",
+                      "target": "#appearanceSection.hidden",
+                      "value": true
+                    }
+                  ]
+                }
+              },
+              "notifications": {
+                "component": "menuItem",
+                "_label": "Notifications",
+                "on": {
+                  "press": [
+                    {
+                      "command": "set",
+                      "target": "#generalSection.hidden",
+                      "value": true
+                    },
+                    {
+                      "command": "set",
+                      "target": "#notificationsSection.hidden",
+                      "value": false
+                    },
+                    {
+                      "command": "set",
+                      "target": "#appearanceSection.hidden",
+                      "value": true
+                    }
+                  ]
+                }
+              },
+              "appearance": {
+                "component": "menuItem",
+                "_label": "Appearance",
+                "on": {
+                  "press": [
+                    {
+                      "command": "set",
+                      "target": "#generalSection.hidden",
+                      "value": true
+                    },
+                    {
+                      "command": "set",
+                      "target": "#notificationsSection.hidden",
+                      "value": true
+                    },
+                    {
+                      "command": "set",
+                      "target": "#appearanceSection.hidden",
+                      "value": false
+                    }
+                  ]
+                }
+              }
+            },
+            "collapseBelow": "md"
+          },
+          "sections": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "generalSection": {
+                "component": "panel",
+                "_title": "General",
+                "children": {
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "name": {
+                        "component": "textField",
+                        "_label": "Display name",
+                        "required": true
+                      },
+                      "email": {
+                        "component": "textField",
+                        "_label": "Email address"
+                      }
+                    },
+                    "actions": {
+                      "component": "button",
+                      "_title": "Save",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "notificationsSection": {
+                "component": "panel",
+                "_title": "Notifications",
+                "hidden": true,
+                "children": {
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "email": {
+                        "component": "switchField",
+                        "_label": "Email me about activity"
+                      },
+                      "digest": {
+                        "component": "textField",
+                        "_label": "Digest time",
+                        "required": true
+                      }
+                    },
+                    "actions": {
+                      "component": "button",
+                      "_title": "Save",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "appearanceSection": {
+                "component": "panel",
+                "_title": "Appearance",
+                "hidden": true,
+                "children": {
+                  "form": {
+                    "component": "form",
+                    "children": {
+                      "theme": {
+                        "component": "selectField",
+                        "_label": "Theme",
+                        "value": "light",
+                        "options": {
+                          "light": {
+                            "_label": "Light"
+                          },
+                          "dark": {
+                            "_label": "Dark"
+                          }
+                        }
+                      }
+                    },
+                    "actions": {
+                      "component": "button",
+                      "_title": "Save",
+                      "on": {
+                        "press": {
+                          "command": "submit",
+                          "target": "$parent"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "side-navigation": {
+      "title": "A header across the top, a side menu of screens beside the content and a footer;",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "body": {
+            "component": "panel",
+            "layout": {
+              "type": "row",
+              "gap": "lg",
+              "align": "start",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "menu": {
+                "component": "nav",
+                "collapseBelow": "md",
+                "children": {
+                  "home": {
+                    "component": "menuItem",
+                    "_label": "Home",
+                    "screen": "home"
+                  }
+                }
+              },
+              "content": {
+                "component": "panel",
+                "placement": {
+                  "grow": 1
+                },
+                "children": {}
+              }
+            }
+          },
+          "footer": {
+            "component": "toolbar",
+            "children": {
+              "note": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "My app"
+              }
+            }
+          }
+        }
+      }
+    },
+    "split-hero": {
+      "title": "A picture on one half, a big headline, a line of text and the content on the oth",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "lg",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "media": {
+            "component": "panel",
+            "padding": "none",
+            "children": {}
+          },
+          "side": {
+            "component": "panel",
+            "padding": "lg",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "display",
+                "element": "h1",
+                "_text": "Welcome"
+              },
+              "intro": {
+                "component": "text",
+                "element": "p",
+                "muted": true,
+                "_text": "What this is and why it is worth a look."
+              },
+              "content": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {}
+              },
+              "actions": {
+                "component": "toolbar",
+                "children": {
+                  "start": {
+                    "component": "button",
+                    "_title": "Get started"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "step-by-step": {
+      "title": "One task in steps: a centred card with the title, a step indicator, the current ",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "justify": "center"
+        },
+        "children": {
+          "card": {
+            "component": "panel",
+            "bordered": true,
+            "padding": "lg",
+            "placement": {
+              "grow": 1,
+              "maxWidth": "36rem"
+            },
+            "layout": {
+              "type": "column",
+              "gap": "lg"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Get started"
+              },
+              "steps": {
+                "component": "stepper",
+                "linear": true,
+                "overflow": "shrink",
+                "steps": {
+                  "first": {
+                    "_label": "About you"
+                  },
+                  "second": {
+                    "_label": "Details"
+                  },
+                  "done": {
+                    "_label": "Done"
+                  }
+                }
+              },
+              "content": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "md"
+                },
+                "children": {}
+              },
+              "footer": {
+                "component": "toolbar",
+                "align": "between",
+                "children": {
+                  "back": {
+                    "component": "button",
+                    "variant": "ghost",
+                    "_title": "Back"
+                  },
+                  "next": {
+                    "component": "button",
+                    "_title": "Next"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "three-pane": {
+      "title": "Three panes side by side: a menu of folders, a list of items and the reader of t",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "header": {
+            "component": "toolbar",
+            "align": "between",
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "body": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "md",
+              "align": "stretch",
+              "collapseBelow": "md"
+            },
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "menu": {
+                "component": "nav",
+                "collapseBelow": "md",
+                "children": {
+                  "home": {
+                    "component": "menuItem",
+                    "_label": "Home",
+                    "screen": "home"
+                  }
+                }
+              },
+              "list": {
+                "component": "panel",
+                "bordered": true,
+                "padding": "sm",
+                "overflow": "scroll",
+                "placement": {
+                  "basis": "20rem",
+                  "shrink": 0
+                },
+                "children": {}
+              },
+              "reader": {
+                "component": "panel",
+                "placement": {
+                  "grow": 1
+                },
+                "children": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "top-navigation": {
+      "title": "A screen with the title, a menu of screens and actions in a header bar over the ",
+      "root": {
+        "component": "panel",
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children": {
+          "header": {
+            "component": "panel",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "collapseBelow": "md"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My app"
+              },
+              "menu": {
+                "component": "nav",
+                "orientation": "horizontal",
+                "collapseBelow": "md",
+                "children": {
+                  "home": {
+                    "component": "menuItem",
+                    "_label": "Home",
+                    "screen": "home"
+                  }
+                }
+              },
+              "actions": {
+                "component": "toolbar",
+                "align": "end",
+                "children": {}
+              }
+            }
+          },
+          "content": {
+            "component": "panel",
+            "placement": {
+              "grow": 1
+            },
+            "children": {}
+          },
+          "footer": {
+            "component": "toolbar",
+            "children": {
+              "note": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "My app"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:39cfdfcb98ab795409394e60015dd1db1d16e82af6da886f2a6cad3f6a92a5aa"
+  }
+}

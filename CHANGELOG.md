@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- **Taking a pack honours its terms.** `TakeLibraryPart` reads the terms of the bundle that releases a part: a sale or
+  lease pack is refused with `SUI-BUNDLE-TERMS` (`ui_version` take answers `pack-terms`), and a taken part carries the
+  pack's `credit`. `ui_bundle_write` writes `terms`, and `ui_parts_search` hits show them. Covered by stateui-mcp's
+  `test/libraryTake.test.ts`.
+- **Screen patterns are parts only.** Breaking. `PartPatterns` (replacing `ownerPatterns`) lists an owner's own
+  patterns, then the library's latest released ones, an own pattern winning over a library one of its name;
+  `StateUiPatternCatalog` takes those entries, and finds a pattern by the words of its dotted camelCase name. The
+  `library` `PatternSource`, `withOwner` and the catalog file's `patterns` are gone; a hit carries `from` (the
+  release address) instead of `source`, search by meaning ranks the library's released patterns, and `ui_pattern_write`
+  no longer refuses a library name. `ui_components_search` always allows the `composed` tier, which the code catalog no longer has. Tests: stateui-mcp's `src/infrastructure/StateUiPatternCatalog.test.ts` and
+  `test/patternCreate.test.ts`.
+- **The seeds hold the packs.** The library seed (4) has 167 free packs, among them `universal.screen` (22 patterns) and
+  `universal.composed` (8 composed components), with a credit where a CC BY source asks for one; the themes seed (5)
+  nine packs and the shapes seed (6) one per notation. The demo seed (2) owns the `confirmDialog` its apps place. The
+  showcase (3) no longer shows the composed components.
 - **Owner 9, the scene org, seeds figures, clips and props.** `SEED_OWNERS.scene` is `9` and `seed/9` holds the
   scene org's 89 parts (docs/design/scene-org.md), built by stateui-mcp's `npm run scene:build`. Test:
   `src/seed.test.ts`.

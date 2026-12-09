@@ -1,0 +1,70 @@
+{
+  "@part": {
+    "id": "a2798a89-1603-532b-95bb-e86088de7c5f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "messages": {
+        "component": "messageList",
+        "placement": {
+          "grow": 1
+        }
+      },
+      "composer": {
+        "component": "composer",
+        "_placeholder": "Type a message",
+        "streaming": false,
+        "attach": true,
+        "suggestions": {}
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.messages.records",
+      "description": "The messages shown: link it with <-records to an array in $.data of records { id, author, text, time, streaming }; a reply that streams in is one record whose text is rewritten per chunk, with streaming true until it ends (the row shows a typing indicator meanwhile)"
+    },
+    {
+      "path": "children.composer.streaming",
+      "description": "Link it with <-streaming to a boolean that is true while a reply streams: the send button becomes a stop button that raises stop"
+    },
+    {
+      "path": "children.composer.suggestions",
+      "description": "Prompts offered while the composer is empty: a map of { _label, _prompt }; a press sends the prompt"
+    },
+    {
+      "path": "children.composer.attach",
+      "description": "Whether files can be attached (default true); accept and maxFiles narrow them"
+    },
+    {
+      "path": "children.composer._placeholder",
+      "description": "The hint in the empty composer"
+    },
+    {
+      "path": "children.composer.on.send",
+      "description": "What sending does with { text, attachments } (attachments are file records: stream records, or text records for imported text files); give the composer an @id and the host is told of each send and stop instead. The composer clears itself"
+    },
+    {
+      "path": "children.composer.on.stop",
+      "description": "What the stop button does"
+    }
+  ],
+  "summary": "A chat screen: the conversation above and a composer to write and send the next message",
+  "category": "conversation",
+  "purposes": [
+    "chat with an assistant",
+    "write and send messages in a conversation",
+    "build a support chat screen"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e13861829848cdb7b4daf1511dcdb0e12929777a21ef4f8ec117233dd7e3516"
+  }
+}

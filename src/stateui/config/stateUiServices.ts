@@ -65,7 +65,7 @@ export function createStateUiServices(options: StateUiServicesOptions): StateUiS
     const { components } = options;
     // A component's functions go with the component: they are installed whenever the components are
     const catalogs: readonly InstanceCatalog[] = [components.functions, ...(options.functions ?? [])];
-    const { validator, catalog, patterns, library, functions, toolCallLog } = createStateUiAdapters(components, {
+    const { validator, catalog, library, functions, toolCallLog } = createStateUiAdapters(components, {
         report: options.report,
         ...(options.toolLog !== undefined && { toolLog: options.toolLog }),
         functions: catalogs
@@ -83,7 +83,7 @@ export function createStateUiServices(options: StateUiServicesOptions): StateUiS
             validator,
             previewLog,
             catalog,
-            patterns,
+            components: library,
             appFolders: storage.appFolders,
             ...(storage.removeApp !== undefined && { removeApp: (appId: string) => (storage.removeApp as (id: string) => Promise<void>).call(storage, appId) }),
             ...(options.catalogMeanings !== undefined && { meanings: options.catalogMeanings }),

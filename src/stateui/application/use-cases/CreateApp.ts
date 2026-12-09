@@ -4,10 +4,9 @@ import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
 import type { UiPartRepository } from '../ports/UiPartRepository.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
-import { withOwnerPatterns } from '../ownerPatterns.js';
 import { checkPartApp, treeOf } from '../partAppCheck.js';
 import type { MissingPart, PatternSlot, TreeChoice, TreeOutcome } from '../partAppCheck.js';
-import type { PatternCatalog } from '../ports/PatternCatalog.js';
+import type { PartPatterns } from '../partPatterns.js';
 import type { UiAppValidator } from '../ports/UiAppValidator.js';
 
 /** The screen a new app of parts starts with, so that `start` names a screen; `ui_screen_create` adds the rest */
@@ -61,7 +60,7 @@ export class CreatePartApp {
     constructor(
         private readonly parts: UiPartRepository,
         private readonly validator: UiAppValidator,
-        private readonly patterns: PatternCatalog,
+        private readonly patterns: Pick<PartPatterns, 'catalog'>,
         private readonly report: UseCaseReport
     ) {}
 
@@ -76,7 +75,7 @@ export class CreatePartApp {
         if (problem !== undefined) return { kind: 'invalid-name', reason: problem };
         const home = input.home === undefined
             ? ({ kind: 'tree', tree: structuredClone(FIRST_SCREEN_ROOT), slots: [] } as const)
-            : treeOf(input.home, await withOwnerPatterns(this.patterns, this.parts), `$.screens.${FIRST_SCREEN}`);
+            : treeOf(input.home, await this.patterns.catalog(), `$.screens.${FIRST_SCREEN}`);
         if (home.kind !== 'tree') return home;
         const app = {
             ...(input.title !== undefined && { _title: input.title }),

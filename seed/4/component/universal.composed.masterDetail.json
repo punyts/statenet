@@ -1,0 +1,141 @@
+{
+  "@part": {
+    "id": "fee49b57-0a5c-51aa-ab9a-bf1cbfb49282",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "grid",
+      "cols": 3,
+      "collapseBelow": "md"
+    },
+    "children": {
+      "list": {
+        "component": "list",
+        "placement": {
+          "span": 1
+        },
+        "selectable": "single",
+        "divided": true,
+        "row": {
+          "component": "text",
+          "<-_text": "$row.name"
+        }
+      },
+      "detail": {
+        "component": "panel",
+        "placement": {
+          "span": 2
+        },
+        "_title": "Details",
+        "actions": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Edit",
+          "on": {
+            "press": [
+              {
+                "command": "set",
+                "target": "#masterDetail.children.detail.children.view.hidden",
+                "value": true
+              },
+              {
+                "command": "set",
+                "target": "#masterDetail.children.detail.children.form.hidden",
+                "value": false
+              }
+            ]
+          }
+        },
+        "children": {
+          "view": {
+            "component": "descriptionList",
+            "<-record": "#masterDetail.children.list.current",
+            "items": {
+              "name": {
+                "_term": "Name",
+                "field": "name"
+              },
+              "description": {
+                "_term": "Description",
+                "field": "description"
+              }
+            }
+          },
+          "form": {
+            "component": "form",
+            "hidden": true,
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "required": true,
+                "<-value": "#masterDetail.children.list.current.name"
+              },
+              "description": {
+                "component": "textField",
+                "_label": "Description",
+                "<-value": "#masterDetail.children.list.current.description"
+              }
+            },
+            "actions": {
+              "component": "button",
+              "_title": "Done",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "$parent"
+                }
+              }
+            },
+            "on": {
+              "submitted": [
+                {
+                  "command": "set",
+                  "target": "#masterDetail.children.detail.children.form.hidden",
+                  "value": true
+                },
+                {
+                  "command": "set",
+                  "target": "#masterDetail.children.detail.children.view.hidden",
+                  "value": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The records shown in the list: link it with <-items to an array in $.data; each record needs a key field (id by default)"
+    },
+    {
+      "path": "children.list.row",
+      "description": "The row template of a record; link its content to $row fields"
+    },
+    {
+      "path": "children.list.selected",
+      "description": "Link it with <-selected to where the key of the selected record is read from and written to"
+    },
+    {
+      "path": "children.detail.children",
+      "description": "The detail views of the selected record, keyed by name: link a value or record to #masterDetail.children.list.current (or a field of it) so it shows and edits the selected record; with nothing selected current is the shared empty record and a write to it is refused"
+    }
+  ],
+  "summary": "A list of records beside the details of the one that is picked; stacks on a phone",
+  "category": "data",
+  "purposes": [
+    "pick a record and see its details beside the list",
+    "browse an inbox with a reading pane",
+    "show a list and the selected item side by side"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de8550188fd5a760759e95bde4c995f1474b2df536b73177e2821f92dc01564c"
+  }
+}

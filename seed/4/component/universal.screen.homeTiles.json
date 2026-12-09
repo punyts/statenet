@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "1f348859-b3d6-50ad-8428-3ff86e4fc020",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A home screen of large tiles, each a card that opens a screen, under a title and a line about the app",
+  "purposes": [
+    "home screen of big tiles that open each part",
+    "simple tool with a few large choices",
+    "kiosk or family app with large buttons",
+    "launcher of sections as cards"
+  ],
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "lg"
+    },
+    "children": {
+      "header": {
+        "component": "toolbar",
+        "align": "between",
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "My app"
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "children": {}
+          }
+        }
+      },
+      "intro": {
+        "component": "text",
+        "element": "p",
+        "muted": true,
+        "_text": "Pick what you want to do."
+      },
+      "tiles": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "home": {
+            "component": "card",
+            "interactive": true,
+            "_title": "Home",
+            "_subtitle": "What this part of the app is for",
+            "on": {
+              "press": {
+                "command": "navigate",
+                "target": "home"
+              }
+            },
+            "children": {}
+          }
+        }
+      }
+    }
+  },
+  "slots": {
+    "headerActions": {
+      "path": "children.header.children.actions.children",
+      "description": "Buttons at the end of the header, such as the account menu"
+    },
+    "tiles": {
+      "path": "children.tiles.children",
+      "description": "One card per screen: interactive true, a _title, a _subtitle and on { press: { command: navigate, target: <screen> } }"
+    }
+  },
+  "params": {
+    "title": {
+      "type": "string",
+      "default": "My app",
+      "paths": [
+        "children.header.children.title._text"
+      ],
+      "description": "The name of the app in the header"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Pick what you want to do.",
+      "paths": [
+        "children.intro._text"
+      ],
+      "description": "One line under the title about what the app does"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a329a766f9a3ce53cb3a934e019f9122eb0307530e759f90bf7fe36fdc9aaf41"
+  }
+}

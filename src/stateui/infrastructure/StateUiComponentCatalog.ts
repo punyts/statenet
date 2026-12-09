@@ -134,7 +134,8 @@ export class StateUiComponentCatalog implements ComponentCatalog {
         this.summaries = catalog.components.map(toSummary);
         this.components = catalog.components;
         this.library = catalog.components.map(libraryCandidate);
-        this.tiers = [...new Set(catalog.components.map((component) => component.tier))].sort();
+        // `composed` always: an owner's composed parts and the library's are searched with the catalog's components
+        this.tiers = [...new Set([...catalog.components.map((component) => component.tier), 'composed'])].sort();
         this.categories = COMPONENT_CATEGORIES.flatMap((category) => {
             const members = catalog.components.filter((component) => component.category === category);
             if (members.length === 0) return [];
