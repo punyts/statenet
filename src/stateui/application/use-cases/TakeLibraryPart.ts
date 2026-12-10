@@ -1,4 +1,4 @@
-import { buildError, isTakeable, mergeDerived, parsePartReference, VERSION_KEY } from '@punyts/stateui-app/core';
+import { buildError, mayTake, mergeDerived, parsePartReference, VERSION_KEY } from '@punyts/stateui-app/core';
 import type { BundleTerms, JsonObject as LibraryJsonObject } from '@punyts/stateui-app/core';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import { parseLibraryTarget } from '../LibraryReleases.js';
@@ -9,7 +9,7 @@ import type { CreateUiPartInput, UiPartRepository } from '../ports/UiPartReposit
 import type { JsonObject } from '../../domain/JsonValue.js';
 import type { LibraryReleases } from '../LibraryReleases.js';
 import type { PartKind } from '../../domain/partName.js';
-import type { ReleasedBody } from '../ports/ReleasedBodies.js';
+import type { PackLicences, ReleasedBody } from '../ports/ReleasedBodies.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPart, UiPartBodies } from '../../domain/UiPart.js';
 import type { UseCaseReport } from '../ports/UseCaseReport.js';
@@ -19,6 +19,8 @@ import type { WritePart } from './WritePart.js';
 /** Where the public owners (the library, the theme org) are read from, for an owner that is none of them */
 export interface LibraryAccess {
     readonly releases: LibraryReleases;
+    /** The packs the owner holds; without it only free packs and bundles without terms are taken */
+    readonly licences?: PackLicences;
     /** The name of the owner taking parts, which its derived versions carry (`<base>+<owner>.<n>`) */
     readonly ownerName: string;
 }
@@ -103,17 +105,21 @@ export class TakeLibraryPart {
         if (entry.kind === 'data' && input.take === 'link') return { kind: 'invalid', reason: 'A dataset is copied, never linked', argument: 'take' };
         const release = await library.releases.newest(entry.kind, entry.id, target.range);
         if (release === undefined) return { kind: 'not-found', reason: `The library part "${target.name}" has no release in ${target.range}` };
-        const terms = release.kind === 'bundles' ? (release.body['terms'] as BundleTerms | undefined) : undefined;
-        if (!isTakeable({ terms })) {
-            this.log.info('Pack take refused', { licence: terms?.licence });
-            return { kind: 'refused', errors: [buildError('SUI-BUNDLE-TERMS', { name: release.name, other: terms?.licence ?? '' }) as UiBuildError] };
-        }
         const name = input.name ?? release.name;
         const problem = partNameProblem(name);
         if (problem !== undefined) return { kind: 'invalid', reason: problem, argument: 'name' };
 
         const top: Planned = { release, take: release.kind === 'data' ? 'copy' : input.take, name, range: target.range, ...(await this.existing(release.kind, name)) };
         const plan = [top, ...(await this.needs(release, name))];
+        // each part is taken on the terms of the sold or leased pack it is or that names it, never as a free part
+        for (const planned of plan) {
+            const pack = await library.releases.pricedPackOf(planned.release);
+            const held = pack === undefined ? undefined : await library.licences?.held(pack.key);
+            if (!mayTake(pack?.terms, planned.take, held)) {
+                this.log.info('Pack take refused', { licence: pack?.terms.licence, held: held ?? 'none' });
+                return { kind: 'refused', errors: [buildError('SUI-BUNDLE-TERMS', { name: pack?.name ?? planned.release.name, other: pack?.terms.licence ?? '' }) as UiBuildError] };
+            }
+        }
         for (const planned of plan) {
             const refused = this.refusal(planned, planned === top);
             if (refused !== undefined) return { kind: 'name-taken', part: { kind: planned.release.kind, name: planned.name } };
@@ -136,7 +142,7 @@ export class TakeLibraryPart {
             ...(planned !== top && planned.existing !== undefined && { kept: true as const })
         }));
         this.log.info('Library part taken', { kind: release.kind, take: top.take, partCount: parts.length, conflictCount: done.conflicts.length });
-        const credit = terms?.credit;
+        const credit = release.kind === 'bundles' ? (release.body['terms'] as BundleTerms | undefined)?.credit : undefined;
         return { kind: 'taken', parts, version: done.version, conflicts: done.conflicts, warnings: done.warnings, ...(credit !== undefined && { credit }) };
     }
 

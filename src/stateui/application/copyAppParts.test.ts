@@ -75,6 +75,29 @@ describe('copyAppParts', () => {
         expect((await target.findByName('themes', 'brand'))?.body).toEqual({ tokens: {} });
     });
 
+    it('should copy a linked part as its link, never as the release it reads', async () => {
+        // Arrange
+        const { parts, appId } = await source();
+        const link = { '@link': { owner: 'library', id: 'theme-1', name: 'brand', range: '^1.0.0' } };
+        const linked = {
+            ...parts,
+            findById: parts.findById.bind(parts),
+            list: parts.list.bind(parts),
+            findByName: async (kind: never, name: string) => {
+                const part = await parts.findByName(kind, name);
+                return part !== undefined && (kind as string) === 'themes' ? { ...part, storedLink: link } : part;
+            }
+        };
+        const target = new InMemoryUiPartRepository();
+
+        // Act
+        const result = await copyAppParts(linked, target, appId);
+
+        // Assert
+        expect(result.kind).toBe('copied');
+        expect((await target.findByName('themes', 'brand'))?.body).toEqual(link);
+    });
+
     it('should copy under the name given and say when the app is not found', async () => {
         // Arrange
         const { parts, appId } = await source();

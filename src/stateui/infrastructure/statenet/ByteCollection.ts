@@ -1,5 +1,5 @@
 import { addByteHashes } from '@punyts/state-sync';
-import { BYTES_PARTIAL_MS } from '@punyts/state-sync/authority';
+import { BYTES_PARTIAL_MS, isTiered } from '@punyts/state-sync/authority';
 import type { ByteStore, ByteTier } from '@punyts/state-sync/authority';
 import { collectBytes } from '../../../index.js';
 import type { UseCaseReport } from '../../application/ports/UseCaseReport.js';
@@ -22,7 +22,8 @@ const SWEEP_DELAY_MS = 2000;
  * stored state, history or pending requests held for the grace, unless they were stored again since the sweep listed
  * them, and forgets them in the hot tier. When the collection first saw bytes unreferenced is kept in memory, so a
  * restart starts their grace over. A store shared by several servers runs one sweep at a time (`ByteStore.exclusive`).
- * A sweep also removes the bytes of puts cut short long ago (`cleanUp`). Reports counts, never a hash
+ * A sweep also removes the bytes of puts cut short long ago (`cleanUp`), and moves bytes unread for long to the cold
+ * tier when the store has one (`TieredByteStore`). Reports counts, never a hash
  */
 export class ByteCollection {
     private running: Promise<void> | undefined;
@@ -88,6 +89,8 @@ export class ByteCollection {
             removed++;
         }
         const partial = await this.store.cleanUp(this.owner, this.now() - BYTES_PARTIAL_MS);
-        this.report.info('Bytes collected', { stored: stored.length, removed, partial, usage: collected.usage, listed: states !== undefined });
+        // bytes no one read for long move to the cold tier, when the store has one
+        const cold = isTiered(this.store) ? await this.store.settle(this.owner) : 0;
+        this.report.info('Bytes collected', { stored: stored.length, removed, partial, cold, usage: collected.usage, listed: states !== undefined });
     }
 }

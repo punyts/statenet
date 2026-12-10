@@ -5,6 +5,22 @@
   properties of nodes that name their component, so an override such as `children.icon.name` on a node of a composed
   component (owner or library) sent no path data and the icon drew blank. It now reads such a node as the component's
   default tree with the node's overrides merged in. `src/stateui/application/collectIconNames.test.ts`.
+- **Packs sold and leased.** `TakeLibraryPart` takes a sold or leased pack, or a part such a pack names, on its terms
+  through `PackLicences` (`packLicences` of the services), each part it needs too; a link to a priced pack's part
+  resolves only while the owner holds the pack (`LibraryReleases.pricedPackOf`), and `copyAppParts` copies a linked
+  part as its link (`UiPart.storedLink`), so a remix gets no paid part free. A refund of a pack's payment ends it. The edge starts a Stripe Checkout of a pack at `GET /library/buy?pack=&w=` (payment
+  for a sale, a monthly or yearly subscription for a lease) and records and ends licences from the webhook
+  (`PackLicenceStore`, a new store of `EdgeStores`). Breaking for a backend: `EdgeStores.packLicences` is needed.
+  Covered by stateui-mcp's `test/libraryTake.test.ts` and statenet-server's `src/billing/billing.test.ts`.
+- **Raster renders bounded.** `RasterSizes` renders two pictures at once and shares a render among readers of the
+  same size. Covered by `RasterSizes.test.ts`.
+- **Fix: a file byte store syncs a file before linking it**, so a move to the cold tier never leaves a short file.
+- **Raster images at a width.** `GET /paths/…?w=<width>` of a raster image answers one WebP picture at a width step
+  (`WIDTH_STEPS`), scaled down, lossy for a lossy image and lossless otherwise, with an `ETag` of its blocks and the
+  width; another width is 400 `bad_width`. New dependency `@jsquash/webp`. Covered by
+  `src/stateui/infrastructure/http/RasterSizes.test.ts` and statenet-server's `src/server/sharing.test.ts`.
+- **The byte collection settles the cold tier.** After a sweep, a `TieredByteStore` moves bytes unread for 90 days to
+  its cold store; the sweep reports how many (`cold`).
 - **A media record is copied on the server.** `POST /paths/<target>` with JSON `{ "from": "/paths/<source>" }`
   (`MediaEdge.copy`) reads the source with the session or the grant `?g=` in `from`, holds every byte for the
   target's owner and writes the record whole at a path of the session's own instance; a live record is not copied.

@@ -87,7 +87,7 @@ export function createStateUiServices(options: StateUiServicesOptions): StateUiS
             appFolders: storage.appFolders,
             ...(storage.removeApp !== undefined && { removeApp: (appId: string) => (storage.removeApp as (id: string) => Promise<void>).call(storage, appId) }),
             ...(options.catalogMeanings !== undefined && { meanings: options.catalogMeanings }),
-            ...(libraryReleases !== undefined && { library: { releases: libraryReleases, ownerName: owners.of(ownerId) } })
+            ...(libraryReleases !== undefined && { library: { releases: libraryReleases, ownerName: owners.of(ownerId), ...(options.packLicences !== undefined && { licences: options.packLicences }) } })
         },
         { now, newId: randomUUID, report: options.report }
     );

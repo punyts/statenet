@@ -1,5 +1,5 @@
 import { compareVersions, formatAddress, isVersionRange, maxSatisfying, parseAddress as parseDottedAddress, parseVersion } from '@punyts/stateui-app/core';
-import type { AddressKind } from '@punyts/stateui-app/core';
+import type { AddressKind, BundleTerms } from '@punyts/stateui-app/core';
 import type { PartLink } from '../domain/partLink.js';
 import { PART_KINDS } from '../domain/partName.js';
 import type { PartKind } from '../domain/partName.js';
@@ -36,6 +36,14 @@ export interface PublicOwner {
     readonly address: string;
     /** Every name an address may give the owner: its address name, its seed number, its name here */
     readonly names: readonly string[];
+}
+
+/** How long the list of sold and leased packs is kept before it is read again */
+const PRICED_PACKS_MS = 60_000;
+
+/** The key a pack's licences are held under: its library owner and its bundle's id */
+export function packKeyOf(owner: string, bundleId: string): string {
+    return `${owner}/${bundleId}`;
 }
 
 /** The part kinds of each address kind; locales are no parts */
@@ -115,6 +123,8 @@ const keyOf = (ref: ReleasedRef): string => `${ref.kind}/${ref.id}/${ref.version
  */
 export class LibraryReleases implements LinkedReleases {
     private readonly cache = new Map<string, ReleasedBody>();
+    /** The sold and leased packs, read at most once a minute */
+    private packs: { readonly at: number; readonly list: readonly { readonly bundle: ReleasedBody; readonly owner: string | undefined }[] } | undefined;
     /** The owner of each part id read so far */
     private readonly ownerOfId = new Map<string, string>();
 
@@ -172,6 +182,33 @@ export class LibraryReleases implements LinkedReleases {
             found.push(...(await this.bodies(owner.id, [...newest.values()])));
         }
         return found;
+    }
+
+    /**
+     * The sold or leased pack a release is, or that names it among the packs of its own public owner
+     * (docs/design/packs.md, "Sold and leased packs"): its key, name and terms. The priced packs are read again at most
+     * once a minute
+     */
+    async pricedPackOf(release: ReleasedBody): Promise<{ readonly key: string; readonly name: string; readonly terms: BundleTerms } | undefined> {
+        const owner = this.ownerIdOf(release) ?? (await this.ownerOf(release.kind, release.id));
+        if (owner === undefined) return undefined;
+        const priced = (bundle: ReleasedBody): BundleTerms | undefined => {
+            const terms = bundle.body['terms'] as BundleTerms | undefined;
+            return terms === undefined || terms.licence === 'free' ? undefined : terms;
+        };
+        if (release.kind === 'bundles') {
+            const terms = priced(release);
+            return terms === undefined ? undefined : { key: packKeyOf(owner, release.id), name: release.name, terms };
+        }
+        if (this.packs === undefined || this.packs.at < Date.now() - PRICED_PACKS_MS) {
+            const bundles = await this.latest(['bundles']);
+            this.packs = { at: Date.now(), list: bundles.filter((bundle) => priced(bundle) !== undefined).map((bundle) => ({ bundle, owner: this.ownerIdOf(bundle) })) };
+        }
+        for (const { bundle, owner: of } of this.packs.list) {
+            const parts = bundle.body['parts'] as Partial<Record<string, readonly string[]>> | undefined;
+            if (of === owner && parts?.[release.kind]?.includes(release.name) === true) return { key: packKeyOf(owner, bundle.id), name: bundle.name, terms: priced(bundle) as BundleTerms };
+        }
+        return undefined;
     }
 
     /** The public owner a release was read from, as a link names it; undefined for a part no read found */

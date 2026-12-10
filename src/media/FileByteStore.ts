@@ -74,6 +74,8 @@ export const createFileByteStore = (dir: string): ByteStore => {
                     await file.write(chunk);
                 }
                 if (size === 0) return { kind: 'empty' };
+                // on disk before it is linked: a store moving bytes here (the cold tier) removes its own copy next
+                await file.sync();
                 await file.close();
                 const hash = hasher.digest('hex');
                 const target = fileOf(owner, hash);

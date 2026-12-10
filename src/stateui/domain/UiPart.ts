@@ -2,6 +2,7 @@ import type { AppBlueprint, BundlePart, ComposedPart, DatasetPart, IconPart, Len
 import { PART_KINDS, isPartName, isScreenName } from './partName.js';
 import type { PartKind } from './partName.js';
 import { INITIAL_REVISION, nextRevision } from './revision.js';
+import type { JsonObject } from './JsonValue.js';
 
 /** The body of a part of each kind: what the owner writes, without the storage fields */
 export interface UiPartBodies {
@@ -35,6 +36,8 @@ export interface UiPart<K extends PartKind = PartKind> {
      * body is that release's, read-only. `version` is the release read, absent when none is in the range
      */
     readonly link?: UiPartLink;
+    /** A linked part's stored body, its link, which a copy of the part keeps instead of the release it reads */
+    readonly storedLink?: JsonObject;
 }
 
 /** What a linked part follows, and the release it reads now */

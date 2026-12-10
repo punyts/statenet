@@ -31,6 +31,16 @@ export function releasedFilterTakes(filter: ReleasedFilter, entry: ReleasedEntry
 }
 
 /** Reads the library release a linked part follows: the newest in its range, or undefined when there is none */
+/**
+ * The packs an owner holds (docs/design/packs.md, "Sold and leased packs"): a pack bought holds `sale` for good, a
+ * pack leased holds `lease` while the lease runs. A pack is `<owner>/<bundle id>` of its library owner and part
+ */
+export interface PackLicences {
+    held(pack: string): Promise<'sale' | 'lease' | undefined>;
+}
+
 export interface LinkedReleases {
     resolve(kind: PartKind, link: PartLink): Promise<ReleasedBody | undefined>;
+    /** The key of the sold or leased pack a release is, or is named by; undefined for a free part */
+    pricedPackOf?(release: ReleasedBody): Promise<{ readonly key: string } | undefined>;
 }

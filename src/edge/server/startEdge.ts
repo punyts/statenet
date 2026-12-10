@@ -107,7 +107,7 @@ import { scimRoutes } from './scimRoutes.js';
 import { SecretBox } from '../auth/secrets.js';
 import { meshWriteTokens, namespaceHost, OwnerNumbers, startStatenetNode, StatenetAuthority, StateWriter, TOKEN_PATH, writeTokenHost } from '../../node/index.js';
 import type { PartChangeFeed, StatenetNode, StatenetOptions, WriteTokenHost } from '../../node/index.js';
-import { workspaceNode } from '../../stateui/index.js';
+import { packKeyOf, parseLibraryTarget, workspaceNode } from '../../stateui/index.js';
 import { CUSTOM_PROVIDER } from '../auth/OidcSignIn.js';
 import { createOrgApp, orgRoutes } from './orgRoutes.js';
 import { orgSettingsRoutes } from './orgSettingsRoutes.js';
@@ -802,6 +802,8 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     statenet: workspaceNode(ownerNode, (subject, agent) => writeTokens.device(subject, agent), namespaceWorkspaces, workspaceId),
                     ownerId: workspaceId,
                     owners,
+                    // The packs the workspace bought or leases: a leased pack's links resolve while its lease runs
+                    packLicences: { held: (pack: string) => stores.packLicences.held(workspaceId, pack) },
                     // The agent whose tool call or turn makes a write, its actor; a person's own writes name the owner
                     agent: actingAgent,
                     report: options.report,
@@ -1311,6 +1313,21 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const handleBilling = billingRoutes({
         budgets,
         credits,
+        packLicences: stores.packLicences,
+        managed: (user) => managedWorkspaces(orgs, user),
+        // A pack as the buying workspace reads the library: its bundle's newest release, keyed by its library owner and id
+        packOf: async (workspaceId, address) => {
+            const releases = (await workspaces.get(workspaceId)).libraryReleases;
+            if (releases === undefined) return undefined;
+            const target = parseLibraryTarget(address, releases.owners);
+            if (typeof target === 'string' || !target.kinds.includes('bundles')) return undefined;
+            const entry = await releases.named(['bundles'], target.name, target.owner);
+            const release = entry === undefined ? undefined : await releases.newest('bundles', entry.id, target.range);
+            const owner = release === undefined ? undefined : releases.ownerIdOf(release);
+            if (release === undefined || owner === undefined) return undefined;
+            const title = release.body['title'];
+            return { key: packKeyOf(owner, release.id), title: typeof title === 'string' ? title : release.name, ...(release.body['terms'] !== undefined && { terms: release.body['terms'] as never }) };
+        },
         ...(stripe !== undefined && { stripe }),
         topUps: () => settings.current.topUps,
         signedIn,

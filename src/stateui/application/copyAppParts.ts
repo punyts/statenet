@@ -130,7 +130,8 @@ export async function copyAppParts(
     const inputs: CreateUiPartInput<PartKind>[] = [];
     for (const part of [...toMake].reverse()) {
         const name = nameIn(part);
-        inputs.push({ kind: part.kind, name, body: renamed(part.kind, part.body) });
+        // a linked part is copied as its link, so a pack's terms hold for the target as they did for the source
+        inputs.push({ kind: part.kind, name, body: part.storedLink !== undefined ? (part.storedLink as unknown as UiPartBodies[PartKind]) : renamed(part.kind, part.body) });
         made.push({ kind: part.kind, name, ...(name !== part.name && { from: part.name }) });
     }
 

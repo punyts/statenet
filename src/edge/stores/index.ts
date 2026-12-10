@@ -3,7 +3,7 @@ import type { AdminListStore, AdminStore } from './admin.js';
 import type { BudgetStore, ChatStore } from './agent.js';
 import type { AppMoveStore, DatasetSettingStore, WorkspaceAppStore } from './apps.js';
 import type { BetaStore } from './beta.js';
-import type { CreditStore } from './billing.js';
+import type { CreditStore, PackLicenceStore } from './billing.js';
 import type { ConnectionStore } from './connections.js';
 import type { EdgeDirectory } from './directory.js';
 import type { FeedbackStore } from './feedback.js';
@@ -47,6 +47,7 @@ export interface EdgeStores {
     /** The beta, when the server runs one (a beta org and the secret key) */
     readonly beta?: BetaStore;
     readonly credits: CreditStore;
+    readonly packLicences: PackLicenceStore;
     readonly budgets: BudgetStore;
     readonly chats: ChatStore;
     readonly keys: OwnerKeyStore;

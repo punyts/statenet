@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto';
 import type { Readable } from 'node:stream';
-import { byteRefsIn, decodeBase64Url, hashOfRef, isByteRef } from '@punyts/state-sync';
+import { byteRefsIn, decodeBase64Url, hashOfRef, isByteRef, textOfBytes } from '@punyts/state-sync';
 import { readAll } from '@punyts/state-sync/authority';
 import type { ByteRange, ByteTier } from '@punyts/state-sync/authority';
-import { detectMedia, isMediaRecord, isRecordValue, MAX_MEDIA_BYTES, MediaError, mediaPartsOf, segmentKey } from '@punyts/stateui-app/core';
-import type { MediaParts, MediaRecord } from '@punyts/stateui-app/core';
+import { detectMedia, isMediaRecord, isRasterImage, isRecordValue, MAX_MEDIA_BYTES, MediaError, mediaPartsOf, segmentKey } from '@punyts/stateui-app/core';
+import type { MediaParts, MediaRecord, RasterImage } from '@punyts/stateui-app/core';
 import { detectBodyType, importedJsonProblem, importText, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, normaliseStreamName } from '../../../index.js';
 import type { UseCaseReport } from '../../application/ports/UseCaseReport.js';
 import { testPersonOf } from '../../domain/InstanceKey.js';
@@ -13,6 +13,7 @@ import { instanceOfAddress, userStateAddress } from '../../domain/StateAddress.j
 import type { OwnerNames } from '../../domain/StateAddress.js';
 import type { UiPart } from '../../domain/UiPart.js';
 import type { InstanceViews } from '../preview/InstanceViews.js';
+import { RasterSizes } from './RasterSizes.js';
 
 /** The types a browser shows in place: pictures, audio and video. Never SVG, which no upload has */
 const INLINE_TYPE = /^(?:image\/(?!svg)|audio\/|video\/)/i;
@@ -76,6 +77,8 @@ const pieceOf = (value: unknown): MediaPiece | undefined => {
  * types, sizes and outcomes, never a name, a hash or bytes
  */
 export class MediaEdge {
+    private readonly sizes = new RasterSizes();
+
     constructor(
         private readonly instances: Pick<InstanceViews, 'find' | 'valueAt' | 'write'>,
         private readonly tier: ByteTier,
@@ -234,6 +237,46 @@ export class MediaEdge {
     private async release(owner: string): Promise<void> {
         await this.tier.flush(owner).catch(() => undefined);
         this.uploaded();
+    }
+
+    /**
+     * The raster image at a place, its blocks as text (a reference read from the owner's bytes), with a tag of its blocks
+     * for `ETag`; undefined when the value is no raster image or a block's bytes are gone
+     */
+    async raster(place: MediaPlace): Promise<{ readonly image: RasterImage; readonly tag: string } | undefined> {
+        const value = await this.valueAt(place);
+        if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
+        const record = value as Record<string, unknown>;
+        const pixels = record['pixels'];
+        if (typeof pixels !== 'object' || pixels === null || Array.isArray(pixels)) return undefined;
+        const owner = this.storeOwner;
+        const tag = createHash('sha256');
+        const rows: Record<string, Record<string, string>> = {};
+        for (const [rowKey, row] of Object.entries(pixels as Record<string, unknown>)) {
+            if (typeof row !== 'object' || row === null || Array.isArray(row)) return undefined;
+            const cols: Record<string, string> = {};
+            for (const [colKey, block] of Object.entries(row as Record<string, unknown>)) {
+                if (isByteRef(block)) {
+                    const bytes = await this.tier.read(owner, hashOfRef(block));
+                    if (bytes === undefined) return undefined;
+                    cols[colKey] = textOfBytes(bytes, block.prefix);
+                    tag.update(`${rowKey}.${colKey}:${hashOfRef(block)};`);
+                } else if (typeof block === 'string') {
+                    cols[colKey] = block;
+                    tag.update(`${rowKey}.${colKey}:${createHash('sha256').update(block).digest('hex')};`);
+                } else return undefined;
+            }
+            rows[rowKey] = cols;
+        }
+        const image = { width: record['width'], height: record['height'], block: record['block'], pixel: record['pixel'], pixels: rows };
+        if (!isRasterImage(image)) return undefined;
+        tag.update(`${image.width}x${image.height}/${image.block}/${image.pixel}`);
+        return { image, tag: tag.digest('hex') };
+    }
+
+    /** A raster image as one WebP picture at a width (`RasterSizes`) */
+    picture(raster: { readonly image: RasterImage; readonly tag: string }, width: number): Promise<Uint8Array> {
+        return this.sizes.picture(raster.image, raster.tag, width);
     }
 
     /** The value at a place in the instance of its person */

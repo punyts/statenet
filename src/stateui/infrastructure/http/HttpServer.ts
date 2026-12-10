@@ -13,6 +13,7 @@ import { isAppId } from '../storage/PartFolders.js';
 import type { InstanceViews } from '../preview/InstanceViews.js';
 import type { PreviewHub, ViewConnection, ViewMessage } from '../preview/PreviewHub.js';
 import type { MediaEdge, MediaPlace, MediaUploadAnswer } from './MediaEdge.js';
+import { servedWidth, WIDTH_STEPS } from './RasterSizes.js';
 import type { UseCaseReport } from '../../application/ports/UseCaseReport.js';
 import type { ByteRange } from '@punyts/state-sync/authority';
 import { MAX_MEDIA_BYTES } from '@punyts/stateui-app/core';
@@ -487,12 +488,12 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
      * it, when it lets its holder read that path; without, the tenant of the request's session (`401` before the path
      * is looked at), when the instance is the one its views sync with: the person's own, or the owner's test runs
      * (`.test`) for a session that may edit the app. Anything else is `404`, so the route does not tell which paths
-     * exist. The query is only a token, `g`
+     * exist. The query is only a token, `g`, and a read's width, `w`
      */
     async function placeOf(request: IncomingMessage, url: URL, segments: readonly string[], write: boolean): Promise<{ readonly tenant: HttpTenant; readonly streams: MediaEdge; readonly place: MediaPlace }> {
         const notFound = (): HttpError => new HttpError(404, 'Not found', 'not_found');
         const grant = url.searchParams.getAll('g');
-        if ([...url.searchParams.keys()].some((key) => key !== 'g') || grant.length > 1) throw new HttpError(400, 'A /paths URL takes no query but its grant, g', 'bad_query');
+        if ([...url.searchParams.keys()].some((key) => key !== 'g' && (write || key !== 'w')) || grant.length > 1 || url.searchParams.getAll('w').length > 1) throw new HttpError(400, "A /paths URL takes no query but its grant, g, and a raster image's width, w", 'bad_query');
         const token = write ? undefined : grant[0];
         let tenant: HttpTenant | undefined;
         if (token === undefined) {
@@ -521,16 +522,52 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
     }
 
     /**
+     * A raster image at a `/paths` place as one WebP picture (`MediaEdge.raster`, `RasterSizes`): at the width step `w`
+     * asks for (never wider than the image), or at its own width. Lossy for a lossy image, lossless otherwise;
+     * revalidated by a tag of its blocks and the width. Undefined when the place holds no raster image
+     */
+    async function rasterAnswer(request: IncomingMessage, response: ServerResponse, url: URL, streams: MediaEdge, place: MediaPlace, head: boolean): Promise<boolean> {
+        const raster = await streams.raster(place);
+        if (raster === undefined) return false;
+        const asked = url.searchParams.get('w');
+        const step = asked === null ? undefined : Number(asked);
+        if (step !== undefined && !WIDTH_STEPS.includes(step)) throw new HttpError(400, `A width w is one of ${WIDTH_STEPS.join(', ')}`, 'bad_width');
+        const width = servedWidth(raster.image, step);
+        const cache = { ETag: `"${raster.tag}-${width}"`, 'Cache-Control': 'private, no-cache' };
+        if (request.headers['if-none-match'] === cache.ETag) {
+            response.writeHead(304, { ...COMMON_HEADERS, ...cache });
+            response.end();
+            return true;
+        }
+        const picture = await streams.picture(raster, width);
+        response.writeHead(200, {
+            'Content-Type': 'image/webp',
+            'Content-Length': String(picture.byteLength),
+            'Content-Disposition': `inline; filename*=UTF-8''${dispositionName('image.webp')}`,
+            'Content-Security-Policy': FILE_CSP,
+            ...cache,
+            ...COMMON_HEADERS
+        });
+        response.end(head ? undefined : Buffer.from(picture.buffer, picture.byteOffset, picture.byteLength));
+        return true;
+    }
+
+    /**
      * `GET` or `HEAD` of `/paths/<owner>/instance/<app>/<steps>`: the media record at that state path of the instance
      * (or of the app's definition), its `init` and segments joined, their bytes read from the owner's byte tier. The
      * record's type with `nosniff` and the file policy; inline for pictures, audio and video, an attachment otherwise; one
      * byte range (`206`, `416`); revalidated, with a tag of the pieces' hashes as the `ETag` (`304`), since a live record
-     * grows. A path that holds no media record is `404`: a hash alone reads nothing
+     * grows. A raster image is served as one WebP picture, at a width step `w` (`rasterAnswer`). A path that holds
+     * neither is `404`: a hash alone reads nothing
      */
     async function pathsRoute(request: IncomingMessage, response: ServerResponse, url: URL, segments: readonly string[], head: boolean): Promise<void> {
         const { streams, place } = await placeOf(request, url, segments, false);
         const found = await streams.read(place);
-        if (found.kind === 'not-found') throw new HttpError(404, 'Not found', 'not_found');
+        if (found.kind === 'not-found') {
+            if (await rasterAnswer(request, response, url, streams, place, head)) return;
+            throw new HttpError(404, 'Not found', 'not_found');
+        }
+        if (url.searchParams.has('w')) throw new HttpError(400, 'A width w is for raster images only', 'bad_query');
         const cache = { ETag: `"${found.tag}"`, 'Cache-Control': 'private, no-cache' };
         if (request.headers['if-none-match'] === `"${found.tag}"`) {
             response.writeHead(304, { ...COMMON_HEADERS, ...cache });

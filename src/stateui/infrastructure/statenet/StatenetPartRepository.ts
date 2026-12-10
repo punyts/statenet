@@ -32,7 +32,7 @@ import type { SeedInstallOptions } from '../../domain/starterId.js';
 import { LINKED_PART_PROBLEM, partLinkOf } from '../../domain/partLink.js';
 import { releasedBodyOf } from '../../domain/releasedBody.js';
 import { nestedNameProblem, partInputProblem } from '../../domain/UiPart.js';
-import type { LinkedReleases, ReleasedBodies } from '../../application/ports/ReleasedBodies.js';
+import type { LinkedReleases, PackLicences, ReleasedBodies } from '../../application/ports/ReleasedBodies.js';
 import type { UiPart, UiPartBodies } from '../../domain/UiPart.js';
 import type { PartNamespaces } from './PartNamespaces.js';
 import { STALE_PART } from './PartNamespaces.js';
@@ -79,6 +79,8 @@ export interface StatenetPartRepositoryOptions {
     readonly releases?: ReleasedBodies;
     /** Reads the library release a linked part follows; without it a link reads as its stored body */
     readonly links?: LinkedReleases;
+    /** The packs the owner holds: a link taken through a leased pack resolves only while it is held */
+    readonly licences?: PackLicences;
 }
 
 /** What the part store needs of the datasets' models */
@@ -519,10 +521,14 @@ export class StatenetPartRepository implements UiPartRepository {
     private async withLink<K extends PartKind>(part: UiPart<K>): Promise<UiPart<K>> {
         const link = partLinkOf(part.body);
         if (link === undefined) return part;
-        const found = await this.options.links?.resolve(part.kind, link);
-        if (found === undefined) return { ...part, link: { name: link.name, range: link.range } };
+        const resolved = await this.options.links?.resolve(part.kind, link);
+        // a part of a sold or leased pack is read only while the owner holds the pack: a lease that ended reads nothing
+        const pack = resolved === undefined ? undefined : await this.options.links?.pricedPackOf?.(resolved);
+        const found = pack === undefined || (await this.options.licences?.held(pack.key)) !== undefined ? resolved : undefined;
+        const storedLink = part.body as unknown as JsonObject;
+        if (found === undefined) return { ...part, link: { name: link.name, range: link.range }, storedLink };
         const stamp: JsonObject = { version: found.version, hash: found.hash, ...(found.base !== undefined && { base: found.base }), revision: part.revision };
-        return { ...part, body: { ...found.body, [VERSION_KEY]: stamp } as unknown as UiPartBodies[K], link: { name: link.name, range: link.range, version: found.version } };
+        return { ...part, body: { ...found.body, [VERSION_KEY]: stamp } as unknown as UiPartBodies[K], link: { name: link.name, range: link.range, version: found.version }, storedLink };
     }
 }
 

@@ -22,6 +22,10 @@ export interface Checkout {
 export type PaymentEvent =
     | { readonly kind: 'paid'; readonly session: string; readonly userId: string; readonly dollars: number; readonly paymentIntent?: string }
     | { readonly kind: 'refunded'; readonly paymentIntent: string; readonly dollars: number }
+    /** A pack bought (`sale`) or a lease started (`lease`, with its subscription) for an owner, by a person */
+    | { readonly kind: 'pack'; readonly session: string; readonly owner: string; readonly pack: string; readonly licence: 'sale' | 'lease'; readonly by: string; readonly subscription?: string; readonly paymentIntent?: string }
+    /** A lease's subscription ended: unpaid, or cancelled; it names its owner and pack, as it may come before the checkout */
+    | { readonly kind: 'lease-ended'; readonly subscription: string; readonly owner: string; readonly pack: string }
     | { readonly kind: 'ignored'; readonly type: string };
 
 export class PaymentError extends Error {
@@ -69,6 +73,10 @@ export class Stripe {
             cancel_url: input.cancel
         });
         if (input.email !== undefined) form.set('customer_email', input.email);
+        return this.started(form);
+    }
+
+    private async started(form: URLSearchParams): Promise<Checkout> {
         const response = await this.fetch(`${this.api}/v1/checkout/sessions`, {
             method: 'POST',
             headers: { Authorization: `Bearer ${this.options.secretKey}`, 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -79,6 +87,48 @@ export class Stripe {
             throw new PaymentError(502, `The payment provider did not start a checkout${typeof body.error?.message === 'string' ? `: ${body.error.message}` : ''}.`);
         }
         return { id: body.id, url: body.url };
+    }
+
+    /**
+     * A checkout of a pack (docs/design/packs.md, "Sold and leased packs"): a payment for a pack sold, a subscription
+     * of a period for a pack leased. The price is the pack's, in its currency's minor unit. The owner, pack and buyer
+     * ride in the metadata, the subscription's own too, so its end names the pack
+     */
+    async packCheckout(input: {
+        readonly owner: string;
+        readonly pack: string;
+        readonly by: string;
+        readonly email?: string;
+        readonly licence: 'sale' | 'lease';
+        readonly amount: number;
+        readonly currency: string;
+        readonly period?: 'month' | 'year';
+        readonly productName: string;
+        readonly success: string;
+        readonly cancel: string;
+    }): Promise<Checkout> {
+        const lease = input.licence === 'lease';
+        const form = new URLSearchParams({
+            mode: lease ? 'subscription' : 'payment',
+            'line_items[0][quantity]': '1',
+            'line_items[0][price_data][currency]': input.currency.toLowerCase(),
+            'line_items[0][price_data][unit_amount]': String(input.amount),
+            'line_items[0][price_data][product_data][name]': input.productName,
+            client_reference_id: input.by,
+            'metadata[owner]': input.owner,
+            'metadata[pack]': input.pack,
+            'metadata[licence]': input.licence,
+            'metadata[user_id]': input.by,
+            success_url: input.success,
+            cancel_url: input.cancel
+        });
+        if (lease) {
+            form.set('line_items[0][price_data][recurring][interval]', input.period ?? 'month');
+            form.set('subscription_data[metadata][owner]', input.owner);
+            form.set('subscription_data[metadata][pack]', input.pack);
+        }
+        if (input.email !== undefined) form.set('customer_email', input.email);
+        return this.started(form);
     }
 
     /** The event a webhook carries, once its signature is checked; throws PaymentError 400 when it does not hold */
@@ -94,6 +144,7 @@ export class Stripe {
         const object = event.data?.object ?? {};
         if (type === 'checkout.session.completed' || type === 'checkout.session.async_payment_succeeded') {
             const metadata = (object['metadata'] ?? {}) as Record<string, unknown>;
+            if (typeof metadata['pack'] === 'string') return packPaid(type, object, metadata);
             const userId = typeof metadata['user_id'] === 'string' ? metadata['user_id'] : object['client_reference_id'];
             if (object['payment_status'] !== 'paid' || object['currency'] !== 'usd' || typeof userId !== 'string' || typeof object['id'] !== 'string' || typeof object['amount_total'] !== 'number') return { kind: 'ignored', type };
             return {
@@ -105,11 +156,27 @@ export class Stripe {
             };
         }
         if (type === 'charge.refunded') {
-            if (typeof object['payment_intent'] !== 'string' || typeof object['amount_refunded'] !== 'number' || object['currency'] !== 'usd') return { kind: 'ignored', type };
+            if (typeof object['payment_intent'] !== 'string' || typeof object['amount_refunded'] !== 'number') return { kind: 'ignored', type };
             return { kind: 'refunded', paymentIntent: object['payment_intent'], dollars: object['amount_refunded'] / 100 };
+        }
+        if (type === 'customer.subscription.deleted') {
+            const metadata = (object['metadata'] ?? {}) as Record<string, unknown>;
+            if (typeof metadata['pack'] !== 'string' || typeof metadata['owner'] !== 'string' || typeof object['id'] !== 'string') return { kind: 'ignored', type };
+            return { kind: 'lease-ended', subscription: object['id'], owner: metadata['owner'], pack: metadata['pack'] };
         }
         return { kind: 'ignored', type };
     }
+}
+
+/** A paid checkout of a pack: who it is for, which pack and licence, and a lease's subscription */
+function packPaid(type: string, object: Record<string, unknown>, metadata: Record<string, unknown>): PaymentEvent {
+    const { owner, pack, licence, user_id: by } = metadata;
+    const subscription = object['subscription'];
+    const paymentIntent = typeof object['payment_intent'] === 'string' ? { paymentIntent: object['payment_intent'] } : {};
+    if (object['payment_status'] !== 'paid' || typeof object['id'] !== 'string' || typeof owner !== 'string' || typeof pack !== 'string' || typeof by !== 'string') return { kind: 'ignored', type };
+    if (licence === 'sale') return { kind: 'pack', session: object['id'], owner, pack, licence, by, ...paymentIntent };
+    if (licence === 'lease' && typeof subscription === 'string') return { kind: 'pack', session: object['id'], owner, pack, licence, by, subscription };
+    return { kind: 'ignored', type };
 }
 
 /** The `Stripe-Signature` header a body gets with a secret at a time: what Stripe sends, and what tests send */

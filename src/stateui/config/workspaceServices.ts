@@ -24,7 +24,7 @@ import { PartNamespaces } from '../infrastructure/statenet/PartNamespaces.js';
 import { FileReleasedBodies } from '../infrastructure/storage/releasedBodyStores.js';
 import { ICONS_ADDRESS_OWNER, IMAGES_ADDRESS_OWNER, LIBRARY_ADDRESS_OWNER, LibraryReleases, SCENE_ADDRESS_OWNER, SHAPES_ADDRESS_OWNER, THEMES_ADDRESS_OWNER } from '../application/LibraryReleases.js';
 import type { PublicOwner } from '../application/LibraryReleases.js';
-import type { ReleasedBodies } from '../application/ports/ReleasedBodies.js';
+import type { PackLicences, ReleasedBodies } from '../application/ports/ReleasedBodies.js';
 import { partNodeOf } from '../infrastructure/statenet/partNode.js';
 import { StatenetPartRepository } from '../infrastructure/statenet/StatenetPartRepository.js';
 import { PartFolders } from '../infrastructure/storage/PartFolders.js';
@@ -189,6 +189,8 @@ export interface WorkspaceServicesOptions {
      * (each owner's bytes stay its own); one over the storage's byte store by default. Its store must be the storage's
      */
     readonly bytes?: ByteTier;
+    /** The packs the owner bought or leases (docs/design/packs.md); without it only free packs are taken */
+    readonly packLicences?: PackLicences;
     /** The server procedures Full-mode logic `call`s by name, beside the demo seed's (`DEMO_PROCEDURES`); other names wait for the agent */
     readonly procedures?: Readonly<Record<string, AppProcedure>>;
     /** The id of the local owner, whose own instances are stored under it; default `LOCAL_OWNER_ID` */
@@ -375,7 +377,7 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     const partNode = partNodeOf(statenet.node, (agent) => statenet.device(ownerName, agent), ownerName, options.agent);
     partNamespaces.use(partNode);
     datasetNamespaces.use(partNode);
-    partStore = new StatenetPartRepository(partNode, partNamespaces, ownerId, { newId: randomUUID, now, owners, models, releases: storage.releases, ...(libraryReleases !== undefined && { links: libraryReleases }) });
+    partStore = new StatenetPartRepository(partNode, partNamespaces, ownerId, { newId: randomUUID, now, owners, models, releases: storage.releases, ...(libraryReleases !== undefined && { links: libraryReleases }), ...(options.packLicences !== undefined && { licences: options.packLicences }) });
     const parts = new IndexedUiPartRepository(partStore, partStore);
     models.watch((listener) => parts.onChange(listener));
     /** A session with a dataset's namespace, here or tunnelled to the server that holds it */

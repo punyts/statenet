@@ -16,7 +16,9 @@ const EN = {
     'billing.pending': 'Thank you. Your payment is being confirmed: it shows here in a moment.',
     'billing.cancelled': 'The payment was cancelled. Nothing was charged.',
     'billing.badAmount': 'Choose one of the amounts offered.',
-    'billing.failed': 'The payment provider could not start a checkout. Try again in a moment.'
+    'billing.failed': 'The payment provider could not start a checkout. Try again in a moment.',
+    'billing.packPaid': 'The pack is yours to take into your workspace. Thank you.',
+    'billing.badPack': 'That pack is not offered for sale or lease, or you hold it already.'
 } as const;
 
 export type BillingTextKey = keyof typeof EN;
@@ -34,7 +36,9 @@ const DE: BillingTexts = {
     'billing.pending': 'Danke. Deine Zahlung wird bestätigt: Sie erscheint hier gleich.',
     'billing.cancelled': 'Die Zahlung wurde abgebrochen. Es wurde nichts berechnet.',
     'billing.badAmount': 'Wähl einen der angebotenen Beträge.',
-    'billing.failed': 'Der Zahlungsanbieter konnte den Bezahlvorgang nicht starten. Versuch es gleich noch einmal.'
+    'billing.failed': 'Der Zahlungsanbieter konnte den Bezahlvorgang nicht starten. Versuch es gleich noch einmal.',
+    'billing.packPaid': 'Das Paket gehört dir und kann in deinen Arbeitsbereich übernommen werden. Danke.',
+    'billing.badPack': 'Dieses Paket wird nicht verkauft oder vermietet, oder du hast es schon.'
 };
 
 const FR: BillingTexts = {
@@ -49,7 +53,9 @@ const FR: BillingTexts = {
     'billing.pending': 'Merci. Votre paiement est en cours de confirmation : il apparaîtra ici dans un instant.',
     'billing.cancelled': 'Le paiement a été annulé. Rien n’a été débité.',
     'billing.badAmount': 'Choisissez l’un des montants proposés.',
-    'billing.failed': 'Le prestataire de paiement n’a pas pu ouvrir le paiement. Réessayez dans un instant.'
+    'billing.failed': 'Le prestataire de paiement n’a pas pu ouvrir le paiement. Réessayez dans un instant.',
+    'billing.packPaid': 'Le pack est à vous : vous pouvez le prendre dans votre espace de travail. Merci.',
+    'billing.badPack': 'Ce pack n’est ni vendu ni loué, ou vous l’avez déjà.'
 };
 
 const ES: BillingTexts = {
@@ -64,7 +70,9 @@ const ES: BillingTexts = {
     'billing.pending': 'Gracias. Tu pago se está confirmando: aparecerá aquí en un momento.',
     'billing.cancelled': 'El pago se canceló. No se ha cobrado nada.',
     'billing.badAmount': 'Elige uno de los importes ofrecidos.',
-    'billing.failed': 'El proveedor de pagos no pudo iniciar el pago. Inténtalo de nuevo en un momento.'
+    'billing.failed': 'El proveedor de pagos no pudo iniciar el pago. Inténtalo de nuevo en un momento.',
+    'billing.packPaid': 'El paquete es tuyo: puedes llevarlo a tu espacio de trabajo. Gracias.',
+    'billing.badPack': 'Ese paquete no se vende ni se alquila, o ya lo tienes.'
 };
 
 const ALL: Record<Language, BillingTexts> = { en: EN, de: DE, fr: FR, es: ES };
