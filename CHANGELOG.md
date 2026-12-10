@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **A media record is copied on the server.** `POST /paths/<target>` with JSON `{ "from": "/paths/<source>" }`
+  (`MediaEdge.copy`) reads the source with the session or the grant `?g=` in `from`, holds every byte for the
+  target's owner and writes the record whole at a path of the session's own instance; a live record is not copied.
+  `201 { path, record }`, `404` for a source the reader may not read or that holds no record. Covered by
+  statenet-server's `src/server/sharing.test.ts`.
 - **Fix: a refused upload's bytes leave memory at once.** `MediaEdge` flushes the pieces it held when the owner's
   quota or the record write refuses the upload, and schedules the collection. Covered by statenet-server's media
   route tests.

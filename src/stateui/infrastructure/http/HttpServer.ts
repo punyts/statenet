@@ -179,6 +179,8 @@ export interface RunningHttpServer {
 const MAX_REPORT_BODY_BYTES = 2 * 1024 * 1024;
 /** An export request names columns, filters and a sort, never rows: the runtime caps its message at 64 KiB */
 const MAX_EXPORT_BODY_BYTES = 64 * 1024;
+/** The most a copy's body (`{ from }`) holds */
+const MAX_COPY_BODY_BYTES = 8 * 1024;
 const KEEP_ALIVE_MS = 15_000;
 /** A sync message is at most 1,000,000 characters (`parseMessage`); a frame may hold that many bytes of UTF-8 twice over */
 const MAX_SYNC_FRAME_BYTES = 4 * 1024 * 1024;
@@ -392,6 +394,7 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
 
         const parts = path.split('/').filter((part) => part !== '');
         if ((method === 'GET' || method === 'HEAD') && parts[0] === 'paths') return pathsRoute(request, response, url, parts.slice(1), method === 'HEAD');
+        if (method === 'POST' && parts[0] === 'paths' && (request.headers['content-type'] ?? '').toLowerCase().startsWith('application/json')) return copyRoute(request, response, url, parts.slice(1));
         if (method === 'POST' && parts[0] === 'paths') return uploadRoute(request, response, url, parts.slice(1));
         if (parts[0] === 'apps' && parts[1] !== undefined && SEGMENT.test(parts[1])) {
             const appId = parts[1];
@@ -562,6 +565,36 @@ export async function startHttpServer(options: HttpServerOptions): Promise<Runni
         pipeline(Readable.from(content), response, (error) => {
             if (error !== undefined && error !== null && (error as NodeJS.ErrnoException).code !== 'ERR_STREAM_PREMATURE_CLOSE') report.info('A media read failed', { error: error.name });
         });
+    }
+
+    /**
+     * `POST /paths/<owner>/instance/<app>/<steps>` with JSON `{ "from": "/paths/<…>" }`: a copy of the media record at
+     * `from` (read with the session, or with the grant `?g=` it carries) to a state path of the session's own instance,
+     * done on the server: the record's bytes are held for the target's owner and the record written whole, its metadata
+     * included (`MediaEdge.copy`). A live record is not copied until it ends. `201 { path, record }`
+     */
+    async function copyRoute(request: IncomingMessage, response: ServerResponse, url: URL, segments: readonly string[]): Promise<void> {
+        const body = await readJsonBody(request, MAX_COPY_BODY_BYTES);
+        const from = typeof body === 'object' && body !== null && !Array.isArray(body) ? (body as Record<string, unknown>)['from'] : undefined;
+        if (typeof from !== 'string' || !from.startsWith('/paths/')) throw new HttpError(400, 'Name the record to copy: { "from": "/paths/…" }', 'invalid_copy');
+        const sourceUrl = new URL(from, 'http://copy.invalid');
+        const source = await placeOf(request, sourceUrl, sourceUrl.pathname.split('/').filter((part) => part !== '').slice(1), false);
+        const { tenant, streams, place } = await placeOf(request, url, segments, true);
+        if (tenant.access === 'view') throw new HttpError(403, 'This app is shared with you to look at only', 'forbidden');
+        const result = await streams.copy(source.streams, source.place, place);
+        switch (result.kind) {
+            case 'copied':
+                sendJson(response, 201, { path: result.path, record: result.record });
+                return;
+            case 'not-found':
+                throw new HttpError(404, 'Not found', 'not_found');
+            case 'too-large':
+                throw new HttpError(413, 'A record is at most 100 MiB', 'too_large');
+            case 'quota':
+                throw new HttpError(413, "The owner's storage is full", 'quota');
+            case 'refused':
+                throw new HttpError(409, 'The app refused the record at this path', 'refused');
+        }
     }
 
     /**

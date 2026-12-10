@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import type { Readable } from 'node:stream';
-import { decodeBase64Url, hashOfRef, isByteRef } from '@punyts/state-sync';
+import { byteRefsIn, decodeBase64Url, hashOfRef, isByteRef } from '@punyts/state-sync';
 import { readAll } from '@punyts/state-sync/authority';
 import type { ByteRange, ByteTier } from '@punyts/state-sync/authority';
-import { detectMedia, isMediaRecord, MAX_MEDIA_BYTES, MediaError, mediaPartsOf, segmentKey } from '@punyts/stateui-app/core';
+import { detectMedia, isMediaRecord, isRecordValue, MAX_MEDIA_BYTES, MediaError, mediaPartsOf, segmentKey } from '@punyts/stateui-app/core';
 import type { MediaParts, MediaRecord } from '@punyts/stateui-app/core';
 import { detectBodyType, importedJsonProblem, importText, isImportedTextType, MAX_IMPORTED_TEXT_BYTES, normaliseStreamName } from '../../../index.js';
 import type { UseCaseReport } from '../../application/ports/UseCaseReport.js';
@@ -50,6 +50,10 @@ export type MediaReadAnswer = ({ readonly kind: 'found' } & FoundMedia) | { read
 export type MediaUploadAnswer =
     | { readonly kind: 'uploaded'; readonly path: string; readonly record: Readonly<Record<string, unknown>> }
     | { readonly kind: 'too-large' | 'quota' | 'unsupported-type' | 'refused' | 'not-found' };
+
+export type MediaCopyAnswer =
+    | { readonly kind: 'copied'; readonly path: string; readonly record: Readonly<Record<string, unknown>> }
+    | { readonly kind: 'too-large' | 'quota' | 'refused' | 'not-found' };
 
 /** The segments of a record in their order: `s0`, `s1`, … by number */
 const orderedSegments = (record: MediaRecord): MediaRecord['segments'][string][] =>
@@ -230,6 +234,39 @@ export class MediaEdge {
     private async release(owner: string): Promise<void> {
         await this.tier.flush(owner).catch(() => undefined);
         this.uploaded();
+    }
+
+    /** The value at a place in the instance of its person */
+    valueAt(place: MediaPlace): Promise<unknown> {
+        return this.instances.valueAt(place.app, place.person, place.path);
+    }
+
+    /**
+     * Copies the record at a place of `source` (this owner's edge or another's) to a place of this owner: every byte it
+     * refers to is read from the source owner's bytes and held for this owner, then the record is written at the target
+     * through the instance's authority (a list there gets it appended). A record is copied whole, its metadata included
+     * (docs/design/statenet-media.md, "A record is the unit of media"). The caller has checked read at the source and
+     * write at the target
+     */
+    async copy(source: MediaEdge, from: MediaPlace, to: MediaPlace): Promise<MediaCopyAnswer> {
+        const value = await source.valueAt(from);
+        if (!isRecordValue(value) || (value as Record<string, unknown>)['live'] === true) return { kind: 'not-found' };
+        const refs = byteRefsIn(value as Parameters<typeof byteRefsIn>[0], '$');
+        const size = refs.reduce((sum, found) => sum + found.ref.size, 0);
+        if (size > MAX_MEDIA_BYTES) return { kind: 'too-large' };
+        const owner = this.storeOwner;
+        await this.tier.load(owner);
+        for (const { ref } of refs) {
+            const bytes = await source.tier.read(source.storeOwner, hashOfRef(ref));
+            if (bytes === undefined) return (await this.release(owner), { kind: 'not-found' });
+            if (this.tier.hold(owner, bytes) === undefined) return (await this.release(owner), { kind: 'quota' });
+        }
+        const record = structuredClone(value) as Record<string, unknown>;
+        const written = await this.write(to, record);
+        if (written === undefined) return (await this.release(owner), { kind: 'refused' });
+        this.report.info('Record copied', { app: to.app.name, size, owners: source === this ? 'same' : 'other' });
+        this.uploaded();
+        return { kind: 'copied', path: written, record };
     }
 
     /** The record of media parts with every piece held in the owner's byte tier; undefined past the owner's quota */
