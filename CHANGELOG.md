@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The `slides` guide topic says how a deck under a header gets its height.** Give the deck placement `height`,
+  such as `calc(100dvh - 4rem)`; alone as a screen's root it takes the window's height.
 - **Slide decks: full screen in the runtime frame and a `slides` guide topic.** The host's runtime iframes carry
   `allow="fullscreen"`, so a `slideDeck` can fill the screen. `ui_guide` topic `slides` covers the deck, the
   library layouts (`universal.slides`), builds, notes, keys and presenting from a second window. The library seed
