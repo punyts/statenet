@@ -8,12 +8,11 @@ import type { Stripe } from '../billing/Stripe.js';
 import type { BillingSaid } from '../http/billingText.js';
 import { usd } from '../http/money.js';
 import type { PageLook } from '../http/pages.js';
-import { BILLING_PAGE, billingData, billingTitle, CHECKOUT_PATH } from '../settings/BillingApp.js';
-import type { BillingView } from '../settings/BillingApp.js';
+import { BILLING_PAGE, billingData, billingTitle, BUY_PACK_PATH, CHECKOUT_PATH } from '../settings/BillingApp.js';
+import type { BillingView, PackOnOffer } from '../settings/BillingApp.js';
 import type { SendSeedPage } from '../settings/SettingsPages.js';
 
-/** Where a pack's checkout starts */
-export const BUY_PACK_PATH = '/library/buy';
+export { BUY_PACK_PATH } from '../settings/BillingApp.js';
 
 /** The largest webhook body read: Stripe's events are a few kilobytes */
 const MAX_EVENT_BYTES = 256 * 1024;
@@ -30,6 +29,8 @@ export interface BillingRouteContext {
     readonly stripe?: Stripe;
     /** The amounts offered, in dollars: a setting, read at each request */
     readonly topUps: () => readonly number[];
+    /** The packs for sale or lease in the library a workspace reads */
+    readonly packsOnOffer: (workspaceId: string) => Promise<readonly (Omit<PackOnOffer, 'held'> & { readonly key: string })[]>;
     readonly signedIn: (request: IncomingMessage) => Promise<{ readonly user: User } | undefined>;
     readonly lookOf: (request: IncomingMessage, userId: string) => Promise<PageLook>;
     readonly sendSeedPage: SendSeedPage;
@@ -61,6 +62,16 @@ export function billingRoutes(context: BillingRouteContext) {
     const { budgets, credits, stripe, packLicences } = context;
     const topUps = (): readonly number[] => (stripe === undefined ? [] : context.topUps());
 
+    /** The packs on offer to the person's own workspace, with how it holds each; none without payments */
+    async function packsFor(workspaceId: string): Promise<readonly PackOnOffer[]> {
+        if (stripe === undefined) return [];
+        const offered = await context.packsOnOffer(workspaceId);
+        return Promise.all(offered.map(async ({ key, ...pack }) => {
+            const held = await packLicences.held(workspaceId, key);
+            return { ...pack, ...(held !== undefined && { held }) };
+        }));
+    }
+
     async function show(request: IncomingMessage, response: ServerResponse, user: User, extra: Pick<BillingView, 'notice' | 'error' | 'pending'> = {}): Promise<void> {
         const spent = await budgets.spent(user.id);
         const allowance = await budgets.allowanceOf(user.id);
@@ -73,7 +84,7 @@ export function billingRoutes(context: BillingRouteContext) {
             look,
             BILLING_PAGE,
             billingTitle(look),
-            billingData({ look, ...(allowance !== undefined && { allowance }), ...(allowance === 0 && full !== undefined && { firstOnly: { allowance: full, people: first, full: await budgets.allowanceFull() } }), bought: spent.bought, spent: spent.total, credits: await credits.of(user.id), topUps: topUps(), ...extra })
+            billingData({ look, ...(allowance !== undefined && { allowance }), ...(allowance === 0 && full !== undefined && { firstOnly: { allowance: full, people: first, full: await budgets.allowanceFull() } }), bought: spent.bought, spent: spent.total, credits: await credits.of(user.id), topUps: topUps(), packs: await packsFor(user.id), workspace: user.id, ...extra })
         );
     }
 

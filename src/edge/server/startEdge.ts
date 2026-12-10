@@ -1,3 +1,4 @@
+import type { BundleTerms } from '@punyts/stateui-app/core';
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
@@ -1327,6 +1328,21 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             if (release === undefined || owner === undefined) return undefined;
             const title = release.body['title'];
             return { key: packKeyOf(owner, release.id), title: typeof title === 'string' ? title : release.name, ...(release.body['terms'] !== undefined && { terms: release.body['terms'] as never }) };
+        },
+        // The library's packs for sale or lease, by title, as a workspace reads the library
+        packsOnOffer: async (workspaceId) => {
+            const releases = (await workspaces.get(workspaceId)).libraryReleases;
+            if (releases === undefined) return [];
+            const offered = [];
+            for (const release of await releases.latest(['bundles'])) {
+                const terms = release.body['terms'] as BundleTerms | undefined;
+                const owner = releases.ownerIdOf(release);
+                const address = releases.addressOf(release);
+                if (terms === undefined || terms.licence === 'free' || terms.price === undefined || owner === undefined || address === undefined) continue;
+                const title = release.body['title'];
+                offered.push({ key: packKeyOf(owner, release.id), address, title: typeof title === 'string' ? title : release.name, terms });
+            }
+            return offered.sort((a, b) => a.title.localeCompare(b.title));
         },
         ...(stripe !== undefined && { stripe }),
         topUps: () => settings.current.topUps,

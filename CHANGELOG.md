@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The Agent use page offers packs.** `billingData` writes `$.data.packs` (title, price in the person's language
+  through `priceOf`, status) and `$.data.packOffers` (a Buy or Lease label and its `/library/buy` link) from the
+  edge's `packsOnOffer`, for the person's own workspace; `BUY_PACK_PATH` moved to `BillingApp.ts`. Breaking for a
+  caller of `billingRoutes`: `packsOnOffer` is needed. Covered by statenet-server's `src/billing/billing.test.ts`.
+- **A guide topic may be 4,000 characters.** `MAX_TOPIC_CHARS` doubled from 2,000 (owner, 2026-12-10). Tests: stateui-mcp `src/infrastructure/mcp/guide.test.ts`, `test/toolSet.test.ts`.
 - **The `slides` guide topic says how a deck under a header gets its height.** Give the deck placement `height`,
   such as `calc(100dvh - 4rem)`; alone as a screen's root it takes the window's height.
 - **Slide decks: full screen in the runtime frame and a `slides` guide topic.** The host's runtime iframes carry

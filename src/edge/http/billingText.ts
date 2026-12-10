@@ -18,7 +18,15 @@ const EN = {
     'billing.badAmount': 'Choose one of the amounts offered.',
     'billing.failed': 'The payment provider could not start a checkout. Try again in a moment.',
     'billing.packPaid': 'The pack is yours to take into your workspace. Thank you.',
-    'billing.badPack': 'That pack is not offered for sale or lease, or you hold it already.'
+    'billing.badPack': 'That pack is not offered for sale or lease, or you hold it already.',
+    'billing.buyPack': 'Buy {title} for {price}',
+    'billing.leasePack': 'Lease {title} for {price} a {period}',
+    'billing.month': 'month',
+    'billing.year': 'year',
+    'billing.owned': 'Yours',
+    'billing.leased': 'Leased',
+    'billing.forSale': 'For sale',
+    'billing.forLease': 'For lease'
 } as const;
 
 export type BillingTextKey = keyof typeof EN;
@@ -38,7 +46,15 @@ const DE: BillingTexts = {
     'billing.badAmount': 'Wähl einen der angebotenen Beträge.',
     'billing.failed': 'Der Zahlungsanbieter konnte den Bezahlvorgang nicht starten. Versuch es gleich noch einmal.',
     'billing.packPaid': 'Das Paket gehört dir und kann in deinen Arbeitsbereich übernommen werden. Danke.',
-    'billing.badPack': 'Dieses Paket wird nicht verkauft oder vermietet, oder du hast es schon.'
+    'billing.badPack': 'Dieses Paket wird nicht verkauft oder vermietet, oder du hast es schon.',
+    'billing.buyPack': '{title} für {price} kaufen',
+    'billing.leasePack': '{title} für {price} pro {period} mieten',
+    'billing.month': 'Monat',
+    'billing.year': 'Jahr',
+    'billing.owned': 'Gehört dir',
+    'billing.leased': 'Gemietet',
+    'billing.forSale': 'Zu kaufen',
+    'billing.forLease': 'Zu mieten'
 };
 
 const FR: BillingTexts = {
@@ -55,7 +71,15 @@ const FR: BillingTexts = {
     'billing.badAmount': 'Choisissez l’un des montants proposés.',
     'billing.failed': 'Le prestataire de paiement n’a pas pu ouvrir le paiement. Réessayez dans un instant.',
     'billing.packPaid': 'Le pack est à vous : vous pouvez le prendre dans votre espace de travail. Merci.',
-    'billing.badPack': 'Ce pack n’est ni vendu ni loué, ou vous l’avez déjà.'
+    'billing.badPack': 'Ce pack n’est ni vendu ni loué, ou vous l’avez déjà.',
+    'billing.buyPack': 'Acheter {title} pour {price}',
+    'billing.leasePack': 'Louer {title} pour {price} par {period}',
+    'billing.month': 'mois',
+    'billing.year': 'an',
+    'billing.owned': 'À vous',
+    'billing.leased': 'Loué',
+    'billing.forSale': 'En vente',
+    'billing.forLease': 'En location'
 };
 
 const ES: BillingTexts = {
@@ -72,7 +96,15 @@ const ES: BillingTexts = {
     'billing.badAmount': 'Elige uno de los importes ofrecidos.',
     'billing.failed': 'El proveedor de pagos no pudo iniciar el pago. Inténtalo de nuevo en un momento.',
     'billing.packPaid': 'El paquete es tuyo: puedes llevarlo a tu espacio de trabajo. Gracias.',
-    'billing.badPack': 'Ese paquete no se vende ni se alquila, o ya lo tienes.'
+    'billing.badPack': 'Ese paquete no se vende ni se alquila, o ya lo tienes.',
+    'billing.buyPack': 'Comprar {title} por {price}',
+    'billing.leasePack': 'Alquilar {title} por {price} al {period}',
+    'billing.month': 'mes',
+    'billing.year': 'año',
+    'billing.owned': 'Es tuyo',
+    'billing.leased': 'Alquilado',
+    'billing.forSale': 'En venta',
+    'billing.forLease': 'En alquiler'
 };
 
 const ALL: Record<Language, BillingTexts> = { en: EN, de: DE, fr: FR, es: ES };
