@@ -185,8 +185,8 @@ export interface WorkspaceServicesOptions {
     /** The key that encrypts `$.server` at rest */
     readonly serverKey?: Uint8Array;
     /**
-     * The node's byte tier, shared by every owner the process serves so a record carried between owners keeps its bytes
-     * (`ByteTier.adopt`); one over the storage's byte store by default. Its store must be the storage's
+     * The node's byte tier, shared by every owner the process serves
+     * (each owner's bytes stay its own); one over the storage's byte store by default. Its store must be the storage's
      */
     readonly bytes?: ByteTier;
     /** The server procedures Full-mode logic `call`s by name, beside the demo seed's (`DEMO_PROCEDURES`); other names wait for the agent */

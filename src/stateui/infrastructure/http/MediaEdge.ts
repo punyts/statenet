@@ -215,14 +215,21 @@ export class MediaEdge {
             //the owner's hashes and usage before anything is held, so the quota counts what is stored
             await this.tier.load(owner);
             const held = this.hold(owner, parts, size);
-            if (held === undefined) return refuse('quota', size);
+            // what was held before the quota ran out leaves memory now, stored for the collection to remove
+            if (held === undefined) return (await this.release(owner), refuse('quota', size));
             record = held;
         }
         const written = await this.write(place, record);
-        if (written === undefined) return refuse('refused', size);
+        if (written === undefined) return (await this.release(owner), refuse('refused', size));
         this.report.info('Upload stored', { app: place.app.name, type: record['type'] as string, size });
         this.uploaded();
         return { kind: 'uploaded', path: written, record };
+    }
+
+    /** Stores the pieces a refused upload held, so they leave memory; the collection removes them after its grace */
+    private async release(owner: string): Promise<void> {
+        await this.tier.flush(owner).catch(() => undefined);
+        this.uploaded();
     }
 
     /** The record of media parts with every piece held in the owner's byte tier; undefined past the owner's quota */

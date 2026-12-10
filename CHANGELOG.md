@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Fix: a refused upload's bytes leave memory at once.** `MediaEdge` flushes the pieces it held when the owner's
+  quota or the record write refuses the upload, and schedules the collection. Covered by statenet-server's media
+  route tests.
 - **`SYSTEM_OWNERS` lists every owner that is nobody's account.** The system owner, the seed owners and Magnetic's
   pages, with their names and numbers, from `SEED_OWNERS`; `EdgeBackend.assertReady` makes them known to its storage.
   Covered by statenet-server's `src/storage/ownerNumbers.test.ts`.
