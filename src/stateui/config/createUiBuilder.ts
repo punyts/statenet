@@ -156,7 +156,7 @@ export function createUiBuilderUseCases(ports: UiBuilderPorts, options: UiBuilde
         writeLibraryPart: new WriteLibraryPart(parts, writePart, report),
         applyLens: new ApplyLens(parts, report),
         releasePart,
-        searchParts: new SearchParts(parts, ports.library?.releases),
+        searchParts: new SearchParts(parts, ports.library?.releases, ports.meanings),
         takeLibraryPart,
         readComposed: new ReadComposed(parts, report),
         writeLogic: new WriteLogic(parts, validator, writePart, report),

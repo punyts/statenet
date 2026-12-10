@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **A library search finds images by meaning.** When BM25 fills fewer hits than the limit, `SearchParts` ranks the
+  library's images (`imageMeaningText`: title, alt text, purposes and tags) through `CatalogMeanings`, now with the
+  `image` kind, and adds the closest ones not already found, marked `byMeaning` with score 0. Test: stateui-mcp
+  `images.test.ts` ("should fill the places words leave with the images closest in meaning").
 - **The Agent use page offers packs.** `billingData` writes `$.data.packs` (title, price in the person's language
   through `priceOf`, status) and `$.data.packOffers` (a Buy or Lease label and its `/library/buy` link) from the
   edge's `packsOnOffer`, for the person's own workspace; `BUY_PACK_PATH` moved to `BillingApp.ts`. Breaking for a

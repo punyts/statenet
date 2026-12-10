@@ -1,5 +1,5 @@
-/** The two lists of the catalog a search ranks by meaning */
-export type CatalogKind = 'component' | 'pattern';
+/** The lists a search ranks by meaning: the catalog's components and patterns, and the images org's images */
+export type CatalogKind = 'component' | 'pattern' | 'image';
 
 /** One library entry as it is embedded: its name and the text that says what it is for */
 export interface CatalogText {

@@ -10,6 +10,7 @@ import type { LibraryReleases } from '../LibraryReleases.js';
 import { PART_KINDS } from '../../domain/partName.js';
 import type { PartKind } from '../../domain/partName.js';
 import type { ReleasedBody } from '../ports/ReleasedBodies.js';
+import type { CatalogMeanings } from '../ports/CatalogMeanings.js';
 import type { UiBuildError } from '../../domain/UiBuildError.js';
 import type { UiPartBodies } from '../../domain/UiPart.js';
 import type { UiPartRepository } from '../ports/UiPartRepository.js';
@@ -242,6 +243,19 @@ export interface PartHit {
     readonly version?: string;
     /** A pack: its terms (licence, credit, price) */
     readonly terms?: JsonObject;
+    /** An image found by the meaning of the need, not its words */
+    readonly byMeaning?: true;
+}
+
+/** How many images the meaning of a need ranks, the most a search returns */
+const IMAGE_MEANING_LIMIT = 20;
+
+/** The text an image is embedded by: its title, alt text, purposes and tags */
+export function imageMeaningText(body: JsonObject): string | undefined {
+    const record = recordsOf(body)[0];
+    if (body['model'] !== IMAGE_MODEL || record === undefined) return undefined;
+    const lines = [record['title'], record['alt'], strings(record['purposes']).join('; '), strings(record['tags']).join(', ')].filter((line): line is string => typeof line === 'string' && line !== '');
+    return lines.length > 0 ? lines.join('\n') : undefined;
 }
 
 function strings(value: unknown): string[] {
@@ -313,7 +327,8 @@ function entryOf(kind: LibraryKind, name: string, body: JsonObject): SearchEntry
 export class SearchParts {
     constructor(
         private readonly parts: UiPartRepository,
-        private readonly library?: LibraryReleases
+        private readonly library?: LibraryReleases,
+        private readonly meanings?: CatalogMeanings
     ) {}
 
     async execute(input: { readonly need: string; readonly kinds?: readonly LibraryKind[]; readonly limit?: number; readonly library?: boolean }): Promise<readonly PartHit[] | undefined> {
@@ -350,16 +365,30 @@ export class SearchParts {
             releases.set(`${release.kind}/${release.name}`, release);
         }
         const entries = [...releases.values()].map((release) => entryOf(release.kind as LibraryKind, release.name, release.body));
-        return createSearchIndex(entries)
-            .search(input.need, input.limit ?? 10)
+        const limit = input.limit ?? 10;
+        const hitOf = (release: ReleasedBody, score: number, matched: readonly string[]): PartHit => {
+            const summary = summaryOf(release.body);
+            const terms = release.body['terms'];
+            return { kind: release.kind as LibraryKind, name: release.name, ...(summary !== undefined && { summary }), score, matched, from: (this.library as LibraryReleases).fromOf(release), version: release.version, ...(isJsonObject(terms) && { terms }) };
+        };
+        const hits = createSearchIndex(entries)
+            .search(input.need, limit)
             .flatMap((hit) => {
                 const release = releases.get(hit.id);
-                if (release === undefined) return [];
-                const summary = summaryOf(release.body);
-                const from = (this.library as LibraryReleases).fromOf(release);
-                const terms = release.body['terms'];
-                return [{ kind: release.kind as LibraryKind, name: release.name, ...(summary !== undefined && { summary }), score: Math.round(hit.score * 1000) / 1000, matched: hit.matched, from, version: release.version, ...(isJsonObject(terms) && { terms }) }];
+                return release === undefined ? [] : [hitOf(release, Math.round(hit.score * 1000) / 1000, hit.matched)];
             });
+        // the places the words leave are filled with the images closest in meaning to the need, which words often miss
+        if (hits.length >= limit || this.meanings === undefined) return hits;
+        const images = [...releases.values()].flatMap((release) => {
+            const text = release.kind === 'data' ? imageMeaningText(release.body) : undefined;
+            return text === undefined ? [] : [{ name: `data/${release.name}`, text }];
+        });
+        if (images.length === 0) return hits;
+        const meaning = await this.meanings.rank('image', input.need, images, IMAGE_MEANING_LIMIT).catch(() => undefined);
+        if (meaning === undefined) return hits;
+        const found = new Set(hits.map((hit) => `${hit.kind}/${hit.name}`));
+        const byMeaning = meaning.ranked.filter((name) => !found.has(name)).slice(0, limit - hits.length);
+        return [...hits, ...byMeaning.flatMap((name) => { const release = releases.get(name); return release === undefined ? [] : [{ ...hitOf(release, 0, []), byMeaning: true as const }]; })];
     }
 }
 
