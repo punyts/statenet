@@ -5,6 +5,7 @@
   through `priceOf`, status) and `$.data.packOffers` (a Buy or Lease label and its `/library/buy` link) from the
   edge's `packsOnOffer`, for the person's own workspace; `BUY_PACK_PATH` moved to `BillingApp.ts`. Breaking for a
   caller of `billingRoutes`: `packsOnOffer` is needed. Covered by statenet-server's `src/billing/billing.test.ts`.
+- **The slides guide covers typed notes and narration.** Topic `slides` is rewritten shorter: the presenter's notes live in the deck's `notes`, never `_notes`, and a slide's `narration` clip plays by the deck's `narration` (auto, advance, manual). Test: stateui-mcp `src/infrastructure/mcp/guide.test.ts`.
 - **A guide topic may be 4,000 characters.** `MAX_TOPIC_CHARS` doubled from 2,000 (owner, 2026-12-10). Tests: stateui-mcp `src/infrastructure/mcp/guide.test.ts`, `test/toolSet.test.ts`.
 - **The `slides` guide topic says how a deck under a header gets its height.** Give the deck placement `height`,
   such as `calc(100dvh - 4rem)`; alone as a screen's root it takes the window's height.
