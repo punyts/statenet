@@ -1,0 +1,116 @@
+{
+  "@part": {
+    "id": "054c3fe9-b29c-5663-a5e9-5aa016324434",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "slide",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "gap": "lg"
+    },
+    "children": {
+      "title": {
+        "component": "text",
+        "textRole": "title",
+        "_text": "Before and after",
+        "element": "h2",
+        "placement": {
+          "span": 2
+        }
+      },
+      "before": {
+        "component": "panel",
+        "bordered": true,
+        "padding": "lg",
+        "_title": "Before",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "one": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "How it was done",
+            "element": "p"
+          },
+          "two": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "What it cost",
+            "element": "p",
+            "muted": true
+          }
+        }
+      },
+      "after": {
+        "component": "panel",
+        "bordered": true,
+        "padding": "lg",
+        "_title": "After",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "theme": {
+          "color": {
+            "border": {
+              "base": "{color.accent.base}"
+            }
+          }
+        },
+        "children": {
+          "one": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "How it is done now",
+            "element": "p"
+          },
+          "two": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "What it saves",
+            "element": "p",
+            "muted": true
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.title._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.before._title",
+      "description": "The first box title"
+    },
+    {
+      "path": "children.before.children",
+      "description": "The first box"
+    },
+    {
+      "path": "children.after._title",
+      "description": "The second box title"
+    },
+    {
+      "path": "children.after.children",
+      "description": "The second box"
+    }
+  ],
+  "summary": "A comparison slide: a title over two boxes, before and after, the second edged in the accent colour",
+  "category": "content",
+  "purposes": [
+    "compare before and after on a slide",
+    "contrast two options side by side in a talk",
+    "pros and cons boxes on a slide"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8b148588535458dcbc64d2913dc4c372a1a2b4d8c63fbfee2e64baf529ec5db0"
+  }
+}

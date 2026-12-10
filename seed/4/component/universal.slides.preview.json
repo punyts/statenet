@@ -1,0 +1,61 @@
+{
+  "@part": {
+    "id": "57f33774-ef5a-5108-a10c-bda340f86123",
+    "kind": "apps",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "title": "Slide decks",
+  "uses": {
+    "themes": [
+      "universal.preview.theme"
+    ],
+    "data": {},
+    "logic": {}
+  },
+  "start": "home",
+  "app": {
+    "_title": "Slide decks",
+    "component": "app"
+  },
+  "screens": {
+    "home": {
+      "title": "Home",
+      "root": {
+        "component": "slideDeck",
+        "children": {
+          "title": {
+            "component": "universal.slides.title",
+            "placement": {
+              "_slide": "Title"
+            },
+            "children": {
+              "title": {
+                "_text": "The title of the talk"
+              },
+              "subtitle": {
+                "_text": "A subtitle that says what the audience will take away"
+              }
+            }
+          },
+          "agenda": {
+            "component": "universal.slides.agenda",
+            "placement": {
+              "_slide": "Agenda",
+              "_notes": "Say what each part gives the audience."
+            }
+          },
+          "closing": {
+            "component": "universal.slides.closing",
+            "placement": {
+              "_slide": "Thanks"
+            }
+          }
+        }
+      }
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:313dccc249e40048bb0ee32a03923881ef1954f945737425f80158b861722dd7"
+  }
+}

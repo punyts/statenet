@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Slide decks: full screen in the runtime frame and a `slides` guide topic.** The host's runtime iframes carry
+  `allow="fullscreen"`, so a `slideDeck` can fill the screen. `ui_guide` topic `slides` covers the deck, the
+  library layouts (`universal.slides`), builds, notes, keys and presenting from a second window. The library seed
+  (`seed/4`) holds the slides bundle; the showcase seed (`seed/3`) shows `slide` and `slideDeck`.
+  `src/stateui/infrastructure/mcp/errorGuide.test.ts`, stateui-mcp `instructions.test.ts`.
 - **Icons set through a composed component's overrides reach the view.** Fix: `collectIconNames` read only
   properties of nodes that name their component, so an override such as `children.icon.name` on a node of a composed
   component (owner or library) sent no path data and the icon drew blank. It now reads such a node as the component's

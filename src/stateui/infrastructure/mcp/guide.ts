@@ -284,6 +284,8 @@ function functionsText({ functions = [] }: GuideContext): string {
 const SPACING =
     'Leave spacing to the components. Put content in a padded panel and it gets one inset; plain panels, forms, toolbars and navs inside it sit flush on its edge, so do not set padding on nested panels. Use padding: none only on a panel that just arranges others. Give a group its own inset by making it a surface: bordered: true, a card, or elevation: raised. Use the layout gap for space between children: md (the default) inside a section, lg between the sections of a screen. Do not add spacer nodes or empty texts. Check every screen at full width and at 375 px: text should start on one vertical line down the screen, and nothing should touch the screen edge. For a phone, give a table, form, splitPane, descriptionList, stepper, buttonGroup, segmented or actionBar stackBelow (sm, md, lg or xl; a table and a form usually sm): below that layout width a table draws its rows as cards with a sort bar and its filters above, a form puts its titles on top and the rest stand in one column. A card with orientation: horizontal puts its media beside the text and above it below stackBelow (sm by default). In a row or column, size a child with placement: grow takes the free room, shrink (0 keeps it at its width) gives room up, basis, minWidth and maxWidth are sizes such as 12rem; a region child takes minWidth and maxWidth too. A row spreads its children with justify (start, center, end, between). A row or column with overflow: scroll scrolls instead of squeezing its children. Wrapping, scrolling and truncating are component properties too (overflow on strips and boxes, truncate on labels, width on fields and buttons): read them with ui_component_get, not the tokens.';
 
+const SLIDES = 'A presentation is a slideDeck as the root of a screen, one slide child per slide; the pattern universal.slides.deck starts one and the library bundle universal.slides holds ready layouts to place as children (title, section, titleAndPoints, twoColumns, comparison, imageLeft, imageRight, fullImage, statement, quote, codeAndPoints, pointGrid, agenda, closing; ui_parts_search with library: true, then ui_version take). A slide is landscape, 16:9 by default (aspect on the deck: 16:9, 4:3 or 16:10), and sizes its text as a share of its width, so it reads the same on a phone and a projector: lay it out with a column or grid layout and textRole display, title and heading, and set no rem sizes. Its background is surface, sunken, accent or inverse; align start, center or end places the content down the slide; backdrop is a node (an image) drawn behind it, darkened by dim. On a slide child, placement _slide names it in the overview and to screen readers and _notes holds the speaker notes. placement build: n on a direct child of a slide reveals it at the n-th step of that slide (1 first); the slide shows every child until the deck steps it. Keys: the arrows, Page Up and Page Down, Space and Backspace step through builds and slides, Home and End, O the overview, P the presenter view (current and next slide, notes, a timer), F full screen, Escape back. active and step sync between windows of an owner app, so open the app in a second window and press P there to present from it. Commands: next, previous, select (a slide key), show (audience, presenter or overview). The deck raises change with the slide key. Set controls: false to hide the toolbar.';
+
 /** A topic whose text depends on nothing */
 function fixed(text: string): (context: GuideContext) => string {
     return () => text;
@@ -301,7 +303,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'parts', when: 'you plan the parts of an app', text: fixed(PARTS), alwaysOn: false },
     { name: 'paths', when: 'you write a node, screen or route path, or look at a running app with ui_tree', text: fixed(PATHS), alwaysOn: false },
     { name: 'revisions', when: 'you change a part that exists', text: fixed(REVISIONS), alwaysOn: false },
-    { name: 'spacing', when: 'you lay out a screen (padding, gaps, sizing, overflow)', text: fixed(SPACING), alwaysOn: false },
+    { name: 'spacing', when: 'you lay out a screen (padding, gaps, sizing)', text: fixed(SPACING), alwaysOn: false },
     { name: 'keys', when: 'you name an icon or token, give a record key or set a value under a path', text: fixed(KEYS), alwaysOn: true },
     { name: 'modules', when: 'a logic module or the params of a screen', text: fixed(MODULES), alwaysOn: false },
     { name: 'logic', when: 'a machine or rule', text: fixed(LOGIC), alwaysOn: false },
@@ -311,7 +313,7 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'effects', when: 'a compute unit, an effect, a request token or paged records', text: fixed(EFFECTS), alwaysOn: false },
     { name: 'functions', when: 'a function an expression, compute or effect calls', text: functionsText, alwaysOn: false },
     { name: 'live-view', when: 'you preview, test or watch a running app', text: fixed(LIVE_VIEW), alwaysOn: false },
-    { name: 'files', when: 'you read a file a user uploaded, or bind a node to one', text: fixed(FILES), alwaysOn: false },
+    { name: 'files', when: 'you read an uploaded file or bind a node to one', text: fixed(FILES), alwaysOn: false },
     { name: 'drawing', when: 'a drawing and its shapes', text: fixed(DRAWING), alwaysOn: false },
     { name: 'drawing-shapes', when: 'a diagram shape', text: fixed(DRAWING_SHAPES), alwaysOn: false },
     { name: 'paint-field', when: 'a paintField (a painted signature or sketch)', text: fixed(PAINT_FIELD), alwaysOn: false },
@@ -327,7 +329,8 @@ export const GUIDE_TOPICS: readonly GuideTopic[] = Object.freeze([
     { name: 'scene3d-travel', when: 'a 3D walk, leap or hit check', text: fixed(SCENE3D_TRAVEL), alwaysOn: false },
     { name: 'scene3d-blocks', when: 'ready 3D parts', text: fixed(SCENE3D_BLOCKS), alwaysOn: false },
     { name: 'requests', when: 'a request effect that calls a route of the server', text: fixed(REQUESTS), alwaysOn: false },
-    { name: 'frames', when: 'an appFrame, a message or grant sent into an app, or a screen with keep', text: fixed(FRAMES), alwaysOn: false },
+    { name: 'frames', when: 'an appFrame, a message or grant into an app, or a screen with keep', text: fixed(FRAMES), alwaysOn: false },
+    { name: 'slides', when: 'a slide deck', text: fixed(SLIDES), alwaysOn: false },
     { name: 'shortcuts', when: 'a keyboard shortcut (a key binding) or logic running a node-command', text: fixed(SHORTCUTS), alwaysOn: false },
     { name: 'texts', when: 'a text with values filled in (placeholders, formats, plurals)', text: fixed(TEXTS), alwaysOn: false },
     { name: 'safety', when: 'you delete or rename a part', text: fixed(SAFETY), alwaysOn: false }

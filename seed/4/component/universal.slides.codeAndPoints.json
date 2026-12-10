@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "310c2235-62ca-5955-b833-552f4b7d419e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "slide",
+    "layout": {
+      "type": "grid",
+      "cols": 2,
+      "gap": "lg"
+    },
+    "children": {
+      "title": {
+        "component": "text",
+        "textRole": "title",
+        "_text": "The code, explained",
+        "element": "h2",
+        "placement": {
+          "span": 2
+        }
+      },
+      "code": {
+        "component": "codeBlock",
+        "language": "json",
+        "copyable": false,
+        "code": "{\n    \"component\": \"button\",\n    \"_title\": \"Save\",\n    \"on\": { \"press\": [{ \"command\": \"submit\" }] }\n}",
+        "wrap": true
+      },
+      "points": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "lg"
+        },
+        "children": {
+          "first": {
+            "component": "universal.slides.point",
+            "children": {
+              "icon": {
+                "name": "circle-check"
+              },
+              "body": {
+                "children": {
+                  "title": {
+                    "_text": "What it says"
+                  },
+                  "text": {
+                    "_text": "The first thing to notice in the code."
+                  }
+                }
+              }
+            }
+          },
+          "second": {
+            "component": "universal.slides.point",
+            "children": {
+              "icon": {
+                "name": "circle-check"
+              },
+              "body": {
+                "children": {
+                  "title": {
+                    "_text": "What it leaves out"
+                  },
+                  "text": {
+                    "_text": "The second thing to notice."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.title._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.code.code",
+      "description": "The code"
+    },
+    {
+      "path": "children.code.language",
+      "description": "Its language"
+    },
+    {
+      "path": "children.points.children",
+      "description": "The points beside it"
+    }
+  ],
+  "summary": "A slide with a title, code on the left and the points it makes on the right",
+  "category": "content",
+  "purposes": [
+    "slide with a code sample and notes",
+    "explain a snippet of code in a talk",
+    "walk through code during a talk"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c7e659de6048fa8793c9ddd9da9b6b986e52d0820668700930ebfff2f005e074"
+  }
+}

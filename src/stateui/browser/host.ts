@@ -870,6 +870,8 @@ export class LiveView {
         if (this.frame !== undefined) return;
         const frame = document.createElement('iframe');
         frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+        // A slide deck fills the screen from inside the frame
+        frame.allow = 'fullscreen';
         frame.title = 'App';
         // Nothing shows until the app is mounted with its theme and language: no blank page, no light flash before dark
         frame.style.visibility = 'hidden';
@@ -1508,6 +1510,8 @@ class PageView {
         this.keys = undefined;
         const frame = document.createElement('iframe');
         frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+        // A slide deck fills the screen from inside the frame
+        frame.allow = 'fullscreen';
         frame.title = title;
         frame.style.visibility = 'hidden';
         frame.addEventListener('load', () => this.send(PageView.loadOf(app)));
