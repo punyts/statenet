@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Icons set through a composed component's overrides reach the view.** Fix: `collectIconNames` read only
+  properties of nodes that name their component, so an override such as `children.icon.name` on a node of a composed
+  component (owner or library) sent no path data and the icon drew blank. It now reads such a node as the component's
+  default tree with the node's overrides merged in. `src/stateui/application/collectIconNames.test.ts`.
 - **A media record is copied on the server.** `POST /paths/<target>` with JSON `{ "from": "/paths/<source>" }`
   (`MediaEdge.copy`) reads the source with the session or the grant `?g=` in `from`, holds every byte for the
   target's owner and writes the record whole at a path of the session's own instance; a live record is not copied.
