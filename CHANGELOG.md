@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **The slides guide describes narration as built.** The topic names the clip types (mp3, m4a or webm, not wav), the library model `universal.slides.narration` with each slide's `file` linked to its record's `clip`, the presenter view's clip row and Play automatically checkbox, and `editableNarration`; `seed/4` holds the model and `universal.slides.bundle` 1.1.0. Test: stateui-mcp `src/infrastructure/mcp/guide.test.ts`, `npm run library:check`.
 - **Stored media plays in the app frame.** `runtimeCsp` and `APP_PAGE_CSP` allow `blob:` in `media-src` (and nowhere else), the URL Media Source Extensions give a `mediaPlayer` streaming a stored record; before, the browser refused every stored audio and video record in the frame (owner, 2026-12-10). Fix. Test: `src/stateui/infrastructure/http/security.test.ts`.
 - **A library search finds images by meaning.** When BM25 fills fewer hits than the limit, `SearchParts` ranks the
   library's images (`imageMeaningText`: title, alt text, purposes and tags) through `CatalogMeanings`, now with the

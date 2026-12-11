@@ -1,0 +1,36 @@
+{
+  "@part": {
+    "id": "9aadb72a-3c49-5a8b-aa9c-4e29cd9ecff8",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "The narration of one slide: its recorded clip and the words spoken in it",
+  "purposes": [
+    "keep the recorded clip of each slide of a deck",
+    "narrate a presentation slide by slide",
+    "upload a voice-over for a slide"
+  ],
+  "fields": {
+    "slide": {
+      "type": "string",
+      "required": true,
+      "label": "Slide",
+      "description": "The name of the slide it narrates"
+    },
+    "clip": {
+      "type": "object",
+      "default": {},
+      "label": "Clip",
+      "description": "The media record of an mp3, m4a or webm; empty until one is uploaded. Link the slide narration file here"
+    },
+    "script": {
+      "type": "string",
+      "label": "Script",
+      "description": "The words spoken in the clip"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec123552f91373839106c032c7d158c58ba74aa423b4e2b1068b505bfd6ec75f"
+  }
+}
