@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Stored media plays in the app frame.** `runtimeCsp` and `APP_PAGE_CSP` allow `blob:` in `media-src` (and nowhere else), the URL Media Source Extensions give a `mediaPlayer` streaming a stored record; before, the browser refused every stored audio and video record in the frame (owner, 2026-12-10). Fix. Test: `src/stateui/infrastructure/http/security.test.ts`.
 - **A library search finds images by meaning.** When BM25 fills fewer hits than the limit, `SearchParts` ranks the
   library's images (`imageMeaningText`: title, alt text, purposes and tags) through `CatalogMeanings`, now with the
   `image` kind, and adds the closest ones not already found, marked `byMeaning` with score 0. Test: stateui-mcp

@@ -3,6 +3,7 @@ import type { IncomingMessage } from 'node:http';
 /**
  * The policy of the runtime page, which the app iframe loads from the runtime origin (its own port). Scripts and styles
  * only from that origin, no network but `https:` images (an `image` or `avatar` src) and `https:` audio, video and captions (a `mediaPlayer`), and
+ * `blob:` media, the URL Media Source Extensions give a stored record a `mediaPlayer` streams, and
  * both from the host page's origin, where `/paths` serves the app's files (over `http:` in development), fonts only as `data:`, no forms, and only the host page of this server
  * (`hostOrigin`) may frame it.
  *
@@ -17,7 +18,7 @@ export function runtimeCsp(hostOrigin: string): string {
         "script-src 'self' 'unsafe-eval'",
         "style-src 'self'",
         `img-src data: https: ${hostOrigin}`,
-        `media-src https: ${hostOrigin}`,
+        `media-src blob: https: ${hostOrigin}`,
         'font-src data:',
         "connect-src 'none'",
         "form-action 'none'",
@@ -48,7 +49,7 @@ export function hostPageCsp(runtimeOrigin: string): string {
  * The policy of an app page whose app runs in the page itself (`?surface=page`): its own scripts, the page bundle among
  * them, its own event stream and reports, and no frames. The app shares the page's origin, so the page allows what the
  * runtime frame allows: `'unsafe-eval'` (`@punyts/expression` evaluates literals with `Function`), images from `data:` and
- * `https:`, `https:` media, `data:` fonts, and images, media and fonts of its own origin (`/paths`), such as a host's own typefaces. No inline script and no inline style. No other page may frame it
+ * `https:`, `blob:` and `https:` media, `data:` fonts, and images, media and fonts of its own origin (`/paths`), such as a host's own typefaces. No inline script and no inline style. No other page may frame it
  */
 export const APP_PAGE_CSP = [
     "default-src 'none'",
@@ -56,7 +57,7 @@ export const APP_PAGE_CSP = [
     "style-src 'self'",
     "connect-src 'self'",
     "img-src data: https: 'self'",
-    "media-src https: 'self'",
+    "media-src blob: https: 'self'",
     "font-src data: 'self'",
     "form-action 'none'",
     "base-uri 'none'",
