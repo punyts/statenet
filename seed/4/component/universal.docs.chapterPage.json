@@ -1,0 +1,116 @@
+{
+  "@part": {
+    "id": "98e32a59-6796-5592-9dcb-2ace045c259f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "page",
+    "header": {
+      "component": "panel",
+      "padding": "none",
+      "layout": {
+        "type": "row",
+        "justify": "between",
+        "align": "center",
+        "gap": "md"
+      },
+      "children": {
+        "title": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "_text": "Report title"
+        },
+        "section": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "<-_text": "#page.section"
+        }
+      }
+    },
+    "footer": {
+      "component": "text",
+      "textRole": "caption",
+      "align": "center",
+      "muted": true,
+      "_text": "{page}",
+      "values": {
+        "<-page": "#page.position",
+        "<-count": "#page.count"
+      }
+    },
+    "layout": {
+      "type": "flow"
+    },
+    "children": {
+      "heading": {
+        "component": "heading",
+        "level": 1,
+        "_text": "A chapter"
+      },
+      "intro": {
+        "component": "text",
+        "element": "p",
+        "_text": "The first paragraph says what the chapter is about. A heading on the page names its section, which the running header shows."
+      },
+      "picture": {
+        "component": "figure",
+        "wrap": "square",
+        "side": "end",
+        "width": "33%",
+        "_caption": "What the picture shows",
+        "content": {
+          "component": "icon",
+          "name": "photo",
+          "size": "lg"
+        }
+      },
+      "body": {
+        "component": "text",
+        "element": "p",
+        "_text": "The text after a wrapped figure runs around it. Set the figure inline to give it a line of its own, or tight with a shape to follow its outline."
+      },
+      "section": {
+        "component": "heading",
+        "level": 2,
+        "_text": "A section"
+      },
+      "more": {
+        "component": "text",
+        "element": "p",
+        "_text": "A level-2 heading is numbered under the chapter, and the contents page lists both."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.heading._text",
+      "description": "The chapter title"
+    },
+    {
+      "path": "_section",
+      "description": "The section the running header shows, when not the first heading"
+    },
+    {
+      "path": "header.children.title._text",
+      "description": "The document title in the running header"
+    },
+    {
+      "path": "footer._text",
+      "description": "The footer line: {page} is the page number, {count} the page count"
+    }
+  ],
+  "summary": "A page of a chapter: running header and footer, a numbered heading, paragraphs and a figure the text wraps around",
+  "category": "content",
+  "purposes": [
+    "chapter page of a report",
+    "page of text with a wrapped picture",
+    "body page with a running header and page number"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a57b25191157b2bf4d5a5c5d5589ee51fbadf8fdc821628913f0b7a9cf1c30d7"
+  }
+}

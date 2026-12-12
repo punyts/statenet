@@ -1,0 +1,118 @@
+{
+  "@part": {
+    "id": "9ec87c87-d118-561a-8a09-dee0e97e3d64",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "page",
+    "header": {
+      "component": "panel",
+      "padding": "none",
+      "layout": {
+        "type": "row",
+        "justify": "between",
+        "align": "center",
+        "gap": "md"
+      },
+      "children": {
+        "title": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "_text": "Report title"
+        },
+        "section": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "<-_text": "#page.section"
+        }
+      }
+    },
+    "footer": {
+      "component": "text",
+      "textRole": "caption",
+      "align": "center",
+      "muted": true,
+      "_text": "{page}",
+      "values": {
+        "<-page": "#page.position",
+        "<-count": "#page.count"
+      }
+    },
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "_section": "Contents",
+    "children": {
+      "heading": {
+        "component": "heading",
+        "level": 1,
+        "numbered": false,
+        "_text": "Contents"
+      },
+      "contents": {
+        "component": "list",
+        "overflow": "visible",
+        "rowHeight": "sm",
+        "divided": false,
+        "where": {
+          "kind": "heading"
+        },
+        "row": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "row",
+            "justify": "between",
+            "align": "center",
+            "gap": "md"
+          },
+          "children": {
+            "label": {
+              "component": "text",
+              "<-_text": "$row.label"
+            },
+            "page": {
+              "component": "text",
+              "muted": true,
+              "<-_text": "$row.page"
+            }
+          }
+        },
+        "_empty": "The headings of the document are listed here"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.contents.items",
+      "description": "The entries: link it to the document outline (#doc.outline)"
+    },
+    {
+      "path": "children.contents.where",
+      "description": "Which entries it lists: { kind: heading } for headings, figure or table for a list of figures or tables"
+    },
+    {
+      "path": "header.children.title._text",
+      "description": "The document title in the running header"
+    },
+    {
+      "path": "footer._text",
+      "description": "The footer line: {page} is the page number, {count} the page count"
+    }
+  ],
+  "summary": "A table of contents page: each heading of the document with its page, from the document outline",
+  "category": "content",
+  "purposes": [
+    "table of contents of a report",
+    "list the chapters of a document with their pages",
+    "contents page of a manual"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f02bf3cb5b722484670e690f75eff17562285eb6cb32d04b434b36f35ec64928"
+  }
+}

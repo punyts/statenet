@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The `documents` guide topic.** It says how to build a document of pages: the patterns and pages of
+  `universal.docs`, paper, the page slots and `#page`, headings, figures and their wraps, a contents list linked to the
+  outline, print and export. Seed 4 holds the `universal.docs` bundle and seed 3 the showcase examples. Test:
+  stateui-mcp `src/infrastructure/mcp/instructions.test.ts`.
 - **The drawing guide teaches connectors.** The `drawing-shapes` topic describes `connector` (ends, anchors, routes,
   marks, labels, repeat rows), `arrange`, the `arrange` command and `snap`, and no longer the anchor formula or the
   lines notation; `drawing` lists the connector. Breaking: `ui_composed_write` has no `anchors` input and

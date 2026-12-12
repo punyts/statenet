@@ -1,0 +1,96 @@
+{
+  "@part": {
+    "id": "37e5f799-a5e0-5c97-96ea-8ab464a518a7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "page",
+    "header": {
+      "component": "panel",
+      "padding": "none",
+      "layout": {
+        "type": "row",
+        "justify": "between",
+        "align": "center",
+        "gap": "md"
+      },
+      "children": {
+        "title": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "_text": "Report title"
+        },
+        "section": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "<-_text": "#page.section"
+        }
+      }
+    },
+    "footer": {
+      "component": "text",
+      "textRole": "caption",
+      "align": "center",
+      "muted": true,
+      "_text": "{page}",
+      "values": {
+        "<-page": "#page.position",
+        "<-count": "#page.count"
+      }
+    },
+    "layout": {
+      "type": "flow",
+      "columns": 2
+    },
+    "children": {
+      "heading": {
+        "component": "heading",
+        "level": 2,
+        "_text": "A section in two columns"
+      },
+      "first": {
+        "component": "text",
+        "element": "p",
+        "_text": "Text on this page runs in two columns, as in a newsletter or a journal article. A long paragraph flows from the first column into the second."
+      },
+      "second": {
+        "component": "text",
+        "element": "p",
+        "_text": "Figures in a column take the column's width; set one to clear both to start it below everything before it."
+      },
+      "third": {
+        "component": "text",
+        "element": "p",
+        "_text": "Below a width of 30rem the page reflows into one column like the others."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "layout.columns",
+      "description": "How many columns: 1, 2 or 3"
+    },
+    {
+      "path": "header.children.title._text",
+      "description": "The document title in the running header"
+    },
+    {
+      "path": "footer._text",
+      "description": "The footer line: {page} is the page number, {count} the page count"
+    }
+  ],
+  "summary": "A page whose text runs in two columns, as in a newsletter or a journal article, with the running header and footer",
+  "category": "content",
+  "purposes": [
+    "two-column page of a newsletter",
+    "journal article layout in columns",
+    "text in newspaper columns"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2e7fe945ca19d7ae78b2c9c7cec63305a11147c6cc68d892ffe386ee3b805024"
+  }
+}

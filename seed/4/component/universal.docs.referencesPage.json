@@ -1,0 +1,90 @@
+{
+  "@part": {
+    "id": "c888a40f-3cbb-5967-8b7f-9a689721d123",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "page",
+    "header": {
+      "component": "panel",
+      "padding": "none",
+      "layout": {
+        "type": "row",
+        "justify": "between",
+        "align": "center",
+        "gap": "md"
+      },
+      "children": {
+        "title": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "_text": "Report title"
+        },
+        "section": {
+          "component": "text",
+          "textRole": "caption",
+          "muted": true,
+          "<-_text": "#page.section"
+        }
+      }
+    },
+    "footer": {
+      "component": "text",
+      "textRole": "caption",
+      "align": "center",
+      "muted": true,
+      "_text": "{page}",
+      "values": {
+        "<-page": "#page.position",
+        "<-count": "#page.count"
+      }
+    },
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "heading": {
+        "component": "heading",
+        "level": 1,
+        "numbered": false,
+        "_text": "References"
+      },
+      "first": {
+        "component": "text",
+        "element": "p",
+        "_text": "Author, A. (2024). The title of the work. Publisher.",
+        "textRole": "caption"
+      },
+      "second": {
+        "component": "text",
+        "element": "p",
+        "_text": "Author, B., & Author, C. (2025). The title of the article. Journal, 12(3), 45–67.",
+        "textRole": "caption"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "header.children.title._text",
+      "description": "The document title in the running header"
+    },
+    {
+      "path": "footer._text",
+      "description": "The footer line: {page} is the page number, {count} the page count"
+    }
+  ],
+  "summary": "The references or bibliography page at the end of a report: a heading and one entry per work",
+  "category": "content",
+  "purposes": [
+    "references page of a paper",
+    "bibliography at the end of a report",
+    "list of sources cited"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ea9a15d3256ef1cb2af4e9380cc093f96fb69428918dd9bbb0e941e167f38f20"
+  }
+}
