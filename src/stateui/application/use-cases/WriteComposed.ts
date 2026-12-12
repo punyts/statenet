@@ -1,4 +1,4 @@
-import { anchorsProblem, isRigFamily, RIG_FAMILY_NAMES, socketsProblem } from '@punyts/stateui-app/core';
+import { isRigFamily, RIG_FAMILY_NAMES, socketsProblem } from '@punyts/stateui-app/core';
 import type { ComposedSockets, RigFamilyName } from '@punyts/stateui-app/core';
 import { mergeSearch, isSearchable, searchFieldProblem } from '../../domain/composedSearch.js';
 import type { ComposedSearch } from '../../domain/composedSearch.js';
@@ -34,8 +34,6 @@ export interface WriteComposedInput {
     readonly category?: string;
     /** Kept when absent; an empty list removes them */
     readonly purposes?: readonly string[];
-    /** A shape's named points a line attaches to (docs/design/shapes-org.md). Kept when absent; an empty map removes them */
-    readonly anchors?: Readonly<Record<string, readonly [number, number]>>;
     /** A figure's rig family (docs/design/scene-org.md), whose bones its skins keep to. Kept when absent; an empty string removes it */
     readonly rig?: string;
     /** A 3D prop's named points in metres (docs/design/scene-org.md). Kept when absent; an empty map removes them */
@@ -63,8 +61,8 @@ export type WriteComposedResult =
 
 /**
  * Writes an owner component: its tree and exposed paths, and the search fields `summary`, `category` and `purposes`
- * that the component search reads, a shape's `anchors`, a figure's `rig` and a prop's `sockets`. The search fields,
- * anchors, rig and sockets are stored beside the tree,
+ * that the component search reads, a figure's `rig` and a prop's `sockets`. The search fields, rig and sockets are
+ * stored beside the tree (a shape's anchors are in it, the `anchors` of a `drawGroup`),
  * never in it, and a write that leaves one out keeps the stored value. The first write creates the component. The part is checked through `WritePart`: the
  * tree resolves as a composed component (a component that contains itself is `SUI-NODE-CYCLE`), and the apps it breaks
  * come back as warnings. A name the library's catalog has is refused: the library reserves its component names
@@ -89,8 +87,6 @@ export class WriteComposed {
     private async write(input: WriteComposedInput): Promise<WriteComposedResult> {
         const problem = searchFieldProblem(input);
         if (problem !== undefined) return { kind: 'invalid-argument', argument: problem.field, reason: `${problem.field} ${problem.reason}` };
-        const anchorProblem = input.anchors === undefined ? undefined : anchorsProblem(input.anchors);
-        if (anchorProblem !== undefined) return { kind: 'invalid-argument', argument: 'anchors', reason: `anchors ${anchorProblem}` };
         if (input.rig !== undefined && input.rig !== '' && !isRigFamily(input.rig)) {
             return { kind: 'invalid-argument', argument: 'rig', reason: `rig must be one of ${RIG_FAMILY_NAMES.join(', ')}` };
         }
@@ -114,15 +110,13 @@ export class WriteComposed {
         }
 
         const search = mergeSearch((stored ?? {}) as ComposedSearch, input);
-        const kept = stored as { anchors?: Readonly<Record<string, readonly [number, number]>>; rig?: RigFamilyName; sockets?: ComposedSockets } | undefined;
-        const anchors = input.anchors ?? kept?.anchors;
+        const kept = stored as { rig?: RigFamilyName; sockets?: ComposedSockets } | undefined;
         const rig = input.rig ?? kept?.rig;
         const sockets = input.sockets ?? kept?.sockets;
         const body = {
             tree: input.tree ?? stored?.tree,
             exposes: input.exposes ?? stored?.exposes ?? [],
             ...search,
-            ...(anchors !== undefined && Object.keys(anchors).length > 0 && { anchors }),
             ...(rig !== undefined && rig !== '' && { rig }),
             ...(sockets !== undefined && Object.keys(sockets).length > 0 && { sockets })
         } as unknown as ComposedBody;

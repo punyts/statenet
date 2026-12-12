@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **The drawing guide teaches connectors.** The `drawing-shapes` topic describes `connector` (ends, anchors, routes,
+  marks, labels, repeat rows), `arrange`, the `arrange` command and `snap`, and no longer the anchor formula or the
+  lines notation; `drawing` lists the connector. Breaking: `ui_composed_write` has no `anchors` input and
+  `WriteComposed` stores none, since anchors are in the tree. Seed 6 holds 387 shapes, each with its anchors on its body
+  group, rebuilt at 1.0.0; seed 3 has the connector's showcase example. Tests: stateui-mcp `test/composedTools.test.ts`,
+  `test/shapes.test.ts`, `test/showcase.test.ts`.
 - **Licensed under Apache-2.0 instead of MIT.** Apache-2.0 is as permissive as MIT and adds a patent grant. Releases
   before this one remain under MIT.
 - **The slides guide describes narration as built.** The topic names the clip types (mp3, m4a or webm, not wav), the library model `universal.slides.narration` with each slide's `file` linked to its record's `clip`, the presenter view's clip row and Play automatically checkbox, and `editableNarration`; `seed/4` holds the model and `universal.slides.bundle` 1.1.0. Test: stateui-mcp `src/infrastructure/mcp/guide.test.ts`, `npm run library:check`.

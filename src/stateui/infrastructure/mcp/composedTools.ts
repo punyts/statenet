@@ -21,7 +21,6 @@ const COMPOSED_WRITE = defineInput({
     summary: { type: 'string', description: `For the component search: one line, at most ${MAX_SUMMARY_LENGTH} characters. Kept when left out; "" removes it` },
     category: { type: 'string', description: `For the component search: one of ${COMPONENT_CATEGORIES.join(', ')}. Kept when left out; "" removes it` },
     purposes: { type: 'json', description: 'For the component search: 3 to 8 one-line phrases of at most 60 characters, the needs it meets ("show a product price"). Kept when left out; [] removes them' },
-    anchors: { type: 'json', description: 'A shape only: the named points a line attaches to, { <name>: [x, y] } in its unscaled outline\'s units, centred on 0, 0 (at most 32). Kept when left out; {} removes them' },
     rig: { type: 'string', description: `A 3D figure only: its rig family, one of ${RIG_FAMILY_NAMES.join(', ')}; its skins must keep to the family's bones (SUI-RIG-BONES). Kept when left out; "" removes it` },
     sockets: { type: 'json', description: 'A 3D prop only: where a figure or another prop meets it, { <name>: { at: [x, y, z], facing?: [x, y, z] } } in metres from its origin on the floor (at most 32). Kept when left out; {} removes them' }
 });
@@ -39,7 +38,7 @@ export function createComposedTools(useCases: Pick<UiBuilderUseCases, 'writeComp
             run: async (args) => {
                 const parsed = COMPOSED_WRITE.parse(args);
                 if (!parsed.ok) return fail('invalid-argument', parsed.message, { argument: parsed.argument });
-                const { name, expectedRevision, tree, exposes, summary, category, purposes, anchors, rig, sockets } = parsed.value;
+                const { name, expectedRevision, tree, exposes, summary, category, purposes, rig, sockets } = parsed.value;
                 const result = await writeComposed.execute({
                     name,
                     ...(expectedRevision !== undefined && { expectedRevision }),
@@ -48,7 +47,6 @@ export function createComposedTools(useCases: Pick<UiBuilderUseCases, 'writeComp
                     ...(summary !== undefined && { summary }),
                     ...(category !== undefined && { category }),
                     ...(purposes !== undefined && { purposes: purposes as readonly string[] }),
-                    ...(anchors !== undefined && { anchors: anchors as Readonly<Record<string, readonly [number, number]>> }),
                     ...(rig !== undefined && { rig }),
                     ...(sockets !== undefined && { sockets: sockets as unknown as ComposedSockets })
                 });

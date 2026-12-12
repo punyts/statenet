@@ -64,7 +64,7 @@
             "children": {
               "intro": {
                 "component": "markdown",
-                "_text": "Every component of the StateUI library, **131** in all, each with a live example. Pick a category in the menu, or one of the cards below.\n\nThis showcase is an ordinary app of parts: open it with `ui_get` to see how each example is built, or copy a node into your own app. Switch the theme in the header to see every component in another preset."
+                "_text": "Every component of the StateUI library, **132** in all, each with a live example. Pick a category in the menu, or one of the cards below.\n\nThis showcase is an ordinary app of parts: open it with `ui_get` to see how each example is built, or copy a node into your own app. Switch the theme in the header to see every component in another preset."
               },
               "categories": {
                 "component": "panel",
@@ -219,7 +219,7 @@
                       "count": {
                         "component": "stat",
                         "_label": "Components",
-                        "value": 21
+                        "value": 22
                       },
                       "open": {
                         "component": "link",
@@ -4189,7 +4189,7 @@
           "content": {
             "component": "panel",
             "_title": "Graphics",
-            "_description": "Vector drawings of shapes and WebGL 3D scenes, themed and linkable to data. 21 components.",
+            "_description": "Vector drawings of shapes and WebGL 3D scenes, themed and linkable to data. 22 components.",
             "layout": {
               "type": "grid",
               "cols": 2,
@@ -5262,6 +5262,178 @@
                           "<-cy": "$row.y",
                           "<-r": "$row.r",
                           "<-fill": "$row.fill"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "connector": {
+                "component": "card",
+                "_title": "connector",
+                "_subtitle": "A line joining two shapes of a drawing at their anchors that follows them, routed straight, orthogonal or curved",
+                "actions": {
+                  "component": "badge",
+                  "size": "sm",
+                  "tone": "info",
+                  "_text": "Shape"
+                },
+                "placement": {
+                  "span": 2
+                },
+                "children": {
+                  "example": {
+                    "component": "drawing",
+                    "_title": "A flow arranged from its connectors",
+                    "_description": "Four steps placed in layers by the arrows between them; drag an arrow's end onto another step to join it there",
+                    "viewBox": {
+                      "x": -10,
+                      "y": -10,
+                      "width": 460,
+                      "height": 140
+                    },
+                    "snap": {
+                      "grid": 10,
+                      "shapes": true
+                    },
+                    "children": {
+                      "flow": {
+                        "component": "drawGroup",
+                        "arrange": {
+                          "kind": "layered",
+                          "direction": "right",
+                          "gap": 24,
+                          "layerGap": 60
+                        },
+                        "children": {
+                          "order": {
+                            "component": "drawGroup",
+                            "children": {
+                              "back": {
+                                "component": "rect",
+                                "x": -36,
+                                "y": -14,
+                                "width": 72,
+                                "height": 28,
+                                "radius": 6,
+                                "fill": "{color.accent.soft}",
+                                "stroke": "{color.accent.base}"
+                              },
+                              "text": {
+                                "component": "drawText",
+                                "_text": "Order",
+                                "anchor": "middle",
+                                "baseline": "middle",
+                                "fontSize": 11,
+                                "fill": "{color.text.base}"
+                              }
+                            }
+                          },
+                          "pay": {
+                            "component": "drawGroup",
+                            "children": {
+                              "back": {
+                                "component": "rect",
+                                "x": -36,
+                                "y": -14,
+                                "width": 72,
+                                "height": 28,
+                                "radius": 6,
+                                "fill": "{color.accent.soft}",
+                                "stroke": "{color.accent.base}"
+                              },
+                              "text": {
+                                "component": "drawText",
+                                "_text": "Pay",
+                                "anchor": "middle",
+                                "baseline": "middle",
+                                "fontSize": 11,
+                                "fill": "{color.text.base}"
+                              }
+                            }
+                          },
+                          "pack": {
+                            "component": "drawGroup",
+                            "children": {
+                              "back": {
+                                "component": "rect",
+                                "x": -36,
+                                "y": -14,
+                                "width": 72,
+                                "height": 28,
+                                "radius": 6,
+                                "fill": "{color.accent.soft}",
+                                "stroke": "{color.accent.base}"
+                              },
+                              "text": {
+                                "component": "drawText",
+                                "_text": "Pack",
+                                "anchor": "middle",
+                                "baseline": "middle",
+                                "fontSize": 11,
+                                "fill": "{color.text.base}"
+                              }
+                            }
+                          },
+                          "ship": {
+                            "component": "drawGroup",
+                            "children": {
+                              "back": {
+                                "component": "rect",
+                                "x": -36,
+                                "y": -14,
+                                "width": 72,
+                                "height": 28,
+                                "radius": 6,
+                                "fill": "{color.accent.soft}",
+                                "stroke": "{color.accent.base}"
+                              },
+                              "text": {
+                                "component": "drawText",
+                                "_text": "Ship",
+                                "anchor": "middle",
+                                "baseline": "middle",
+                                "fontSize": 11,
+                                "fill": "{color.text.base}"
+                              }
+                            }
+                          },
+                          "toPay": {
+                            "component": "connector",
+                            "from": "flow.order",
+                            "to": "flow.pay",
+                            "route": "orthogonal",
+                            "interactive": true,
+                            "draggable": "both",
+                            "_label": "Order to pay"
+                          },
+                          "toPack": {
+                            "component": "connector",
+                            "from": "flow.order",
+                            "to": "flow.pack",
+                            "route": "orthogonal",
+                            "interactive": true,
+                            "draggable": "both",
+                            "_label": "Order to pack"
+                          },
+                          "toShip": {
+                            "component": "connector",
+                            "from": "flow.pay",
+                            "to": "flow.ship",
+                            "route": "curved",
+                            "end": "arrowOpen",
+                            "_label": "paid"
+                          },
+                          "packed": {
+                            "component": "connector",
+                            "from": "flow.pack",
+                            "to": "flow.ship",
+                            "route": "orthogonal",
+                            "dash": [
+                              4,
+                              3
+                            ]
+                          }
                         }
                       }
                     }
