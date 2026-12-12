@@ -16,6 +16,137 @@
     "@id": "doc",
     "_title": "The title of the report",
     "_exportName": "Report",
+    "toolbar": {
+      "component": "panel",
+      "padding": "sm",
+      "layout": {
+        "type": "row",
+        "gap": "md",
+        "align": "center",
+        "justify": "between",
+        "wrap": true
+      },
+      "children": {
+        "look": {
+          "component": "panel",
+          "placement": {
+            "grow": 1,
+            "basis": "16rem"
+          },
+          "layout": {
+            "type": "row",
+            "gap": "md",
+            "align": "center",
+            "wrap": true
+          },
+          "children": {
+            "font": {
+              "component": "segmented",
+              "size": "sm",
+              "_label": "Typeface",
+              "placement": {
+                "basis": "17rem"
+              },
+              "options": {
+                "theme": {
+                  "_label": "Theme"
+                },
+                "heading": {
+                  "_label": "Headings"
+                },
+                "body": {
+                  "_label": "Body"
+                },
+                "code": {
+                  "_label": "Mono"
+                }
+              },
+              "<-value": "#doc.font"
+            },
+            "fontSize": {
+              "component": "segmented",
+              "size": "sm",
+              "_label": "Text size",
+              "placement": {
+                "basis": "14rem"
+              },
+              "options": {
+                "small": {
+                  "_label": "Small"
+                },
+                "medium": {
+                  "_label": "Medium"
+                },
+                "large": {
+                  "_label": "Large"
+                }
+              },
+              "<-value": "#doc.fontSize"
+            },
+            "margins": {
+              "component": "segmented",
+              "size": "sm",
+              "_label": "Margins",
+              "placement": {
+                "basis": "14rem"
+              },
+              "options": {
+                "narrow": {
+                  "_label": "Narrow"
+                },
+                "normal": {
+                  "_label": "Normal"
+                },
+                "wide": {
+                  "_label": "Wide"
+                }
+              },
+              "<-value": "#doc.margins"
+            }
+          }
+        },
+        "actions": {
+          "component": "panel",
+          "placement": {
+            "basis": "16rem"
+          },
+          "layout": {
+            "type": "row",
+            "gap": "sm",
+            "align": "center",
+            "justify": "end"
+          },
+          "children": {
+            "print": {
+              "component": "button",
+              "size": "sm",
+              "_title": "Print",
+              "icon": "printer",
+              "on": {
+                "press": {
+                  "command": "print",
+                  "target": "#doc"
+                }
+              }
+            },
+            "export": {
+              "component": "button",
+              "size": "sm",
+              "tone": "accent",
+              "_title": "Export to Word",
+              "icon": "download",
+              "<-busy": "#doc.exporting",
+              "on": {
+                "press": {
+                  "command": "export",
+                  "target": "#doc"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "children": {
       "cover": {
         "component": "universal.docs.titlePage",
@@ -59,7 +190,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:58d85ced77a33e86c1d54ca41befd2d9402b51a208d988d52d9e27eef7220858"
+    "version": "1.1.0",
+    "hash": "sha256:a6a03af38c918941beb5b7688fe0c331c420b118c6e094676e16534ad3770ba8"
   }
 }

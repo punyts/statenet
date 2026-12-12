@@ -39,6 +39,137 @@
         "@id": "doc",
         "_title": "The title of the report",
         "_exportName": "Report",
+        "toolbar": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "row",
+            "gap": "md",
+            "align": "center",
+            "justify": "between",
+            "wrap": true
+          },
+          "children": {
+            "look": {
+              "component": "panel",
+              "placement": {
+                "grow": 1,
+                "basis": "16rem"
+              },
+              "layout": {
+                "type": "row",
+                "gap": "md",
+                "align": "center",
+                "wrap": true
+              },
+              "children": {
+                "font": {
+                  "component": "segmented",
+                  "size": "sm",
+                  "_label": "Typeface",
+                  "placement": {
+                    "basis": "17rem"
+                  },
+                  "options": {
+                    "theme": {
+                      "_label": "Theme"
+                    },
+                    "heading": {
+                      "_label": "Headings"
+                    },
+                    "body": {
+                      "_label": "Body"
+                    },
+                    "code": {
+                      "_label": "Mono"
+                    }
+                  },
+                  "<-value": "#doc.font"
+                },
+                "fontSize": {
+                  "component": "segmented",
+                  "size": "sm",
+                  "_label": "Text size",
+                  "placement": {
+                    "basis": "14rem"
+                  },
+                  "options": {
+                    "small": {
+                      "_label": "Small"
+                    },
+                    "medium": {
+                      "_label": "Medium"
+                    },
+                    "large": {
+                      "_label": "Large"
+                    }
+                  },
+                  "<-value": "#doc.fontSize"
+                },
+                "margins": {
+                  "component": "segmented",
+                  "size": "sm",
+                  "_label": "Margins",
+                  "placement": {
+                    "basis": "14rem"
+                  },
+                  "options": {
+                    "narrow": {
+                      "_label": "Narrow"
+                    },
+                    "normal": {
+                      "_label": "Normal"
+                    },
+                    "wide": {
+                      "_label": "Wide"
+                    }
+                  },
+                  "<-value": "#doc.margins"
+                }
+              }
+            },
+            "actions": {
+              "component": "panel",
+              "placement": {
+                "basis": "16rem"
+              },
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "justify": "end"
+              },
+              "children": {
+                "print": {
+                  "component": "button",
+                  "size": "sm",
+                  "_title": "Print",
+                  "icon": "printer",
+                  "on": {
+                    "press": {
+                      "command": "print",
+                      "target": "#doc"
+                    }
+                  }
+                },
+                "export": {
+                  "component": "button",
+                  "size": "sm",
+                  "tone": "accent",
+                  "_title": "Export to Word",
+                  "icon": "download",
+                  "<-busy": "#doc.exporting",
+                  "on": {
+                    "press": {
+                      "command": "export",
+                      "target": "#doc"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "children": {
           "cover": {
             "component": "universal.docs.titlePage",
@@ -67,7 +198,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:5a50c9fe4276eb72d4ebe33638ab2bccb11e28070d7605b72997460eecb93cdf"
+    "version": "2.1.0",
+    "hash": "sha256:65e8c26039fd373fce7f0e2e71b4f1252872e9eca37b7941daa7f8cf121463ad"
   }
 }
