@@ -21,129 +21,98 @@
       "padding": "sm",
       "layout": {
         "type": "row",
-        "gap": "md",
+        "gap": "sm",
         "align": "center",
-        "justify": "between",
         "wrap": true
       },
       "children": {
-        "look": {
+        "font": {
+          "component": "select",
+          "size": "sm",
+          "_label": "Typeface",
+          "options": {
+            "theme": {
+              "_label": "Theme fonts"
+            },
+            "heading": {
+              "_label": "Heading font"
+            },
+            "body": {
+              "_label": "Body font"
+            },
+            "code": {
+              "_label": "Mono"
+            }
+          },
+          "<-value": "#doc.font"
+        },
+        "fontSize": {
+          "component": "select",
+          "size": "sm",
+          "_label": "Text size",
+          "options": {
+            "small": {
+              "_label": "10 pt"
+            },
+            "medium": {
+              "_label": "11 pt"
+            },
+            "large": {
+              "_label": "12 pt"
+            }
+          },
+          "<-value": "#doc.fontSize"
+        },
+        "margins": {
+          "component": "select",
+          "size": "sm",
+          "_label": "Margins",
+          "options": {
+            "narrow": {
+              "_label": "Narrow margins"
+            },
+            "normal": {
+              "_label": "Normal margins"
+            },
+            "wide": {
+              "_label": "Wide margins"
+            }
+          },
+          "<-value": "#doc.margins"
+        },
+        "spacer": {
           "component": "panel",
           "placement": {
-            "grow": 1,
-            "basis": "16rem"
-          },
-          "layout": {
-            "type": "row",
-            "gap": "md",
-            "align": "center",
-            "wrap": true
-          },
-          "children": {
-            "font": {
-              "component": "segmented",
-              "size": "sm",
-              "_label": "Typeface",
-              "placement": {
-                "basis": "17rem"
-              },
-              "options": {
-                "theme": {
-                  "_label": "Theme"
-                },
-                "heading": {
-                  "_label": "Headings"
-                },
-                "body": {
-                  "_label": "Body"
-                },
-                "code": {
-                  "_label": "Mono"
-                }
-              },
-              "<-value": "#doc.font"
-            },
-            "fontSize": {
-              "component": "segmented",
-              "size": "sm",
-              "_label": "Text size",
-              "placement": {
-                "basis": "14rem"
-              },
-              "options": {
-                "small": {
-                  "_label": "Small"
-                },
-                "medium": {
-                  "_label": "Medium"
-                },
-                "large": {
-                  "_label": "Large"
-                }
-              },
-              "<-value": "#doc.fontSize"
-            },
-            "margins": {
-              "component": "segmented",
-              "size": "sm",
-              "_label": "Margins",
-              "placement": {
-                "basis": "14rem"
-              },
-              "options": {
-                "narrow": {
-                  "_label": "Narrow"
-                },
-                "normal": {
-                  "_label": "Normal"
-                },
-                "wide": {
-                  "_label": "Wide"
-                }
-              },
-              "<-value": "#doc.margins"
-            }
+            "grow": 1
           }
         },
-        "actions": {
-          "component": "panel",
-          "placement": {
-            "basis": "16rem"
-          },
-          "layout": {
-            "type": "row",
-            "gap": "sm",
-            "align": "center",
-            "justify": "end"
-          },
-          "children": {
-            "print": {
-              "component": "button",
-              "size": "sm",
-              "_title": "Print",
-              "icon": "printer",
-              "on": {
-                "press": {
-                  "command": "print",
-                  "target": "#doc"
-                }
-              }
-            },
-            "export": {
-              "component": "button",
-              "size": "sm",
-              "tone": "accent",
-              "_title": "Export to Word",
-              "icon": "download",
-              "<-busy": "#doc.exporting",
-              "on": {
-                "press": {
-                  "command": "export",
-                  "target": "#doc"
-                }
-              }
+        "print": {
+          "component": "button",
+          "size": "sm",
+          "_title": "Print",
+          "icon": "printer",
+          "on": {
+            "press": {
+              "command": "print",
+              "target": "#doc"
             }
-          }
+          },
+          "iconPosition": "only"
+        },
+        "export": {
+          "component": "button",
+          "size": "sm",
+          "tone": "accent",
+          "_title": "Export to Word",
+          "icon": "download",
+          "<-busy": "#doc.exporting",
+          "on": {
+            "press": {
+              "command": "export",
+              "target": "#doc"
+            }
+          },
+          "iconPosition": "only"
         }
       }
     },
@@ -190,7 +159,7 @@
     }
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:a6a03af38c918941beb5b7688fe0c331c420b118c6e094676e16534ad3770ba8"
+    "version": "2.0.0",
+    "hash": "sha256:75ebd9a5f6d6bb051e5a2ab7f05bd070df693d0ce82dec1aa80aee061b5af7c0"
   }
 }
