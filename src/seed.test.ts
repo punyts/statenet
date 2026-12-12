@@ -1,8 +1,9 @@
 import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { dirname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import type { BatchSave } from '@punyts/state-sync/authority';
@@ -13,7 +14,7 @@ import { createLocalNode, createLocalOwnershipStore } from './mesh/LocalNode.js'
 import type { LocalNode } from './mesh/LocalNode.js';
 import { BATCH_FILE } from './FileEpochStorage.js';
 import { createFileByteStore } from './media/FileByteStore.js';
-import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, seedHashOf, SEED_DIR, SEED_OWNERS, seedDirOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
+import { exportSeed, fileSeedSource, holdsUnder, installSeed, readSeed, seedHashOf, SEED_DIR, SEED_OWNERS, SEED_PACKAGES, seedDirOf, seedEmbeddingsFileOf, SeedNotInstalledError, seedOf, SeedReleaseError, writeSeed } from './seed.js';
 import type { Seed, SeedTarget } from './seed.js';
 import { parseSeedOptions, runSeed } from './seedCli.js';
 
@@ -354,6 +355,20 @@ describe('seed folders', () => {
         // Assert
         expect(SEED_OWNERS).toEqual({ system: '1', demo: '2', showcase: '3', library: '4', themes: '5', shapes: '6', icons: '7', images: '8', scene: '9' });
         expect(seedDirOf('2')).toBe(join(SEED_DIR, '2'));
+    });
+
+    it('should find the seed a library ships in its package, with its vectors beside it', () => {
+        // Act
+        const showcase = seedDirOf(SEED_OWNERS.showcase);
+        const shapes = seedDirOf(SEED_OWNERS.shapes);
+
+        // Assert
+        expect(SEED_PACKAGES).toEqual({ '3': '@punyts/stateui-components', '6': '@punyts/stateui-2d' });
+        expect([basename(dirname(showcase)), basename(showcase)]).toEqual(['stateui-components', 'seed']);
+        expect([basename(dirname(shapes)), basename(shapes)]).toEqual(['stateui-2d', 'seed']);
+        expect(seedEmbeddingsFileOf(SEED_OWNERS.showcase)).toBe(join(dirname(showcase), 'seed.embeddings.json'));
+        expect(seedEmbeddingsFileOf(SEED_OWNERS.library)).toBe(join(SEED_DIR, '4.embeddings.json'));
+        expect(existsSync(join(showcase, 'component')) && existsSync(join(shapes, 'component'))).toBe(true);
     });
 });
 

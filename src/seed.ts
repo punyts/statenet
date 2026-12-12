@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
+import { createRequire } from "node:module";
 import { access, mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -87,8 +88,31 @@ export type Seed = readonly SeedNamespace[];
 /** The folder the statenet package ships its seeds in */
 export const SEED_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..", "seed");
 
-/** The folder of a seed owner's snapshot in the package: `seed/<owner>` */
-export const seedDirOf = (owner: string): string => join(SEED_DIR, owner);
+/**
+ * The seed owners whose seed a library ships itself (docs/design/library-seeds.md): the folder is `seed` at the
+ * package's root and the seed's vectors are `seed.embeddings.json` beside it. statenet reads the folder only
+ */
+export const SEED_PACKAGES: Readonly<Record<string, string>> = Object.freeze({ "3": "@punyts/stateui-components", "6": "@punyts/stateui-2d" });
+
+const requireHere = createRequire(import.meta.url);
+
+/** The root folder of the package that ships a seed owner's seed, or undefined for a seed of the statenet's own */
+const seedPackageRootOf = (owner: string): string | undefined => {
+    const name = SEED_PACKAGES[owner];
+    return name === undefined ? undefined : dirname(requireHere.resolve(`${name}/package.json`));
+};
+
+/** The folder of a seed owner's committed snapshot: `seed` of the package that ships it, else `seed/<owner>` here */
+export const seedDirOf = (owner: string): string => {
+    const root = seedPackageRootOf(owner);
+    return root === undefined ? join(SEED_DIR, owner) : join(root, "seed");
+};
+
+/** The file of a seed owner's vectors: `seed.embeddings.json` of the package that ships it, else `seed/<owner>.embeddings.json` here */
+export const seedEmbeddingsFileOf = (owner: string): string => {
+    const root = seedPackageRootOf(owner);
+    return root === undefined ? join(SEED_DIR, `${owner}.embeddings.json`) : join(root, "seed.embeddings.json");
+};
 
 /**
  * The folder of a seed built on this machine and never committed (`seed/built/<owner>`, ignored by git): the images

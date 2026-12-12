@@ -63,7 +63,7 @@ namespaces, close }`; `close` closes the connections, waits for the pending save
 A seed is one owner's state as files: `seed/<owner>/<key>/<name>.json`, one per namespace at its address relative to
 the owner, the state as two-space JSON with a closing newline. A dotted part name keeps its dots in the file name
 (`model/common.party.person.json`); a step may not start or end with a dot or hold two in a row. The package ships the seed owners' seeds: `seed/2` (the
-demo apps), `seed/3` (the component showcase), `seed/4` (the pattern library) and `seed/5` (the theme org); seed owners are numbered 1 to 99. Owner 1, the system seed, is the product's (`EdgeOptions.systemSeed`; Magnetic's is `@punyts/magnetic`'s `seed/`). A seed holds only part namespaces
+demo apps), `seed/4` (the pattern library) and `seed/5` (the theme org), each `seed/<owner>.embeddings.json` beside it. Two seeds ship in the library they show (`SEED_PACKAGES`): the component showcase (owner 3) in `@punyts/stateui-components`' `seed/` and the shapes org (owner 6) in `@punyts/stateui-2d`'s `seed/`, each with `seed.embeddings.json` beside it; `seedDirOf(owner)` and `seedEmbeddingsFileOf(owner)` find every seed's folder and vectors; seed owners are numbered 1 to 99. Owner 1, the system seed, is the product's (`EdgeOptions.systemSeed`; Magnetic's is `@punyts/magnetic`'s `seed/`). A seed holds only part namespaces
 (`SEED_KEYS`): it leaves out `system/` (the part index, which the node derives), `instance/` (what people did) and any
 other key, and never holds a root `server` or `runtime`. A released part keeps its `@version` (version, hash, base)
 without `revision`, the revision of the statenet it was released in.
@@ -90,7 +90,7 @@ the installed body, and the next release diffs against it.
 
 `exportSeed(storage, owner, dir, { bytes })` writes the seed's byte references as their bytes from a `ByteStore`
 (`resolveSeedBytes(seed, store, owner)`); a reference whose bytes the owner does not hold is refused. An authority that
-loads a seed's inline byte text keeps it as references again. `seed/3` holds the showcase's two files (`landscape.png`
+loads a seed's inline byte text keeps it as references again. The showcase's seed holds its two files (`landscape.png`
 and `box.glb`) as media records with their bytes inline.
 
 ## Media and bytes

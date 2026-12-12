@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **The showcase and shapes seeds ship in their libraries.** `SEED_PACKAGES` names the package that ships a seed
+  owner's seed: the component showcase (3) is `@punyts/stateui-components`' `seed/` and the shapes org (6)
+  `@punyts/stateui-2d`'s. `seedDirOf(owner)` resolves those packages (`require.resolve('<package>/package.json')`) and
+  the new `seedEmbeddingsFileOf(owner)` gives a seed's vectors' file (`seed.embeddings.json` beside a library's seed,
+  `seed/<owner>.embeddings.json` for statenet's own). `seed/3`, `seed/3.embeddings.json` and `seed/6` moved out;
+  `@punyts/stateui-2d` and `@punyts/stateui-components` are dependencies, read as folders only. Breaking. Test:
+  `src/seed.test.ts` ("should find the seed a library ships in its package").
 - **The `documents` guide topic.** It says how to build a document of pages: the patterns and pages of
   `universal.docs`, paper, the page slots and `#page`, headings, figures and their wraps, a contents list linked to the
   outline, print and export. Seed 4 holds the `universal.docs` bundle and seed 3 the showcase examples. Test:
