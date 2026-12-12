@@ -22,6 +22,285 @@
       "title": "Home",
       "root": {
         "component": "slideDeck",
+        "@id": "deck",
+        "header": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "row",
+            "align": "center",
+            "justify": "between",
+            "wrap": true
+          },
+          "children": {
+            "clock": {
+              "component": "deckClock"
+            },
+            "counter": {
+              "component": "text",
+              "textRole": "label",
+              "<-_text": "#deck.counter"
+            }
+          }
+        },
+        "presenter": {
+          "component": "panel",
+          "padding": "md",
+          "overflow": "scroll",
+          "layout": {
+            "type": "column",
+            "gap": "md"
+          },
+          "children": {
+            "top": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "md",
+                "collapseBelow": "md"
+              },
+              "placement": {
+                "grow": 2
+              },
+              "children": {
+                "shown": {
+                  "component": "slideView",
+                  "fit": "box",
+                  "elevation": "overlay",
+                  "<-slide": "#deck.shownSlide",
+                  "<-aspect": "#deck.aspect",
+                  "<-accent": "#deck.accent",
+                  "placement": {
+                    "grow": 3
+                  },
+                  "_label": "Shown slide"
+                },
+                "side": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "column",
+                    "gap": "md"
+                  },
+                  "placement": {
+                    "grow": 0,
+                    "basis": "30%",
+                    "minWidth": "18rem"
+                  },
+                  "children": {
+                    "notes": {
+                      "component": "deckNotes",
+                      "<-slideKey": "#deck.shown",
+                      "<-slide": "#deck.shownSlide",
+                      "<-narration": "#deck.narration"
+                    },
+                    "look": {
+                      "component": "deckLook",
+                      "<-accent": "#deck.accent"
+                    }
+                  }
+                }
+              }
+            },
+            "bottom": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "md"
+              },
+              "placement": {
+                "grow": 3
+              },
+              "children": {
+                "before": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "column",
+                    "gap": "sm"
+                  },
+                  "placement": {
+                    "grow": 1,
+                    "basis": "0%"
+                  },
+                  "children": {
+                    "label": {
+                      "component": "text",
+                      "textRole": "label",
+                      "_text": "Previous"
+                    },
+                    "preceding": {
+                      "component": "slideView",
+                      "fit": "box",
+                      "preview": true,
+                      "elevation": "flat",
+                      "bordered": true,
+                      "<-slide": "#deck.precedingSlide",
+                      "<-aspect": "#deck.aspect",
+                      "<-accent": "#deck.accent",
+                      "placement": {
+                        "grow": 1
+                      },
+                      "_label": "Previous slide",
+                      "_empty": "Start of the presentation"
+                    }
+                  }
+                },
+                "after": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "column",
+                    "gap": "sm"
+                  },
+                  "placement": {
+                    "grow": 1,
+                    "basis": "0%"
+                  },
+                  "children": {
+                    "label": {
+                      "component": "text",
+                      "textRole": "label",
+                      "_text": "Next"
+                    },
+                    "following": {
+                      "component": "slideView",
+                      "fit": "box",
+                      "preview": true,
+                      "elevation": "flat",
+                      "bordered": true,
+                      "<-slide": "#deck.followingSlide",
+                      "<-aspect": "#deck.aspect",
+                      "<-accent": "#deck.accent",
+                      "placement": {
+                        "grow": 1
+                      },
+                      "_label": "Next slide",
+                      "_empty": "End of the presentation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "footer": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "row",
+            "align": "center",
+            "justify": "between",
+            "wrap": true
+          },
+          "children": {
+            "move": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "align": "center",
+                "gap": "sm"
+              },
+              "children": {
+                "previous": {
+                  "component": "button",
+                  "icon": "chevron-left",
+                  "iconPosition": "only",
+                  "_title": "Previous slide",
+                  "<-disabled": "#deck.atStart",
+                  "on": {
+                    "press": {
+                      "command": "previous",
+                      "target": "#deck"
+                    }
+                  }
+                },
+                "next": {
+                  "component": "button",
+                  "icon": "chevron-right",
+                  "iconPosition": "only",
+                  "_title": "Next slide",
+                  "<-disabled": "#deck.atEnd",
+                  "on": {
+                    "press": {
+                      "command": "next",
+                      "target": "#deck"
+                    }
+                  }
+                }
+              },
+              "placement": {
+                "grow": 0,
+                "basis": "6rem"
+              }
+            },
+            "show": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "align": "center",
+                "gap": "sm",
+                "justify": "end"
+              },
+              "children": {
+                "play": {
+                  "component": "button",
+                  "<-icon": "#deck.playIcon",
+                  "iconPosition": "only",
+                  "_title": "Play the narration",
+                  "<-pressed": "#deck.clipPlaying",
+                  "<-disabled": "#deck.clipMissing",
+                  "on": {
+                    "press": {
+                      "command": "play",
+                      "target": "#deck"
+                    }
+                  }
+                },
+                "view": {
+                  "component": "segmented",
+                  "iconOnly": true,
+                  "_label": "View",
+                  "<-value": "#deck.view",
+                  "options": {
+                    "audience": {
+                      "_label": "Slides",
+                      "icon": "square"
+                    },
+                    "overview": {
+                      "_label": "All slides",
+                      "icon": "squares"
+                    },
+                    "presenter": {
+                      "_label": "Presenter",
+                      "icon": "layout-sidebar-right"
+                    }
+                  }
+                },
+                "full": {
+                  "component": "button",
+                  "<-icon": "#deck.fullIcon",
+                  "iconPosition": "only",
+                  "_title": "Full screen",
+                  "<-pressed": "#deck.full",
+                  "on": {
+                    "press": {
+                      "command": "fullscreen",
+                      "target": "#deck"
+                    }
+                  }
+                }
+              },
+              "placement": {
+                "grow": 1
+              }
+            }
+          }
+        },
         "children": {
           "title": {
             "component": "universal.slides.title",
@@ -55,7 +334,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:313dccc249e40048bb0ee32a03923881ef1954f945737425f80158b861722dd7"
+    "version": "3.2.0",
+    "hash": "sha256:dca7c7d2ab27fbcbcef9b50451745c73e68a14f3dc3647706b127d32c4154685"
   }
 }

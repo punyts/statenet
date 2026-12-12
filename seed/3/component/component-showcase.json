@@ -64,7 +64,7 @@
             "children": {
               "intro": {
                 "component": "markdown",
-                "_text": "Every component of the StateUI library, **127** in all, each with a live example. Pick a category in the menu, or one of the cards below.\n\nThis showcase is an ordinary app of parts: open it with `ui_get` to see how each example is built, or copy a node into your own app. Switch the theme in the header to see every component in another preset."
+                "_text": "Every component of the StateUI library, **131** in all, each with a live example. Pick a category in the menu, or one of the cards below.\n\nThis showcase is an ordinary app of parts: open it with `ui_get` to see how each example is built, or copy a node into your own app. Switch the theme in the header to see every component in another preset."
               },
               "categories": {
                 "component": "panel",
@@ -185,7 +185,7 @@
                       "count": {
                         "component": "stat",
                         "_label": "Components",
-                        "value": 17
+                        "value": 21
                       },
                       "open": {
                         "component": "link",
@@ -3072,7 +3072,7 @@
           "content": {
             "component": "panel",
             "_title": "Content",
-            "_description": "Text, pictures, icons and surfaces that show content. 17 components.",
+            "_description": "Text, pictures, icons and surfaces that show content. 21 components.",
             "layout": {
               "type": "grid",
               "cols": 2,
@@ -3568,10 +3568,289 @@
               "slideDeck": {
                 "component": "card",
                 "_title": "slideDeck",
-                "_subtitle": "A presentation of slides on a landscape stage, with keys, full screen, builds, an overview and a presenter view",
+                "_subtitle": "A presentation of slides with keys, full screen, builds and an overview, and slots for its controls and presenter view",
                 "children": {
                   "example": {
                     "component": "slideDeck",
+                    "@id": "deck",
+                    "header": {
+                      "component": "panel",
+                      "padding": "sm",
+                      "layout": {
+                        "type": "row",
+                        "align": "center",
+                        "justify": "between",
+                        "wrap": true
+                      },
+                      "children": {
+                        "clock": {
+                          "component": "deckClock"
+                        },
+                        "counter": {
+                          "component": "text",
+                          "textRole": "label",
+                          "<-_text": "#deck.counter"
+                        }
+                      }
+                    },
+                    "presenter": {
+                      "component": "panel",
+                      "padding": "md",
+                      "overflow": "scroll",
+                      "layout": {
+                        "type": "column",
+                        "gap": "md"
+                      },
+                      "children": {
+                        "top": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "gap": "md",
+                            "collapseBelow": "md"
+                          },
+                          "placement": {
+                            "grow": 2
+                          },
+                          "children": {
+                            "shown": {
+                              "component": "slideView",
+                              "fit": "box",
+                              "elevation": "overlay",
+                              "<-slide": "#deck.shownSlide",
+                              "<-aspect": "#deck.aspect",
+                              "<-accent": "#deck.accent",
+                              "placement": {
+                                "grow": 3
+                              },
+                              "_label": "Shown slide"
+                            },
+                            "side": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "column",
+                                "gap": "md"
+                              },
+                              "placement": {
+                                "grow": 0,
+                                "basis": "30%",
+                                "minWidth": "18rem"
+                              },
+                              "children": {
+                                "notes": {
+                                  "component": "deckNotes",
+                                  "<-slideKey": "#deck.shown",
+                                  "<-slide": "#deck.shownSlide",
+                                  "<-narration": "#deck.narration"
+                                },
+                                "look": {
+                                  "component": "deckLook",
+                                  "<-accent": "#deck.accent"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "bottom": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "gap": "md"
+                          },
+                          "placement": {
+                            "grow": 3
+                          },
+                          "children": {
+                            "before": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "column",
+                                "gap": "sm"
+                              },
+                              "placement": {
+                                "grow": 1,
+                                "basis": "0%"
+                              },
+                              "children": {
+                                "label": {
+                                  "component": "text",
+                                  "textRole": "label",
+                                  "_text": "Previous"
+                                },
+                                "preceding": {
+                                  "component": "slideView",
+                                  "fit": "box",
+                                  "preview": true,
+                                  "elevation": "flat",
+                                  "bordered": true,
+                                  "<-slide": "#deck.precedingSlide",
+                                  "<-aspect": "#deck.aspect",
+                                  "<-accent": "#deck.accent",
+                                  "placement": {
+                                    "grow": 1
+                                  },
+                                  "_label": "Previous slide",
+                                  "_empty": "Start of the presentation"
+                                }
+                              }
+                            },
+                            "after": {
+                              "component": "panel",
+                              "padding": "none",
+                              "layout": {
+                                "type": "column",
+                                "gap": "sm"
+                              },
+                              "placement": {
+                                "grow": 1,
+                                "basis": "0%"
+                              },
+                              "children": {
+                                "label": {
+                                  "component": "text",
+                                  "textRole": "label",
+                                  "_text": "Next"
+                                },
+                                "following": {
+                                  "component": "slideView",
+                                  "fit": "box",
+                                  "preview": true,
+                                  "elevation": "flat",
+                                  "bordered": true,
+                                  "<-slide": "#deck.followingSlide",
+                                  "<-aspect": "#deck.aspect",
+                                  "<-accent": "#deck.accent",
+                                  "placement": {
+                                    "grow": 1
+                                  },
+                                  "_label": "Next slide",
+                                  "_empty": "End of the presentation"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "footer": {
+                      "component": "panel",
+                      "padding": "sm",
+                      "layout": {
+                        "type": "row",
+                        "align": "center",
+                        "justify": "between",
+                        "wrap": true
+                      },
+                      "children": {
+                        "move": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "align": "center",
+                            "gap": "sm"
+                          },
+                          "children": {
+                            "previous": {
+                              "component": "button",
+                              "icon": "chevron-left",
+                              "iconPosition": "only",
+                              "_title": "Previous slide",
+                              "<-disabled": "#deck.atStart",
+                              "on": {
+                                "press": {
+                                  "command": "previous",
+                                  "target": "#deck"
+                                }
+                              }
+                            },
+                            "next": {
+                              "component": "button",
+                              "icon": "chevron-right",
+                              "iconPosition": "only",
+                              "_title": "Next slide",
+                              "<-disabled": "#deck.atEnd",
+                              "on": {
+                                "press": {
+                                  "command": "next",
+                                  "target": "#deck"
+                                }
+                              }
+                            }
+                          },
+                          "placement": {
+                            "grow": 0,
+                            "basis": "6rem"
+                          }
+                        },
+                        "show": {
+                          "component": "panel",
+                          "padding": "none",
+                          "layout": {
+                            "type": "row",
+                            "align": "center",
+                            "gap": "sm",
+                            "justify": "end"
+                          },
+                          "children": {
+                            "play": {
+                              "component": "button",
+                              "<-icon": "#deck.playIcon",
+                              "iconPosition": "only",
+                              "_title": "Play the narration",
+                              "<-pressed": "#deck.clipPlaying",
+                              "<-disabled": "#deck.clipMissing",
+                              "on": {
+                                "press": {
+                                  "command": "play",
+                                  "target": "#deck"
+                                }
+                              }
+                            },
+                            "view": {
+                              "component": "segmented",
+                              "iconOnly": true,
+                              "_label": "View",
+                              "<-value": "#deck.view",
+                              "options": {
+                                "audience": {
+                                  "_label": "Slides",
+                                  "icon": "square"
+                                },
+                                "overview": {
+                                  "_label": "All slides",
+                                  "icon": "squares"
+                                },
+                                "presenter": {
+                                  "_label": "Presenter",
+                                  "icon": "layout-sidebar-right"
+                                }
+                              }
+                            },
+                            "full": {
+                              "component": "button",
+                              "<-icon": "#deck.fullIcon",
+                              "iconPosition": "only",
+                              "_title": "Full screen",
+                              "<-pressed": "#deck.full",
+                              "on": {
+                                "press": {
+                                  "command": "fullscreen",
+                                  "target": "#deck"
+                                }
+                              }
+                            }
+                          },
+                          "placement": {
+                            "grow": 1
+                          }
+                        }
+                      }
+                    },
                     "_label": "Spring review",
                     "children": {
                       "cover": {
@@ -3656,6 +3935,79 @@
                         }
                       }
                     }
+                  }
+                }
+              },
+              "slideView": {
+                "component": "card",
+                "_title": "slideView",
+                "_subtitle": "One slide of a deck drawn where a link puts it, such as the shown, previous or next slide of a presenter view",
+                "children": {
+                  "example": {
+                    "component": "slideView",
+                    "preview": true,
+                    "elevation": "overlay",
+                    "_label": "Next slide",
+                    "slide": {
+                      "component": "slide",
+                      "background": "accent",
+                      "align": "center",
+                      "layout": {
+                        "type": "column",
+                        "gap": "md"
+                      },
+                      "children": {
+                        "title": {
+                          "component": "text",
+                          "textRole": "display",
+                          "_text": "Spring review",
+                          "element": "h2"
+                        },
+                        "line": {
+                          "component": "text",
+                          "textRole": "heading",
+                          "_text": "What went well and what comes next",
+                          "muted": true
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "deckClock": {
+                "component": "card",
+                "_title": "deckClock",
+                "_subtitle": "A presenter's timer that counts from when it first shows, with pause, resume and reset",
+                "children": {
+                  "example": {
+                    "component": "deckClock"
+                  }
+                }
+              },
+              "deckNotes": {
+                "component": "card",
+                "_title": "deckNotes",
+                "_subtitle": "A slide's speaker notes, which the presenter can edit per language, and its narration clip",
+                "children": {
+                  "example": {
+                    "component": "deckNotes",
+                    "editable": false,
+                    "editableNarration": false,
+                    "slide": {
+                      "placement": {
+                        "_notes": "Thank the shop teams first, then name the three wins."
+                      }
+                    }
+                  }
+                }
+              },
+              "deckLook": {
+                "component": "card",
+                "_title": "deckLook",
+                "_subtitle": "A style panel for slides: the app's theme and mode, and an accent from the theme's chart colours",
+                "children": {
+                  "example": {
+                    "component": "deckLook"
                   }
                 }
               }
