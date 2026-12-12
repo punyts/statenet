@@ -28,4 +28,9 @@ export interface SeedInstallOptions {
      * when it holds parts, and the namespaces that differ from the seed are replaced, so a changed seed reaches it
      */
     readonly update?: boolean;
+    /**
+     * The seed is added to an owner that may hold parts already (the shapes showcase starters): it lands unless one of its
+     * namespaces was ever written, so a starter deleted since stays deleted
+     */
+    readonly alongside?: boolean;
 }

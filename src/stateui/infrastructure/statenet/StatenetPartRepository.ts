@@ -273,7 +273,7 @@ export class StatenetPartRepository implements UiPartRepository {
      * `SeedPartError` and installs nothing
      */
     async installSeed(load: () => Promise<Seed>, options: SeedInstallOptions = {}): Promise<SeedInstall> {
-        if (options.update !== true && (await this.index()).size > 0) return { result: 'present' };
+        if (options.update !== true && options.alongside !== true && (await this.index()).size > 0) return { result: 'present' };
         const seed = await load();
         const written: Written[] = [];
         for (const namespace of seed) {

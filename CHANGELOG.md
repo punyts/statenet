@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **Every person's workspace gets the shapes showcase.** `installStarters` installs a second seed after the starters,
+  `shapeStarters()`: the shapes org's three `shape-showcase-*` apps and a link (`@link`, range `^<version>`) to the
+  shapes org's release of every shape they draw, never copies of the shapes. It is installed `alongside`
+  (`SeedInstallOptions`), so a workspace that holds parts gets it on its next open, and one whose showcase part was
+  ever written, a deleted one included, is left alone. Logged as `SHAPES_INSTALLED`. Tests:
+  `src/stateui/config/seeds.test.ts`.
 - **The showcase and shapes seeds ship in their libraries.** `SEED_PACKAGES` names the package that ships a seed
   owner's seed: the component showcase (3) is `@punyts/stateui-components`' `seed/` and the shapes org (6)
   `@punyts/stateui-2d`'s. `seedDirOf(owner)` resolves those packages (`require.resolve('<package>/package.json')`) and
