@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Two more shape showcase apps as starters.** `shape-showcase-clipart` and `shape-showcase-infographics` install with the other four. Test: `src/stateui/config/seeds.test.ts`.
 - **The spreadsheets guide covers sort, filter, frozen panes, import and export.** The topic names `frozenRows`,
   `frozenColumns`, `filter`, `filteredRows`, the commands `sort`, `filter`, `clearFilter`, `freeze`, `import` and
   `export` and the events `imported` and `exported`; library seed 4 carries `universal.sheets.editor@1.2.0` with
