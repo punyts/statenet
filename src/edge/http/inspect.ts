@@ -567,12 +567,19 @@ function landing(node, point, moving) {
     return { target: node, kind, after: lastKey(last.path), line };
 }
 
+/** The line over the board while a component is being placed (the stage's placing); none hides it */
+function placingLine(message) {
+    editor.set(message ? { placingHint: message, notPlacing: false } : { notPlacing: true });
+}
+
 function startPlacing(what) {
     placing = what;
     drop = null;
     hover = null;
     shell.setTool('place');
-    says(what.component ? fill(T['inspect.placeComponent'], { component: what.label || what.component }) : T['inspect.placeDrop']);
+    const message = what.component ? fill(T['inspect.placeComponent'], { component: what.label || what.component }) : T['inspect.placeDrop'];
+    says(message);
+    placingLine(message);
     draw();
     void showSections();
 }
@@ -610,6 +617,7 @@ async function showSections() {
 function stopPlacing(message) {
     placing = null;
     drop = null;
+    placingLine(null);
     sections = [];
     sectionsRun += 1;
     if (shell.tool() === 'place') shell.setTool('select');
@@ -628,6 +636,8 @@ function addedKey(result) {
 async function commitDrop() {
     const what = placing;
     const where = drop;
+    // A click outside every layout keeps the component in hand and says where it can go; a drag let go there drops it
+    if (!where && !what.dragged) { says(T['inspect.pointInside'], true); placingLine(T['inspect.pointInside']); return; }
     if (!where) { stopPlacing(); says(T['inspect.pointInside'], true); return; }
     const position = where.before ? { before: where.before } : where.after ? { after: where.after } : {};
     stopPlacing();
@@ -779,7 +789,7 @@ function closeInspector() {
 showShield();
 shell.onTool((tool) => {
     showShield();
-    if (tool !== 'place' && placing) { placing = null; drop = null; }
+    if (tool !== 'place' && placing) { placing = null; drop = null; placingLine(null); }
     if (tool !== 'select' && tool !== 'place') hover = null;
     if (tool === 'select') shell.showInspector(true);
     if (tool === 'use') closeInspector();
@@ -3257,6 +3267,7 @@ function onHeard(name, payload) {
             shell.showBlocks(false);
             startPlacing(libraryPick(payload, true));
             return;
+        case 'placingCancel': if (placing) stopPlacing(T['inspect.cancelled']); return;
         case 'dragMove': dragMoved(payload); return;
         case 'dragEnd': void dragEnded(payload); return;
         case 'path': {

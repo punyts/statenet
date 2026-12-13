@@ -40,6 +40,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         '$.data.blocks.libraryOpen': [
             'libraryPane.open'
         ],
+        '$.data.blocks.notPlacing': [
+            'placingPart.hidden'
+        ],
         '$.data.rail.libraryLook': [
             'library.variant',
             'libraryTop.variant'

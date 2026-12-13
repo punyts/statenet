@@ -1,6 +1,12 @@
 # Changelog
 
 ## Unreleased
+- **A line over the board while a component is placed.** Pressing a component's card in the Blocks modal shows
+  "Click where the <component> goes. Escape cancels." with a Cancel button over the board, not only in the inspector's
+  status. A click outside every layout keeps the component in hand and says to point inside a layout. The editor's
+  `blocks` records add `placingHint` and `notPlacing` (`placingPart.hidden`), and `placingCancel` is heard. Test:
+  `e2e/editor.spec.ts` ("a component pressed and then clicked in the app lands there", "the placing line's Cancel lets
+  go of the component").
 - **The spreadsheets guide names the border sides and the border, rowHeight and columnWidth commands.** Library seed 4
   takes the editor with its Borders menu and Format submenu. Test: `src/stateui` (the seed digest).
 - **Fix: a page no longer flips between two layouts at some widths.** A page's scroller (`.page-app > .stateui-panel`,
