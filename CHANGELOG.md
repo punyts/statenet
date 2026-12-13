@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **The shapes showcase brings its scheme themes.** `shapeStarters()` adds the shapes org's `shape-showcase-*` themes
+  beside the apps. Test: `src/stateui/config/seeds.test.ts`.
+- **A `colours` guide topic.** When to use accent, secondary and tertiary, meaning colours for status only, `category`
+  and `categoryField`, and the `diagram` facet for shapes. Test: stateui-mcp `src/infrastructure/mcp/instructions.test.ts`.
+- **`ui_validate` checks the new colour pairs.** `contrast.ts` checks secondary and tertiary `on` on `base`, each
+  categorical colour's `on` on its `base`, and `text.base` on every family's `soft`. Test:
+  `src/stateui/infrastructure` tests.
+- **The Theme page names the shape colors facet** (`views.facet.diagram`). The theme org seed's palettes are at 1.1.0
+  with the five diagram schemes.
 - **Every person's workspace gets the shapes showcase.** `installStarters` installs a second seed after the starters,
   `shapeStarters()`: the shapes org's three `shape-showcase-*` apps and a link (`@link`, range `^<version>`) to the
   shapes org's release of every shape they draw, never copies of the shapes. It is installed `alongside`

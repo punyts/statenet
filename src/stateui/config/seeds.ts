@@ -20,14 +20,17 @@ export const STARTER_SEEDS: readonly string[] = Object.freeze([SEED_OWNERS.showc
 export const SHAPE_SHOWCASE_PREFIX = 'shape-showcase-';
 
 /**
- * The shapes showcase as starters (docs/design/library-seeds.md): the shapes org's showcase apps, and a link to the
- * shapes org's release of every shape they draw, at the starter id and name the shape has there. A shape that draws
+ * The shapes showcase as starters (docs/design/library-seeds.md): the shapes org's showcase apps and the themes they
+ * switch between (a diagram scheme each, docs/design/shape-colour-slots.md), and a link to the shapes org's release of
+ * every shape they draw, at the starter id and name the shape has there. A shape that draws
  * another is followed, so every name the apps compose is there
  */
 export async function shapeStarters(dir: string = seedDirOf(SEED_OWNERS.shapes)): Promise<Seed> {
     const seed = await readSeed(dir);
     const byName = new Map(seed.map((namespace) => [namespace.path.split('/')[1] as string, namespace]));
-    const apps = seed.filter((namespace) => headerOf(namespace)?.kind === 'apps' && (namespace.path.split('/')[1] as string).startsWith(SHAPE_SHOWCASE_PREFIX));
+    const showcase = (kind: string) => (namespace: SeedNamespace): boolean => headerOf(namespace)?.kind === kind && (namespace.path.split('/')[1] as string).startsWith(SHAPE_SHOWCASE_PREFIX);
+    const apps = seed.filter(showcase('apps'));
+    const themes = seed.filter(showcase('themes'));
     const links = new Map<string, SeedNamespace>();
     const visit = (value: unknown): void => {
         if (Array.isArray(value)) return value.forEach(visit);
@@ -48,7 +51,7 @@ export async function shapeStarters(dir: string = seedDirOf(SEED_OWNERS.shapes))
         visit(shape.state['tree']);
     };
     apps.forEach((app) => visit(app.state));
-    return [...apps, ...links.values()].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+    return [...apps, ...themes, ...links.values()].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
 }
 
 function headerOf(namespace: SeedNamespace): { kind: string; id: string } | undefined {

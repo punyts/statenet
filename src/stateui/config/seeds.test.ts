@@ -19,7 +19,7 @@ function parts(): ReturnType<typeof createStatenetParts> {
 }
 
 describe('the shapes showcase starters', () => {
-    it('should hold the shapes showcase apps and a link to the shapes org for every shape they draw', async () => {
+    it('should hold the shapes showcase apps, their scheme themes and a link to the shapes org for every shape they draw', async () => {
         // Arrange
         const names = (value: unknown, found: Set<string>): Set<string> => {
             if (Array.isArray(value)) value.forEach((item) => names(item, found));
@@ -32,12 +32,14 @@ describe('the shapes showcase starters', () => {
 
         // Assert
         const apps = seed.filter((namespace) => (namespace.state['@part'] as { kind: string }).kind === 'apps');
+        const themes = seed.filter((namespace) => (namespace.state['@part'] as { kind: string }).kind === 'themes');
         const links = new Map(seed.filter((namespace) => '@link' in namespace.state).map((namespace) => [namespace.path.split('/')[1] as string, namespace.state]));
         expect(apps.map((app) => app.path.split('/')[1])).toEqual([`${SHAPE_SHOWCASE_PREFIX}engineering`, `${SHAPE_SHOWCASE_PREFIX}places`, `${SHAPE_SHOWCASE_PREFIX}software`]);
-        expect(apps.length + links.size).toBe(seed.length);
+        expect(themes.map((theme) => theme.path.split('/')[1])).toEqual(['duotone', 'mono', 'outline', 'spectrum', 'tritone'].map((scheme) => `${SHAPE_SHOWCASE_PREFIX}${scheme}`));
+        expect(apps.length + themes.length + links.size).toBe(seed.length);
         const drawn = [...names(apps.map((app) => app.state), new Set())].filter((name) => name.startsWith('universal.'));
         expect(drawn.length).toBeGreaterThan(300);
-        for (const name of drawn) expect(links.get(name)?.['@link'], name).toMatchObject({ owner: SHAPES_OWNER_ID, name, range: '^1.0.0' });
+        for (const name of drawn) expect(links.get(name)?.['@link'], name).toMatchObject({ owner: SHAPES_OWNER_ID, name, range: expect.stringMatching(/^\^1\./) });
         for (const state of links.values()) expect(Object.keys(state).sort()).toEqual(['@link', '@part']);
     });
 

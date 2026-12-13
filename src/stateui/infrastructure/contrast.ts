@@ -7,7 +7,8 @@ export { contrastRatio };
 /** WCAG AA for normal text */
 export const AA_CONTRAST = 4.5;
 
-const TONES = ['neutral', 'accent', 'danger', 'warning', 'success', 'info'] as const;
+const TONES = ['neutral', 'accent', 'secondary', 'tertiary', 'danger', 'warning', 'success', 'info'] as const;
+const CATEGORIES = ['1', '2', '3', '4', '5', '6', '7', '8'] as const;
 const SURFACE = 'color.surface.base';
 const MAX_CHAIN = 32;
 
@@ -41,13 +42,18 @@ const TEXT_EXEMPT: ReadonlySet<string> = new Set(['disabled']);
 
 /**
  * The text-on-surface pairs of the tree: each `color.text.*` on `color.surface.base` (but `inverse` on `text.base`,
- * the fill of a tooltip, and no `disabled`), and each tone's `on` on its `base`
+ * the fill of a tooltip, and no `disabled`), each tone's and categorical colour's `on` on its `base`, and `text.base` on
+ * each of their `soft` fills
  */
 function pairsOf(tree: TokenTree): [string, string][] {
     const text = valueAt(tree, 'color.text');
     const keys = typeof text === 'object' ? Object.keys(text).filter((key) => !TEXT_EXEMPT.has(key)) : [];
     const pairs: [string, string][] = keys.map((key) => [`color.text.${key}`, TEXT_SURFACES[key] ?? SURFACE]);
-    for (const tone of TONES) if (valueAt(tree, `color.${tone}.on`) !== undefined) pairs.push([`color.${tone}.on`, `color.${tone}.base`]);
+    const families = [...TONES.map((tone) => `color.${tone}`), ...CATEGORIES.map((category) => `color.data.categorical.${category}`)];
+    for (const family of families) {
+        if (valueAt(tree, `${family}.on`) !== undefined) pairs.push([`${family}.on`, `${family}.base`]);
+        if (valueAt(tree, `${family}.soft`) !== undefined) pairs.push(['color.text.base', `${family}.soft`]);
+    }
     return pairs;
 }
 
