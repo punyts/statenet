@@ -256,24 +256,149 @@
                 "<-value": "#sheet.style.fill"
               },
               "border": {
-                "component": "select",
-                "size": "sm",
-                "_label": "Border",
-                "options": {
-                  "none": {
-                    "_label": "No border"
+                "component": "menu",
+                "_label": "Borders",
+                "trigger": {
+                  "component": "button",
+                  "size": "sm",
+                  "variant": "ghost",
+                  "_title": "Borders",
+                  "icon": "border-all",
+                  "iconPosition": "only"
+                },
+                "children": {
+                  "all": {
+                    "component": "menuItem",
+                    "_label": "All borders",
+                    "icon": "border-all",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "all"
+                      }
+                    }
                   },
-                  "box": {
-                    "_label": "Box"
+                  "outline": {
+                    "component": "menuItem",
+                    "_label": "Outline",
+                    "icon": "border-outer",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "outline"
+                      }
+                    },
+                    "shortcut": "Ctrl+Shift+7"
+                  },
+                  "inside": {
+                    "component": "menuItem",
+                    "_label": "Inside",
+                    "icon": "border-inner",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "inside"
+                      }
+                    }
+                  },
+                  "lineSides": {
+                    "component": "divider"
                   },
                   "top": {
-                    "_label": "Top"
+                    "component": "menuItem",
+                    "_label": "Top",
+                    "icon": "border-top",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "top"
+                      }
+                    }
                   },
                   "bottom": {
-                    "_label": "Bottom"
+                    "component": "menuItem",
+                    "_label": "Bottom",
+                    "icon": "border-bottom",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "bottom"
+                      }
+                    }
+                  },
+                  "left": {
+                    "component": "menuItem",
+                    "_label": "Left",
+                    "icon": "border-left",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "left"
+                      }
+                    }
+                  },
+                  "right": {
+                    "component": "menuItem",
+                    "_label": "Right",
+                    "icon": "border-right",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "right"
+                      }
+                    }
+                  },
+                  "lineThick": {
+                    "component": "divider"
+                  },
+                  "thickOutline": {
+                    "component": "menuItem",
+                    "_label": "Thick outline",
+                    "icon": "border-outer",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "thickOutline"
+                      }
+                    }
+                  },
+                  "thickBottom": {
+                    "component": "menuItem",
+                    "_label": "Thick bottom",
+                    "icon": "border-bottom-plus",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "thickBottom"
+                      }
+                    }
+                  },
+                  "lineNone": {
+                    "component": "divider"
+                  },
+                  "none": {
+                    "component": "menuItem",
+                    "_label": "No border",
+                    "icon": "border-none",
+                    "on": {
+                      "press": {
+                        "command": "border",
+                        "target": "#sheet",
+                        "value": "none"
+                      }
+                    },
+                    "shortcut": "Ctrl+Shift+-"
                   }
-                },
-                "<-value": "#sheet.style.border"
+                }
               },
               "lineC": {
                 "component": "divider",
@@ -641,6 +766,1031 @@
               "lineEdit": {
                 "component": "divider"
               },
+              "format": {
+                "component": "menu",
+                "anchor": "end",
+                "_label": "Format",
+                "trigger": {
+                  "component": "menuItem",
+                  "_label": "Format",
+                  "icon": "typography"
+                },
+                "children": {
+                  "bold": {
+                    "component": "menuItem",
+                    "_label": "Bold",
+                    "icon": "bold",
+                    "on": {
+                      "press": {
+                        "command": "format",
+                        "target": "#sheet",
+                        "value": {
+                          "bold": "toggle"
+                        }
+                      }
+                    },
+                    "shortcut": "Ctrl+B"
+                  },
+                  "italic": {
+                    "component": "menuItem",
+                    "_label": "Italic",
+                    "icon": "italic",
+                    "on": {
+                      "press": {
+                        "command": "format",
+                        "target": "#sheet",
+                        "value": {
+                          "italic": "toggle"
+                        }
+                      }
+                    },
+                    "shortcut": "Ctrl+I"
+                  },
+                  "underline": {
+                    "component": "menuItem",
+                    "_label": "Underline",
+                    "icon": "underline",
+                    "on": {
+                      "press": {
+                        "command": "format",
+                        "target": "#sheet",
+                        "value": {
+                          "underline": "toggle"
+                        }
+                      }
+                    },
+                    "shortcut": "Ctrl+U"
+                  },
+                  "strike": {
+                    "component": "menuItem",
+                    "_label": "Strikethrough",
+                    "icon": "strikethrough",
+                    "on": {
+                      "press": {
+                        "command": "format",
+                        "target": "#sheet",
+                        "value": {
+                          "strike": "toggle"
+                        }
+                      }
+                    },
+                    "shortcut": "Ctrl+5"
+                  },
+                  "wrap": {
+                    "component": "menuItem",
+                    "_label": "Wrap text",
+                    "icon": "text-wrap",
+                    "on": {
+                      "press": {
+                        "command": "format",
+                        "target": "#sheet",
+                        "value": {
+                          "wrap": "toggle"
+                        }
+                      }
+                    },
+                    "shortcut": "Ctrl+Alt+W"
+                  },
+                  "lineText": {
+                    "component": "divider"
+                  },
+                  "align": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Align",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Align",
+                      "icon": "align-left"
+                    },
+                    "children": {
+                      "start": {
+                        "component": "menuItem",
+                        "_label": "Left",
+                        "icon": "align-left",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "align": "start"
+                            }
+                          }
+                        }
+                      },
+                      "center": {
+                        "component": "menuItem",
+                        "_label": "Centre",
+                        "icon": "align-center",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "align": "center"
+                            }
+                          }
+                        }
+                      },
+                      "end": {
+                        "component": "menuItem",
+                        "_label": "Right",
+                        "icon": "align-right",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "align": "end"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "valign": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Vertical align",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Vertical align",
+                      "icon": "layout-align-middle"
+                    },
+                    "children": {
+                      "top": {
+                        "component": "menuItem",
+                        "_label": "Top",
+                        "icon": "layout-align-top",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "valign": "top"
+                            }
+                          }
+                        }
+                      },
+                      "middle": {
+                        "component": "menuItem",
+                        "_label": "Middle",
+                        "icon": "layout-align-middle",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "valign": "middle"
+                            }
+                          }
+                        }
+                      },
+                      "bottom": {
+                        "component": "menuItem",
+                        "_label": "Bottom",
+                        "icon": "layout-align-bottom",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "valign": "bottom"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "size": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Text size",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Text size",
+                      "icon": "text-size"
+                    },
+                    "children": {
+                      "sm": {
+                        "component": "menuItem",
+                        "_label": "Small",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "size": "sm"
+                            }
+                          }
+                        }
+                      },
+                      "md": {
+                        "component": "menuItem",
+                        "_label": "Medium",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "size": "md"
+                            }
+                          }
+                        }
+                      },
+                      "lg": {
+                        "component": "menuItem",
+                        "_label": "Large",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "size": "lg"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "lineLook": {
+                    "component": "divider"
+                  },
+                  "number": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Number format",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Number format",
+                      "icon": "number"
+                    },
+                    "children": {
+                      "general": {
+                        "component": "menuItem",
+                        "_label": "General",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "format": "general"
+                            }
+                          }
+                        }
+                      },
+                      "number": {
+                        "component": "menuItem",
+                        "_label": "Number",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "format": "number"
+                            }
+                          }
+                        }
+                      },
+                      "currency": {
+                        "component": "menuItem",
+                        "_label": "Currency",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "format": "currency"
+                            }
+                          }
+                        }
+                      },
+                      "percent": {
+                        "component": "menuItem",
+                        "_label": "Percent",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "format": "percent"
+                            }
+                          }
+                        }
+                      },
+                      "date": {
+                        "component": "menuItem",
+                        "_label": "Date",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "format": "date"
+                            }
+                          }
+                        }
+                      },
+                      "text": {
+                        "component": "menuItem",
+                        "_label": "Text",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "format": "text"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "color": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Text colour",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Text colour",
+                      "icon": "palette"
+                    },
+                    "children": {
+                      "default": {
+                        "component": "menuItem",
+                        "_label": "Text",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "default"
+                            }
+                          }
+                        }
+                      },
+                      "muted": {
+                        "component": "menuItem",
+                        "_label": "Muted",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "muted"
+                            }
+                          }
+                        }
+                      },
+                      "accent": {
+                        "component": "menuItem",
+                        "_label": "Accent",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "accent"
+                            }
+                          }
+                        }
+                      },
+                      "danger": {
+                        "component": "menuItem",
+                        "_label": "Red",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "danger"
+                            }
+                          }
+                        }
+                      },
+                      "success": {
+                        "component": "menuItem",
+                        "_label": "Green",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "success"
+                            }
+                          }
+                        }
+                      },
+                      "warning": {
+                        "component": "menuItem",
+                        "_label": "Amber",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "warning"
+                            }
+                          }
+                        }
+                      },
+                      "info": {
+                        "component": "menuItem",
+                        "_label": "Blue",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "info"
+                            }
+                          }
+                        }
+                      },
+                      "data1": {
+                        "component": "menuItem",
+                        "_label": "Data 1",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data1"
+                            }
+                          }
+                        }
+                      },
+                      "data2": {
+                        "component": "menuItem",
+                        "_label": "Data 2",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data2"
+                            }
+                          }
+                        }
+                      },
+                      "data3": {
+                        "component": "menuItem",
+                        "_label": "Data 3",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data3"
+                            }
+                          }
+                        }
+                      },
+                      "data4": {
+                        "component": "menuItem",
+                        "_label": "Data 4",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data4"
+                            }
+                          }
+                        }
+                      },
+                      "data5": {
+                        "component": "menuItem",
+                        "_label": "Data 5",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data5"
+                            }
+                          }
+                        }
+                      },
+                      "data6": {
+                        "component": "menuItem",
+                        "_label": "Data 6",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data6"
+                            }
+                          }
+                        }
+                      },
+                      "data7": {
+                        "component": "menuItem",
+                        "_label": "Data 7",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data7"
+                            }
+                          }
+                        }
+                      },
+                      "data8": {
+                        "component": "menuItem",
+                        "_label": "Data 8",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "color": "data8"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "fill": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Fill",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Fill",
+                      "icon": "bucket-droplet"
+                    },
+                    "children": {
+                      "none": {
+                        "component": "menuItem",
+                        "_label": "No fill",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "none"
+                            }
+                          }
+                        }
+                      },
+                      "neutral": {
+                        "component": "menuItem",
+                        "_label": "Grey",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "neutral"
+                            }
+                          }
+                        }
+                      },
+                      "accent": {
+                        "component": "menuItem",
+                        "_label": "Accent",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "accent"
+                            }
+                          }
+                        }
+                      },
+                      "danger": {
+                        "component": "menuItem",
+                        "_label": "Red",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "danger"
+                            }
+                          }
+                        }
+                      },
+                      "success": {
+                        "component": "menuItem",
+                        "_label": "Green",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "success"
+                            }
+                          }
+                        }
+                      },
+                      "warning": {
+                        "component": "menuItem",
+                        "_label": "Amber",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "warning"
+                            }
+                          }
+                        }
+                      },
+                      "info": {
+                        "component": "menuItem",
+                        "_label": "Blue",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "info"
+                            }
+                          }
+                        }
+                      },
+                      "data1": {
+                        "component": "menuItem",
+                        "_label": "Data 1",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data1"
+                            }
+                          }
+                        }
+                      },
+                      "data2": {
+                        "component": "menuItem",
+                        "_label": "Data 2",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data2"
+                            }
+                          }
+                        }
+                      },
+                      "data3": {
+                        "component": "menuItem",
+                        "_label": "Data 3",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data3"
+                            }
+                          }
+                        }
+                      },
+                      "data4": {
+                        "component": "menuItem",
+                        "_label": "Data 4",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data4"
+                            }
+                          }
+                        }
+                      },
+                      "data5": {
+                        "component": "menuItem",
+                        "_label": "Data 5",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data5"
+                            }
+                          }
+                        }
+                      },
+                      "data6": {
+                        "component": "menuItem",
+                        "_label": "Data 6",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data6"
+                            }
+                          }
+                        }
+                      },
+                      "data7": {
+                        "component": "menuItem",
+                        "_label": "Data 7",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data7"
+                            }
+                          }
+                        }
+                      },
+                      "data8": {
+                        "component": "menuItem",
+                        "_label": "Data 8",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "fill": "data8"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "borders": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Borders",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Borders",
+                      "icon": "border-all"
+                    },
+                    "children": {
+                      "all": {
+                        "component": "menuItem",
+                        "_label": "All borders",
+                        "icon": "border-all",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "all"
+                          }
+                        }
+                      },
+                      "outline": {
+                        "component": "menuItem",
+                        "_label": "Outline",
+                        "icon": "border-outer",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "outline"
+                          }
+                        },
+                        "shortcut": "Ctrl+Shift+7"
+                      },
+                      "inside": {
+                        "component": "menuItem",
+                        "_label": "Inside",
+                        "icon": "border-inner",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "inside"
+                          }
+                        }
+                      },
+                      "lineSides": {
+                        "component": "divider"
+                      },
+                      "top": {
+                        "component": "menuItem",
+                        "_label": "Top",
+                        "icon": "border-top",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "top"
+                          }
+                        }
+                      },
+                      "bottom": {
+                        "component": "menuItem",
+                        "_label": "Bottom",
+                        "icon": "border-bottom",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "bottom"
+                          }
+                        }
+                      },
+                      "left": {
+                        "component": "menuItem",
+                        "_label": "Left",
+                        "icon": "border-left",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "left"
+                          }
+                        }
+                      },
+                      "right": {
+                        "component": "menuItem",
+                        "_label": "Right",
+                        "icon": "border-right",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "right"
+                          }
+                        }
+                      },
+                      "lineThick": {
+                        "component": "divider"
+                      },
+                      "thickOutline": {
+                        "component": "menuItem",
+                        "_label": "Thick outline",
+                        "icon": "border-outer",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "thickOutline"
+                          }
+                        }
+                      },
+                      "thickBottom": {
+                        "component": "menuItem",
+                        "_label": "Thick bottom",
+                        "icon": "border-bottom-plus",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "thickBottom"
+                          }
+                        }
+                      },
+                      "lineNone": {
+                        "component": "divider"
+                      },
+                      "none": {
+                        "component": "menuItem",
+                        "_label": "No border",
+                        "icon": "border-none",
+                        "on": {
+                          "press": {
+                            "command": "border",
+                            "target": "#sheet",
+                            "value": "none"
+                          }
+                        },
+                        "shortcut": "Ctrl+Shift+-"
+                      }
+                    }
+                  },
+                  "lineSize": {
+                    "component": "divider"
+                  },
+                  "rowHeight": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Row height",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Row height",
+                      "icon": "line-height"
+                    },
+                    "<-hidden": "#sheet.wholeColumns",
+                    "children": {
+                      "small": {
+                        "component": "menuItem",
+                        "_label": "Small",
+                        "on": {
+                          "press": {
+                            "command": "rowHeight",
+                            "target": "#sheet",
+                            "value": 24
+                          }
+                        }
+                      },
+                      "medium": {
+                        "component": "menuItem",
+                        "_label": "Medium",
+                        "on": {
+                          "press": {
+                            "command": "rowHeight",
+                            "target": "#sheet",
+                            "value": 36
+                          }
+                        }
+                      },
+                      "large": {
+                        "component": "menuItem",
+                        "_label": "Large",
+                        "on": {
+                          "press": {
+                            "command": "rowHeight",
+                            "target": "#sheet",
+                            "value": 56
+                          }
+                        }
+                      },
+                      "lineReset": {
+                        "component": "divider"
+                      },
+                      "reset": {
+                        "component": "menuItem",
+                        "_label": "Default",
+                        "on": {
+                          "press": {
+                            "command": "rowHeight",
+                            "target": "#sheet",
+                            "value": "reset"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "columnWidth": {
+                    "component": "menu",
+                    "anchor": "end",
+                    "_label": "Column width",
+                    "trigger": {
+                      "component": "menuItem",
+                      "_label": "Column width",
+                      "icon": "arrows-horizontal"
+                    },
+                    "<-hidden": "#sheet.wholeRows",
+                    "children": {
+                      "narrow": {
+                        "component": "menuItem",
+                        "_label": "Narrow",
+                        "on": {
+                          "press": {
+                            "command": "columnWidth",
+                            "target": "#sheet",
+                            "value": 64
+                          }
+                        }
+                      },
+                      "medium": {
+                        "component": "menuItem",
+                        "_label": "Medium",
+                        "on": {
+                          "press": {
+                            "command": "columnWidth",
+                            "target": "#sheet",
+                            "value": 120
+                          }
+                        }
+                      },
+                      "wide": {
+                        "component": "menuItem",
+                        "_label": "Wide",
+                        "on": {
+                          "press": {
+                            "command": "columnWidth",
+                            "target": "#sheet",
+                            "value": 200
+                          }
+                        }
+                      },
+                      "lineReset": {
+                        "component": "divider"
+                      },
+                      "reset": {
+                        "component": "menuItem",
+                        "_label": "Default",
+                        "on": {
+                          "press": {
+                            "command": "columnWidth",
+                            "target": "#sheet",
+                            "value": "reset"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "lineFormat": {
+                "component": "divider"
+              },
               "insert": {
                 "component": "menu",
                 "anchor": "end",
@@ -874,7 +2024,7 @@
     }
   },
   "@version": {
-    "version": "3.9.0",
-    "hash": "sha256:24fc3464d898f929ca13c62ff8b03c003b4ccb0b8744663d9bc26c3bd1dba4db"
+    "version": "4.0.0",
+    "hash": "sha256:ff9824d30e3ccdb7726a28fe09e3fbac053e9d94538e8c849bae7fc176165764"
   }
 }

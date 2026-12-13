@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **The spreadsheets guide names the border sides and the border, rowHeight and columnWidth commands.** Library seed 4
+  takes the editor with its Borders menu and Format submenu. Test: `src/stateui` (the seed digest).
 - **Fix: a page no longer flips between two layouts at some widths.** A page's scroller (`.page-app > .stateui-panel`,
   and a filled site page's) keeps the scrollbar's room with `scrollbar-gutter: stable`. Before, at a width where a
   layout collapsing below `md` made the page short enough to lose its scrollbar, the scrollbar's 15px moved it back
