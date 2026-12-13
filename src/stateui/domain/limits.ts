@@ -1,13 +1,11 @@
 import type { UiBuildError } from './UiBuildError.js';
 import type { UiDocument } from './UiApp.js';
+import { MAX_DOCUMENT_BYTES, MAX_NODES as MAX_NODE_COUNT } from '@punyts/stateui-app/core';
 import { isJsonObject } from './JsonValue.js';
 import type { JsonValue } from './JsonValue.js';
 
-/** Largest serialised document, in UTF-8 bytes (1 MiB). Matches `MAX_DOCUMENT_BYTES` of `@punyts/stateui-app` */
-export const MAX_DOCUMENT_BYTES = 1024 * 1024;
-
-/** Most nodes in a document, counting `app` and every composed tree. Matches `MAX_NODES` of `@punyts/stateui-app` */
-export const MAX_NODE_COUNT = 2000;
+/** Largest serialised document and most nodes: stateui-app's limits, so the services and the runtime refuse the same documents */
+export { MAX_DOCUMENT_BYTES, MAX_NODES as MAX_NODE_COUNT } from '@punyts/stateui-app/core';
 
 /** Most operations in one `writeApp` call */
 export const MAX_OPERATIONS_PER_WRITE = 50;
