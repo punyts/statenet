@@ -561,16 +561,264 @@
           }
         }
       },
-      "sheet": {
-        "component": "sheet",
-        "@id": "sheet",
-        "columnCount": 10,
-        "rowCount": 100,
+      "grid": {
+        "component": "menu",
+        "anchor": "pointer",
+        "_label": "Cell actions",
         "placement": {
           "grow": 1,
           "height": "36rem"
         },
-        "cells": {}
+        "trigger": {
+          "component": "sheet",
+          "@id": "sheet",
+          "columnCount": 10,
+          "rowCount": 100,
+          "cells": {}
+        },
+        "children": {
+          "cut": {
+            "component": "menuItem",
+            "_label": "Cut",
+            "icon": "cut",
+            "on": {
+              "press": {
+                "command": "cut",
+                "target": "#sheet"
+              }
+            },
+            "shortcut": "Ctrl+X"
+          },
+          "copy": {
+            "component": "menuItem",
+            "_label": "Copy",
+            "icon": "copy",
+            "on": {
+              "press": {
+                "command": "copy",
+                "target": "#sheet"
+              }
+            },
+            "shortcut": "Ctrl+C"
+          },
+          "paste": {
+            "component": "menuItem",
+            "_label": "Paste",
+            "icon": "clipboard",
+            "on": {
+              "press": {
+                "command": "paste",
+                "target": "#sheet"
+              }
+            },
+            "shortcut": "Ctrl+V"
+          },
+          "insert": {
+            "component": "menu",
+            "anchor": "end",
+            "_label": "Insert",
+            "trigger": {
+              "component": "menuItem",
+              "_label": "Insert",
+              "icon": "table-plus"
+            },
+            "children": {
+              "rowAbove": {
+                "component": "menuItem",
+                "_label": "Row above",
+                "icon": "row-insert-top",
+                "on": {
+                  "press": {
+                    "command": "insertRows",
+                    "target": "#sheet"
+                  }
+                },
+                "<-hidden": "#sheet.wholeColumns"
+              },
+              "rowBelow": {
+                "component": "menuItem",
+                "_label": "Row below",
+                "icon": "row-insert-bottom",
+                "on": {
+                  "press": {
+                    "command": "insertRows",
+                    "target": "#sheet",
+                    "value": "after"
+                  }
+                },
+                "<-hidden": "#sheet.wholeColumns"
+              },
+              "columnLeft": {
+                "component": "menuItem",
+                "_label": "Column left",
+                "icon": "column-insert-left",
+                "on": {
+                  "press": {
+                    "command": "insertColumns",
+                    "target": "#sheet"
+                  }
+                },
+                "<-hidden": "#sheet.wholeRows"
+              },
+              "columnRight": {
+                "component": "menuItem",
+                "_label": "Column right",
+                "icon": "column-insert-right",
+                "on": {
+                  "press": {
+                    "command": "insertColumns",
+                    "target": "#sheet",
+                    "value": "after"
+                  }
+                },
+                "<-hidden": "#sheet.wholeRows"
+              }
+            }
+          },
+          "remove": {
+            "component": "menu",
+            "anchor": "end",
+            "_label": "Delete",
+            "trigger": {
+              "component": "menuItem",
+              "_label": "Delete",
+              "icon": "table-minus"
+            },
+            "children": {
+              "deleteRows": {
+                "component": "menuItem",
+                "_label": "Rows",
+                "icon": "row-remove",
+                "on": {
+                  "press": {
+                    "command": "deleteRows",
+                    "target": "#sheet"
+                  }
+                },
+                "<-hidden": "#sheet.wholeColumns"
+              },
+              "deleteColumns": {
+                "component": "menuItem",
+                "_label": "Columns",
+                "icon": "column-remove",
+                "on": {
+                  "press": {
+                    "command": "deleteColumns",
+                    "target": "#sheet"
+                  }
+                },
+                "<-hidden": "#sheet.wholeRows"
+              }
+            }
+          },
+          "sortFilter": {
+            "component": "menu",
+            "anchor": "end",
+            "_label": "Sort and filter",
+            "trigger": {
+              "component": "menuItem",
+              "_label": "Sort and filter",
+              "icon": "arrows-sort"
+            },
+            "children": {
+              "sortUp": {
+                "component": "menuItem",
+                "_label": "Sort A to Z",
+                "icon": "sort-ascending",
+                "on": {
+                  "press": {
+                    "command": "sort",
+                    "target": "#sheet",
+                    "value": "ascending"
+                  }
+                },
+                "<-hidden": "#sheet.wholeRows"
+              },
+              "sortDown": {
+                "component": "menuItem",
+                "_label": "Sort Z to A",
+                "icon": "sort-descending",
+                "on": {
+                  "press": {
+                    "command": "sort",
+                    "target": "#sheet",
+                    "value": "descending"
+                  }
+                },
+                "<-hidden": "#sheet.wholeRows"
+              },
+              "filter": {
+                "component": "menuItem",
+                "_label": "Filter by this value",
+                "icon": "filter",
+                "on": {
+                  "press": {
+                    "command": "filter",
+                    "target": "#sheet"
+                  }
+                },
+                "<-hidden": "#sheet.wholeColumns"
+              },
+              "clearFilter": {
+                "component": "menuItem",
+                "_label": "Clear filter",
+                "icon": "filter-off",
+                "on": {
+                  "press": {
+                    "command": "clearFilter",
+                    "target": "#sheet"
+                  }
+                }
+              }
+            }
+          },
+          "freeze": {
+            "component": "menuItem",
+            "_label": "Freeze up to here",
+            "icon": "snowflake",
+            "on": {
+              "press": {
+                "command": "freeze",
+                "target": "#sheet"
+              }
+            }
+          },
+          "clearing": {
+            "component": "menu",
+            "anchor": "end",
+            "_label": "Clear",
+            "trigger": {
+              "component": "menuItem",
+              "_label": "Clear",
+              "icon": "eraser"
+            },
+            "children": {
+              "clear": {
+                "component": "menuItem",
+                "_label": "Contents",
+                "icon": "eraser",
+                "on": {
+                  "press": {
+                    "command": "clear",
+                    "target": "#sheet"
+                  }
+                },
+                "shortcut": "Delete"
+              },
+              "clearFormat": {
+                "component": "menuItem",
+                "_label": "Formatting",
+                "icon": "clear-formatting",
+                "on": {
+                  "press": {
+                    "command": "clearFormat",
+                    "target": "#sheet"
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -580,13 +828,17 @@
       "description": "The formatting controls, each linked to #sheet.style or sending a command to #sheet"
     },
     "cells": {
-      "path": "children.sheet.cells",
+      "path": "children.grid.trigger.cells",
       "description": "The cells by address, each { input, style }"
+    },
+    "menu": {
+      "path": "children.grid.children",
+      "description": "The context menu of a right press on a cell, row or column header: menu items and submenus (a menu with anchor end and a menuItem trigger) sending commands to #sheet, hidden by #sheet.wholeRows or #sheet.wholeColumns"
     }
   },
   "params": {},
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:aa328b44724c00ff3e1fb9647e9db8f790f958673849455a884ba69d9acbb200"
+    "version": "3.0.0",
+    "hash": "sha256:e5c23f6ce14c1ff6c09cc4028cbeeeb6cf4566ac6059df9c74bdaf035cbd699d"
   }
 }
