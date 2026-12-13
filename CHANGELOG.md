@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **The spreadsheets guide covers fills, undo and the new functions.** The `spreadsheets` topic names the conditional, lookup and date functions, `$` and how pasted and filled formulas move, `#N/A`, `undoEdit`, `redoEdit` and `fill`; library seed 4 carries `universal.sheets.editor@1.1.0` and `universal.sheets.preview@1.1.0`. Test: the library seed check (`npm run library:check -w @punyts/stateui-mcp`).
 - **Duotone and tritone colour each shape's parts.** The theme org's diagram schemes set the slots' second and third tones: duotone a shape's body in the accent and its parts in the secondary, tritone its details in the tertiary. The `colours` guide topic describes the tones. Test: `src/stateui/config/seeds.test.ts`.
 - **A `spreadsheets` guide topic.** Cells and formulas, styles on columns, rows and cells, the `style` and `input` links a toolbar uses, and the editor pattern. Library seed 4 holds the `universal.sheets` pattern, preview and bundle. Test: stateui-mcp `src/infrastructure/mcp/instructions.test.ts`.
 - **The outline test names a modal for the removed drawer.** Test: `src/stateui/application/outline/formatOutline.test.ts`.

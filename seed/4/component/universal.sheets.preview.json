@@ -37,6 +37,38 @@
               "wrap": true
             },
             "children": {
+              "undo": {
+                "component": "button",
+                "size": "sm",
+                "variant": "ghost",
+                "_title": "Undo",
+                "icon": "arrow-back-up",
+                "iconPosition": "only",
+                "on": {
+                  "press": {
+                    "command": "undoEdit",
+                    "target": "#sheet"
+                  }
+                }
+              },
+              "redo": {
+                "component": "button",
+                "size": "sm",
+                "variant": "ghost",
+                "_title": "Redo",
+                "icon": "arrow-forward-up",
+                "iconPosition": "only",
+                "on": {
+                  "press": {
+                    "command": "redoEdit",
+                    "target": "#sheet"
+                  }
+                }
+              },
+              "lineU": {
+                "component": "divider",
+                "orientation": "vertical"
+              },
               "bold": {
                 "component": "toggleButton",
                 "size": "sm",
@@ -429,7 +461,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:592631618453db7f4714ea2e850b36f170d98e7b098b410a49218fa9afd1ca7f"
+    "version": "1.1.0",
+    "hash": "sha256:e611e8ec4af72fd20305d1e70158bf34ed111c43bd1f3dd41d5cceb5524236c0"
   }
 }
