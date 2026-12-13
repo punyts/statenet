@@ -92,10 +92,10 @@ describe('formatOutline', () => {
     it('should show hidden and closed nodes with marks', () => {
         const root: JsonObject = {
             component: 'stack',
-            children: { a: { component: 'text', hidden: true }, b: { component: 'drawer', hidden: true, open: false } }
+            children: { a: { component: 'text', hidden: true }, b: { component: 'modal', hidden: true, open: false } }
         };
 
-        expect(lines(root).slice(1)).toEqual(['  text a (hidden)', '  drawer b (hidden, closed)']);
+        expect(lines(root).slice(1)).toEqual(['  text a (hidden)', '  modal b (hidden, closed)']);
     });
 
     it('should let the snapshot reopen a closed node', () => {

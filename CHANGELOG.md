@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **The outline test names a modal for the removed drawer.** Test: `src/stateui/application/outline/formatOutline.test.ts`.
 - **The shapes showcase brings its scheme themes.** `shapeStarters()` adds the shapes org's `shape-showcase-*` themes
   beside the apps. Test: `src/stateui/config/seeds.test.ts`.
 - **A `colours` guide topic.** When to use accent, secondary and tertiary, meaning colours for status only, `category`

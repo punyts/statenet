@@ -16,24 +16,30 @@
     "_title": "Records",
     "children": {
       "empty": {
-        "component": "emptyState",
-        "icon": "folder-open",
-        "_title": "No records yet",
-        "_text": "Add the first record, or import a file of them.",
-        "actions": {
-          "component": "toolbar",
-          "align": "center",
-          "children": {
-            "add": {
-              "component": "button",
-              "icon": "plus",
-              "_title": "Add a record"
-            },
-            "import": {
-              "component": "button",
-              "variant": "outline",
-              "icon": "upload",
-              "_title": "Import"
+        "component": "universal.composed.emptyState",
+        "children": {
+          "icon": {
+            "name": "folder-open"
+          },
+          "title": {
+            "_text": "No records yet"
+          },
+          "text": {
+            "_text": "Add the first record, or import a file of them."
+          },
+          "actions": {
+            "children": {
+              "add": {
+                "component": "button",
+                "icon": "plus",
+                "_title": "Add a record"
+              },
+              "import": {
+                "component": "button",
+                "variant": "outline",
+                "icon": "upload",
+                "_title": "Import"
+              }
             }
           }
         }
@@ -42,7 +48,7 @@
   },
   "slots": {
     "actions": {
-      "path": "children.empty.actions.children",
+      "path": "children.empty.children.actions.children",
       "description": "The first actions"
     }
   },
@@ -57,7 +63,7 @@
     }
   },
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:7317634a0c6907d427058b439b397c697c688cd68d3ba2274b17ef9cf295b890"
+    "version": "2.0.0",
+    "hash": "sha256:a31d92b8f4ccc26462e56a632196fa545587be8e98ea46a45344732f79214846"
   }
 }

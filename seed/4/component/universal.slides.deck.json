@@ -87,8 +87,137 @@
                   "<-narration": "#deck.narration"
                 },
                 "look": {
-                  "component": "deckLook",
-                  "<-accent": "#deck.accent"
+                  "component": "panel",
+                  "bordered": true,
+                  "padding": "md",
+                  "_title": "Style",
+                  "layout": {
+                    "type": "column",
+                    "gap": "sm"
+                  },
+                  "children": {
+                    "theme": {
+                      "component": "panel",
+                      "padding": "none",
+                      "hidden": true,
+                      "layout": {
+                        "type": "row",
+                        "align": "center",
+                        "gap": "sm",
+                        "wrap": true
+                      },
+                      "children": {
+                        "label": {
+                          "component": "text",
+                          "textRole": "caption",
+                          "muted": true,
+                          "_text": "Theme",
+                          "placement": {
+                            "minWidth": "3.75rem"
+                          }
+                        },
+                        "pick": {
+                          "component": "segmented",
+                          "size": "sm",
+                          "_label": "Theme",
+                          "<-value": "#deck.themeName",
+                          "options": {}
+                        }
+                      }
+                    },
+                    "mode": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "align": "center",
+                        "gap": "sm",
+                        "wrap": true
+                      },
+                      "children": {
+                        "label": {
+                          "component": "text",
+                          "textRole": "caption",
+                          "muted": true,
+                          "_text": "Mode",
+                          "placement": {
+                            "minWidth": "3.75rem"
+                          }
+                        },
+                        "pick": {
+                          "component": "segmented",
+                          "size": "sm",
+                          "_label": "Mode",
+                          "<-value": "#deck.mode",
+                          "options": {
+                            "light": {
+                              "_label": "Light"
+                            },
+                            "dark": {
+                              "_label": "Dark"
+                            },
+                            "contrast": {
+                              "_label": "High contrast"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "accent": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "row",
+                        "align": "center",
+                        "gap": "sm",
+                        "wrap": true
+                      },
+                      "children": {
+                        "label": {
+                          "component": "text",
+                          "textRole": "caption",
+                          "muted": true,
+                          "_text": "Accent",
+                          "placement": {
+                            "minWidth": "3.75rem"
+                          }
+                        },
+                        "pick": {
+                          "component": "segmented",
+                          "size": "sm",
+                          "iconOnly": true,
+                          "_label": "Accent",
+                          "<-value": "#deck.accent",
+                          "options": {
+                            "theme": {
+                              "_label": "The theme accent",
+                              "swatch": "accent"
+                            },
+                            "one": {
+                              "_label": "Accent 1",
+                              "swatch": "1"
+                            },
+                            "two": {
+                              "_label": "Accent 2",
+                              "swatch": "2"
+                            },
+                            "three": {
+                              "_label": "Accent 3",
+                              "swatch": "3"
+                            },
+                            "four": {
+                              "_label": "Accent 4",
+                              "swatch": "4"
+                            },
+                            "five": {
+                              "_label": "Accent 5",
+                              "swatch": "6"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -326,6 +455,10 @@
     "slides": {
       "path": "children",
       "description": "The slides, in order: universal.slides layouts or slide nodes; placement _slide names one and _notes holds its speaker notes"
+    },
+    "themes": {
+      "path": "presenter.children.top.children.side.children.look.children.theme.children.pick.options",
+      "description": "The themes the style panel offers, keyed by the names of the app's themes, each with a _label; set the theme row's hidden (presenter.children.top.children.side.children.look.children.theme.hidden) to false to show them"
     }
   },
   "params": {
@@ -347,7 +480,7 @@
     }
   },
   "@version": {
-    "version": "3.2.0",
-    "hash": "sha256:3a20312afe092d482245d14a87843e8707ffe5cdc0362dce76c656487166d242"
+    "version": "4.0.0",
+    "hash": "sha256:c5a3bf7e3d83ac7934cf7b7f5ef39bdf98e0bda7ded4b685f8407375994055ca"
   }
 }

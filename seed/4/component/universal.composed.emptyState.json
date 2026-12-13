@@ -1,0 +1,81 @@
+{
+  "@part": {
+    "id": "3a1c624b-a704-5654-8764-b896e4a9b3d9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "padding": "lg",
+    "layout": {
+      "type": "column",
+      "align": "center",
+      "gap": "md"
+    },
+    "children": {
+      "icon": {
+        "component": "icon",
+        "name": "inbox",
+        "size": "lg",
+        "decorative": true
+      },
+      "title": {
+        "component": "text",
+        "element": "p",
+        "textRole": "heading",
+        "align": "center",
+        "_text": "Nothing here yet"
+      },
+      "text": {
+        "component": "text",
+        "element": "p",
+        "muted": true,
+        "align": "center",
+        "_text": "Add the first one to see it here.",
+        "placement": {
+          "maxWidth": "36rem"
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "center",
+        "overflow": "wrap",
+        "children": {}
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.icon.name",
+      "description": "The icon shown above the title"
+    },
+    {
+      "path": "children.icon.hidden",
+      "description": "Leaves the icon out"
+    },
+    {
+      "path": "children.title._text",
+      "description": "The title: what is missing"
+    },
+    {
+      "path": "children.text._text",
+      "description": "The text under the title: why, or what to do"
+    },
+    {
+      "path": "children.actions.children",
+      "description": "The buttons under the text, such as one that adds the first item"
+    }
+  ],
+  "summary": "What a list, table or page shows when it has no content: an icon, a title, a text and actions",
+  "category": "feedback",
+  "purposes": [
+    "say that a list or cart is empty",
+    "offer a way back when there is nothing to show",
+    "invite the user to add a first item",
+    "explain why a search found no results"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e1b7322582aac0808d1ad3593bd37ceff1c0230a654f4d2e7c71b907fa576554"
+  }
+}
