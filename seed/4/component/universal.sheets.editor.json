@@ -1,0 +1,435 @@
+{
+  "@part": {
+    "id": "6e35d162-1e4e-5c3c-a9ff-a67d9bb7a225",
+    "kind": "patterns",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "kind": "screen",
+  "summary": "A spreadsheet to view and edit: a formatting toolbar, a formula bar and a sheet of cells with formulas",
+  "purposes": [
+    "spreadsheet editor with formulas",
+    "budget or ledger in a grid of cells",
+    "format cells, rows and columns of a sheet"
+  ],
+  "tree": {
+    "component": "panel",
+    "padding": "sm",
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "toolbar": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "bold": {
+            "component": "toggleButton",
+            "size": "sm",
+            "variant": "ghost",
+            "_text": "Bold",
+            "icon": "bold",
+            "iconPosition": "only",
+            "<-pressed": "#sheet.style.bold"
+          },
+          "italic": {
+            "component": "toggleButton",
+            "size": "sm",
+            "variant": "ghost",
+            "_text": "Italic",
+            "icon": "italic",
+            "iconPosition": "only",
+            "<-pressed": "#sheet.style.italic"
+          },
+          "underline": {
+            "component": "toggleButton",
+            "size": "sm",
+            "variant": "ghost",
+            "_text": "Underline",
+            "icon": "underline",
+            "iconPosition": "only",
+            "<-pressed": "#sheet.style.underline"
+          },
+          "strike": {
+            "component": "toggleButton",
+            "size": "sm",
+            "variant": "ghost",
+            "_text": "Strikethrough",
+            "icon": "strikethrough",
+            "iconPosition": "only",
+            "<-pressed": "#sheet.style.strike"
+          },
+          "lineA": {
+            "component": "divider",
+            "orientation": "vertical"
+          },
+          "align": {
+            "component": "segmented",
+            "_label": "Alignment",
+            "iconOnly": true,
+            "options": {
+              "start": {
+                "_label": "Align left",
+                "icon": "align-left"
+              },
+              "center": {
+                "_label": "Centre",
+                "icon": "align-center"
+              },
+              "end": {
+                "_label": "Align right",
+                "icon": "align-right"
+              }
+            },
+            "<-value": "#sheet.style.align"
+          },
+          "wrap": {
+            "component": "toggleButton",
+            "size": "sm",
+            "variant": "ghost",
+            "_text": "Wrap text",
+            "icon": "text-wrap",
+            "iconPosition": "only",
+            "<-pressed": "#sheet.style.wrap"
+          },
+          "lineB": {
+            "component": "divider",
+            "orientation": "vertical"
+          },
+          "color": {
+            "component": "select",
+            "size": "sm",
+            "_label": "Text colour",
+            "options": {
+              "default": {
+                "_label": "Text"
+              },
+              "muted": {
+                "_label": "Muted"
+              },
+              "accent": {
+                "_label": "Accent"
+              },
+              "danger": {
+                "_label": "Red"
+              },
+              "success": {
+                "_label": "Green"
+              },
+              "warning": {
+                "_label": "Amber"
+              },
+              "info": {
+                "_label": "Blue"
+              },
+              "data1": {
+                "_label": "Data 1"
+              },
+              "data2": {
+                "_label": "Data 2"
+              },
+              "data3": {
+                "_label": "Data 3"
+              },
+              "data4": {
+                "_label": "Data 4"
+              },
+              "data5": {
+                "_label": "Data 5"
+              },
+              "data6": {
+                "_label": "Data 6"
+              },
+              "data7": {
+                "_label": "Data 7"
+              },
+              "data8": {
+                "_label": "Data 8"
+              }
+            },
+            "<-value": "#sheet.style.color"
+          },
+          "fill": {
+            "component": "select",
+            "size": "sm",
+            "_label": "Fill",
+            "options": {
+              "none": {
+                "_label": "No fill"
+              },
+              "neutral": {
+                "_label": "Grey"
+              },
+              "accent": {
+                "_label": "Accent"
+              },
+              "danger": {
+                "_label": "Red"
+              },
+              "success": {
+                "_label": "Green"
+              },
+              "warning": {
+                "_label": "Amber"
+              },
+              "info": {
+                "_label": "Blue"
+              },
+              "data1": {
+                "_label": "Data 1"
+              },
+              "data2": {
+                "_label": "Data 2"
+              },
+              "data3": {
+                "_label": "Data 3"
+              },
+              "data4": {
+                "_label": "Data 4"
+              },
+              "data5": {
+                "_label": "Data 5"
+              },
+              "data6": {
+                "_label": "Data 6"
+              },
+              "data7": {
+                "_label": "Data 7"
+              },
+              "data8": {
+                "_label": "Data 8"
+              }
+            },
+            "<-value": "#sheet.style.fill"
+          },
+          "border": {
+            "component": "select",
+            "size": "sm",
+            "_label": "Border",
+            "options": {
+              "none": {
+                "_label": "No border"
+              },
+              "box": {
+                "_label": "Box"
+              },
+              "top": {
+                "_label": "Top"
+              },
+              "bottom": {
+                "_label": "Bottom"
+              }
+            },
+            "<-value": "#sheet.style.border"
+          },
+          "lineC": {
+            "component": "divider",
+            "orientation": "vertical"
+          },
+          "format": {
+            "component": "select",
+            "size": "sm",
+            "_label": "Number format",
+            "options": {
+              "general": {
+                "_label": "General"
+              },
+              "number": {
+                "_label": "Number"
+              },
+              "currency": {
+                "_label": "Currency"
+              },
+              "percent": {
+                "_label": "Percent"
+              },
+              "date": {
+                "_label": "Date"
+              },
+              "text": {
+                "_label": "Text"
+              }
+            },
+            "<-value": "#sheet.style.format"
+          },
+          "fewer": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Fewer decimals",
+            "icon": "minus",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "format",
+                "target": "#sheet",
+                "value": {
+                  "decimals": "less"
+                }
+              }
+            }
+          },
+          "more": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "More decimals",
+            "icon": "plus",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "format",
+                "target": "#sheet",
+                "value": {
+                  "decimals": "more"
+                }
+              }
+            }
+          },
+          "clearFormat": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Clear formatting",
+            "icon": "clear-formatting",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "clearFormat",
+                "target": "#sheet"
+              }
+            }
+          },
+          "lineD": {
+            "component": "divider",
+            "orientation": "vertical"
+          },
+          "insertRows": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Insert rows",
+            "icon": "row-insert-bottom",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "insertRows",
+                "target": "#sheet"
+              }
+            }
+          },
+          "deleteRows": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Delete rows",
+            "icon": "row-remove",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "deleteRows",
+                "target": "#sheet"
+              }
+            }
+          },
+          "insertColumns": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Insert columns",
+            "icon": "column-insert-right",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "insertColumns",
+                "target": "#sheet"
+              }
+            }
+          },
+          "deleteColumns": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Delete columns",
+            "icon": "column-remove",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "deleteColumns",
+                "target": "#sheet"
+              }
+            }
+          }
+        }
+      },
+      "formulaBar": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "range": {
+            "component": "text",
+            "<-_text": "#sheet.range",
+            "placement": {
+              "basis": "5rem",
+              "shrink": 0
+            }
+          },
+          "fx": {
+            "component": "icon",
+            "name": "math-function",
+            "size": "sm"
+          },
+          "input": {
+            "component": "input",
+            "_label": "Cell input",
+            "<-value": "#sheet.input",
+            "placement": {
+              "grow": 1
+            },
+            "on": {
+              "change": {
+                "command": "enter",
+                "target": "#sheet"
+              }
+            }
+          }
+        }
+      },
+      "sheet": {
+        "component": "sheet",
+        "@id": "sheet",
+        "columnCount": 10,
+        "rowCount": 100,
+        "placement": {
+          "grow": 1,
+          "height": "36rem"
+        },
+        "cells": {}
+      }
+    }
+  },
+  "slots": {
+    "toolbar": {
+      "path": "children.toolbar.children",
+      "description": "The formatting controls, each linked to #sheet.style or sending a command to #sheet"
+    },
+    "cells": {
+      "path": "children.sheet.cells",
+      "description": "The cells by address, each { input, style }"
+    }
+  },
+  "params": {},
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b218cab773881bdeec935daddeb9fc175393c68a1a684f38377fb0d5ec12f914"
+  }
+}
