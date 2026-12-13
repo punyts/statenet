@@ -1,6 +1,6 @@
 import type { ConnectionStore } from '../stores/index.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { PART_KEYS } from '../../stateui/index.js';
+import { LIBRARY_ADDRESS_OWNER, PART_KEYS } from '../../stateui/index.js';
 import type { StateUiServices } from '../../stateui/index.js';
 import type { UiToolDefinition } from '../../stateui/index.js';
 import type { User } from '../accounts/identity.js';
@@ -19,6 +19,9 @@ import { FACET_KINDS, isFacetKind, namedFacets, resolveModel, resolveTheme } fro
 import type { FacetedTheme } from '@punyts/stateui-app/core';
 import { CodeRefusal, MOST_OPERATIONS, batches, codePath, componentsOf, logicOperations as logicCodeOperations, modelOperations, sameJson, themeOperations, treeOperations } from './codeDiff.js';
 import type { LocaleLibrary } from '../locale/localeInfo.js';
+import { bindingOfSample, freeName, isLibraryLayer, LAYER_ICONS, libraryBlocks, themeBlocks } from './blocks.js';
+import type { Block } from './blocks.js';
+import { themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
 
 type JsonRecord = Record<string, unknown>;
 type AppPart = NonNullable<Awaited<ReturnType<StateUiServices['instanceViews']['find']>>>;
@@ -69,6 +72,8 @@ export interface ViewRouteContext {
     readonly shapes: Shapes;
     /** The component library as the Locale view reads it: the components, the languages they ship and their overlays */
     readonly locale: LocaleLibrary;
+    /** The path data of icons by name, those of the runtime's core set left out */
+    readonly iconPaths: (names: readonly string[]) => Readonly<Record<string, string>>;
     readonly report: (message: string, fields?: Record<string, unknown>) => void;
 }
 
@@ -1012,6 +1017,72 @@ export function viewRoutes(context: ViewRouteContext) {
         }
     }
 
+    /**
+     * The library's blocks of a layer for the editor's Blocks modal (docs/design/magnetic-editor-blocks.md): the screen
+     * patterns, the theme org's presets, the sample datasets or the logic modules, each with its card's words and icon
+     */
+    async function blocks(place: ViewPlace, layer: string | null): Promise<JsonRecord> {
+        if (!isLibraryLayer(layer)) throw new Refused(400, 'Say screens, themes, data or logic.');
+        if (layer === 'themes') return { layer, blocks: themeBlocks(themeOrgPresets().presets()) as unknown as JsonRecord[], icons: context.iconPaths([LAYER_ICONS.themes]) };
+        const releases = place.services.libraryReleases;
+        if (releases === undefined) return { layer, blocks: [], icons: {} };
+        const kinds = layer === 'screens' ? (['patterns'] as const) : layer === 'data' ? (['data'] as const) : (['logic'] as const);
+        const library = releases.owners.find((owner) => owner.address === LIBRARY_ADDRESS_OWNER)?.id;
+        const listed: Block[] = libraryBlocks(layer, await releases.latest(kinds), (release) => releases.ownerIdOf(release) === library, (release) => releases.fromOf(release));
+        return { layer, blocks: listed as unknown as JsonRecord[], icons: context.iconPaths([LAYER_ICONS[layer]]) };
+    }
+
+    /**
+     * A press of a block the server makes whole, at the revision the page holds: a theme preset becomes a theme of the
+     * owner's, the app's default; a sample dataset of the library is written as a dataset of the owner's with its records
+     * (its model linked from the library) under a name of the owner's, and bound in the app by the name the library's screens read it under (`sampleCashEntries`
+     * as `cashEntries`). Pressed again, it is bound once
+     */
+    async function useBlock(place: ViewPlace, body: JsonRecord): Promise<JsonRecord> {
+        const name = typeof body['name'] === 'string' ? body['name'] : '';
+        switch (body['layer']) {
+            case 'themes': {
+                if (!themePresetChoices().some((each) => each.name === name)) throw new Refused(404, 'No theme preset with that name.');
+                const revision = await madeAt(place, body);
+                // A theme name is lower case and dashes: nightOwl's theme is night-owl, then night-owl-2…
+                const existing = new Set((await place.services.parts.list('themes')).map((part) => part.name));
+                const made = freeName(name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(), (each) => existing.has(each));
+                await call(place.services, 'ui_theme_create', { name: made, preset: name });
+                const appRevision = await useInApp(place, revision, (uses) => ({ ...uses, themes: [made, ...(Array.isArray(uses['themes']) ? uses['themes'].filter((each) => each !== made) : [])] }));
+                return { theme: made, appRevision };
+            }
+            case 'data': {
+                const releases = place.services.libraryReleases;
+                const library = releases?.owners.find((owner) => owner.address === LIBRARY_ADDRESS_OWNER)?.id;
+                const release = releases === undefined ? undefined : (await releases.latest(['data'])).find((each) => each.name === name && releases.ownerIdOf(each) === library);
+                const model = release?.body['model'];
+                if (release === undefined || typeof model !== 'string') throw new Refused(404, 'No library dataset with that name.');
+                const revision = await madeAt(place, body);
+                const wanted = bindingOfSample(name);
+                const uses = usesOf(await appNow(place));
+                const data = isRecord(uses['data']) ? uses['data'] : {};
+                // The app binds a dataset of the sample's model by the sample's name already: it is not made twice
+                const bound = data[wanted];
+                const held = isRecord(bound) && typeof bound['dataset'] === 'string' ? await place.services.parts.findByName('data', bound['dataset']) : undefined;
+                if (held !== undefined && (held.body as unknown as JsonRecord)['model'] === model) return { path: `$.data.${wanted}`, appRevision: revision };
+                // The model linked from the library (a dataset is never taken alone), then a dataset of the owner's with the
+                // sample's records, under a name of its own
+                if ((await place.services.parts.findByName('models', model)) === undefined) await call(place.services, 'ui_version', { take: 'link', from: `library.model.${model}` });
+                const taken = new Set((await place.services.parts.list('data')).map((part) => part.name));
+                const dataset = freeName(wanted.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase(), (each) => taken.has(each));
+                const records = isRecord(release.body['records']) ? release.body['records'] : {};
+                const operations = Object.entries(records).slice(0, MOST_RECORDS).map(([key, value]) => ({ op: 'set', path: key, value }));
+                await call(place.services, 'ui_data_write', { dataset, model, operations });
+                let binding = wanted;
+                for (let index = 2; Object.hasOwn(data, binding); index++) binding = `${wanted}${index}`;
+                const appRevision = await useInApp(place, revision, (now) => ({ ...now, data: { ...(isRecord(now['data']) ? now['data'] : {}), [binding]: { dataset } } }));
+                return { path: `$.data.${binding}`, appRevision };
+            }
+            default:
+                throw new Refused(400, 'Say themes or data: screens and logic are asked of the agent.');
+        }
+    }
+
     /** Answers `/views/<what>`; true when it was one */
     return async (request: IncomingMessage, response: ServerResponse, method: string, what: string, place: ViewPlace): Promise<boolean> => {
         const url = new URL(request.url ?? '/', 'http://localhost');
@@ -1070,6 +1141,12 @@ export function viewRoutes(context: ViewRouteContext) {
                     answer = await changeCode(place, isRecord(read) ? read : {});
                     break;
                 }
+                case 'GET blocks':
+                    answer = await blocks(place, url.searchParams.get('layer'));
+                    break;
+                case 'POST blocks':
+                    answer = await useBlock(place, await body());
+                    break;
                 case 'GET logic':
                     answer = await logic(place);
                     break;

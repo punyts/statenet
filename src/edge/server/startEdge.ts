@@ -2,7 +2,7 @@ import type { BundleTerms } from '@punyts/stateui-app/core';
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
-import { buildServerInstructions, createAgentTools, createStateUiServices } from '../../stateui/index.js';
+import { buildServerInstructions, createAgentTools, createStateUiServices, StateUiComponentCatalog } from '../../stateui/index.js';
 import { appNamespace, defaultsPersonOf, starterId } from '../../stateui/index.js';
 import type { GrantKeys, HttpTenant, NetworkListener, PreviewBrowser, TenantAnswer, UiToolDefinition } from '../../stateui/index.js';
 import type { StateUiServices } from '../../stateui/index.js';
@@ -139,6 +139,8 @@ const MAX_AGENT_CALL_BYTES = 10 * 1024 * 1024;
 const MAX_TURN_BYTES = 16_384;
 const MAX_REQUEST_CHARS = 4000;
 /** The routes of the editor's inspector under `/edit/<id>` */
+/** The icons of the editor's layout presets (src/http/inspect.ts, `LAYOUT_ICONS`), sent with the components' */
+const LAYOUT_ICONS = ['layout-columns', 'layout-rows', 'layout-grid', 'layout-board'];
 const INSPECT_ROUTES = new Set(['/node', '/scope', '/nodes', '/components', '/state', '/trace', '/screens']);
 /** The largest node write the inspector sends; its most operations are the tool's (`MAX_NODE_OPERATIONS`) */
 const MAX_NODE_WRITE_BYTES = 65_536;
@@ -955,7 +957,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const homes = new PersonPages(HOME_PAGE, 'home', toolsOf, stamps, () => seedPages, exclusive);
     /** The component library as the Add tab lists it */
     const library = catalogFile.components.filter((component) => component.name !== 'app')
-        .map((component) => ({ name: component.name, category: component.category, summary: component.summary, purposes: component.purposes ?? [], layout: component.layout === true }));
+        .map((component) => ({ name: component.name, category: component.category, summary: component.summary, purposes: component.purposes ?? [], layout: component.layout === true, icon: component.icon ?? 'box' }));
+    /** The icons of the library's cards in the editor's Blocks modal (the layout presets' too) the runtime's core set lacks */
+    const coreIcons = new Set(backend.components.coreIconNames);
+    const libraryIcons = [...new Set([...library.map((component) => component.icon), ...LAYOUT_ICONS])].filter((name) => !coreIcons.has(name));
+    /** The path data of icons by name, those of the runtime's core set left out: the editor writes it with the cards that show them */
+    const iconCatalog = new StateUiComponentCatalog(catalogFile, backend.components.icons);
+    const iconPaths = (names: readonly string[]): Readonly<Record<string, string>> => iconCatalog.iconPaths(names.filter((name) => !coreIcons.has(name)));
     /** The shapes of the library's components by name: their properties, events and commands */
     const shapes: Shapes = Object.fromEntries(catalogFile.components.map((component) => [component.name, component.shape ?? {}]));
     let system: string | undefined;
@@ -1236,6 +1244,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         kept: new EditorViews(stores.editorViews),
         shapes,
         locale: localeTexts,
+        iconPaths,
         report: (message, fields) => options.report.info(message, fields)
     });
     // The beta (docs/design/magnetic-beta.md): one org, joined through a link signed with the server's key
@@ -2720,7 +2729,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             return;
         }
         if (what === '/components' && method === 'GET') {
-            sendJson(response, 200, { categories: COMPONENT_CATEGORIES, components: library, layouts: LAYOUTS });
+            sendJson(response, 200, { categories: COMPONENT_CATEGORIES, components: library, layouts: LAYOUTS, icons: iconPaths(libraryIcons) });
             return;
         }
         if (what === '/state' && method === 'GET') {

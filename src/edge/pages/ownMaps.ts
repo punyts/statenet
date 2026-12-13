@@ -37,6 +37,9 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
             'toolSelect.tone',
             'toolSelectTop.tone'
         ],
+        '$.data.blocks.libraryOpen': [
+            'libraryPane.open'
+        ],
         '$.data.rail.libraryLook': [
             'library.variant',
             'libraryTop.variant'
@@ -219,9 +222,6 @@ export const PAGE_OWN: Readonly<Record<string, Readonly<Record<string, readonly 
         ],
         '$.data.panes.narrowHidden': [
             'narrowPane.hidden'
-        ],
-        '$.data.panes.libraryHidden': [
-            'libraryPane.hidden'
         ],
         '$.data.panes.screensHidden': [
             'screensPane.hidden'

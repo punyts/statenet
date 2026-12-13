@@ -262,6 +262,8 @@ let editorDocument = null;
 let editorId = null;
 let ready = false;
 const pending = [];
+/** The icons the writes held until the editor is ready name */
+const pendingIcons = {};
 const heardListeners = [];
 const raisedListeners = [];
 const readyListeners = [];
@@ -291,10 +293,11 @@ function ed(fields) {
     }
     write(writes);
 }
-function write(writes) {
+/** Writes paths of the editor's data, with the path data of icons by name that the data names (the Blocks cards') */
+function write(writes, icons) {
     if (writes.length === 0) return;
-    if (panel && ready) panel.write(ownWrites(OWN, writes));
-    else pending.push(...writes);
+    if (panel && ready) panel.write(ownWrites(OWN, writes), icons ? { icons } : {});
+    else { pending.push(...writes); if (icons) Object.assign(pendingIcons, icons); }
 }
 /** Writes a list of the editor's data as records by id */
 /**
@@ -371,7 +374,9 @@ async function mountEditor(which) {
             clearTimeout(timer);
             ready = true;
             const queued = ownWrites(OWN, pending.splice(0));
-            if (queued.length > 0) panel.write(queued);
+            const icons = Object.keys(pendingIcons).length > 0 ? { icons: { ...pendingIcons } } : {};
+            for (const name of Object.keys(pendingIcons)) delete pendingIcons[name];
+            if (queued.length > 0) panel.write(queued, icons);
             if (editor.fallback) ed({ notice: T['editor.fallback'], noNotice: false });
             for (const listener of readyListeners) listener();
             resolve();
@@ -620,28 +625,22 @@ async function branchChange(path, body, said) {
     } catch { shareSays(T['chat.requestRefused']); }
 }
 /**
- * The component library beside the rail: shown when the editor opens on a wide window, and after that as the person
- * last left it in this browser. The rail's button is soft while it shows. A fitted board fits again around it (screens.js)
+ * The Blocks modal (docs/design/magnetic-editor-blocks.md): the components and the library's screens, themes, data and
+ * logic, opened by the rail's button or A over the editor. The button is soft while it shows. inspect.js fills it
  */
-let libraryOpen = null;
+let libraryOpen = false;
 let screensOpen = false;
 let connectionsOpen = false;
 let sharedOpen = false;
-function showLibraryPanel(open, remember) {
-    const before = openStart();
+function showLibraryPanel(open) {
+    if (libraryOpen === open) return;
     libraryOpen = open;
-    if (open && screensOpen) showScreensPanel(false);
-    if (open && connectionsOpen) showConnectionsPanel(false);
-    if (open && sharedOpen) showSharedPanel(false);
-    ed({ libraryHidden: !open, libraryLook: open ? 'soft' : 'ghost', libraryTone: open ? 'accent' : 'neutral' });
-    if (remember) { try { localStorage.setItem('magnetic.library', open ? '1' : '0'); } catch { /* storage may be blocked */ } }
-    openEnd(before);
+    ed({ libraryOpen: open, libraryLook: open ? 'soft' : 'ghost', libraryTone: open ? 'accent' : 'neutral' });
 }
 /** The Screens panel takes the library's place beside the rail: opening one closes the other */
 function showScreensPanel(open) {
     const before = openStart();
     screensOpen = open;
-    if (open && libraryOpen) showLibraryPanel(false, false);
     if (open && connectionsOpen) showConnectionsPanel(false);
     if (open && sharedOpen) showSharedPanel(false);
     ed({ screensHidden: !open, screensLook: open ? 'soft' : 'ghost', screensTone: open ? 'accent' : 'neutral' });
@@ -655,7 +654,6 @@ function showScreensPanel(open) {
 function showConnectionsPanel(open) {
     const before = openStart();
     connectionsOpen = open;
-    if (open && libraryOpen) showLibraryPanel(false, false);
     if (open && screensOpen) showScreensPanel(false);
     if (open && sharedOpen) showSharedPanel(false);
     ed({ connectionsHidden: !open, connectionsLook: open ? 'soft' : 'ghost', connectionsTone: open ? 'accent' : 'neutral' });
@@ -693,7 +691,6 @@ async function loadConnections() {
 function showSharedPanel(open) {
     const before = openStart();
     sharedOpen = open;
-    if (open && libraryOpen) showLibraryPanel(false, false);
     if (open && screensOpen) showScreensPanel(false);
     if (open && connectionsOpen) showConnectionsPanel(false);
     ed({ sharedHidden: !open, sharedLook: open ? 'soft' : 'ghost', sharedTone: open ? 'accent' : 'neutral' });
@@ -721,11 +718,6 @@ async function loadShared() {
     list('shared', rows);
     const status = rows.length === 0 ? T['sharedPanel.none'] : '';
     ed({ sharedStatus: status, noSharedStatus: status === '', cannotManageData: sharedManage === null });
-}
-function libraryAtFirst() {
-    let kept = null;
-    try { kept = localStorage.getItem('magnetic.library'); } catch { /* storage may be blocked */ }
-    return kept === null ? !NARROW.matches : kept === '1';
 }
 
 /** The Share, choices, mounts and feedback sheets open under their buttons, one at a time */
@@ -1047,8 +1039,8 @@ heardListeners.push((name, payload) => {
         case 'focusClear': magneticShell.focus.length = 0; showFocus(); return;
         case 'focusRemove': if (typeof value === 'string') removeFocus(value); return;
         case 'tab': if (typeof value === 'string') editorState.tab = value; return;
-        case 'library': showLibraryPanel(!libraryOpen, true); return;
-        case 'libraryClose': showLibraryPanel(false, true); return;
+        case 'library': showLibraryPanel(!libraryOpen); return;
+        case 'libraryClose': showLibraryPanel(false); return;
         case 'screensPanel': showScreensPanel(!screensOpen); return;
         case 'screensClose': showScreensPanel(false); return;
         case 'connectionsPanel': showConnectionsPanel(!connectionsOpen); return;
@@ -1109,8 +1101,8 @@ function freeArea(overlays = true) {
     const bar = box('chatBar');
     const zoomBox = box('zoom');
     const inspector = overlays ? box('inspector') : null;
-    // The library beside the rail, when it shows down the side rather than as a sheet across the bottom
-    const library = !overlays ? null : libraryOpen ? box('library') : screensOpen ? box('screens') : connectionsOpen ? box('connections') : sharedOpen ? box('shared') : null;
+    // The panel beside the rail, when it shows down the side rather than as a sheet across the bottom
+    const library = !overlays ? null : screensOpen ? box('screens') : connectionsOpen ? box('connections') : sharedOpen ? box('shared') : null;
     const left = library && library.height > innerHeight / 2 && library.x < innerWidth / 2 ? library.x + library.width + 24 : upright ? rail.x + rail.width + 24 : 24;
     const top = Math.max(corner ? corner.y + corner.height : 0, rail && !upright ? rail.y + rail.height : 0) + 32;
     const right = (inspector && inspector.height > innerHeight / 2 ? inspector.x : innerWidth) - 24;
@@ -1182,11 +1174,12 @@ const TOOL_KEYS = {
     '-': () => zoom('zoomOut'),
     '0': () => zoom('zoomReset'),
     '1': () => zoom('zoomFit'),
-    a: () => showLibraryPanel(!libraryOpen, true),
+    a: () => showLibraryPanel(!libraryOpen),
     p: () => showScreensPanel(!screensOpen),
     c: () => showConnectionsPanel(!connectionsOpen),
     d: () => showSharedPanel(!sharedOpen),
-    escape: () => { for (const listener of escapeListeners) if (listener()) return true; if (chatOpen) { showChat(false); return true; } return false; }
+    // The Blocks modal first: the page's handling of the key stops the dialog's own cancel
+    escape: () => { if (libraryOpen) { showLibraryPanel(false); return true; } for (const listener of escapeListeners) if (listener()) return true; if (chatOpen) { showChat(false); return true; } return false; }
 };
 /** What Escape lets go of, in turn: inspect.js adds placing and the selection, screens.js the selected screen */
 const escapeListeners = [];
@@ -1495,6 +1488,10 @@ const magneticShell = {
      * far are
      */
     revision: () => appRevision,
+    /** Sends a request to the agent as if typed in the chat bar: the Blocks modal asks for a library screen or module */
+    request: (text) => sendRequest(text),
+    /** Shows or hides the Blocks modal */
+    showBlocks: (open) => showLibraryPanel(open),
     revised,
     readRevision,
     onRevision: (listener) => revisionListeners.push(listener),
@@ -1526,7 +1523,7 @@ const magneticShell = {
         appView = on;
         ed({ hintHidden: hintHidden() });
         showShownIn();
-        if (on) { showLibraryPanel(false, false); showScreensPanel(false); showConnectionsPanel(false); showSharedPanel(false); }
+        if (on) { showLibraryPanel(false); showScreensPanel(false); showConnectionsPanel(false); showSharedPanel(false); }
         showWidth();
     },
     /** What the next request tells the agent about, by what views.js shows: set by views.js */
@@ -1598,7 +1595,6 @@ function showAll() {
     showChat(chatOpen);
     showWidth();
     drawShownIn();
-    showLibraryPanel(libraryOpen === null ? libraryAtFirst() : libraryOpen, false);
     if (editing()) { applyOpen(address.open); watchStage(); }
 }
 

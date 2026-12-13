@@ -46,6 +46,6 @@ describe('the component library search', () => {
         expect(LIBRARY_RANK_JS).toMatch(/^function rankLibrary\(library, search, category, limit\) \{/);
         expect(inPage).toEqual(rankLibrary(LIBRARY, 'text', 'all', 60));
         expect(INSPECT_JS).toContain(LIBRARY_RANK_JS);
-        expect(INSPECT_JS).toContain('rankLibrary(library, search, category, 60)');
+        expect(INSPECT_JS).toContain('rankLibrary(layerEntries(), search, category, ');
     });
 });

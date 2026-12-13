@@ -71,11 +71,14 @@ export function appPage(options: AppPageOptions): string {
     ].join('\n');
 }
 
-/** `/assets/app-page.css` */
+/**
+ * `/assets/app-page.css`. The page's scroller keeps the scrollbar's room whether or not it scrolls: a layout that
+ * collapses below a width would otherwise flip for ever at a width where the scrollbar's coming and going crosses it
+ */
 export const APP_PAGE_CSS = `${schemeCss('--paper: #ffffff;', '--paper: #15171c;')}
 html, body.app-page { height: 100%; margin: 0; overflow: hidden; background: var(--paper); }
 .page-app { position: fixed; inset: 0; }
-.page-app > .stateui-panel { position: absolute; inset: 0; overflow: auto; }
+.page-app > .stateui-panel { position: absolute; inset: 0; overflow: auto; scrollbar-gutter: stable; }
 `;
 
 /**

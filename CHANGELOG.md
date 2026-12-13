@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- **Fix: a page no longer flips between two layouts at some widths.** A page's scroller (`.page-app > .stateui-panel`,
+  and a filled site page's) keeps the scrollbar's room with `scrollbar-gutter: stable`. Before, at a width where a
+  layout collapsing below `md` made the page short enough to lose its scrollbar, the scrollbar's 15px moved it back
+  above `md`, and the page flipped for ever (Magnetic's home at 776px). Checked in the browser.
+- **The editor's blocks in a modal.** The rail's Blocks button (A) opens a modal with a tab for each layer the library has
+  parts for (components, screens, themes, data, logic), a chip for each group, and a grid of cards, each an icon over a
+  name. `GET views/blocks?layer=` lists the library's blocks of a layer with their icons' path data. `POST views/blocks`
+  makes a theme preset the app's default theme, or writes a library dataset as the owner's own, its model linked, and
+  binds it under the name the library's screens read. Screens and logic modules are asked of the agent. Escape closes
+  the modal first. A panel's
+  `write` carries icons' path data (`$.runtime.icons`), and `/components` names each component's icon. Breaking: the
+  components panel beside the rail and its `magnetic.library` setting are gone, and `library` is no longer an editor
+  pane. Tests: `src/edge/server/blocks.test.ts`, `src/edge/http/libraryRank.test.ts`.
+- **The editor's page scripts are parsed in a test.** A name declared twice at a script's top stops the whole editor;
+  `src/edge/http/pageScripts.test.ts` compiles the shell, inspect and views scripts.
 - **Two more shape showcase apps as starters.** `shape-showcase-work` and `shape-showcase-world` install with the others. Test: `src/stateui/config/seeds.test.ts`.
 - **The spreadsheets guide covers the context menu.** The topic names the menu around the sheet, `wholeRows`,
   `wholeColumns`, the commands `copy`, `cut` and `paste`, and `after` for inserts; library seed 4 carries the

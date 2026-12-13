@@ -132,7 +132,9 @@ export const EDITOR_HEARING: Hearing = {
     'connectionsManage.press': { name: 'connectionsManage' },
     'sharedClose.press': { name: 'sharedClose' },
     'sharedManage.press': { name: 'sharedManage' },
-    'libraryClose.press': { name: 'libraryClose' },
+    // The Blocks modal's own close (its button, Escape, the backdrop): the page keeps its flag in step
+    'libraryPane.close': { name: 'libraryClose' },
+    'blockLayer.change': { name: 'blockLayer' },
     'screensClose.press': { name: 'screensClose' },
     'screenNew.change': { name: 'screenNew' },
     'screenRenameText.change': { name: 'screenRenameText' },
@@ -167,7 +169,7 @@ const HIDDEN_AT_FIRST = [
  * script still names them by the flag it sets (`chatHidden`), and writes the pane's `hidden` by its `@id`
  */
 export const EDITOR_PANES: Readonly<Record<string, string>> = Object.fromEntries(
-    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'library', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
+    ['chat', 'inspector', 'share', 'prefs', 'mounts', 'hint', 'drawer', 'narrow', 'screens', 'connections', 'shared', 'feedback', 'side', 'statenet', 'theme', 'logic', 'locale', 'wide', 'board', 'code'].map((name) => [`${name}Hidden`, `${name}Pane`])
 );
 
 type Operation = Record<string, unknown>;
@@ -280,6 +282,15 @@ const RECORDS: Readonly<Record<string, readonly Operation[]>> = {
     screensPanel: [...texts('screenName', 'screenRename', 'screenNew', 'screensStatus'), { op: 'set', field: 'screenColumns', type: 'string', default: 'n5' }, ...flags('isHome', 'notHome', 'noScreensStatus')],
     // The Connections panel: what it says of the workspace's connections, and whether the person may manage them
     connectionsPanel: [...texts('connectionsStatus'), ...flags('noConnectionsStatus', 'cannotManage')],
+    // The Blocks modal (docs/design/magnetic-editor-blocks.md): whether it is open, the layer shown (components,
+    // screens, themes, data or logic), and the group chosen among the layer's groups
+    blocks: [
+        { op: 'set', field: 'libraryOpen', type: 'boolean', default: false },
+        { op: 'set', field: 'blockLayer', type: 'string', default: 'components' },
+        { op: 'set', field: 'blockGroup', type: 'string', default: 'all' },
+        { op: 'set', field: 'blockGroups', type: 'object', default: {} },
+        { op: 'set', field: 'blockHint', type: 'string', default: '' }
+    ],
     // The Shared data panel: the same for the datasets shared with the workspace
     sharedPanel: [...texts('sharedStatus'), ...flags('noSharedStatus', 'cannotManageData')]
 };

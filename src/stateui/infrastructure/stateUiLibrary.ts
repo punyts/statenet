@@ -17,6 +17,8 @@ export interface CatalogFileComponent {
     readonly category: string;
     /** Three to eight phrases of what the component is for */
     readonly purposes: readonly string[];
+    /** The icon set's name of the icon that stands for the component */
+    readonly icon?: string;
     readonly example: JsonObject;
     readonly locales: readonly string[];
     readonly shape?: JsonObject;

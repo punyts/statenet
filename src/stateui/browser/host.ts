@@ -1443,8 +1443,11 @@ interface PanelApp {
 
 /** The panel `stateuiHost.mount` returns, and a site page's provider is handed */
 interface Panel {
-    /** Writes paths of the app's state; with `logic`, in an app that is the page itself, its logic runs on them as on a user's */
-    write(writes: PathWrite[], options?: { readonly logic?: boolean }): void;
+    /**
+     * Writes paths of the app's state; with `logic`, in an app that is the page itself, its logic runs on them as on a
+     * user's; with `icons`, the path data (`d`) of icons by name the written data names, which the core set lacks
+     */
+    write(writes: PathWrite[], options?: { readonly logic?: boolean; readonly icons?: Record<string, string> }): void;
     command(target: string, command: string, value?: Json): void;
     inspect(query: { at: { x: number; y: number } } | { paths: string[] }): Promise<JsonRecord | undefined>;
     watch(paths: string[], listener: (nodes: { path: string; rect: JsonRecord }[], floating: JsonRecord[]) => void): void;
@@ -1493,7 +1496,7 @@ class PageView {
             const holder = document.createElement('div');
             holder.className = 'stateui-panel';
             // An attached site page fills its embeddedApp's frame, which page CSS does not reach
-            if (app.fill === true) holder.style.cssText = 'block-size: 100%; overflow: auto;';
+            if (app.fill === true) holder.style.cssText = 'block-size: 100%; overflow: auto; scrollbar-gutter: stable;';
             holder.setAttribute('role', 'region');
             holder.setAttribute('aria-label', title);
             element.append(holder);
@@ -1542,8 +1545,10 @@ class PageView {
      * Writes paths of the frame's store (`$.data`, whole nodes below `$.screens`), once it is ready. With `logic` the
      * app's logic runs on them, which the runtime honours only for an app in the page (`inPage`): it has no other writer
      */
-    write(writes: PathWrite[], options: { readonly logic?: boolean } = {}): void {
-        for (let start = 0; start < writes.length; start += MAX_WRITES) this.later({ type: 'write', writes: writes.slice(start, start + MAX_WRITES), ...(options.logic === true && { logic: true }) });
+    write(writes: PathWrite[], options: { readonly logic?: boolean; readonly icons?: Record<string, string> } = {}): void {
+        const icons = options.icons === undefined ? undefined : iconsMessage(options.icons, new Set());
+        for (let start = 0; start < writes.length; start += MAX_WRITES)
+            this.later({ type: 'write', writes: writes.slice(start, start + MAX_WRITES), ...(options.logic === true && { logic: true }), ...(start === 0 && icons !== undefined && { icons }) });
     }
 
     /** Runs a command of a node, or `navigate` to a screen */

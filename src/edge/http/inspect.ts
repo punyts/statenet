@@ -255,6 +255,14 @@ let placeFieldNames = [];
 const UNSET = '_unset';
 let search = '';
 let category = 'all';
+/** The Blocks modal's layer shown: components, or the library's screens, themes, data or logic */
+let blockLayer = 'components';
+/** The library's blocks of each layer, read once when the layer is first shown (GET views/blocks) */
+const blocksOf = {};
+/** The path data of the icons the cards show, by name, which the core set lacks: sent with the cards that name them */
+const blockIcons = {};
+/** The component categories, in the library's order (GET /components) */
+let categories = [];
 let stateInfo = null;
 let pathKeys = [];
 let chosenPath = null;
@@ -2820,12 +2828,15 @@ const LAYOUT_PRESETS = {
     grid: { type: 'grid', cols: 2, gap: 'md' },
     adhoc: { type: 'adhoc' }
 };
+/** The icon of each layout's card (the server sends their path data with the components', src/server/startEdge.ts) */
+const LAYOUT_ICONS = { row: 'layout-columns', column: 'layout-rows', grid: 'layout-grid', adhoc: 'layout-board' };
 function layoutEntries() {
     return Object.entries(LAYOUT_PRESETS).filter(([type]) => layouts[type]).map(([type, layout]) => ({
         name: fill(T['library.layoutName'], { type }),
         category: 'layout',
         summary: T['library.layout.' + type],
         layout: true,
+        icon: LAYOUT_ICONS[type],
         value: { component: 'panel', bordered: true, layout, children: {} }
     }));
 }
@@ -2836,11 +2847,81 @@ function libraryPick(name, dragged) {
     return { component: entry && entry.value ? entry.value.component : name, ...(entry && entry.value && { value: entry.value }), label: name, dragged };
 }
 
-// The component library, within the category, ranked by the search (rankLibrary, src/http/libraryRank.ts): the name
-// typed first, then names that start with it, names that have it, and summaries and purposes that have it
+/**
+ * The blocks of the layer shown, as entries the search ranks: a component by its name, a library block by its title,
+ * each in its group (a component's category, the first part of a library name)
+ */
+function layerEntries() {
+    if (blockLayer === 'components') return library.map((component) => ({ ...component, title: component.name }));
+    return (blocksOf[blockLayer] || []).map((block) => ({ name: block.title, category: block.group, summary: block.summary, purposes: block.purposes, title: block.title, icon: block.icon, block }));
+}
+
+/** The groups of the layer shown, as the chips over the cards: All, then the categories or the library's groups */
+function layerGroups() {
+    const groups = blockLayer === 'components' ? categories : [...new Set((blocksOf[blockLayer] || []).map((block) => block.group))];
+    const label = (group) => T[(blockLayer === 'components' ? 'inspector.cat.' : 'blocks.group.') + group] || group;
+    return Object.fromEntries([['all', { _label: T['blocks.all'] }], ...groups.map((group) => [group, { _label: label(group) }])]);
+}
+
+// The Blocks modal's cards: the layer's blocks, within the group, ranked by the search (rankLibrary,
+// src/http/libraryRank.ts): the name typed first, then names that start with it, names that have it, and summaries and
+// purposes that have it. Each card names its icon; the path data of those the core set lacks goes with it
 function showLibrary() {
-    const shown = rankLibrary(library, search, category, 60);
-    editor.write([{ path: '$.data.components', value: Object.fromEntries(shown.map((component, index) => ['k' + index, { id: 'k' + index, name: component.name, summary: brief(component.summary) }])) }]);
+    const shown = rankLibrary(layerEntries(), search, category, blockLayer === 'components' ? 200 : 120);
+    const icons = {};
+    for (const entry of shown) if (entry.icon && blockIcons[entry.icon]) icons[entry.icon] = blockIcons[entry.icon];
+    const rows = Object.fromEntries(shown.map((entry, index) => ['k' + index, { id: 'k' + index, name: entry.block ? entry.block.name : entry.name, title: entry.title, summary: brief(entry.summary), icon: entry.icon || 'box' }]));
+    editor.write([{ path: '$.data.components', value: null }, { path: '$.data.components', value: rows }], Object.keys(icons).length > 0 ? icons : undefined);
+    editor.set({ blockLayer, blockGroup: category, blockGroups: layerGroups(), blockHint: T[blockLayer === 'components' ? 'inspector.pick' : 'blocks.hint'] });
+}
+
+/** Shows a layer of the Blocks modal, reading its blocks the first time */
+async function showLayer(next) {
+    blockLayer = next;
+    category = 'all';
+    if (blockLayer !== 'components' && !blocksOf[blockLayer]) {
+        blocksOf[blockLayer] = [];
+        showLibrary();
+        try {
+            const answer = await getJson('/views/blocks?layer=' + encodeURIComponent(blockLayer));
+            blocksOf[blockLayer] = Array.isArray(answer.blocks) ? answer.blocks : [];
+            Object.assign(blockIcons, answer.icons || {});
+        } catch {
+            delete blocksOf[blockLayer];
+            says(T['blocks.failed'], true);
+        }
+    }
+    if (blockLayer === next) showLibrary();
+}
+
+/**
+ * A press of a block that is no component: a theme preset becomes the app's theme and a library dataset is bound in
+ * the app, by the server at the revision the page holds; a library screen or logic module is asked of the agent, which
+ * binds the data it reads
+ */
+async function useBlock(name) {
+    const block = (blocksOf[blockLayer] || []).find((each) => each.name === name);
+    if (!block) return;
+    shell.showBlocks(false);
+    if (blockLayer === 'screens' || blockLayer === 'logic') {
+        await shell.request(fill(T[blockLayer === 'screens' ? 'blocks.askScreen' : 'blocks.askLogic'], { title: block.title, from: block.from || block.name }));
+        return;
+    }
+    const shown = blockLayer;
+    says(T['inspect.saving']);
+    try {
+        // After the page's writes before it, at the revision they leave
+        const { ok, status, body } = await shell.write(async (revision) => {
+            const response = await fetch(base + '/views/blocks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ layer: shown, name, revision }) });
+            const answer = await response.json().catch(() => ({}));
+            if (response.ok) shell.revised(answer.appRevision);
+            return { ok: response.ok, status: response.status, body: answer };
+        });
+        if (!ok) { says(status === 409 ? T['views.changedElsewhere'] : body.message || T['blocks.failed'], true); return; }
+        says(fill(T[shown === 'themes' ? 'blocks.themed' : 'blocks.bound'], { title: block.title }));
+    } catch {
+        says(T['blocks.failed'], true);
+    }
 }
 
 /** A component's summary cut to what fits two lines of a card: its first clause, at most 64 characters on a word */
@@ -3164,8 +3245,18 @@ function onHeard(name, payload) {
         case 'remove': void removeSelected(); return;
         case 'search': search = String(valueOf(payload) ?? ''); showLibrary(); return;
         case 'category': category = String(valueOf(payload) ?? 'all'); showLibrary(); return;
-        case 'place': if (typeof payload === 'string') startPlacing(libraryPick(payload, false)); return;
-        case 'grab': if (typeof payload === 'string') startPlacing(libraryPick(payload, true)); return;
+        case 'blockLayer': { const next = String(valueOf(payload) ?? 'components'); if (next !== blockLayer) void showLayer(next); return; }
+        case 'place':
+            if (typeof payload !== 'string') return;
+            if (blockLayer !== 'components') { void useBlock(payload); return; }
+            shell.showBlocks(false);
+            startPlacing(libraryPick(payload, false));
+            return;
+        case 'grab':
+            if (typeof payload !== 'string' || blockLayer !== 'components') return;
+            shell.showBlocks(false);
+            startPlacing(libraryPick(payload, true));
+            return;
         case 'dragMove': dragMoved(payload); return;
         case 'dragEnd': void dragEnded(payload); return;
         case 'path': {
@@ -3250,6 +3341,8 @@ document.addEventListener('keydown', (event) => {
     try {
         const listed = await getJson('/components');
         layouts = listed.layouts || {};
+        categories = Array.isArray(listed.categories) ? listed.categories : [];
+        Object.assign(blockIcons, listed.icons || {});
         library = [...layoutEntries(), ...(listed.components || [])];
         showLibrary();
     } catch {
