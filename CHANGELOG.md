@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Duotone and tritone colour each shape's parts.** The theme org's diagram schemes set the slots' second and third tones: duotone a shape's body in the accent and its parts in the secondary, tritone its details in the tertiary. The `colours` guide topic describes the tones. Test: `src/stateui/config/seeds.test.ts`.
 - **The outline test names a modal for the removed drawer.** Test: `src/stateui/application/outline/formatOutline.test.ts`.
 - **The shapes showcase brings its scheme themes.** `shapeStarters()` adds the shapes org's `shape-showcase-*` themes
   beside the apps. Test: `src/stateui/config/seeds.test.ts`.
