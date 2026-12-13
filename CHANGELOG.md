@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Two more shape showcase apps as starters.** `shape-showcase-work` and `shape-showcase-world` install with the others. Test: `src/stateui/config/seeds.test.ts`.
 - **The spreadsheets guide covers the context menu.** The topic names the menu around the sheet, `wholeRows`,
   `wholeColumns`, the commands `copy`, `cut` and `paste`, and `after` for inserts; library seed 4 carries the
   editor with its menu. Test: `src/stateui/infrastructure/mcp/errorGuide.test.ts` (the topics).

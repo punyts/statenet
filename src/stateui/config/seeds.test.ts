@@ -34,7 +34,7 @@ describe('the shapes showcase starters', () => {
         const apps = seed.filter((namespace) => (namespace.state['@part'] as { kind: string }).kind === 'apps');
         const themes = seed.filter((namespace) => (namespace.state['@part'] as { kind: string }).kind === 'themes');
         const links = new Map(seed.filter((namespace) => '@link' in namespace.state).map((namespace) => [namespace.path.split('/')[1] as string, namespace.state]));
-        expect(apps.map((app) => app.path.split('/')[1])).toEqual([`${SHAPE_SHOWCASE_PREFIX}clipart`, `${SHAPE_SHOWCASE_PREFIX}engineering`, `${SHAPE_SHOWCASE_PREFIX}infographics`, `${SHAPE_SHOWCASE_PREFIX}mechanical`, `${SHAPE_SHOWCASE_PREFIX}places`, `${SHAPE_SHOWCASE_PREFIX}software`]);
+        expect(apps.map((app) => app.path.split('/')[1])).toEqual([`${SHAPE_SHOWCASE_PREFIX}clipart`, `${SHAPE_SHOWCASE_PREFIX}engineering`, `${SHAPE_SHOWCASE_PREFIX}infographics`, `${SHAPE_SHOWCASE_PREFIX}mechanical`, `${SHAPE_SHOWCASE_PREFIX}places`, `${SHAPE_SHOWCASE_PREFIX}software`, `${SHAPE_SHOWCASE_PREFIX}work`, `${SHAPE_SHOWCASE_PREFIX}world`]);
         expect(themes.map((theme) => theme.path.split('/')[1])).toEqual(['duotone', 'mono', 'outline', 'spectrum', 'tritone'].map((scheme) => `${SHAPE_SHOWCASE_PREFIX}${scheme}`));
         expect(apps.length + themes.length + links.size).toBe(seed.length);
         const drawn = [...names(apps.map((app) => app.state), new Set())].filter((name) => name.startsWith('universal.'));
