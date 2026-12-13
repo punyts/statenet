@@ -482,7 +482,8 @@
                       "decimals": "less"
                     }
                   }
-                }
+                },
+                "shortcut": "Ctrl+,"
               },
               "more": {
                 "component": "button",
@@ -499,7 +500,8 @@
                       "decimals": "more"
                     }
                   }
-                }
+                },
+                "shortcut": "Ctrl+."
               },
               "clearFormat": {
                 "component": "button",
@@ -677,7 +679,8 @@
                     "command": "import",
                     "target": "#sheet"
                   }
-                }
+                },
+                "shortcut": "Ctrl+O"
               },
               "exportCsv": {
                 "component": "button",
@@ -692,7 +695,8 @@
                     "target": "#sheet",
                     "value": "csv"
                   }
-                }
+                },
+                "shortcut": "Ctrl+Shift+S"
               },
               "exportWorkbook": {
                 "component": "button",
@@ -707,7 +711,8 @@
                     "target": "#sheet",
                     "value": "workbook"
                   }
-                }
+                },
+                "shortcut": "Ctrl+S"
               }
             }
           },
@@ -913,7 +918,8 @@
                               "align": "start"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Alt+Shift+L"
                       },
                       "center": {
                         "component": "menuItem",
@@ -927,7 +933,8 @@
                               "align": "center"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Alt+Shift+E"
                       },
                       "end": {
                         "component": "menuItem",
@@ -941,7 +948,8 @@
                               "align": "end"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Alt+Shift+R"
                       }
                     }
                   },
@@ -967,7 +975,8 @@
                               "valign": "top"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Alt+Shift+T"
                       },
                       "middle": {
                         "component": "menuItem",
@@ -981,7 +990,8 @@
                               "valign": "middle"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Alt+Shift+M"
                       },
                       "bottom": {
                         "component": "menuItem",
@@ -995,7 +1005,8 @@
                               "valign": "bottom"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Alt+Shift+B"
                       }
                     }
                   },
@@ -1047,6 +1058,39 @@
                             }
                           }
                         }
+                      },
+                      "lineStep": {
+                        "component": "divider"
+                      },
+                      "larger": {
+                        "component": "menuItem",
+                        "_label": "Larger",
+                        "icon": "text-increase",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "size": "larger"
+                            }
+                          }
+                        },
+                        "shortcut": "Ctrl+Shift+>"
+                      },
+                      "smaller": {
+                        "component": "menuItem",
+                        "_label": "Smaller",
+                        "icon": "text-decrease",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "size": "smaller"
+                            }
+                          }
+                        },
+                        "shortcut": "Ctrl+Shift+<"
                       }
                     }
                   },
@@ -1074,7 +1118,8 @@
                               "format": "general"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Shift+~"
                       },
                       "number": {
                         "component": "menuItem",
@@ -1087,7 +1132,8 @@
                               "format": "number"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Shift+1"
                       },
                       "currency": {
                         "component": "menuItem",
@@ -1100,7 +1146,8 @@
                               "format": "currency"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Shift+4"
                       },
                       "percent": {
                         "component": "menuItem",
@@ -1113,7 +1160,8 @@
                               "format": "percent"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Shift+5"
                       },
                       "date": {
                         "component": "menuItem",
@@ -1126,7 +1174,8 @@
                               "format": "date"
                             }
                           }
-                        }
+                        },
+                        "shortcut": "Ctrl+Shift+3"
                       },
                       "text": {
                         "component": "menuItem",
@@ -1140,6 +1189,39 @@
                             }
                           }
                         }
+                      },
+                      "lineDecimals": {
+                        "component": "divider"
+                      },
+                      "more": {
+                        "component": "menuItem",
+                        "_label": "More decimals",
+                        "icon": "decimal",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "decimals": "more"
+                            }
+                          }
+                        },
+                        "shortcut": "Ctrl+."
+                      },
+                      "fewer": {
+                        "component": "menuItem",
+                        "_label": "Fewer decimals",
+                        "icon": "decimal",
+                        "on": {
+                          "press": {
+                            "command": "format",
+                            "target": "#sheet",
+                            "value": {
+                              "decimals": "less"
+                            }
+                          }
+                        },
+                        "shortcut": "Ctrl+,"
                       }
                     }
                   },
@@ -2061,7 +2143,7 @@
     }
   },
   "@version": {
-    "version": "4.1.0",
-    "hash": "sha256:18f158e42675c7e701d8afb14939ed3e8a740b47a2d4b3bbb7cdce9d495915dd"
+    "version": "4.2.0",
+    "hash": "sha256:55fadddd9cfa02ba826a930545d3549b7280c9881e06944d0879463da582d179"
   }
 }
