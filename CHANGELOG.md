@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The spreadsheets guide covers sort, filter, frozen panes, import and export.** The topic names `frozenRows`,
+  `frozenColumns`, `filter`, `filteredRows`, the commands `sort`, `filter`, `clearFilter`, `freeze`, `import` and
+  `export` and the events `imported` and `exported`; library seed 4 carries `universal.sheets.editor@1.2.0` with
+  their buttons. Test: `src/stateui/infrastructure/mcp/errorGuide.test.ts` (the topics).
 - **The StateUI services take documents up to stateui-app's limit.** `MAX_DOCUMENT_BYTES` and `MAX_NODE_COUNT` are now stateui-app's `MAX_DOCUMENT_BYTES` (4 MiB) and `MAX_NODES`, not a copy that stayed at 1 MiB when stateui-app raised it; a document over 1 MiB was refused with `SUI-DOC-LIMIT-BYTES`. Fix. Test: `src/stateui/domain/limits.test.ts`.
 - **The spreadsheets guide covers fills, undo and the new functions.** The `spreadsheets` topic names the conditional, lookup and date functions, `$` and how pasted and filled formulas move, `#N/A`, `undoEdit`, `redoEdit` and `fill`; library seed 4 carries `universal.sheets.editor@1.1.0` and `universal.sheets.preview@1.1.0`. Test: the library seed check (`npm run library:check -w @punyts/stateui-mcp`).
 - **Duotone and tritone colour each shape's parts.** The theme org's diagram schemes set the slots' second and third tones: duotone a shape's body in the accent and its parts in the secondary, tritone its details in the tertiary. The `colours` guide topic describes the tones. Test: `src/stateui/config/seeds.test.ts`.

@@ -9,7 +9,8 @@
   "purposes": [
     "spreadsheet editor with formulas",
     "budget or ledger in a grid of cells",
-    "format cells, rows and columns of a sheet"
+    "format cells, rows and columns of a sheet",
+    "sort, filter and export a spreadsheet"
   ],
   "tree": {
     "component": "panel",
@@ -396,6 +397,130 @@
                 "target": "#sheet"
               }
             }
+          },
+          "lineE": {
+            "component": "divider",
+            "orientation": "vertical"
+          },
+          "sortUp": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Sort ascending",
+            "icon": "sort-ascending",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "sort",
+                "target": "#sheet",
+                "value": "ascending"
+              }
+            }
+          },
+          "sortDown": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Sort descending",
+            "icon": "sort-descending",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "sort",
+                "target": "#sheet",
+                "value": "descending"
+              }
+            }
+          },
+          "filter": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Filter by the active cell",
+            "icon": "filter",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "filter",
+                "target": "#sheet"
+              }
+            }
+          },
+          "clearFilter": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Clear the filter",
+            "icon": "filter-off",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "clearFilter",
+                "target": "#sheet"
+              }
+            }
+          },
+          "freeze": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Freeze the rows above and the columns before the active cell",
+            "icon": "snowflake",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "freeze",
+                "target": "#sheet"
+              }
+            }
+          },
+          "lineF": {
+            "component": "divider",
+            "orientation": "vertical"
+          },
+          "importCsv": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Import CSV",
+            "icon": "file-import",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "import",
+                "target": "#sheet"
+              }
+            }
+          },
+          "exportCsv": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Export CSV",
+            "icon": "file-export",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "export",
+                "target": "#sheet",
+                "value": "csv"
+              }
+            }
+          },
+          "exportWorkbook": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Export workbook",
+            "icon": "file-spreadsheet",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "export",
+                "target": "#sheet",
+                "value": "workbook"
+              }
+            }
           }
         }
       },
@@ -461,7 +586,7 @@
   },
   "params": {},
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:3c6a44b522918ab818f88fdeb2712b681a18e0b1880397d177c103c3aa01e413"
+    "version": "1.2.0",
+    "hash": "sha256:aa328b44724c00ff3e1fb9647e9db8f790f958673849455a884ba69d9acbb200"
   }
 }
