@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The `spreadsheets` guide topic covers workbooks.** Sheets in tabs, references across sheets, the workbook model, a
+  sheet linked to a record and the viewer part `universal.sheets.viewer`; library seed 4 carries them. The styles, exposed
+  state and commands move to a new topic, `sheet-commands`, so each stays under the topic cap. Covered by
+  `src/stateui/config/seeds.test.ts` and stateui-mcp's guide tests.
 - **Fix: a placed composed part keeps its nodes when another view changes one.** The live view host descended an
   instance change only along the app document, which holds just the placing node's overrides, so the first change below
   a node the part brings (the spreadsheet editor's toolbar after Undo) was written whole and replaced that node. It now

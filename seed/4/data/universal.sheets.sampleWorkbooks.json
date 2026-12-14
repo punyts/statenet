@@ -1,0 +1,125 @@
+{
+  "@part": {
+    "id": "a5e69a8b-98cb-59fc-b104-7c8e4fd71594",
+    "kind": "data",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "model": "universal.sheets.workbook",
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5bdeb994c38af7c09e00b55c34714ee6ac590da60a55b18e3d7c3d4b52c13c83"
+  },
+  "data": {
+    "records": {
+      "budget": {
+        "name": "Household budget",
+        "sheets": {
+          "s1": {
+            "name": "Costs",
+            "columnCount": 4,
+            "rowCount": 12,
+            "columns": {
+              "A": {
+                "width": 160
+              }
+            },
+            "cells": {
+              "A1": {
+                "input": "Item",
+                "style": {
+                  "bold": true
+                }
+              },
+              "B1": {
+                "input": "Monthly",
+                "style": {
+                  "bold": true,
+                  "align": "end"
+                }
+              },
+              "A2": {
+                "input": "Rent"
+              },
+              "B2": {
+                "input": "1200",
+                "style": {
+                  "format": "currency"
+                }
+              },
+              "A3": {
+                "input": "Food"
+              },
+              "B3": {
+                "input": "450",
+                "style": {
+                  "format": "currency"
+                }
+              },
+              "A4": {
+                "input": "Transport"
+              },
+              "B4": {
+                "input": "180",
+                "style": {
+                  "format": "currency"
+                }
+              },
+              "A5": {
+                "input": "Total",
+                "style": {
+                  "bold": true
+                }
+              },
+              "B5": {
+                "input": "=SUM(B2:B4)",
+                "style": {
+                  "format": "currency",
+                  "bold": true
+                }
+              }
+            }
+          },
+          "s2": {
+            "name": "Summary",
+            "columnCount": 3,
+            "rowCount": 8,
+            "columns": {
+              "A": {
+                "width": 160
+              }
+            },
+            "cells": {
+              "A1": {
+                "input": "Monthly costs"
+              },
+              "B1": {
+                "input": "=Costs!B5",
+                "style": {
+                  "format": "currency"
+                }
+              },
+              "A2": {
+                "input": "Yearly costs"
+              },
+              "B2": {
+                "input": "=Costs!B5 * 12",
+                "style": {
+                  "format": "currency"
+                }
+              },
+              "A3": {
+                "input": "Largest cost"
+              },
+              "B3": {
+                "input": "=MAX(Costs!B2:B4)",
+                "style": {
+                  "format": "currency"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

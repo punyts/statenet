@@ -1,0 +1,77 @@
+{
+  "@part": {
+    "id": "5b964a91-0b83-58a0-84d7-814c07942528",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "grid": {
+        "component": "sheet",
+        "editable": false,
+        "sheets": {
+          "s1": {
+            "name": "Sheet1",
+            "columnCount": 6,
+            "rowCount": 12,
+            "cells": {}
+          }
+        },
+        "placement": {
+          "grow": 1,
+          "height": "12rem"
+        }
+      },
+      "tabs": {
+        "component": "segmented",
+        "_label": "Sheets",
+        "overflow": "scroll",
+        "<-options": "#viewer.children.grid.sheetTabs",
+        "<-value": "#viewer.children.grid.shownSheet",
+        "<-hidden": "#viewer.children.grid.singleSheet"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.grid.sheets",
+      "description": "The workbook to show: link it to a workbook record (<-sheets: $.data.<binding>.<id>.sheets) so the editor's changes show here, or give its sheets by key (s1, s2), each { name, cells, columns, rows, columnCount, rowCount }"
+    },
+    {
+      "path": "children.grid.activeSheet",
+      "description": "The key of the sheet shown first"
+    },
+    {
+      "path": "children.grid.headers",
+      "description": "false hides the column letters and row numbers"
+    },
+    {
+      "path": "children.grid.gridlines",
+      "description": "false hides the lines between the cells"
+    },
+    {
+      "path": "children.grid.placement",
+      "description": "The sheet's size: a height, or grow 1 in a column"
+    },
+    {
+      "path": "placement",
+      "description": "Where the viewer sits in its parent: give it grow 1 in a column, or a height"
+    }
+  ],
+  "summary": "A read-only spreadsheet with its sheets as tabs, linked to a workbook record to show in a screen, document or slide",
+  "category": "data",
+  "purposes": [
+    "show a spreadsheet read-only in a screen, document or slide",
+    "embed a workbook record without its editor",
+    "link a shared workbook into a page to view"
+  ],
+  "@version": {
+    "version": "1.2.0",
+    "hash": "sha256:2256595294afc3ab4f6463bb6d0ea7688d856fc2377870fb59844cecae7785b6"
+  }
+}

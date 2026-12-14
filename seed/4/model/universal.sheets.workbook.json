@@ -1,0 +1,34 @@
+{
+  "@part": {
+    "id": "a139fc25-bd9e-5162-871c-82c079dc2fce",
+    "kind": "models",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "summary": "A workbook: its name and its sheets, the record a spreadsheet editor and its viewers link to",
+  "purposes": [
+    "keep a spreadsheet workbook as a record",
+    "share one workbook between an editor and its viewers",
+    "store the sheets of a budget or ledger"
+  ],
+  "fields": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "label": "Name"
+    },
+    "sheets": {
+      "type": "object",
+      "default": {
+        "s1": {
+          "name": "Sheet1"
+        }
+      },
+      "label": "Sheets",
+      "description": "The sheets by key (s1, s2) in tab order, each { name, cells, columns, rows, columnCount, rowCount, frozenRows, frozenColumns, filter }. Link a sheet's sheets here (<-sheets)"
+    }
+  },
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce1819aac9523cef33d2431977b855288931af832d217568c9e0b2a16731481c"
+  }
+}

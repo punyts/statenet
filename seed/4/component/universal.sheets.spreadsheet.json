@@ -756,9 +756,14 @@
         },
         "trigger": {
           "component": "sheet",
-          "columnCount": 10,
-          "rowCount": 100,
-          "cells": {}
+          "sheets": {
+            "s1": {
+              "name": "Sheet1",
+              "columnCount": 10,
+              "rowCount": 100,
+              "cells": {}
+            }
+          }
         },
         "children": {
           "cut": {
@@ -2184,37 +2189,104 @@
             }
           }
         }
+      },
+      "tabs": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "sheets": {
+            "component": "menu",
+            "anchor": "pointer",
+            "_label": "Sheet actions",
+            "placement": {
+              "grow": 1,
+              "shrink": 1,
+              "basis": "0"
+            },
+            "trigger": {
+              "component": "segmented",
+              "_label": "Sheets",
+              "overflow": "scroll",
+              "<-options": "#spreadsheet.children.grid.trigger.sheetTabs",
+              "<-value": "#spreadsheet.children.grid.trigger.shownSheet"
+            },
+            "children": {
+              "rename": {
+                "component": "menuItem",
+                "_label": "Rename",
+                "icon": "pencil",
+                "on": {
+                  "press": {
+                    "command": "edit",
+                    "target": "#spreadsheet.children.tabs.children.name"
+                  }
+                }
+              },
+              "add": {
+                "component": "menuItem",
+                "_label": "Add sheet",
+                "icon": "plus",
+                "on": {
+                  "press": {
+                    "command": "addSheet",
+                    "target": "#spreadsheet.children.grid.trigger"
+                  }
+                }
+              },
+              "remove": {
+                "component": "menuItem",
+                "_label": "Delete sheet",
+                "icon": "trash",
+                "on": {
+                  "press": {
+                    "command": "deleteSheet",
+                    "target": "#spreadsheet.children.grid.trigger"
+                  }
+                }
+              }
+            }
+          },
+          "add": {
+            "component": "button",
+            "size": "sm",
+            "variant": "ghost",
+            "_title": "Add sheet",
+            "icon": "plus",
+            "iconPosition": "only",
+            "on": {
+              "press": {
+                "command": "addSheet",
+                "target": "#spreadsheet.children.grid.trigger"
+              }
+            }
+          },
+          "name": {
+            "component": "editableText",
+            "_label": "Sheet name",
+            "<-value": "#spreadsheet.children.grid.trigger.sheetName",
+            "required": true,
+            "maxLength": 31,
+            "placement": {
+              "basis": "10rem",
+              "shrink": 0
+            }
+          }
+        }
       }
     }
   },
   "exposes": [
     {
-      "path": "children.grid.trigger.cells",
-      "description": "The cells by address (A1, B12), each { input, style }: input is a number, a text or a formula (= and an expression)"
+      "path": "children.grid.trigger.sheets",
+      "description": "The workbook: its sheets by key (s1, s2) in tab order, each { name, cells, columns, rows, columnCount, rowCount, frozenRows, frozenColumns, filter }; cells by address (A1) are { input, style }. Link it to a workbook record (<-sheets: $.data.<binding>.<id>.sheets) to edit a shared workbook"
     },
     {
-      "path": "children.grid.trigger.columns",
-      "description": "The columns by letters, each { width in px, style }"
-    },
-    {
-      "path": "children.grid.trigger.rows",
-      "description": "The rows by r and their number (r1, r12), each { height in px, style }"
-    },
-    {
-      "path": "children.grid.trigger.columnCount",
-      "description": "How many columns the sheet has, up to 52"
-    },
-    {
-      "path": "children.grid.trigger.rowCount",
-      "description": "How many rows the sheet has, up to 500"
-    },
-    {
-      "path": "children.grid.trigger.frozenRows",
-      "description": "The rows that stay in view at the top, up to 20"
-    },
-    {
-      "path": "children.grid.trigger.frozenColumns",
-      "description": "The columns that stay in view at the start, up to 10"
+      "path": "children.grid.trigger.activeSheet",
+      "description": "The key of the sheet shown first"
     },
     {
       "path": "children.grid.trigger.editable",
@@ -2235,9 +2307,13 @@
     {
       "path": "placement",
       "description": "Where the editor sits in its parent: give it grow 1 in a column, or a height"
+    },
+    {
+      "path": "children.tabs.children.sheets.children",
+      "description": "The menu of a right press on a sheet tab: items sending addSheet, deleteSheet or renameSheet to #spreadsheet.children.grid.trigger"
     }
   ],
-  "summary": "A spreadsheet editor: undo, redo, a folding format toolbar, a formula bar and a sheet with a context menu",
+  "summary": "A spreadsheet editor: a format toolbar, a formula bar, a sheet with a context menu and the workbook's sheets as tabs",
   "category": "data",
   "purposes": [
     "place a spreadsheet editor in a screen or panel",
@@ -2246,7 +2322,7 @@
     "right-click menu for cells, rows and columns"
   ],
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:4327e5a18c1adcb0bccb3a31d1ecd99e4df26935e9872a2c0969ae5ceff73048"
+    "version": "2.2.0",
+    "hash": "sha256:55539e676ae802f2ffe330e2acbc78fb51326f273eb91bea17da956af8205eab"
   }
 }

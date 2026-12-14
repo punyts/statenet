@@ -5,7 +5,7 @@
     "createdAt": "2026-11-06T00:00:00.000Z"
   },
   "title": "Spreadsheets",
-  "summary": "A spreadsheet to view and edit: cells with formulas in the expression language, a formula bar and a toolbar that styles cells, rows and columns, as a composed part to place anywhere and a screen that fills with it",
+  "summary": "A spreadsheet to view and edit: a workbook of sheets in tabs, cells with formulas in the expression language that read across sheets, a formula bar and a toolbar that styles cells, rows and columns, as a composed editor to place anywhere, a screen that fills with it, a read-only viewer for screens, documents and slides, and a workbook model whose records both link to",
   "sources": [],
   "fits": {
     "form": [
@@ -25,8 +25,15 @@
     ]
   },
   "parts": {
+    "models": [
+      "universal.sheets.workbook"
+    ],
+    "data": [
+      "universal.sheets.sampleWorkbooks"
+    ],
     "components": [
-      "universal.sheets.spreadsheet"
+      "universal.sheets.spreadsheet",
+      "universal.sheets.viewer"
     ],
     "patterns": [
       "universal.sheets.editor"
@@ -39,7 +46,7 @@
     "licence": "free"
   },
   "@version": {
-    "version": "1.1.0",
-    "hash": "sha256:cac3a95686fcef7b602e69bb34e49a5bf623ac5b847c80e1cef838c748ed49a5"
+    "version": "2.1.0",
+    "hash": "sha256:e1dd10b7748857184b8525889a64f273a95d9b1a086ec6fcb363a64bf07a4fac"
   }
 }
