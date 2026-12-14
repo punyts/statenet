@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "693d80ff-fcdf-5906-818f-87143e3f0806",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "who": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Maya Jensen"
+              },
+              "stay": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Room 201 · 14 to 17 December · 2 guests"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "send": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to the guest",
+            "icon": "send"
+          }
+        }
+      },
+      "day": {
+        "component": "segmented",
+        "_label": "Day",
+        "value": "d15",
+        "overflow": "scroll",
+        "options": {
+          "d14": {
+            "_label": "Mon 14"
+          },
+          "d15": {
+            "_label": "Tue 15"
+          },
+          "d16": {
+            "_label": "Wed 16"
+          },
+          "d17": {
+            "_label": "Thu 17"
+          }
+        }
+      },
+      "plan": {
+        "component": "timeline",
+        "_label": "Itinerary",
+        "entries": [
+          {
+            "title": "Sunrise yoga on the deck",
+            "time": "07:30",
+            "text": "Both guests · Studio deck",
+            "icon": "sun",
+            "tone": "info"
+          },
+          {
+            "title": "Hot stone massage, 60 min",
+            "time": "10:00",
+            "text": "Maya · Treatment room 3 with Leo",
+            "icon": "flower",
+            "tone": "accent"
+          },
+          {
+            "title": "Lunch at the Terrace",
+            "time": "12:30",
+            "text": "Table for 2, by the window",
+            "icon": "tools-kitchen-2"
+          },
+          {
+            "title": "Guided kayak tour",
+            "time": "14:30",
+            "text": "Both guests · Meet at the boathouse, 2 hours",
+            "icon": "sailboat",
+            "tone": "success"
+          },
+          {
+            "title": "Dinner at Harbour Grill",
+            "time": "19:30",
+            "text": "Table for 2 · anniversary noted",
+            "icon": "glass-full"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add to the plan",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head",
+      "description": "The guest, room and dates"
+    },
+    {
+      "path": "children.day.options",
+      "description": "The days of the stay, keyed like d15; the plan shows the day chosen"
+    },
+    {
+      "path": "children.plan.entries",
+      "description": "The day's bookings in time order: records { title, time, text, icon, tone } from the spa, activity and table bookings"
+    },
+    {
+      "path": "children.head.children.send.on.press",
+      "description": "Send the itinerary to the guest by email or text"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Book another activity, treatment or table for the guest"
+    }
+  ],
+  "summary": "A guest's plan for their stay or spa day: each booked activity, treatment and table in time order, to change or send",
+  "category": "data",
+  "purposes": [
+    "show a guest's itinerary for their stay",
+    "plan a spa day of treatments in order",
+    "send a guest their schedule of activities"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:534ec1822a3bd2782cdc56e1e9d29895e808b7cc0b37e22a035e1a3895ed9379"
+  }
+}

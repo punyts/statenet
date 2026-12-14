@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "9450e7e1-c9b1-5af6-9b1d-4fad84821943",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "title": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Vehicle purchase agreement"
+              },
+              "sent": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Sent 13 Dec 2026 by Dana Ruiz"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "state": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Waiting for 1 signer"
+          }
+        }
+      },
+      "progress": {
+        "component": "progress",
+        "value": 1,
+        "max": 2,
+        "showValue": true
+      },
+      "signers": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Signer",
+            "field": "name"
+          },
+          "email": {
+            "_title": "Email",
+            "field": "email",
+            "hideBelow": "md"
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "at": {
+            "_title": "When",
+            "field": "at"
+          }
+        },
+        "items": [
+          {
+            "id": "s1",
+            "name": "Maya Jensen",
+            "email": "maya@example.com",
+            "status": "signed",
+            "tone": "success",
+            "at": "13 Dec 14:02"
+          },
+          {
+            "id": "s2",
+            "name": "Dana Ruiz",
+            "email": "dana@example.com",
+            "status": "viewed",
+            "tone": "info",
+            "at": "13 Dec 14:20"
+          }
+        ]
+      },
+      "logTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Audit log"
+      },
+      "log": {
+        "component": "timeline",
+        "_label": "Audit log",
+        "entries": [
+          {
+            "title": "Sent to 2 signers",
+            "time": "13 Dec 13:55",
+            "text": "By Dana Ruiz from 10.0.0.4",
+            "icon": "send"
+          },
+          {
+            "title": "Viewed by Maya Jensen",
+            "time": "13 Dec 13:58",
+            "text": "Email link, Safari on iOS",
+            "icon": "eye"
+          },
+          {
+            "title": "Signed by Maya Jensen",
+            "time": "13 Dec 14:02",
+            "text": "Signature and 2 initials",
+            "icon": "signature",
+            "tone": "success"
+          },
+          {
+            "title": "Viewed by Dana Ruiz",
+            "time": "13 Dec 14:20",
+            "text": "Email link, Chrome on Windows",
+            "icon": "eye"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "void": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Void",
+            "tone": "danger"
+          },
+          "remind": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a reminder",
+            "icon": "bell"
+          },
+          "download": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Download with certificate",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head",
+      "description": "The document's name, who sent it and when, and the overall state badge"
+    },
+    {
+      "path": "children.progress",
+      "description": "How many signers have signed: link value and max"
+    },
+    {
+      "path": "children.signers.items",
+      "description": "The signers: records { id, name, email, status, tone, at }"
+    },
+    {
+      "path": "children.log.entries",
+      "description": "The audit log: records { title, time, text, icon, tone }, from the signing service"
+    },
+    {
+      "path": "children.actions.children.remind.on.press",
+      "description": "Send a reminder to the signers who have not signed"
+    }
+  ],
+  "summary": "Where a signature request stands: each signer's status, the progress, and the audit log of every view and signature",
+  "category": "data",
+  "purposes": [
+    "track who has signed a document",
+    "show the audit trail of a signed document",
+    "remind a signer who has not signed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a245585d63b67b33847d543514c23ed36b30818725b4f478576cca223e28e830"
+  }
+}

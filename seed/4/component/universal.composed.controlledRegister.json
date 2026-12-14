@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "5aaee611-06f2-56fa-b8e7-e44a8329e776",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "drug": {
+        "component": "selectField",
+        "_label": "Drug",
+        "options": {
+          "oxy5": {
+            "_label": "Oxycodone 5 mg tablet · NDC 0406-0552-01"
+          },
+          "morph15": {
+            "_label": "Morphine ER 15 mg tablet · NDC 42858-0801-01"
+          }
+        },
+        "value": "oxy5"
+      },
+      "summary": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "center"
+        },
+        "children": {
+          "onHand": {
+            "component": "stat",
+            "_label": "On hand",
+            "value": 412,
+            "size": "sm"
+          },
+          "counted": {
+            "component": "stat",
+            "_label": "Last count",
+            "value": 414,
+            "size": "sm"
+          },
+          "variance": {
+            "component": "stat",
+            "_label": "Variance",
+            "value": -2,
+            "size": "sm",
+            "trend": "down"
+          }
+        }
+      },
+      "entries": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "format": "date"
+          },
+          "kind": {
+            "_title": "Entry",
+            "field": "kind"
+          },
+          "ref": {
+            "_title": "Reference",
+            "field": "ref",
+            "hideBelow": "md",
+            "width": "2fr",
+            "truncate": 2
+          },
+          "inQty": {
+            "_title": "In",
+            "field": "inQty",
+            "align": "end",
+            "format": "number",
+            "width": "5rem"
+          },
+          "outQty": {
+            "_title": "Out",
+            "field": "outQty",
+            "align": "end",
+            "format": "number",
+            "width": "5rem"
+          },
+          "balance": {
+            "_title": "Balance",
+            "field": "balance",
+            "align": "end",
+            "format": "number",
+            "width": "6rem"
+          },
+          "by": {
+            "_title": "By",
+            "field": "by",
+            "hideBelow": "md"
+          }
+        },
+        "items": [
+          {
+            "id": "e1",
+            "date": "2026-12-01",
+            "kind": "Count",
+            "ref": "Monthly count",
+            "inQty": "",
+            "outQty": "",
+            "balance": 414,
+            "by": "RPh Lee"
+          },
+          {
+            "id": "e2",
+            "date": "2026-12-03",
+            "kind": "Received",
+            "ref": "Form 222 · 26C0193",
+            "inQty": 100,
+            "outQty": "",
+            "balance": 514,
+            "by": "RPh Lee"
+          },
+          {
+            "id": "e3",
+            "date": "2026-12-04",
+            "kind": "Dispensed",
+            "ref": "Rx 6021187",
+            "inQty": "",
+            "outQty": 60,
+            "balance": 454,
+            "by": "RPh Ortiz"
+          },
+          {
+            "id": "e4",
+            "date": "2026-12-09",
+            "kind": "Dispensed",
+            "ref": "Rx 6021302",
+            "inQty": "",
+            "outQty": 40,
+            "balance": 414,
+            "by": "RPh Lee"
+          },
+          {
+            "id": "e5",
+            "date": "2026-12-11",
+            "kind": "Adjustment",
+            "ref": "Broken tablets, witnessed",
+            "inQty": "",
+            "outQty": 2,
+            "balance": 412,
+            "by": "RPh Lee"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "count": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Record a count"
+          },
+          "adjust": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Adjust"
+          },
+          "receive": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Receive",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.drug.value",
+      "description": "The drug and strength whose register is shown"
+    },
+    {
+      "path": "children.summary.children",
+      "description": "The balance, the last count and the variance, written by a rule"
+    },
+    {
+      "path": "children.entries.items",
+      "description": "The register: records { id, date, kind, ref, inQty, outQty, balance, by }; balance is the running total, written by a rule; entries are never edited, only added"
+    },
+    {
+      "path": "children.actions.children",
+      "description": "Add a count, an adjustment with its reason and witness, or a receipt"
+    }
+  ],
+  "summary": "A perpetual inventory register for one controlled drug: every receipt, dispense and adjustment with the running balance",
+  "category": "data",
+  "purposes": [
+    "keep a perpetual inventory of a controlled substance",
+    "record a physical count against the register",
+    "show the running balance of a scheduled drug"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:60621abd213c7102efc072a38f62b52a15122838bc51c38bee479cbf58249c06"
+  }
+}

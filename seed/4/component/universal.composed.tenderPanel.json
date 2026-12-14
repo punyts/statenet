@@ -1,0 +1,255 @@
+{
+  "@part": {
+    "id": "3cb82226-30c3-51db-aa4c-957fe7e7edb1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "due": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "center"
+        },
+        "children": {
+          "due": {
+            "component": "stat",
+            "_label": "Due",
+            "format": "currency",
+            "currency": "EUR",
+            "value": 86.4
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Left to pay",
+            "format": "currency",
+            "currency": "EUR",
+            "value": 46.4
+          }
+        }
+      },
+      "tip": {
+        "component": "segmented",
+        "_label": "Tip",
+        "value": "none",
+        "overflow": "wrap",
+        "options": {
+          "none": {
+            "_label": "No tip"
+          },
+          "ten": {
+            "_label": "10%"
+          },
+          "fifteen": {
+            "_label": "15%"
+          },
+          "twenty": {
+            "_label": "20%"
+          },
+          "custom": {
+            "_label": "Other"
+          }
+        }
+      },
+      "split": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "ways": {
+            "component": "numberField",
+            "_label": "Split between",
+            "value": 1,
+            "min": 1,
+            "max": 20,
+            "step": 1,
+            "stepper": true,
+            "width": "12rem"
+          },
+          "amount": {
+            "component": "numberField",
+            "_label": "This payment",
+            "value": 40,
+            "format": "currency",
+            "currency": "EUR",
+            "min": 0,
+            "width": "12rem"
+          }
+        }
+      },
+      "tenders": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "sm",
+          "collapseBelow": "sm"
+        },
+        "children": {
+          "cash": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Cash",
+            "icon": "cash-banknote",
+            "width": "fill",
+            "size": "lg"
+          },
+          "card": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Card",
+            "icon": "credit-card",
+            "width": "fill",
+            "size": "lg"
+          },
+          "gift": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Gift card",
+            "icon": "gift",
+            "width": "fill",
+            "size": "lg"
+          },
+          "account": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "On account",
+            "icon": "user",
+            "width": "fill",
+            "size": "lg"
+          }
+        }
+      },
+      "paid": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "_empty": "Nothing paid yet",
+        "columns": {
+          "method": {
+            "_title": "Paid by",
+            "field": "method"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "change": {
+            "_title": "Change",
+            "field": "change",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "remove": {
+            "_title": "",
+            "width": "64px",
+            "align": "end",
+            "cell": {
+              "component": "button",
+              "variant": "ghost",
+              "size": "sm",
+              "icon": "x",
+              "iconPosition": "only",
+              "_title": "Remove"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "p1",
+            "method": "Card ending 4412",
+            "amount": 40,
+            "change": 0
+          }
+        ]
+      },
+      "finish": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "receipt": {
+            "component": "switchField",
+            "_label": "Email the receipt",
+            "checked": false
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish sale",
+            "icon": "check",
+            "disabled": true
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.due.children.due.value",
+      "description": "The amount due with the tip, written by a rule from the sale"
+    },
+    {
+      "path": "children.due.children.left.value",
+      "description": "What is left after the payments taken, written by a rule"
+    },
+    {
+      "path": "children.tip.value",
+      "description": "The tip chosen: a rule adds it to the amount due"
+    },
+    {
+      "path": "children.split.children.ways.value",
+      "description": "How many ways the bill is split: a rule sets this payment to the share"
+    },
+    {
+      "path": "children.split.children.amount.value",
+      "description": "The amount of the next payment"
+    },
+    {
+      "path": "children.tenders.children",
+      "description": "Each tender button records a payment of the amount with its method, in app logic; card payments go through the payment terminal as an effect"
+    },
+    {
+      "path": "children.paid.items",
+      "description": "The payments taken: link it with <-items to records { id, method, amount, change }"
+    },
+    {
+      "path": "children.finish.children.done.disabled",
+      "description": "Enable it when nothing is left to pay"
+    },
+    {
+      "path": "children.finish.children.done.on.press",
+      "description": "Close the sale and print or email the receipt"
+    }
+  ],
+  "summary": "Taking payment for a sale: the amount due, a tip, splitting the bill, the tenders taken and what is left",
+  "category": "forms",
+  "purposes": [
+    "split a bill between several payments",
+    "add a tip before paying",
+    "take cash and card for one sale",
+    "show the change and the amount left to pay"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b785706a5d4e279885001ca3b6600c53df7ea2c1908267fb1d0be76f1a59c7f5"
+  }
+}

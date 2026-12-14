@@ -1,0 +1,247 @@
+{
+  "@part": {
+    "id": "af0a167d-46de-5ca4-bd1b-f7cb2264dfbb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "search": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "lot": {
+            "component": "searchBox",
+            "_label": "Lot or serial",
+            "_placeholder": "Lot or serial number",
+            "value": "LOT-24-118",
+            "width": "20rem"
+          },
+          "direction": {
+            "component": "segmented",
+            "_label": "Direction",
+            "value": "forward",
+            "options": {
+              "forward": {
+                "_label": "Where it went"
+              },
+              "back": {
+                "_label": "Where it came from"
+              }
+            }
+          }
+        }
+      },
+      "panes": {
+        "component": "splitPane",
+        "split": 55,
+        "start": {
+          "component": "tree",
+          "key": "id",
+          "parentField": "parent",
+          "labelField": "label",
+          "expanded": [
+            "n1",
+            "n2",
+            "n3"
+          ],
+          "selectable": "single",
+          "records": [
+            {
+              "id": "n1",
+              "label": "LOT-24-118 received from Coastal Beverage Co.",
+              "kind": "receipt",
+              "date": "2026-11-02",
+              "quantity": 120
+            },
+            {
+              "id": "n2",
+              "parent": "n1",
+              "label": "Moved to Store 3 back room",
+              "kind": "transfer",
+              "date": "2026-11-03",
+              "quantity": 60
+            },
+            {
+              "id": "n3",
+              "parent": "n1",
+              "label": "Sold online",
+              "kind": "sale",
+              "date": "2026-11-05",
+              "quantity": 14
+            },
+            {
+              "id": "n4",
+              "parent": "n2",
+              "label": "Sold at the till",
+              "kind": "sale",
+              "date": "2026-11-07",
+              "quantity": 41
+            },
+            {
+              "id": "n5",
+              "parent": "n3",
+              "label": "Order 5512 to M. Jensen",
+              "kind": "shipment",
+              "date": "2026-11-06",
+              "quantity": 2
+            },
+            {
+              "id": "n6",
+              "parent": "n3",
+              "label": "Order 5520 to A. Okafor",
+              "kind": "shipment",
+              "date": "2026-11-08",
+              "quantity": 6
+            }
+          ]
+        },
+        "end": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "column",
+            "gap": "sm"
+          },
+          "children": {
+            "title": {
+              "component": "text",
+              "element": "h3",
+              "textRole": "heading",
+              "_text": "Step"
+            },
+            "detail": {
+              "component": "descriptionList",
+              "record": {
+                "kind": "receipt",
+                "date": "2026-11-02",
+                "quantity": 120,
+                "label": "LOT-24-118 received from Coastal Beverage Co."
+              },
+              "items": {
+                "kind": {
+                  "_term": "Kind",
+                  "field": "kind"
+                },
+                "date": {
+                  "field": "date",
+                  "_term": "Date",
+                  "format": "date"
+                },
+                "quantity": {
+                  "field": "quantity",
+                  "_term": "Quantity",
+                  "format": "number"
+                },
+                "label": {
+                  "_term": "What happened",
+                  "field": "label"
+                }
+              }
+            },
+            "totals": {
+              "component": "descriptionList",
+              "record": {
+                "received": 120,
+                "sold": 55,
+                "onHand": 65,
+                "customers": 2
+              },
+              "items": {
+                "received": {
+                  "_term": "Received",
+                  "field": "received"
+                },
+                "sold": {
+                  "_term": "Sold",
+                  "field": "sold"
+                },
+                "onHand": {
+                  "_term": "On hand",
+                  "field": "onHand"
+                },
+                "customers": {
+                  "_term": "Customers",
+                  "field": "customers"
+                }
+              },
+              "orientation": "vertical",
+              "columns": 2
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export trace",
+            "icon": "download"
+          },
+          "recall": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a recall",
+            "tone": "danger"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.search.children.lot.value",
+      "description": "The lot or serial number to trace: link it with <-value"
+    },
+    {
+      "path": "children.search.children.direction.value",
+      "description": "forward follows the lot to its customers, back to its sources; the tree's records follow it in app logic"
+    },
+    {
+      "path": "children.panes.start.records",
+      "description": "The steps of the trace: link it with <-records to records { id, parent, label, kind, date, quantity }, a query of the stock moves for the lot"
+    },
+    {
+      "path": "children.panes.start.selected",
+      "description": "The selected step: link the detail's record to the record it names"
+    },
+    {
+      "path": "children.panes.end.children.detail.record",
+      "description": "The selected step"
+    },
+    {
+      "path": "children.panes.end.children.totals.record",
+      "description": "The lot's totals, written by a rule"
+    },
+    {
+      "path": "children.actions.children.recall.on.press",
+      "description": "Open a recall for the lot with its customers"
+    }
+  ],
+  "summary": "Tracing a lot or serial number from where it came from to who received it, as a tree with each step's record",
+  "category": "data",
+  "purposes": [
+    "trace a lot number from supplier to customer",
+    "find every customer who received a batch",
+    "follow a serial number through stock moves",
+    "prepare a product recall"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1842e725f2ecbc10dc672f4a905a9e125825069250a9d870873ef0b26f1a368b"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "@part": {
+    "id": "57cab7ee-54d8-5c23-a51f-70e893038984",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "panes": {
+        "component": "splitPane",
+        "split": 35,
+        "start": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "column",
+            "gap": "sm"
+          },
+          "children": {
+            "zones": {
+              "component": "list",
+              "key": "id",
+              "divided": true,
+              "rowHeight": "xl",
+              "selectable": "single",
+              "selected": "z1",
+              "overflow": "visible",
+              "items": [
+                {
+                  "id": "z1",
+                  "name": "Local delivery",
+                  "places": "Portside and 10 km"
+                },
+                {
+                  "id": "z2",
+                  "name": "In state",
+                  "places": "Maine"
+                },
+                {
+                  "id": "z3",
+                  "name": "No shipping",
+                  "places": "States that bar alcohol shipping"
+                }
+              ],
+              "row": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "name": {
+                    "component": "text",
+                    "textRole": "label",
+                    "<-_text": "$row.name"
+                  },
+                  "places": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "<-_text": "$row.places"
+                  }
+                }
+              }
+            },
+            "add": {
+              "component": "button",
+              "variant": "outline",
+              "_title": "Add a zone",
+              "icon": "plus"
+            }
+          }
+        },
+        "end": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "column",
+            "gap": "md"
+          },
+          "children": {
+            "name": {
+              "component": "textField",
+              "_label": "Zone name",
+              "value": "Local delivery"
+            },
+            "places": {
+              "component": "multiSelectField",
+              "_label": "Places",
+              "allowCustom": true,
+              "options": [
+                {
+                  "value": "portside",
+                  "label": "Portside"
+                },
+                {
+                  "value": "r10",
+                  "label": "Within 10 km"
+                }
+              ],
+              "value": [
+                "portside",
+                "r10"
+              ]
+            },
+            "rates": {
+              "component": "table",
+              "key": "id",
+              "stackBelow": "sm",
+              "columns": {
+                "name": {
+                  "_title": "Rate",
+                  "field": "name",
+                  "edit": "text"
+                },
+                "basis": {
+                  "_title": "Based on",
+                  "field": "basis",
+                  "edit": "select",
+                  "options": {
+                    "total": {
+                      "_label": "Order total"
+                    },
+                    "weight": {
+                      "_label": "Weight"
+                    },
+                    "flat": {
+                      "_label": "Flat"
+                    }
+                  }
+                },
+                "from": {
+                  "_title": "From",
+                  "field": "from",
+                  "align": "end",
+                  "edit": "number",
+                  "min": 0
+                },
+                "price": {
+                  "_title": "Price",
+                  "field": "price",
+                  "align": "end",
+                  "format": "currency",
+                  "currency": "EUR",
+                  "edit": "number",
+                  "min": 0
+                }
+              },
+              "items": [
+                {
+                  "id": "r1",
+                  "name": "Standard",
+                  "basis": "total",
+                  "from": 0,
+                  "price": 7.5
+                },
+                {
+                  "id": "r2",
+                  "name": "Free over €75",
+                  "basis": "total",
+                  "from": 75,
+                  "price": 0
+                }
+              ]
+            },
+            "addRate": {
+              "component": "button",
+              "variant": "ghost",
+              "_title": "Add a rate",
+              "icon": "plus"
+            },
+            "adult": {
+              "component": "switchField",
+              "_label": "Adult signature on delivery",
+              "checked": true
+            },
+            "save": {
+              "component": "button",
+              "variant": "solid",
+              "_title": "Save zone"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.panes.start.children.zones.items",
+      "description": "The zones: link it with <-items to records { id, name, places }; the selected zone fills the editor"
+    },
+    {
+      "path": "children.panes.end.children.name.value",
+      "description": "The zone's name"
+    },
+    {
+      "path": "children.panes.end.children.places.value",
+      "description": "The places in the zone"
+    },
+    {
+      "path": "children.panes.end.children.rates.items",
+      "description": "The zone's rates: records { id, name, basis, from, price }"
+    },
+    {
+      "path": "children.panes.end.children.adult.checked",
+      "description": "Whether a delivery in the zone needs an adult signature"
+    },
+    {
+      "path": "children.panes.end.children.save.on.press",
+      "description": "Save the zone and its rates"
+    }
+  ],
+  "summary": "Shipping settings: the zones a shop ships to, the places in each and each zone's rates",
+  "category": "forms",
+  "purposes": [
+    "set shipping zones and their rates",
+    "charge delivery by weight or order total",
+    "offer free shipping above an amount"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:57ecd848f976f849a4ca4101f8b803e2338895b8e3b87adbca57c341eaef454b"
+  }
+}

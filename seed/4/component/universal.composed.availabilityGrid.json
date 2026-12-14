@@ -1,0 +1,223 @@
+{
+  "@part": {
+    "id": "bec8105f-db25-517c-893c-ce105a67ecf1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "person": {
+            "component": "selectField",
+            "_label": "Person",
+            "options": {
+              "ana": {
+                "_label": "Ana"
+              },
+              "leo": {
+                "_label": "Leo"
+              },
+              "sam": {
+                "_label": "Sam"
+              }
+            },
+            "value": "ana",
+            "width": "14rem"
+          },
+          "maxHours": {
+            "component": "numberField",
+            "_label": "Most hours a week",
+            "value": 32,
+            "min": 0,
+            "max": 60,
+            "width": "12rem"
+          }
+        }
+      },
+      "grid": {
+        "component": "table",
+        "key": "id",
+        "columns": {
+          "part": {
+            "_title": "When",
+            "field": "part",
+            "width": "8rem"
+          },
+          "mon": {
+            "_title": "Mon",
+            "field": "mon",
+            "align": "center",
+            "edit": "check",
+            "width": "1fr",
+            "minWidth": "3rem"
+          },
+          "tue": {
+            "_title": "Tue",
+            "field": "tue",
+            "align": "center",
+            "edit": "check",
+            "width": "1fr",
+            "minWidth": "3rem"
+          },
+          "wed": {
+            "_title": "Wed",
+            "field": "wed",
+            "align": "center",
+            "edit": "check",
+            "width": "1fr",
+            "minWidth": "3rem"
+          },
+          "thu": {
+            "_title": "Thu",
+            "field": "thu",
+            "align": "center",
+            "edit": "check",
+            "width": "1fr",
+            "minWidth": "3rem"
+          },
+          "fri": {
+            "_title": "Fri",
+            "field": "fri",
+            "align": "center",
+            "edit": "check",
+            "width": "1fr",
+            "minWidth": "3rem"
+          },
+          "sat": {
+            "_title": "Sat",
+            "field": "sat",
+            "align": "center",
+            "edit": "check",
+            "width": "1fr",
+            "minWidth": "3rem"
+          },
+          "sun": {
+            "_title": "Sun",
+            "field": "sun",
+            "align": "center",
+            "edit": "check",
+            "width": "1fr",
+            "minWidth": "3rem"
+          }
+        },
+        "items": [
+          {
+            "id": "morning",
+            "part": "Morning",
+            "mon": true,
+            "tue": true,
+            "wed": false,
+            "thu": true,
+            "fri": true,
+            "sat": false,
+            "sun": false
+          },
+          {
+            "id": "afternoon",
+            "part": "Afternoon",
+            "mon": true,
+            "tue": true,
+            "wed": false,
+            "thu": true,
+            "fri": true,
+            "sat": true,
+            "sun": false
+          },
+          {
+            "id": "evening",
+            "part": "Evening",
+            "mon": false,
+            "tue": false,
+            "wed": false,
+            "thu": false,
+            "fri": true,
+            "sat": true,
+            "sun": false
+          }
+        ]
+      },
+      "off": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "range": {
+            "component": "dateRangeField",
+            "_label": "Time off",
+            "value": {
+              "start": "2026-12-24",
+              "end": "2026-12-27"
+            }
+          },
+          "reason": {
+            "component": "textField",
+            "_label": "Reason",
+            "value": "Family",
+            "placement": {
+              "grow": 1
+            }
+          }
+        }
+      },
+      "save": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save availability"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.who.children.person.value",
+      "description": "The person whose availability is shown"
+    },
+    {
+      "path": "children.grid.items",
+      "description": "The day parts with a check per day: link it with <-items to records { id, part, mon … sun }"
+    },
+    {
+      "path": "children.off.children.range.value",
+      "description": "Time off asked for, as { start, end }"
+    },
+    {
+      "path": "children.save.children.save.on.press",
+      "description": "Save the availability for the roster"
+    }
+  ],
+  "summary": "When each person can work: day parts to tick across the week, time off and the most hours a week",
+  "category": "forms",
+  "purposes": [
+    "set the hours a staff member can work",
+    "mark days off and preferred shifts",
+    "collect staff availability for scheduling"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:45dbd535764e4fc904927c215d5a290b1c2b78857ec22d84c82199cb255af4c0"
+  }
+}

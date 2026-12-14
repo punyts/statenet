@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "39913403-5849-585b-b4b8-d2ea4c0a8a23",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "start",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "receipt": {
+            "component": "fileField",
+            "_label": "Receipt",
+            "accept": [
+              "image/jpeg",
+              "image/png",
+              "application/pdf"
+            ],
+            "maxFiles": 1,
+            "placement": {
+              "basis": "18rem",
+              "shrink": 0
+            }
+          },
+          "fields": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "merchant": {
+                "component": "textField",
+                "_label": "Merchant",
+                "value": "Portside Office Supply"
+              },
+              "line": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "end",
+                  "wrap": true
+                },
+                "children": {
+                  "date": {
+                    "component": "dateField",
+                    "_label": "Date",
+                    "value": "2026-12-11"
+                  },
+                  "category": {
+                    "component": "selectField",
+                    "_label": "Category",
+                    "options": {
+                      "supplies": {
+                        "_label": "Supplies"
+                      },
+                      "travel": {
+                        "_label": "Travel"
+                      },
+                      "mileage": {
+                        "_label": "Mileage"
+                      },
+                      "meals": {
+                        "_label": "Meals"
+                      },
+                      "training": {
+                        "_label": "Training"
+                      }
+                    },
+                    "value": "supplies",
+                    "width": "14rem"
+                  }
+                }
+              },
+              "money": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "gap": "sm",
+                  "align": "end",
+                  "wrap": true
+                },
+                "children": {
+                  "amount": {
+                    "component": "numberField",
+                    "_label": "Amount",
+                    "value": 46.8,
+                    "format": "currency",
+                    "currency": "EUR",
+                    "min": 0,
+                    "width": "12rem"
+                  },
+                  "tax": {
+                    "component": "numberField",
+                    "_label": "Tax",
+                    "value": 7.8,
+                    "format": "currency",
+                    "currency": "EUR",
+                    "min": 0,
+                    "width": "12rem"
+                  }
+                }
+              },
+              "purpose": {
+                "component": "textareaField",
+                "_label": "What it was for",
+                "rows": 2,
+                "value": "Shelf labels for the new wine wall"
+              },
+              "billable": {
+                "component": "switchField",
+                "_label": "Charge to a customer",
+                "checked": false
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "draft": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Save draft"
+          },
+          "submit": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Submit claim"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.body.children.receipt.value",
+      "description": "The receipt file; reading the merchant and amount from it is an effect, outside the part"
+    },
+    {
+      "path": "children.body.children.fields.children",
+      "description": "The claim's fields: link each value to the claim record"
+    },
+    {
+      "path": "children.actions.children.submit.on.press",
+      "description": "Submit the claim for approval (an approvalPanel shows it to the approver)"
+    }
+  ],
+  "summary": "Claiming an expense: the receipt, merchant, date, category, amount, tax and purpose, then submitting it",
+  "category": "forms",
+  "purposes": [
+    "claim an expense with a receipt photo",
+    "submit a mileage or purchase claim",
+    "record the tax on an expense"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:efa4bd2923e3856942a5081ec1d8ebe62717fffc4b3dca5438c2ca631565a903"
+  }
+}

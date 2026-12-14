@@ -1,0 +1,154 @@
+{
+  "@part": {
+    "id": "6c281934-43cb-53ba-84f6-6a8f475c702d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "station": {
+        "component": "segmented",
+        "_label": "Station",
+        "value": "all",
+        "overflow": "scroll",
+        "options": {
+          "all": {
+            "_label": "Expo"
+          },
+          "grill": {
+            "_label": "Grill"
+          },
+          "fry": {
+            "_label": "Fryer"
+          },
+          "cold": {
+            "_label": "Cold"
+          },
+          "bar": {
+            "_label": "Bar"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "new": {
+            "_title": "New"
+          },
+          "cooking": {
+            "_title": "Cooking"
+          },
+          "ready": {
+            "_title": "Ready"
+          }
+        },
+        "records": [
+          {
+            "id": "k1",
+            "column": "new",
+            "title": "Table 12 · 3 covers",
+            "items": "2 burger medium, 1 fish",
+            "age": "1 min",
+            "tone": "neutral"
+          },
+          {
+            "id": "k2",
+            "column": "cooking",
+            "title": "Table 4 · 2 covers",
+            "items": "Steak rare, salmon",
+            "age": "9 min",
+            "tone": "warning"
+          },
+          {
+            "id": "k3",
+            "column": "cooking",
+            "title": "Room 201 · service",
+            "items": "Club sandwich, fries",
+            "age": "14 min",
+            "tone": "danger"
+          },
+          {
+            "id": "k4",
+            "column": "ready",
+            "title": "Bar · Sam",
+            "items": "Nachos",
+            "age": "6 min",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "age": {
+                  "component": "badge",
+                  "<-_text": "$row.age",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "items": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.items"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.station.value",
+      "description": "The station shown; all is the expo view. Filter the tickets with a where in app logic"
+    },
+    {
+      "path": "children.board.records",
+      "description": "The tickets: records { id, column, title, items, age, tone }; moving a card writes its column; age and tone are app logic"
+    },
+    {
+      "path": "children.board.columns",
+      "description": "The ticket states in order"
+    }
+  ],
+  "summary": "Kitchen tickets as cards moving from new to cooking to ready, for one station or the expo view of all stations",
+  "category": "data",
+  "purposes": [
+    "show kitchen order tickets by station",
+    "bump tickets from cooking to ready",
+    "see how long each ticket has waited"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d099ef0e709dc142c5c73727266654a6790b611763b27642e2dbca0b2b035848"
+  }
+}

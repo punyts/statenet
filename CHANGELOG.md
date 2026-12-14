@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Library seed 4 takes fifty composed parts for single businesses** (`universal.composed.bundle` 1.4.0): from the ID
+  check, receiving check and cash count of a liquor store to the deal worksheet and F&I menu of a car dealership, the
+  trust reconciliation and offer comparison of a realtor, the drug review and controlled register of a pharmacy, and
+  the room grid, rate calendar, kitchen tickets and spot map of a hotel or resort. Test: `src/seed.test.ts`.
 - **Library seed 4 holds the spreadsheet editor as the composed part `universal.sheets.spreadsheet`.** The pattern
   `universal.sheets.editor` places it, and the `spreadsheets` guide topic says to place the part and reach the sheet
   as `#spreadsheet.children.grid.trigger`. Test: `library:build` in stateui-mcp regenerates and validates the seed.

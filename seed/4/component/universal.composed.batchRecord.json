@@ -1,0 +1,221 @@
+{
+  "@part": {
+    "id": "975f41ab-7b17-5be3-97e2-8f2b00e31c89",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "header": {
+        "component": "descriptionList",
+        "record": {
+          "formula": "Magic mouthwash 240 mL",
+          "batch": "B-26-1213-01",
+          "quantity": "240 mL",
+          "bud": "2027-01-12"
+        },
+        "items": {
+          "formula": {
+            "_term": "Formula",
+            "field": "formula"
+          },
+          "batch": {
+            "_term": "Batch",
+            "field": "batch"
+          },
+          "quantity": {
+            "_term": "Quantity",
+            "field": "quantity"
+          },
+          "bud": {
+            "field": "bud",
+            "_term": "Beyond-use date",
+            "format": "date"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 4,
+        "stackBelow": "sm"
+      },
+      "ingredients": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Ingredient",
+            "field": "name",
+            "width": "2fr",
+            "truncate": 2
+          },
+          "lot": {
+            "_title": "Lot",
+            "field": "lot",
+            "edit": "text"
+          },
+          "expires": {
+            "_title": "Expires",
+            "field": "expires",
+            "format": "date",
+            "hideBelow": "md"
+          },
+          "needed": {
+            "_title": "Needed",
+            "field": "needed",
+            "align": "end"
+          },
+          "measured": {
+            "_title": "Measured",
+            "field": "measured",
+            "align": "end",
+            "edit": "text"
+          },
+          "checked": {
+            "_title": "Checked",
+            "field": "checked",
+            "align": "center",
+            "edit": "check"
+          }
+        },
+        "items": [
+          {
+            "id": "i1",
+            "name": "Diphenhydramine 12.5 mg/5 mL",
+            "lot": "D5521",
+            "expires": "2027-08-31",
+            "needed": "80 mL",
+            "measured": "80 mL",
+            "checked": true
+          },
+          {
+            "id": "i2",
+            "name": "Aluminium/magnesium hydroxide",
+            "lot": "M1190",
+            "expires": "2027-03-31",
+            "needed": "80 mL",
+            "measured": "80 mL",
+            "checked": true
+          },
+          {
+            "id": "i3",
+            "name": "Lidocaine viscous 2%",
+            "lot": "V8834",
+            "expires": "2027-05-31",
+            "needed": "80 mL",
+            "measured": "",
+            "checked": false
+          }
+        ]
+      },
+      "steps": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "title": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Steps"
+          },
+          "s1": {
+            "component": "checkField",
+            "_label": "Measure each liquid in a graduated cylinder",
+            "checked": true
+          },
+          "s2": {
+            "component": "checkField",
+            "_label": "Combine in an amber bottle and shake for 30 seconds",
+            "checked": false
+          },
+          "s3": {
+            "component": "checkField",
+            "_label": "Label with the batch, beyond-use date and \"shake well\"",
+            "checked": false
+          }
+        }
+      },
+      "signoff": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "prepared": {
+            "component": "textField",
+            "_label": "Prepared by",
+            "value": "RPh Ortiz"
+          },
+          "verified": {
+            "component": "textField",
+            "_label": "Verified by",
+            "value": ""
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "hold": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Hold"
+          },
+          "release": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Release batch",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.header.record",
+      "description": "The formula, batch number, quantity and beyond-use date"
+    },
+    {
+      "path": "children.ingredients.items",
+      "description": "The ingredients: records { id, name, lot, expires, needed, measured, checked }"
+    },
+    {
+      "path": "children.steps.children",
+      "description": "The formula's steps as check fields; replace them with the formula's own"
+    },
+    {
+      "path": "children.signoff.children",
+      "description": "Who prepared and who verified"
+    },
+    {
+      "path": "children.actions.children.release.on.press",
+      "description": "Release the batch when every ingredient and step is checked and it is verified"
+    }
+  ],
+  "summary": "A batch record for compounding or small production: the formula, each ingredient's lot and weight, steps and sign-off",
+  "category": "forms",
+  "purposes": [
+    "record a compounded preparation batch",
+    "weigh and check ingredients by lot",
+    "release a batch with a beyond-use date"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:623673955779fb0ddda15de202cfa544c4460339a04b6a09d3abbd211800d701"
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "@part": {
+    "id": "8c10a0c1-f1c1-5804-956b-60dd56e671c4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "avatar": {
+            "component": "avatar",
+            "_name": "Maya Jensen"
+          },
+          "who": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Maya Jensen"
+              },
+              "since": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Customer since March 2024 · 14 orders"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          }
+        }
+      },
+      "tabs": {
+        "component": "tabs",
+        "active": "orders",
+        "children": {
+          "orders": {
+            "component": "panel",
+            "placement": {
+              "_tab": "Orders"
+            },
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "table": {
+                "component": "table",
+                "key": "id",
+                "stackBelow": "sm",
+                "_empty": "No orders yet",
+                "columns": {
+                  "number": {
+                    "_title": "Order",
+                    "field": "number"
+                  },
+                  "date": {
+                    "_title": "Date",
+                    "field": "date",
+                    "format": "date"
+                  },
+                  "status": {
+                    "_title": "Status",
+                    "field": "status",
+                    "cell": {
+                      "component": "badge",
+                      "<-_text": "$row.status",
+                      "<-tone": "$row.tone"
+                    }
+                  },
+                  "total": {
+                    "_title": "Total",
+                    "field": "total",
+                    "align": "end",
+                    "format": "currency",
+                    "currency": "EUR"
+                  }
+                },
+                "items": [
+                  {
+                    "id": "o1",
+                    "number": "5512",
+                    "date": "2026-11-06",
+                    "status": "delivered",
+                    "tone": "success",
+                    "total": 62.4
+                  },
+                  {
+                    "id": "o2",
+                    "number": "5604",
+                    "date": "2026-12-09",
+                    "status": "on its way",
+                    "tone": "info",
+                    "total": 118
+                  }
+                ]
+              }
+            }
+          },
+          "addresses": {
+            "component": "panel",
+            "placement": {
+              "_tab": "Addresses"
+            },
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "list": {
+                "component": "list",
+                "divided": true,
+                "overflow": "visible",
+                "items": [
+                  {
+                    "id": "a1",
+                    "label": "Home",
+                    "line": "8 Elm Row, Portside 04102",
+                    "isDefault": "Default"
+                  },
+                  {
+                    "id": "a2",
+                    "label": "Work",
+                    "line": "40 Dock Street, Portside 04101",
+                    "isDefault": ""
+                  }
+                ],
+                "row": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center"
+                  },
+                  "children": {
+                    "label": {
+                      "component": "text",
+                      "textRole": "label",
+                      "<-_text": "$row.label"
+                    },
+                    "line": {
+                      "component": "text",
+                      "<-_text": "$row.line",
+                      "placement": {
+                        "grow": 1
+                      }
+                    },
+                    "isDefault": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "<-_text": "$row.isDefault"
+                    }
+                  }
+                }
+              },
+              "add": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Add an address",
+                "icon": "plus"
+              }
+            }
+          },
+          "profile": {
+            "component": "panel",
+            "placement": {
+              "_tab": "Profile"
+            },
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "value": "Maya Jensen"
+              },
+              "email": {
+                "component": "textField",
+                "_label": "Email",
+                "value": "maya@example.com",
+                "inputType": "email"
+              },
+              "phone": {
+                "component": "textField",
+                "_label": "Phone",
+                "value": "",
+                "inputType": "tel"
+              },
+              "news": {
+                "component": "switchField",
+                "_label": "Send me offers and tasting invitations",
+                "checked": true
+              },
+              "save": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Save"
+              }
+            }
+          },
+          "payment": {
+            "component": "panel",
+            "placement": {
+              "_tab": "Payment"
+            },
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "cards": {
+                "component": "list",
+                "divided": true,
+                "overflow": "visible",
+                "items": [
+                  {
+                    "id": "k1",
+                    "label": "Visa ending 4412",
+                    "expires": "Expires 08/28"
+                  }
+                ],
+                "row": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center"
+                  },
+                  "children": {
+                    "label": {
+                      "component": "text",
+                      "<-_text": "$row.label",
+                      "placement": {
+                        "grow": 1
+                      }
+                    },
+                    "expires": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "<-_text": "$row.expires"
+                    }
+                  }
+                }
+              },
+              "add": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Add a card",
+                "icon": "plus"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.header",
+      "description": "The customer's name and since line: link the avatar's _name and the texts"
+    },
+    {
+      "path": "children.tabs.children.orders.children.table.items",
+      "description": "The customer's orders: link it with <-items to records { id, number, date, status, tone, total }"
+    },
+    {
+      "path": "children.tabs.children.addresses.children.list.items",
+      "description": "The saved addresses: records { id, label, line, isDefault }"
+    },
+    {
+      "path": "children.tabs.children.profile.children",
+      "description": "The profile fields: link each value to the customer record"
+    },
+    {
+      "path": "children.tabs.children.payment.children.cards.items",
+      "description": "The saved payment methods, as the payment provider names them; card numbers are never stored"
+    }
+  ],
+  "summary": "A shop customer's own account: orders, saved addresses, profile and payment methods in tabs",
+  "category": "data",
+  "purposes": [
+    "let a customer see their past orders",
+    "manage saved delivery addresses",
+    "edit a customer's profile in a shop",
+    "show a shopper's account page"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:591a154f4a9d5aeabcabb49d09f2ca95ed0a51f48fca0cb8dc273a55e6a25742"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "@part": {
+    "id": "83276372-4de7-5e4e-a19b-4bc82cb1cc18",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "_label": "Find a ticket",
+            "_placeholder": "Table, name or server",
+            "value": ""
+          },
+          "create": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New ticket",
+            "icon": "plus"
+          }
+        }
+      },
+      "cards": {
+        "component": "list",
+        "key": "id",
+        "overflow": "visible",
+        "divided": true,
+        "rowHeight": "xl",
+        "_empty": "No open tickets",
+        "items": [
+          {
+            "id": "t1",
+            "name": "Table 4",
+            "server": "Ana",
+            "items": 6,
+            "total": "84.50",
+            "opened": "25 min",
+            "tone": "neutral"
+          },
+          {
+            "id": "t2",
+            "name": "Bar · Sam",
+            "server": "Leo",
+            "items": 3,
+            "total": "27.00",
+            "opened": "1 h 10 min",
+            "tone": "warning"
+          },
+          {
+            "id": "t3",
+            "name": "Parked sale",
+            "server": "Ana",
+            "items": 2,
+            "total": "41.90",
+            "opened": "4 min",
+            "tone": "neutral"
+          }
+        ],
+        "row": {
+          "component": "panel",
+          "padding": "none",
+          "children": {
+            "line": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "who": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "column",
+                    "gap": "none"
+                  },
+                  "placement": {
+                    "grow": 1
+                  },
+                  "children": {
+                    "name": {
+                      "component": "text",
+                      "textRole": "label",
+                      "<-_text": "$row.name"
+                    },
+                    "server": {
+                      "component": "text",
+                      "textRole": "caption",
+                      "_text": "{server} · {items} items",
+                      "<-values": "$row"
+                    }
+                  }
+                },
+                "opened": {
+                  "component": "badge",
+                  "<-_text": "$row.opened",
+                  "<-tone": "$row.tone"
+                },
+                "total": {
+                  "component": "text",
+                  "textRole": "label",
+                  "_text": "€{total}",
+                  "<-values": "$row"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tools.children.search.value",
+      "description": "The search text: link it with <-value and filter the tickets with a where in app logic"
+    },
+    {
+      "path": "children.tools.children.create.on.press",
+      "description": "Open a new ticket"
+    },
+    {
+      "path": "children.cards.items",
+      "description": "The open tickets: link it with <-items to records { id, name, server, items, total, opened, tone }; total is text with two decimals; opened and tone (warning when it has been open long) are app logic"
+    },
+    {
+      "path": "children.cards.on.select",
+      "description": "Open the ticket: set the list selectable and navigate to the register with the selected id"
+    }
+  ],
+  "summary": "The tickets open at a register or bar as cards: name, server, items, total and how long it has been open",
+  "category": "data",
+  "purposes": [
+    "see the open tabs at a bar",
+    "pick up a parked sale at the register",
+    "show open tickets by table"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4fd0ef96381b6d817e6fbcbbb9e31bb565454abccc47f76c136f4cc566ef85a0"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "@part": {
+    "id": "7ca8c776-aa7f-55c5-8246-101b594bf7c9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "asset": {
+            "component": "selectField",
+            "_label": "Asset",
+            "options": {
+              "all": {
+                "_label": "All assets"
+              },
+              "vehicles": {
+                "_label": "Vehicles"
+              },
+              "hvac": {
+                "_label": "Heating and cooling"
+              },
+              "lifts": {
+                "_label": "Lifts"
+              }
+            },
+            "value": "all",
+            "width": "16rem"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Plan a job",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "m1",
+            "title": "Lift 2 annual inspection",
+            "kind": "inspection",
+            "start": "2026-12-03",
+            "end": "2026-12-03"
+          },
+          {
+            "id": "m2",
+            "title": "Shuttle van oil change",
+            "kind": "service",
+            "start": "2026-12-08",
+            "end": "2026-12-08"
+          },
+          {
+            "id": "m3",
+            "title": "Boiler service",
+            "kind": "service",
+            "start": "2026-12-15",
+            "end": "2026-12-16"
+          },
+          {
+            "id": "m4",
+            "title": "Fire extinguishers",
+            "kind": "inspection",
+            "start": "2026-12-21",
+            "end": "2026-12-21"
+          }
+        ]
+      },
+      "overdueTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Overdue"
+      },
+      "overdue": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "asset": {
+            "_title": "Asset",
+            "field": "asset"
+          },
+          "job": {
+            "_title": "Job",
+            "field": "job"
+          },
+          "due": {
+            "_title": "Was due",
+            "field": "due",
+            "format": "date"
+          },
+          "status": {
+            "_title": "Late by",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "o1",
+            "asset": "Golf cart 7",
+            "job": "Battery check",
+            "due": "2026-11-28",
+            "status": "15 days",
+            "tone": "danger"
+          }
+        ],
+        "_empty": "Nothing overdue"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tools.children.asset.value",
+      "description": "The assets shown; filter the records with a where in app logic"
+    },
+    {
+      "path": "children.calendar.records",
+      "description": "The maintenance jobs: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.overdue.items",
+      "description": "Jobs past due: records { id, asset, job, due, status, tone }"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Plan a maintenance job"
+    }
+  ],
+  "summary": "Planned and due maintenance on a month calendar by asset and kind, with the overdue jobs listed below",
+  "category": "data",
+  "purposes": [
+    "plan preventive maintenance on a calendar",
+    "see which equipment service is overdue",
+    "schedule inspections for vehicles and machines"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:32620fc49b21da012c022de25784033f422cdfc6b2914376569826698db2d73a"
+  }
+}

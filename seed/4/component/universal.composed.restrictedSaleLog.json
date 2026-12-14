@@ -1,0 +1,224 @@
+{
+  "@part": {
+    "id": "c2cce8e5-78e1-55a8-b980-8b1047ea3f3c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "buyer": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Buyer",
+            "value": "Sam Ortiz"
+          },
+          "birth": {
+            "component": "dateField",
+            "_label": "Date of birth",
+            "value": "1990-07-02"
+          },
+          "id": {
+            "component": "textField",
+            "_label": "ID number",
+            "value": "D1234567"
+          }
+        }
+      },
+      "sale": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "product": {
+            "component": "selectField",
+            "_label": "Product",
+            "options": {
+              "p1": {
+                "_label": "Pseudoephedrine 30 mg × 24 (0.72 g)"
+              },
+              "p2": {
+                "_label": "Pseudoephedrine 120 mg × 10 (1.2 g)"
+              }
+            },
+            "value": "p1",
+            "placement": {
+              "grow": 1
+            }
+          },
+          "packs": {
+            "component": "numberField",
+            "_label": "Packs",
+            "value": 1,
+            "min": 1,
+            "max": 5,
+            "step": 1,
+            "stepper": true,
+            "width": "10rem"
+          }
+        }
+      },
+      "limits": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "day": {
+            "component": "meter",
+            "_label": "Today, of 3.6 g",
+            "value": 0.72,
+            "min": 0,
+            "max": 3.6
+          },
+          "month": {
+            "component": "meter",
+            "_label": "Last 30 days, of 9 g",
+            "value": 6.48,
+            "min": 0,
+            "max": 9
+          }
+        }
+      },
+      "check": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Within the limits",
+        "_text": "This sale brings the buyer to 7.2 g in 30 days."
+      },
+      "record": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "refuse": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Refuse",
+            "tone": "danger"
+          },
+          "record": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record sale",
+            "icon": "check"
+          }
+        }
+      },
+      "logTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Logbook"
+      },
+      "log": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "at": {
+            "_title": "When",
+            "field": "at"
+          },
+          "buyer": {
+            "_title": "Buyer",
+            "field": "buyer"
+          },
+          "product": {
+            "_title": "Product",
+            "field": "product",
+            "hideBelow": "md"
+          },
+          "grams": {
+            "_title": "Grams",
+            "field": "grams",
+            "align": "end",
+            "format": "number"
+          },
+          "clerk": {
+            "_title": "Clerk",
+            "field": "clerk",
+            "hideBelow": "md"
+          }
+        },
+        "items": [
+          {
+            "id": "l1",
+            "at": "13 Dec 10:12",
+            "buyer": "P. Shah",
+            "product": "30 mg × 24",
+            "grams": 0.72,
+            "clerk": "Ana"
+          },
+          {
+            "id": "l2",
+            "at": "13 Dec 11:40",
+            "buyer": "S. Ortiz",
+            "product": "120 mg × 10",
+            "grams": 1.2,
+            "clerk": "Leo"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.buyer.children",
+      "description": "The buyer's name, date of birth and ID: link each value; the ID scan of an idCheck fills them"
+    },
+    {
+      "path": "children.sale.children",
+      "description": "The product and packs; the grams are the packs times the product's base content"
+    },
+    {
+      "path": "children.limits.children",
+      "description": "The buyer's grams today and in 30 days against the limits, a query of the logbook in app logic"
+    },
+    {
+      "path": "children.check",
+      "description": "Whether the sale fits the limits: link _title, _text and tone"
+    },
+    {
+      "path": "children.record.children.record.on.press",
+      "description": "Add the sale to the logbook with the clerk and time"
+    },
+    {
+      "path": "children.log.items",
+      "description": "The logbook: records { id, at, buyer, product, grams, clerk }"
+    }
+  ],
+  "summary": "A logbook of restricted sales by weight, such as pseudoephedrine: the buyer's ID, product, amount and their limits",
+  "category": "forms",
+  "purposes": [
+    "log pseudoephedrine sales with the buyer's ID",
+    "check a buyer against daily and monthly purchase limits",
+    "keep a logbook of restricted product sales"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fd07d25872b39dde3e81205ffa9fb6c8aac2b7fb06e689310377a77d07476e0f"
+  }
+}

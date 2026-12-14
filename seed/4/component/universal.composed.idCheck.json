@@ -1,0 +1,239 @@
+{
+  "@part": {
+    "id": "e3c4fa2c-4895-57a5-afe4-977bb2cc8269",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "rule": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Age check needed",
+        "_text": "This sale includes alcohol: the buyer must be 21 or older."
+      },
+      "scan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "icon": {
+            "component": "icon",
+            "name": "id",
+            "size": "lg",
+            "decorative": true
+          },
+          "code": {
+            "component": "textareaField",
+            "_label": "ID barcode",
+            "_placeholder": "Scan the back of the ID",
+            "rows": 1,
+            "sendOnEnter": true,
+            "maxLength": 1024,
+            "placement": {
+              "grow": 1
+            }
+          }
+        }
+      },
+      "manual": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "birth": {
+            "component": "dateField",
+            "_label": "Date of birth",
+            "value": "1998-04-12"
+          },
+          "expires": {
+            "component": "dateField",
+            "_label": "ID expires",
+            "value": "2029-04-12"
+          },
+          "kind": {
+            "component": "selectField",
+            "_label": "ID type",
+            "options": {
+              "licence": {
+                "_label": "Driving licence"
+              },
+              "state": {
+                "_label": "State ID"
+              },
+              "passport": {
+                "_label": "Passport"
+              },
+              "military": {
+                "_label": "Military ID"
+              }
+            },
+            "value": "licence",
+            "width": "16rem"
+          }
+        }
+      },
+      "result": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "center"
+        },
+        "children": {
+          "age": {
+            "component": "stat",
+            "_label": "Age",
+            "value": 28,
+            "size": "sm"
+          },
+          "outcome": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Old enough"
+          },
+          "valid": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "ID valid"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "align": "end",
+        "children": {
+          "refuse": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Refuse sale",
+            "tone": "danger"
+          },
+          "approve": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve",
+            "tone": "success",
+            "icon": "check"
+          }
+        }
+      },
+      "refusal": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "hidden": true,
+        "children": {
+          "reason": {
+            "component": "selectField",
+            "_label": "Reason for refusal",
+            "options": {
+              "underage": {
+                "_label": "Under age"
+              },
+              "expired": {
+                "_label": "ID expired"
+              },
+              "noId": {
+                "_label": "No ID shown"
+              },
+              "fake": {
+                "_label": "ID looks false"
+              },
+              "intoxicated": {
+                "_label": "Buyer intoxicated"
+              },
+              "proxy": {
+                "_label": "Buying for someone under age"
+              }
+            }
+          },
+          "note": {
+            "component": "textareaField",
+            "_label": "Note",
+            "rows": 2,
+            "value": ""
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rule._text",
+      "description": "The rule the sale or handoff falls under, such as alcohol at 21 or tobacco at 21"
+    },
+    {
+      "path": "children.scan.children.code.on.send",
+      "description": "What a scan does: a rule on $.raised.<field path>.send reads the date of birth and expiry from the scanned AAMVA code into the manual fields; the image of the ID is never kept"
+    },
+    {
+      "path": "children.manual.children.birth.value",
+      "description": "The date of birth: link it with <-value; the age is app logic"
+    },
+    {
+      "path": "children.manual.children.expires.value",
+      "description": "The ID's expiry date: link it with <-value"
+    },
+    {
+      "path": "children.result.children.age.value",
+      "description": "The age in whole years, written by a rule from the date of birth"
+    },
+    {
+      "path": "children.result.children.outcome",
+      "description": "The result badge: link _text and tone to the check's result (old enough, under age)"
+    },
+    {
+      "path": "children.result.children.valid",
+      "description": "The ID's validity badge: link _text and tone to whether it has expired"
+    },
+    {
+      "path": "children.actions.children.approve.on.press",
+      "description": "Record the check as passed: save the result, the time and the cashier, never the ID's image or number"
+    },
+    {
+      "path": "children.actions.children.refuse.on.press",
+      "description": "Show the refusal fields (set #idCheck.children.refusal.hidden to false)"
+    },
+    {
+      "path": "children.refusal.children.reason.value",
+      "description": "Why the sale was refused, from a closed list: link it with <-value"
+    },
+    {
+      "path": "children.refusal.children.note.value",
+      "description": "A note on the refusal"
+    }
+  ],
+  "summary": "Checking a buyer's age from their ID before a restricted sale or a handoff, with the result and any refusal",
+  "category": "forms",
+  "purposes": [
+    "check a customer's age from their ID",
+    "scan a driving licence barcode at the till",
+    "refuse an alcohol or tobacco sale and record why",
+    "verify age when handing over a delivery"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e90be658dd65e06255bcedfdc82ab6630abdd63ac2577e4e3070620aa5550726"
+  }
+}

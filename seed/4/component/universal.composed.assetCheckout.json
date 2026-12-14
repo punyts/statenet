@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "21927b4e-16e9-58d8-9296-2e1f278812e2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "mode": {
+        "component": "segmented",
+        "_label": "What",
+        "value": "out",
+        "options": {
+          "out": {
+            "_label": "Check out"
+          },
+          "in": {
+            "_label": "Check in"
+          }
+        }
+      },
+      "scan": {
+        "component": "textareaField",
+        "_label": "Asset tag",
+        "_placeholder": "Scan or type the tag",
+        "rows": 1,
+        "sendOnEnter": true,
+        "maxLength": 64
+      },
+      "asset": {
+        "component": "descriptionList",
+        "record": {
+          "name": "Demo vehicle, 2024 Outback",
+          "tag": "A-0118",
+          "location": "Lot B",
+          "status": "Available"
+        },
+        "items": {
+          "name": {
+            "_term": "Asset",
+            "field": "name"
+          },
+          "tag": {
+            "_term": "Tag",
+            "field": "tag"
+          },
+          "location": {
+            "_term": "Kept at",
+            "field": "location"
+          },
+          "status": {
+            "_term": "Status",
+            "field": "status"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 2
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "person": {
+            "component": "selectField",
+            "_label": "To",
+            "options": {
+              "dana": {
+                "_label": "Dana Ruiz"
+              },
+              "leo": {
+                "_label": "Leo Park"
+              },
+              "sam": {
+                "_label": "Sam Ortiz"
+              }
+            },
+            "value": "dana",
+            "placement": {
+              "grow": 1
+            }
+          },
+          "due": {
+            "component": "dateField",
+            "_label": "Due back",
+            "value": "2026-12-15"
+          }
+        }
+      },
+      "condition": {
+        "component": "selectField",
+        "_label": "Condition",
+        "options": {
+          "good": {
+            "_label": "Good"
+          },
+          "worn": {
+            "_label": "Worn"
+          },
+          "damaged": {
+            "_label": "Damaged"
+          }
+        },
+        "value": "good"
+      },
+      "photos": {
+        "component": "fileField",
+        "_label": "Photos",
+        "accept": [
+          "image/jpeg",
+          "image/png"
+        ],
+        "maxFiles": 6
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Note",
+        "rows": 2,
+        "value": ""
+      },
+      "accept": {
+        "component": "checkField",
+        "_label": "I take responsibility for this asset until I return it",
+        "checked": false
+      },
+      "done": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check out",
+            "icon": "check",
+            "width": "fill"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.mode.value",
+      "description": "out or in; change the button's _title to match"
+    },
+    {
+      "path": "children.scan.on.send",
+      "description": "A scanned tag finds the asset and fills the asset record, in a rule on $.raised.<field path>.send"
+    },
+    {
+      "path": "children.asset.record",
+      "description": "The asset scanned: { name, tag, location, status }"
+    },
+    {
+      "path": "children.who.children",
+      "description": "Who takes it and when it is due back"
+    },
+    {
+      "path": "children.condition.value",
+      "description": "Its condition at the handover"
+    },
+    {
+      "path": "children.photos.value",
+      "description": "Photos of its condition"
+    },
+    {
+      "path": "children.accept.checked",
+      "description": "The person's acceptance; enable the button only when it is checked"
+    },
+    {
+      "path": "children.done.children.done.on.press",
+      "description": "Record the checkout or return with the time"
+    }
+  ],
+  "summary": "Checking equipment out to a person or back in: the asset scanned, who and until when, its condition and their acceptance",
+  "category": "forms",
+  "purposes": [
+    "check out equipment to an employee",
+    "check in a returned tool with its condition",
+    "record who accepted a company asset"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8a32060d7f61c102e42e45debeae8f653c52111ad459f5febd375e96c52afdd0"
+  }
+}

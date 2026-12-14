@@ -1,0 +1,189 @@
+{
+  "@part": {
+    "id": "5b1776f7-7fbb-5c87-8275-4f25e8d63ce8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "booking": {
+        "component": "descriptionList",
+        "record": {
+          "service": "Home showing, 8 Elm Row",
+          "with": "Dana Ruiz",
+          "when": "Tue 15 Dec, 10:00",
+          "place": "8 Elm Row, Portside"
+        },
+        "items": {
+          "service": {
+            "_term": "Booking",
+            "field": "service"
+          },
+          "with": {
+            "_term": "With",
+            "field": "with"
+          },
+          "when": {
+            "_term": "When",
+            "field": "when"
+          },
+          "place": {
+            "_term": "Where",
+            "field": "place"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 2
+      },
+      "choice": {
+        "component": "segmented",
+        "_label": "What to do",
+        "value": "move",
+        "options": {
+          "move": {
+            "_label": "Move it"
+          },
+          "cancel": {
+            "_label": "Cancel it"
+          }
+        }
+      },
+      "move": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "date": {
+            "component": "dateField",
+            "_label": "New day",
+            "value": "2026-12-16"
+          },
+          "times": {
+            "component": "segmented",
+            "_label": "Time",
+            "value": "t1100",
+            "overflow": "wrap",
+            "options": {
+              "t0900": {
+                "_label": "9:00"
+              },
+              "t1000": {
+                "_label": "10:00"
+              },
+              "t1100": {
+                "_label": "11:00"
+              },
+              "t1400": {
+                "_label": "14:00"
+              },
+              "t1530": {
+                "_label": "15:30"
+              }
+            }
+          }
+        }
+      },
+      "cancel": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "hidden": true,
+        "children": {
+          "policy": {
+            "component": "alert",
+            "tone": "warning",
+            "_title": "Late cancellation",
+            "_text": "Cancelling within 24 hours costs €25."
+          },
+          "reason": {
+            "component": "selectField",
+            "_label": "Reason",
+            "options": {
+              "schedule": {
+                "_label": "My plans changed"
+              },
+              "found": {
+                "_label": "Found something else"
+              },
+              "ill": {
+                "_label": "Unwell"
+              },
+              "other": {
+                "_label": "Other"
+              }
+            },
+            "value": "schedule"
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Message",
+        "rows": 2,
+        "value": ""
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "keep": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Keep my booking"
+          },
+          "confirm": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Confirm the change"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.booking.record",
+      "description": "The booking: { service, with, when, place }"
+    },
+    {
+      "path": "children.choice.value",
+      "description": "move or cancel: show the move or cancel panel (set hidden) in app logic, and change the button's _title"
+    },
+    {
+      "path": "children.move.children.times.options",
+      "description": "The free times on the day chosen, keyed like t0900, from the booking's availability"
+    },
+    {
+      "path": "children.cancel.children.policy._text",
+      "description": "The cancellation policy and any fee"
+    },
+    {
+      "path": "children.actions.children.confirm.on.press",
+      "description": "Move or cancel the booking and tell the people in it"
+    }
+  ],
+  "summary": "Changing or cancelling a booking: the booking, a new day and time, the cancellation policy and a reason",
+  "category": "forms",
+  "purposes": [
+    "reschedule an appointment to another time",
+    "cancel a booking with a reason",
+    "show the cancellation fee before cancelling"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4e57c3c6545e9a800a23c23f6762f4bd2ac8067e2bfa8b6fc9006e877139b909"
+  }
+}

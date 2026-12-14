@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "496a01a7-0b9d-50ec-bab8-c6d6a1ffb117",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "panes": {
+        "component": "splitPane",
+        "split": 45,
+        "start": {
+          "component": "table",
+          "key": "id",
+          "stackBelow": "sm",
+          "selectable": "single",
+          "selected": "r1",
+          "columns": {
+            "patient": {
+              "_title": "Patient",
+              "field": "patient"
+            },
+            "drug": {
+              "_title": "Drug",
+              "field": "drug",
+              "truncate": 2
+            },
+            "status": {
+              "_title": "Alert",
+              "field": "status",
+              "cell": {
+                "component": "badge",
+                "<-_text": "$row.status",
+                "<-tone": "$row.tone"
+              }
+            }
+          },
+          "items": [
+            {
+              "id": "r1",
+              "patient": "A. Okafor",
+              "drug": "Ibuprofen 600 mg",
+              "status": "interaction",
+              "tone": "danger"
+            },
+            {
+              "id": "r2",
+              "patient": "M. Jensen",
+              "drug": "Amoxicillin 500 mg",
+              "status": "allergy",
+              "tone": "danger"
+            },
+            {
+              "id": "r3",
+              "patient": "P. Shah",
+              "drug": "Metformin 1000 mg",
+              "status": "dose",
+              "tone": "warning"
+            },
+            {
+              "id": "r4",
+              "patient": "L. Park",
+              "drug": "Sertraline 50 mg",
+              "status": "duplicate",
+              "tone": "warning"
+            }
+          ]
+        },
+        "end": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "column",
+            "gap": "md"
+          },
+          "children": {
+            "alert": {
+              "component": "alert",
+              "tone": "danger",
+              "_title": "Major interaction: warfarin and ibuprofen",
+              "_text": "Taken together they raise the risk of bleeding. The patient has filled warfarin 5 mg every month since March."
+            },
+            "facts": {
+              "component": "descriptionList",
+              "record": {
+                "severity": "Major",
+                "onset": "Delayed",
+                "evidence": "Established",
+                "prescriber": "Dr. Lee, Portside Clinic"
+              },
+              "items": {
+                "severity": {
+                  "_term": "Severity",
+                  "field": "severity"
+                },
+                "onset": {
+                  "_term": "Onset",
+                  "field": "onset"
+                },
+                "evidence": {
+                  "_term": "Evidence",
+                  "field": "evidence"
+                },
+                "prescriber": {
+                  "_term": "Prescriber",
+                  "field": "prescriber"
+                }
+              },
+              "orientation": "vertical",
+              "columns": 2
+            },
+            "outcome": {
+              "component": "selectField",
+              "_label": "Outcome",
+              "options": {
+                "contacted": {
+                  "_label": "Prescriber contacted, changed"
+                },
+                "override": {
+                  "_label": "Override: benefit outweighs risk"
+                },
+                "counsel": {
+                  "_label": "Filled with counselling"
+                },
+                "reject": {
+                  "_label": "Not filled"
+                }
+              },
+              "value": "contacted"
+            },
+            "note": {
+              "component": "textareaField",
+              "_label": "Note",
+              "rows": 2,
+              "value": "Called Dr. Lee: changed to acetaminophen 500 mg."
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "overflow": "wrap",
+              "children": {
+                "reject": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "_title": "Do not fill",
+                  "tone": "danger"
+                },
+                "resolve": {
+                  "component": "button",
+                  "variant": "solid",
+                  "_title": "Resolve and continue"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.panes.start.items",
+      "description": "The prescriptions with alerts: records { id, patient, drug, status, tone }; the selected one fills the review"
+    },
+    {
+      "path": "children.panes.end.children.alert",
+      "description": "The alert from the drug database: link _title, _text and tone"
+    },
+    {
+      "path": "children.panes.end.children.facts.record",
+      "description": "The alert's severity, onset, evidence and the prescriber"
+    },
+    {
+      "path": "children.panes.end.children.outcome.value",
+      "description": "How the pharmacist resolved it, from a closed list"
+    },
+    {
+      "path": "children.panes.end.children.actions.children.resolve.on.press",
+      "description": "Record the outcome, note and pharmacist, and release the prescription to filling"
+    }
+  ],
+  "summary": "Reviewing prescriptions flagged for interactions, allergies, duplicates or dose, and resolving each alert with a reason",
+  "category": "forms",
+  "purposes": [
+    "review drug interaction alerts before filling",
+    "resolve allergy and dose warnings on prescriptions",
+    "record why a pharmacist overrode an alert"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ccca38184604a9850fb7eb109c880fde463020921e3348817dd2126facf92dfb"
+  }
+}

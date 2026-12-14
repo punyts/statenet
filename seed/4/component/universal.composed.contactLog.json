@@ -1,0 +1,179 @@
+{
+  "@part": {
+    "id": "8d8e151e-b2fe-5232-9c2a-15ac690e7f50",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "kind": {
+        "component": "segmented",
+        "_label": "What",
+        "value": "call",
+        "options": {
+          "call": {
+            "_label": "Call"
+          },
+          "meeting": {
+            "_label": "Meeting"
+          },
+          "email": {
+            "_label": "Email"
+          },
+          "visit": {
+            "_label": "Visit"
+          }
+        }
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "contact": {
+            "component": "textField",
+            "_label": "Contact",
+            "value": "Priya Shah · Harbour Bistro",
+            "placement": {
+              "grow": 1
+            }
+          },
+          "when": {
+            "component": "dateTimeField",
+            "_label": "When",
+            "value": "2026-12-13T10:30:00-05:00"
+          },
+          "duration": {
+            "component": "numberField",
+            "_label": "Minutes",
+            "value": 15,
+            "min": 0,
+            "step": 5,
+            "width": "8rem"
+          }
+        }
+      },
+      "outcome": {
+        "component": "selectField",
+        "_label": "Outcome",
+        "options": {
+          "reached": {
+            "_label": "Spoke to them"
+          },
+          "message": {
+            "_label": "Left a message"
+          },
+          "noAnswer": {
+            "_label": "No answer"
+          },
+          "booked": {
+            "_label": "Meeting booked"
+          },
+          "ordered": {
+            "_label": "Placed an order"
+          }
+        },
+        "value": "reached"
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 4,
+        "value": "Wants the new rosé list for the spring menu."
+      },
+      "follow": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "on": {
+            "component": "switchField",
+            "_label": "Follow up",
+            "checked": true
+          },
+          "date": {
+            "component": "dateField",
+            "_label": "By",
+            "value": "2026-12-20"
+          },
+          "task": {
+            "component": "textField",
+            "_label": "Task",
+            "value": "Send the rosé list",
+            "placement": {
+              "grow": 1
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "cancel": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Cancel"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log it"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.kind.value",
+      "description": "The kind of contact"
+    },
+    {
+      "path": "children.who.children",
+      "description": "The contact, the time and the minutes: link each value to the activity record"
+    },
+    {
+      "path": "children.outcome.value",
+      "description": "The outcome, from a closed list"
+    },
+    {
+      "path": "children.notes.value",
+      "description": "What was said"
+    },
+    {
+      "path": "children.follow.children",
+      "description": "Whether a follow-up task is made, its date and its text"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the activity to the contact's timeline and create the follow-up task"
+    }
+  ],
+  "summary": "Logging a call, meeting or email with a contact: when, how long, the outcome, notes and a follow-up",
+  "category": "forms",
+  "purposes": [
+    "log a sales call with a customer",
+    "record a meeting and its outcome",
+    "set a follow-up after talking to a contact"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1b907898a2eae28f2490dd6ebc04a54f8575bdb361a9bb5a7d65e863dac4507d"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "@part": {
+    "id": "4ebed6ed-320c-558f-9081-04e72fa7c577",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "search": {
+        "component": "searchBox",
+        "_label": "Search",
+        "_placeholder": "Search wines, spirits and beers",
+        "value": "pinot"
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "start",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "facets": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "placement": {
+              "basis": "16rem",
+              "shrink": 0
+            },
+            "landmark": "region",
+            "_label": "Filters",
+            "children": {
+              "type": {
+                "component": "checkField",
+                "_label": "Red wine",
+                "checked": true
+              },
+              "typeWhite": {
+                "component": "checkField",
+                "_label": "White wine",
+                "checked": false
+              },
+              "typeSparkling": {
+                "component": "checkField",
+                "_label": "Sparkling",
+                "checked": false
+              },
+              "country": {
+                "component": "multiSelectField",
+                "_label": "Country",
+                "options": [
+                  {
+                    "value": "fr",
+                    "label": "France"
+                  },
+                  {
+                    "value": "nz",
+                    "label": "New Zealand"
+                  },
+                  {
+                    "value": "us",
+                    "label": "United States"
+                  }
+                ],
+                "value": [
+                  "fr"
+                ]
+              },
+              "price": {
+                "component": "sliderField",
+                "_label": "Price",
+                "min": 0,
+                "max": 100,
+                "step": 5,
+                "range": true,
+                "value": [
+                  10,
+                  40
+                ],
+                "showValue": true
+              },
+              "clear": {
+                "component": "button",
+                "variant": "ghost",
+                "_title": "Clear filters"
+              }
+            }
+          },
+          "results": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "bar": {
+                "component": "toolbar",
+                "align": "between",
+                "overflow": "wrap",
+                "children": {
+                  "count": {
+                    "component": "text",
+                    "textRole": "label",
+                    "_text": "24 results"
+                  },
+                  "sort": {
+                    "component": "selectField",
+                    "_label": "Sort by",
+                    "options": {
+                      "relevance": {
+                        "_label": "Relevance"
+                      },
+                      "priceUp": {
+                        "_label": "Price, low to high"
+                      },
+                      "priceDown": {
+                        "_label": "Price, high to low"
+                      },
+                      "rating": {
+                        "_label": "Rating"
+                      }
+                    },
+                    "value": "relevance",
+                    "width": "16rem"
+                  }
+                }
+              },
+              "cards": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "grid",
+                  "cols": 3,
+                  "gap": "md",
+                  "collapseBelow": "sm"
+                },
+                "children": {
+                  "a": {
+                    "component": "card",
+                    "interactive": true,
+                    "_title": "Bourgogne Pinot Noir 2022",
+                    "_subtitle": "France",
+                    "children": {
+                      "price": {
+                        "component": "text",
+                        "textRole": "label",
+                        "_text": "€24.90"
+                      }
+                    }
+                  },
+                  "b": {
+                    "component": "card",
+                    "interactive": true,
+                    "_title": "Central Otago Pinot Noir",
+                    "_subtitle": "New Zealand",
+                    "children": {
+                      "price": {
+                        "component": "text",
+                        "textRole": "label",
+                        "_text": "€32.00"
+                      }
+                    }
+                  },
+                  "c": {
+                    "component": "card",
+                    "interactive": true,
+                    "_title": "Willamette Pinot Noir",
+                    "_subtitle": "United States",
+                    "children": {
+                      "price": {
+                        "component": "text",
+                        "textRole": "label",
+                        "_text": "€28.50"
+                      }
+                    }
+                  }
+                }
+              },
+              "pages": {
+                "component": "pagination",
+                "page": 1,
+                "pageSize": 12,
+                "total": 24
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.search.value",
+      "description": "The search text: link it with <-value; the results are a query in app logic"
+    },
+    {
+      "path": "children.body.children.facets.children",
+      "description": "The facets: check fields, a multi-select and a price range; link each value and narrow the query with them; replace them with the facets of the catalogue"
+    },
+    {
+      "path": "children.body.children.results.children.bar.children.count._text",
+      "description": "The result count"
+    },
+    {
+      "path": "children.body.children.results.children.bar.children.sort.value",
+      "description": "The sort chosen"
+    },
+    {
+      "path": "children.body.children.results.children.cards",
+      "description": "The result cards; replace them with a list or recordGrid whose items link to the query's results"
+    },
+    {
+      "path": "children.body.children.results.children.pages",
+      "description": "The paging: link page and total to the query"
+    }
+  ],
+  "summary": "Searching a catalogue: filters by facet, the result count and sort, and the results as cards with paging",
+  "category": "data",
+  "purposes": [
+    "search products with filters by facet",
+    "filter a shop catalogue by brand and price",
+    "browse search results as product cards",
+    "sort and page search results"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:20e924159f5d5ac2a5ba56307b0f97c49f7540e50473639268b3663939c426a0"
+  }
+}

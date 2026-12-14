@@ -1,0 +1,320 @@
+{
+  "@part": {
+    "id": "527dfee7-7286-5b18-82a2-8569c07ce9e9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "active": "signers",
+        "completed": [
+          "document"
+        ],
+        "steps": {
+          "document": {
+            "_label": "Document"
+          },
+          "signers": {
+            "_label": "Signers"
+          },
+          "fields": {
+            "_label": "Fields"
+          },
+          "review": {
+            "_label": "Review"
+          }
+        }
+      },
+      "signers": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "order": {
+            "component": "segmented",
+            "_label": "Signing order",
+            "value": "ordered",
+            "options": {
+              "ordered": {
+                "_label": "One after another"
+              },
+              "any": {
+                "_label": "Any order"
+              }
+            }
+          },
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "order": {
+                "_title": "Order",
+                "field": "order",
+                "width": "5rem",
+                "edit": "number",
+                "min": 1,
+                "step": 1
+              },
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "edit": "text"
+              },
+              "email": {
+                "_title": "Email",
+                "field": "email",
+                "edit": "text"
+              },
+              "role": {
+                "_title": "Role",
+                "field": "role",
+                "edit": "select",
+                "options": {
+                  "signer": {
+                    "_label": "Signs"
+                  },
+                  "approver": {
+                    "_label": "Approves"
+                  },
+                  "copy": {
+                    "_label": "Gets a copy"
+                  }
+                }
+              },
+              "remove": {
+                "_title": "",
+                "width": "64px",
+                "align": "end",
+                "cell": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "size": "sm",
+                  "icon": "x",
+                  "iconPosition": "only",
+                  "_title": "Remove"
+                }
+              }
+            },
+            "items": [
+              {
+                "id": "s1",
+                "order": 1,
+                "name": "Maya Jensen",
+                "email": "maya@example.com",
+                "role": "signer"
+              },
+              {
+                "id": "s2",
+                "order": 2,
+                "name": "Dana Ruiz",
+                "email": "dana@example.com",
+                "role": "signer"
+              },
+              {
+                "id": "s3",
+                "order": 3,
+                "name": "Office",
+                "email": "office@example.com",
+                "role": "copy"
+              }
+            ]
+          },
+          "add": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Add a signer",
+            "icon": "plus"
+          }
+        }
+      },
+      "fields": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "hidden": true,
+        "children": {
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "field": {
+                "_title": "Field",
+                "field": "field"
+              },
+              "signer": {
+                "_title": "Signer",
+                "field": "signer",
+                "edit": "select",
+                "options": {
+                  "s1": {
+                    "_label": "Maya Jensen"
+                  },
+                  "s2": {
+                    "_label": "Dana Ruiz"
+                  }
+                }
+              },
+              "page": {
+                "_title": "Page",
+                "field": "page",
+                "align": "end",
+                "format": "number"
+              },
+              "required": {
+                "_title": "Required",
+                "field": "required",
+                "align": "center",
+                "edit": "check"
+              }
+            },
+            "items": [
+              {
+                "id": "f1",
+                "field": "Signature",
+                "signer": "s1",
+                "page": 3,
+                "required": true
+              },
+              {
+                "id": "f2",
+                "field": "Initials",
+                "signer": "s1",
+                "page": 1,
+                "required": true
+              },
+              {
+                "id": "f3",
+                "field": "Signature",
+                "signer": "s2",
+                "page": 3,
+                "required": true
+              }
+            ]
+          }
+        }
+      },
+      "review": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "hidden": true,
+        "children": {
+          "summary": {
+            "component": "descriptionList",
+            "record": {
+              "document": "Vehicle purchase agreement",
+              "signers": "Maya Jensen, then Dana Ruiz",
+              "fields": 3,
+              "expires": "2026-12-27"
+            },
+            "items": {
+              "document": {
+                "_term": "Document",
+                "field": "document"
+              },
+              "signers": {
+                "_term": "Signers",
+                "field": "signers"
+              },
+              "fields": {
+                "_term": "Fields",
+                "field": "fields"
+              },
+              "expires": {
+                "field": "expires",
+                "_term": "Expires",
+                "format": "date"
+              }
+            }
+          },
+          "subject": {
+            "component": "textField",
+            "_label": "Subject",
+            "value": "Please sign: vehicle purchase agreement"
+          },
+          "message": {
+            "component": "textareaField",
+            "_label": "Message",
+            "rows": 3,
+            "value": "Here is the agreement we went over today."
+          }
+        }
+      },
+      "nav": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "back": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Back",
+            "icon": "chevron-left"
+          },
+          "next": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Next",
+            "icon": "chevron-right",
+            "iconPosition": "end"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.steps.active",
+      "description": "The step shown: document, signers, fields or review; show the panel of that step and hide the others (set hidden) in app logic"
+    },
+    {
+      "path": "children.signers.children.order.value",
+      "description": "Whether signers sign in order or in any order"
+    },
+    {
+      "path": "children.signers.children.list.items",
+      "description": "The signers: link it with <-items to records { id, order, name, email, role }"
+    },
+    {
+      "path": "children.fields.children.list.items",
+      "description": "The fields to sign: records { id, field, signer, page, required }"
+    },
+    {
+      "path": "children.review.children",
+      "description": "The summary, subject and message sent with the request"
+    },
+    {
+      "path": "children.nav.children.next.on.press",
+      "description": "Move to the next step; on review, send the request through the signing service as an effect"
+    }
+  ],
+  "summary": "Sending a document for signature: the signers and their order, the fields each signs, then a review and message",
+  "category": "forms",
+  "purposes": [
+    "send a document for electronic signature",
+    "set the signing order of several signers",
+    "place signature fields for each signer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e377023add30b5b2885ce06f7b74ac78d4e87cc13348b3ff7b023f32a858daa4"
+  }
+}

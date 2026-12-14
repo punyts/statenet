@@ -1,0 +1,208 @@
+{
+  "@part": {
+    "id": "5dbfc8eb-f767-57ab-9e92-64d8bb489ec5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "store": {
+        "component": "text",
+        "textRole": "title",
+        "_text": "Harbour Wine & Spirits",
+        "align": "center"
+      },
+      "address": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "12 Quay Street · Portside · 555 0142",
+        "align": "center"
+      },
+      "meta": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Receipt 3-0418 · 13 Dec 2026 18:42 · Ana",
+        "align": "center",
+        "muted": true
+      },
+      "rule": {
+        "component": "divider"
+      },
+      "items": {
+        "component": "list",
+        "key": "id",
+        "overflow": "visible",
+        "items": [
+          {
+            "id": "i1",
+            "name": "House Cabernet 750 ml",
+            "quantity": 2,
+            "amount": "25.98"
+          },
+          {
+            "id": "i2",
+            "name": "Lager 6 × 330 ml",
+            "quantity": 1,
+            "amount": "9.49"
+          },
+          {
+            "id": "i3",
+            "name": "Bottle deposit",
+            "quantity": 6,
+            "amount": "0.60"
+          }
+        ],
+        "row": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "row",
+            "gap": "sm",
+            "align": "center"
+          },
+          "children": {
+            "name": {
+              "component": "text",
+              "_text": "{quantity} × {name}",
+              "<-values": "$row",
+              "placement": {
+                "grow": 1
+              }
+            },
+            "amount": {
+              "component": "text",
+              "_text": "€{amount}",
+              "<-values": "$row"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "descriptionList",
+        "record": {
+          "subtotal": 36.07,
+          "tax": 2.89,
+          "total": 38.96,
+          "paid": 40,
+          "change": 1.04
+        },
+        "items": {
+          "subtotal": {
+            "field": "subtotal",
+            "_term": "Subtotal",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "tax": {
+            "field": "tax",
+            "_term": "Tax",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "total": {
+            "field": "total",
+            "_term": "Total",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "paid": {
+            "field": "paid",
+            "_term": "Cash",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "change": {
+            "field": "change",
+            "_term": "Change",
+            "format": "currency",
+            "currency": "EUR"
+          }
+        }
+      },
+      "footer": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Thank you. Returns within 30 days with this receipt.",
+        "align": "center"
+      },
+      "code": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "justify": "center"
+        },
+        "children": {
+          "qr": {
+            "component": "qrCode",
+            "value": "R3-0418",
+            "_label": "Receipt code"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "center",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print",
+            "icon": "printer"
+          },
+          "email": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Email",
+            "icon": "mail"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.store._text",
+      "description": "The store's name; children.address and children.meta the address and the receipt's number, time and cashier"
+    },
+    {
+      "path": "children.items.items",
+      "description": "The sold items: link it with <-items to records { id, name, quantity, amount }, amount as text with two decimals"
+    },
+    {
+      "path": "children.totals.record",
+      "description": "The totals, the tender and the change: link it with <-record"
+    },
+    {
+      "path": "children.footer._text",
+      "description": "The returns policy or a message"
+    },
+    {
+      "path": "children.code.children.qr.value",
+      "description": "The receipt code, scanned for returns"
+    },
+    {
+      "path": "children.actions.children.email.on.press",
+      "description": "Send the receipt to the customer's email"
+    }
+  ],
+  "summary": "A sale receipt: the store, items, totals, how it was paid and the change, with print and email",
+  "category": "content",
+  "purposes": [
+    "show a till receipt after a sale",
+    "email or print a customer receipt",
+    "reprint an earlier receipt"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:08d671c33ce057391d9b0c15bfa98e061d1431bd97f9fcbb95baf28e91e9bb12"
+  }
+}

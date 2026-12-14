@@ -1,0 +1,144 @@
+{
+  "@part": {
+    "id": "20611f7a-8d20-559e-84ec-2332967391d4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "hours": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "86 hours scheduled · 2 open shifts"
+          },
+          "actions": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": {
+              "add": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Add a shift",
+                "icon": "plus"
+              },
+              "publish": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Publish"
+              }
+            }
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-14",
+        "key": "id",
+        "resourceField": "person",
+        "categoryField": "role",
+        "resources": {
+          "ana": {
+            "_label": "Ana"
+          },
+          "leo": {
+            "_label": "Leo"
+          },
+          "sam": {
+            "_label": "Sam"
+          },
+          "open": {
+            "_label": "Open shifts"
+          }
+        },
+        "records": [
+          {
+            "id": "s1",
+            "person": "ana",
+            "title": "Till",
+            "role": "till",
+            "start": "2026-12-14T09:00",
+            "end": "2026-12-14T15:00"
+          },
+          {
+            "id": "s2",
+            "person": "leo",
+            "title": "Stock",
+            "role": "stock",
+            "start": "2026-12-14T07:00",
+            "end": "2026-12-14T12:00"
+          },
+          {
+            "id": "s3",
+            "person": "sam",
+            "title": "Till",
+            "role": "till",
+            "start": "2026-12-14T15:00",
+            "end": "2026-12-14T22:00"
+          },
+          {
+            "id": "s4",
+            "person": "open",
+            "title": "Delivery driver",
+            "role": "delivery",
+            "start": "2026-12-14T16:00",
+            "end": "2026-12-14T20:00"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "The shifts: link it with <-records to records { id, person, title, role, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The people in order, keyed by person, with open shifts as a row of their own"
+    },
+    {
+      "path": "children.calendar.view",
+      "description": "timeline shows a day by hour; set scale to day for a month a day at a time"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.hours._text",
+      "description": "The hours scheduled and the open shifts, written by a rule"
+    },
+    {
+      "path": "children.tools.children.actions.children.publish.on.press",
+      "description": "Publish the roster to the staff"
+    }
+  ],
+  "summary": "A staff roster: each person's shifts on a timeline by day, with open shifts and the hours scheduled",
+  "category": "data",
+  "purposes": [
+    "schedule staff shifts for the week",
+    "see who works when on a roster",
+    "show open shifts to fill"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f516505506b27fea2f510da9dcf4f2bf53f01726220c06312d4f796379d71290"
+  }
+}

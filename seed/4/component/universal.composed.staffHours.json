@@ -1,0 +1,217 @@
+{
+  "@part": {
+    "id": "00a27095-2e98-552d-9209-897a3c084217",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "person": {
+        "component": "selectField",
+        "_label": "Person",
+        "options": {
+          "dana": {
+            "_label": "Dana Ruiz"
+          },
+          "leo": {
+            "_label": "Leo Park"
+          }
+        },
+        "value": "dana"
+      },
+      "week": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "day": {
+            "_title": "Day",
+            "field": "day"
+          },
+          "open": {
+            "_title": "Works",
+            "field": "open",
+            "align": "center",
+            "edit": "check"
+          },
+          "start": {
+            "_title": "From",
+            "field": "start",
+            "edit": "text"
+          },
+          "end": {
+            "_title": "To",
+            "field": "end",
+            "edit": "text"
+          },
+          "pause": {
+            "_title": "Break",
+            "field": "pause",
+            "edit": "text",
+            "hideBelow": "md"
+          }
+        },
+        "items": [
+          {
+            "id": "mon",
+            "day": "Monday",
+            "open": true,
+            "start": "09:00",
+            "end": "17:30",
+            "pause": "12:30-13:00"
+          },
+          {
+            "id": "tue",
+            "day": "Tuesday",
+            "open": true,
+            "start": "09:00",
+            "end": "17:30",
+            "pause": "12:30-13:00"
+          },
+          {
+            "id": "wed",
+            "day": "Wednesday",
+            "open": true,
+            "start": "09:00",
+            "end": "17:30",
+            "pause": "12:30-13:00"
+          },
+          {
+            "id": "thu",
+            "day": "Thursday",
+            "open": true,
+            "start": "09:00",
+            "end": "17:30",
+            "pause": "12:30-13:00"
+          },
+          {
+            "id": "fri",
+            "day": "Friday",
+            "open": true,
+            "start": "09:00",
+            "end": "17:30",
+            "pause": "12:30-13:00"
+          },
+          {
+            "id": "sat",
+            "day": "Saturday",
+            "open": true,
+            "start": "10:00",
+            "end": "14:00",
+            "pause": ""
+          },
+          {
+            "id": "sun",
+            "day": "Sunday",
+            "open": false,
+            "start": "",
+            "end": "",
+            "pause": ""
+          }
+        ]
+      },
+      "exceptionsTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Dates that differ"
+      },
+      "exceptions": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date",
+            "format": "date"
+          },
+          "closed": {
+            "_title": "Off",
+            "field": "closed",
+            "align": "center",
+            "edit": "check"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "edit": "text"
+          },
+          "reason": {
+            "_title": "Why",
+            "field": "reason",
+            "edit": "text"
+          }
+        },
+        "items": [
+          {
+            "id": "e1",
+            "date": "2026-12-24",
+            "closed": false,
+            "hours": "09:00-13:00",
+            "reason": "Christmas Eve"
+          },
+          {
+            "id": "e2",
+            "date": "2026-12-25",
+            "closed": true,
+            "hours": "",
+            "reason": "Christmas Day"
+          }
+        ]
+      },
+      "add": {
+        "component": "button",
+        "variant": "ghost",
+        "_title": "Add a date",
+        "icon": "plus"
+      },
+      "save": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save hours"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.person.value",
+      "description": "The person whose hours are shown"
+    },
+    {
+      "path": "children.week.items",
+      "description": "The weekly hours: records { id, day, open, start, end, pause }, keyed mon to sun"
+    },
+    {
+      "path": "children.exceptions.items",
+      "description": "Dates that differ: records { id, date, closed, hours, reason }"
+    },
+    {
+      "path": "children.save.children.save.on.press",
+      "description": "Save the hours; bookings then offer only these times"
+    }
+  ],
+  "summary": "A person's regular working hours by weekday, with breaks, and the dates that differ such as holidays",
+  "category": "forms",
+  "purposes": [
+    "set a staff member's weekly working hours",
+    "add holidays and days off to a schedule",
+    "set the hours people can be booked"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:811bfc0dde585577362681df0670a834de4a40d58c6a221362abc96e7a22af5c"
+  }
+}

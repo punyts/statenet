@@ -1,0 +1,247 @@
+{
+  "@part": {
+    "id": "52daa92c-b255-5b6b-b3c8-69976611bb75",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "header": {
+        "component": "descriptionList",
+        "record": {
+          "order": "PO-2041",
+          "vendor": "Coastal Beverage Co.",
+          "invoice": "INV-88213",
+          "expected": "2026-12-14"
+        },
+        "items": {
+          "order": {
+            "_term": "Order",
+            "field": "order"
+          },
+          "vendor": {
+            "_term": "Vendor",
+            "field": "vendor"
+          },
+          "invoice": {
+            "_term": "Invoice",
+            "field": "invoice"
+          },
+          "expected": {
+            "_term": "Expected",
+            "field": "expected"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 4,
+        "stackBelow": "sm"
+      },
+      "scanner": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "code": {
+            "component": "textareaField",
+            "_label": "Scan a case",
+            "_placeholder": "Scan the case barcode",
+            "rows": 1,
+            "sendOnEnter": true,
+            "maxLength": 128,
+            "placement": {
+              "grow": 1
+            }
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "_empty": "No lines on this order",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "pack": {
+            "_title": "Pack",
+            "field": "pack",
+            "hideBelow": "md"
+          },
+          "ordered": {
+            "_title": "Ordered",
+            "field": "ordered",
+            "align": "end",
+            "format": "number"
+          },
+          "received": {
+            "_title": "Received",
+            "field": "received",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "min": 0,
+            "step": 1
+          },
+          "damaged": {
+            "_title": "Damaged",
+            "field": "damaged",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "min": 0,
+            "step": 1
+          },
+          "status": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "l1",
+            "item": "House Cabernet 750 ml",
+            "pack": "12 × 750 ml",
+            "ordered": 10,
+            "received": 10,
+            "damaged": 0,
+            "status": "complete",
+            "tone": "success"
+          },
+          {
+            "id": "l2",
+            "item": "Highland Single Malt 12",
+            "pack": "6 × 700 ml",
+            "ordered": 4,
+            "received": 3,
+            "damaged": 0,
+            "status": "short 1",
+            "tone": "warning"
+          },
+          {
+            "id": "l3",
+            "item": "Lager 24 × 330 ml",
+            "pack": "24 × 330 ml",
+            "ordered": 20,
+            "received": 20,
+            "damaged": 1,
+            "status": "damaged 1",
+            "tone": "danger"
+          },
+          {
+            "id": "l4",
+            "item": "Prosecco DOC",
+            "pack": "6 × 750 ml",
+            "ordered": 6,
+            "received": 0,
+            "damaged": 0,
+            "status": "waiting",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "totals": {
+        "component": "descriptionList",
+        "record": {
+          "ordered": 40,
+          "received": 33,
+          "short": 7,
+          "damaged": 1
+        },
+        "items": {
+          "ordered": {
+            "_term": "Cases ordered",
+            "field": "ordered"
+          },
+          "received": {
+            "_term": "Cases received",
+            "field": "received"
+          },
+          "short": {
+            "_term": "Short",
+            "field": "short"
+          },
+          "damaged": {
+            "_term": "Damaged",
+            "field": "damaged"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 4,
+        "stackBelow": "sm"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "claim": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Claim differences"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish receiving",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.header.record",
+      "description": "The order or invoice being received: link it with <-record to a record { order, vendor, invoice, expected }"
+    },
+    {
+      "path": "children.scanner.children.code.on.send",
+      "description": "A scanned case adds one to the received count of its line: app logic in a rule on $.raised.<field path>.send"
+    },
+    {
+      "path": "children.lines.items",
+      "description": "The lines: link it with <-items to records { id, item, pack, ordered, received, damaged, status, tone }; status and tone are app logic"
+    },
+    {
+      "path": "children.totals.record",
+      "description": "The case totals, written by a rule from the lines"
+    },
+    {
+      "path": "children.actions.children.claim.on.press",
+      "description": "Raise a claim with the vendor for the short and damaged lines"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Post the received quantities to stock and close the receipt"
+    }
+  ],
+  "summary": "Receiving a delivery against its order or invoice: expected, received and damaged per line, and the differences",
+  "category": "forms",
+  "purposes": [
+    "receive a delivery against a purchase order",
+    "check cases in against the invoice",
+    "record short or damaged items on a delivery",
+    "count received cases on a handheld"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7abc8730f947b725860494b01adbfb80b3f3a3bb2f76d771e122979b6cba034a"
+  }
+}

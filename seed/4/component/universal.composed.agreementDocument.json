@@ -1,0 +1,232 @@
+{
+  "@part": {
+    "id": "21d90eae-cf26-5cc5-bcdb-10bf7a04e40b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "document",
+    "_title": "Agreement",
+    "_exportName": "Agreement",
+    "toolbar": {
+      "component": "toolbar",
+      "align": "end",
+      "overflow": "wrap",
+      "children": {
+        "print": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Print",
+          "icon": "printer",
+          "on": {
+            "press": {
+              "command": "print",
+              "target": "#agreementDocument"
+            }
+          }
+        },
+        "export": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Export",
+          "icon": "download",
+          "on": {
+            "press": {
+              "command": "export",
+              "target": "#agreementDocument"
+            }
+          }
+        }
+      }
+    },
+    "children": {
+      "page": {
+        "component": "page",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Commission disbursement authorization"
+          },
+          "parties": {
+            "component": "descriptionList",
+            "record": {
+              "broker": "Harbour Realty",
+              "property": "8 Elm Row, Portside",
+              "closing": "2027-01-15",
+              "escrow": "Portside Title Co."
+            },
+            "items": {
+              "broker": {
+                "_term": "Brokerage",
+                "field": "broker"
+              },
+              "property": {
+                "_term": "Property",
+                "field": "property"
+              },
+              "closing": {
+                "field": "closing",
+                "_term": "Closing",
+                "format": "date"
+              },
+              "escrow": {
+                "_term": "Settlement agent",
+                "field": "escrow"
+              }
+            }
+          },
+          "body": {
+            "component": "text",
+            "_text": "At closing, the settlement agent is authorized and directed to pay the commission below from the proceeds of the sale."
+          },
+          "amounts": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "payee": {
+                "_title": "Pay to",
+                "field": "payee"
+              },
+              "basis": {
+                "_title": "Basis",
+                "field": "basis"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "EUR",
+                "total": "sum"
+              }
+            },
+            "items": [
+              {
+                "id": "p1",
+                "payee": "Harbour Realty",
+                "basis": "Listing side, 2.5%",
+                "amount": 12225
+              },
+              {
+                "id": "p2",
+                "payee": "Northside Homes",
+                "basis": "Buyer side, 2.5%",
+                "amount": 12225
+              }
+            ]
+          },
+          "terms": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "This authorization cannot be changed without the written consent of the brokerages named."
+          },
+          "signatures": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "lg",
+              "align": "center",
+              "wrap": true
+            },
+            "children": {
+              "broker": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "children": {
+                  "space": {
+                    "component": "panel",
+                    "padding": "lg",
+                    "children": {}
+                  },
+                  "line": {
+                    "component": "divider"
+                  },
+                  "who": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Managing broker · date"
+                  }
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                }
+              },
+              "seller": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "children": {
+                  "space": {
+                    "component": "panel",
+                    "padding": "lg",
+                    "children": {}
+                  },
+                  "line": {
+                    "component": "divider"
+                  },
+                  "who": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Seller · date"
+                  }
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.page.children.title._text",
+      "description": "The document's title, such as a compensation disclosure or a disbursement authorization"
+    },
+    {
+      "path": "children.page.children.parties.record",
+      "description": "The parties and dates: link it with <-record"
+    },
+    {
+      "path": "children.page.children.body._text",
+      "description": "The operative text"
+    },
+    {
+      "path": "children.page.children.amounts.items",
+      "description": "The amounts: records { id, payee, basis, amount }"
+    },
+    {
+      "path": "children.page.children.signatures.children",
+      "description": "A line for each signature, with the signer's role"
+    }
+  ],
+  "summary": "An agreement, disclosure or authorization on a paper page: parties, terms, amounts and lines for each signature",
+  "category": "content",
+  "purposes": [
+    "print an agreement for signatures",
+    "show a disclosure of fees or compensation",
+    "authorize a disbursement on paper"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0d573b20c1c5d3ac1da9e7804fec5d7801882d70739c02ff5a1b465b10210821"
+  }
+}

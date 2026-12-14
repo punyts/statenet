@@ -1,0 +1,207 @@
+{
+  "@part": {
+    "id": "e7fba8d1-2553-57ed-9c65-776649fd22e2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "header": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "register": {
+            "component": "selectField",
+            "_label": "Register",
+            "options": {
+              "reg1": {
+                "_label": "Register 1"
+              },
+              "reg2": {
+                "_label": "Register 2"
+              }
+            },
+            "value": "reg1",
+            "width": "14rem"
+          },
+          "mode": {
+            "component": "segmented",
+            "_label": "Count",
+            "value": "open",
+            "options": {
+              "open": {
+                "_label": "Opening float"
+              },
+              "close": {
+                "_label": "Closing count"
+              }
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "table",
+        "key": "id",
+        "columns": {
+          "name": {
+            "_title": "Denomination",
+            "field": "name"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "min": 0,
+            "step": 1
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          }
+        },
+        "items": [
+          {
+            "id": "n50",
+            "name": "€50 notes",
+            "count": 2,
+            "amount": 100
+          },
+          {
+            "id": "n20",
+            "name": "€20 notes",
+            "count": 5,
+            "amount": 100
+          },
+          {
+            "id": "n10",
+            "name": "€10 notes",
+            "count": 5,
+            "amount": 50
+          },
+          {
+            "id": "n5",
+            "name": "€5 notes",
+            "count": 6,
+            "amount": 30
+          },
+          {
+            "id": "c2",
+            "name": "€2 coins",
+            "count": 5,
+            "amount": 10
+          },
+          {
+            "id": "c1",
+            "name": "€1 coins",
+            "count": 6,
+            "amount": 6
+          },
+          {
+            "id": "c50",
+            "name": "50 cent coins",
+            "count": 8,
+            "amount": 4
+          }
+        ]
+      },
+      "totals": {
+        "component": "descriptionList",
+        "record": {
+          "counted": 300,
+          "expected": 300,
+          "difference": 0
+        },
+        "items": {
+          "counted": {
+            "field": "counted",
+            "_term": "Counted",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "expected": {
+            "field": "expected",
+            "_term": "Expected",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "difference": {
+            "field": "difference",
+            "_term": "Over or short",
+            "format": "currency",
+            "currency": "EUR"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 3
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Note",
+        "rows": 2,
+        "value": ""
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open register",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.header.children.register.value",
+      "description": "The register being counted"
+    },
+    {
+      "path": "children.header.children.mode.value",
+      "description": "open counts the starting float, close the end of day; change the button's _title to match"
+    },
+    {
+      "path": "children.counts.items",
+      "description": "The denominations: link it with <-items to records { id, name, count, amount }; amount is count times the face value, written by a rule"
+    },
+    {
+      "path": "children.totals.record",
+      "description": "The counted total, the expected cash (the float, or the float plus cash sales) and the difference, written by a rule"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Record the count and open or close the register"
+    }
+  ],
+  "summary": "Counting a cash drawer by denomination to open or close a register, with the expected cash and the difference",
+  "category": "forms",
+  "purposes": [
+    "open a register with a starting float",
+    "count the cash drawer at closing",
+    "count notes and coins by denomination",
+    "record a cash over or short"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4281eaca13eaf93495d0039cc7bdb89c309488dae0a50a9e33aaaec15223fa9a"
+  }
+}

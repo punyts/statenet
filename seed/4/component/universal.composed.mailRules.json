@@ -1,0 +1,318 @@
+{
+  "@part": {
+    "id": "34dd35db-a949-5428-9958-8497ce7bf462",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "rules": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Rule",
+            "field": "name"
+          },
+          "when": {
+            "_title": "When",
+            "field": "when",
+            "hideBelow": "md"
+          },
+          "then": {
+            "_title": "Then",
+            "field": "then"
+          },
+          "on": {
+            "_title": "On",
+            "field": "on",
+            "align": "center",
+            "edit": "check"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "name": "Listing leads",
+            "when": "From contains listings.example.com",
+            "then": "Label Leads, assign by area",
+            "on": true
+          },
+          {
+            "id": "r2",
+            "name": "Invoices",
+            "when": "Subject contains invoice",
+            "then": "Move to Accounts",
+            "on": true
+          },
+          {
+            "id": "r3",
+            "name": "Newsletters",
+            "when": "Has unsubscribe link",
+            "then": "Archive",
+            "on": false
+          }
+        ],
+        "selectable": "single"
+      },
+      "editor": {
+        "component": "panel",
+        "bordered": true,
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Rule name",
+            "value": "Listing leads"
+          },
+          "match": {
+            "component": "segmented",
+            "_label": "Match",
+            "value": "all",
+            "options": {
+              "all": {
+                "_label": "All conditions"
+              },
+              "any": {
+                "_label": "Any condition"
+              }
+            }
+          },
+          "conditions": {
+            "component": "list",
+            "key": "id",
+            "overflow": "visible",
+            "rowHeight": "lg",
+            "items": [
+              {
+                "id": "c1",
+                "field": "from",
+                "operator": "contains",
+                "value": "listings.example.com"
+              }
+            ],
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "field": {
+                  "component": "selectField",
+                  "_label": "Field",
+                  "titlePosition": "hidden",
+                  "<-value": "$row.field",
+                  "options": {
+                    "from": {
+                      "_label": "From"
+                    },
+                    "to": {
+                      "_label": "To"
+                    },
+                    "subject": {
+                      "_label": "Subject"
+                    },
+                    "body": {
+                      "_label": "Body"
+                    },
+                    "attachment": {
+                      "_label": "Has attachment"
+                    }
+                  },
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "operator": {
+                  "component": "selectField",
+                  "_label": "Operator",
+                  "titlePosition": "hidden",
+                  "<-value": "$row.operator",
+                  "options": {
+                    "contains": {
+                      "_label": "contains"
+                    },
+                    "is": {
+                      "_label": "is"
+                    },
+                    "startsWith": {
+                      "_label": "starts with"
+                    },
+                    "notContains": {
+                      "_label": "does not contain"
+                    }
+                  },
+                  "width": "12rem"
+                },
+                "value": {
+                  "component": "textField",
+                  "_label": "Value",
+                  "titlePosition": "hidden",
+                  "<-value": "$row.value",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "remove": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "size": "sm",
+                  "icon": "x",
+                  "iconPosition": "only",
+                  "_title": "Remove"
+                }
+              }
+            }
+          },
+          "addCondition": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Add a condition",
+            "icon": "plus"
+          },
+          "actions": {
+            "component": "list",
+            "key": "id",
+            "overflow": "visible",
+            "rowHeight": "lg",
+            "items": [
+              {
+                "id": "a1",
+                "action": "label",
+                "value": "Leads"
+              },
+              {
+                "id": "a2",
+                "action": "assign",
+                "value": "By listing area"
+              }
+            ],
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "action": {
+                  "component": "selectField",
+                  "_label": "Action",
+                  "titlePosition": "hidden",
+                  "<-value": "$row.action",
+                  "options": {
+                    "label": {
+                      "_label": "Add label"
+                    },
+                    "move": {
+                      "_label": "Move to"
+                    },
+                    "forward": {
+                      "_label": "Forward to"
+                    },
+                    "assign": {
+                      "_label": "Assign to"
+                    },
+                    "archive": {
+                      "_label": "Archive"
+                    },
+                    "markRead": {
+                      "_label": "Mark as read"
+                    }
+                  },
+                  "width": "14rem"
+                },
+                "value": {
+                  "component": "textField",
+                  "_label": "Value",
+                  "titlePosition": "hidden",
+                  "<-value": "$row.value",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "remove": {
+                  "component": "button",
+                  "variant": "ghost",
+                  "size": "sm",
+                  "icon": "x",
+                  "iconPosition": "only",
+                  "_title": "Remove"
+                }
+              }
+            }
+          },
+          "addAction": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Add an action",
+            "icon": "plus"
+          },
+          "stop": {
+            "component": "switchField",
+            "_label": "Stop checking later rules",
+            "checked": true
+          },
+          "save": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "save": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Save rule"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rules.items",
+      "description": "The rules in the order they run: records { id, name, when, then, on }; the selected rule fills the editor"
+    },
+    {
+      "path": "children.editor.children.conditions.items",
+      "description": "The rule's conditions: records { id, field, operator, value }"
+    },
+    {
+      "path": "children.editor.children.actions.items",
+      "description": "The rule's actions: records { id, action, value }"
+    },
+    {
+      "path": "children.editor.children.stop.checked",
+      "description": "Whether later rules are skipped when this one matches"
+    },
+    {
+      "path": "children.editor.children.save.children.save.on.press",
+      "description": "Save the rule"
+    }
+  ],
+  "summary": "Rules that sort incoming mail: the list of rules in order, and the editor for one rule's conditions and actions",
+  "category": "forms",
+  "purposes": [
+    "set up rules that file incoming email",
+    "forward or label mail by sender or subject",
+    "turn mail filters on and off"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c91f51d6df6eda5276a017df9faae9b3473e0596dc702fe21a74b7ca67892683"
+  }
+}

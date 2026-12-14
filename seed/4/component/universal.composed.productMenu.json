@@ -1,0 +1,250 @@
+{
+  "@part": {
+    "id": "5d8370aa-57f6-5038-8566-54ef92bda743",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "packages": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "basic": {
+            "component": "card",
+            "_title": "Basic",
+            "_subtitle": "€441 a month",
+            "selected": false,
+            "children": {
+              "items": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Gap cover"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "children": {
+                "choose": {
+                  "component": "button",
+                  "variant": "outline",
+                  "_title": "Choose",
+                  "width": "fill"
+                }
+              }
+            }
+          },
+          "preferred": {
+            "component": "card",
+            "_title": "Preferred",
+            "_subtitle": "€478 a month",
+            "selected": true,
+            "children": {
+              "items": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Gap cover, service contract 5 years"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "children": {
+                "choose": {
+                  "component": "button",
+                  "variant": "solid",
+                  "_title": "Choose",
+                  "width": "fill"
+                }
+              }
+            }
+          },
+          "platinum": {
+            "component": "card",
+            "_title": "Platinum",
+            "_subtitle": "€502 a month",
+            "selected": false,
+            "children": {
+              "items": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Gap cover, service contract 7 years, tire and wheel, key replacement"
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "children": {
+                "choose": {
+                  "component": "button",
+                  "variant": "outline",
+                  "_title": "Choose",
+                  "width": "fill"
+                }
+              }
+            }
+          }
+        }
+      },
+      "products": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Product",
+            "field": "name"
+          },
+          "term": {
+            "_title": "Term",
+            "field": "term",
+            "hideBelow": "md"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "monthly": {
+            "_title": "A month",
+            "field": "monthly",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "chosen": {
+            "_title": "Add",
+            "field": "chosen",
+            "align": "center",
+            "edit": "check"
+          }
+        },
+        "items": [
+          {
+            "id": "gap",
+            "name": "Gap cover",
+            "term": "Loan term",
+            "price": 795,
+            "monthly": 15.55,
+            "chosen": true
+          },
+          {
+            "id": "vsc",
+            "name": "Service contract",
+            "term": "5 years or 100,000 mi",
+            "price": 1895,
+            "monthly": 37.06,
+            "chosen": true
+          },
+          {
+            "id": "tire",
+            "name": "Tire and wheel",
+            "term": "5 years",
+            "price": 699,
+            "monthly": 13.67,
+            "chosen": false
+          },
+          {
+            "id": "key",
+            "name": "Key replacement",
+            "term": "5 years",
+            "price": 399,
+            "monthly": 7.8,
+            "chosen": false
+          }
+        ]
+      },
+      "totals": {
+        "component": "descriptionList",
+        "record": {
+          "base": 437.36,
+          "products": 52.61,
+          "payment": 489.97
+        },
+        "items": {
+          "base": {
+            "field": "base",
+            "_term": "Payment without products",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "products": {
+            "field": "products",
+            "_term": "Products",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "payment": {
+            "field": "payment",
+            "_term": "Payment",
+            "format": "currency",
+            "currency": "EUR"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 3
+      },
+      "declined": {
+        "component": "checkField",
+        "_label": "The buyer was offered every product and declined the rest",
+        "checked": false
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add to the deal"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.packages.children",
+      "description": "The packages: a card each with its products and payment; selected marks the package chosen"
+    },
+    {
+      "path": "children.products.items",
+      "description": "The products: records { id, name, term, price, monthly, chosen }; choosing a package checks its products in app logic"
+    },
+    {
+      "path": "children.totals.record",
+      "description": "The payment without and with the products, written by a rule"
+    },
+    {
+      "path": "children.declined.checked",
+      "description": "The buyer's acknowledgement of the products declined"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Add the chosen products to the deal"
+    }
+  ],
+  "summary": "A menu of add-on products in packages from basic to full, each with its payment, and the products to add one by one",
+  "category": "forms",
+  "purposes": [
+    "present protection products in packages",
+    "show how add-ons change the monthly payment",
+    "record which add-on products a buyer declined"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8ff763e7d03dab119f83e0aa6ed17b7b238d87c0f5fde99d616f0241d983ac68"
+  }
+}

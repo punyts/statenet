@@ -1,0 +1,250 @@
+{
+  "@part": {
+    "id": "e9322d3b-87c3-536d-8e39-0e83ab737795",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "document",
+    "_title": "Purchase order",
+    "_exportName": "Purchase order",
+    "toolbar": {
+      "component": "toolbar",
+      "align": "end",
+      "children": {
+        "print": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Print",
+          "icon": "printer",
+          "on": {
+            "press": {
+              "command": "print",
+              "target": "#purchaseOrderDocument"
+            }
+          }
+        },
+        "export": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Export",
+          "icon": "download",
+          "on": {
+            "press": {
+              "command": "export",
+              "target": "#purchaseOrderDocument"
+            }
+          }
+        }
+      }
+    },
+    "children": {
+      "page": {
+        "component": "page",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Purchase order PO-2041"
+              },
+              "buyer": {
+                "component": "text",
+                "textRole": "label",
+                "_text": "Harbour Wine & Spirits"
+              },
+              "address": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "12 Quay Street · Portside · 04101"
+              }
+            }
+          },
+          "rule": {
+            "component": "divider"
+          },
+          "parties": {
+            "component": "descriptionList",
+            "record": {
+              "vendor": "Coastal Beverage Co., 400 Harbor Rd",
+              "shipTo": "Store 3, 12 Quay Street",
+              "date": "2026-12-10",
+              "due": "2026-12-14",
+              "terms": "Net 30",
+              "buyer": "Dana Ruiz"
+            },
+            "items": {
+              "vendor": {
+                "_term": "Vendor",
+                "field": "vendor"
+              },
+              "shipTo": {
+                "_term": "Deliver to",
+                "field": "shipTo"
+              },
+              "date": {
+                "field": "date",
+                "_term": "Order date",
+                "format": "date"
+              },
+              "due": {
+                "field": "due",
+                "_term": "Deliver by",
+                "format": "date"
+              },
+              "terms": {
+                "_term": "Payment terms",
+                "field": "terms"
+              },
+              "buyer": {
+                "_term": "Buyer",
+                "field": "buyer"
+              }
+            },
+            "orientation": "vertical",
+            "columns": 3
+          },
+          "lines": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "item": {
+                "_title": "Item",
+                "field": "item",
+                "width": "2fr"
+              },
+              "sku": {
+                "_title": "Code",
+                "field": "sku"
+              },
+              "quantity": {
+                "_title": "Qty",
+                "field": "quantity",
+                "align": "end",
+                "format": "number"
+              },
+              "price": {
+                "_title": "Unit price",
+                "field": "price",
+                "align": "end",
+                "format": "currency",
+                "currency": "EUR"
+              },
+              "amount": {
+                "_title": "Amount",
+                "field": "amount",
+                "align": "end",
+                "format": "currency",
+                "currency": "EUR"
+              }
+            },
+            "items": [
+              {
+                "id": "l1",
+                "item": "House Cabernet 750 ml",
+                "sku": "W-1021",
+                "quantity": 120,
+                "price": 6.4,
+                "amount": 768
+              },
+              {
+                "id": "l2",
+                "item": "Highland Single Malt 12",
+                "sku": "S-3310",
+                "quantity": 24,
+                "price": 31.5,
+                "amount": 756
+              },
+              {
+                "id": "l3",
+                "item": "Lager 24 × 330 ml",
+                "sku": "B-0440",
+                "quantity": 20,
+                "price": 18.9,
+                "amount": 378
+              }
+            ]
+          },
+          "totals": {
+            "component": "descriptionList",
+            "record": {
+              "subtotal": 1902,
+              "deposit": 48,
+              "total": 1950
+            },
+            "items": {
+              "subtotal": {
+                "field": "subtotal",
+                "_term": "Subtotal",
+                "format": "currency",
+                "currency": "EUR"
+              },
+              "deposit": {
+                "field": "deposit",
+                "_term": "Deposits",
+                "format": "currency",
+                "currency": "EUR"
+              },
+              "total": {
+                "field": "total",
+                "_term": "Total",
+                "format": "currency",
+                "currency": "EUR"
+              }
+            }
+          },
+          "notes": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Deliver to the rear door between 7 and 11. Quote the order number on the invoice."
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.page.children.head",
+      "description": "The order number and the buyer's name and address: link the texts with <-_text"
+    },
+    {
+      "path": "children.page.children.parties.record",
+      "description": "The order's parties, dates and terms: link it with <-record"
+    },
+    {
+      "path": "children.page.children.lines.items",
+      "description": "The order lines: link it with <-items to records { id, item, sku, quantity, price, amount }"
+    },
+    {
+      "path": "children.page.children.totals.record",
+      "description": "The totals, written by a rule from the lines"
+    },
+    {
+      "path": "children.page.children.notes._text",
+      "description": "Delivery notes and instructions for the vendor"
+    }
+  ],
+  "summary": "A purchase order on a paper page: buyer, vendor, delivery, lines, totals and terms, to print or export",
+  "category": "content",
+  "purposes": [
+    "print a purchase order for a vendor",
+    "send a purchase order as a document",
+    "show the terms and delivery of an order on paper"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:410205cf2568ff3233b0a773791a5b114a3cfffc508600a4934799c561f1dc39"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "@part": {
+    "id": "4099ff42-eac2-53b2-9270-5bb079c29fe1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "start",
+        "overflow": "wrap",
+        "children": {
+          "asset": {
+            "component": "selectField",
+            "_label": "Asset",
+            "options": {
+              "a1": {
+                "_label": "Shuttle van"
+              },
+              "a2": {
+                "_label": "Kitchen line"
+              },
+              "a3": {
+                "_label": "Lift 2"
+              }
+            },
+            "value": "a1",
+            "width": "16rem"
+          },
+          "method": {
+            "component": "segmented",
+            "_label": "Method",
+            "value": "straight",
+            "options": {
+              "straight": {
+                "_label": "Straight line"
+              },
+              "declining": {
+                "_label": "Declining balance"
+              }
+            }
+          }
+        }
+      },
+      "basis": {
+        "component": "descriptionList",
+        "record": {
+          "cost": 42000,
+          "salvage": 6000,
+          "life": "6 years",
+          "start": "2024-01-01"
+        },
+        "items": {
+          "cost": {
+            "field": "cost",
+            "_term": "Cost",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "salvage": {
+            "field": "salvage",
+            "_term": "Salvage value",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "life": {
+            "_term": "Useful life",
+            "field": "life"
+          },
+          "start": {
+            "field": "start",
+            "_term": "In service",
+            "format": "date"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 4,
+        "stackBelow": "sm"
+      },
+      "years": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "year": {
+            "_title": "Year",
+            "field": "year"
+          },
+          "opening": {
+            "_title": "Opening value",
+            "field": "opening",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "charge": {
+            "_title": "Depreciation",
+            "field": "charge",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR",
+            "total": "sum"
+          },
+          "accumulated": {
+            "_title": "Accumulated",
+            "field": "accumulated",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR",
+            "hideBelow": "md"
+          },
+          "closing": {
+            "_title": "Closing value",
+            "field": "closing",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          }
+        },
+        "items": [
+          {
+            "id": "y2024",
+            "year": "2024",
+            "opening": 42000,
+            "charge": 6000,
+            "accumulated": 6000,
+            "closing": 36000
+          },
+          {
+            "id": "y2025",
+            "year": "2025",
+            "opening": 36000,
+            "charge": 6000,
+            "accumulated": 12000,
+            "closing": 30000
+          },
+          {
+            "id": "y2026",
+            "year": "2026",
+            "opening": 30000,
+            "charge": 6000,
+            "accumulated": 18000,
+            "closing": 24000
+          },
+          {
+            "id": "y2027",
+            "year": "2027",
+            "opening": 24000,
+            "charge": 6000,
+            "accumulated": 24000,
+            "closing": 18000
+          },
+          {
+            "id": "y2028",
+            "year": "2028",
+            "opening": 18000,
+            "charge": 6000,
+            "accumulated": 30000,
+            "closing": 12000
+          },
+          {
+            "id": "y2029",
+            "year": "2029",
+            "opening": 12000,
+            "charge": 6000,
+            "accumulated": 36000,
+            "closing": 6000
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tools.children.asset.value",
+      "description": "The asset shown"
+    },
+    {
+      "path": "children.tools.children.method.value",
+      "description": "The method: the years follow it, computed by a rule"
+    },
+    {
+      "path": "children.basis.record",
+      "description": "The asset's cost, salvage value, life and start"
+    },
+    {
+      "path": "children.years.items",
+      "description": "The schedule: records { id, year, opening, charge, accumulated, closing }, computed by a rule"
+    }
+  ],
+  "summary": "An asset's depreciation by year: cost, method and life, and each year's opening value, charge, total and closing value",
+  "category": "data",
+  "purposes": [
+    "show an asset's depreciation by year",
+    "compare straight line and declining balance",
+    "report the book value of equipment"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:93a9576df27c034c9d22f084c92abf0815868ed17648922f1c651950a3c18d0f"
+  }
+}

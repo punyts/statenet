@@ -1,0 +1,317 @@
+{
+  "@part": {
+    "id": "2fe8f065-9b94-56e8-a5d3-abfb1a57a05b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "document",
+    "_title": "Banquet event order",
+    "_exportName": "Banquet event order",
+    "toolbar": {
+      "component": "toolbar",
+      "align": "end",
+      "overflow": "wrap",
+      "children": {
+        "print": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Print",
+          "icon": "printer",
+          "on": {
+            "press": {
+              "command": "print",
+              "target": "#eventOrderDocument"
+            }
+          }
+        },
+        "export": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Export",
+          "icon": "download",
+          "on": {
+            "press": {
+              "command": "export",
+              "target": "#eventOrderDocument"
+            }
+          }
+        }
+      }
+    },
+    "children": {
+      "page": {
+        "component": "page",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "title": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Banquet event order 2041 · Park wedding"
+          },
+          "event": {
+            "component": "descriptionList",
+            "record": {
+              "client": "Jordan Park and Alex Kim",
+              "date": "2026-12-19",
+              "room": "Harbour Ballroom",
+              "guests": "120",
+              "setup": "12 rounds of 10, head table, dance floor",
+              "contact": "Ana, 555 0177"
+            },
+            "items": {
+              "client": {
+                "_term": "Client",
+                "field": "client"
+              },
+              "date": {
+                "field": "date",
+                "_term": "Date",
+                "format": "date"
+              },
+              "room": {
+                "_term": "Room",
+                "field": "room"
+              },
+              "guests": {
+                "_term": "Guaranteed",
+                "field": "guests"
+              },
+              "setup": {
+                "_term": "Setup",
+                "field": "setup"
+              },
+              "contact": {
+                "_term": "On the day",
+                "field": "contact"
+              }
+            }
+          },
+          "scheduleTitle": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Schedule"
+          },
+          "schedule": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "time": {
+                "_title": "Time",
+                "field": "time",
+                "width": "8rem"
+              },
+              "what": {
+                "_title": "What",
+                "field": "what"
+              }
+            },
+            "items": [
+              {
+                "id": "a",
+                "time": "16:00",
+                "what": "Ceremony on the lawn"
+              },
+              {
+                "id": "b",
+                "time": "16:45",
+                "what": "Cocktails and passed canapés on the terrace"
+              },
+              {
+                "id": "c",
+                "time": "18:00",
+                "what": "Dinner served"
+              },
+              {
+                "id": "d",
+                "time": "20:00",
+                "what": "Cake and dancing"
+              },
+              {
+                "id": "e",
+                "time": "23:00",
+                "what": "Last call"
+              }
+            ]
+          },
+          "menuTitle": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Menu"
+          },
+          "menu": {
+            "component": "text",
+            "_text": "Canapés: crab cakes, beet tartlets, lamb skewers. Starter: winter greens with pear. Main: beef tenderloin or roasted cod, 4 vegetarian risotto, 2 gluten free. Dessert: the couple's cake, plated."
+          },
+          "drinksTitle": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Drinks"
+          },
+          "drinks": {
+            "component": "text",
+            "_text": "Hosted bar for 4 hours, house wine and local beer; sparkling toast at dinner."
+          },
+          "equipmentTitle": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Equipment"
+          },
+          "equipment": {
+            "component": "text",
+            "_text": "Two microphones, a projector for the slideshow, lawn chairs for 120, a heater on the terrace."
+          },
+          "billing": {
+            "component": "descriptionList",
+            "record": {
+              "food": 9600,
+              "drinks": 4200,
+              "room": 2500,
+              "service": 3260,
+              "deposit": 5000
+            },
+            "items": {
+              "food": {
+                "field": "food",
+                "_term": "Food",
+                "format": "currency",
+                "currency": "EUR"
+              },
+              "drinks": {
+                "field": "drinks",
+                "_term": "Drinks",
+                "format": "currency",
+                "currency": "EUR"
+              },
+              "room": {
+                "field": "room",
+                "_term": "Room and setup",
+                "format": "currency",
+                "currency": "EUR"
+              },
+              "service": {
+                "field": "service",
+                "_term": "Service charge 20%",
+                "format": "currency",
+                "currency": "EUR"
+              },
+              "deposit": {
+                "field": "deposit",
+                "_term": "Deposit paid",
+                "format": "currency",
+                "currency": "EUR"
+              }
+            }
+          },
+          "signatures": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "lg",
+              "align": "center",
+              "wrap": true
+            },
+            "children": {
+              "client": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "children": {
+                  "space": {
+                    "component": "panel",
+                    "padding": "lg",
+                    "children": {}
+                  },
+                  "line": {
+                    "component": "divider"
+                  },
+                  "who": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Client · date"
+                  }
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                }
+              },
+              "manager": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "children": {
+                  "space": {
+                    "component": "panel",
+                    "padding": "lg",
+                    "children": {}
+                  },
+                  "line": {
+                    "component": "divider"
+                  },
+                  "who": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Event manager · date"
+                  }
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.page.children.title._text",
+      "description": "The order number and the event's name"
+    },
+    {
+      "path": "children.page.children.event.record",
+      "description": "The client, date, room, guest count and setup"
+    },
+    {
+      "path": "children.page.children.schedule.items",
+      "description": "The schedule: records { id, time, what }"
+    },
+    {
+      "path": "children.page.children.menu._text",
+      "description": "The menu, with counts of special meals; children.drinks and children.equipment the same"
+    },
+    {
+      "path": "children.page.children.billing.record",
+      "description": "The charges and deposit"
+    }
+  ],
+  "summary": "A banquet event order on paper: the event, its schedule, menu, drinks, setup and equipment, staffing notes and billing",
+  "category": "content",
+  "purposes": [
+    "print a banquet event order for the kitchen and staff",
+    "send a client the details of their event",
+    "list the menu and setup of a function"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:12720c17682770f80e8b90542d04f0ec1a29130d45716d22fbb648f716cc246f"
+  }
+}

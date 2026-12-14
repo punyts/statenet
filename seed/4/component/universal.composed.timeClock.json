@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "9bd57e64-fd34-5a51-b228-9dc66e02d740",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "now": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "justify": "between"
+        },
+        "children": {
+          "time": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "placement": {
+              "grow": 1
+            },
+            "children": {
+              "label": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Now"
+              },
+              "clock": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "17:58"
+              }
+            }
+          },
+          "state": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Clocked in since 09:02"
+          }
+        }
+      },
+      "role": {
+        "component": "selectField",
+        "_label": "Working as",
+        "options": {
+          "till": {
+            "_label": "Till"
+          },
+          "stock": {
+            "_label": "Stock"
+          },
+          "delivery": {
+            "_label": "Delivery"
+          }
+        },
+        "value": "till"
+      },
+      "actions": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "sm"
+        },
+        "children": {
+          "clock": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Clock out",
+            "tone": "danger",
+            "size": "lg",
+            "width": "fill",
+            "icon": "logout"
+          },
+          "pause": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Start break",
+            "size": "lg",
+            "width": "fill",
+            "icon": "coffee"
+          }
+        }
+      },
+      "today": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Today"
+      },
+      "punches": {
+        "component": "list",
+        "divided": true,
+        "overflow": "visible",
+        "items": [
+          {
+            "id": "p1",
+            "what": "Clocked in",
+            "at": "09:02"
+          },
+          {
+            "id": "p2",
+            "what": "Break",
+            "at": "12:30 to 13:00"
+          }
+        ],
+        "row": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "row",
+            "gap": "sm",
+            "align": "center"
+          },
+          "children": {
+            "what": {
+              "component": "text",
+              "<-_text": "$row.what",
+              "placement": {
+                "grow": 1
+              }
+            },
+            "at": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.at"
+            }
+          }
+        }
+      },
+      "hours": {
+        "component": "descriptionList",
+        "record": {
+          "worked": "8 h 26 min",
+          "breaks": "30 min",
+          "week": "31 h 10 min"
+        },
+        "items": {
+          "worked": {
+            "_term": "Worked",
+            "field": "worked"
+          },
+          "breaks": {
+            "_term": "Breaks",
+            "field": "breaks"
+          },
+          "week": {
+            "_term": "This week",
+            "field": "week"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 3
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.now.children.time.children.clock._text",
+      "description": "The time now, from the clock the app keeps"
+    },
+    {
+      "path": "children.now.children.state",
+      "description": "Whether the person is in, out or on a break: link _text and tone"
+    },
+    {
+      "path": "children.role.value",
+      "description": "The role worked, for pay rates and the roster"
+    },
+    {
+      "path": "children.actions.children.clock",
+      "description": "Clock in or out: link _title and tone to the state; the press records a punch with the time, in app logic"
+    },
+    {
+      "path": "children.actions.children.pause",
+      "description": "Start or end a break"
+    },
+    {
+      "path": "children.punches.items",
+      "description": "Today's punches: records { id, what, at }"
+    },
+    {
+      "path": "children.hours.record",
+      "description": "Hours worked, breaks and the week so far, written by a rule"
+    }
+  ],
+  "summary": "Clocking in and out and taking breaks, with the time, whether you are in, and today's punches and hours",
+  "category": "forms",
+  "purposes": [
+    "clock in and out of a shift",
+    "start and end a break at work",
+    "show today's hours worked"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:305f4b964413eae6ea0ce400b8a65f968f81f7128f08d5f62940dafe31a84840"
+  }
+}

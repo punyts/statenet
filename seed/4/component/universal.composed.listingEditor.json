@@ -1,0 +1,231 @@
+{
+  "@part": {
+    "id": "116bd0f1-1575-5e28-b265-698d57e42268",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "mls": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "3 fields left for the MLS",
+        "_text": "The MLS needs the year built, the lot size and the school district before it takes the listing."
+      },
+      "photos": {
+        "component": "fileField",
+        "_label": "Photos",
+        "accept": [
+          "image/jpeg",
+          "image/png"
+        ],
+        "maxFiles": 40
+      },
+      "place": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "address": {
+            "component": "textField",
+            "_label": "Address",
+            "value": "8 Elm Row, Portside 04102"
+          },
+          "type": {
+            "component": "selectField",
+            "_label": "Property type",
+            "options": {
+              "house": {
+                "_label": "House"
+              },
+              "condo": {
+                "_label": "Condo"
+              },
+              "town": {
+                "_label": "Townhouse"
+              },
+              "land": {
+                "_label": "Land"
+              },
+              "multi": {
+                "_label": "Multi-family"
+              }
+            },
+            "value": "house"
+          },
+          "price": {
+            "component": "numberField",
+            "_label": "List price",
+            "value": 489000,
+            "format": "currency",
+            "currency": "EUR",
+            "min": 0
+          },
+          "status": {
+            "component": "selectField",
+            "_label": "Status",
+            "options": {
+              "coming": {
+                "_label": "Coming soon"
+              },
+              "active": {
+                "_label": "Active"
+              },
+              "pending": {
+                "_label": "Pending"
+              },
+              "sold": {
+                "_label": "Sold"
+              }
+            },
+            "value": "coming"
+          }
+        }
+      },
+      "rooms": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "beds": {
+            "component": "numberField",
+            "_label": "Bedrooms",
+            "value": 3,
+            "min": 0,
+            "step": 1
+          },
+          "baths": {
+            "component": "numberField",
+            "_label": "Bathrooms",
+            "value": 2.5,
+            "min": 0,
+            "step": 0.5
+          },
+          "area": {
+            "component": "numberField",
+            "_label": "Living area (sq ft)",
+            "value": 1840,
+            "min": 0
+          },
+          "built": {
+            "component": "numberField",
+            "_label": "Year built",
+            "value": "",
+            "min": 1600,
+            "max": 2100
+          }
+        }
+      },
+      "features": {
+        "component": "multiSelectField",
+        "_label": "Features",
+        "options": [
+          {
+            "value": "garage",
+            "label": "Garage"
+          },
+          {
+            "value": "fireplace",
+            "label": "Fireplace"
+          },
+          {
+            "value": "deck",
+            "label": "Deck"
+          },
+          {
+            "value": "basement",
+            "label": "Finished basement"
+          },
+          {
+            "value": "water",
+            "label": "Water view"
+          }
+        ],
+        "value": [
+          "garage",
+          "deck"
+        ]
+      },
+      "description": {
+        "component": "textareaField",
+        "_label": "Description",
+        "rows": 5,
+        "value": "Bright three-bedroom colonial on a quiet street, five minutes from the harbour, with a new kitchen and a deck over the garden."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "draft": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Save draft"
+          },
+          "mls": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the MLS",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.mls",
+      "description": "The fields the MLS still needs: link _title and _text to a rule that checks the listing against the MLS's required fields"
+    },
+    {
+      "path": "children.photos.value",
+      "description": "The listing's photos in order"
+    },
+    {
+      "path": "children.place.children",
+      "description": "Address, type, price and status: link each value to the listing"
+    },
+    {
+      "path": "children.rooms.children",
+      "description": "Rooms, area and year built"
+    },
+    {
+      "path": "children.features.value",
+      "description": "The listing's features, from the MLS's list"
+    },
+    {
+      "path": "children.description.value",
+      "description": "The public remarks"
+    },
+    {
+      "path": "children.actions.children.mls.on.press",
+      "description": "Send the listing to the MLS through its feed, as an effect"
+    }
+  ],
+  "summary": "Entering a property listing: photos, address, price, rooms and features, the description, and sending it to the MLS",
+  "category": "forms",
+  "purposes": [
+    "enter a property listing with photos",
+    "send a listing to the MLS",
+    "describe a home for sale or rent"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50cc0c0e5e045d5a63f6fce1dde5a670edfa9b9351af4772cde2e9527f81a75b"
+  }
+}

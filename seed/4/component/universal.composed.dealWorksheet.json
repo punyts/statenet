@@ -1,0 +1,272 @@
+{
+  "@part": {
+    "id": "bde2bd10-e216-5ef8-8da0-8c596d072fa0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "unit": {
+        "component": "descriptionList",
+        "record": {
+          "unit": "2022 Subaru Outback Premium",
+          "vin": "4S4BTAFC5N3123456",
+          "stock": "U2291",
+          "miles": "28,410"
+        },
+        "items": {
+          "unit": {
+            "_term": "Vehicle",
+            "field": "unit"
+          },
+          "vin": {
+            "_term": "VIN",
+            "field": "vin"
+          },
+          "stock": {
+            "_term": "Stock",
+            "field": "stock"
+          },
+          "miles": {
+            "_term": "Miles",
+            "field": "miles"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 4,
+        "stackBelow": "sm"
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "price": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "element": "h3",
+                "textRole": "heading",
+                "_text": "Price"
+              },
+              "sale": {
+                "component": "numberField",
+                "_label": "Sale price",
+                "value": 27450,
+                "format": "currency",
+                "currency": "EUR",
+                "min": 0
+              },
+              "trade": {
+                "component": "numberField",
+                "_label": "Trade-in allowance",
+                "value": 9000,
+                "format": "currency",
+                "currency": "EUR",
+                "min": 0
+              },
+              "payoff": {
+                "component": "numberField",
+                "_label": "Trade payoff",
+                "value": 4200,
+                "format": "currency",
+                "currency": "EUR",
+                "min": 0
+              },
+              "down": {
+                "component": "numberField",
+                "_label": "Cash down",
+                "value": 2000,
+                "format": "currency",
+                "currency": "EUR",
+                "min": 0
+              },
+              "fees": {
+                "component": "numberField",
+                "_label": "Doc and title fees",
+                "value": 695,
+                "format": "currency",
+                "currency": "EUR",
+                "min": 0
+              },
+              "tax": {
+                "component": "numberField",
+                "_label": "Sales tax %",
+                "value": 5.5,
+                "min": 0,
+                "max": 15,
+                "step": 0.25
+              }
+            }
+          },
+          "finance": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "element": "h3",
+                "textRole": "heading",
+                "_text": "Financing"
+              },
+              "lender": {
+                "component": "selectField",
+                "_label": "Lender",
+                "options": {
+                  "cu": {
+                    "_label": "Portside Credit Union"
+                  },
+                  "bank": {
+                    "_label": "Harbour Bank"
+                  },
+                  "captive": {
+                    "_label": "Subaru Motors Finance"
+                  },
+                  "cash": {
+                    "_label": "Cash deal"
+                  }
+                },
+                "value": "cu"
+              },
+              "term": {
+                "component": "segmented",
+                "_label": "Months",
+                "value": "m60",
+                "options": {
+                  "m36": {
+                    "_label": "36 months"
+                  },
+                  "m48": {
+                    "_label": "48 months"
+                  },
+                  "m60": {
+                    "_label": "60 months"
+                  },
+                  "m72": {
+                    "_label": "72 months"
+                  }
+                }
+              },
+              "rate": {
+                "component": "numberField",
+                "_label": "APR %",
+                "value": 6.49,
+                "min": 0,
+                "max": 30,
+                "step": 0.01
+              },
+              "result": {
+                "component": "descriptionList",
+                "record": {
+                  "taxes": 1014,
+                  "financed": 22359,
+                  "payment": 437.36,
+                  "total": 26241.6
+                },
+                "items": {
+                  "taxes": {
+                    "field": "taxes",
+                    "_term": "Taxes",
+                    "format": "currency",
+                    "currency": "EUR"
+                  },
+                  "financed": {
+                    "field": "financed",
+                    "_term": "Amount financed",
+                    "format": "currency",
+                    "currency": "EUR"
+                  },
+                  "payment": {
+                    "field": "payment",
+                    "_term": "Monthly payment",
+                    "format": "currency",
+                    "currency": "EUR"
+                  },
+                  "total": {
+                    "field": "total",
+                    "_term": "Total of payments",
+                    "format": "currency",
+                    "currency": "EUR"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print worksheet",
+            "icon": "printer"
+          },
+          "menu": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to finance",
+            "icon": "arrow-right",
+            "iconPosition": "end"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.unit.record",
+      "description": "The vehicle on the deal: { unit, vin, stock, miles }"
+    },
+    {
+      "path": "children.body.children.price.children",
+      "description": "Price, trade, payoff, down payment, fees and tax rate: link each value to the deal"
+    },
+    {
+      "path": "children.body.children.finance.children.term.value",
+      "description": "The term in months, keyed like m60"
+    },
+    {
+      "path": "children.body.children.finance.children.result.record",
+      "description": "Taxes, amount financed, payment and total, computed by a rule from the deal (the payment by the loan formula)"
+    },
+    {
+      "path": "children.actions.children.menu.on.press",
+      "description": "Move the deal to the finance office and its menu of products"
+    }
+  ],
+  "summary": "A vehicle deal worksheet: the unit, price, trade-in, fees and taxes, the financing terms and the monthly payment",
+  "category": "forms",
+  "purposes": [
+    "work a vehicle deal with trade-in and fees",
+    "calculate a car loan payment for a customer",
+    "show a buyer the price, taxes and amount financed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d9b9bbfe7c4455cee2a9f69c5ed6362ddfbcd3bada4081c2fc78aa389859a81f"
+  }
+}

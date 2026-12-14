@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "15326863-56ee-5e9f-8c7f-a4e73b35f02b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "type": {
+            "component": "selectField",
+            "_label": "Room type",
+            "options": {
+              "all": {
+                "_label": "All rooms"
+              },
+              "king": {
+                "_label": "King"
+              },
+              "twin": {
+                "_label": "Twin"
+              },
+              "suite": {
+                "_label": "Suite"
+              }
+            },
+            "value": "all",
+            "width": "14rem"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New reservation",
+            "icon": "plus"
+          }
+        }
+      },
+      "grid": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "day",
+        "date": "2026-12-14",
+        "key": "id",
+        "resourceField": "room",
+        "categoryField": "status",
+        "_resource": "Room",
+        "resources": {
+          "r101": {
+            "_label": "101 King"
+          },
+          "r102": {
+            "_label": "102 King"
+          },
+          "r103": {
+            "_label": "103 Twin"
+          },
+          "r201": {
+            "_label": "201 Suite"
+          },
+          "r202": {
+            "_label": "202 Suite"
+          }
+        },
+        "records": [
+          {
+            "id": "s1",
+            "room": "r101",
+            "title": "Jensen",
+            "status": "inHouse",
+            "start": "2026-12-12",
+            "end": "2026-12-16"
+          },
+          {
+            "id": "s2",
+            "room": "r102",
+            "title": "Okafor",
+            "status": "confirmed",
+            "start": "2026-12-15",
+            "end": "2026-12-18"
+          },
+          {
+            "id": "s3",
+            "room": "r103",
+            "title": "Shah party",
+            "status": "confirmed",
+            "start": "2026-12-14",
+            "end": "2026-12-15"
+          },
+          {
+            "id": "s4",
+            "room": "r201",
+            "title": "Out of order: paint",
+            "status": "blocked",
+            "start": "2026-12-13",
+            "end": "2026-12-17"
+          },
+          {
+            "id": "s5",
+            "room": "r202",
+            "title": "Park wedding",
+            "status": "confirmed",
+            "start": "2026-12-18",
+            "end": "2026-12-21"
+          }
+        ]
+      },
+      "unassignedTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Not in a room yet"
+      },
+      "unassigned": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "guest": {
+            "_title": "Guest",
+            "field": "guest"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "arrive": {
+            "_title": "Arrives",
+            "field": "arrive",
+            "format": "date"
+          },
+          "nights": {
+            "_title": "Nights",
+            "field": "nights",
+            "align": "end",
+            "format": "number"
+          }
+        },
+        "items": [
+          {
+            "id": "u1",
+            "guest": "Lee",
+            "type": "King",
+            "arrive": "2026-12-16",
+            "nights": 2
+          }
+        ],
+        "_empty": "Every stay has a room"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.grid.resources",
+      "description": "The rooms in order, keyed as the stays name them"
+    },
+    {
+      "path": "children.grid.records",
+      "description": "The stays and blocks: records { id, room, title, status, start, end } with dates of arrival and departure"
+    },
+    {
+      "path": "children.grid.date",
+      "description": "The first night shown"
+    },
+    {
+      "path": "children.unassigned.items",
+      "description": "Reservations with no room: records { id, guest, type, arrive, nights }"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Open a new reservation"
+    }
+  ],
+  "summary": "Rooms by night: a row per room, each stay a bar across its nights, coloured by status, with the stays not yet in a room",
+  "category": "data",
+  "purposes": [
+    "see room occupancy night by night",
+    "assign reservations to rooms",
+    "find free rooms for a stay"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dccb1ab92b72c7ffa2f8fc30f21f61e9cc7e0d48f8208e48f6bdfd28d3856ccb"
+  }
+}

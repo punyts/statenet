@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "9fbf89ed-9fa7-55ee-91eb-d74b85e5b494",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "meta": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "subject": {
+            "component": "textField",
+            "_label": "Subject",
+            "value": "Winter whisky tasting, Friday 7 pm",
+            "placement": {
+              "grow": 1
+            }
+          },
+          "preheader": {
+            "component": "textField",
+            "_label": "Preview text",
+            "value": "Six drams, one evening, €15",
+            "placement": {
+              "grow": 1
+            }
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "lg",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "editor": {
+            "component": "richTextField",
+            "_label": "Email",
+            "toolbar": "compact",
+            "rows": 12,
+            "value": {
+              "blocks": {
+                "bTitle": {
+                  "order": "V",
+                  "type": "heading",
+                  "level": 2,
+                  "runs": [
+                    {
+                      "text": "Winter whisky tasting"
+                    }
+                  ]
+                },
+                "bBody": {
+                  "order": "W",
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Join us on Friday at 7 pm for six drams from Scotland and Japan."
+                    }
+                  ]
+                },
+                "bAsk": {
+                  "order": "X",
+                  "type": "paragraph",
+                  "runs": [
+                    {
+                      "text": "Book a seat",
+                      "marks": [
+                        "bold"
+                      ]
+                    },
+                    {
+                      "text": " at the till or reply to this email."
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "previews": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "md"
+            },
+            "children": {
+              "desktop": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Desktop",
+                "placement": {
+                  "maxWidth": "28rem"
+                },
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "subject": {
+                    "component": "text",
+                    "textRole": "label",
+                    "_text": "Winter whisky tasting, Friday 7 pm"
+                  },
+                  "body": {
+                    "component": "text",
+                    "_text": "Join us on Friday at 7 pm for six drams from Scotland and Japan."
+                  }
+                }
+              },
+              "phone": {
+                "component": "panel",
+                "bordered": true,
+                "_title": "Phone",
+                "placement": {
+                  "maxWidth": "20rem"
+                },
+                "layout": {
+                  "type": "column",
+                  "gap": "sm"
+                },
+                "children": {
+                  "subject": {
+                    "component": "text",
+                    "textRole": "label",
+                    "_text": "Winter whisky tasting, Friday 7 pm"
+                  },
+                  "body": {
+                    "component": "text",
+                    "_text": "Join us on Friday at 7 pm for six drams from Scotland and Japan."
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "test": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a test"
+          },
+          "schedule": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Schedule"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.meta.children.subject.value",
+      "description": "The subject line"
+    },
+    {
+      "path": "children.meta.children.preheader.value",
+      "description": "The preview text a mail client shows after the subject"
+    },
+    {
+      "path": "children.body.children.editor.value",
+      "description": "The email's body: link it with <-value; link the previews' texts to the same record"
+    },
+    {
+      "path": "children.body.children.previews",
+      "description": "The phone and desktop previews, at their widths"
+    },
+    {
+      "path": "children.actions.children.test.on.press",
+      "description": "Send a test to the sender"
+    },
+    {
+      "path": "children.actions.children.schedule.on.press",
+      "description": "Schedule the email to a segment"
+    }
+  ],
+  "summary": "Designing an email: subject, preview text and body, with how it looks on a phone and a desktop",
+  "category": "forms",
+  "purposes": [
+    "write a marketing email with a preview",
+    "see how an email looks on a phone",
+    "set an email's subject and preview text"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:16c541abec5e7290b36fcd3413c292947ac37fe0b554d8bab6f9b232f1af7212"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "b855b3a5-af74-5f07-a09b-3eddfeaf67ec",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "start",
+        "overflow": "wrap",
+        "children": {
+          "period": {
+            "component": "dateRangeField",
+            "_label": "Closed",
+            "value": {
+              "start": "2026-10-01",
+              "end": "2026-12-31"
+            }
+          },
+          "agent": {
+            "component": "selectField",
+            "_label": "Agent",
+            "options": {
+              "all": {
+                "_label": "All agents"
+              },
+              "dana": {
+                "_label": "Dana Ruiz"
+              },
+              "leo": {
+                "_label": "Leo Park"
+              }
+            },
+            "value": "all",
+            "width": "14rem"
+          }
+        }
+      },
+      "cap": {
+        "component": "meter",
+        "_label": "Dana Ruiz towards the €20,000 cap",
+        "value": 14600,
+        "min": 0,
+        "max": 20000,
+        "format": "currency",
+        "currency": "EUR",
+        "fractionDigits": 0
+      },
+      "closings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Closed",
+            "field": "date",
+            "format": "date"
+          },
+          "property": {
+            "_title": "Property",
+            "field": "property"
+          },
+          "agent": {
+            "_title": "Agent",
+            "field": "agent",
+            "hideBelow": "md"
+          },
+          "gross": {
+            "_title": "Gross",
+            "field": "gross",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR",
+            "total": "sum"
+          },
+          "broker": {
+            "_title": "Brokerage",
+            "field": "broker",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR",
+            "total": "sum"
+          },
+          "referral": {
+            "_title": "Referral",
+            "field": "referral",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR",
+            "total": "sum",
+            "hideBelow": "md"
+          },
+          "net": {
+            "_title": "To agent",
+            "field": "net",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR",
+            "total": "sum"
+          }
+        },
+        "items": [
+          {
+            "id": "k1",
+            "date": "2026-10-09",
+            "property": "40 Dock Street",
+            "agent": "Dana Ruiz",
+            "gross": 14100,
+            "broker": 4230,
+            "referral": 0,
+            "net": 9870
+          },
+          {
+            "id": "k2",
+            "date": "2026-11-20",
+            "property": "3 Mill Lane",
+            "agent": "Leo Park",
+            "gross": 9800,
+            "broker": 2940,
+            "referral": 1960,
+            "net": 4900
+          },
+          {
+            "id": "k3",
+            "date": "2026-12-04",
+            "property": "12 Quay Street",
+            "agent": "Dana Ruiz",
+            "gross": 11250,
+            "broker": 3375,
+            "referral": 0,
+            "net": 7875
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tools.children",
+      "description": "The period and the agent: filter the closings with a where in app logic"
+    },
+    {
+      "path": "children.cap",
+      "description": "The agent's company dollar towards their cap: link value, max and _label"
+    },
+    {
+      "path": "children.closings.items",
+      "description": "The closings: records { id, date, property, agent, gross, broker, referral, net }, the split by the agent's plan, written by a rule"
+    }
+  ],
+  "summary": "Commission by closing: each sale's gross commission split between the brokerage, the agent and referrals, with totals",
+  "category": "data",
+  "purposes": [
+    "report agent commission splits by closing",
+    "show the brokerage share of each sale",
+    "track an agent's progress to their cap"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2698d613761e1a77cd1407b4a4924e1a8d3e500ecca68d804384dfc88ab9ad7c"
+  }
+}

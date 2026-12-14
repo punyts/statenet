@@ -1,0 +1,136 @@
+{
+  "@part": {
+    "id": "2ba09a5d-905c-5f0e-a8b2-540124a7e680",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "show": {
+            "component": "segmented",
+            "_label": "Show",
+            "value": "staff",
+            "options": {
+              "staff": {
+                "_label": "Staff"
+              },
+              "rooms": {
+                "_label": "Rooms"
+              },
+              "both": {
+                "_label": "Both"
+              }
+            }
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New booking",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-15",
+        "key": "id",
+        "resourceField": "resource",
+        "categoryField": "kind",
+        "_resource": "Staff or room",
+        "resources": {
+          "dana": {
+            "_label": "Dana Ruiz"
+          },
+          "leo": {
+            "_label": "Leo Park"
+          },
+          "room1": {
+            "_label": "Meeting room"
+          },
+          "car": {
+            "_label": "Company car"
+          }
+        },
+        "records": [
+          {
+            "id": "b1",
+            "resource": "dana",
+            "title": "Showing, 8 Elm Row",
+            "kind": "showing",
+            "start": "2026-12-15T10:00",
+            "end": "2026-12-15T11:00"
+          },
+          {
+            "id": "b2",
+            "resource": "leo",
+            "title": "Listing appointment",
+            "kind": "listing",
+            "start": "2026-12-15T13:00",
+            "end": "2026-12-15T14:30"
+          },
+          {
+            "id": "b3",
+            "resource": "room1",
+            "title": "Closing, 40 Dock St",
+            "kind": "closing",
+            "start": "2026-12-15T15:00",
+            "end": "2026-12-15T16:00"
+          },
+          {
+            "id": "b4",
+            "resource": "car",
+            "title": "Dana, showings",
+            "kind": "showing",
+            "start": "2026-12-15T09:30",
+            "end": "2026-12-15T12:00"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.resources",
+      "description": "The people and resources in order, keyed as the bookings name them"
+    },
+    {
+      "path": "children.calendar.records",
+      "description": "The day's bookings: records { id, resource, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.show.value",
+      "description": "Which rows to show; filter the resources in app logic"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Open a new booking"
+    }
+  ],
+  "summary": "One day of bookings across staff and rooms: a row per person or resource, each booking a bar at its time",
+  "category": "data",
+  "purposes": [
+    "see a day of appointments across staff",
+    "find a free room or person for a booking",
+    "move bookings between people on a day"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7b98ea178253d7bbf0242a00cb4fdcbbc46691b76e18f809ee4dc6a35534dfe3"
+  }
+}
