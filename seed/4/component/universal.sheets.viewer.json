@@ -27,13 +27,31 @@
           "height": "12rem"
         }
       },
-      "tabs": {
-        "component": "segmented",
-        "_label": "Sheets",
-        "overflow": "scroll",
-        "<-options": "#viewer.children.grid.sheetTabs",
-        "<-value": "#viewer.children.grid.shownSheet",
-        "<-hidden": "#viewer.children.grid.singleSheet"
+      "bar": {
+        "component": "panel",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "tabs": {
+            "component": "segmented",
+            "_label": "Sheets",
+            "overflow": "scroll",
+            "<-options": "#viewer.children.grid.sheetTabs",
+            "<-value": "#viewer.children.grid.shownSheet",
+            "<-hidden": "#viewer.children.grid.singleSheet",
+            "placement": {
+              "grow": 1
+            }
+          },
+          "edit": {
+            "component": "link",
+            "_text": "Edit",
+            "<-hidden": "#viewer.children.grid.viewOnly"
+          }
+        }
       }
     }
   },
@@ -45,6 +63,14 @@
     {
       "path": "children.grid.activeSheet",
       "description": "The key of the sheet shown first"
+    },
+    {
+      "path": "children.bar.children.edit.screen",
+      "description": "The screen the Edit link opens, such as one made from universal.sheets.editor on the same workbook; the link shows only to people who may write the workbook"
+    },
+    {
+      "path": "children.bar.children.edit.params",
+      "description": "The params the Edit link passes to its screen"
     },
     {
       "path": "children.grid.headers",
@@ -71,7 +97,7 @@
     "link a shared workbook into a page to view"
   ],
   "@version": {
-    "version": "1.2.0",
-    "hash": "sha256:2256595294afc3ab4f6463bb6d0ea7688d856fc2377870fb59844cecae7785b6"
+    "version": "2.0.0",
+    "hash": "sha256:f701edf40672658e959bfaeae6949f6ad03d5e8f74014d901b601513fe916522"
   }
 }
