@@ -387,6 +387,7 @@
                         "@id": "recentOrders",
                         "component": "table",
                         "striped": true,
+                        "stackBelow": "md",
                         "_empty": "No orders yet",
                         "items": [],
                         "columns": {
@@ -529,6 +530,7 @@
                 "@id": "ordersTable",
                 "component": "table",
                 "striped": true,
+                "stackBelow": "md",
                 "resizable": true,
                 "sortBy": "number",
                 "sortDir": "desc",
@@ -554,6 +556,7 @@
                   "quantity": {
                     "_title": "Qty",
                     "field": "quantity",
+                    "hideBelow": "md",
                     "format": "number",
                     "align": "end",
                     "width": "70px"
@@ -571,11 +574,13 @@
                   "priority": {
                     "_title": "Priority",
                     "field": "priority",
+                    "hideBelow": "md",
                     "sortable": true
                   },
                   "created": {
                     "_title": "Created",
                     "field": "created",
+                    "hideBelow": "md",
                     "sortable": true
                   },
                   "total": {
@@ -1433,6 +1438,7 @@
               "table": {
                 "component": "table",
                 "striped": true,
+                "stackBelow": "md",
                 "selectable": "single",
                 "<-items": "$.data.products",
                 "_empty": "No products",
@@ -1444,7 +1450,8 @@
                   },
                   "sku": {
                     "_title": "SKU",
-                    "field": "sku"
+                    "field": "sku",
+                    "hideBelow": "md"
                   },
                   "category": {
                     "_title": "Category",
@@ -1838,6 +1845,11 @@
               "count": 6
             },
             "into": "#recentOrders"
+          },
+          {
+            "command": "set",
+            "target": "#recentOrders.total",
+            "value": "{{ size($.data.orders) < 6 ? size($.data.orders) : 6 }}"
           }
         ]
       },

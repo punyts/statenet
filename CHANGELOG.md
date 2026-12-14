@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **Northwind Ops shows its latest orders without empty rows, and its tables as cards on phones.** Fix: the dashboard's
+  query took a window of six orders but left the table's total at every order, so the table drew grey placeholders for
+  the rest; a set after it caps the total at six. The orders, products and latest-orders tables stack below `md`, with
+  quantity, priority, created and SKU hidden there. Test: `src/stateui/config/seeds.test.ts`.
 - **Library seed 4 takes the thirteen composed parts for business screens** (`universal.composed.bundle` 1.2.0):
   filter bar, object header, KPI tile, activity timeline, approval panel, line-item editor, POS keypad, slot picker,
   barcode field, pivot table, reconciliation matcher, gantt chart and import mapper. Test: `src/seed.test.ts`.
