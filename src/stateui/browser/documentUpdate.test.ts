@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diffComplete, planDocumentUpdate } from './documentUpdate.js';
+import { diffComplete, expandComposed, planDocumentUpdate } from './documentUpdate.js';
 import type { JsonRecord, PathWrite } from './documentUpdate.js';
 
 const text = (value: string): JsonRecord => ({ component: 'text', _text: value });
@@ -160,5 +160,44 @@ describe('the live view host turning a document change into writes', () => {
         // Assert
         expect(complete).toBe(true);
         expect(writes).toEqual([]);
+    });
+});
+
+describe('the live view host expanding placed composed parts', () => {
+    it('should merge a placing node over its part so a node the part brings is found where the frame has it', () => {
+        // Arrange
+        const composed = {
+            'universal.sheets.spreadsheet': {
+                component: 'panel',
+                exposes: { 'children.grid.trigger.cells': 'The cells' },
+                children: { toolbar: { component: 'toolbar', children: { undo: { component: 'button' } } }, grid: { component: 'menu', trigger: { component: 'sheet', cells: {} } } }
+            }
+        };
+        const root = { component: 'panel', children: { second: { component: 'universal.sheets.spreadsheet', children: { grid: { trigger: { cells: { A1: { input: 'x' } } } } } } } };
+
+        // Act
+        const expanded = expandComposed(root, composed);
+
+        // Assert
+        expect(expanded).toEqual({
+            component: 'panel',
+            children: {
+                second: {
+                    component: 'panel',
+                    children: { toolbar: { component: 'toolbar', children: { undo: { component: 'button' } } }, grid: { component: 'menu', trigger: { component: 'sheet', cells: { A1: { input: 'x' } } } } }
+                }
+            }
+        });
+    });
+
+    it('should leave a part found inside itself as placed', () => {
+        // Arrange
+        const composed = { loop: { component: 'panel', children: { inner: { component: 'loop' } } } };
+
+        // Act
+        const expanded = expandComposed({ component: 'loop' }, composed);
+
+        // Assert
+        expect(expanded).toEqual({ component: 'panel', children: { inner: { component: 'loop' } } });
     });
 });

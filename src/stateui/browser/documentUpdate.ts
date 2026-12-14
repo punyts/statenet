@@ -222,3 +222,30 @@ export function planDocumentUpdate(previous: JsonRecord, next: JsonRecord): Path
     if (reordered.some((path) => lifted.some((write) => write.remove !== true && isAtOrBelow(path, write.path)))) return 'load';
     return lifted.length === 0 ? 'none' : lifted;
 }
+
+/** `b` merged over `a`: records merge key by key, anything else in `b` wins */
+function mergeOver(a: unknown, b: unknown): unknown {
+    if (!isRecord(a) || !isRecord(b)) return b;
+    const merged: JsonRecord = { ...a };
+    for (const [key, value] of Object.entries(b)) merged[key] = key in a ? (mergeOver(a[key], value) as Json) : value;
+    return merged;
+}
+
+/**
+ * A node tree with each placed composed part expanded: the part's default tree with the placing node's overrides merged
+ * over it, as the runtime resolves it. The host descends an instance's articulation along it, so a node a part brings
+ * (its toolbar) is found where the frame has it. A part found inside itself is left as placed
+ */
+export function expandComposed(value: unknown, composed: JsonRecord, expanding: readonly string[] = []): unknown {
+    if (Array.isArray(value)) return value.map((item) => expandComposed(item, composed, expanding));
+    if (!isRecord(value)) return value;
+    const name = value['component'];
+    if (typeof name === 'string' && isRecord(composed[name]) && !expanding.includes(name)) {
+        const { component: _placed, ...overrides } = value;
+        const { exposes: _exposes, ...tree } = composed[name] as JsonRecord;
+        return expandComposed(mergeOver(tree, overrides), composed, [...expanding, name]);
+    }
+    const expanded: JsonRecord = {};
+    for (const [key, child] of Object.entries(value)) expanded[key] = expandComposed(child, composed, expanding) as Json;
+    return expanded;
+}

@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Fix: a placed composed part keeps its nodes when another view changes one.** The live view host descended an
+  instance change only along the app document, which holds just the placing node's overrides, so the first change below
+  a node the part brings (the spreadsheet editor's toolbar after Undo) was written whole and replaced that node. It now
+  descends along the document with its composed parts expanded (`expandComposed`). Test:
+  `src/stateui/browser/documentUpdate.test.ts`.
 - **Library seed 4 takes nine composed parts for a dental office** (`universal.composed.bundle` 1.5.0): the tooth
   chart, perio chart, clinical images, visit coding, eligibility check, prescription entry, controlled substance
   signing, note signing and chart access audit. Test: `src/seed.test.ts`.

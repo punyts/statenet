@@ -98,7 +98,7 @@ import { createMemoryLocalStore, createSyncClient, forgetNamespace, openIndexedD
 import { isLanguageCode, isMountPath, mountOf, OWN_MOUNT } from '@punyts/stateui-app/protocol';
 import type { MountLayer } from '@punyts/stateui-app/protocol';
 import { forgetListed } from './forgetListed.js';
-import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, isJson, isRecord, planDocumentUpdate } from './documentUpdate.js';
+import { MAX_WRITES, SEGMENT, copy, deepEqual, diffComplete, expandComposed, isJson, isRecord, planDocumentUpdate } from './documentUpdate.js';
 import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
 import { mediaPieces, pathsSource, windowPieces } from './mediaWindow.js';
@@ -554,6 +554,7 @@ export class LiveView {
     private synced: ViewState | undefined;
     /** The synced part of what the frame holds, as far as the host knows */
     private shown: ViewState = { data: {}, app: {}, screens: {} };
+    private expandedOf: { document: unknown; trees: { app: unknown; screens: Record<string, unknown> } } | undefined;
     /** The `$.mounts` the frame was last loaded with: a change of them loads it again */
     private mountsShown: Json | undefined;
     private readonly listeners = new Set<(changes: LocalChange[]) => void>();
@@ -924,7 +925,7 @@ export class LiveView {
         const writes: PathWrite[] = [];
         const ok =
             diffComplete('$.data', this.shown.data, next.data, writes) &&
-            diffArticulation('$.app', this.shown.app, next.app, this.app.document['app'], writes) &&
+            diffArticulation('$.app', this.shown.app, next.app, this.expanded().app, writes) &&
             this.diffScreens(next, writes);
         // A change of the org's defaults is laid again under the instance: the app loads again over them
         if (!ok || (this.instance && !deepEqual(this.shown.defaults, next.defaults))) {
@@ -944,16 +945,32 @@ export class LiveView {
         }
     }
 
+    /**
+     * The app node and each screen root of the document with its composed parts expanded, as the frame holds them; kept
+     * for the document it was made from
+     */
+    private expanded(): { app: unknown; screens: Record<string, unknown> } {
+        const document = this.app?.document;
+        if (this.expandedOf?.document === document && this.expandedOf !== undefined) return this.expandedOf.trees;
+        const composed = isRecord(document?.['composed']) ? document['composed'] : {};
+        const screens: Record<string, unknown> = {};
+        if (isRecord(document?.['screens'])) {
+            for (const [name, screen] of Object.entries(document['screens'])) if (isRecord(screen)) screens[name] = expandComposed(screen['root'], composed);
+        }
+        const trees = { app: expandComposed(document?.['app'], composed), screens };
+        this.expandedOf = { document, trees };
+        return trees;
+    }
+
     /** The writes of each screen's articulation, against the screen's root in the document; false when one needs a load */
     private diffScreens(next: ViewState, writes: PathWrite[]): boolean {
         if (!this.instance) return true;
-        const screens = isRecord(this.app?.document['screens']) ? this.app.document['screens'] : {};
+        const screens = this.expanded().screens;
         for (const name of new Set([...Object.keys(this.shown.screens), ...Object.keys(next.screens)])) {
-            const screen = screens[name];
-            if (!isRecord(screen) || !SEGMENT.test(name)) continue;
+            if (!(name in screens) || !SEGMENT.test(name)) continue;
             const before = this.shown.screens[name] ?? {};
             const after = next.screens[name] ?? {};
-            if (!diffArticulation(`$.screens.${name}`, before, after, screen['root'], writes)) return false;
+            if (!diffArticulation(`$.screens.${name}`, before, after, screens[name], writes)) return false;
         }
         return true;
     }
