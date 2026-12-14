@@ -1,0 +1,169 @@
+{
+  "@part": {
+    "id": "d9a8458e-84a5-57f0-9403-6602e584dfd4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "New pawn · D. Rowe"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "ID checked · driver licence ··4412"
+          }
+        }
+      },
+      "item": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "cat": {
+            "component": "selectField",
+            "_label": "Category",
+            "options": {
+              "j": {
+                "_label": "Jewelry"
+              },
+              "t": {
+                "_label": "Tools"
+              },
+              "e": {
+                "_label": "Electronics"
+              },
+              "m": {
+                "_label": "Musical instruments"
+              }
+            },
+            "value": "t"
+          },
+          "desc": {
+            "component": "textField",
+            "_label": "Description",
+            "value": "Cordless miter saw, 12 in, with 2 batteries"
+          }
+        }
+      },
+      "id": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "serial": {
+            "component": "textField",
+            "_label": "Serial number",
+            "value": "MS12-0442881"
+          },
+          "photos": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add photos",
+            "icon": "camera"
+          }
+        }
+      },
+      "loan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "amount": {
+            "component": "numberField",
+            "_label": "Loan",
+            "value": 120
+          },
+          "fee": {
+            "component": "textField",
+            "_label": "Fees, 30 days",
+            "value": "$24.00"
+          },
+          "redeem": {
+            "component": "textField",
+            "_label": "To redeem",
+            "value": "$144.00"
+          }
+        }
+      },
+      "term": {
+        "component": "textField",
+        "_label": "Due",
+        "value": "13 Jan 2027 · grace to 12 Feb"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the ticket",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.item.children",
+      "description": "Category and description"
+    },
+    {
+      "path": "children.id.children",
+      "description": "Serial and photos"
+    },
+    {
+      "path": "children.loan.children",
+      "description": "Loan, fees and redemption"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Write the pawn"
+    }
+  ],
+  "summary": "Writing a new pawn: the customer, the item described with serial and photos, the loan offered, fees, term and the ticket",
+  "category": "forms",
+  "purposes": [
+    "write a pawn loan ticket",
+    "describe a pawned item with its serial number",
+    "figure pawn loan fees and the redemption amount"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5106a021ce53397a251528a8ef951dd4c85b30f30b6c702c149639252743eb46"
+  }
+}

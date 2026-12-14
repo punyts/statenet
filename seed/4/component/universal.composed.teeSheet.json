@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "ee144132-93a4-5eda-bfbd-a8d7793de106",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "course": {
+            "component": "selectField",
+            "_label": "Course",
+            "options": {
+              "a": {
+                "_label": "Championship, 1st tee"
+              },
+              "b": {
+                "_label": "Championship, 10th tee"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "day": {
+            "component": "selectField",
+            "_label": "Day",
+            "options": {
+              "s": {
+                "_label": "Sat 19 Dec"
+              },
+              "u": {
+                "_label": "Sun 20 Dec"
+              }
+            },
+            "value": "s",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Tee time",
+            "field": "time"
+          },
+          "players": {
+            "_title": "Players",
+            "field": "players",
+            "width": "2fr"
+          },
+          "open": {
+            "_title": "Open",
+            "field": "open",
+            "format": "number",
+            "align": "end"
+          },
+          "cart": {
+            "_title": "Carts",
+            "field": "cart"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "07:30",
+            "players": "Moss (4)",
+            "open": 0,
+            "cart": "2",
+            "status": "Checked in",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "time": "07:40",
+            "players": "Lind, Park",
+            "open": 2,
+            "cart": "1",
+            "status": "Booked",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "time": "07:50",
+            "players": "—",
+            "open": 4,
+            "cart": "—",
+            "status": "Open",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "time": "08:00",
+            "players": "Club event: men's league (4)",
+            "open": 0,
+            "cart": "2",
+            "status": "Blocked",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a time"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The tee times: records { id, time, players, open, cart, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Book a time"
+    }
+  ],
+  "summary": "A golf tee sheet for one day: tee times at their interval by course and nine, the players booked and open spots",
+  "category": "data",
+  "purposes": [
+    "book tee times on a tee sheet",
+    "see open spots by tee time",
+    "check golfers in for their tee time"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b18c5d815523b3a8e9ee20ab71b18bf21e5dcc985bd1e0ef24ac80f8751f08c2"
+  }
+}

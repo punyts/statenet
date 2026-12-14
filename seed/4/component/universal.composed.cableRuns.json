@@ -1,0 +1,191 @@
+{
+  "@part": {
+    "id": "5e9216a2-143c-57cd-a1f0-aa0c26b1825b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lakeview Medical Office · floor 2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "186 runs · Cat6A plenum · IDF 2A"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "142 tested"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "31 pulled"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "13 to pull"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "run": {
+            "_title": "Run",
+            "field": "run"
+          },
+          "from": {
+            "_title": "Rack and port",
+            "field": "from"
+          },
+          "to": {
+            "_title": "Outlet",
+            "field": "to",
+            "width": "2fr"
+          },
+          "type": {
+            "_title": "Cable",
+            "field": "type"
+          },
+          "length": {
+            "_title": "Feet",
+            "field": "length",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "run": "2A-001",
+            "from": "R1 · P1-01",
+            "to": "Exam 201, wall A",
+            "type": "Cat6A",
+            "length": 142,
+            "status": "Tested",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "run": "2A-002",
+            "from": "R1 · P1-02",
+            "to": "Exam 201, wall A",
+            "type": "Cat6A",
+            "length": 142,
+            "status": "Tested",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "run": "2A-047",
+            "from": "R1 · P2-23",
+            "to": "Nurse station, desk 3",
+            "type": "Cat6A",
+            "length": 188,
+            "status": "Pulled",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "run": "2A-160",
+            "from": "R2 · P4-16",
+            "to": "Ceiling AP 12",
+            "type": "Cat6A",
+            "length": 96,
+            "status": "To pull",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Import test results"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add runs",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The runs: records { id, run, from, to, type, length, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add runs"
+    }
+  ],
+  "summary": "Cable runs on a cabling job: each run from rack port to outlet, its cable and length, and whether it is pulled or tested",
+  "category": "data",
+  "purposes": [
+    "track structured cabling runs on a job",
+    "see which cable runs are pulled and tested",
+    "list cable runs by rack and outlet"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8564f818009168629a982e3a9de864d9f9298622d1210ea81b3152f499873f3a"
+  }
+}

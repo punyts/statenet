@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "654802cb-50c5-5ca9-9894-3b1a93e9b8bc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "device": {
+            "component": "selectField",
+            "_label": "Device",
+            "options": {
+              "g2": {
+                "_label": "Gateway G2"
+              },
+              "s5": {
+                "_label": "Sensor S5"
+              }
+            },
+            "value": "g2",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "version": {
+            "_title": "Version",
+            "field": "version"
+          },
+          "date": {
+            "_title": "Released",
+            "field": "date"
+          },
+          "notes": {
+            "_title": "Notes",
+            "field": "notes",
+            "width": "2fr"
+          },
+          "devices": {
+            "_title": "Devices",
+            "field": "devices",
+            "format": "number",
+            "align": "end"
+          },
+          "share": {
+            "_title": "Rolled out",
+            "field": "share"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "version": "2.4.1",
+            "date": "10 Dec",
+            "notes": "Fixes Wi-Fi reconnect after power loss",
+            "devices": 1840,
+            "share": "25 %",
+            "status": "Rolling out",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "version": "2.4.0",
+            "date": "18 Nov",
+            "notes": "Adds Modbus TCP; security fixes",
+            "devices": 6210,
+            "share": "100 %",
+            "status": "Released",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "version": "2.2.7",
+            "date": "Jun",
+            "notes": "Old: no secure boot",
+            "devices": 312,
+            "share": "—",
+            "status": "Retire",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Pause rollout"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Widen to 50 %"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The versions: records { id, version, date, notes, devices, share, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Widen to 50 %"
+    }
+  ],
+  "summary": "Firmware releases by device: each version with its notes, how far it is rolled out and devices still on old versions",
+  "category": "data",
+  "purposes": [
+    "release firmware to devices in stages",
+    "see how far a firmware rollout has gone",
+    "find devices on old firmware"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:90f342ab73020dd7b37715ff974fc853d0c921cb44ea39f82d6ff089a0bdc9bc"
+  }
+}

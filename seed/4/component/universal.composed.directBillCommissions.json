@@ -1,0 +1,159 @@
+{
+  "@part": {
+    "id": "d3899a3b-ce16-5322-9512-40eb1381abd3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "month": {
+            "component": "selectField",
+            "_label": "Statement",
+            "options": {
+              "nov": {
+                "_label": "November"
+              },
+              "oct": {
+                "_label": "October"
+              }
+            },
+            "value": "nov",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "carrier": {
+            "_title": "Carrier",
+            "field": "carrier"
+          },
+          "line": {
+            "_title": "Line",
+            "field": "line"
+          },
+          "premium": {
+            "_title": "Premium",
+            "field": "premium",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "expected": {
+            "_title": "Expected",
+            "field": "expected",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "paid": {
+            "_title": "Paid",
+            "field": "paid",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "carrier": "Carrier A",
+            "line": "Personal auto",
+            "premium": 84200,
+            "expected": 10104,
+            "paid": 10104,
+            "status": "Matched",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "carrier": "Carrier A",
+            "line": "Homeowners",
+            "premium": 61300,
+            "expected": 9195,
+            "paid": 8420,
+            "status": "Short $775",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "carrier": "Carrier B",
+            "line": "Commercial package",
+            "premium": 122400,
+            "expected": 17136,
+            "paid": 0,
+            "status": "Not paid",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Post the statement"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Commissions: records { id, carrier, line, premium, expected, paid, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Post the statement"
+    }
+  ],
+  "summary": "Direct bill commissions by line of business: what each carrier paid, what the agency expected, and the difference",
+  "category": "data",
+  "purposes": [
+    "reconcile direct bill commissions from carriers",
+    "see commission income by line of business",
+    "find unpaid or short commissions"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:be4a66f75fee5497b4daeba092e5cacd8e5571ee166ee5b01dcc7b8d36152304"
+  }
+}

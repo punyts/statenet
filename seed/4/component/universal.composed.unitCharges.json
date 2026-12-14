@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "12e069ac-d6d2-5297-bb48-5d194dcdc8a2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "client": {
+            "component": "selectField",
+            "_label": "Client",
+            "options": {
+              "a": {
+                "_label": "Cove Ceramics"
+              },
+              "b": {
+                "_label": "Northline Audio"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Charge",
+            "field": "item",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Quantity",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "ext": {
+            "_title": "Amount",
+            "field": "ext",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "K-2210 gift set assembly",
+            "qty": 4200,
+            "unit": "unit",
+            "price": 0.42,
+            "ext": 1764
+          },
+          {
+            "id": "r2",
+            "item": "Shrink wrap and insert",
+            "qty": 4200,
+            "unit": "unit",
+            "price": 0.08,
+            "ext": 336
+          },
+          {
+            "id": "r3",
+            "item": "Pallet storage, November",
+            "qty": 14,
+            "unit": "pallet",
+            "price": 18,
+            "ext": 252
+          },
+          {
+            "id": "r4",
+            "item": "Corrugate, client-specified",
+            "qty": 350,
+            "unit": "case",
+            "price": 1.1,
+            "ext": 385
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make the invoice"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The charges: records { id, item, qty, unit, price, ext }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Make the invoice"
+    }
+  ],
+  "summary": "Unit charges to bill a packaging client: each job's units at its unit price, plus storage and materials, for the invoice",
+  "category": "data",
+  "purposes": [
+    "bill packaging clients by the unit",
+    "add storage and material charges to a kitting invoice",
+    "prepare a contract packaging invoice"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ad9439d6226b570707b80d10c56c29f9688bcda0f447a1640c9149c4f208f48f"
+  }
+}

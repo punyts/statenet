@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "99b52bfd-dbf2-597b-93b6-9b326d3a82a5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "patient": {
+            "_title": "Patient",
+            "field": "patient"
+          },
+          "items": {
+            "_title": "Equipment",
+            "field": "items",
+            "width": "2fr"
+          },
+          "tech": {
+            "_title": "Technician",
+            "field": "tech"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "09:00",
+            "patient": "R. Haines",
+            "items": "Hospital bed, full electric; alternating pressure mattress",
+            "tech": "J. Tran",
+            "status": "Set up and trained",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "time": "11:30",
+            "patient": "E. Sato",
+            "items": "Oxygen concentrator 5 L; 4 E cylinders",
+            "tech": "J. Tran",
+            "status": "On the way",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "time": "14:00",
+            "patient": "D. Price",
+            "items": "CPAP with heated humidifier",
+            "tech": "M. Ali",
+            "status": "Awaiting order",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a delivery",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The deliveries: records { id, time, patient, items, tech, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a delivery"
+    }
+  ],
+  "summary": "Medical equipment deliveries and setups: the patient, equipment, technician, time and setup signed off",
+  "category": "data",
+  "purposes": [
+    "schedule home medical equipment deliveries",
+    "record setup and training at delivery",
+    "see deliveries a technician has today"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:010e3f8fb86b6608969cffebde2ddacb38c46f02fc67bbc456398c6c0bfc3e78"
+  }
+}

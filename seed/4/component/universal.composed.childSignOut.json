@@ -1,0 +1,113 @@
+{
+  "@part": {
+    "id": "20f6e9da-3d6e-51c2-8eb3-4c46b1e60fed",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sign out · Mia Okafor · Butterflies room"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "In at 07:52"
+          }
+        }
+      },
+      "who": {
+        "component": "selectField",
+        "_label": "Picked up by",
+        "options": {
+          "m": {
+            "_label": "Ada Okafor, parent"
+          },
+          "g": {
+            "_label": "Grace Lind, grandparent"
+          },
+          "other": {
+            "_label": "Someone else"
+          }
+        },
+        "value": "g"
+      },
+      "check": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Authorized",
+        "_text": "Grace Lind is on the pickup list. Photo ID checked at the first pickup on 2 Sep."
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign out at 17:18"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.who.value",
+      "description": "Who picks up"
+    },
+    {
+      "path": "children.check",
+      "description": "Whether the adult is authorized"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Sign the child out"
+    }
+  ],
+  "summary": "Signing a child in or out at child care: the adult checked against the pickup list, and a signature",
+  "category": "forms",
+  "purposes": [
+    "sign a child in or out at daycare",
+    "check an adult is authorized to pick up a child",
+    "collect a signature at child pickup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6be0ee8b9c1f6c22ba2d65a110752366a927255ffd2a4d74747c722917cadeaa"
+  }
+}

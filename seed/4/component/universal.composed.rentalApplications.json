@@ -1,0 +1,148 @@
+{
+  "@part": {
+    "id": "fc0d929a-2560-5c78-9c96-175ab84a14e1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "unit": {
+            "component": "selectField",
+            "_label": "Unit",
+            "options": {
+              "a": {
+                "_label": "418 Alder Ln, #2"
+              },
+              "b": {
+                "_label": "22 Pine St"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "applicant": {
+            "_title": "Applicant",
+            "field": "applicant"
+          },
+          "received": {
+            "_title": "Received",
+            "field": "received"
+          },
+          "income": {
+            "_title": "Income to rent",
+            "field": "income"
+          },
+          "screening": {
+            "_title": "Screening",
+            "field": "screening"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "applicant": "M. Okafor + 1",
+            "received": "10 Dec",
+            "income": "3.4×",
+            "screening": "Complete",
+            "status": "Approve",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "applicant": "J. Fields",
+            "received": "11 Dec",
+            "income": "2.1×",
+            "screening": "Complete",
+            "status": "Below 2.5×",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "applicant": "P. Lind",
+            "received": "12 Dec",
+            "income": "—",
+            "screening": "Waiting on consent",
+            "status": "Pending",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Decline"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The applications: records { id, applicant, received, income, screening, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Approve"
+    }
+  ],
+  "summary": "Rental applications for a unit: each applicant's income against rent, screening status, and the decision",
+  "category": "data",
+  "purposes": [
+    "take rental applications for a unit",
+    "compare applicants by income to rent",
+    "approve or deny a rental application"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:985cbc265a1d79f020f588cd8878e383728736dd190a707d72dbd98cf2f34393"
+  }
+}

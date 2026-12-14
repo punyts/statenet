@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Library seed 4 takes a hundred and sixty-one composed parts for a second hundred businesses**
+  (`universal.composed.bundle` 1.13.0). Test: `src/seed.test.ts`.
 - **A Saved line stays its full time after a quick second save.** Each line the editor's views say cancels the clearing an
   earlier Saved set up, so a save made within 1.5 s of the one before keeps its Saved instead of losing it at once to
   the earlier save's timer. Fix. Covered by e2e `build-by-hand.spec.ts`, "Statenet: a model with fields of three types, one

@@ -1,0 +1,119 @@
+{
+  "@part": {
+    "id": "2782fa26-21e2-5749-a083-31a0be484d19",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "client": {
+            "_title": "Client",
+            "field": "client",
+            "width": "2fr"
+          },
+          "jobs": {
+            "_title": "Open jobs",
+            "field": "jobs",
+            "format": "number",
+            "align": "end"
+          },
+          "components": {
+            "_title": "Component SKUs",
+            "field": "components",
+            "format": "number",
+            "align": "end"
+          },
+          "balance": {
+            "_title": "Open balance",
+            "field": "balance",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "client": "Cove Ceramics",
+            "jobs": 3,
+            "components": 18,
+            "balance": 12400,
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "client": "Northline Audio",
+            "jobs": 1,
+            "components": 42,
+            "balance": 3800,
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "client": "Ridge Snacks",
+            "jobs": 0,
+            "components": 6,
+            "balance": 0,
+            "status": "Components to return",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New client",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The clients: records { id, client, jobs, components, balance, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "New client"
+    }
+  ],
+  "summary": "A contract packager's clients: each brand's active jobs, the components it keeps in stock here, and the open balance",
+  "category": "data",
+  "purposes": [
+    "manage contract packaging clients",
+    "see client-owned components held in stock",
+    "track open jobs by brand"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9ebd4662daa80c351301ada75cd86af9363d3e41e7f5047aafae53372dea580b"
+  }
+}

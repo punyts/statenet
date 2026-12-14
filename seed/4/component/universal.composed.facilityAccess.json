@@ -1,0 +1,157 @@
+{
+  "@part": {
+    "id": "25fd8fbe-b2f6-5547-b524-1c699a63088d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "day": {
+            "component": "selectField",
+            "_label": "Day",
+            "options": {
+              "t": {
+                "_label": "Today"
+              },
+              "y": {
+                "_label": "Yesterday"
+              }
+            },
+            "value": "t",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Person",
+            "field": "name"
+          },
+          "company": {
+            "_title": "Company",
+            "field": "company"
+          },
+          "cage": {
+            "_title": "Cage",
+            "field": "cage"
+          },
+          "in": {
+            "_title": "In",
+            "field": "in"
+          },
+          "out": {
+            "_title": "Out",
+            "field": "out"
+          },
+          "escort": {
+            "_title": "Escort",
+            "field": "escort"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "name": "J. Park",
+            "company": "Harbor Logistics",
+            "cage": "31",
+            "in": "08:12",
+            "out": "10:40",
+            "escort": "No",
+            "status": "Authorized",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "name": "A. Vance",
+            "company": "Contractor for cage 12",
+            "cage": "12",
+            "in": "09:05",
+            "out": "—",
+            "escort": "Yes, R. Chen",
+            "status": "On site",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "name": "M. Doyle",
+            "company": "Unknown",
+            "cage": "—",
+            "in": "—",
+            "out": "—",
+            "escort": "—",
+            "status": "Turned away",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign in a visitor"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The visits: records { id, name, company, cage, in, out, escort, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Sign in a visitor"
+    }
+  ],
+  "summary": "A data center facility access log: who came in, for which customer and cage, escorted or not, and when they left",
+  "category": "data",
+  "purposes": [
+    "log visitors to a data center",
+    "check a visitor is on a customer's access list",
+    "audit who entered a customer cage"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a31978a73dbf81b8dd465a2c4d5a9eb49c0ae094e40cae9191f325bc776a44ba"
+  }
+}

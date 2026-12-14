@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "c6807c28-f556-566d-831d-d27e27f8fe87",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "batch": {
+            "_title": "Batch",
+            "field": "batch"
+          },
+          "farms": {
+            "_title": "Farms",
+            "field": "farms",
+            "format": "number",
+            "align": "end"
+          },
+          "tonnes": {
+            "_title": "Tonnes CO₂e",
+            "field": "tonnes",
+            "format": "number",
+            "align": "end"
+          },
+          "verifier": {
+            "_title": "Verifier",
+            "field": "verifier"
+          },
+          "sold": {
+            "_title": "Sold to",
+            "field": "sold"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "batch": "2025-A",
+            "farms": 14,
+            "tonnes": 4210,
+            "verifier": "Third-party verifier",
+            "sold": "Coastline Eats LLC",
+            "status": "Issued",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "batch": "2026-A",
+            "farms": 22,
+            "tonnes": 6880,
+            "verifier": "Third-party verifier",
+            "sold": "—",
+            "status": "In verification",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "batch": "2026-B",
+            "farms": 9,
+            "tonnes": 2100,
+            "verifier": "—",
+            "sold": "—",
+            "status": "Sampling",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New batch",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The batches: records { id, batch, farms, tonnes, verifier, sold, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "New batch"
+    }
+  ],
+  "summary": "Carbon credit batches through measurement, reporting and verification: the farms and tonnes, the verifier, and issuance",
+  "category": "data",
+  "purposes": [
+    "track carbon credit batches through verification",
+    "see tonnes verified and issued by batch",
+    "report credits sold to buyers"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:36820ec53a5767c14bc94c3f7ca5b2a2d3b5d86b8cf384821e472b9782e7306a"
+  }
+}

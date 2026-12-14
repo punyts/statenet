@@ -1,0 +1,179 @@
+{
+  "@part": {
+    "id": "e9264c07-42a8-5064-8403-f9984fa1afbe",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Grade tally · red oak, 4/4"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Run 2214 · grader T. Moore"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "pieces": {
+            "_title": "Pieces",
+            "field": "pieces",
+            "format": "number",
+            "align": "end"
+          },
+          "bf": {
+            "_title": "Board feet",
+            "field": "bf",
+            "format": "number",
+            "align": "end"
+          },
+          "share": {
+            "_title": "Share",
+            "field": "share"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "grade": "FAS",
+            "pieces": 112,
+            "bf": 1840,
+            "share": "22 %"
+          },
+          {
+            "id": "r2",
+            "grade": "Select",
+            "pieces": 64,
+            "bf": 910,
+            "share": "11 %"
+          },
+          {
+            "id": "r3",
+            "grade": "No. 1 Common",
+            "pieces": 248,
+            "bf": 3120,
+            "share": "37 %"
+          },
+          {
+            "id": "r4",
+            "grade": "No. 2A Common",
+            "pieces": 210,
+            "bf": 2140,
+            "share": "25 %"
+          },
+          {
+            "id": "r5",
+            "grade": "Below grade",
+            "pieces": 52,
+            "bf": 410,
+            "share": "5 %"
+          }
+        ]
+      },
+      "add": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "grade": {
+            "component": "selectField",
+            "_label": "Grade",
+            "options": {
+              "fas": {
+                "_label": "FAS"
+              },
+              "sel": {
+                "_label": "Select"
+              },
+              "c1": {
+                "_label": "No. 1 Common"
+              }
+            },
+            "value": "c1"
+          },
+          "width": {
+            "component": "numberField",
+            "_label": "Width, in",
+            "value": 7
+          },
+          "length": {
+            "component": "numberField",
+            "_label": "Length, ft",
+            "value": 10
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add board"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Board feet by grade: records { id, grade, pieces, bf, share }"
+    },
+    {
+      "path": "children.add",
+      "description": "More of the record"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add board"
+    }
+  ],
+  "summary": "A sawmill grade tally: boards graded by species, grade and thickness in board feet, as the grader calls them",
+  "category": "data",
+  "purposes": [
+    "tally lumber by grade as it is graded",
+    "record board feet by species and grade",
+    "see the grade mix of a sawmill run"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:40c758285d1f7c9c12b3e9cbd307881f4e7fdd37e8b4917080a8a33752b932f8"
+  }
+}

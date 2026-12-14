@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "a9edae32-e337-5fe8-9337-baeb7efc48eb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Invoiced accounts",
+            "value": 1284
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Matched",
+            "value": 1271
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "To dispute",
+            "value": 9
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "account": {
+            "_title": "Account",
+            "field": "account"
+          },
+          "name": {
+            "_title": "Customer",
+            "field": "name",
+            "width": "2fr"
+          },
+          "invoiced": {
+            "_title": "Invoiced",
+            "field": "invoiced",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "ours": {
+            "_title": "Our status",
+            "field": "ours"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "account": "CS-44120",
+            "name": "Harbor Hardware",
+            "invoiced": 8.5,
+            "ours": "Active",
+            "status": "Matched",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "account": "CS-44188",
+            "name": "R. Diaz",
+            "invoiced": 8.5,
+            "ours": "Cancelled 2 Oct",
+            "status": "Dispute",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "account": "—",
+            "name": "Lakeview Medical",
+            "invoiced": null,
+            "ours": "Active",
+            "status": "Not billed",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send disputes",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Invoiced accounts, Matched, To dispute"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The accounts: records { id, account, name, invoiced, ours, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send disputes"
+    }
+  ],
+  "summary": "A central station's monthly invoice checked against the dealer's accounts: matched, billed but cancelled, or missing",
+  "category": "data",
+  "purposes": [
+    "reconcile a central station invoice with monitored accounts",
+    "find accounts billed after cancellation",
+    "find monitored accounts missing from billing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:84f9762897c61386ff58002777af93ee62c599ab8d0e709b3ab76e0f20b0ea04"
+  }
+}

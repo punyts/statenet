@@ -1,0 +1,161 @@
+{
+  "@part": {
+    "id": "9e44acc5-7eaa-517b-8bb3-f7bf55f6d475",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bid · Lakeview Medical Office, 2 floors"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5 nights a week · $24.50 loaded labor rate"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "area": {
+            "_title": "Area",
+            "field": "area",
+            "width": "2fr"
+          },
+          "sqft": {
+            "_title": "Sq ft",
+            "field": "sqft",
+            "format": "number",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Sq ft per hour",
+            "field": "rate",
+            "format": "number",
+            "align": "end"
+          },
+          "hours": {
+            "_title": "Hours a night",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "area": "Offices",
+            "sqft": 9800,
+            "rate": 3500,
+            "hours": 2.8
+          },
+          {
+            "id": "r2",
+            "area": "Exam rooms",
+            "sqft": 6200,
+            "rate": 2200,
+            "hours": 2.82
+          },
+          {
+            "id": "r3",
+            "area": "Restrooms",
+            "sqft": 1200,
+            "rate": 600,
+            "hours": 2
+          },
+          {
+            "id": "r4",
+            "area": "Lobby and halls",
+            "sqft": 4400,
+            "rate": 4000,
+            "hours": 1.1
+          }
+        ]
+      },
+      "totals": {
+        "component": "descriptionList",
+        "record": {
+          "hours": "8.7",
+          "month": "$4,618",
+          "price": "$6,250"
+        },
+        "items": {
+          "hours": {
+            "_term": "Hours a night",
+            "field": "hours"
+          },
+          "month": {
+            "_term": "Labor per month",
+            "field": "month"
+          },
+          "price": {
+            "_term": "Price per month",
+            "field": "price"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the bid",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The areas: records { id, area, sqft, rate, hours }"
+    },
+    {
+      "path": "children.totals",
+      "description": "More of the record"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send the bid"
+    }
+  ],
+  "summary": "A janitorial bid from production rates: each area's square feet and rate, the hours a night, and the monthly price",
+  "category": "data",
+  "purposes": [
+    "bid janitorial work from production rates",
+    "figure cleaning hours from square footage",
+    "price a janitorial contract by month"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d741a5462cd78653094ca0a91f5d27ac4c79eaf03d8fcc67aa97161c25585a16"
+  }
+}

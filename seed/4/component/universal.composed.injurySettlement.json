@@ -1,0 +1,154 @@
+{
+  "@part": {
+    "id": "4d520697-083b-5487-931a-fae6b6684f1d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Settlement statement · Diaz v. Harbor Transit"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Client: R. Diaz"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Gross settlement",
+            "amount": 185000
+          },
+          {
+            "id": "r2",
+            "item": "Attorney's fee, 33⅓ %",
+            "amount": -61667
+          },
+          {
+            "id": "r3",
+            "item": "Case costs advanced",
+            "amount": -4210
+          },
+          {
+            "id": "r4",
+            "item": "Mercy Hospital lien",
+            "amount": -28000
+          },
+          {
+            "id": "r5",
+            "item": "Medicare",
+            "amount": -9870
+          },
+          {
+            "id": "r6",
+            "item": "Harbor Physical Therapy",
+            "amount": -6450
+          }
+        ]
+      },
+      "net": {
+        "component": "descriptionList",
+        "record": {
+          "net": "$74,803"
+        },
+        "items": {
+          "net": {
+            "_term": "Net to client",
+            "field": "net"
+          }
+        }
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Client's signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "approve": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve the disbursement"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.lines.items",
+      "description": "The lines: records { id, item, amount }"
+    },
+    {
+      "path": "children.net.record",
+      "description": "The net to the client"
+    },
+    {
+      "path": "children.actions.children.approve.on.press",
+      "description": "Approve the disbursement"
+    }
+  ],
+  "summary": "An injury settlement statement: the gross, the attorney's fee, costs and liens, and the net to the client",
+  "category": "content",
+  "purposes": [
+    "prepare a personal injury settlement statement",
+    "show a client their net after fees and liens",
+    "get a client to sign the settlement breakdown"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:65f917673b7ea003dc82cf982fd8cde1f1766e7ceb24fc82a96e578f72c22bcd"
+  }
+}

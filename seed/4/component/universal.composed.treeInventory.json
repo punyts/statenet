@@ -1,0 +1,151 @@
+{
+  "@part": {
+    "id": "68a08043-ad10-517c-9a14-c523af30cba4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Oak Park HOA · tree inventory"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "142 trees · surveyed Oct 2026"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "species": {
+            "_title": "Species",
+            "field": "species"
+          },
+          "dbh": {
+            "_title": "DBH, in",
+            "field": "dbh",
+            "format": "number",
+            "align": "end"
+          },
+          "condition": {
+            "_title": "Condition",
+            "field": "condition"
+          },
+          "risk": {
+            "_title": "Risk",
+            "field": "risk"
+          },
+          "work": {
+            "_title": "Recommended",
+            "field": "work",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "T-014",
+            "species": "Red oak",
+            "dbh": 34,
+            "condition": "Fair",
+            "risk": "Moderate",
+            "work": "Crown clean, deadwood over the path",
+            "status": "Schedule",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "tag": "T-022",
+            "species": "Bigleaf maple",
+            "dbh": 28,
+            "condition": "Poor",
+            "risk": "High",
+            "work": "Remove: trunk decay",
+            "status": "Urgent",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "tag": "T-031",
+            "species": "Douglas fir",
+            "dbh": 22,
+            "condition": "Good",
+            "risk": "Low",
+            "work": "None",
+            "status": "OK",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Quote the work"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The trees: records { id, tag, species, dbh, condition, risk, work, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Quote the work"
+    }
+  ],
+  "summary": "A tree inventory for a property: each tree's species, size, condition, risk and the work recommended",
+  "category": "data",
+  "purposes": [
+    "inventory trees on a managed property",
+    "rate tree condition and risk",
+    "plan pruning and removals from an inventory"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5bde049b6a15ba9f13d0cc815dac14dd5f673ec2383ecf3ecbcc80e7faf1ee4d"
+  }
+}

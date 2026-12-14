@@ -1,0 +1,161 @@
+{
+  "@part": {
+    "id": "2d611b55-64f9-56d4-bf68-33c7f65aa4af",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "38 offered"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "31 accepted"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "4 need a wheelchair van"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "trip": {
+            "_title": "Trip",
+            "field": "trip"
+          },
+          "rider": {
+            "_title": "Rider",
+            "field": "rider"
+          },
+          "pickup": {
+            "_title": "Pickup",
+            "field": "pickup"
+          },
+          "appt": {
+            "_title": "Appointment",
+            "field": "appt"
+          },
+          "need": {
+            "_title": "Need",
+            "field": "need"
+          },
+          "to": {
+            "_title": "To",
+            "field": "to",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "trip": "T-88210",
+            "rider": "M. Okafor",
+            "pickup": "08:10",
+            "appt": "09:00",
+            "need": "Ambulatory",
+            "to": "Lakeview Dialysis",
+            "status": "Accepted",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "trip": "T-88214",
+            "rider": "J. Fields",
+            "pickup": "09:30",
+            "appt": "10:15",
+            "need": "Wheelchair",
+            "to": "Harbor Wound Care",
+            "status": "Offered",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "trip": "T-88219",
+            "rider": "P. Grant",
+            "pickup": "06:00",
+            "appt": "06:45",
+            "need": "Stretcher",
+            "to": "Mercy Hospital",
+            "status": "Decline",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Decline"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Accept selected"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The trips: records { id, trip, rider, pickup, appt, need, to, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Accept selected"
+    }
+  ],
+  "summary": "Trips offered by a transport broker: rider, pickup and appointment times, mobility need and whether accepted",
+  "category": "data",
+  "purposes": [
+    "accept trips offered by a transport broker",
+    "see broker trips by appointment time",
+    "decline broker trips the fleet cannot cover"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d533f8fe280a45844fb440210b9504778d3739c3f93b360fea4c9afc02d20332"
+  }
+}

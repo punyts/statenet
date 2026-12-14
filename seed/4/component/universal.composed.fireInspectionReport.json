@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "ea49129e-5b48-5031-87c2-302327f11608",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Annual fire alarm inspection · Lakeview Medical Office"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "NFPA 72 · panel FACP-1 · 142 devices"
+          }
+        }
+      },
+      "facts": {
+        "component": "descriptionList",
+        "record": {
+          "inspector": "Marta Ruiz",
+          "licence": "FA-55102",
+          "date": "14 Dec 2026"
+        },
+        "items": {
+          "inspector": {
+            "_term": "Inspector",
+            "field": "inspector"
+          },
+          "licence": {
+            "_term": "Licence",
+            "field": "licence"
+          },
+          "date": {
+            "_term": "Date",
+            "field": "date"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "devices": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "device": {
+            "_title": "Device",
+            "field": "device"
+          },
+          "where": {
+            "_title": "Location",
+            "field": "where",
+            "width": "2fr"
+          },
+          "test": {
+            "_title": "Test",
+            "field": "test"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "device": "Smoke 2-014",
+            "where": "Corridor 2 east",
+            "test": "Smoke in can",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "device": "Pull 1-003",
+            "where": "Lobby exit",
+            "test": "Operated",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "device": "Horn strobe 2-031",
+            "where": "Exam 214",
+            "test": "Audible and visible",
+            "status": "Fail: no strobe",
+            "tone": "danger"
+          }
+        ]
+      },
+      "result": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "1 deficiency",
+        "_text": "The system is in service. The failed strobe is quoted for repair."
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Inspector's signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the report",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The inspection and property"
+    },
+    {
+      "path": "children.facts.record",
+      "description": "Inspector, licence and date"
+    },
+    {
+      "path": "children.devices.items",
+      "description": "Devices tested: records { id, device, where, test, status, tone }"
+    },
+    {
+      "path": "children.result",
+      "description": "The overall result"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the report"
+    }
+  ],
+  "summary": "A fire system inspection report: each device tested and its result, the deficiencies, and the inspector's signature",
+  "category": "forms",
+  "purposes": [
+    "write a fire sprinkler or alarm inspection report",
+    "record device test results in an inspection",
+    "sign a fire inspection report on site"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ea961a1e10cd907ef1dd8889f93f3048e0b183a46134b5763625b502f8337460"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "@part": {
+    "id": "0ddc1fde-83cf-5933-ae26-8fbf3966b2dd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "rep": {
+            "_title": "Rep",
+            "field": "rep"
+          },
+          "territory": {
+            "_title": "Territory",
+            "field": "territory",
+            "width": "2fr"
+          },
+          "leads": {
+            "_title": "Leads",
+            "field": "leads",
+            "format": "number",
+            "align": "end"
+          },
+          "sold": {
+            "_title": "Sold",
+            "field": "sold",
+            "format": "number",
+            "align": "end"
+          },
+          "target": {
+            "_title": "Target",
+            "field": "target",
+            "format": "number",
+            "align": "end"
+          },
+          "comm": {
+            "_title": "Commission",
+            "field": "comm",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "rep": "K. Wu",
+            "territory": "97401, 97402, 97405",
+            "leads": 84,
+            "sold": 22,
+            "target": 20,
+            "comm": 3300,
+            "status": "Above",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "rep": "D. Rowe",
+            "territory": "97404, 97408",
+            "leads": 61,
+            "sold": 11,
+            "target": 20,
+            "comm": 1650,
+            "status": "Below",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "rep": "P. Sol",
+            "territory": "97477, 97478",
+            "leads": 40,
+            "sold": 14,
+            "target": 15,
+            "comm": 2100,
+            "status": "Near",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Edit territories"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The reps: records { id, rep, territory, leads, sold, target, comm, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Edit territories"
+    }
+  ],
+  "summary": "Sales reps and their territories: each rep's zip codes, leads, sales this month against target, and the commission",
+  "category": "data",
+  "purposes": [
+    "assign sales territories by zip code",
+    "track door-to-door sales reps against target",
+    "figure sales rep commissions"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:15169ce03a74096ecd489a7e914b0724e1be3c275a9a701251f6fb77a55acca9"
+  }
+}

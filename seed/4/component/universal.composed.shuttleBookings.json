@@ -1,0 +1,119 @@
+{
+  "@part": {
+    "id": "d8f1425b-bd1d-5b7d-ac8a-0f39c76cd00a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "run": {
+            "_title": "Run",
+            "field": "run"
+          },
+          "process": {
+            "_title": "Process",
+            "field": "process"
+          },
+          "project": {
+            "_title": "Project",
+            "field": "project",
+            "width": "2fr"
+          },
+          "area": {
+            "_title": "Die area",
+            "field": "area"
+          },
+          "tapeout": {
+            "_title": "Tapeout by",
+            "field": "tapeout"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "run": "MPW-27A",
+            "process": "22 nm FD-SOI",
+            "project": "Sensor AFE rev B",
+            "area": "2 × 2 mm",
+            "tapeout": "15 Feb",
+            "status": "Booked",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "run": "MPW-27C",
+            "process": "40 nm LP",
+            "project": "Power manager",
+            "area": "3 × 3 mm",
+            "tapeout": "2 Apr",
+            "status": "Requested",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "run": "Full mask",
+            "process": "22 nm FD-SOI",
+            "project": "Sensor AFE production",
+            "area": "—",
+            "tapeout": "Q3",
+            "status": "Quoting",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a shuttle",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The bookings: records { id, run, process, project, area, tapeout, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Book a shuttle"
+    }
+  ],
+  "summary": "Shuttle and wafer bookings for chip tapeouts: each run at the foundry, the process, the die area booked and the deadline",
+  "category": "data",
+  "purposes": [
+    "book space on a multi-project wafer shuttle",
+    "track tapeout deadlines by foundry run",
+    "see die area booked on a shuttle"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8645400db047c464f6c97ce9a85e543ffbba6e5f7ee5a2f320287128123901b0"
+  }
+}

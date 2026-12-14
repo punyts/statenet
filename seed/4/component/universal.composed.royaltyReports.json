@@ -1,0 +1,154 @@
+{
+  "@part": {
+    "id": "1eea2cab-ac36-5e6c-a814-736a7c78e749",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "period": {
+            "component": "selectField",
+            "_label": "Period",
+            "options": {
+              "nov": {
+                "_label": "November"
+              },
+              "oct": {
+                "_label": "October"
+              }
+            },
+            "value": "nov",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "location": {
+            "_title": "Location",
+            "field": "location",
+            "width": "2fr"
+          },
+          "sales": {
+            "_title": "Gross sales",
+            "field": "sales",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "royalty": {
+            "_title": "Royalty 6 %",
+            "field": "royalty",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "fund": {
+            "_title": "Ad fund 2 %",
+            "field": "fund",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "location": "#112 Harbor Point",
+            "sales": 148200,
+            "royalty": 8892,
+            "fund": 2964,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "location": "#118 Lakeview",
+            "sales": 121400,
+            "royalty": 7284,
+            "fund": 2428,
+            "status": "Reported",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "location": "#106 Ridge Road",
+            "sales": null,
+            "royalty": null,
+            "fund": null,
+            "status": "Not reported",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Remind late locations",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The reports: records { id, location, sales, royalty, fund, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Remind late locations"
+    }
+  ],
+  "summary": "Royalty reports from franchisees: each location's gross sales, the royalty and ad fund due, and paid or not",
+  "category": "data",
+  "purposes": [
+    "collect franchise royalty reports",
+    "figure royalties and ad fund fees from sales",
+    "find late royalty reports"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:819fb00d37f80da1f05f601de049235058f05ab65981710a2883e8f6ade6396d"
+  }
+}

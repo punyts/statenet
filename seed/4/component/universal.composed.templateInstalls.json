@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "a30028cf-1ac3-5d7d-aee4-fddef8556dda",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "week": {
+            "component": "selectField",
+            "_label": "Week",
+            "options": {
+              "w1": {
+                "_label": "Week of 14 Dec"
+              },
+              "w2": {
+                "_label": "Week of 21 Dec"
+              }
+            },
+            "value": "w1",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "job": {
+            "_title": "Job",
+            "field": "job",
+            "width": "2fr"
+          },
+          "kind": {
+            "_title": "Visit",
+            "field": "kind"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "crew": {
+            "_title": "Crew",
+            "field": "crew"
+          },
+          "slab": {
+            "_title": "Slab",
+            "field": "slab"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "job": "Adeyemi kitchen",
+            "kind": "Template",
+            "date": "Tue 15",
+            "crew": "Ruiz",
+            "slab": "S-2210",
+            "status": "Booked",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "job": "Hale bath",
+            "kind": "Install",
+            "date": "Wed 16",
+            "crew": "Kim, Ng",
+            "slab": "S-1980",
+            "status": "Sink not on site",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "job": "Juniper & Rye bar top",
+            "kind": "Install",
+            "date": "Fri 18",
+            "crew": "Kim, Ng",
+            "slab": "S-2214",
+            "status": "Fabricated",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a visit",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The visits: records { id, job, kind, date, crew, slab, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Book a visit"
+    }
+  ],
+  "summary": "Countertop templating and installs: each job's template visit and install date, crew, slab and readiness",
+  "category": "data",
+  "purposes": [
+    "schedule countertop templating visits",
+    "schedule countertop installs",
+    "see jobs waiting on sinks or cabinets"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:03bbe9ca3571291e1090d9a2b30e55f55cc7a13ea53f3a71fa2f3990e3d07527"
+  }
+}

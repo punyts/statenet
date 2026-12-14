@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "835dcdf1-c3aa-50c6-bd8c-14c053748f16",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "plot": {
+            "_title": "Plot",
+            "field": "plot"
+          },
+          "acres": {
+            "_title": "Acres",
+            "field": "acres",
+            "format": "number",
+            "align": "end"
+          },
+          "farmer": {
+            "_title": "Farmer",
+            "field": "farmer"
+          },
+          "rent": {
+            "_title": "Rent a year",
+            "field": "rent",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "term": {
+            "_title": "Term",
+            "field": "term"
+          },
+          "water": {
+            "_title": "Water",
+            "field": "water"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "plot": "Incubator 1",
+            "acres": 1,
+            "farmer": "A. Mensah",
+            "rent": 150,
+            "term": "2025–2027",
+            "water": "Drip, shared well",
+            "status": "Leased",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "plot": "Incubator 4",
+            "acres": 1,
+            "farmer": "—",
+            "rent": 150,
+            "term": "—",
+            "water": "Drip, shared well",
+            "status": "Open",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "plot": "North field",
+            "acres": 22,
+            "farmer": "Hollis Family Farm",
+            "rent": 4400,
+            "term": "2024–2032",
+            "water": "Irrigation right 1.2 cfs",
+            "status": "Leased",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Lease a plot"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The plots: records { id, plot, acres, farmer, rent, term, water, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Lease a plot"
+    }
+  ],
+  "summary": "Incubator plots and farmland leases: each plot's acres, the farmer leasing it, rent, term and water rights",
+  "category": "data",
+  "purposes": [
+    "lease incubator plots to new farmers",
+    "track farmland lease terms and rent",
+    "see open plots at an incubator farm"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:db026b87117bda96b0d100fd1bc315be007195690751e0982761a0b90cf5c0a8"
+  }
+}

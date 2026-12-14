@@ -1,0 +1,300 @@
+{
+  "@part": {
+    "id": "5265c02c-c445-5e45-9aa6-c01075248c46",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Device map · Calder Foods plant"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "8 exterior bait stations · checked 10 Dec"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Devices",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 400
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "building": {
+                "component": "rect",
+                "x": 120,
+                "y": 100,
+                "width": 380,
+                "height": 200,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "bt": {
+                "component": "drawText",
+                "x": 250,
+                "y": 205,
+                "_text": "Production",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "s0": {
+                "component": "rect",
+                "x": 51,
+                "y": 51,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.success.base}",
+                "stroke": "transparent"
+              },
+              "n0": {
+                "component": "drawText",
+                "x": 74,
+                "y": 64,
+                "_text": "1",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "s1": {
+                "component": "rect",
+                "x": 191,
+                "y": 31,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.success.base}",
+                "stroke": "transparent"
+              },
+              "n1": {
+                "component": "drawText",
+                "x": 214,
+                "y": 44,
+                "_text": "2",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "s2": {
+                "component": "rect",
+                "x": 351,
+                "y": 31,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.success.base}",
+                "stroke": "transparent"
+              },
+              "n2": {
+                "component": "drawText",
+                "x": 374,
+                "y": 44,
+                "_text": "3",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "s3": {
+                "component": "rect",
+                "x": 511,
+                "y": 51,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.success.base}",
+                "stroke": "transparent"
+              },
+              "n3": {
+                "component": "drawText",
+                "x": 534,
+                "y": 64,
+                "_text": "4",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "s4": {
+                "component": "rect",
+                "x": 551,
+                "y": 191,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.danger.base}",
+                "stroke": "transparent"
+              },
+              "n4": {
+                "component": "drawText",
+                "x": 574,
+                "y": 204,
+                "_text": "5",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "s5": {
+                "component": "rect",
+                "x": 511,
+                "y": 321,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.success.base}",
+                "stroke": "transparent"
+              },
+              "n5": {
+                "component": "drawText",
+                "x": 534,
+                "y": 334,
+                "_text": "6",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "s6": {
+                "component": "rect",
+                "x": 291,
+                "y": 341,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.success.base}",
+                "stroke": "transparent"
+              },
+              "n6": {
+                "component": "drawText",
+                "x": 314,
+                "y": 354,
+                "_text": "7",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "s7": {
+                "component": "rect",
+                "x": 71,
+                "y": 321,
+                "width": 18,
+                "height": 18,
+                "fill": "{color.success.base}",
+                "stroke": "transparent"
+              },
+              "n7": {
+                "component": "drawText",
+                "x": 94,
+                "y": 334,
+                "_text": "8",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "device": {
+            "_title": "Device",
+            "field": "device"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "last": {
+            "_title": "Last check",
+            "field": "last"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "device": "5",
+            "kind": "Exterior bait station",
+            "last": "Feeding 30 %",
+            "status": "Activity",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "device": "1–4, 6–8",
+            "kind": "Exterior bait station",
+            "last": "No feeding",
+            "status": "Clear",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a device",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The building and devices"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Devices: records { id, device, kind, last, status, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a device"
+    }
+  ],
+  "summary": "A pest device map for a site: the building with each bait station, trap and light numbered, colored by its last check",
+  "category": "graphics",
+  "purposes": [
+    "map bait stations and traps around a building",
+    "see pest devices with activity on a site map",
+    "keep a device map for a food plant audit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6459eee12278fdfa63d3999fefe7c4a638bccadd29ea73b6aec06831f30f9636"
+  }
+}

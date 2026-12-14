@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "435ad9fe-da72-5619-8b6a-d8035d796949",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order SO-8812 · line 3"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Calder Fabrication"
+          }
+        }
+      },
+      "product": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "shape": {
+            "component": "selectField",
+            "_label": "Product",
+            "options": {
+              "ang": {
+                "_label": "Angle"
+              },
+              "flat": {
+                "_label": "Flat bar"
+              },
+              "tube": {
+                "_label": "Square tube"
+              },
+              "plate": {
+                "_label": "Plate"
+              }
+            },
+            "value": "tube"
+          },
+          "grade": {
+            "component": "selectField",
+            "_label": "Grade",
+            "options": {
+              "a500": {
+                "_label": "A500 grade B"
+              },
+              "a36": {
+                "_label": "A36"
+              }
+            },
+            "value": "a500"
+          }
+        }
+      },
+      "size": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "size": {
+            "component": "textField",
+            "_label": "Size",
+            "value": "2 × 2 × 3/16 in"
+          },
+          "weight": {
+            "component": "textField",
+            "_label": "Weight per foot",
+            "value": "4.32 lb"
+          }
+        }
+      },
+      "qty": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "pieces": {
+            "component": "numberField",
+            "_label": "Pieces",
+            "value": 24
+          },
+          "length": {
+            "component": "textField",
+            "_label": "Length",
+            "value": "20 ft"
+          },
+          "cut": {
+            "component": "textField",
+            "_label": "Cut to",
+            "value": "—"
+          }
+        }
+      },
+      "figured": {
+        "component": "descriptionList",
+        "record": {
+          "feet": "480 ft",
+          "lbs": "2,074 lb",
+          "cwt": "$68.50",
+          "total": "$1,420.42"
+        },
+        "items": {
+          "feet": {
+            "_term": "Feet",
+            "field": "feet"
+          },
+          "lbs": {
+            "_term": "Weight",
+            "field": "lbs"
+          },
+          "cwt": {
+            "_term": "Price per cwt",
+            "field": "cwt"
+          },
+          "total": {
+            "_term": "Line total",
+            "field": "total"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add the line"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.product.children",
+      "description": "Product and grade"
+    },
+    {
+      "path": "children.size.children",
+      "description": "Size and weight per foot"
+    },
+    {
+      "path": "children.qty.children",
+      "description": "Pieces, length and cut length"
+    },
+    {
+      "path": "children.figured.record",
+      "description": "Feet, weight, price per hundredweight and total"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add the line to the order"
+    }
+  ],
+  "summary": "An order line for metal: product, grade and size, pieces and length, with feet, weight and price figured",
+  "category": "forms",
+  "purposes": [
+    "enter a steel order line by pieces and length",
+    "figure weight and price of a metal order line",
+    "price metal by the hundredweight"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6a4ba4105c965cde000bd3c9c4afa52be579dd892a66b84c40984ec0cfc68ca7"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "@part": {
+    "id": "86263c86-7b85-5ac9-9305-dd2c811c7ea2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "view": {
+            "component": "selectField",
+            "_label": "By",
+            "options": {
+              "sku": {
+                "_label": "SKU"
+              },
+              "order": {
+                "_label": "Order"
+              }
+            },
+            "value": "sku",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "period": {
+            "component": "selectField",
+            "_label": "Period",
+            "options": {
+              "m": {
+                "_label": "Last 30 days"
+              },
+              "q": {
+                "_label": "Last 90 days"
+              }
+            },
+            "value": "m",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "sku": {
+            "_title": "SKU",
+            "field": "sku"
+          },
+          "name": {
+            "_title": "Product",
+            "field": "name",
+            "width": "2fr"
+          },
+          "revenue": {
+            "_title": "Revenue",
+            "field": "revenue",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "cogs": {
+            "_title": "Cost",
+            "field": "cogs",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "ship": {
+            "_title": "Shipping",
+            "field": "ship",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "fees": {
+            "_title": "Fees",
+            "field": "fees",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "ads": {
+            "_title": "Ads",
+            "field": "ads",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "margin": {
+            "_title": "Margin",
+            "field": "margin"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "sku": "MUG-12",
+            "name": "Speckled mug, 12 oz",
+            "revenue": 8420,
+            "cogs": 2530,
+            "ship": 1260,
+            "fees": 310,
+            "ads": 940,
+            "margin": "40 %"
+          },
+          {
+            "id": "r2",
+            "sku": "SET-4",
+            "name": "Mug set of 4",
+            "revenue": 6120,
+            "cogs": 2140,
+            "ship": 1580,
+            "fees": 225,
+            "ads": 1640,
+            "margin": "9 %"
+          },
+          {
+            "id": "r3",
+            "sku": "BWL-L",
+            "name": "Serving bowl, large",
+            "revenue": 3300,
+            "cogs": 1060,
+            "ship": 1490,
+            "fees": 120,
+            "ads": 820,
+            "margin": "-6 %"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Profit by SKU: records { id, sku, name, revenue, cogs, ship, fees, ads, margin }"
+    }
+  ],
+  "summary": "Profit per order and SKU for an online store: revenue less product cost, shipping, fees and ad spend, down to the margin",
+  "category": "data",
+  "purposes": [
+    "see real profit per online order",
+    "find SKUs that lose money after fees and shipping",
+    "measure margin after ad spend"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:26bdb5674eccb431788cb73e70d3d28a955714ef627644031d7420df9ba37a9d"
+  }
+}

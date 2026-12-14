@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "0d76f155-8845-5757-865d-289c4711d004",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "site": {
+            "_title": "Property",
+            "field": "site",
+            "width": "2fr"
+          },
+          "report": {
+            "_title": "Report",
+            "field": "report"
+          },
+          "ahj": {
+            "_title": "Authority",
+            "field": "ahj"
+          },
+          "sent": {
+            "_title": "Sent",
+            "field": "sent"
+          },
+          "fee": {
+            "_title": "Fee",
+            "field": "fee",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "site": "Harborview Plaza",
+            "report": "Sprinkler annual",
+            "ahj": "Fairview FD",
+            "sent": "9 Dec",
+            "fee": 25,
+            "status": "Accepted",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "site": "Lakeview Medical",
+            "report": "Fire alarm annual",
+            "ahj": "Lakeview FPB",
+            "sent": "11 Dec",
+            "fee": 30,
+            "status": "Rejected: missing device list",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "site": "Oak Park library",
+            "report": "Backflow",
+            "ahj": "Water utility",
+            "sent": "—",
+            "fee": 15,
+            "status": "To send",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Submit selected",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The submissions: records { id, site, report, ahj, sent, fee, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Submit selected"
+    }
+  ],
+  "summary": "Inspection reports sent to the fire authority: each property and report, the date sent, fee and accepted or not",
+  "category": "data",
+  "purposes": [
+    "submit fire inspection reports to the authority",
+    "track fees paid on report submissions",
+    "see reports the fire authority rejected"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e95bef62bf8b140a717ac64128cc218674eedad7c95aafcecb9dc620af1ad4d9"
+  }
+}

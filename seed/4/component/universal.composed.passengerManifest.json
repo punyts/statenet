@@ -1,0 +1,174 @@
+{
+  "@part": {
+    "id": "f5f5ff64-ccfd-5d23-8769-ea88a3d7cfee",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Manifest · 07:30 Harbor Point – Gull Island"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "MV Gull Wing · limit 149 passengers"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Passengers",
+            "value": 112
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Vehicles",
+            "value": 28
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Crew",
+            "value": 6
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "booking": {
+            "_title": "Booking",
+            "field": "booking"
+          },
+          "name": {
+            "_title": "Lead name",
+            "field": "name"
+          },
+          "pax": {
+            "_title": "People",
+            "field": "pax",
+            "format": "number",
+            "align": "end"
+          },
+          "vehicle": {
+            "_title": "Vehicle",
+            "field": "vehicle"
+          },
+          "plate": {
+            "_title": "Plate",
+            "field": "plate"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "booking": "B-55120",
+            "name": "Okafor",
+            "pax": 3,
+            "vehicle": "Car",
+            "plate": "8KTR412",
+            "status": "Boarded",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "booking": "B-55124",
+            "name": "Lind",
+            "pax": 2,
+            "vehicle": "—",
+            "plate": "—",
+            "status": "Boarded",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "booking": "B-55131",
+            "name": "Mbeki",
+            "pax": 4,
+            "vehicle": "Van",
+            "plate": "7HJP220",
+            "status": "Not checked in",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the manifest",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Passengers, Vehicles, Crew"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The bookings: records { id, booking, name, pax, vehicle, plate, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Print the manifest"
+    }
+  ],
+  "summary": "A sailing's passenger manifest: everyone aboard counted by fare, vehicles with plates, against the vessel's limit",
+  "category": "data",
+  "purposes": [
+    "keep a ferry passenger manifest",
+    "count passengers aboard against the vessel limit",
+    "list the vehicles on a sailing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5ef009a8c4762e82e7d5353983ffef06ccca6dcd36cba9ef6b9b4ee95628c985"
+  }
+}

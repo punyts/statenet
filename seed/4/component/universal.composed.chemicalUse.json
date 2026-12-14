@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "4624286e-729c-57ec-aff6-088d7ae0d3e0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "month": {
+            "component": "selectField",
+            "_label": "Month",
+            "options": {
+              "nov": {
+                "_label": "November"
+              },
+              "oct": {
+                "_label": "October"
+              }
+            },
+            "value": "nov",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tech": {
+            "_title": "Technician",
+            "field": "tech"
+          },
+          "pools": {
+            "_title": "Pools",
+            "field": "pools",
+            "format": "number",
+            "align": "end"
+          },
+          "used": {
+            "_title": "Used",
+            "field": "used",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "billed": {
+            "_title": "Billed",
+            "field": "billed",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "diff": {
+            "_title": "Unbilled",
+            "field": "diff",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tech": "T. Moore",
+            "pools": 64,
+            "used": 4210,
+            "billed": 4120,
+            "diff": 90,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tech": "R. Kim",
+            "pools": 58,
+            "used": 3980,
+            "billed": 3220,
+            "diff": 760,
+            "status": "Review",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "tech": "A. Vance",
+            "pools": 41,
+            "used": 2140,
+            "billed": 2160,
+            "diff": -20,
+            "status": "OK",
+            "tone": "success"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "By technician: records { id, tech, pools, used, billed, diff, status, tone }"
+    }
+  ],
+  "summary": "Pool chemical use by technician against what was billed: each tech's chlorine and acid used, billed, and the difference",
+  "category": "data",
+  "purposes": [
+    "compare pool chemicals used against billed",
+    "find technicians using more chemicals than billed",
+    "control chemical costs on pool routes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:869845300b16a919ebd2901d3b389a872f412cd3185635d2f8bb1435ac929b04"
+  }
+}

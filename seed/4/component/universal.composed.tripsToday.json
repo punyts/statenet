@@ -1,0 +1,148 @@
+{
+  "@part": {
+    "id": "73584021-bb9f-56af-9a85-d56011acd401",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Trips today",
+            "value": 124
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Done",
+            "value": 61
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Late",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Pickup",
+            "field": "time"
+          },
+          "rider": {
+            "_title": "Rider",
+            "field": "rider"
+          },
+          "vehicle": {
+            "_title": "Vehicle",
+            "field": "vehicle"
+          },
+          "driver": {
+            "_title": "Driver",
+            "field": "driver"
+          },
+          "to": {
+            "_title": "To",
+            "field": "to",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "12:30",
+            "rider": "M. Okafor",
+            "vehicle": "Van 6",
+            "driver": "A. Mensah",
+            "to": "Home",
+            "status": "On board",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "time": "12:45",
+            "rider": "J. Fields",
+            "vehicle": "WC van 2",
+            "driver": "R. Ortiz",
+            "to": "Harbor Wound Care",
+            "status": "Late 12 min",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "time": "13:00",
+            "rider": "L. Brandt",
+            "vehicle": "Sedan 4",
+            "driver": "K. Wu",
+            "to": "Eye clinic",
+            "status": "Assigned",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Reassign"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Trips today, Done, Late"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The trips: records { id, time, rider, vehicle, driver, to, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Reassign"
+    }
+  ],
+  "summary": "Today's transport trips on the dispatch board: each ride with its vehicle, driver, times and whether it is on time",
+  "category": "data",
+  "purposes": [
+    "dispatch today's medical transport rides",
+    "see late rides at a glance",
+    "reassign a ride to another vehicle"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2c7327564270cf0814c66115147c68c79e186b9f40258927f66653b4b7000d5c"
+  }
+}

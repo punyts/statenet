@@ -1,0 +1,128 @@
+{
+  "@part": {
+    "id": "df706bab-3f93-5844-a1fd-90f8d3070b42",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "signals": {
+            "_title": "Signals",
+            "field": "signals",
+            "width": "2fr"
+          },
+          "score": {
+            "_title": "Risk",
+            "field": "score",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "#10491",
+            "customer": "New customer",
+            "amount": 642,
+            "signals": "Billing and shipping 2,400 mi apart; 3 cards tried",
+            "score": 88,
+            "status": "Hold",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "order": "#10488",
+            "customer": "Returning, 4 orders",
+            "amount": 118,
+            "signals": "Freight forwarder address",
+            "score": 52,
+            "status": "Review",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "order": "#10477",
+            "customer": "New customer",
+            "amount": 74,
+            "signals": "Email created today",
+            "score": 31,
+            "status": "Accept",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Cancel and refund"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Accept"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The orders: records { id, order, customer, amount, signals, score, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Accept"
+    }
+  ],
+  "summary": "Risky orders to review before shipping: each order's fraud signals, the risk score, and accept, hold or cancel",
+  "category": "data",
+  "purposes": [
+    "review orders flagged for fraud before shipping",
+    "see why an order was scored risky",
+    "cancel and refund a fraudulent order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a4d277efc104f0bd4b29d2db6f2625e8e13b59ae04c3d768926db5abb2ef8db8"
+  }
+}

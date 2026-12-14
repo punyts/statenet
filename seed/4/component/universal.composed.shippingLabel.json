@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "59ac34b9-f8eb-5196-bbe9-f15d6cdc3002",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order #10482 · ship to Portland, OR 97214"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2 items · Speckled mug set"
+          }
+        }
+      },
+      "pkg": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "box": {
+            "component": "selectField",
+            "_label": "Package",
+            "options": {
+              "m": {
+                "_label": "Medium box 12 × 10 × 8"
+              },
+              "l": {
+                "_label": "Large box 16 × 12 × 10"
+              }
+            },
+            "value": "m"
+          },
+          "weight": {
+            "component": "numberField",
+            "_label": "Weight, lb",
+            "value": 4.6
+          },
+          "insure": {
+            "component": "checkField",
+            "_label": "Insure for $64",
+            "checked": true
+          }
+        }
+      },
+      "rates": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "service": {
+            "_title": "Service",
+            "field": "service",
+            "width": "2fr"
+          },
+          "days": {
+            "_title": "Days",
+            "field": "days"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "service": "Ground, carrier A",
+            "days": "4",
+            "price": 11.42,
+            "status": "Cheapest",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "service": "Ground Advantage, carrier B",
+            "days": "3",
+            "price": 12.1,
+            "status": "",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "service": "2-day, carrier A",
+            "days": "2",
+            "price": 24.8,
+            "status": "",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "buy": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Buy and print label",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.pkg.children",
+      "description": "Package, weight and insurance"
+    },
+    {
+      "path": "children.rates.items",
+      "description": "Rates: records { id, service, days, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.buy.on.press",
+      "description": "Buy the label"
+    }
+  ],
+  "summary": "Buying a shipping label: the package and weight, carrier services with price and days, and the label to print",
+  "category": "forms",
+  "purposes": [
+    "buy a shipping label for an order",
+    "compare carrier rates for a package",
+    "print a shipping label from an order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ff37ed75c773996be457ee60a4c763d9430d1686541622dd22ba0873fc1ce683"
+  }
+}

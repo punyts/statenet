@@ -1,0 +1,112 @@
+{
+  "@part": {
+    "id": "9c1aa415-9ae4-5b3a-ad87-3a192273a567",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "missed": {
+            "_title": "Missed spot",
+            "field": "missed"
+          },
+          "reason": {
+            "_title": "Reason",
+            "field": "reason"
+          },
+          "offer": {
+            "_title": "Make-good",
+            "field": "offer",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "O-7720",
+            "missed": "Mon 6 Dec 07:40",
+            "reason": "Preempted: breaking news",
+            "offer": "Tue 7 Dec 07:50",
+            "status": "Accepted",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "order": "O-7720",
+            "missed": "Wed 8 Dec 16:20",
+            "reason": "Not aired: log error",
+            "offer": "Thu 9 Dec 16:40",
+            "status": "Offered",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "order": "O-7720",
+            "missed": "Fri 10 Dec 08:10",
+            "reason": "Preempted: emergency alert",
+            "offer": "—",
+            "status": "To offer",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Offer make-goods",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The missed spots: records { id, order, missed, reason, offer, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Offer make-goods"
+    }
+  ],
+  "summary": "Make-goods for missed or preempted spots: each missed spot, why, and the replacement offered and accepted",
+  "category": "data",
+  "purposes": [
+    "offer make-goods for missed ad spots",
+    "track preempted radio spots",
+    "get an advertiser to accept a make-good"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f615d2f772a87ca65a0080efbaa06262efdece7fe70b7133a24e43ad46faf6ec"
+  }
+}

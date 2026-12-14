@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "0cba965a-c236-5b1c-8c82-91abcaf44aef",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Invoice 26-1188 · Calder Foods"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "LEDES 1998B · client billing guidelines v4"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "who": {
+            "_title": "Timekeeper",
+            "field": "who"
+          },
+          "task": {
+            "_title": "Task",
+            "field": "task"
+          },
+          "act": {
+            "_title": "Activity",
+            "field": "act"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "text": {
+            "_title": "Narrative",
+            "field": "text",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "2 Dec",
+            "who": "L. Ross",
+            "task": "L210",
+            "act": "A104",
+            "hours": 1.2,
+            "text": "Review and analyze motion to dismiss",
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "date": "3 Dec",
+            "who": "J. Park",
+            "task": "L310",
+            "act": "A103",
+            "hours": 3.5,
+            "text": "Draft interrogatories",
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "date": "4 Dec",
+            "who": "J. Park",
+            "task": "L120",
+            "act": "A101",
+            "hours": 0.2,
+            "text": "Conference",
+            "status": "Block too vague",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Submit the invoice",
+            "icon": "upload"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The entries: records { id, date, who, task, act, hours, text, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Submit the invoice"
+    }
+  ],
+  "summary": "LEDES e-billing: each time entry with UTBMS task and activity codes, checked against the client's billing rules",
+  "category": "data",
+  "purposes": [
+    "send a LEDES invoice to a corporate client",
+    "code time entries with UTBMS codes",
+    "fix entries the e-billing rules would reject"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8c3158ac16241c383a1361a604c4bbb5a81284497f22121e6ecc36e98d3446cb"
+  }
+}

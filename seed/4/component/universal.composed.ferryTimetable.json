@@ -1,0 +1,137 @@
+{
+  "@part": {
+    "id": "1f96592d-9ebc-5e76-9d87-47b1bed1e90b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "season": {
+            "component": "selectField",
+            "_label": "Season",
+            "options": {
+              "w": {
+                "_label": "Winter, 4 Jan – 31 Mar"
+              },
+              "s": {
+                "_label": "Summer, 15 Jun – 7 Sep"
+              }
+            },
+            "value": "w",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "depart": {
+            "_title": "Departs",
+            "field": "depart"
+          },
+          "route": {
+            "_title": "Route",
+            "field": "route",
+            "width": "2fr"
+          },
+          "days": {
+            "_title": "Days",
+            "field": "days"
+          },
+          "vessel": {
+            "_title": "Vessel",
+            "field": "vessel"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "depart": "07:30",
+            "route": "Harbor Point → Gull Island",
+            "days": "Daily",
+            "vessel": "MV Gull Wing"
+          },
+          {
+            "id": "r2",
+            "depart": "10:15",
+            "route": "Harbor Point → Gull Island",
+            "days": "Fri–Sun",
+            "vessel": "MV Gull Wing"
+          },
+          {
+            "id": "r3",
+            "depart": "08:45",
+            "route": "Gull Island → Harbor Point",
+            "days": "Daily",
+            "vessel": "MV Gull Wing"
+          },
+          {
+            "id": "r4",
+            "depart": "17:00",
+            "route": "Gull Island → Harbor Point",
+            "days": "Daily",
+            "vessel": "MV Tern"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Publish",
+            "icon": "upload"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The departures: records { id, depart, route, days, vessel }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Publish"
+    }
+  ],
+  "summary": "A ferry timetable by season: each route's departures by day of week, the vessel and the dates the season runs",
+  "category": "data",
+  "purposes": [
+    "publish a ferry timetable",
+    "set departures by season and weekday",
+    "assign vessels to timetabled sailings"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f0900b20c43e159f4f46b88ddd01c99fcf6123656e485a69ad8967e133b12897"
+  }
+}

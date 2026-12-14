@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "6a5bece8-3536-57ab-901d-70de7945af59",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 fire"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 burglary"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "12 trouble"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "priority": {
+            "_title": "Priority",
+            "field": "priority"
+          },
+          "kind": {
+            "_title": "Signal",
+            "field": "kind"
+          },
+          "account": {
+            "_title": "Account",
+            "field": "account",
+            "width": "2fr"
+          },
+          "zone": {
+            "_title": "Zone",
+            "field": "zone"
+          },
+          "age": {
+            "_title": "Waiting",
+            "field": "age"
+          },
+          "who": {
+            "_title": "Operator",
+            "field": "who"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "priority": "1",
+            "kind": "Fire alarm",
+            "account": "Oak Park library",
+            "zone": "3: smoke, east stack",
+            "age": "0:12",
+            "who": "—",
+            "status": "New",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "priority": "2",
+            "kind": "Burglary",
+            "account": "Harbor Hardware",
+            "zone": "5: rear door",
+            "age": "0:48",
+            "who": "K. Moss",
+            "status": "Calling",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "priority": "5",
+            "kind": "Low battery",
+            "account": "R. Diaz residence",
+            "zone": "Panel",
+            "age": "41:00",
+            "who": "—",
+            "status": "Trouble",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take next"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The signals: records { id, priority, kind, account, zone, age, who, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Take next"
+    }
+  ],
+  "summary": "The alarm signal queue for operators: each incoming signal by priority, the account and zone, its age and who has it",
+  "category": "data",
+  "purposes": [
+    "handle alarm signals by priority",
+    "see alarm signals waiting for an operator",
+    "dispatch police or fire on an alarm"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:73a326de3bd51b0e54109f2369707c97253852fac98c6996e8535ba7a166be87"
+  }
+}

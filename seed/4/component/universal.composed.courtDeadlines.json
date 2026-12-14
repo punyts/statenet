@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "01800c8b-6ea2-51b0-9ac0-1a3a3d99bb0d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Trigger: complaint served 1 Dec 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "State court rules · Lane County"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "what": {
+            "_title": "Deadline",
+            "field": "what",
+            "width": "2fr"
+          },
+          "rule": {
+            "_title": "Rule",
+            "field": "rule"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "what": "Answer due",
+            "rule": "ORCP 7 C(2)",
+            "count": "30 days, calendar",
+            "date": "Thu 31 Dec 2026",
+            "status": "Docketed",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "what": "Motion to dismiss",
+            "rule": "ORCP 21",
+            "count": "Before answer",
+            "date": "Thu 31 Dec 2026",
+            "status": "Docketed",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "what": "Removal to federal court",
+            "rule": "28 USC 1446(b)",
+            "count": "30 days from service",
+            "date": "Thu 31 Dec 2026",
+            "status": "Review",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Docket all"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The deadlines: records { id, what, rule, count, date, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Docket all"
+    }
+  ],
+  "summary": "Deadlines computed from a court rule and a trigger date: each deadline, the rule, how the days were counted and the date",
+  "category": "data",
+  "purposes": [
+    "compute litigation deadlines from court rules",
+    "docket deadlines from a trigger date",
+    "see the rule behind each court deadline"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9de77aacf9c3f6682428e734244e33cf560bb375b54491d1b15ecbb7f152d846"
+  }
+}

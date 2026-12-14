@@ -1,0 +1,169 @@
+{
+  "@part": {
+    "id": "3d677e1b-e8a3-5ac3-8206-e40d169a1595",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Certificate · Calder Remodeling LLC"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "For holder: Halverson Homes"
+          }
+        }
+      },
+      "holder": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "holder": {
+            "component": "textField",
+            "_label": "Holder",
+            "value": "Halverson Homes, 220 Main St, Fairview"
+          },
+          "job": {
+            "component": "textField",
+            "_label": "Job",
+            "value": "Cedar Ridge lots 14–18"
+          }
+        }
+      },
+      "policies": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "kind": {
+            "_title": "Coverage",
+            "field": "kind"
+          },
+          "policy": {
+            "_title": "Policy",
+            "field": "policy"
+          },
+          "limit": {
+            "_title": "Limits",
+            "field": "limit",
+            "width": "2fr"
+          },
+          "ends": {
+            "_title": "Expires",
+            "field": "ends"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "kind": "General liability",
+            "policy": "GL-882104",
+            "limit": "$1M each / $2M aggregate",
+            "ends": "1 Jul 2027"
+          },
+          {
+            "id": "r2",
+            "kind": "Auto",
+            "policy": "CA-44210",
+            "limit": "$1M combined single",
+            "ends": "1 Jul 2027"
+          },
+          {
+            "id": "r3",
+            "kind": "Workers comp",
+            "policy": "WC-11804",
+            "limit": "Statutory / $1M",
+            "ends": "1 Jul 2027"
+          }
+        ]
+      },
+      "adds": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ai": {
+            "component": "checkField",
+            "_label": "Holder is an additional insured (GL and auto)",
+            "checked": true
+          },
+          "wos": {
+            "component": "checkField",
+            "_label": "Waiver of subrogation",
+            "checked": true
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "issue": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue the certificate",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.holder.children",
+      "description": "Holder and job"
+    },
+    {
+      "path": "children.policies.items",
+      "description": "Policies: records { id, kind, policy, limit, ends }"
+    },
+    {
+      "path": "children.adds.children",
+      "description": "Endorsements"
+    },
+    {
+      "path": "children.actions.children.issue.on.press",
+      "description": "Issue the certificate"
+    }
+  ],
+  "summary": "Issuing a certificate of insurance: the holder and job, the policies and limits, and the endorsements",
+  "category": "forms",
+  "purposes": [
+    "issue a certificate of insurance to a holder",
+    "add an additional insured on a certificate",
+    "track certificate holders for an insured"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:92e7a1f9da2388eed11a413a223231a92f65a1de7430f298a58f3c5f888b1299"
+  }
+}

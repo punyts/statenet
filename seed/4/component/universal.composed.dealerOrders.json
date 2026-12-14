@@ -1,0 +1,195 @@
+{
+  "@part": {
+    "id": "6bde178b-01e6-5531-ba56-473784d17649",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "dealer": {
+            "component": "selectField",
+            "_label": "Dealer",
+            "options": {
+              "all": {
+                "_label": "All dealers"
+              },
+              "harbor": {
+                "_label": "Harbor Fleet"
+              },
+              "ridge": {
+                "_label": "Ridgeline Trucks"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Open orders",
+            "value": 34
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Unscheduled",
+            "value": 6
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Late",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "dealer": {
+            "_title": "Dealer",
+            "field": "dealer"
+          },
+          "spec": {
+            "_title": "Unit",
+            "field": "spec",
+            "width": "2fr"
+          },
+          "slot": {
+            "_title": "Build slot",
+            "field": "slot"
+          },
+          "promised": {
+            "_title": "Promised",
+            "field": "promised"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "DO-2214",
+            "dealer": "Harbor Fleet",
+            "spec": "Type III ambulance, 170 in",
+            "slot": "Wk 5",
+            "promised": "30 Jan",
+            "status": "Scheduled",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "order": "DO-2219",
+            "dealer": "Ridgeline Trucks",
+            "spec": "Rescue body, 20 ft",
+            "slot": "—",
+            "promised": "14 Mar",
+            "status": "Needs a slot",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "order": "DO-2190",
+            "dealer": "Harbor Fleet",
+            "spec": "Type I ambulance",
+            "slot": "Wk 1",
+            "promised": "2 Jan",
+            "status": "Late",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "order": "DO-2231",
+            "dealer": "Coastline Emergency",
+            "spec": "Wheelchair van",
+            "slot": "Wk 7",
+            "promised": "13 Feb",
+            "status": "Spec signed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Open orders, Unscheduled, Late"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The dealer orders: records { id, order, dealer, spec, slot, promised, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "New order"
+    }
+  ],
+  "summary": "Orders from dealers for units built to order: dealer, unit spec, the build slot, promised date and order state",
+  "category": "data",
+  "purposes": [
+    "take dealer orders for built-to-order units",
+    "give a dealer order a build slot",
+    "see dealer orders by promised date"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:716c92a51509b998865fe28497d98ed838db345181b403ad2e72c2471ab299ca"
+  }
+}

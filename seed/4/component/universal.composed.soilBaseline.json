@@ -1,0 +1,119 @@
+{
+  "@part": {
+    "id": "d6a52fc1-0ba3-5547-8d9b-0456f9d7af82",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "farm": {
+            "_title": "Farm",
+            "field": "farm",
+            "width": "2fr"
+          },
+          "baseline": {
+            "_title": "Baseline",
+            "field": "baseline"
+          },
+          "resample": {
+            "_title": "Re-sampled",
+            "field": "resample"
+          },
+          "soc": {
+            "_title": "Organic carbon, %",
+            "field": "soc"
+          },
+          "change": {
+            "_title": "Change",
+            "field": "change"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "farm": "Hollis Family Farm",
+            "baseline": "2025",
+            "resample": "2026",
+            "soc": "2.1 → 2.4",
+            "change": "+0.3",
+            "status": "Up",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "farm": "Cedar Creek Ranch",
+            "baseline": "2025",
+            "resample": "2026",
+            "soc": "3.2 → 3.1",
+            "change": "-0.1",
+            "status": "Flat",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "farm": "Willow Bend",
+            "baseline": "2026",
+            "resample": "—",
+            "soc": "1.8",
+            "change": "—",
+            "status": "Re-sample 2027",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The farms: records { id, farm, baseline, resample, soc, change, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Export"
+    }
+  ],
+  "summary": "Soil monitoring by farm: the baseline against re-sampling for organic carbon, bulk density and aggregate stability",
+  "category": "data",
+  "purposes": [
+    "compare soil samples against the baseline",
+    "measure soil carbon change by farm",
+    "see farms due for re-sampling"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7ae90e0480e8b94989174c8670d10131a488c973923eda9232443498e74d3f14"
+  }
+}

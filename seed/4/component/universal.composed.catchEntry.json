@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "7373281c-0225-5c34-8017-1a2a585115fe",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Haul 4 · FV Northern Tern"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Trip 26-118 · saved on the phone, sends when in range"
+          }
+        }
+      },
+      "where": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "time": {
+            "component": "textField",
+            "_label": "Hauled",
+            "value": "14 Dec 06:40"
+          },
+          "lat": {
+            "component": "textField",
+            "_label": "Latitude",
+            "value": "43° 41.2′ N"
+          },
+          "lng": {
+            "component": "textField",
+            "_label": "Longitude",
+            "value": "69° 08.7′ W"
+          }
+        }
+      },
+      "catch": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "species": {
+            "_title": "Species",
+            "field": "species",
+            "width": "2fr"
+          },
+          "kept": {
+            "_title": "Kept, lb",
+            "field": "kept",
+            "format": "number",
+            "align": "end"
+          },
+          "discarded": {
+            "_title": "Discarded, lb",
+            "field": "discarded",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "species": "Haddock",
+            "kept": 1840,
+            "discarded": 0
+          },
+          {
+            "id": "r2",
+            "species": "Atlantic cod",
+            "kept": 210,
+            "discarded": 0
+          },
+          {
+            "id": "r3",
+            "species": "Pollock",
+            "kept": 620,
+            "discarded": 40
+          },
+          {
+            "id": "r4",
+            "species": "Dogfish",
+            "kept": 0,
+            "discarded": 380
+          }
+        ]
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Note",
+        "rows": 2,
+        "value": "Strong tide; short tow of 2 h 10 m."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a species",
+            "icon": "plus"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the haul"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.where.children",
+      "description": "Time and position"
+    },
+    {
+      "path": "children.catch.items",
+      "description": "Catch by species: records { id, species, kept, discarded }"
+    },
+    {
+      "path": "children.note.value",
+      "description": "A note"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the haul"
+    }
+  ],
+  "summary": "Recording a catch at sea on a phone, offline: the haul, species and weights, discards, the position and time",
+  "category": "forms",
+  "purposes": [
+    "record a fishing catch at sea",
+    "log a haul by species and weight offline",
+    "record discards and bycatch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3a1c7c7a38ea7e01296f593d299cfaa0b31aa80fa446d8cc0e76ca74e0189720"
+  }
+}

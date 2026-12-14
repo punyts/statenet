@@ -1,0 +1,127 @@
+{
+  "@part": {
+    "id": "f2930b71-968f-554b-80cb-7e28f59f0e92",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "account": {
+            "_title": "Account",
+            "field": "account"
+          },
+          "creditor": {
+            "_title": "Creditor",
+            "field": "creditor"
+          },
+          "balance": {
+            "_title": "Balance",
+            "field": "balance",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "age": {
+            "_title": "Age",
+            "field": "age"
+          },
+          "last": {
+            "_title": "Last contact",
+            "field": "last"
+          },
+          "calls": {
+            "_title": "Calls this week",
+            "field": "calls"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "account": "C-88120",
+            "creditor": "Lakeview Medical",
+            "balance": 1240,
+            "age": "120 days",
+            "last": "Letter 2 Dec",
+            "calls": "0 of 7",
+            "status": "Call today",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "account": "C-88131",
+            "creditor": "Harbor Utility",
+            "balance": 312,
+            "age": "210 days",
+            "last": "Call 12 Dec",
+            "calls": "3 of 7",
+            "status": "Promise 18 Dec",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "account": "C-87990",
+            "creditor": "Oak Park Dental",
+            "balance": 860,
+            "age": "95 days",
+            "last": "Dispute 10 Dec",
+            "calls": "—",
+            "status": "Cease until validated",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Next account"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The accounts: records { id, account, creditor, balance, age, last, calls, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Next account"
+    }
+  ],
+  "summary": "Collection accounts to work today: each debtor's balance, age, last contact, the next action and calls allowed this week",
+  "category": "data",
+  "purposes": [
+    "work collection accounts in priority order",
+    "track call attempts against contact limits",
+    "see the next action on a debt account"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:21344054ecea78a8aad380a5ce8feac188fa957cd1daad22cdbe89e7e19eb79a"
+  }
+}

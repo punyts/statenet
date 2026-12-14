@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "7c116974-5811-53a1-9cc0-69ee50b95ae5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "week": {
+            "component": "selectField",
+            "_label": "Week",
+            "options": {
+              "w": {
+                "_label": "Week of 14 Dec"
+              },
+              "n": {
+                "_label": "Week of 21 Dec"
+              }
+            },
+            "value": "w",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "home": {
+            "_title": "Home",
+            "field": "home",
+            "width": "2fr"
+          },
+          "out": {
+            "_title": "Checkout",
+            "field": "out"
+          },
+          "in": {
+            "_title": "Next check-in",
+            "field": "in"
+          },
+          "window": {
+            "_title": "Window",
+            "field": "window"
+          },
+          "cleaner": {
+            "_title": "Cleaner",
+            "field": "cleaner"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "home": "Harbor loft",
+            "out": "Tue 10:00",
+            "in": "Tue 16:00",
+            "window": "6 h",
+            "cleaner": "A. Mensah",
+            "status": "Same day",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "home": "Gull Island cottage",
+            "out": "Thu 11:00",
+            "in": "Sat 15:00",
+            "window": "2 days",
+            "cleaner": "R. Ortiz",
+            "status": "Assigned",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "home": "Pine St suite",
+            "out": "Fri 10:00",
+            "in": "Fri 15:00",
+            "window": "5 h",
+            "cleaner": "—",
+            "status": "Needs a cleaner",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Sync calendars"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The turnovers: records { id, home, out, in, window, cleaner, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Assign"
+    }
+  ],
+  "summary": "Vacation rental turnovers from the host's booking calendar: each checkout, the next check-in, the cleaner and the window",
+  "category": "data",
+  "purposes": [
+    "schedule cleanings between vacation rental guests",
+    "see same-day turnovers with tight windows",
+    "assign cleaners to rental turnovers"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e88509732876db3596f037cab62b7d9385a3de30e9c2d8a4a9f29f020716e489"
+  }
+}

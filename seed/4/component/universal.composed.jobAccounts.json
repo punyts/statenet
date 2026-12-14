@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "a0b258d6-b5d5-56f3-9236-b779476eaaf6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "customer": {
+            "component": "selectField",
+            "_label": "Customer",
+            "options": {
+              "a": {
+                "_label": "Halverson Homes"
+              },
+              "b": {
+                "_label": "Ridgeway Builders"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "job": {
+            "_title": "Job",
+            "field": "job",
+            "width": "2fr"
+          },
+          "po": {
+            "_title": "PO",
+            "field": "po"
+          },
+          "limit": {
+            "_title": "Limit",
+            "field": "limit",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "charges": {
+            "_title": "Charged",
+            "field": "charges",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "balance": {
+            "_title": "Balance",
+            "field": "balance",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "lien": {
+            "_title": "Notice by",
+            "field": "lien"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "job": "Lot 14, Cedar Ridge",
+            "po": "HH-2214",
+            "limit": 60000,
+            "charges": 48210,
+            "balance": 31200,
+            "lien": "20 Jan",
+            "status": "Open",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "job": "Lot 15, Cedar Ridge",
+            "po": "HH-2215",
+            "limit": 60000,
+            "charges": 61120,
+            "balance": 61120,
+            "lien": "2 Jan",
+            "status": "Over limit",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "job": "Model home",
+            "po": "HH-2190",
+            "limit": 80000,
+            "charges": 72400,
+            "balance": 0,
+            "lien": "—",
+            "status": "Closed",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open a job account",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The job accounts: records { id, job, po, limit, charges, balance, lien, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Open a job account"
+    }
+  ],
+  "summary": "Contractor job accounts: each job under a builder's account with its credit limit, charges, lien deadlines and balance",
+  "category": "data",
+  "purposes": [
+    "keep separate charge accounts for each construction job",
+    "see job account balances and lien dates",
+    "set credit limits by job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5f16ec3e91446793bda5585e461d176c23e478189de8fd8d1183aeb1312f13d"
+  }
+}

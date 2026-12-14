@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "9fda5df0-0d51-5dc4-96e2-e24ddf1fbb28",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tool": {
+            "_title": "Tool",
+            "field": "tool"
+          },
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "press": {
+            "_title": "Press",
+            "field": "press"
+          },
+          "cycles": {
+            "_title": "Cycles",
+            "field": "cycles",
+            "format": "number",
+            "align": "end"
+          },
+          "next": {
+            "_title": "Service at",
+            "field": "next",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tool": "M-118",
+            "part": "Cap, 38 mm, 8 cavity",
+            "press": "Press 3",
+            "cycles": 482100,
+            "next": 500000,
+            "status": "Service soon",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "tool": "M-204",
+            "part": "Housing, S5",
+            "press": "Press 1",
+            "cycles": 121400,
+            "next": 250000,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tool": "P-118",
+            "part": "Pattern, pump body",
+            "press": "Line 2",
+            "cycles": 9800,
+            "next": 10000,
+            "status": "Service due",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a service"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The tools: records { id, tool, part, press, cycles, next, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a service"
+    }
+  ],
+  "summary": "Mold and pattern cycle counts: each tool with its cycles to date, its press, and cycles left to its next service",
+  "category": "data",
+  "purposes": [
+    "count cycles on injection molds and patterns",
+    "see tools close to their service interval",
+    "track the life of production tooling"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:51b20b1ca35a41dd183da1517e2d44356749947eda5913dcf3b9382bc02bf4b4"
+  }
+}

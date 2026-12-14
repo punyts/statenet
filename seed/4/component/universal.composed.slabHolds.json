@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "1eb8ff92-66d8-5889-a373-c4210444497c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "mat": {
+            "component": "selectField",
+            "_label": "Material",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "q": {
+                "_label": "Quartz"
+              },
+              "g": {
+                "_label": "Granite"
+              },
+              "m": {
+                "_label": "Marble"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "slab": {
+            "_title": "Slab",
+            "field": "slab"
+          },
+          "mat": {
+            "_title": "Material",
+            "field": "mat",
+            "width": "2fr"
+          },
+          "size": {
+            "_title": "Size, in",
+            "field": "size"
+          },
+          "where": {
+            "_title": "Rack",
+            "field": "where"
+          },
+          "who": {
+            "_title": "Held for",
+            "field": "who"
+          },
+          "until": {
+            "_title": "Until",
+            "field": "until"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "slab": "S-2210",
+            "mat": "Calacatta-look quartz, 3 cm",
+            "size": "126 × 63",
+            "where": "A-4",
+            "who": "Adeyemi kitchen",
+            "until": "20 Dec",
+            "status": "Held",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "slab": "S-2214",
+            "mat": "Absolute black granite, 3 cm",
+            "size": "118 × 70",
+            "where": "B-2",
+            "who": "—",
+            "until": "—",
+            "status": "Available",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "slab": "S-1980",
+            "mat": "Carrara marble, 2 cm",
+            "size": "110 × 66",
+            "where": "C-1",
+            "who": "Hale bath",
+            "until": "10 Dec",
+            "status": "Hold expired",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Hold a slab"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The slabs: records { id, slab, mat, size, where, who, until, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Hold a slab"
+    }
+  ],
+  "summary": "Slab holds in a stone yard: each slab's material, size and rack, who it is held for and when the hold ends",
+  "category": "data",
+  "purposes": [
+    "hold stone slabs for a customer",
+    "find slabs by material in the yard",
+    "release slab holds that expire"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4ebf53ad20d8995e00ff0eddf49e0cc10d47ee7b9cd20e28e222bfb2333eca7e"
+  }
+}

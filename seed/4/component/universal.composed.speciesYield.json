@@ -1,0 +1,155 @@
+{
+  "@part": {
+    "id": "ac86406e-cf6b-5561-aced-a4ee02942a52",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "period": {
+            "component": "selectField",
+            "_label": "Period",
+            "options": {
+              "m": {
+                "_label": "December"
+              },
+              "q": {
+                "_label": "This quarter"
+              }
+            },
+            "value": "m",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "species": {
+            "_title": "Species",
+            "field": "species"
+          },
+          "logs": {
+            "_title": "Log scale, bf",
+            "field": "logs",
+            "format": "number",
+            "align": "end"
+          },
+          "out": {
+            "_title": "Lumber, bf",
+            "field": "out",
+            "format": "number",
+            "align": "end"
+          },
+          "overrun": {
+            "_title": "Overrun",
+            "field": "overrun"
+          },
+          "upper": {
+            "_title": "Upper grades",
+            "field": "upper"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "species": "Red oak",
+            "logs": 48200,
+            "out": 59800,
+            "overrun": "24 %",
+            "upper": "33 %",
+            "status": "On target",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "species": "Hard maple",
+            "logs": 22100,
+            "out": 26300,
+            "overrun": "19 %",
+            "upper": "28 %",
+            "status": "Below 30 %",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "species": "Cherry",
+            "logs": 9400,
+            "out": 11900,
+            "overrun": "27 %",
+            "upper": "36 %",
+            "status": "On target",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Yield by species: records { id, species, logs, out, overrun, upper, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Export"
+    }
+  ],
+  "summary": "Sawmill yield by species: log scale in, lumber tallied out, overrun, and grade recovery against the target",
+  "category": "data",
+  "purposes": [
+    "measure sawmill yield by species",
+    "compare lumber tally against log scale",
+    "track grade recovery of a sawmill"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:57a8f88dd4f9b113b02d6d6f8a8eb876b811c58b500291412ef2a65e0f652ad8"
+  }
+}

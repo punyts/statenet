@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "3a37aceb-f579-5d11-b605-cc5a8b904579",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "SAIDI, 12 months",
+            "value": 118,
+            "_unit": "min"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "SAIFI",
+            "value": 1.12
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "CAIDI",
+            "value": 105,
+            "_unit": "min"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cause": {
+            "_title": "Cause",
+            "field": "cause",
+            "width": "2fr"
+          },
+          "events": {
+            "_title": "Outages",
+            "field": "events",
+            "format": "number",
+            "align": "end"
+          },
+          "customers": {
+            "_title": "Customers out",
+            "field": "customers",
+            "format": "number",
+            "align": "end"
+          },
+          "minutes": {
+            "_title": "Customer minutes",
+            "field": "minutes",
+            "format": "number",
+            "align": "end"
+          },
+          "share": {
+            "_title": "Share of SAIDI",
+            "field": "share"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cause": "Trees",
+            "events": 142,
+            "customers": 18420,
+            "minutes": 2140000,
+            "share": "41 %"
+          },
+          {
+            "id": "r2",
+            "cause": "Equipment failure",
+            "events": 88,
+            "customers": 9200,
+            "minutes": 1080000,
+            "share": "21 %"
+          },
+          {
+            "id": "r3",
+            "cause": "Animals",
+            "events": 120,
+            "customers": 4400,
+            "minutes": 520000,
+            "share": "10 %"
+          },
+          {
+            "id": "r4",
+            "cause": "Weather, not major events",
+            "events": 34,
+            "customers": 12100,
+            "minutes": 1210000,
+            "share": "23 %"
+          },
+          {
+            "id": "r5",
+            "cause": "Unknown",
+            "events": 21,
+            "customers": 1800,
+            "minutes": 260000,
+            "share": "5 %"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Major event days excluded by the 2.5 beta method. Target SAIDI 120 min."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export the regulator report",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "SAIDI, 12 months, SAIFI, CAIDI"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Outages by cause: records { id, cause, events, customers, minutes, share }"
+    },
+    {
+      "path": "children.note",
+      "description": "More of the record"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Export the regulator report"
+    }
+  ],
+  "summary": "Electric reliability: SAIDI, SAIFI and CAIDI over twelve months, and outages and customer minutes by cause",
+  "category": "data",
+  "purposes": [
+    "report SAIDI, SAIFI and CAIDI",
+    "see outage minutes by cause",
+    "compare reliability against regulatory targets"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1a2745465672033147b185c3e50f2edccacae6fa221475a696d6312f332a56a"
+  }
+}

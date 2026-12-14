@@ -1,0 +1,162 @@
+{
+  "@part": {
+    "id": "283ba52b-a7b8-55d4-81fc-fe58d32606b2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "18 due this week"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "6 in grace"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "3 to forfeit"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "loan": {
+            "_title": "Loan",
+            "field": "loan",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "owed": {
+            "_title": "To redeem",
+            "field": "owed",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "grace": {
+            "_title": "Grace ends",
+            "field": "grace"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "P-22104",
+            "item": "14k gold chain, 18 in, 12.4 g",
+            "loan": 320,
+            "owed": 384,
+            "due": "16 Dec",
+            "grace": "15 Jan",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "ticket": "P-22011",
+            "item": "Cordless drill kit",
+            "loan": 60,
+            "owed": 72,
+            "due": "1 Dec",
+            "grace": "31 Dec",
+            "status": "In grace",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "ticket": "P-21880",
+            "item": "Acoustic guitar",
+            "loan": 140,
+            "owed": 168,
+            "due": "5 Nov",
+            "grace": "5 Dec",
+            "status": "Forfeit",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Forfeit to inventory"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The loans: records { id, ticket, item, loan, owed, due, grace, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Forfeit to inventory"
+    }
+  ],
+  "summary": "Pawn loans coming due: each ticket's item, the loan and fees owed, the maturity and grace dates, and forfeiture",
+  "category": "data",
+  "purposes": [
+    "see pawn loans due this week",
+    "remind pawn customers before forfeiture",
+    "move forfeited pawns to sale inventory"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:52465ee8bbf1da699568b44e15fd3af0f536ed46c90b2662235495533e6ae8b4"
+  }
+}

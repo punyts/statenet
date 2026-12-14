@@ -1,0 +1,253 @@
+{
+  "@part": {
+    "id": "885dc075-7a6c-5869-94fa-5f0f78da869b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Removal · 62 in red oak · 22 Pine St"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Over the house and a service drop"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Job plan",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "house": {
+                "component": "rect",
+                "x": 40,
+                "y": 40,
+                "width": 220,
+                "height": 160,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "houseT": {
+                "component": "drawText",
+                "x": 110,
+                "y": 125,
+                "_text": "House",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "tree": {
+                "component": "circle",
+                "cx": 360,
+                "cy": 180,
+                "r": 70,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "trunk": {
+                "component": "circle",
+                "cx": 360,
+                "cy": 180,
+                "r": 14,
+                "fill": "{color.text.muted}"
+              },
+              "line": {
+                "component": "line",
+                "points": [
+                  [
+                    260,
+                    90
+                  ],
+                  [
+                    620,
+                    60
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "lineT": {
+                "component": "drawText",
+                "x": 470,
+                "y": 50,
+                "_text": "Service drop",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "zone": {
+                "component": "rect",
+                "x": 440,
+                "y": 220,
+                "width": 170,
+                "height": 130,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}",
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "zoneT": {
+                "component": "drawText",
+                "x": 470,
+                "y": 290,
+                "_text": "Drop zone",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "anchor": {
+                "component": "circle",
+                "cx": 380,
+                "cy": 160,
+                "r": 6,
+                "fill": "{color.danger.base}"
+              },
+              "anchorT": {
+                "component": "drawText",
+                "x": 390,
+                "y": 150,
+                "_text": "Rigging point, 48 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "crew": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "role": {
+            "_title": "Role",
+            "field": "role"
+          },
+          "who": {
+            "_title": "Who",
+            "field": "who"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "role": "Climber",
+            "who": "D. Ortiz"
+          },
+          {
+            "id": "r2",
+            "role": "Ground, lowering",
+            "who": "K. Wu"
+          },
+          {
+            "id": "r3",
+            "role": "Ground, chipper",
+            "who": "P. Moss"
+          }
+        ]
+      },
+      "hazards": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Utility notified for the service drop",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Aerial rescue plan briefed",
+            "checked": true
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "start": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start the job"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The site, tree, drop zone and rigging"
+    },
+    {
+      "path": "children.crew.items",
+      "description": "Crew roles: records { id, role, who }"
+    },
+    {
+      "path": "children.hazards.children",
+      "description": "The briefing checks"
+    },
+    {
+      "path": "children.actions.children.start.on.press",
+      "description": "Start the job"
+    }
+  ],
+  "summary": "A tree removal job plan: the tree and targets drawn, the drop zone and rigging point, crew roles and hazards",
+  "category": "graphics",
+  "purposes": [
+    "plan a tree removal with rigging",
+    "mark the drop zone and targets around a tree",
+    "brief a tree crew on hazards and roles"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:359490055b0fb52d0bdeb4a43b9d655be073c19352de34416f9b6b89a07beee4"
+  }
+}

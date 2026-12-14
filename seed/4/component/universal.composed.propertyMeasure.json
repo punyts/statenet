@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "9511e7b3-d417-5278-b423-5c599d6259d5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "22 Pine St · measure"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "From the aerial · 0.28 acre lot"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "The property",
+        "lat": 44.05,
+        "lng": -123.09,
+        "zoom": 19,
+        "markers": {
+          "lot": {
+            "lat": 44.05,
+            "lng": -123.09,
+            "_label": "22 Pine St"
+          }
+        }
+      },
+      "areas": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "area": {
+            "_title": "Area",
+            "field": "area",
+            "width": "2fr"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "size": {
+            "_title": "Sq ft",
+            "field": "size",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "area": "Front lawn",
+            "kind": "Turf",
+            "size": 3120
+          },
+          {
+            "id": "r2",
+            "area": "Back lawn",
+            "kind": "Turf",
+            "size": 4480
+          },
+          {
+            "id": "r3",
+            "area": "Beds along the drive",
+            "kind": "Beds",
+            "size": 640
+          },
+          {
+            "id": "r4",
+            "area": "Drive and walk",
+            "kind": "Hard surface",
+            "size": 1210
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "quote": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make a quote"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.map",
+      "description": "The map of the property"
+    },
+    {
+      "path": "children.areas.items",
+      "description": "Areas: records { id, area, kind, size }"
+    },
+    {
+      "path": "children.actions.children.quote.on.press",
+      "description": "Make a quote from the areas"
+    }
+  ],
+  "summary": "Measuring a property on a map: the areas traced for turf, beds and hard surfaces, with their sizes for a landscape quote",
+  "category": "graphics",
+  "purposes": [
+    "measure lawn area from a map",
+    "trace beds and turf for a landscaping quote",
+    "size a property before a site visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4e95d735f0bac5db6d56feaf24bda0856544bad71df1b6f4dca70073810351f5"
+  }
+}

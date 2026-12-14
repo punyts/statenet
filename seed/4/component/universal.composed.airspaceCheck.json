@@ -1,0 +1,160 @@
+{
+  "@part": {
+    "id": "78753f8a-ccc4-5e01-acce-c0ff00c3dbb4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cedar Ridge phase 2 · Tue 15 Dec 09:00–11:00"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Up to 250 ft AGL"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Airspace near the job site",
+        "lat": 44.05,
+        "lng": -123.09,
+        "zoom": 11,
+        "markers": {
+          "job": {
+            "lat": 44.05,
+            "lng": -123.09,
+            "_label": "Job site"
+          },
+          "airport": {
+            "lat": 44.12,
+            "lng": -123.21,
+            "_label": "Harbor Point airport, Class D"
+          },
+          "crane": {
+            "lat": 44.06,
+            "lng": -123.075,
+            "_label": "Crane 310 ft"
+          }
+        }
+      },
+      "rules": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "what": {
+            "_title": "Airspace or notice",
+            "field": "what",
+            "width": "2fr"
+          },
+          "limit": {
+            "_title": "Limit",
+            "field": "limit"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "what": "Class D, Harbor Point airport, 4.2 mi",
+            "limit": "Grid 200 ft",
+            "status": "Needs LAANC",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "what": "TFR: stadium event 14:00–18:00",
+            "limit": "Ground to 3,000 ft",
+            "status": "Outside window",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "what": "NOTAM: crane 310 ft, 1.1 mi NE",
+            "limit": "Obstacle",
+            "status": "Note",
+            "tone": "info"
+          }
+        ]
+      },
+      "result": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Authorization needed",
+        "_text": "Flying above 200 ft here needs LAANC approval. Lower to 200 ft or request it."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "laanc": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Request LAANC",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The site and window"
+    },
+    {
+      "path": "children.map",
+      "description": "The map of the site and airspace"
+    },
+    {
+      "path": "children.rules.items",
+      "description": "Airspace and notices: records { id, what, limit, status, tone }"
+    },
+    {
+      "path": "children.result",
+      "description": "Whether the flight may go"
+    },
+    {
+      "path": "children.actions.children.laanc.on.press",
+      "description": "Request authorization"
+    }
+  ],
+  "summary": "Airspace over a drone job site on a map: controlled airspace, TFRs and NOTAMs that apply, and whether it may fly",
+  "category": "graphics",
+  "purposes": [
+    "check airspace before a drone flight",
+    "see TFRs and NOTAMs near a job site",
+    "request authorization to fly in controlled airspace"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ac74919303cfc16a6f553c494679a9ec95465a8e2837d0eef75390877ba72188"
+  }
+}

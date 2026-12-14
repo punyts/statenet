@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "3b920733-0a70-5027-b266-26509e5c4ca0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Personal auto · M. Okafor"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2 drivers, 2 vehicles · 100/300/100"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "carrier": {
+            "_title": "Carrier",
+            "field": "carrier"
+          },
+          "premium": {
+            "_title": "6-month premium",
+            "field": "premium",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "deductible": {
+            "_title": "Deductibles",
+            "field": "deductible"
+          },
+          "notes": {
+            "_title": "Differences",
+            "field": "notes",
+            "width": "2fr"
+          },
+          "comm": {
+            "_title": "Commission",
+            "field": "comm"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "carrier": "Carrier A",
+            "premium": 812,
+            "deductible": "$500 / $500",
+            "notes": "Rental included",
+            "comm": "12 %",
+            "status": "Best price",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "carrier": "Carrier B",
+            "premium": 846,
+            "deductible": "$500 / $250",
+            "notes": "Accident forgiveness",
+            "comm": "14 %",
+            "status": "",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "carrier": "Carrier C",
+            "premium": 921,
+            "deductible": "$1,000 / $500",
+            "notes": "—",
+            "comm": "10 %",
+            "status": "",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Bind Carrier A"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The quotes: records { id, carrier, premium, deductible, notes, comm, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Bind Carrier A"
+    }
+  ],
+  "summary": "A comparative rater: one risk quoted across carriers, each premium with its coverage differences and the commission",
+  "category": "data",
+  "purposes": [
+    "compare insurance quotes across carriers",
+    "see coverage differences between quotes",
+    "pick the carrier to bind with"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f1a1a306f0670ccffacb4c60eb9d05756815f0678a10c331748b2260764dca94"
+  }
+}

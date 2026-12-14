@@ -1,0 +1,226 @@
+{
+  "@part": {
+    "id": "282e3e50-c943-5165-9d72-fef635bf16a4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "WDI inspection · 418 Alder Ln"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Slab on grade, 1,640 sq ft · inspector J. Moss"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Graph",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "house": {
+                "component": "rect",
+                "x": 60,
+                "y": 40,
+                "width": 400,
+                "height": 260,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2
+              },
+              "garage": {
+                "component": "rect",
+                "x": 460,
+                "y": 140,
+                "width": 140,
+                "height": 160,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2
+              },
+              "gl": {
+                "component": "drawText",
+                "x": 500,
+                "y": 225,
+                "_text": "Garage",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "act": {
+                "component": "rect",
+                "x": 60,
+                "y": 240,
+                "width": 110,
+                "height": 60,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}"
+              },
+              "actT": {
+                "component": "drawText",
+                "x": 66,
+                "y": 320,
+                "_text": "A: live subterranean termites, mud tubes",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "dmg": {
+                "component": "rect",
+                "x": 300,
+                "y": 40,
+                "width": 120,
+                "height": 30,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "dmgT": {
+                "component": "drawText",
+                "x": 300,
+                "y": 30,
+                "_text": "D: damaged sill plate",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "cc": {
+                "component": "circle",
+                "cx": 600,
+                "cy": 160,
+                "r": 10,
+                "fill": "{color.info.base}"
+              },
+              "ccT": {
+                "component": "drawText",
+                "x": 470,
+                "y": 130,
+                "_text": "C: wood to soil contact",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "north": {
+                "component": "drawText",
+                "x": 610,
+                "y": 30,
+                "_text": "N ↑",
+                "fontSize": 14,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "findings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "mark": {
+            "_title": "Mark",
+            "field": "mark"
+          },
+          "finding": {
+            "_title": "Finding",
+            "field": "finding",
+            "width": "2fr"
+          },
+          "treat": {
+            "_title": "Recommendation",
+            "field": "treat"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "mark": "A",
+            "finding": "Live subterranean termites, west wall",
+            "treat": "Liquid treatment, 160 linear ft"
+          },
+          {
+            "id": "r2",
+            "mark": "D",
+            "finding": "Damaged sill plate, north wall",
+            "treat": "Refer to a contractor"
+          },
+          {
+            "id": "r3",
+            "mark": "C",
+            "finding": "Wood trim in soil at garage",
+            "treat": "Remove contact"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the report",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The structure and findings"
+    },
+    {
+      "path": "children.findings.items",
+      "description": "Findings: records { id, mark, finding, treat }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the report"
+    }
+  ],
+  "summary": "A termite inspection graph: the structure drawn with termite activity, damage and conducive conditions marked",
+  "category": "graphics",
+  "purposes": [
+    "draw a termite inspection graph of a structure",
+    "mark termite activity and damage on a plan",
+    "note conducive conditions in a termite inspection"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3a56dbf344380dfe60eccec5fb5375634d2e7bdda6817c19b961ccbd54e83515"
+  }
+}

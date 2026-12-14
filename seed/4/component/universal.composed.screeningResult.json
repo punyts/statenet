@@ -1,0 +1,153 @@
+{
+  "@part": {
+    "id": "4133b684-efc4-5e4f-8379-7257bd1fa326",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Screening · J. Fields · 418 Alder Ln #2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Run 11 Dec · consented"
+          }
+        }
+      },
+      "results": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "check": {
+            "_title": "Check",
+            "field": "check",
+            "width": "2fr"
+          },
+          "result": {
+            "_title": "Result",
+            "field": "result"
+          },
+          "criteria": {
+            "_title": "Criteria",
+            "field": "criteria"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "check": "Credit score",
+            "result": "642",
+            "criteria": "600 or more",
+            "status": "Meets",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "check": "Income",
+            "result": "$3,880 / month verified",
+            "criteria": "2.5× rent ($4,625)",
+            "status": "Below",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "check": "Evictions, 7 years",
+            "result": "None",
+            "criteria": "None",
+            "status": "Meets",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "check": "Criminal search",
+            "result": "No records",
+            "criteria": "Per local ordinance",
+            "status": "Meets",
+            "tone": "success"
+          }
+        ]
+      },
+      "decision": {
+        "component": "selectField",
+        "_label": "Decision",
+        "options": {
+          "approve": {
+            "_label": "Approve"
+          },
+          "cond": {
+            "_label": "Approve with a co-signer"
+          },
+          "deny": {
+            "_label": "Deny"
+          }
+        },
+        "value": "cond"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "notice": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the notice",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.results.items",
+      "description": "Checks: records { id, check, result, criteria, status, tone }"
+    },
+    {
+      "path": "children.decision.value",
+      "description": "The decision"
+    },
+    {
+      "path": "children.actions.children.notice.on.press",
+      "description": "Send the decision notice"
+    }
+  ],
+  "summary": "A tenant screening result: credit, income, eviction and criminal checks against the criteria, and the decision",
+  "category": "content",
+  "purposes": [
+    "read a tenant screening report",
+    "check an applicant against written rental criteria",
+    "send an adverse action notice"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1c56ca3076fb3f6b8c0aabc1149cd4a8463ae173fba8e5554f4508e5e46fb03a"
+  }
+}

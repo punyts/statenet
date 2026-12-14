@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "4ede2e46-08ac-5d42-a2fb-8bb2446523af",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Job order JO-2214 · Halverson lot 14"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "$48,210 ordered · 2 of 5 releases shipped"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "release": {
+            "_title": "Release",
+            "field": "release"
+          },
+          "phase": {
+            "_title": "Phase",
+            "field": "phase",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "release": "R1",
+            "phase": "Foundation and sill",
+            "amount": 4120,
+            "date": "2 Dec",
+            "status": "Delivered",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "release": "R2",
+            "phase": "Floor system",
+            "amount": 9860,
+            "date": "9 Dec",
+            "status": "Delivered",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "release": "R3",
+            "phase": "Walls and sheathing",
+            "amount": 14210,
+            "date": "16 Dec",
+            "status": "Scheduled",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "release": "R4",
+            "phase": "Roof package",
+            "amount": 12480,
+            "date": "—",
+            "status": "Call to release",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "release": "R5",
+            "phase": "Windows and doors",
+            "amount": 7540,
+            "date": "—",
+            "status": "Call to release",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Release the next phase"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The releases: records { id, release, phase, amount, date, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Release the next phase"
+    }
+  ],
+  "summary": "Phased releases against a job order: each release of materials, its amount and date, and what is left",
+  "category": "data",
+  "purposes": [
+    "release materials in phases from a job order",
+    "see what is left on a job order",
+    "schedule the next release to a jobsite"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:85d45b7f2e143fd56fbc5a0c7c1e537c91df1cbcd747f133125f94e60c0945d0"
+  }
+}

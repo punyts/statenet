@@ -1,0 +1,144 @@
+{
+  "@part": {
+    "id": "34cd158a-55e3-5d54-872e-0c01b0ecdbef",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hollis Family Farm · sampling Oct 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "24 cores · lab batch L-2210"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "core": {
+            "_title": "Core",
+            "field": "core"
+          },
+          "depth": {
+            "_title": "Depth",
+            "field": "depth"
+          },
+          "bd": {
+            "_title": "Bulk density, g/cm³",
+            "field": "bd"
+          },
+          "soc": {
+            "_title": "Organic C, %",
+            "field": "soc"
+          },
+          "stock": {
+            "_title": "Stock, t C/ha",
+            "field": "stock",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "core": "C-01",
+            "depth": "0–15 cm",
+            "bd": "1.21",
+            "soc": "2.6",
+            "stock": 47.2,
+            "status": "Result",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "core": "C-01",
+            "depth": "15–30 cm",
+            "bd": "1.34",
+            "soc": "1.4",
+            "stock": 28.1,
+            "status": "Result",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "core": "C-02",
+            "depth": "0–15 cm",
+            "bd": "1.18",
+            "soc": "—",
+            "stock": null,
+            "status": "At the lab",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add samples",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The samples: records { id, core, depth, bd, soc, stock, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add samples"
+    }
+  ],
+  "summary": "Soil carbon samples by depth: each core's site and depth band, bulk density, organic carbon and the carbon stock",
+  "category": "data",
+  "purposes": [
+    "record soil carbon samples by depth",
+    "figure soil carbon stock from bulk density",
+    "send soil cores to the lab"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5c9041b2c28244db64ae0b6bd78dfca31da8d2458de35fa1e9b097ee1e0bc470"
+  }
+}

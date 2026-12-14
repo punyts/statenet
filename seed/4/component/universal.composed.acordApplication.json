@@ -1,0 +1,176 @@
+{
+  "@part": {
+    "id": "18cb0b7c-e19f-51d9-9d1f-21f2e23b8908",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "ACORD 125 · Calder Remodeling LLC"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Commercial package · effective 1 Jul 2027"
+          }
+        }
+      },
+      "applicant": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Named insured",
+            "value": "Calder Remodeling LLC"
+          },
+          "fein": {
+            "component": "textField",
+            "_label": "FEIN",
+            "value": "93-1188420"
+          },
+          "entity": {
+            "component": "selectField",
+            "_label": "Entity",
+            "options": {
+              "llc": {
+                "_label": "LLC"
+              },
+              "corp": {
+                "_label": "Corporation"
+              },
+              "sole": {
+                "_label": "Sole proprietor"
+              }
+            },
+            "value": "llc"
+          },
+          "since": {
+            "component": "textField",
+            "_label": "In business since",
+            "value": "2014"
+          }
+        }
+      },
+      "ops": {
+        "component": "textareaField",
+        "_label": "Description of operations",
+        "rows": 2,
+        "value": "Residential remodeling: kitchens and baths. No roofing, no structural work over two stories."
+      },
+      "losses": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "kind": {
+            "_title": "Loss",
+            "field": "kind"
+          },
+          "paid": {
+            "_title": "Paid",
+            "field": "paid",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "Mar 2025",
+            "kind": "Water damage at a client home",
+            "paid": 18400,
+            "status": "Closed",
+            "tone": "neutral"
+          },
+          {
+            "id": "r2",
+            "date": "Aug 2024",
+            "kind": "Ladder fall, employee",
+            "paid": 6200,
+            "status": "Closed",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to carriers",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.applicant.children",
+      "description": "The applicant"
+    },
+    {
+      "path": "children.ops.value",
+      "description": "Operations"
+    },
+    {
+      "path": "children.losses.items",
+      "description": "Prior losses: records { id, date, kind, paid, status, tone }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for quotes"
+    }
+  ],
+  "summary": "A commercial insurance application in ACORD layout: applicant, operations and prior losses, by section",
+  "category": "forms",
+  "purposes": [
+    "fill a commercial insurance application",
+    "collect applicant details for carrier quotes",
+    "list prior losses on an insurance application"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b4072675f003220edd71e97bd751848a77aca7256900ec4aa64c442efacd52e"
+  }
+}

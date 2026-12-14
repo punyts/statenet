@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "f8140d46-9387-5cc0-bbb1-d06ea611e629",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Oat & honey granola, 12 oz"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Formula v4 · serving 1/2 cup (55 g) · about 6 servings"
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "facts": {
+            "component": "card",
+            "_title": "Nutrition Facts",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "list": {
+                "component": "table",
+                "key": "id",
+                "stackBelow": "none",
+                "columns": {
+                  "n": {
+                    "_title": "Nutrient",
+                    "field": "n"
+                  },
+                  "amount": {
+                    "_title": "Amount",
+                    "field": "amount"
+                  },
+                  "dv": {
+                    "_title": "% DV",
+                    "field": "dv"
+                  }
+                },
+                "items": [
+                  {
+                    "id": "r1",
+                    "n": "Calories",
+                    "amount": "250",
+                    "dv": ""
+                  },
+                  {
+                    "id": "r2",
+                    "n": "Total fat",
+                    "amount": "10 g",
+                    "dv": "13 %"
+                  },
+                  {
+                    "id": "r3",
+                    "n": "Saturated fat",
+                    "amount": "2 g",
+                    "dv": "10 %"
+                  },
+                  {
+                    "id": "r4",
+                    "n": "Sodium",
+                    "amount": "95 mg",
+                    "dv": "4 %"
+                  },
+                  {
+                    "id": "r5",
+                    "n": "Total carbohydrate",
+                    "amount": "36 g",
+                    "dv": "13 %"
+                  },
+                  {
+                    "id": "r6",
+                    "n": "Total sugars",
+                    "amount": "12 g",
+                    "dv": ""
+                  },
+                  {
+                    "id": "r7",
+                    "n": "Includes added sugars",
+                    "amount": "9 g",
+                    "dv": "18 %"
+                  },
+                  {
+                    "id": "r8",
+                    "n": "Protein",
+                    "amount": "6 g",
+                    "dv": ""
+                  }
+                ]
+              }
+            }
+          },
+          "label": {
+            "component": "card",
+            "_title": "Label",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "ingredients": {
+                "component": "descriptionList",
+                "record": {
+                  "ing": "Rolled oats, honey, almonds, sunflower oil, brown sugar, coconut, sea salt",
+                  "allergens": "Tree nuts (almonds, coconut)",
+                  "facility": "Made in a facility that also handles peanuts"
+                },
+                "items": {
+                  "ing": {
+                    "_term": "Ingredients",
+                    "field": "ing"
+                  },
+                  "allergens": {
+                    "_term": "Contains",
+                    "field": "allergens"
+                  },
+                  "facility": {
+                    "_term": "Facility",
+                    "field": "facility"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export the label",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The product"
+    },
+    {
+      "path": "children.body.children.facts.children.list.items",
+      "description": "Nutrients: records { id, n, amount, dv }"
+    },
+    {
+      "path": "children.body.children.label.children.ingredients.record",
+      "description": "Ingredients, allergens and facility statement"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Export the panel"
+    }
+  ],
+  "summary": "A nutrition facts panel from a formula: serving, nutrients with daily values, the ingredients and allergens",
+  "category": "content",
+  "purposes": [
+    "make a nutrition facts panel from a recipe",
+    "list ingredients by weight on a food label",
+    "declare allergens on a product label"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4fbf9f639e83f08aead67fc45b5e31e45de99e0195a7d62c7277aae5b33bee7e"
+  }
+}

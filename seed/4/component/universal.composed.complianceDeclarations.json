@@ -1,0 +1,153 @@
+{
+  "@part": {
+    "id": "8cf7ca8d-457f-54e0-ad65-20e5a2219506",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "product": {
+            "component": "selectField",
+            "_label": "Product",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "g2": {
+                "_label": "Gateway G2"
+              },
+              "s5": {
+                "_label": "Sensor S5"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "product": {
+            "_title": "Product",
+            "field": "product"
+          },
+          "reg": {
+            "_title": "Regulation",
+            "field": "reg"
+          },
+          "evidence": {
+            "_title": "Evidence",
+            "field": "evidence",
+            "width": "2fr"
+          },
+          "date": {
+            "_title": "Confirmed",
+            "field": "date"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "product": "Gateway G2",
+            "reg": "RoHS 3",
+            "evidence": "Supplier declarations 42 of 42",
+            "date": "Nov 2026",
+            "status": "Compliant",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "product": "Gateway G2",
+            "reg": "REACH SVHC (Jan 2026 list)",
+            "evidence": "2 suppliers to answer",
+            "date": "—",
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "product": "Sensor S5",
+            "reg": "California Prop 65",
+            "evidence": "Warning label, lead in brass",
+            "date": "Sep 2026",
+            "status": "Label required",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Request supplier data"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export a declaration",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The declarations: records { id, product, reg, evidence, date, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Export a declaration"
+    }
+  ],
+  "summary": "Compliance declarations by product: RoHS, REACH, Prop 65 and others, with the evidence and when each was confirmed",
+  "category": "data",
+  "purposes": [
+    "keep regulatory declarations for each product",
+    "answer a customer's compliance questionnaire",
+    "find products missing a declaration"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d538709b10dcbf9c524fa5d5e1fcd84a6db65a9e2a1452ee3c2959f972381d43"
+  }
+}

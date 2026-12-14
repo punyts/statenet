@@ -1,0 +1,150 @@
+{
+  "@part": {
+    "id": "970bd071-9826-507d-b6ab-b76fee41eb01",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "1,842 in service"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "6 ports in progress"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 rejected"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "number": {
+            "_title": "Number",
+            "field": "number"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer",
+            "width": "2fr"
+          },
+          "service": {
+            "_title": "Service",
+            "field": "service"
+          },
+          "port": {
+            "_title": "Port",
+            "field": "port"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "number": "(541) 555-0142",
+            "customer": "Harbor Hardware",
+            "service": "Business line",
+            "port": "In from carrier X",
+            "due": "17 Dec",
+            "status": "FOC received",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "number": "(541) 555-0188",
+            "customer": "R. Diaz",
+            "service": "Residential",
+            "port": "Out to carrier Y",
+            "due": "15 Dec",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "number": "(541) 555-0210",
+            "customer": "Calder Foods",
+            "service": "SIP trunk",
+            "port": "In from carrier Z",
+            "due": "—",
+            "status": "Rejected: name mismatch",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New port request",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The numbers: records { id, number, customer, service, port, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "New port request"
+    }
+  ],
+  "summary": "Telephone numbers and ports: each number's customer and service, and port requests in or out with their due dates",
+  "category": "data",
+  "purposes": [
+    "manage a carrier's telephone number inventory",
+    "track number port requests",
+    "resolve rejected port requests"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d630b1f3c15fc489d0a2c20dbd89631efb791d32813696abbfc2c6c599389fb3"
+  }
+}

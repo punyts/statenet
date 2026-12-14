@@ -1,0 +1,177 @@
+{
+  "@part": {
+    "id": "c88942d8-bd25-5027-bea3-2bfcfd772376",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tally · load 1188 to Calder Millwork"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 Dec · truck 3"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Packs",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Pieces",
+            "value": 1284
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Board feet",
+            "value": 9860
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "pack": {
+            "_title": "Pack",
+            "field": "pack"
+          },
+          "species": {
+            "_title": "Species",
+            "field": "species"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "thick": {
+            "_title": "Thickness",
+            "field": "thick"
+          },
+          "pieces": {
+            "_title": "Pieces",
+            "field": "pieces",
+            "format": "number",
+            "align": "end"
+          },
+          "bf": {
+            "_title": "Board feet",
+            "field": "bf",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "pack": "P-4410",
+            "species": "Red oak",
+            "grade": "FAS",
+            "thick": "4/4",
+            "pieces": 210,
+            "bf": 1840
+          },
+          {
+            "id": "r2",
+            "pack": "P-4411",
+            "species": "Red oak",
+            "grade": "No. 1 Common",
+            "thick": "4/4",
+            "pieces": 248,
+            "bf": 3120
+          },
+          {
+            "id": "r3",
+            "pack": "P-4398",
+            "species": "Hard maple",
+            "grade": "Select",
+            "thick": "5/4",
+            "pieces": 180,
+            "bf": 1620
+          },
+          {
+            "id": "r4",
+            "pack": "P-4402",
+            "species": "Cherry",
+            "grade": "No. 1 Common",
+            "thick": "4/4",
+            "pieces": 646,
+            "bf": 3280
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the tally",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Packs, Pieces, Board feet"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The packs: records { id, pack, species, grade, thick, pieces, bf }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Print the tally"
+    }
+  ],
+  "summary": "A lumber tally for a load: each pack's species, grade, thickness, pieces and board feet, totalled for the invoice",
+  "category": "data",
+  "purposes": [
+    "tally a load of lumber for shipping",
+    "total board feet of packs on a load",
+    "print a tally sheet for a customer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b6925fb0a445d6ae1def9911099ced9c8cf6d54ef89f4160c1780581f0272ec"
+  }
+}

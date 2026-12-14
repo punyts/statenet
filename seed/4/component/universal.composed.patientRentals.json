@@ -1,0 +1,151 @@
+{
+  "@part": {
+    "id": "a557fe71-563b-59d0-b3cd-3fdde502b7fb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "patient": {
+            "component": "selectField",
+            "_label": "Patient",
+            "options": {
+              "a": {
+                "_label": "R. Haines"
+              },
+              "b": {
+                "_label": "E. Sato"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Equipment",
+            "field": "item",
+            "width": "2fr"
+          },
+          "serial": {
+            "_title": "Serial",
+            "field": "serial"
+          },
+          "out": {
+            "_title": "Out since",
+            "field": "out"
+          },
+          "month": {
+            "_title": "Month",
+            "field": "month"
+          },
+          "next": {
+            "_title": "Next",
+            "field": "next"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Hospital bed, full electric",
+            "serial": "HB-22104",
+            "out": "2 Sep",
+            "month": "4 of 13",
+            "next": "Bill 2 Jan",
+            "status": "On rent",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "item": "Alternating pressure mattress",
+            "serial": "AP-1180",
+            "out": "2 Sep",
+            "month": "4 of 13",
+            "next": "Bill 2 Jan",
+            "status": "On rent",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "item": "Overbed table",
+            "serial": "OT-5512",
+            "out": "2 Sep",
+            "month": "—",
+            "next": "Sold",
+            "status": "Owned",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Schedule a pickup"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The equipment: records { id, item, serial, out, month, next, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Schedule a pickup"
+    }
+  ],
+  "summary": "Equipment on rent by patient: each item's serial, when it went out, the rental month and what comes next",
+  "category": "data",
+  "purposes": [
+    "see what medical equipment a patient has on rent",
+    "track equipment serials in patients' homes",
+    "plan pickups of rented equipment"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6a1ed7ba8ebed5490dad237c45d35d7868c5a92cd45e80682f67f2c848154e65"
+  }
+}

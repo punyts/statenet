@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "2cd12972-9540-5238-9529-ea8a40e24750",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "MV Gull Wing · Sat 19 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Manning certificate: master, mate, engineer, 3 deckhands"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "pos": {
+            "_title": "Position",
+            "field": "pos"
+          },
+          "who": {
+            "_title": "Crew member",
+            "field": "who"
+          },
+          "licence": {
+            "_title": "Licence",
+            "field": "licence"
+          },
+          "rest": {
+            "_title": "Rest before",
+            "field": "rest"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "pos": "Master",
+            "who": "C. Hale",
+            "licence": "Master 500 GT, exp 2028",
+            "rest": "11 h",
+            "status": "Filled",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "pos": "Mate",
+            "who": "D. Ortiz",
+            "licence": "Mate 500 GT",
+            "rest": "10 h",
+            "status": "Filled",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "pos": "Engineer",
+            "who": "P. Novak",
+            "licence": "DDE 1000 HP",
+            "rest": "9 h",
+            "status": "Filled",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "pos": "Deckhand 3",
+            "who": "—",
+            "licence": "—",
+            "rest": "—",
+            "status": "Open",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Fill a position"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The positions: records { id, pos, who, licence, rest, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Fill a position"
+    }
+  ],
+  "summary": "Crew assignments by sailing: each vessel's required positions, who fills them, their licences and rest hours",
+  "category": "data",
+  "purposes": [
+    "assign crew to ferry sailings",
+    "check crew licences meet the manning certificate",
+    "track crew rest hours"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:21566f5dcb1a135964a6ee099b2181cb01f865b1b94e87df8dc36ee21efe86f2"
+  }
+}
