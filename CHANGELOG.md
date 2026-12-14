@@ -2,7 +2,7 @@
 
 ## Unreleased
 - **The spreadsheet topics cover the new functions, conditional formats and range charts.** `spreadsheets` lists the
-  functions and the part `universal.sheets.chart`; `sheet-commands` lists `conditionalFormats`, `highlight`,
+  functions, the part `universal.sheets.chart` and pages over a dataset (`sources`, `source`); `sheet-commands` lists `conditionalFormats`, `highlight`,
   `clearHighlights` and the range data. Library seed 4 carries the chart part and the editor 2.3. Covered by
   `src/stateui/config/seeds.test.ts`.
 - **The `spreadsheets` guide topic covers workbooks.** Sheets in tabs, references across sheets, the workbook model, a
