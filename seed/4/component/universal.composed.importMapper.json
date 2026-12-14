@@ -1,0 +1,161 @@
+{
+  "@part": {
+    "id": "cc565085-6d21-583f-9df6-4197e438cdb6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "file": {
+        "component": "fileField",
+        "_label": "File",
+        "_help": "A CSV file with a header row",
+        "accept": [
+          "text/csv"
+        ],
+        "maxFiles": 1
+      },
+      "mapping": {
+        "component": "panel",
+        "_title": "Columns",
+        "children": {
+          "table": {
+            "component": "table",
+            "stackBelow": "sm",
+            "columns": {
+              "column": {
+                "_title": "Column in the file",
+                "field": "column"
+              },
+              "sample": {
+                "_title": "First value",
+                "field": "sample",
+                "hideBelow": "md"
+              },
+              "field": {
+                "_title": "Field",
+                "width": "16rem",
+                "cell": {
+                  "component": "selectField",
+                  "_label": "Field",
+                  "titlePosition": "hidden",
+                  "<-value": "$row.field",
+                  "options": {
+                    "skip": {
+                      "_label": "Do not import"
+                    },
+                    "name": {
+                      "_label": "Name"
+                    },
+                    "email": {
+                      "_label": "Email"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "preview": {
+        "component": "panel",
+        "_title": "Preview",
+        "children": {
+          "table": {
+            "component": "table",
+            "stackBelow": "sm",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name"
+              },
+              "email": {
+                "_title": "Email",
+                "field": "email"
+              }
+            }
+          }
+        }
+      },
+      "footer": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "rows": {
+            "component": "stat",
+            "_label": "Rows",
+            "format": "number",
+            "value": 0
+          },
+          "errors": {
+            "component": "stat",
+            "_label": "Rows with errors",
+            "format": "number",
+            "tone": "danger",
+            "value": 0
+          },
+          "import": {
+            "component": "button",
+            "_title": "Import",
+            "icon": "upload"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.file.value",
+      "description": "The uploaded file: link it with <-value to a path in $.data; a CSV is imported as { content: { columns, records } } for logic to read"
+    },
+    {
+      "path": "children.mapping.children.table.items",
+      "description": "One record per column of the file: link it with <-items to an array in $.data of { id, column, sample, field } that logic fills from the file's columns; each row's select writes field"
+    },
+    {
+      "path": "children.mapping.children.table.columns.field.cell.options",
+      "description": "The fields of the target model a column can go to: a map of field name to { _label }, keeping skip for a column left out"
+    },
+    {
+      "path": "children.preview.children.table.items",
+      "description": "The first rows as they will be imported: link it with <-items to an array in $.data that logic fills from the file's records through the mapping"
+    },
+    {
+      "path": "children.preview.children.table.columns",
+      "description": "The preview columns, one per field of the target model, keyed by field name"
+    },
+    {
+      "path": "children.footer.children.rows.value",
+      "description": "The number of rows in the file: link it with <-value to a number logic writes"
+    },
+    {
+      "path": "children.footer.children.errors.value",
+      "description": "The number of rows that fail the target model's rules: link it with <-value to a number logic writes"
+    },
+    {
+      "path": "children.footer.children.import.on.press",
+      "description": "What import does: commands that save the mapped rows, or give the button an @id so logic imports them from $.raised"
+    },
+    {
+      "path": "children.footer.children.import.disabled",
+      "description": "Link it with <-disabled to a boolean logic writes, such as true while no file is loaded"
+    }
+  ],
+  "summary": "Imports a spreadsheet or CSV file: map each of its columns to a field, preview the first rows and import them",
+  "category": "forms",
+  "purposes": [
+    "import records from a CSV file",
+    "map the columns of a file to fields",
+    "preview rows before an import"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:540021c926039798539c1b3f23f960c979177c1c9c9d1ac002fa5210c8894554"
+  }
+}

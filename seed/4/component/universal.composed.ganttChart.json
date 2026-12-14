@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "42bdf4ab-7c55-5aee-8695-f2618f3f0da6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "controls": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "children": {
+          "from": {
+            "component": "dateField",
+            "_label": "From",
+            "width": "auto",
+            "value": ""
+          },
+          "to": {
+            "component": "dateField",
+            "_label": "To",
+            "width": "auto",
+            "value": ""
+          },
+          "scale": {
+            "component": "selectField",
+            "_label": "Scale",
+            "width": "auto",
+            "value": "week",
+            "options": {
+              "day": {
+                "_label": "Days"
+              },
+              "week": {
+                "_label": "Weeks"
+              },
+              "month": {
+                "_label": "Months"
+              }
+            }
+          }
+        }
+      },
+      "panes": {
+        "component": "splitPane",
+        "split": 40,
+        "start": {
+          "component": "table",
+          "rowHeight": "md",
+          "columns": {
+            "name": {
+              "_title": "Task",
+              "field": "name"
+            },
+            "start": {
+              "_title": "Start",
+              "field": "start",
+              "format": "date",
+              "hideBelow": "md"
+            },
+            "end": {
+              "_title": "End",
+              "field": "end",
+              "format": "date",
+              "hideBelow": "md"
+            },
+            "owner": {
+              "_title": "Owner",
+              "field": "owner",
+              "hideBelow": "lg"
+            }
+          }
+        },
+        "end": {
+          "component": "drawing",
+          "_title": "Task bars",
+          "fit": "width",
+          "viewBox": {
+            "x": 0,
+            "y": 0,
+            "width": 1000,
+            "height": 400
+          },
+          "children": {
+            "bars": {
+              "component": "drawRepeat",
+              "row": {
+                "component": "rect",
+                "height": 24,
+                "radius": 4,
+                "fill": "{color.accent.base}",
+                "interactive": true,
+                "<-x": "$row.x",
+                "<-y": "$row.y",
+                "<-width": "$row.width",
+                "<-_label": "$row.name"
+              }
+            },
+            "labels": {
+              "component": "drawRepeat",
+              "row": {
+                "component": "drawText",
+                "fontSize": 14,
+                "baseline": "middle",
+                "fill": "{color.accent.on}",
+                "<-x": "$row.labelX",
+                "<-y": "$row.labelY",
+                "<-_text": "$row.name"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.panes.start.items",
+      "description": "The tasks: link it with <-items to an array in $.data of records { id, name, start, end, owner, x, y, width, labelX, labelY }, start and end ISO dates"
+    },
+    {
+      "path": "children.panes.end.children.bars.records",
+      "description": "The tasks the bars draw: link it with <-records to the same array as the table. A drawing takes no expressions, so logic writes each task's x (days from the range start times the scale), width (days from start to end times the scale) and y (its row times 32), and labelX and labelY (x plus 8, y plus 12)"
+    },
+    {
+      "path": "children.panes.end.children.labels.records",
+      "description": "The tasks whose names are written on their bars: link it with <-records to the same array"
+    },
+    {
+      "path": "children.controls.children.from.value",
+      "description": "The first day of the range: link it with <-value to a date in $.data that the logic which places the bars reads"
+    },
+    {
+      "path": "children.controls.children.to.value",
+      "description": "The last day of the range: link it with <-value to a date in $.data that the logic reads"
+    },
+    {
+      "path": "children.controls.children.scale.value",
+      "description": "The scale, day, week or month: link it with <-value to where the logic reads how many drawing units a day takes"
+    },
+    {
+      "path": "children.panes.end.viewBox",
+      "description": "The drawing space { x, y, width, height }: width the days of the range times the scale, height the tasks times 32; link it with <-viewBox to an object logic writes"
+    },
+    {
+      "path": "children.panes.end.children.bars.row.on",
+      "description": "What pressing a bar does, such as selecting its task"
+    }
+  ],
+  "summary": "Tasks on a time axis: a table of tasks with their dates and owners beside a bar for each task",
+  "category": "data",
+  "purposes": [
+    "plan tasks on a gantt chart",
+    "see when each task starts and ends as a bar",
+    "lay out a project schedule by task"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d3e346a34a2a0a37a316c8398df6bf8e35dfb775d6ebef240f3be34950e6ed3c"
+  }
+}

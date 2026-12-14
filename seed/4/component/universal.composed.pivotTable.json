@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "0a6955ce-e060-56b6-b786-5582571942db",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "controls": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "children": {
+          "group": {
+            "component": "selectField",
+            "_label": "Group by",
+            "width": "auto",
+            "value": "region",
+            "options": {
+              "region": {
+                "_label": "Region"
+              },
+              "product": {
+                "_label": "Product"
+              }
+            },
+            "on": {
+              "change": [
+                {
+                  "command": "set",
+                  "target": "#pivotTable.children.table.columns.group.field",
+                  "from": "#pivotTable.children.controls.children.group.value"
+                }
+              ]
+            }
+          },
+          "measure": {
+            "component": "selectField",
+            "_label": "Measure",
+            "width": "auto",
+            "value": "amount",
+            "options": {
+              "amount": {
+                "_label": "Amount"
+              },
+              "quantity": {
+                "_label": "Quantity"
+              }
+            },
+            "on": {
+              "change": [
+                {
+                  "command": "set",
+                  "target": "#pivotTable.children.table.columns.measure.field",
+                  "from": "#pivotTable.children.controls.children.measure.value"
+                },
+                {
+                  "command": "set",
+                  "target": "#pivotTable.children.chart.series.measure.field",
+                  "from": "#pivotTable.children.controls.children.measure.value"
+                }
+              ]
+            }
+          },
+          "total": {
+            "component": "selectField",
+            "_label": "Total",
+            "width": "auto",
+            "value": "sum",
+            "options": {
+              "sum": {
+                "_label": "Sum"
+              },
+              "average": {
+                "_label": "Average"
+              },
+              "min": {
+                "_label": "Smallest"
+              },
+              "max": {
+                "_label": "Largest"
+              },
+              "count": {
+                "_label": "Count"
+              }
+            },
+            "on": {
+              "change": [
+                {
+                  "command": "set",
+                  "target": "#pivotTable.children.table.columns.measure.total",
+                  "from": "#pivotTable.children.controls.children.total.value"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "legend": "none",
+        "<-x": "#pivotTable.children.controls.children.group.value",
+        "<-sortBy": "#pivotTable.children.controls.children.group.value",
+        "series": {
+          "measure": {
+            "field": "amount",
+            "_label": "Measure"
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "stackBelow": "sm",
+        "<-groupBy": "#pivotTable.children.controls.children.group.value",
+        "columns": {
+          "group": {
+            "_title": "Group",
+            "field": "region",
+            "sortable": true
+          },
+          "name": {
+            "_title": "Name",
+            "field": "name",
+            "sortable": true
+          },
+          "measure": {
+            "_title": "Measure",
+            "field": "amount",
+            "align": "end",
+            "format": "number",
+            "sortable": true,
+            "total": "sum"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.table.items",
+      "description": "The records the report groups and totals: link it with <-items to an array in $.data; each record needs a key field (id by default) and the fields the selects name"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "The records the chart draws: link it with <-records to the same array as the table for one bar per record in group order, or to an array of one total record per group that logic writes for one bar per group"
+    },
+    {
+      "path": "children.controls.children.group.options",
+      "description": "The fields the records can be grouped by: a map of field name to { _label }"
+    },
+    {
+      "path": "children.controls.children.group.value",
+      "description": "The field the records are grouped by now: the table groups by it and the chart's categories follow it; keep the group column's field equal to it"
+    },
+    {
+      "path": "children.controls.children.measure.options",
+      "description": "The numeric fields that can be totalled: a map of field name to { _label }"
+    },
+    {
+      "path": "children.controls.children.measure.value",
+      "description": "The field totalled now; a change sets the measure column's field and the chart series' field, so keep both equal to it when setting it"
+    },
+    {
+      "path": "children.controls.children.total.value",
+      "description": "How the measure is totalled under each group: sum, average, min, max or count; a change sets the measure column's total"
+    },
+    {
+      "path": "children.table.columns",
+      "description": "The columns, keyed by name: keep group and measure, whose fields the selects set, and add columns for other fields"
+    }
+  ],
+  "summary": "A report that groups records by a chosen field and totals a chosen measure, with a bar chart above the table",
+  "category": "data",
+  "purposes": [
+    "total a measure by a chosen grouping",
+    "build a pivot report of records",
+    "see group totals as a chart above a table"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:11aa2454608024a222f16713a45c5d34a38c0441a74589077b06d585a67ad4e0"
+  }
+}

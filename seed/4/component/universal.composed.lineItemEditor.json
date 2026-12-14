@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "6e1204c2-56e0-5456-99f5-b0537cac0601",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "padding": "none",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "table": {
+        "component": "table",
+        "stackBelow": "sm",
+        "key": "id",
+        "_empty": "No lines yet",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr",
+            "edit": "text",
+            "required": true
+          },
+          "quantity": {
+            "_title": "Quantity",
+            "field": "quantity",
+            "align": "end",
+            "format": "number",
+            "edit": "number",
+            "min": 0,
+            "step": 1
+          },
+          "unitPrice": {
+            "_title": "Unit price",
+            "field": "unitPrice",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR",
+            "edit": "number",
+            "min": 0
+          },
+          "discount": {
+            "_title": "Discount",
+            "field": "discount",
+            "align": "end",
+            "format": "percent",
+            "edit": "number",
+            "min": 0,
+            "max": 1
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "remove": {
+            "_title": "Remove",
+            "align": "end",
+            "width": "64px",
+            "cell": {
+              "component": "button",
+              "variant": "ghost",
+              "tone": "danger",
+              "icon": "trash",
+              "iconPosition": "only",
+              "_title": "Remove line",
+              "on": {
+                "press": {
+                  "command": "delete",
+                  "target": "$row"
+                }
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "icon": "plus",
+            "_title": "Add line"
+          }
+        }
+      },
+      "totals": {
+        "component": "descriptionList",
+        "record": {
+          "subtotal": 0,
+          "tax": 0,
+          "total": 0
+        },
+        "items": {
+          "subtotal": {
+            "_term": "Subtotal",
+            "field": "subtotal",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "tax": {
+            "_term": "Tax",
+            "field": "tax",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "total": {
+            "_term": "Total",
+            "field": "total",
+            "format": "currency",
+            "currency": "EUR"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.table.items",
+      "description": "The lines: link it with <-items to a list or keyed map in $.data of records { id, item, quantity, unitPrice, discount, amount } (discount from 0 to 1); a double press or F2 edits a cell in place and writes the record"
+    },
+    {
+      "path": "children.table.columns",
+      "description": "The columns, keyed by name, each with field, edit (text, number, date, select, check), format and rules: replace the map (null removes a column) and keep the remove column, whose cell deletes its row"
+    },
+    {
+      "path": "children.totals.record",
+      "description": "The totals shown under the lines: link it with <-record to an object { subtotal, tax, total } in $.data. A node cannot compute: an app rule on the lines sets each line's amount ({{ $.data.<lines>.{id}.quantity * $.data.<lines>.{id}.unitPrice * (1 - coalesce($.data.<lines>.{id}.discount, 0)) }}) and the totals (sum over the amounts, the tax rate times the subtotal)"
+    },
+    {
+      "path": "children.totals.items",
+      "description": "The total lines, keyed by name, each { _term, field, format, currency }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "What adding a line does: a set cannot make a new record key, so give the add button an on entry the host hears (an @id) or an app rule on $.raised.<its path>.press that sets $.data.<lines>.{{ 'l' + nowMs() }} to an empty line (keys must not be integer-like)"
+    }
+  ],
+  "summary": "The lines of an order, invoice or ticket, edited in a table, with add and remove and the totals under it",
+  "category": "data",
+  "purposes": [
+    "edit the lines of an invoice or order",
+    "add and remove order lines with quantities and prices",
+    "show the subtotal, tax and total under the lines",
+    "give a line a discount"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:843dc6a9c37ec8c38cb7d6ca2c929e933e76a5ebad6b1682d96c54e172d95c9d"
+  }
+}

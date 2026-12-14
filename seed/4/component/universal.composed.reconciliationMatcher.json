@@ -1,0 +1,228 @@
+{
+  "@part": {
+    "id": "e5c616b4-992f-578f-b5c9-e0bd242abc7a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "summary": {
+        "component": "toolbar",
+        "overflow": "wrap",
+        "children": {
+          "left": {
+            "component": "stat",
+            "_label": "Bank selected",
+            "format": "number",
+            "fractionDigits": 2,
+            "value": 0
+          },
+          "right": {
+            "component": "stat",
+            "_label": "Ledger selected",
+            "format": "number",
+            "fractionDigits": 2,
+            "value": 0
+          },
+          "difference": {
+            "component": "stat",
+            "_label": "Difference",
+            "format": "number",
+            "fractionDigits": 2,
+            "value": 0
+          },
+          "match": {
+            "component": "button",
+            "_title": "Match",
+            "icon": "link",
+            "on": {
+              "press": [
+                {
+                  "command": "clearSelection",
+                  "target": "#reconciliationMatcher.children.sides.start.children.table"
+                },
+                {
+                  "command": "clearSelection",
+                  "target": "#reconciliationMatcher.children.sides.end.children.table"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "sides": {
+        "component": "splitPane",
+        "split": 50,
+        "start": {
+          "component": "panel",
+          "_title": "Bank lines",
+          "children": {
+            "table": {
+              "component": "table",
+              "selectable": "multi",
+              "stackBelow": "sm",
+              "columns": {
+                "date": {
+                  "_title": "Date",
+                  "field": "date",
+                  "format": "date",
+                  "sortable": true
+                },
+                "description": {
+                  "_title": "Description",
+                  "field": "description"
+                },
+                "amount": {
+                  "_title": "Amount",
+                  "field": "amount",
+                  "align": "end",
+                  "format": "number",
+                  "fractionDigits": 2,
+                  "sortable": true
+                }
+              }
+            }
+          }
+        },
+        "end": {
+          "component": "panel",
+          "_title": "Ledger entries",
+          "children": {
+            "table": {
+              "component": "table",
+              "selectable": "multi",
+              "stackBelow": "sm",
+              "columns": {
+                "date": {
+                  "_title": "Date",
+                  "field": "date",
+                  "format": "date",
+                  "sortable": true
+                },
+                "description": {
+                  "_title": "Description",
+                  "field": "description"
+                },
+                "amount": {
+                  "_title": "Amount",
+                  "field": "amount",
+                  "align": "end",
+                  "format": "number",
+                  "fractionDigits": 2,
+                  "sortable": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "matched": {
+        "component": "panel",
+        "_title": "Matched",
+        "children": {
+          "list": {
+            "component": "list",
+            "divided": true,
+            "overflow": "visible",
+            "_empty": "Nothing matched yet",
+            "row": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "md"
+              },
+              "children": {
+                "left": {
+                  "component": "text",
+                  "<-_text": "$row.left",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "right": {
+                  "component": "text",
+                  "<-_text": "$row.right",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "amount": {
+                  "component": "text",
+                  "muted": true,
+                  "<-_text": "$row.amount"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.sides.start.children.table.items",
+      "description": "The items of the first side, such as bank lines: link it with <-items to an array in $.data of records { id, date, description, amount }"
+    },
+    {
+      "path": "children.sides.end.children.table.items",
+      "description": "The items of the second side, such as ledger entries: link it with <-items to an array in $.data of records { id, date, description, amount }"
+    },
+    {
+      "path": "children.sides.start.children.table.selected",
+      "description": "The keys of the selected items of the first side: link it with <-selected to a list in $.data that logic reads to total them"
+    },
+    {
+      "path": "children.sides.end.children.table.selected",
+      "description": "The keys of the selected items of the second side: link it with <-selected to a list in $.data that logic reads to total them"
+    },
+    {
+      "path": "children.summary.children.left.value",
+      "description": "The total of the selected first-side amounts: link it with <-value to a number logic writes when the selection changes (sumWhere over the selected keys)"
+    },
+    {
+      "path": "children.summary.children.right.value",
+      "description": "The total of the selected second-side amounts: link it with <-value to a number logic writes"
+    },
+    {
+      "path": "children.summary.children.difference.value",
+      "description": "The first total less the second: link it with <-value to a number logic writes; zero means the selection balances"
+    },
+    {
+      "path": "children.summary.children.match.on.press",
+      "description": "What match does: a list that replaces the default whole, so keep the two clearSelection commands last and put before them the commands that record the pair, or give the button an @id so logic records it from $.raised"
+    },
+    {
+      "path": "children.summary.children.match.disabled",
+      "description": "Link it with <-disabled to a boolean logic writes, such as true while the difference is not zero"
+    },
+    {
+      "path": "children.matched.children.list.items",
+      "description": "The matched pairs: link it with <-items to an array in $.data of records { id, left, right, amount }, left and right the texts of the matched items"
+    },
+    {
+      "path": "children.sides.start._title",
+      "description": "The title of the first side"
+    },
+    {
+      "path": "children.sides.end._title",
+      "description": "The title of the second side"
+    }
+  ],
+  "summary": "Matches items of two sides, such as bank lines against ledger entries, showing the difference of the selection",
+  "category": "data",
+  "purposes": [
+    "reconcile bank lines against ledger entries",
+    "match items of two lists by amount",
+    "see the difference of the selected amounts"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:552d8dc4bc8ba26d678f71794ff0913caf90ec67b136731f14bdad6251d8619e"
+  }
+}

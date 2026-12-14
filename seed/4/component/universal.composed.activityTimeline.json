@@ -1,0 +1,126 @@
+{
+  "@part": {
+    "id": "53148ffa-cd7b-5fdd-86f4-0773a46e3fe2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "_title": "Activity",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "actions": {
+      "component": "segmented",
+      "_label": "Show",
+      "size": "sm",
+      "overflow": "scroll",
+      "value": "all",
+      "options": {
+        "all": {
+          "_label": "All"
+        },
+        "note": {
+          "_label": "Notes",
+          "icon": "note"
+        },
+        "call": {
+          "_label": "Calls",
+          "icon": "phone"
+        },
+        "email": {
+          "_label": "Emails",
+          "icon": "mail"
+        },
+        "change": {
+          "_label": "Changes",
+          "icon": "pencil"
+        }
+      }
+    },
+    "children": {
+      "composer": {
+        "component": "composer",
+        "_label": "Note",
+        "_placeholder": "Add a note",
+        "_send": "Post",
+        "attach": false,
+        "suggestions": {}
+      },
+      "entries": {
+        "component": "timeline",
+        "_label": "Activity",
+        "categoryField": "kind",
+        "categories": {
+          "note": 1,
+          "call": 2,
+          "email": 3,
+          "change": 4
+        },
+        "entries": [
+          {
+            "kind": "change",
+            "icon": "pencil",
+            "title": "Dana Lee changed the status to Active",
+            "time": "Today, 09:12",
+            "text": ""
+          },
+          {
+            "kind": "note",
+            "icon": "note",
+            "title": "Sam Patel added a note",
+            "time": "Yesterday, 16:40",
+            "text": "Called back about the renewal; they want a quote by Friday."
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.entries.entries",
+      "description": "The events, newest first: link it with <-entries to an array in $.data of records { kind, icon, title, time, text } where title says who did what, time is shown as given and icon is the icon of the kind (note, phone, mail, pencil); to filter by kind, link it to a compute that keeps the records whose kind is actions.value (all keeps every one)"
+    },
+    {
+      "path": "children.entries.categories",
+      "description": "The colour of each kind: a map from a kind to a category colour 1 to 8"
+    },
+    {
+      "path": "actions.options",
+      "description": "The kinds to filter by, keyed by the kind value of the records, each with a _label and an icon; keep all first"
+    },
+    {
+      "path": "actions.value",
+      "description": "The kind shown: link it with <-value to where the compute that filters the entries reads it"
+    },
+    {
+      "path": "children.composer._placeholder",
+      "description": "The hint in the empty note box"
+    },
+    {
+      "path": "children.composer.on.send",
+      "description": "What posting a note does with { text }: add a record { kind: note, icon: note, title, time, text } to the entries through logic, or give the composer an @id so the host is told and adds it. The composer clears itself"
+    },
+    {
+      "path": "children.composer.hidden",
+      "description": "Leaves the composer out, for a history that is read only"
+    },
+    {
+      "path": "_title",
+      "description": "The heading of the section"
+    }
+  ],
+  "summary": "The history of a record: a timeline of who did what and when, a composer to add a note and a filter by kind",
+  "category": "data",
+  "purposes": [
+    "add a note to the history of a record",
+    "show who changed a record and when",
+    "filter the activity of a record by kind",
+    "log calls, emails and notes against a record"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:73238cf95dbed1b73fcfd1a19e73238acae02d57fa8d98609d80ba016248da26"
+  }
+}

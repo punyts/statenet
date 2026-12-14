@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "295f32d1-f210-526a-a725-16660fe4dec7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "icon": {
+            "component": "icon",
+            "name": "barcode",
+            "size": "lg",
+            "decorative": true
+          },
+          "scanner": {
+            "component": "textareaField",
+            "_label": "Code",
+            "_placeholder": "Scan or type a code and press Enter",
+            "rows": 1,
+            "sendOnEnter": true,
+            "maxLength": 128,
+            "placement": {
+              "grow": 1
+            },
+            "on": {
+              "send": [
+                {
+                  "command": "clear",
+                  "target": "#barcodeField.children.entry.children.scanner"
+                },
+                {
+                  "command": "focus",
+                  "target": "#barcodeField.children.entry.children.scanner"
+                }
+              ]
+            }
+          },
+          "quantity": {
+            "component": "numberField",
+            "_label": "Quantity",
+            "value": 1,
+            "min": 1,
+            "step": 1,
+            "width": "10rem"
+          }
+        }
+      },
+      "scansTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Last scans"
+      },
+      "scans": {
+        "component": "list",
+        "divided": true,
+        "overflow": "visible",
+        "_empty": "Nothing scanned yet",
+        "row": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "row",
+            "gap": "sm"
+          },
+          "children": {
+            "code": {
+              "component": "text",
+              "textRole": "code",
+              "<-_text": "$row.code",
+              "placement": {
+                "grow": 1
+              }
+            },
+            "quantity": {
+              "component": "text",
+              "_text": "× {quantity}",
+              "<-values": "$row"
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.entry.children.scanner.value",
+      "description": "The code being typed or scanned: link it with <-value to keep it in $.data. A scanner types the code and presses Enter, which raises send with the trimmed code; the field then clears itself and keeps the focus for the next scan"
+    },
+    {
+      "path": "children.entry.children.scanner.on.send",
+      "description": "What a scan does: by default it clears the field and focuses it again; keep those two last. Adding the scan to the list is app logic, as a set cannot compute: a rule on $.raised.<field path>.send (its value is the code) sets the scans record for the code (key it 'c' + the code, as keys must not be integer-like) to its quantity plus the quantity field, or give the field an @id so the host is told"
+    },
+    {
+      "path": "children.entry.children.quantity.value",
+      "description": "The quantity of the next scan: link it with <-value to a number in $.data"
+    },
+    {
+      "path": "children.scans.items",
+      "description": "The last scans: link it with <-items to a list or keyed map in $.data of records { id, code, quantity }"
+    },
+    {
+      "path": "children.scans.sortBy",
+      "description": "The field the scans are sorted by, such as a time field with sortDir desc to show the latest first"
+    }
+  ],
+  "summary": "Scanning codes with a keyboard-wedge scanner or by typing: a code field, a quantity and the last scans",
+  "category": "forms",
+  "purposes": [
+    "scan barcodes into a list at a counter",
+    "count stock by scanning products",
+    "enter a product code and a quantity",
+    "keyboard wedge scanner input"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f4dc09fbd61b137d1e36a36d79a4d2d63f4df78bd85d4ba964cecc9c42c1a4be"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "@part": {
+    "id": "eb6949dc-6b01-507d-925a-91ee66116e16",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "top": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "md",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "avatar": {
+            "component": "avatar",
+            "_name": "Acme Corporation",
+            "size": "lg"
+          },
+          "icon": {
+            "component": "icon",
+            "name": "building",
+            "size": "lg",
+            "tone": "accent",
+            "hidden": true
+          },
+          "heading": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            },
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "element": "h1",
+                "textRole": "title",
+                "truncate": 2,
+                "_text": "Acme Corporation"
+              },
+              "subtitle": {
+                "component": "text",
+                "element": "p",
+                "muted": true,
+                "_text": "Customer since 2021"
+              }
+            }
+          },
+          "status": {
+            "component": "badge",
+            "_text": "Active",
+            "tone": "success"
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "collapse",
+            "children": {
+              "edit": {
+                "component": "button",
+                "variant": "outline",
+                "icon": "pencil",
+                "_title": "Edit"
+              },
+              "more": {
+                "component": "button",
+                "variant": "ghost",
+                "tone": "neutral",
+                "icon": "dots",
+                "iconPosition": "only",
+                "_title": "More actions"
+              }
+            }
+          }
+        }
+      },
+      "facts": {
+        "component": "descriptionList",
+        "orientation": "vertical",
+        "columns": 4,
+        "items": {
+          "owner": {
+            "_term": "Owner",
+            "field": "owner"
+          },
+          "region": {
+            "_term": "Region",
+            "field": "region"
+          },
+          "revenue": {
+            "_term": "Revenue",
+            "field": "revenue",
+            "format": "currency",
+            "currency": "USD"
+          },
+          "updated": {
+            "_term": "Last updated",
+            "field": "updated",
+            "format": "date"
+          }
+        },
+        "record": {
+          "owner": "Dana Lee",
+          "region": "North America",
+          "revenue": 1250000,
+          "updated": "2026-12-01"
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.top.children.avatar._name",
+      "description": "The name the avatar shows the initials of; link it to the record's name"
+    },
+    {
+      "path": "children.top.children.avatar.src",
+      "description": "The picture of the record (an https address); empty shows the initials"
+    },
+    {
+      "path": "children.top.children.avatar.hidden",
+      "description": "Leaves the avatar out, for a record that shows an icon instead"
+    },
+    {
+      "path": "children.top.children.icon.name",
+      "description": "The icon shown in place of the avatar, for a record that is not a person or company"
+    },
+    {
+      "path": "children.top.children.icon.hidden",
+      "description": "Shows the icon while false (hidden by default); hide the avatar with it"
+    },
+    {
+      "path": "children.top.children.heading.children.title._text",
+      "description": "The title: the record's name or number; link it with <-_text to the record"
+    },
+    {
+      "path": "children.top.children.heading.children.subtitle._text",
+      "description": "The line under the title, such as the record's kind or since when it exists"
+    },
+    {
+      "path": "children.top.children.status._text",
+      "description": "The text of the status badge; link it with <-_text to the record's status"
+    },
+    {
+      "path": "children.top.children.status.tone",
+      "description": "The colour of the status badge: neutral, accent, success, warning, danger or info"
+    },
+    {
+      "path": "children.top.children.status.hidden",
+      "description": "Leaves the status badge out"
+    },
+    {
+      "path": "children.facts.items",
+      "description": "The three or four key facts, keyed by name, each a _term and the field of the record it shows with an optional format (number, percent, currency, date)"
+    },
+    {
+      "path": "children.facts.record",
+      "description": "The record the facts read: link it with <-record to the record in $.data"
+    },
+    {
+      "path": "children.top.children.actions.children",
+      "description": "The action buttons, keyed by name, each with its on.press; on a narrow screen they fold into a more menu"
+    }
+  ],
+  "summary": "The top of an object page: an avatar or icon, the title, a subtitle, a status badge, key facts and actions",
+  "category": "content",
+  "purposes": [
+    "head an object page with its title and status",
+    "show the key facts of a record at the top of its page",
+    "put the actions of a record beside its name",
+    "introduce a customer, order or project page"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8ffc3fd9364d0f66584758b4d0346890de555d796e17b20613da7787011caf4c"
+  }
+}

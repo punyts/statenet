@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Library seed 4 takes the thirteen composed parts for business screens** (`universal.composed.bundle` 1.2.0):
+  filter bar, object header, KPI tile, activity timeline, approval panel, line-item editor, POS keypad, slot picker,
+  barcode field, pivot table, reconciliation matcher, gantt chart and import mapper. Test: `src/seed.test.ts`.
 - **A line over the board while a component is placed.** Pressing a component's card in the Blocks modal shows
   "Click where the <component> goes. Escape cancels." with a Cancel button over the board, not only in the inspector's
   status. A click outside every layout keeps the component in hand and says to point inside a layout. The editor's

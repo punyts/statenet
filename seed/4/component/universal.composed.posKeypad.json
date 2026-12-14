@@ -1,0 +1,225 @@
+{
+  "@part": {
+    "id": "f174c14f-5bf6-59a2-b101-576de8ef7666",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "display": {
+        "component": "textField",
+        "_label": "Amount",
+        "titlePosition": "hidden",
+        "readonly": true,
+        "textAlign": "end",
+        "size": "lg",
+        "value": ""
+      },
+      "keys": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "sm"
+        },
+        "children": {
+          "d7": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "7"
+          },
+          "d8": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "8"
+          },
+          "d9": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "9"
+          },
+          "d4": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "4"
+          },
+          "d5": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "5"
+          },
+          "d6": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "6"
+          },
+          "d1": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "1"
+          },
+          "d2": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "2"
+          },
+          "d3": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "3"
+          },
+          "d00": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "00"
+          },
+          "d0": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "0"
+          },
+          "dot": {
+            "component": "button",
+            "variant": "outline",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "_title": "."
+          },
+          "clear": {
+            "component": "button",
+            "variant": "soft",
+            "tone": "danger",
+            "size": "lg",
+            "width": "fill",
+            "_title": "Clear",
+            "placement": {
+              "span": 2
+            }
+          },
+          "back": {
+            "component": "button",
+            "variant": "soft",
+            "tone": "neutral",
+            "size": "lg",
+            "width": "fill",
+            "icon": "backspace",
+            "iconPosition": "only",
+            "_title": "Backspace"
+          }
+        }
+      },
+      "tenders": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "sm"
+        },
+        "children": {
+          "cash": {
+            "component": "button",
+            "size": "lg",
+            "width": "fill",
+            "icon": "cash",
+            "_title": "Cash"
+          },
+          "card": {
+            "component": "button",
+            "size": "lg",
+            "width": "fill",
+            "icon": "credit-card",
+            "_title": "Card"
+          },
+          "other": {
+            "component": "button",
+            "variant": "outline",
+            "size": "lg",
+            "width": "fill",
+            "icon": "wallet",
+            "_title": "Other"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.display.value",
+      "description": "The amount typed, as text: link it with <-value to a text in $.data (such as $.data.till.entry). An on command cannot compute, so appending is app logic: rules on $.raised.<keypad path>.children.keys.children.{key}.press set the linked text to {{ $.data.till.entry + slice($key, 1) }} for the digit keys d0 to d9 and d00, {{ includes($.data.till.entry, '.') ? $.data.till.entry : $.data.till.entry + '.' }} for dot, '' for clear and {{ slice($.data.till.entry, 0, -1) }} for back"
+    },
+    {
+      "path": "children.keys.children",
+      "description": "The keys of the grid in order (d7 to d3, d00, d0, dot, clear, back); each button sets its pressed property on every press, which logic may trigger on instead of $.raised"
+    },
+    {
+      "path": "children.tenders.children.cash.on.press",
+      "description": "What tendering in cash does, such as navigating to a change screen or setting the sale's tender"
+    },
+    {
+      "path": "children.tenders.children.card.on.press",
+      "description": "What tendering by card does, such as starting the card payment the host runs"
+    },
+    {
+      "path": "children.tenders.children.other.on.press",
+      "description": "What another tender does, such as opening a dialog to choose a voucher or an account"
+    },
+    {
+      "path": "children.tenders.children",
+      "description": "The tender buttons: replace the map for other tenders, keeping the three columns or changing layout.cols with it"
+    }
+  ],
+  "summary": "A register keypad: the amount typed, digit keys, clear and backspace in a grid, and cash, card and other tenders",
+  "category": "forms",
+  "purposes": [
+    "type an amount on a till keypad",
+    "take a payment at a register",
+    "choose cash or card to settle a sale",
+    "point of sale number pad"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dc3ce227c66d4ea1df43b7c0bef3b72fde312a95d4635d5b17fd5dcf8f6f302a"
+  }
+}

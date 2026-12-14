@@ -1,0 +1,103 @@
+{
+  "@part": {
+    "id": "96313369-1caf-504b-85ca-40c03febb11a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "_title": "Book a time",
+    "bordered": true,
+    "children": {
+      "form": {
+        "component": "form",
+        "children": {
+          "service": {
+            "component": "selectField",
+            "_label": "Service",
+            "required": true,
+            "options": {
+              "short": {
+                "_label": "30 minutes"
+              },
+              "long": {
+                "_label": "60 minutes"
+              }
+            }
+          },
+          "date": {
+            "component": "dateField",
+            "_label": "Date",
+            "required": true
+          },
+          "slot": {
+            "component": "radioField",
+            "_label": "Free times",
+            "appearance": "card",
+            "orientation": "horizontal",
+            "required": true,
+            "_errors": {
+              "required": "Choose a time"
+            },
+            "options": []
+          }
+        },
+        "actions": {
+          "component": "toolbar",
+          "align": "end",
+          "children": {
+            "confirm": {
+              "component": "button",
+              "icon": "check",
+              "_title": "Confirm booking",
+              "on": {
+                "press": {
+                  "command": "submit",
+                  "target": "#slotPicker.children.form"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.form.children.slot.options",
+      "description": "The free slots of the chosen day: link it with <-options to a list in $.data of records { value, label } (such as { value: '09:30', label: '09:30' }); an app rule on the date and the service fills it"
+    },
+    {
+      "path": "children.form.children.slot.value",
+      "description": "The chosen slot: link it with <-value to where the booking keeps its time"
+    },
+    {
+      "path": "children.form.children.date.value",
+      "description": "The chosen day, an ISO date: link it with <-value; min and max bound the days offered"
+    },
+    {
+      "path": "children.form.children.service.options",
+      "description": "The services or durations: a keyed map of { _label }, or link it with <-options to records { value, label }"
+    },
+    {
+      "path": "children.form.children.service.value",
+      "description": "The chosen service or duration: link it with <-value"
+    },
+    {
+      "path": "children.form.on.submitted",
+      "description": "What confirming does once the service, date and slot are all chosen: add commands to submitted (the event holds the values), or give the form an @id so the host is told"
+    }
+  ],
+  "summary": "Booking a time: a service, a date, the free slots of that day as choice cards, and a confirm button",
+  "category": "forms",
+  "purposes": [
+    "pick a free time slot on a day",
+    "book a service at a time of day",
+    "choose an appointment time from what is free",
+    "online booking of a salon or clinic visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b1814d012c3d46aab1501bc1cefe481aecdd15ea3d525224dba1dfb9e58e0070"
+  }
+}

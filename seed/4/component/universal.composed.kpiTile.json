@@ -1,0 +1,113 @@
+{
+  "@part": {
+    "id": "2c67a3fe-e2ab-55ff-b2ef-888847fc5a80",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "card",
+    "layout": {
+      "type": "column",
+      "gap": "sm"
+    },
+    "children": {
+      "figure": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "md",
+          "align": "end",
+          "justify": "between",
+          "wrap": true
+        },
+        "children": {
+          "stat": {
+            "component": "stat",
+            "_label": "Revenue",
+            "format": "number",
+            "_unit": "",
+            "value": 0,
+            "delta": 0,
+            "trend": "flat"
+          },
+          "sparkline": {
+            "component": "sparkline",
+            "type": "area",
+            "_label": "Recent values",
+            "values": [
+              12,
+              14,
+              13,
+              17,
+              16,
+              19,
+              21
+            ]
+          }
+        }
+      },
+      "target": {
+        "component": "text",
+        "element": "p",
+        "textRole": "caption",
+        "muted": true,
+        "_text": "Target: 25"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.figure.children.stat._label",
+      "description": "The label: what the figure measures"
+    },
+    {
+      "path": "children.figure.children.stat.value",
+      "description": "The figure: link it with <-value to a number in $.data"
+    },
+    {
+      "path": "children.figure.children.stat.delta",
+      "description": "The change since the period before, shown with its sign: link it with <-delta to a number"
+    },
+    {
+      "path": "children.figure.children.stat.trend",
+      "description": "The arrow before the change: up, down or flat; link it to a compute that reads the delta"
+    },
+    {
+      "path": "children.figure.children.stat.tone",
+      "description": "The colour of the change: success when it is good, danger when it is bad"
+    },
+    {
+      "path": "children.figure.children.stat._unit",
+      "description": "The unit shown after the value, such as kg or users"
+    },
+    {
+      "path": "children.figure.children.stat.format",
+      "description": "How the value and change are written: number, percent (from 0 to 1), currency (set currency too) or duration"
+    },
+    {
+      "path": "children.figure.children.sparkline.values",
+      "description": "The recent values, oldest first: link it with <-values to an array of numbers in $.data"
+    },
+    {
+      "path": "children.figure.children.sparkline.type",
+      "description": "How the recent values are drawn: line, area or bar"
+    },
+    {
+      "path": "children.target._text",
+      "description": "The target or comparison line under the figure, such as \"Target: 120,000\" or \"Last year: 98,000\"; link it with <-_text"
+    }
+  ],
+  "summary": "One key figure on an overview: a label, the value with its trend and change, a target line and a sparkline",
+  "category": "data",
+  "purposes": [
+    "show a key figure against its target",
+    "show a KPI with its trend and recent values",
+    "compare a figure with the period before",
+    "fill an overview with headline numbers in cards"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f82057a6403963c4f284717a65e5e815d917fa4890cd3aae9abf5c06d8141602"
+  }
+}
