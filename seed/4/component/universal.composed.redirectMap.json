@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "fa83d57c-26c0-5b94-93f0-4e01762cd746",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "urls": {
+            "component": "stat",
+            "_label": "Old URLs",
+            "value": 412
+          },
+          "mapped": {
+            "component": "stat",
+            "_label": "Mapped",
+            "value": 398
+          },
+          "failing": {
+            "component": "stat",
+            "_label": "Failing check",
+            "value": 5
+          },
+          "none": {
+            "component": "stat",
+            "_label": "No target",
+            "value": 14
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "from": {
+            "_title": "Old URL",
+            "field": "from",
+            "width": "2fr"
+          },
+          "to": {
+            "_title": "Goes to",
+            "field": "to",
+            "width": "2fr"
+          },
+          "code": {
+            "_title": "Type",
+            "field": "code"
+          },
+          "state": {
+            "_title": "Check",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "from": "/products.php?id=41",
+            "to": "/shop/cast-iron-pan",
+            "code": "301",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "from": "/about-us.html",
+            "to": "/about",
+            "code": "301",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "from": "/blog/2019/spring-menu",
+            "to": "/journal/spring-menu",
+            "code": "301",
+            "status": "Chain of 2",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "from": "/careers/apply.asp",
+            "to": "/jobs",
+            "code": "302",
+            "status": "Should be 301",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "from": "/gift-cards",
+            "to": "",
+            "code": "",
+            "status": "No target",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "import": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Import crawl"
+          },
+          "test": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Check all"
+          },
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export for the server",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Old URLs, mapped, failing and with no target"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The redirects: records { id, from, to, code, status, tone }"
+    },
+    {
+      "path": "children.actions.children.test.on.press",
+      "description": "Check every redirect"
+    }
+  ],
+  "summary": "A redirect map for a site launch: each old address, where it goes, the type, and whether the check passed",
+  "category": "data",
+  "purposes": [
+    "map old site URLs to new ones before launch",
+    "check redirects return the right status",
+    "find old pages with no redirect"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a37875ecec05da4b4081e28df56d3ce165f4c5d288fe2560529833840d1d323c"
+  }
+}

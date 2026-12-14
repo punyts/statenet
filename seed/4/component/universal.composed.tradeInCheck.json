@@ -1,0 +1,219 @@
+{
+  "@part": {
+    "id": "cd8d4c96-8e5e-5cd8-9c94-976bb670de36",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "imei": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "field": {
+            "component": "textField",
+            "_label": "IMEI or serial",
+            "value": "",
+            "_placeholder": "Dial *#06# or scan the box",
+            "placement": {
+              "grow": 1,
+              "minWidth": "10rem"
+            }
+          },
+          "go": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Scan",
+            "icon": "scan"
+          }
+        }
+      },
+      "device": {
+        "component": "descriptionList",
+        "record": {
+          "model": "Smartphone, 2025 model, graphite",
+          "storage": "256 GB",
+          "carrier": "Unlocked"
+        },
+        "items": {
+          "model": {
+            "_term": "Device",
+            "field": "model"
+          },
+          "storage": {
+            "_term": "Storage",
+            "field": "storage"
+          },
+          "carrier": {
+            "_term": "Carrier",
+            "field": "carrier"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "checks": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "check": {
+            "_title": "Check",
+            "field": "check",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "c1",
+            "check": "Blacklist (lost or stolen)",
+            "status": "Clear",
+            "tone": "success"
+          },
+          {
+            "id": "c2",
+            "check": "Activation lock",
+            "status": "Off",
+            "tone": "success"
+          },
+          {
+            "id": "c3",
+            "check": "Finance balance with the carrier",
+            "status": "None",
+            "tone": "success"
+          },
+          {
+            "id": "c4",
+            "check": "Data wiped",
+            "status": "To confirm",
+            "tone": "warning"
+          }
+        ]
+      },
+      "grade": {
+        "component": "segmented",
+        "_label": "Condition",
+        "value": "b",
+        "options": {
+          "a": {
+            "_label": "Like new"
+          },
+          "b": {
+            "_label": "Good"
+          },
+          "c": {
+            "_label": "Fair"
+          },
+          "d": {
+            "_label": "Broken"
+          }
+        }
+      },
+      "offer": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "base": {
+            "component": "stat",
+            "_label": "Base value",
+            "value": 310,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "adj": {
+            "component": "stat",
+            "_label": "Condition",
+            "value": -45,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "offer": {
+            "component": "stat",
+            "_label": "Offer",
+            "value": 265,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "decline": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Customer declines"
+          },
+          "accept": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Accept trade-in",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.imei.children.field.value",
+      "description": "The IMEI or serial"
+    },
+    {
+      "path": "children.device.record",
+      "description": "The device looked up: { model, storage, carrier }"
+    },
+    {
+      "path": "children.checks.items",
+      "description": "The checks: records { id, check, status, tone }"
+    },
+    {
+      "path": "children.grade.value",
+      "description": "The condition grade"
+    },
+    {
+      "path": "children.offer.children",
+      "description": "The base value, the condition adjustment and the offer"
+    },
+    {
+      "path": "children.actions.children.accept.on.press",
+      "description": "Take the device in at the offer"
+    }
+  ],
+  "summary": "Checking a phone for trade-in: the IMEI looked up, activation lock and blacklist, the condition graded and the offer",
+  "category": "forms",
+  "purposes": [
+    "check a device IMEI for blacklist before a trade-in",
+    "confirm a phone is not activation locked",
+    "grade a traded-in device and make an offer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:61514d17ef1a2aba9a53b0194c4cf68801050bc74ef119c3df6b07d2bbe7c5b4"
+  }
+}

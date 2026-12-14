@@ -1,0 +1,170 @@
+{
+  "@part": {
+    "id": "03571461-5853-543f-888f-71139ae3abcb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "due": {
+            "component": "stat",
+            "_label": "Due this week",
+            "value": 6
+          },
+          "late": {
+            "component": "stat",
+            "_label": "Late",
+            "value": 2
+          },
+          "sent": {
+            "component": "stat",
+            "_label": "Sent this month",
+            "value": 31
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "job": {
+            "_title": "Job",
+            "field": "job",
+            "width": "2fr"
+          },
+          "state_": {
+            "_title": "State",
+            "field": "st"
+          },
+          "first": {
+            "_title": "First furnished",
+            "field": "first"
+          },
+          "due": {
+            "_title": "Notice due",
+            "field": "due"
+          },
+          "to": {
+            "_title": "Send to",
+            "field": "to",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "j1",
+            "job": "Lakeview Medical Office · framing package",
+            "st": "CA",
+            "first": "24 Nov",
+            "due": "14 Dec",
+            "to": "Owner, GC Halverson Builders, lender",
+            "status": "Due today",
+            "tone": "danger"
+          },
+          {
+            "id": "j2",
+            "job": "88 Birch Hollow · decking and rail",
+            "st": "CA",
+            "first": "28 Nov",
+            "due": "18 Dec",
+            "to": "Owner, GC",
+            "status": "Due in 4 days",
+            "tone": "warning"
+          },
+          {
+            "id": "j3",
+            "job": "Elm St townhomes, phase 2",
+            "st": "TX",
+            "first": "Oct",
+            "due": "15 Dec",
+            "to": "Owner and GC (monthly notice)",
+            "status": "Due tomorrow",
+            "tone": "warning"
+          },
+          {
+            "id": "j4",
+            "job": "Harborview Plaza tenant fit-out",
+            "st": "CA",
+            "first": "3 Nov",
+            "due": "23 Nov",
+            "to": "Owner, GC",
+            "status": "Late",
+            "tone": "danger"
+          },
+          {
+            "id": "j5",
+            "job": "Oak Park library roof",
+            "st": "CA",
+            "first": "1 Dec",
+            "due": "21 Dec",
+            "to": "Public owner, bond: stop notice",
+            "status": "Sent",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send selected notices",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Notices due, late and sent"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The jobs: records { id, job, st, first, due, to, status, tone }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the selected notices by certified mail"
+    }
+  ],
+  "summary": "Preliminary lien notices due: each job with the date first furnished, the notice deadline, who it goes to and its state",
+  "category": "data",
+  "purposes": [
+    "track preliminary lien notice deadlines",
+    "send a preliminary notice before it is late",
+    "see jobs where lien rights are at risk"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:67822f85f5e6ea8285582c8be9e5c9a60e2394d1e812f02113e0fc11688983a8"
+  }
+}

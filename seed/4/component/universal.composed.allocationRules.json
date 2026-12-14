@@ -1,0 +1,231 @@
+{
+  "@part": {
+    "id": "9e989139-5d21-5004-808c-5b2f1c51d7d2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "rules": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cost": {
+            "_title": "Shared cost",
+            "field": "cost",
+            "width": "2fr"
+          },
+          "basis": {
+            "_title": "Basis",
+            "field": "basis"
+          },
+          "a": {
+            "_title": "Harbor Ops",
+            "field": "a",
+            "align": "end"
+          },
+          "b": {
+            "_title": "Harbor Realty",
+            "field": "b",
+            "align": "end"
+          },
+          "c": {
+            "_title": "Harbor Ventures",
+            "field": "c",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "a1",
+            "cost": "Head office rent",
+            "basis": "Headcount",
+            "a": "62 %",
+            "b": "25 %",
+            "c": "13 %",
+            "total": "100 %"
+          },
+          {
+            "id": "a2",
+            "cost": "Finance team",
+            "basis": "Revenue",
+            "a": "70 %",
+            "b": "20 %",
+            "c": "10 %",
+            "total": "100 %"
+          },
+          {
+            "id": "a3",
+            "cost": "IT and software",
+            "basis": "Seats",
+            "a": "58 %",
+            "b": "30 %",
+            "c": "12 %",
+            "total": "100 %"
+          },
+          {
+            "id": "a4",
+            "cost": "Insurance, group policy",
+            "basis": "Fixed",
+            "a": "50 %",
+            "b": "45 %",
+            "c": "10 %",
+            "total": "105 %"
+          }
+        ]
+      },
+      "error": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Insurance adds to 105 %",
+        "_text": "Percentages of a rule must sum to 100 % before the allocation runs."
+      },
+      "edit": {
+        "component": "card",
+        "_title": "Rule: Insurance, group policy",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "basis": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "gap": "md"
+            },
+            "children": {
+              "basis": {
+                "component": "selectField",
+                "_label": "Basis",
+                "options": {
+                  "fixed": {
+                    "_label": "Fixed percentages"
+                  },
+                  "head": {
+                    "_label": "Headcount"
+                  },
+                  "rev": {
+                    "_label": "Revenue"
+                  },
+                  "seats": {
+                    "_label": "Seats"
+                  }
+                },
+                "value": "fixed"
+              },
+              "acct": {
+                "component": "selectField",
+                "_label": "Posted to",
+                "options": {
+                  "a": {
+                    "_label": "6400 Insurance"
+                  },
+                  "b": {
+                    "_label": "6410 Insurance, allocated"
+                  }
+                },
+                "value": "b"
+              }
+            }
+          },
+          "shares": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "a": {
+                "component": "numberField",
+                "_label": "Harbor Ops, %",
+                "value": 50
+              },
+              "b": {
+                "component": "numberField",
+                "_label": "Harbor Realty, %",
+                "value": 45
+              },
+              "c": {
+                "component": "numberField",
+                "_label": "Harbor Ventures, %",
+                "value": 10
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "preview": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Preview entries"
+          },
+          "run": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Run allocation",
+            "disabled": true
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rules.columns",
+      "description": "A column per entity"
+    },
+    {
+      "path": "children.rules.items",
+      "description": "The rules: records { id, cost, basis, one field per entity, total }"
+    },
+    {
+      "path": "children.error",
+      "description": "Shown while a rule does not sum to 100 %"
+    },
+    {
+      "path": "children.edit._title",
+      "description": "The rule edited"
+    },
+    {
+      "path": "children.edit.children.shares.children",
+      "description": "Each entity's percentage"
+    },
+    {
+      "path": "children.actions.children.run.disabled",
+      "description": "True while a rule does not sum to 100 %"
+    }
+  ],
+  "summary": "Allocation rules for a group: each shared cost, the basis it is spread on, and the entities' percentages that sum to 100",
+  "category": "forms",
+  "purposes": [
+    "allocate shared costs across entities",
+    "set the basis of an intercompany allocation",
+    "check allocation percentages add up to 100"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:97451d58c19be760ac81f10e38e61c4e7c6895883adc4aab592aa8f07d1d2c2a"
+  }
+}

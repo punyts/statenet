@@ -1,0 +1,226 @@
+{
+  "@part": {
+    "id": "c1f2eba2-246e-541c-a3ef-6f8b173a1eca",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Flatplan · Coastline, March 2027"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "48 pages · 14 ad pages · closes 20 Jan"
+          }
+        }
+      },
+      "state": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "31 ready"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "12 in layout"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "5 open"
+          }
+        }
+      },
+      "pages": {
+        "component": "recordGrid",
+        "key": "id",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 5)"
+          }
+        },
+        "records": [
+          {
+            "id": "p1",
+            "page": "1",
+            "what": "Cover",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "p2",
+            "page": "2",
+            "what": "Ad · Harbor Bank",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "p3",
+            "page": "3",
+            "what": "Contents",
+            "status": "In layout",
+            "tone": "warning"
+          },
+          {
+            "id": "p4",
+            "page": "4",
+            "what": "Editor's letter",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "p5",
+            "page": "5",
+            "what": "Ad · Juniper & Rye",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "p6",
+            "page": "6",
+            "what": "Letters",
+            "status": "In layout",
+            "tone": "warning"
+          },
+          {
+            "id": "p7",
+            "page": "7",
+            "what": "Openers: tide pools",
+            "status": "In layout",
+            "tone": "warning"
+          },
+          {
+            "id": "p8",
+            "page": "8",
+            "what": "Ad, open",
+            "status": "Open",
+            "tone": "neutral"
+          },
+          {
+            "id": "p9",
+            "page": "9",
+            "what": "Feature: the last ferry",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "p10",
+            "page": "10",
+            "what": "Feature: the last ferry",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "p11",
+            "page": "11",
+            "what": "Feature: the last ferry",
+            "status": "In layout",
+            "tone": "warning"
+          },
+          {
+            "id": "p12",
+            "page": "12",
+            "what": "Ad · Calder Freight",
+            "status": "Ready",
+            "tone": "success"
+          }
+        ],
+        "row": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "page": {
+              "component": "text",
+              "textRole": "label",
+              "<-_text": "$row.page"
+            },
+            "what": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.what",
+              "truncate": 2
+            },
+            "state": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the flatplan",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The issue"
+    },
+    {
+      "path": "children.state.children",
+      "description": "Pages ready, in layout and open"
+    },
+    {
+      "path": "children.pages.records",
+      "description": "The pages in order: records { id, page, what, status, tone }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the flatplan"
+    }
+  ],
+  "summary": "A magazine flatplan: the issue's pages as spreads, each page's story or ad, and how far each has got",
+  "category": "data",
+  "purposes": [
+    "plan an issue as a flatplan of pages",
+    "place stories and ads on pages",
+    "see which pages of an issue are ready"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:939b91028bf55e13335523b30f4f4d51d1736c27026c7f407a763610d9bbbe5b"
+  }
+}

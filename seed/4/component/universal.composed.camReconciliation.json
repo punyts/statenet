@@ -1,0 +1,238 @@
+{
+  "@part": {
+    "id": "a74393c4-7074-5425-b97f-f9ed061904e8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "CAM reconciliation 2026 · Harborview Plaza"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Recoverable costs $186,400 · 21,800 sq ft leasable"
+          }
+        }
+      },
+      "costs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "cat": {
+            "_title": "Cost",
+            "field": "cat",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "2026 actual",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "c1",
+            "cat": "Landscaping and snow",
+            "amount": 38200
+          },
+          {
+            "id": "c2",
+            "cat": "Parking lot repairs",
+            "amount": 22600
+          },
+          {
+            "id": "c3",
+            "cat": "Common utilities",
+            "amount": 41800
+          },
+          {
+            "id": "c4",
+            "cat": "Insurance",
+            "amount": 36400
+          },
+          {
+            "id": "c5",
+            "cat": "Property tax share",
+            "amount": 31200
+          },
+          {
+            "id": "c6",
+            "cat": "Management fee, 5 %",
+            "amount": 16200
+          }
+        ]
+      },
+      "tenants": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tenant": {
+            "_title": "Tenant",
+            "field": "tenant",
+            "width": "2fr"
+          },
+          "sf": {
+            "_title": "Sq ft",
+            "field": "sf",
+            "format": "number",
+            "align": "end"
+          },
+          "pro": {
+            "_title": "Share",
+            "field": "pro",
+            "align": "end"
+          },
+          "share": {
+            "_title": "Actual share",
+            "field": "share",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "paid": {
+            "_title": "Paid in estimates",
+            "field": "paid",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "due": {
+            "_title": "Balance",
+            "field": "due",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "t1",
+            "tenant": "Juniper & Rye",
+            "sf": 3200,
+            "paid": 26000,
+            "pro": "14.7 %",
+            "share": 27361.47,
+            "due": 1361.47,
+            "status": "Bill",
+            "tone": "warning"
+          },
+          {
+            "id": "t2",
+            "tenant": "Harbor Bank branch",
+            "sf": 4800,
+            "paid": 43000,
+            "pro": "22 %",
+            "share": 41042.2,
+            "due": -1957.8,
+            "status": "Credit",
+            "tone": "success"
+          },
+          {
+            "id": "t3",
+            "tenant": "Brightway Fitness",
+            "sf": 9600,
+            "paid": 80000,
+            "pro": "44 %",
+            "share": 82084.4,
+            "due": 2084.4,
+            "status": "Bill",
+            "tone": "warning"
+          },
+          {
+            "id": "t4",
+            "tenant": "Calloway Optics",
+            "sf": 1800,
+            "paid": 16000,
+            "pro": "8.3 %",
+            "share": 15390.83,
+            "due": -609.17,
+            "status": "Credit",
+            "tone": "success"
+          },
+          {
+            "id": "t5",
+            "tenant": "Vacant, suite 110",
+            "sf": 2400,
+            "paid": 0,
+            "pro": "11 %",
+            "share": 20521.1,
+            "due": 20521.1,
+            "status": "Landlord pays",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "letters": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make the tenant statements"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The year and property"
+    },
+    {
+      "path": "children.costs.items",
+      "description": "The recoverable costs: records { id, cat, amount }"
+    },
+    {
+      "path": "children.tenants.items",
+      "description": "Each tenant: records { id, tenant, sf, pro, share, paid, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.letters.on.press",
+      "description": "Make each tenant's reconciliation statement"
+    }
+  ],
+  "summary": "A CAM reconciliation by tenant: the year's costs shared by square feet, what each paid in estimates, and the balance",
+  "category": "data",
+  "purposes": [
+    "reconcile common area charges with tenants",
+    "share operating costs by pro rata square feet",
+    "bill or credit tenants after the year-end CAM"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:99263778d357ac6dd31923f7a27c0bcf266b47155718bb1d61c3f25b8de5f6c7"
+  }
+}

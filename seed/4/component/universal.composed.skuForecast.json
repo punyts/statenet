@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "3c349fc8-a9b6-5f2f-af56-d0c209cbbe26",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "cat": {
+            "component": "selectField",
+            "_label": "Category",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "kitchen": {
+                "_label": "Kitchen"
+              },
+              "bath": {
+                "_label": "Bath"
+              }
+            },
+            "value": "kitchen",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "model": {
+            "component": "selectField",
+            "_label": "Method",
+            "options": {
+              "auto": {
+                "_label": "Best fit"
+              },
+              "ses": {
+                "_label": "Smoothing"
+              },
+              "season": {
+                "_label": "Seasonal"
+              }
+            },
+            "value": "auto",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "grid": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "sku": {
+            "_title": "SKU",
+            "field": "sku",
+            "width": "2fr"
+          },
+          "last": {
+            "_title": "Last 3 mo",
+            "field": "last",
+            "format": "number",
+            "align": "end"
+          },
+          "jan": {
+            "_title": "Jan",
+            "field": "jan",
+            "format": "number",
+            "align": "end"
+          },
+          "feb": {
+            "_title": "Feb",
+            "field": "feb",
+            "format": "number",
+            "align": "end"
+          },
+          "mar": {
+            "_title": "Mar",
+            "field": "mar",
+            "format": "number",
+            "align": "end"
+          },
+          "override": {
+            "_title": "Override",
+            "field": "override"
+          },
+          "err": {
+            "_title": "Error",
+            "field": "err",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "s1",
+            "sku": "KT-1102 cast iron pan, 10 in",
+            "last": 1840,
+            "jan": 520,
+            "feb": 560,
+            "mar": 610,
+            "override": "",
+            "err": "8 %"
+          },
+          {
+            "id": "s2",
+            "sku": "KT-1140 dutch oven, 5 qt",
+            "last": 960,
+            "jan": 240,
+            "feb": 260,
+            "mar": 300,
+            "override": "Mar 450, promo",
+            "err": "14 %"
+          },
+          {
+            "id": "s3",
+            "sku": "KT-2201 linen towels, set of 4",
+            "last": 3120,
+            "jan": 900,
+            "feb": 880,
+            "mar": 940,
+            "override": "",
+            "err": "6 %"
+          },
+          {
+            "id": "s4",
+            "sku": "KT-2290 apron, waxed canvas",
+            "last": 410,
+            "jan": 90,
+            "feb": 110,
+            "mar": 140,
+            "override": "",
+            "err": "31 %"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Error is the mean absolute error of the last 3 months as a share of actual demand."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "publish": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Publish the forecast"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The category and forecast method"
+    },
+    {
+      "path": "children.grid.items",
+      "description": "The SKUs: records { id, sku, last, jan, feb, mar, override, err }"
+    },
+    {
+      "path": "children.actions.children.publish.on.press",
+      "description": "Publish the forecast to purchasing"
+    }
+  ],
+  "summary": "A demand forecast by SKU: the history, the forecast by month, the planner's override, and the error of the last forecast",
+  "category": "data",
+  "purposes": [
+    "forecast demand by SKU and month",
+    "override a statistical forecast",
+    "see forecast error by product"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eda6f513e00760d573ab336a1b877a95911569ebf227775df92caca1d4bf75cb"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "d34ca46d-7e1d-596c-b562-48f3d2dd8433",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Advance · The Lantern Hours"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sat 17 Jan 2027 · The Foundry, 650 capacity · support: Pale Arcade"
+          }
+        }
+      },
+      "times": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "what": {
+            "_title": "What",
+            "field": "what",
+            "width": "3fr"
+          }
+        },
+        "items": [
+          {
+            "id": "t1",
+            "time": "14:00",
+            "what": "Load in, dock on Mill St"
+          },
+          {
+            "id": "t2",
+            "time": "16:30",
+            "what": "Headliner sound check"
+          },
+          {
+            "id": "t3",
+            "time": "17:30",
+            "what": "Support sound check"
+          },
+          {
+            "id": "t4",
+            "time": "19:00",
+            "what": "Doors"
+          },
+          {
+            "id": "t5",
+            "time": "20:00",
+            "what": "Pale Arcade, 40 min"
+          },
+          {
+            "id": "t6",
+            "time": "21:00",
+            "what": "The Lantern Hours, 90 min"
+          },
+          {
+            "id": "t7",
+            "time": "23:00",
+            "what": "Curfew"
+          }
+        ]
+      },
+      "info": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "contacts": {
+            "component": "descriptionList",
+            "record": {
+              "tm": "Sam Okafor",
+              "prod": "Ria Chen",
+              "venue": "Dana Wolfe"
+            },
+            "items": {
+              "tm": {
+                "_term": "Tour manager",
+                "field": "tm"
+              },
+              "prod": {
+                "_term": "Production",
+                "field": "prod"
+              },
+              "venue": {
+                "_term": "Venue",
+                "field": "venue"
+              }
+            },
+            "stackBelow": "none"
+          },
+          "stage": {
+            "component": "descriptionList",
+            "record": {
+              "stage": "28 × 20 ft, 3 ft high",
+              "backline": "House drum kit; they bring amps",
+              "power": "200 A three-phase, stage left"
+            },
+            "items": {
+              "stage": {
+                "_term": "Stage",
+                "field": "stage"
+              },
+              "backline": {
+                "_term": "Backline",
+                "field": "backline"
+              },
+              "power": {
+                "_term": "Power",
+                "field": "power"
+              }
+            },
+            "stackBelow": "none"
+          }
+        }
+      },
+      "deal": {
+        "component": "card",
+        "_title": "Deal and hospitality",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "terms": {
+            "component": "descriptionList",
+            "record": {
+              "deal": "$4,500 guarantee vs 85 % of net after expenses",
+              "hosp": "Hot meal for 9 at 18:00; rider buyout $250",
+              "rooms": "4 at the Harbor Inn, 2 nights",
+              "merch": "Artist sells; venue 15 % of soft goods"
+            },
+            "items": {
+              "deal": {
+                "_term": "Deal",
+                "field": "deal"
+              },
+              "hosp": {
+                "_term": "Hospitality",
+                "field": "hosp"
+              },
+              "rooms": {
+                "_term": "Rooms",
+                "field": "rooms"
+              },
+              "merch": {
+                "_term": "Merch",
+                "field": "merch"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the tour manager",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The act being advanced"
+    },
+    {
+      "path": "children.times.items",
+      "description": "The day's schedule: records { id, time, what }"
+    },
+    {
+      "path": "children.info.children.contacts.record",
+      "description": "The contacts"
+    },
+    {
+      "path": "children.info.children.stage.record",
+      "description": "The stage, backline and power"
+    },
+    {
+      "path": "children.deal.children.terms.record",
+      "description": "The deal, hospitality, rooms and merch terms"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the advance to the act"
+    }
+  ],
+  "summary": "A show advance sheet: the times of the day, the contacts, the stage and backline, hospitality and the settlement terms",
+  "category": "content",
+  "purposes": [
+    "advance a show with the touring act",
+    "share a show day schedule with crew and artist",
+    "record the deal and settlement terms of a show"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:921299be965844fa1ae49916f6783d47a27ce62120a91aa7537f94488c729930"
+  }
+}

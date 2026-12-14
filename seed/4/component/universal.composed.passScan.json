@@ -1,0 +1,242 @@
+{
+  "@part": {
+    "id": "77493b01-b5a2-521f-a8ad-5c3b6456520e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "where": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "point": {
+            "component": "selectField",
+            "_label": "Scan point",
+            "options": {
+              "main": {
+                "_label": "Main gate"
+              },
+              "lift1": {
+                "_label": "Summit chair"
+              },
+              "lift2": {
+                "_label": "Easy Street quad"
+              }
+            },
+            "value": "lift1",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "scan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "field": {
+            "component": "textField",
+            "_label": "Pass",
+            "value": "",
+            "_placeholder": "Scan the pass or card",
+            "placement": {
+              "grow": 1,
+              "minWidth": "10rem"
+            }
+          },
+          "go": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Scan",
+            "icon": "scan"
+          }
+        }
+      },
+      "result": {
+        "component": "card",
+        "_title": "Valid · Season pass, adult",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "who": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": {
+              "photo": {
+                "component": "avatar",
+                "_name": "Theo Lindqvist",
+                "size": "lg"
+              },
+              "info": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "children": {
+                  "name": {
+                    "component": "text",
+                    "textRole": "title",
+                    "_text": "Theo Lindqvist"
+                  },
+                  "sub": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Pass 40-11823 · until 12 Apr 2027 · 9th day this season"
+                  }
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                }
+              }
+            }
+          },
+          "ok": {
+            "component": "alert",
+            "tone": "success",
+            "_title": "Let through",
+            "_text": "Photo matches the pass holder."
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "today": {
+            "component": "stat",
+            "_label": "Scans today",
+            "value": 1842
+          },
+          "refused": {
+            "component": "stat",
+            "_label": "Refused",
+            "value": 6
+          },
+          "passes": {
+            "component": "stat",
+            "_label": "Passes used",
+            "value": 1190
+          }
+        }
+      },
+      "recent": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "who": {
+            "_title": "Pass holder",
+            "field": "who",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "10:42:07",
+            "who": "Theo Lindqvist · adult",
+            "status": "Valid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "time": "10:41:55",
+            "who": "Ava Lindqvist · child",
+            "status": "Valid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "time": "10:41:30",
+            "who": "Pass 40-09917",
+            "status": "Blocked, shared pass",
+            "tone": "danger"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.where.children.point.value",
+      "description": "The gate or lift scanning"
+    },
+    {
+      "path": "children.scan.children.field.value",
+      "description": "The pass scanned"
+    },
+    {
+      "path": "children.result._title",
+      "description": "The result and the pass"
+    },
+    {
+      "path": "children.result.children.ok",
+      "description": "Let through or refused, and why"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Scans, refusals and passes used today"
+    },
+    {
+      "path": "children.recent.items",
+      "description": "The last scans: records { id, time, who, status, tone }"
+    }
+  ],
+  "summary": "Scanning passes at a gate or lift: the pass holder's photo and pass, valid or refused and why, and the scans today",
+  "category": "forms",
+  "purposes": [
+    "scan season passes at a gate or lift",
+    "check a pass holder against their photo",
+    "refuse a blocked or expired pass at the gate"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f1106ebd8761d640cfe4dfc86579c8a7a9dcc2f436e3d9e56910e2539797a2c"
+  }
+}

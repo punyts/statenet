@@ -1,0 +1,179 @@
+{
+  "@part": {
+    "id": "8d62f9db-e5a0-51f2-ab84-e50e67a48d71",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Report card · Term 1, 2026–27"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ava Lindqvist · grade 5 · homeroom Ms Patel · Hillcrest Academy"
+          }
+        }
+      },
+      "grades": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "subject": {
+            "_title": "Subject",
+            "field": "subject"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "effort": {
+            "_title": "Effort",
+            "field": "effort"
+          },
+          "comment": {
+            "_title": "Comment",
+            "field": "comment",
+            "width": "3fr"
+          }
+        },
+        "items": [
+          {
+            "id": "s1",
+            "subject": "Reading",
+            "grade": "A",
+            "effort": "Excellent",
+            "comment": "Reads widely; strong written responses."
+          },
+          {
+            "id": "s2",
+            "subject": "Mathematics",
+            "grade": "B+",
+            "effort": "Good",
+            "comment": "Secure with fractions; keep practising long division."
+          },
+          {
+            "id": "s3",
+            "subject": "Science",
+            "grade": "A-",
+            "effort": "Excellent",
+            "comment": "Careful observations in the plant unit."
+          },
+          {
+            "id": "s4",
+            "subject": "Social studies",
+            "grade": "B",
+            "effort": "Good",
+            "comment": "Good map work; contribute more in discussion."
+          },
+          {
+            "id": "s5",
+            "subject": "Art",
+            "grade": "A",
+            "effort": "Excellent",
+            "comment": ""
+          }
+        ]
+      },
+      "attend": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "present": {
+            "component": "stat",
+            "_label": "Days present",
+            "value": 58
+          },
+          "absent": {
+            "component": "stat",
+            "_label": "Absent",
+            "value": 2
+          },
+          "tardy": {
+            "component": "stat",
+            "_label": "Tardy",
+            "value": 1
+          }
+        }
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Ava is a thoughtful member of the class who helps others. Goal for next term: show the steps of her math work."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print",
+            "icon": "printer"
+          },
+          "publish": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Publish to families"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The term"
+    },
+    {
+      "path": "children.grades.items",
+      "description": "Grades by subject: records { id, subject, grade, effort, comment }"
+    },
+    {
+      "path": "children.attend.children",
+      "description": "Days present, absent and tardy"
+    },
+    {
+      "path": "children.note._text",
+      "description": "The teacher's note"
+    },
+    {
+      "path": "children.actions.children.publish.on.press",
+      "description": "Publish the report card to families"
+    }
+  ],
+  "summary": "A student report card for a term: grades by subject with comments, attendance and the teacher's note",
+  "category": "content",
+  "purposes": [
+    "send families a student report card",
+    "show a student's grades by subject for a term",
+    "record attendance on a report card"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:870ef74fadaaf370eaa6b6ef073edfae5f7c9ed61e29de28b283651d1be3a645"
+  }
+}

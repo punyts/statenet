@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "92fd09e3-0ce6-50a6-b9c0-7d1a3906ffae",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Contract R-50912 · return"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Mini excavator, 3.5 t · out 10 Dec · Halverson Builders"
+          }
+        }
+      },
+      "meters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "hours": {
+            "component": "numberField",
+            "_label": "Hour meter",
+            "value": 1288.4
+          },
+          "fuel": {
+            "component": "selectField",
+            "_label": "Fuel",
+            "options": {
+              "full": {
+                "_label": "Full"
+              },
+              "q3": {
+                "_label": "¾"
+              },
+              "half": {
+                "_label": "½"
+              },
+              "q1": {
+                "_label": "¼"
+              }
+            },
+            "value": "half"
+          }
+        }
+      },
+      "items": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "part": {
+            "_title": "Item",
+            "field": "part",
+            "width": "2fr"
+          },
+          "out": {
+            "_title": "At checkout",
+            "field": "out"
+          },
+          "back": {
+            "_title": "At return",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "photos": {
+            "_title": "Photos",
+            "field": "photos",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "i1",
+            "part": "Bucket teeth",
+            "out": "Good",
+            "status": "One missing",
+            "tone": "danger",
+            "photos": 2
+          },
+          {
+            "id": "i2",
+            "part": "Tracks",
+            "out": "Good",
+            "status": "Good",
+            "tone": "success",
+            "photos": 1
+          },
+          {
+            "id": "i3",
+            "part": "Cab glass",
+            "out": "Good",
+            "status": "Good",
+            "tone": "success",
+            "photos": 1
+          },
+          {
+            "id": "i4",
+            "part": "Body panels",
+            "out": "Scratch, left door",
+            "status": "Same",
+            "tone": "neutral",
+            "photos": 2
+          }
+        ]
+      },
+      "charges": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Charges at return",
+        "_text": "Fuel to full $64.00 · bucket tooth $38.00 · 6.4 hours over the 40-hour week"
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Customer's signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "photo": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Add photo",
+            "icon": "camera"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the return",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The contract and whether checkout or return"
+    },
+    {
+      "path": "children.meters.children",
+      "description": "The hour meter and fuel"
+    },
+    {
+      "path": "children.items.items",
+      "description": "The items: records { id, part, out, status (at return), tone, photos }"
+    },
+    {
+      "path": "children.charges",
+      "description": "Charges found at return"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Finish the report"
+    }
+  ],
+  "summary": "A rental condition report at checkout or return: each item's condition with photos, meter and fuel, and the signature",
+  "category": "forms",
+  "purposes": [
+    "record the condition of rented equipment at checkout",
+    "compare condition at return with checkout",
+    "note damage on a rental with photos"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:37b4f2d3f43a65f3eed79c2763c78c497323322de9ad95f7cfc0563555ea4322"
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "@part": {
+    "id": "2f6e98ab-4d8f-5d19-8454-1f287c094367",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "client": {
+            "component": "selectField",
+            "_label": "Client",
+            "options": {
+              "a": {
+                "_label": "Northline Ortho"
+              },
+              "b": {
+                "_label": "Calder Freight"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "pair": {
+            "component": "selectField",
+            "_label": "Languages",
+            "options": {
+              "de": {
+                "_label": "English → German"
+              },
+              "es": {
+                "_label": "English → Spanish"
+              },
+              "fr": {
+                "_label": "English → French"
+              }
+            },
+            "value": "de",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "find": {
+            "component": "textField",
+            "_label": "Find",
+            "value": "",
+            "_placeholder": "Search terms",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "terms": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "term": {
+            "_title": "Term",
+            "field": "term"
+          },
+          "target": {
+            "_title": "Approved",
+            "field": "target"
+          },
+          "pos": {
+            "_title": "Part",
+            "field": "pos"
+          },
+          "forbid": {
+            "_title": "Do not use",
+            "field": "forbid"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "t1",
+            "term": "implant",
+            "target": "Implantat",
+            "pos": "noun",
+            "forbid": "Einsatz",
+            "note": "Medical device sense only",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "t2",
+            "term": "instructions for use",
+            "target": "Gebrauchsanweisung",
+            "pos": "noun",
+            "forbid": "Bedienungsanleitung",
+            "note": "Regulatory term (IFU)",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "t3",
+            "term": "sterile barrier",
+            "target": "Sterilbarriere",
+            "pos": "noun",
+            "forbid": "",
+            "note": "",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "t4",
+            "term": "all-inside repair",
+            "target": "All-inside-Naht",
+            "pos": "noun",
+            "forbid": "",
+            "note": "Client to confirm",
+            "status": "Proposed",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "import": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Import TBX"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add term",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The client, language pair and search"
+    },
+    {
+      "path": "children.terms.items",
+      "description": "The terms: records { id, term, target, pos, forbid, note, status, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a term"
+    }
+  ],
+  "summary": "A translation term base: each term with its approved translation, part of speech, forbidden variants and notes",
+  "category": "data",
+  "purposes": [
+    "keep approved translations of terms",
+    "mark forbidden translations of a term",
+    "search a client's term base"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4775dcc33a1d493b706b724f09d5e75409ef6ccc4cf784cebaf0d0c77fe07d28"
+  }
+}

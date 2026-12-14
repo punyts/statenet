@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "c6023f41-3516-5579-8383-0f28007cd092",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Survey area 14 · Orchard Heights"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Annual mobile and walking survey · Ben Kowalski · detector RMLD-2 cal. 12 Dec"
+          }
+        }
+      },
+      "progress": {
+        "component": "progress",
+        "_label": "38 of 112 services walked",
+        "value": 38,
+        "max": 112,
+        "showValue": true
+      },
+      "reading": {
+        "component": "card",
+        "_title": "Reading at 220 Linden Ave",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "values": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "gap": "md"
+            },
+            "children": {
+              "ppm": {
+                "component": "numberField",
+                "_label": "Reading, ppm",
+                "value": 45
+              },
+              "where": {
+                "component": "selectField",
+                "_label": "Where",
+                "options": {
+                  "meter": {
+                    "_label": "Meter set"
+                  },
+                  "curb": {
+                    "_label": "Curb valve"
+                  },
+                  "main": {
+                    "_label": "Over main"
+                  },
+                  "bldg": {
+                    "_label": "Building wall"
+                  }
+                },
+                "value": "meter"
+              }
+            }
+          },
+          "grade": {
+            "component": "segmented",
+            "_label": "Leak grade",
+            "value": "g2",
+            "options": {
+              "none": {
+                "_label": "No leak"
+              },
+              "g1": {
+                "_label": "Grade 1"
+              },
+              "g2": {
+                "_label": "Grade 2"
+              },
+              "g3": {
+                "_label": "Grade 3"
+              }
+            }
+          },
+          "note": {
+            "component": "textareaField",
+            "_label": "Notes",
+            "rows": 2,
+            "value": "Odor at meter swivel; no reading inside the house."
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "photo": {
+                "component": "button",
+                "variant": "ghost",
+                "_title": "Photo",
+                "icon": "camera"
+              },
+              "save": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Save and next",
+                "icon": "arrow-right"
+              }
+            }
+          }
+        }
+      },
+      "found": {
+        "component": "card",
+        "_title": "Leaks found in this area",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "addr": {
+                "_title": "Location",
+                "field": "addr",
+                "width": "2fr"
+              },
+              "ppm": {
+                "_title": "ppm",
+                "field": "ppm",
+                "format": "number",
+                "align": "end"
+              },
+              "grade": {
+                "_title": "Grade",
+                "field": "status",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.status",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "items": [
+              {
+                "id": "l1",
+                "addr": "118 Linden Ave, curb valve",
+                "ppm": 1200,
+                "status": "Grade 1",
+                "tone": "danger"
+              },
+              {
+                "id": "l2",
+                "addr": "220 Linden Ave, meter set",
+                "ppm": 45,
+                "status": "Grade 2",
+                "tone": "warning"
+              },
+              {
+                "id": "l3",
+                "addr": "Elm St main at 4th",
+                "ppm": 8,
+                "status": "Grade 3",
+                "tone": "neutral"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The survey area"
+    },
+    {
+      "path": "children.progress.value",
+      "description": "Services walked; max is the services in the area"
+    },
+    {
+      "path": "children.reading._title",
+      "description": "The point being read"
+    },
+    {
+      "path": "children.reading.children.values.children",
+      "description": "The reading and where it was taken"
+    },
+    {
+      "path": "children.reading.children.grade.value",
+      "description": "The leak grade"
+    },
+    {
+      "path": "children.reading.children.actions.children.save.on.press",
+      "description": "Save the reading and go to the next point"
+    },
+    {
+      "path": "children.found.children.list.items",
+      "description": "Leaks found: records { id, addr, ppm, status (grade), tone }"
+    }
+  ],
+  "summary": "Walking a gas leak survey on a phone: the route section, detector readings at each point, and leaks graded as found",
+  "category": "forms",
+  "purposes": [
+    "walk a gas leak survey with detector readings",
+    "grade a gas leak found on a survey",
+    "record the main and services covered by a leak survey"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f606f701ad6a9f66a92178524b0942cc58da7baf0468f507c45466c533b38c2"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "@part": {
+    "id": "8235bbe5-5df7-5558-ad6b-41115a28bbd2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Turf 14 · Maple Heights east"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "186 doors · 2 volunteers · Saturday shift"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "doors": {
+            "component": "stat",
+            "_label": "Doors",
+            "value": 186
+          },
+          "knocked": {
+            "component": "stat",
+            "_label": "Knocked",
+            "value": 74
+          },
+          "talked": {
+            "component": "stat",
+            "_label": "Talked",
+            "value": 31
+          },
+          "support": {
+            "component": "stat",
+            "_label": "Supporters",
+            "value": 18
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Turf 14",
+        "lat": 39.958,
+        "lng": -83.001,
+        "zoom": 16,
+        "markers": {
+          "d1": {
+            "lat": 39.9584,
+            "lng": -83.0021,
+            "_label": "112 Maple · support"
+          },
+          "d2": {
+            "lat": 39.9579,
+            "lng": -83.0008,
+            "_label": "118 Maple · not home"
+          },
+          "d3": {
+            "lat": 39.9571,
+            "lng": -82.9996,
+            "_label": "4 Birch Ct · undecided"
+          },
+          "d4": {
+            "lat": 39.959,
+            "lng": -82.9989,
+            "_label": "201 Oak · to knock"
+          }
+        }
+      },
+      "walkers": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "who": {
+            "_title": "Canvasser",
+            "field": "who"
+          },
+          "doors": {
+            "_title": "Doors",
+            "field": "doors",
+            "format": "number",
+            "align": "end"
+          },
+          "done": {
+            "_title": "Knocked",
+            "field": "done",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "w1",
+            "who": "Ana Ferreira",
+            "doors": 93,
+            "done": 51,
+            "status": "Out now",
+            "tone": "info"
+          },
+          {
+            "id": "w2",
+            "who": "Marcus Bell",
+            "doors": 93,
+            "done": 23,
+            "status": "Out now",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "assign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign turf"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The turf"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Doors, knocked, talked and supporters"
+    },
+    {
+      "path": "children.map.markers",
+      "description": "The doors: { key: { lat, lng, _label } }"
+    },
+    {
+      "path": "children.walkers.items",
+      "description": "Canvassers: records { id, who, doors, done, status, tone }"
+    },
+    {
+      "path": "children.actions.children.assign.on.press",
+      "description": "Assign the turf to a volunteer"
+    }
+  ],
+  "summary": "A canvassing turf on a map: the doors in the turf, who is assigned, doors knocked and the results so far",
+  "category": "data",
+  "purposes": [
+    "cut a canvassing turf for volunteers",
+    "see doors knocked in a turf",
+    "assign a turf to a canvasser"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fa30a40176116548b59f1ca877e6085664e4f9bfbd1bbbbb21455bdf4e911ce1"
+  }
+}

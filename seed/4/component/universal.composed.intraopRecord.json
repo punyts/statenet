@@ -1,0 +1,248 @@
+{
+  "@part": {
+    "id": "5d49035e-8003-5651-a8e4-fee4cbf1ecfa",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "OR 2 · Right knee arthroscopy, partial meniscectomy"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Case 26-0918 · Dr Lena Hoffman · Lakeside Surgery Center"
+          }
+        }
+      },
+      "times": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "ev": {
+            "_title": "Event",
+            "field": "ev"
+          },
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          }
+        },
+        "items": [
+          {
+            "id": "a1",
+            "ev": "In room",
+            "time": "07:32"
+          },
+          {
+            "id": "a2",
+            "ev": "Time-out",
+            "time": "07:51"
+          },
+          {
+            "id": "a3",
+            "ev": "Incision",
+            "time": "07:55"
+          },
+          {
+            "id": "a4",
+            "ev": "Closing",
+            "time": "08:41"
+          }
+        ]
+      },
+      "countsTable": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Count",
+            "field": "item"
+          },
+          "start": {
+            "_title": "Start",
+            "field": "start",
+            "format": "number",
+            "align": "end"
+          },
+          "added": {
+            "_title": "Added",
+            "field": "added",
+            "format": "number",
+            "align": "end"
+          },
+          "close": {
+            "_title": "Closing",
+            "field": "close",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "c1",
+            "item": "Sponges",
+            "start": 10,
+            "added": 5,
+            "close": 15,
+            "status": "Correct",
+            "tone": "success"
+          },
+          {
+            "id": "c2",
+            "item": "Sharps",
+            "start": 6,
+            "added": 0,
+            "close": 6,
+            "status": "Correct",
+            "tone": "success"
+          },
+          {
+            "id": "c3",
+            "item": "Instruments",
+            "start": 32,
+            "added": 0,
+            "close": 32,
+            "status": "Correct",
+            "tone": "success"
+          }
+        ]
+      },
+      "implants": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Implant",
+            "field": "item",
+            "width": "2fr"
+          },
+          "maker": {
+            "_title": "Maker",
+            "field": "maker"
+          },
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "i1",
+            "item": "All-inside meniscal repair device",
+            "maker": "Northline Ortho",
+            "lot": "NL-24-55812",
+            "qty": 2
+          }
+        ]
+      },
+      "staff": {
+        "component": "descriptionList",
+        "record": {
+          "circ": "R. Diaz, RN",
+          "scrub": "T. Moore, CST",
+          "anes": "Dr K. Ito"
+        },
+        "items": {
+          "circ": {
+            "_term": "Circulator",
+            "field": "circ"
+          },
+          "scrub": {
+            "_term": "Scrub",
+            "field": "scrub"
+          },
+          "anes": {
+            "_term": "Anesthesia",
+            "field": "anes"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign the record",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The room and procedure"
+    },
+    {
+      "path": "children.times.items",
+      "description": "The case times: records { id, ev, time }"
+    },
+    {
+      "path": "children.countsTable.items",
+      "description": "The counts: records { id, item, start, added, close, status, tone }"
+    },
+    {
+      "path": "children.implants.items",
+      "description": "Implants used: records { id, item, maker, lot, qty }"
+    },
+    {
+      "path": "children.staff.record",
+      "description": "The staff in the room"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign the record"
+    }
+  ],
+  "summary": "An intra-operative record: times, staff, sponge and instrument counts that must agree, and the implants with lots",
+  "category": "forms",
+  "purposes": [
+    "record surgical counts before closing",
+    "log implants used in surgery with lot numbers",
+    "record operating room times and staff"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:240501b1f953aec322db35748e54b7aee1f6870e711fffc19ea57bf8ac1a4380"
+  }
+}

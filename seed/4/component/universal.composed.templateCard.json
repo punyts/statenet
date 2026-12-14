@@ -1,0 +1,197 @@
+{
+  "@part": {
+    "id": "1b497520-36f6-5dae-9e63-b77804ad76b4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "fields": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Name",
+            "value": "Elena Duval"
+          },
+          "title": {
+            "component": "textField",
+            "_label": "Title",
+            "value": "Senior project manager"
+          },
+          "phone": {
+            "component": "textField",
+            "_label": "Phone",
+            "value": "(555) 014-2290"
+          },
+          "email": {
+            "component": "textField",
+            "_label": "Email",
+            "value": "eduval@calderfreight.example"
+          }
+        }
+      },
+      "preview": {
+        "component": "card",
+        "_title": "Preview · front",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "logo": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "CALDER FREIGHT SYSTEMS"
+          },
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Elena Duval"
+          },
+          "title": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Senior project manager"
+          },
+          "contact": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "(555) 014-2290 · eduval@calderfreight.example"
+          },
+          "lock": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Logo, colors, back and layout are locked by the template."
+          }
+        }
+      },
+      "order": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "qty": {
+            "component": "selectField",
+            "_label": "Quantity",
+            "options": {
+              "q250": {
+                "_label": "250"
+              },
+              "q500": {
+                "_label": "500"
+              },
+              "q1000": {
+                "_label": "1,000"
+              }
+            },
+            "value": "q500"
+          },
+          "stock": {
+            "component": "selectField",
+            "_label": "Stock",
+            "options": {
+              "matte": {
+                "_label": "16 pt matte"
+              },
+              "soft": {
+                "_label": "18 pt soft-touch"
+              }
+            },
+            "value": "matte"
+          }
+        }
+      },
+      "total": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "price": {
+            "component": "stat",
+            "_label": "Price",
+            "value": 58,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "ship": {
+            "component": "stat",
+            "_label": "Ships",
+            "value": 3,
+            "_unit": "days"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "proof": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Download proof",
+            "icon": "download"
+          },
+          "approve": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve and order"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.fields.children",
+      "description": "The fields the template lets a person fill"
+    },
+    {
+      "path": "children.preview.children",
+      "description": "The card with the fields in place"
+    },
+    {
+      "path": "children.order.children",
+      "description": "The quantity and stock"
+    },
+    {
+      "path": "children.total.children",
+      "description": "The price and days to ship"
+    },
+    {
+      "path": "children.actions.children.approve.on.press",
+      "description": "Approve the proof and order"
+    }
+  ],
+  "summary": "Ordering a business card on a locked template: the fields a person may fill, the card previewed, quantity and approval",
+  "category": "forms",
+  "purposes": [
+    "order business cards on a brand template",
+    "let staff fill only the allowed fields of a template",
+    "preview a printed card before ordering"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6c3f7eb003e3d33bbfddc8a7b20cc1c80ea916dfc8a6624309837119b991fc04"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "@part": {
+    "id": "98af8c2a-b067-5638-83c0-c5cfc7f2629c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Picture day · Hillcrest Academy"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "1,204 images · 612 students · camera cards 1 to 4"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "matched": {
+            "component": "stat",
+            "_label": "Matched",
+            "value": 1171
+          },
+          "unmatched": {
+            "component": "stat",
+            "_label": "Unmatched",
+            "value": 21
+          },
+          "retakes": {
+            "component": "stat",
+            "_label": "Retakes asked",
+            "value": 12
+          }
+        }
+      },
+      "show": {
+        "component": "segmented",
+        "_label": "Show",
+        "value": "un",
+        "options": {
+          "all": {
+            "_label": "All"
+          },
+          "un": {
+            "_label": "Unmatched"
+          },
+          "re": {
+            "_label": "Retakes"
+          }
+        }
+      },
+      "images": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "file": {
+            "_title": "Image",
+            "field": "file"
+          },
+          "card": {
+            "_title": "Card",
+            "field": "card"
+          },
+          "time": {
+            "_title": "Taken",
+            "field": "time"
+          },
+          "subject": {
+            "_title": "Subject",
+            "field": "subject",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "i1",
+            "file": "IMG_2291",
+            "card": "2",
+            "time": "09:14:02",
+            "subject": "—",
+            "status": "No barcode",
+            "tone": "warning"
+          },
+          {
+            "id": "i2",
+            "file": "IMG_2292",
+            "card": "2",
+            "time": "09:14:09",
+            "subject": "Eli Brooks · 3B (guessed from the next card)",
+            "status": "Check",
+            "tone": "info"
+          },
+          {
+            "id": "i3",
+            "file": "IMG_3410",
+            "card": "3",
+            "time": "10:02:44",
+            "subject": "Hana Sato · 1A",
+            "status": "Matched",
+            "tone": "success"
+          },
+          {
+            "id": "i4",
+            "file": "IMG_3411",
+            "card": "3",
+            "time": "10:02:51",
+            "subject": "Hana Sato · 1A, eyes closed",
+            "status": "Retake",
+            "tone": "danger"
+          }
+        ]
+      },
+      "assign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "who": {
+            "component": "selectField",
+            "_label": "Match to",
+            "options": {
+              "s1": {
+                "_label": "Eli Brooks · 3B"
+              },
+              "s2": {
+                "_label": "Grace Hale · 3B"
+              },
+              "s3": {
+                "_label": "Owen Hale · 1A"
+              }
+            },
+            "value": "s1",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "go": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Match"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The shoot"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Matched, unmatched and retakes"
+    },
+    {
+      "path": "children.show.value",
+      "description": "Which images to show"
+    },
+    {
+      "path": "children.images.items",
+      "description": "The images: records { id, file, card, time, subject, status, tone }"
+    },
+    {
+      "path": "children.assign.children.go.on.press",
+      "description": "Match the selected image to the subject"
+    }
+  ],
+  "summary": "Matching photos to subjects for volume photography: each image with the subject it is matched to, and the unmatched",
+  "category": "data",
+  "purposes": [
+    "match school photos to students",
+    "find photos with no subject matched",
+    "fix a photo matched to the wrong subject"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:652165acf4391061e54bf5caf60d66bb08fbb581665c37093a6d78058e188db7"
+  }
+}

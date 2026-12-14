@@ -1,0 +1,243 @@
+{
+  "@part": {
+    "id": "d361262b-14d3-5826-99ac-a59b05fbb3da",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Incident 26-0418"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 Dec 2026, 11:52 · patroller Jess Kaur"
+          }
+        }
+      },
+      "guest": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Guest",
+            "value": "Owen Marsh"
+          },
+          "age": {
+            "component": "numberField",
+            "_label": "Age",
+            "value": 34
+          },
+          "pass": {
+            "component": "textField",
+            "_label": "Pass",
+            "value": "40-22871"
+          },
+          "ability": {
+            "component": "selectField",
+            "_label": "Ability",
+            "options": {
+              "beg": {
+                "_label": "Beginner"
+              },
+              "int": {
+                "_label": "Intermediate"
+              },
+              "adv": {
+                "_label": "Advanced"
+              }
+            },
+            "value": "int"
+          }
+        }
+      },
+      "place": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "trail": {
+            "component": "selectField",
+            "_label": "Trail",
+            "options": {
+              "t1": {
+                "_label": "Easy Street"
+              },
+              "t2": {
+                "_label": "Ridgeline"
+              },
+              "t3": {
+                "_label": "Bear Glades"
+              },
+              "t4": {
+                "_label": "Summit Bowl"
+              }
+            },
+            "value": "t2"
+          },
+          "spot": {
+            "component": "textField",
+            "_label": "Where on the trail",
+            "value": "Below the second roller, skier's left"
+          },
+          "surface": {
+            "component": "selectField",
+            "_label": "Surface",
+            "options": {
+              "groom": {
+                "_label": "Groomed"
+              },
+              "pack": {
+                "_label": "Packed powder"
+              },
+              "ice": {
+                "_label": "Icy"
+              },
+              "moguls": {
+                "_label": "Moguls"
+              }
+            },
+            "value": "ice"
+          },
+          "vis": {
+            "component": "selectField",
+            "_label": "Visibility",
+            "options": {
+              "good": {
+                "_label": "Good"
+              },
+              "flat": {
+                "_label": "Flat light"
+              },
+              "poor": {
+                "_label": "Poor"
+              }
+            },
+            "value": "flat"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Where it happened",
+        "lat": 39.61,
+        "lng": -106.36,
+        "zoom": 15,
+        "markers": {
+          "inc": {
+            "lat": 39.612,
+            "lng": -106.358,
+            "_label": "Incident 26-0418"
+          }
+        }
+      },
+      "care": {
+        "component": "textareaField",
+        "_label": "Injury and care",
+        "rows": 3,
+        "value": "Suspected left wrist fracture. Splinted, sling, ice. Alert, no head injury."
+      },
+      "out": {
+        "component": "segmented",
+        "_label": "Left the hill",
+        "value": "sled",
+        "options": {
+          "self": {
+            "_label": "Own way"
+          },
+          "sled": {
+            "_label": "Toboggan to clinic"
+          },
+          "amb": {
+            "_label": "Ambulance"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "witness": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Add witness"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save report",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The incident number"
+    },
+    {
+      "path": "children.guest.children",
+      "description": "The injured guest"
+    },
+    {
+      "path": "children.place.children",
+      "description": "The trail, the spot and the conditions"
+    },
+    {
+      "path": "children.map.markers",
+      "description": "Where it happened: { key: { lat, lng, _label } }"
+    },
+    {
+      "path": "children.care.value",
+      "description": "The injury and the care given"
+    },
+    {
+      "path": "children.out.value",
+      "description": "How the guest left the hill"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the report"
+    }
+  ],
+  "summary": "An accident report on the hill: the injured guest, where it happened on the trail map, the injury, care and transport",
+  "category": "forms",
+  "purposes": [
+    "report a ski accident with its location on the mountain",
+    "record the injury and first aid given by patrol",
+    "record how an injured guest left the hill"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cf30dcb8f5ff008991845c1415c369019a81817810f97c4234af62816832b449"
+  }
+}

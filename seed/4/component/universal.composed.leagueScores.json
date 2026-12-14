@@ -1,0 +1,265 @@
+{
+  "@part": {
+    "id": "cd49751e-5637-58d6-a274-ad7a7a1c2961",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "league": {
+            "component": "selectField",
+            "_label": "League",
+            "options": {
+              "tue": {
+                "_label": "Tuesday mixed"
+              },
+              "thu": {
+                "_label": "Thursday men's"
+              },
+              "sat": {
+                "_label": "Saturday youth"
+              }
+            },
+            "value": "tue",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "week": {
+            "component": "selectField",
+            "_label": "Week",
+            "options": {
+              "w11": {
+                "_label": "Week 11 · 9 Dec"
+              },
+              "w12": {
+                "_label": "Week 12 · 16 Dec"
+              }
+            },
+            "value": "w11",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "check": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "1 bowler is missing games",
+        "_text": "Lane 14 lost power after game 1. Enter Ines Park's games 2 and 3 from the recap sheet."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "games": {
+            "component": "stat",
+            "_label": "Games imported",
+            "value": 118
+          },
+          "high": {
+            "component": "stat",
+            "_label": "High game",
+            "value": 236
+          },
+          "series": {
+            "component": "stat",
+            "_label": "High series",
+            "value": 635
+          }
+        }
+      },
+      "scores": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Bowler",
+            "field": "name",
+            "width": "2fr"
+          },
+          "team": {
+            "_title": "Team",
+            "field": "team"
+          },
+          "g1": {
+            "_title": "G1",
+            "field": "g1",
+            "format": "number",
+            "align": "end"
+          },
+          "g2": {
+            "_title": "G2",
+            "field": "g2",
+            "format": "number",
+            "align": "end"
+          },
+          "g3": {
+            "_title": "G3",
+            "field": "g3",
+            "format": "number",
+            "align": "end"
+          },
+          "series": {
+            "_title": "Series",
+            "field": "series",
+            "format": "number",
+            "align": "end"
+          },
+          "hdcp": {
+            "_title": "Hdcp",
+            "field": "hdcp",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "b1",
+            "name": "Dana Wolfe",
+            "team": "Pin Pals",
+            "g1": 212,
+            "g2": 189,
+            "g3": 224,
+            "series": 625,
+            "hdcp": 21,
+            "status": "+37 over average",
+            "tone": "success"
+          },
+          {
+            "id": "b2",
+            "name": "Marcus Bell",
+            "team": "Pin Pals",
+            "g1": 168,
+            "g2": 181,
+            "g3": 155,
+            "series": 504,
+            "hdcp": 44,
+            "status": "9 under average",
+            "tone": "neutral"
+          },
+          {
+            "id": "b3",
+            "name": "Rosa Diaz",
+            "team": "Split Happens",
+            "g1": 143,
+            "g2": 160,
+            "g3": 171,
+            "series": 474,
+            "hdcp": 61,
+            "status": "+18 over average",
+            "tone": "success"
+          },
+          {
+            "id": "b4",
+            "name": "Theo Lindqvist",
+            "team": "Split Happens",
+            "g1": 201,
+            "g2": 236,
+            "g3": 198,
+            "series": 635,
+            "hdcp": 13,
+            "status": "+20 over average",
+            "tone": "success"
+          },
+          {
+            "id": "b5",
+            "name": "Ines Park",
+            "team": "Lane Rangers",
+            "g1": 129,
+            "g2": null,
+            "g3": null,
+            "series": 129,
+            "hdcp": 73,
+            "status": "Missing games 2, 3",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "import": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Import from lanes",
+            "icon": "download"
+          },
+          "post": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Post the week"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The league and week"
+    },
+    {
+      "path": "children.check",
+      "description": "Shown when bowlers are missing games"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Games imported, high game and high series"
+    },
+    {
+      "path": "children.scores.items",
+      "description": "Each bowler: records { id, name, team, g1, g2, g3, series, hdcp, status, tone }"
+    },
+    {
+      "path": "children.actions.children.post.on.press",
+      "description": "Post the week to the standings"
+    }
+  ],
+  "summary": "A bowling league night's scores from the scoring system: each bowler's games, series, handicap and games to check",
+  "category": "data",
+  "purposes": [
+    "import weekly bowling league scores",
+    "review each bowler's games and series for the week",
+    "fix scores the lane system missed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:648c9d6050c8bf6a0321c47c4853c384b6a0c2fc4b669bb9791a7d6f82ee2b19"
+  }
+}

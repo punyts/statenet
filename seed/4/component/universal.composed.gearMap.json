@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "ad98338e-d1ad-5aa5-8431-6e9d3759f5fb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "strings": {
+            "component": "stat",
+            "_label": "Strings set",
+            "value": 18
+          },
+          "traps": {
+            "component": "stat",
+            "_label": "Traps",
+            "value": 540
+          },
+          "due": {
+            "component": "stat",
+            "_label": "Due to haul",
+            "value": 5
+          },
+          "lost": {
+            "component": "stat",
+            "_label": "Missing",
+            "value": 1
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Gear in the water",
+        "lat": 43.82,
+        "lng": -69.18,
+        "zoom": 11,
+        "markers": {
+          "s1": {
+            "lat": 43.84,
+            "lng": -69.21,
+            "_label": "String 4 · 30 traps"
+          },
+          "s2": {
+            "lat": 43.81,
+            "lng": -69.15,
+            "_label": "String 7 · 30 traps"
+          },
+          "s3": {
+            "lat": 43.79,
+            "lng": -69.19,
+            "_label": "String 11 · 30 traps"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "string": {
+            "_title": "String",
+            "field": "string"
+          },
+          "where": {
+            "_title": "Where",
+            "field": "where",
+            "width": "2fr"
+          },
+          "set": {
+            "_title": "Set",
+            "field": "set"
+          },
+          "soak": {
+            "_title": "Soak, days",
+            "field": "soak",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "g1",
+            "string": "4",
+            "where": "Off Pemaquid ledge, 22 fathoms",
+            "set": "9 Dec",
+            "soak": 5,
+            "status": "Haul today",
+            "tone": "warning"
+          },
+          {
+            "id": "g2",
+            "string": "7",
+            "where": "East of the bell buoy, 18 fathoms",
+            "set": "11 Dec",
+            "soak": 3,
+            "status": "Soaking",
+            "tone": "neutral"
+          },
+          {
+            "id": "g3",
+            "string": "11",
+            "where": "Outer channel, 30 fathoms",
+            "set": "6 Dec",
+            "soak": 8,
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "g4",
+            "string": "15",
+            "where": "Last at the shoal, 25 fathoms",
+            "set": "2 Dec",
+            "soak": 12,
+            "status": "Missing after storm",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "haul": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a haul"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Strings, traps, due and missing"
+    },
+    {
+      "path": "children.map.markers",
+      "description": "Where each string is set: { key: { lat, lng, _label } }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The strings: records { id, string, where, set, soak, status, tone }"
+    },
+    {
+      "path": "children.actions.children.haul.on.press",
+      "description": "Log a haul of a string"
+    }
+  ],
+  "summary": "Fishing gear in the water on a map: each string of traps or nets with where it was set, its soak time and haul status",
+  "category": "data",
+  "purposes": [
+    "see where fishing gear is set",
+    "track the soak time of traps in the water",
+    "plan which gear to haul next"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cc11d7776ffd011417d77f703192e7c3679c9f1e9a8b013b0752263dc99b7a00"
+  }
+}

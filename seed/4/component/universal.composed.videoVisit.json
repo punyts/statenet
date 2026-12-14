@@ -1,0 +1,244 @@
+{
+  "@part": {
+    "id": "2c320376-6975-5d30-b485-16179addc0d7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "t": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Video visit · Marcus Bell"
+              },
+              "sub": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Follow-up, anxiety · 25 min · started 10:02"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "live": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "Live 12:41"
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "video": {
+            "component": "panel",
+            "padding": "none",
+            "placement": {
+              "span": 2
+            },
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "frame": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "row",
+                  "overflow": "scroll"
+                },
+                "children": {
+                  "plan": {
+                    "component": "drawing",
+                    "_title": "Video",
+                    "fit": "width",
+                    "viewBox": {
+                      "x": 0,
+                      "y": 0,
+                      "width": 640,
+                      "height": 360
+                    },
+                    "placement": {
+                      "grow": 1,
+                      "minWidth": "18rem"
+                    },
+                    "children": {
+                      "bg": {
+                        "component": "rect",
+                        "x": 0,
+                        "y": 0,
+                        "width": 640,
+                        "height": 360,
+                        "fill": "{color.surface.sunken}",
+                        "stroke": "{color.border.strong}"
+                      },
+                      "who": {
+                        "component": "drawText",
+                        "x": 320,
+                        "y": 180,
+                        "_text": "Marcus Bell",
+                        "fontSize": 20,
+                        "fill": "{color.text.base}",
+                        "anchor": "middle"
+                      },
+                      "self": {
+                        "component": "rect",
+                        "x": 480,
+                        "y": 250,
+                        "width": 144,
+                        "height": 96,
+                        "fill": "{color.surface.raised}",
+                        "stroke": "{color.border.strong}"
+                      },
+                      "me": {
+                        "component": "drawText",
+                        "x": 552,
+                        "y": 300,
+                        "_text": "You",
+                        "fontSize": 12,
+                        "fill": "{color.text.muted}",
+                        "anchor": "middle"
+                      }
+                    }
+                  }
+                }
+              },
+              "controls": {
+                "component": "toolbar",
+                "align": "center",
+                "overflow": "wrap",
+                "children": {
+                  "mute": {
+                    "component": "button",
+                    "variant": "outline",
+                    "_title": "Mute"
+                  },
+                  "cam": {
+                    "component": "button",
+                    "variant": "outline",
+                    "_title": "Camera off"
+                  },
+                  "share": {
+                    "component": "button",
+                    "variant": "outline",
+                    "_title": "Share screen"
+                  },
+                  "end": {
+                    "component": "button",
+                    "variant": "solid",
+                    "_title": "End visit",
+                    "tone": "danger"
+                  }
+                }
+              }
+            }
+          },
+          "chart": {
+            "component": "card",
+            "_title": "Chart",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "facts": {
+                "component": "descriptionList",
+                "record": {
+                  "meds": "Sertraline 50 mg daily",
+                  "last": "16 Nov, in person",
+                  "gad": "9, was 14"
+                },
+                "items": {
+                  "meds": {
+                    "_term": "Medications",
+                    "field": "meds"
+                  },
+                  "last": {
+                    "_term": "Last visit",
+                    "field": "last"
+                  },
+                  "gad": {
+                    "_term": "GAD-7",
+                    "field": "gad"
+                  }
+                },
+                "stackBelow": "none"
+              },
+              "note": {
+                "component": "textareaField",
+                "_label": "Visit note",
+                "rows": 5,
+                "value": "Sleeping better. Using breathing exercises before work."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.t.children.name._text",
+      "description": "The visit and patient"
+    },
+    {
+      "path": "children.head.children.live._text",
+      "description": "How long the visit has run"
+    },
+    {
+      "path": "children.body.children.video.children.controls.children.end.on.press",
+      "description": "End the visit"
+    },
+    {
+      "path": "children.body.children.chart.children.facts.record",
+      "description": "Chart facts shown beside the video"
+    },
+    {
+      "path": "children.body.children.chart.children.note.value",
+      "description": "The note written during the visit"
+    }
+  ],
+  "summary": "A video visit: the patient on video with the clinician's own view, the visit's chart beside it, and controls",
+  "category": "forms",
+  "purposes": [
+    "hold a telehealth video visit with a patient",
+    "see the chart beside the video during a visit",
+    "note a telehealth visit while it runs"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3031d3f45cfbeb6ef7ddc984cb7156ad0ab8cfd3938b2ea507fc210bde5759fe"
+  }
+}

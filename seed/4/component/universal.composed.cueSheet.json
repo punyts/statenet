@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "9f117ed2-5448-50c3-97d5-2ef72f346e82",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cue sheet · Northern Lines, episode 3"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Kestrel Pictures · 44:12 · first aired 8 Jan 2027"
+          }
+        }
+      },
+      "cues": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "no": {
+            "_title": "Cue",
+            "field": "no"
+          },
+          "title": {
+            "_title": "Title",
+            "field": "title",
+            "width": "2fr"
+          },
+          "use": {
+            "_title": "Use",
+            "field": "use"
+          },
+          "time": {
+            "_title": "Timing",
+            "field": "time"
+          },
+          "writers": {
+            "_title": "Writers (society, %)",
+            "field": "writers",
+            "width": "2fr"
+          },
+          "pub": {
+            "_title": "Publisher",
+            "field": "pub",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "c1",
+            "no": "1M1",
+            "title": "Northern Lines main title",
+            "use": "Main title",
+            "time": "0:42",
+            "writers": "J. Halvorsen (ASCAP, 100)",
+            "pub": "Kestrel Songs (ASCAP)"
+          },
+          {
+            "id": "c2",
+            "no": "1M2",
+            "title": "Harbor at dawn",
+            "use": "Background instrumental",
+            "time": "1:58",
+            "writers": "J. Halvorsen (ASCAP, 100)",
+            "pub": "Kestrel Songs (ASCAP)"
+          },
+          {
+            "id": "c3",
+            "no": "2M1",
+            "title": "Paper boats",
+            "use": "Visual vocal",
+            "time": "0:31",
+            "writers": "M. Ruiz (BMI, 50), T. Grant (BMI, 50)",
+            "pub": "Lowfield Music (BMI)"
+          },
+          {
+            "id": "c4",
+            "no": "4M3",
+            "title": "Northern Lines end credits",
+            "use": "End title",
+            "time": "0:55",
+            "writers": "J. Halvorsen (ASCAP, 100)",
+            "pub": "Kestrel Songs (ASCAP)"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "cues": {
+            "component": "stat",
+            "_label": "Cues",
+            "value": 4
+          },
+          "music": {
+            "component": "stat",
+            "_label": "Music",
+            "value": 4.1,
+            "_unit": "min"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "file": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "File with the societies",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The production and episode"
+    },
+    {
+      "path": "children.cues.items",
+      "description": "The cues: records { id, no, title, use, time, writers, pub }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Cues and total music time"
+    },
+    {
+      "path": "children.actions.children.file.on.press",
+      "description": "File the cue sheet"
+    }
+  ],
+  "summary": "A music cue sheet: each cue with its timing, use, title, writers, publishers and their society shares",
+  "category": "forms",
+  "purposes": [
+    "file a music cue sheet for a production",
+    "list each music cue with its timing and use",
+    "record writers and publishers of the music used"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8feab362e3ecaf6ba409c8403e5ee9e794cdbdb8801592316edaafd63146566f"
+  }
+}

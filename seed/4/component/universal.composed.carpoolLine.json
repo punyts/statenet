@@ -1,0 +1,170 @@
+{
+  "@part": {
+    "id": "d804a24f-0995-57bc-9738-5295427eb873",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tag": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "field": {
+            "component": "numberField",
+            "_label": "Car tag",
+            "value": 214,
+            "placement": {
+              "grow": 1,
+              "minWidth": "8rem"
+            }
+          },
+          "call": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Call",
+            "icon": "arrow-right"
+          }
+        }
+      },
+      "called": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Tag 214 · cone 3",
+        "_text": "Mateo Rossi (grade 2, Ms Patel) and Lucia Rossi (grade 4, Mr Grant)."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "waiting": {
+            "component": "stat",
+            "_label": "Waiting",
+            "value": 47
+          },
+          "called": {
+            "component": "stat",
+            "_label": "Called",
+            "value": 12
+          },
+          "gone": {
+            "component": "stat",
+            "_label": "Gone",
+            "value": 186
+          }
+        }
+      },
+      "queue": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "kids": {
+            "_title": "Students",
+            "field": "kids",
+            "width": "2fr"
+          },
+          "cone": {
+            "_title": "Cone",
+            "field": "cone"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "q1",
+            "tag": "214",
+            "kids": "Mateo and Lucia Rossi",
+            "cone": "3",
+            "status": "Called",
+            "tone": "info"
+          },
+          {
+            "id": "q2",
+            "tag": "087",
+            "kids": "Hana Sato",
+            "cone": "1",
+            "status": "At the cone",
+            "tone": "success"
+          },
+          {
+            "id": "q3",
+            "tag": "331",
+            "kids": "Eli Brooks",
+            "cone": "2",
+            "status": "Called",
+            "tone": "info"
+          },
+          {
+            "id": "q4",
+            "tag": "150",
+            "kids": "Grace and Owen Hale",
+            "cone": "",
+            "status": "Not in line",
+            "tone": "neutral"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tag.children.field.value",
+      "description": "The car tag called"
+    },
+    {
+      "path": "children.tag.children.call.on.press",
+      "description": "Call the tag's students to a cone"
+    },
+    {
+      "path": "children.called",
+      "description": "The students called and their cone"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Students waiting, called and gone"
+    },
+    {
+      "path": "children.queue.items",
+      "description": "The line: records { id, tag, kids, cone, status, tone }"
+    }
+  ],
+  "summary": "A carpool dismissal line: the car tag called, the students for it sent to the cone, and who is still waiting",
+  "category": "forms",
+  "purposes": [
+    "call students to the car line at dismissal",
+    "match a car tag to the students it picks up",
+    "see which students are still waiting at dismissal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0070bfd47643b46c2c5e19b3760c64be2a40c26f5df578ac76668dbbb4a36ea8"
+  }
+}

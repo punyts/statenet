@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "cf8868c8-94a9-5aa6-8516-e64913bc7d8c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "stepper": {
+        "component": "stepper",
+        "active": "check",
+        "completed": [
+          "period"
+        ],
+        "steps": {
+          "period": {
+            "_label": "Period"
+          },
+          "check": {
+            "_label": "Check"
+          },
+          "file": {
+            "_label": "File"
+          },
+          "send": {
+            "_label": "Send"
+          }
+        }
+      },
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "November 2026 reporting"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Data furnisher Lakeshore Community Lending · 2,418 accounts"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "ok": {
+            "component": "stat",
+            "_label": "Ready",
+            "value": 2391
+          },
+          "errors": {
+            "component": "stat",
+            "_label": "Errors",
+            "value": 9
+          },
+          "warnings": {
+            "component": "stat",
+            "_label": "Warnings",
+            "value": 18
+          }
+        }
+      },
+      "issues": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "acct": {
+            "_title": "Account",
+            "field": "acct"
+          },
+          "field": {
+            "_title": "Field",
+            "field": "field"
+          },
+          "issue": {
+            "_title": "Problem",
+            "field": "issue",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "e1",
+            "acct": "…4471",
+            "field": "Account status",
+            "issue": "Status 13 (paid) with a balance above zero",
+            "status": "Error",
+            "tone": "danger"
+          },
+          {
+            "id": "e2",
+            "acct": "…0918",
+            "field": "Date of first delinquency",
+            "issue": "Missing on a 60-day late account",
+            "status": "Error",
+            "tone": "danger"
+          },
+          {
+            "id": "e3",
+            "acct": "…2290",
+            "field": "Compliance condition",
+            "issue": "Dispute open; XB code not set",
+            "status": "Error",
+            "tone": "danger"
+          },
+          {
+            "id": "e4",
+            "acct": "…6610",
+            "field": "Address",
+            "issue": "No ZIP+4",
+            "status": "Warning",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "back": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Back"
+          },
+          "next": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Next: make the file",
+            "icon": "arrow-right",
+            "disabled": true
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.stepper.active",
+      "description": "The step shown: period, check, file or send"
+    },
+    {
+      "path": "children.head.children.name._text",
+      "description": "The reporting period"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Accounts ready, with errors and with warnings"
+    },
+    {
+      "path": "children.issues.items",
+      "description": "The problems: records { id, acct, field, issue, status, tone }"
+    },
+    {
+      "path": "children.actions.children.next.disabled",
+      "description": "True while errors remain"
+    }
+  ],
+  "summary": "Creating a Metro 2 credit reporting file in steps: the period, accounts checked for errors, then the file to send",
+  "category": "forms",
+  "purposes": [
+    "create a Metro 2 file for the credit bureaus",
+    "check accounts for reporting errors before sending",
+    "send a monthly credit reporting file"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a6fa5c389082a1bc3d418c8371e3a026e089852b17295da2fa10b5f42e5af00c"
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "@part": {
+    "id": "e10a7831-8228-53f6-a703-c5a9fa9d1420",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "t": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Proof v3 · spring menu poster"
+              },
+              "sub": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Juniper & Rye · sent by Lola Kim 12 Dec"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "state": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Changes asked"
+          }
+        }
+      },
+      "art": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Proof",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 480,
+              "height": 640
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "18rem"
+            },
+            "children": {
+              "page": {
+                "component": "rect",
+                "x": 40,
+                "y": 20,
+                "width": 400,
+                "height": 600,
+                "fill": "{color.surface.base}",
+                "stroke": "{color.border.strong}"
+              },
+              "title": {
+                "component": "drawText",
+                "x": 240,
+                "y": 110,
+                "_text": "SPRING MENU",
+                "fontSize": 34,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "photo": {
+                "component": "rect",
+                "x": 80,
+                "y": 150,
+                "width": 320,
+                "height": 220,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "list": {
+                "component": "drawText",
+                "x": 240,
+                "y": 430,
+                "_text": "Asparagus tart · Lamb shoulder · Rhubarb fool",
+                "fontSize": 13,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "foot": {
+                "component": "drawText",
+                "x": 240,
+                "y": 580,
+                "_text": "juniperandrye.example · Thu to Sun",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "p1": {
+                "component": "circle",
+                "cx": 392,
+                "cy": 96,
+                "r": 14,
+                "fill": "{color.danger.base}"
+              },
+              "n1": {
+                "component": "drawText",
+                "x": 392,
+                "y": 101,
+                "_text": "1",
+                "fontSize": 13,
+                "fill": "{color.surface.base}",
+                "anchor": "middle"
+              },
+              "p2": {
+                "component": "circle",
+                "cx": 400,
+                "cy": 160,
+                "r": 14,
+                "fill": "{color.danger.base}"
+              },
+              "n2": {
+                "component": "drawText",
+                "x": 400,
+                "y": 165,
+                "_text": "2",
+                "fontSize": 13,
+                "fill": "{color.surface.base}",
+                "anchor": "middle"
+              },
+              "p3": {
+                "component": "circle",
+                "cx": 240,
+                "cy": 452,
+                "r": 14,
+                "fill": "{color.success.base}"
+              },
+              "n3": {
+                "component": "drawText",
+                "x": 240,
+                "y": 457,
+                "_text": "3",
+                "fontSize": 13,
+                "fill": "{color.surface.base}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "comments": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "pin": {
+            "_title": "Pin",
+            "field": "pin"
+          },
+          "who": {
+            "_title": "Who",
+            "field": "who"
+          },
+          "text": {
+            "_title": "Comment",
+            "field": "text",
+            "width": "3fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "c1",
+            "pin": "1",
+            "who": "Client",
+            "text": "Title a little smaller; it crowds the edge.",
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "c2",
+            "pin": "2",
+            "who": "Client",
+            "text": "Use the photo of the tart instead.",
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "c3",
+            "pin": "3",
+            "who": "Lola",
+            "text": "Dish names updated to the final menu.",
+            "status": "Resolved",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "changes": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Ask for changes"
+          },
+          "approve": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.t.children.name._text",
+      "description": "The proof and its version"
+    },
+    {
+      "path": "children.art.children.plan.children",
+      "description": "The artwork and its pins"
+    },
+    {
+      "path": "children.comments.items",
+      "description": "The comments by pin: records { id, pin, who, text, status, tone }"
+    },
+    {
+      "path": "children.actions.children.approve.on.press",
+      "description": "Approve the proof"
+    }
+  ],
+  "summary": "Comments pinned on artwork: the proof with numbered pins, each pin's comment thread, and approve or ask for changes",
+  "category": "content",
+  "purposes": [
+    "comment on a design proof with pins",
+    "see each pinned comment on artwork",
+    "approve a proof or request changes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:62169d6d1905d7a0fec7f868891db164857e3b45713317878053c52ff3a82d70"
+  }
+}

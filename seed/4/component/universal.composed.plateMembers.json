@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "7016a6b2-7d9d-58af-8721-b264bd300769",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "reads": {
+            "component": "stat",
+            "_label": "Reads today",
+            "value": 486
+          },
+          "members": {
+            "component": "stat",
+            "_label": "Members",
+            "value": 352
+          },
+          "lapsed": {
+            "component": "stat",
+            "_label": "Lapsed",
+            "value": 9
+          },
+          "unknown": {
+            "component": "stat",
+            "_label": "Not matched",
+            "value": 41
+          }
+        }
+      },
+      "show": {
+        "component": "segmented",
+        "_label": "Show",
+        "value": "all",
+        "options": {
+          "all": {
+            "_label": "All"
+          },
+          "lapsed": {
+            "_label": "Lapsed"
+          },
+          "none": {
+            "_label": "Not matched"
+          }
+        }
+      },
+      "reads": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "plate": {
+            "_title": "Plate",
+            "field": "plate"
+          },
+          "lane": {
+            "_title": "Lane",
+            "field": "lane"
+          },
+          "member": {
+            "_title": "Member",
+            "field": "member",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "11:04",
+            "plate": "7KXR214",
+            "lane": "1",
+            "member": "Marisol Vega · Unlimited Plus",
+            "status": "Member",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "time": "11:03",
+            "plate": "5TMP9O3",
+            "lane": "2",
+            "member": "Maybe 5TMP903 · Owen Marsh",
+            "status": "Misread?",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "time": "11:01",
+            "plate": "8BBL551",
+            "lane": "1",
+            "member": "Theo Lindqvist · Basic, card declined",
+            "status": "Lapsed",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "time": "10:59",
+            "plate": "6QRS028",
+            "lane": "2",
+            "member": "—",
+            "status": "Pay at the gate",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "fix": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Fix the plate"
+          },
+          "sell": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Offer membership"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Reads, members, lapsed and not matched"
+    },
+    {
+      "path": "children.show.value",
+      "description": "Which reads to show"
+    },
+    {
+      "path": "children.reads.items",
+      "description": "The reads: records { id, time, plate, lane, member, status, tone }"
+    },
+    {
+      "path": "children.actions.children.fix.on.press",
+      "description": "Correct a misread plate"
+    }
+  ],
+  "summary": "Plate reads at a car wash matched to members: each read with its plate, the member and plan, and reads not matched",
+  "category": "data",
+  "purposes": [
+    "match license plate reads to wash club members",
+    "find cars washing on a lapsed membership",
+    "fix a misread plate on a member's car"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f57f2be651715d3ca24fdead8ee673f55695b7b5516da03e313b60d04bb71fe"
+  }
+}

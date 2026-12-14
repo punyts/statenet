@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "aa796776-b987-52ed-be17-d46db5a43aff",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Journal entry 1187"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 Dec 2026, 4:12 pm · 88 Birch Hollow Rd · loan signing"
+          }
+        }
+      },
+      "act": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "act": {
+            "component": "selectField",
+            "_label": "Act",
+            "options": {
+              "ack": {
+                "_label": "Acknowledgment"
+              },
+              "jurat": {
+                "_label": "Jurat"
+              },
+              "copy": {
+                "_label": "Copy certification"
+              }
+            },
+            "value": "ack"
+          },
+          "doc": {
+            "component": "textField",
+            "_label": "Document",
+            "value": "Deed of trust, 14 pages"
+          }
+        }
+      },
+      "signer": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Signer",
+            "value": "Priya Natarajan"
+          },
+          "id": {
+            "component": "selectField",
+            "_label": "ID",
+            "options": {
+              "dl": {
+                "_label": "Driver licence"
+              },
+              "pass": {
+                "_label": "Passport"
+              }
+            },
+            "value": "dl"
+          },
+          "num": {
+            "component": "textField",
+            "_label": "ID number",
+            "value": "D428-1193-77"
+          },
+          "exp": {
+            "component": "dateField",
+            "_label": "ID expires",
+            "value": "2029-03-02"
+          }
+        }
+      },
+      "fee": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "fee": {
+            "component": "numberField",
+            "_label": "Fee, $",
+            "value": 15
+          },
+          "travel": {
+            "component": "numberField",
+            "_label": "Travel fee, $",
+            "value": 75
+          }
+        }
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Signer's signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "thumb": {
+        "component": "checkField",
+        "_label": "Thumbprint taken",
+        "checked": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save entry",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The journal entry number"
+    },
+    {
+      "path": "children.act.children",
+      "description": "The notarial act and document"
+    },
+    {
+      "path": "children.signer.children",
+      "description": "The signer and their ID"
+    },
+    {
+      "path": "children.fee.children",
+      "description": "The fees charged"
+    },
+    {
+      "path": "children.sign",
+      "description": "The signer's signature"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the journal entry"
+    }
+  ],
+  "summary": "A notary journal entry at the signing: the act, document, signer and ID, the fee, thumbprint and signature",
+  "category": "forms",
+  "purposes": [
+    "record a notarial act in the notary journal",
+    "log the signer's ID for a notarization",
+    "take the signer's signature and thumbprint in the journal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3c44283d0ce5f7adb3e477e5c6d9dd92d2a5a152e15836e26630079bf64d5cdc"
+  }
+}

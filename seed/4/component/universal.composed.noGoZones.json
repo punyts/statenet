@@ -1,0 +1,120 @@
+{
+  "@part": {
+    "id": "ac50bab3-285f-59ee-9c76-a2f27cbefa1b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "state": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Today: stay inside the breakwater after 15:00",
+        "_text": "Small craft advisory from 15:00; winds 20 knots from the west."
+      },
+      "map": {
+        "component": "map",
+        "_label": "Where you may go",
+        "lat": 27.77,
+        "lng": -82.63,
+        "zoom": 13,
+        "markers": {
+          "dock": {
+            "lat": 27.771,
+            "lng": -82.629,
+            "_label": "Our dock, return by 17:00"
+          },
+          "fuel": {
+            "lat": 27.776,
+            "lng": -82.622,
+            "_label": "Fuel dock"
+          },
+          "nowake": {
+            "lat": 27.768,
+            "lng": -82.617,
+            "_label": "No wake, manatee zone"
+          },
+          "nogo": {
+            "lat": 27.758,
+            "lng": -82.64,
+            "_label": "No go: shoal, under 2 ft at low tide"
+          },
+          "channel": {
+            "lat": 27.782,
+            "lng": -82.611,
+            "_label": "Shipping channel: cross only"
+          }
+        }
+      },
+      "rules": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "rule": {
+            "_title": "Rule",
+            "field": "rule",
+            "width": "3fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "rule": "Stay north of the green day markers; the shoal south of them is no-go."
+          },
+          {
+            "id": "r2",
+            "rule": "Idle speed in the manatee zone, November to April."
+          },
+          {
+            "id": "r3",
+            "rule": "Cross the shipping channel at right angles; never anchor in it."
+          },
+          {
+            "id": "r4",
+            "rule": "Back at the dock by 17:00 or call us on channel 68."
+          }
+        ]
+      },
+      "sign": {
+        "component": "checkField",
+        "_label": "I was shown the area map and the rules",
+        "checked": false
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.state",
+      "description": "Today's limits and weather"
+    },
+    {
+      "path": "children.map.markers",
+      "description": "The dock, fuel and zones: { key: { lat, lng, _label } }"
+    },
+    {
+      "path": "children.rules.items",
+      "description": "The rules: records { id, rule }"
+    },
+    {
+      "path": "children.sign.checked",
+      "description": "The renter confirms the briefing"
+    }
+  ],
+  "summary": "An area map for boat renters: where they may go, the no-go and no-wake zones, fuel and return, and today's limits",
+  "category": "content",
+  "purposes": [
+    "show renters where they may take a boat",
+    "mark no-go and no-wake zones on a map",
+    "brief a renter before they leave the dock"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8687e67a5c554713ac14421f7dd2c34c4b65c72aa00e645bf1419118c6468e35"
+  }
+}

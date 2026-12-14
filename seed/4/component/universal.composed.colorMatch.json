@@ -1,0 +1,261 @@
+{
+  "@part": {
+    "id": "45ad5a1b-5505-56d0-b33a-b30e86735423",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "read": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "swatch": {
+            "component": "drawing",
+            "_title": "Color read",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 48,
+              "height": 48
+            },
+            "placement": {
+              "minWidth": "3rem"
+            },
+            "children": {
+              "chip": {
+                "component": "rect",
+                "x": 0,
+                "y": 0,
+                "width": 48,
+                "height": 48,
+                "fill": "#7a8f8a",
+                "stroke": "{color.border.strong}"
+              }
+            }
+          },
+          "info": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "label",
+                "_text": "Sample read · L 57.2 a −6.1 b 1.8"
+              },
+              "sub": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Chip from the customer, matte"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          }
+        }
+      },
+      "matches": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "name": {
+            "_title": "Closest colors",
+            "field": "name",
+            "width": "2fr"
+          },
+          "de": {
+            "_title": "ΔE",
+            "field": "de",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "m1",
+            "name": "Sage Harbor 6204",
+            "de": "0.8",
+            "status": "Close match",
+            "tone": "success"
+          },
+          {
+            "id": "m2",
+            "name": "Lichen Gray 6211",
+            "de": "1.9",
+            "status": "Visible",
+            "tone": "warning"
+          },
+          {
+            "id": "m3",
+            "name": "Custom from the read",
+            "de": "0.3",
+            "status": "Best",
+            "tone": "success"
+          }
+        ]
+      },
+      "can": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "size": {
+            "component": "selectField",
+            "_label": "Can",
+            "options": {
+              "qt": {
+                "_label": "Quart"
+              },
+              "gal": {
+                "_label": "Gallon"
+              },
+              "g5": {
+                "_label": "5 gallon"
+              }
+            },
+            "value": "gal"
+          },
+          "base": {
+            "component": "selectField",
+            "_label": "Base",
+            "options": {
+              "b1": {
+                "_label": "Base 1, white"
+              },
+              "b2": {
+                "_label": "Base 2, pastel"
+              },
+              "b3": {
+                "_label": "Base 3, mid"
+              }
+            },
+            "value": "b2"
+          }
+        }
+      },
+      "formula": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "colorant": {
+            "_title": "Colorant",
+            "field": "colorant",
+            "width": "2fr"
+          },
+          "oz": {
+            "_title": "oz",
+            "field": "oz",
+            "format": "number",
+            "align": "end"
+          },
+          "y": {
+            "_title": "48ths",
+            "field": "y",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "f1",
+            "colorant": "B · lamp black",
+            "oz": 0,
+            "y": 22
+          },
+          {
+            "id": "f2",
+            "colorant": "L · raw umber",
+            "oz": 1,
+            "y": 6
+          },
+          {
+            "id": "f3",
+            "colorant": "D · phthalo green",
+            "oz": 0,
+            "y": 9
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save for the customer"
+          },
+          "dispense": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Dispense"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.read.children.swatch.children.chip.fill",
+      "description": "The color read"
+    },
+    {
+      "path": "children.matches.items",
+      "description": "The closest colors: records { id, name, de, status, tone }"
+    },
+    {
+      "path": "children.can.children",
+      "description": "The can size and base"
+    },
+    {
+      "path": "children.formula.items",
+      "description": "The formula: records { id, colorant, oz, y (48ths of an ounce) }"
+    },
+    {
+      "path": "children.actions.children.dispense.on.press",
+      "description": "Send the formula to the dispenser"
+    }
+  ],
+  "summary": "A paint color match: the sample read, the closest colors, and the formula by colorant for the can size and base",
+  "category": "forms",
+  "purposes": [
+    "match a paint color from a customer sample",
+    "mix a paint formula by colorant for a can size",
+    "save a custom paint formula for the customer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eb98a14a2c26ab49992937b603c614e94306dcc27623945b17dd17b58c99fe13"
+  }
+}

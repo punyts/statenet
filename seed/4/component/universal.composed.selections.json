@@ -1,0 +1,227 @@
+{
+  "@part": {
+    "id": "b4cbefbe-7c1a-5b03-9705-76c70bd025e9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "room": {
+            "component": "selectField",
+            "_label": "Room",
+            "options": {
+              "all": {
+                "_label": "All rooms"
+              },
+              "kitchen": {
+                "_label": "Kitchen"
+              },
+              "primary": {
+                "_label": "Primary bath"
+              },
+              "powder": {
+                "_label": "Powder room"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "state": {
+            "component": "selectField",
+            "_label": "Status",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "open": {
+                "_label": "Waiting on client"
+              },
+              "ok": {
+                "_label": "Approved"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "room": {
+            "_title": "Room",
+            "field": "room"
+          },
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "spec": {
+            "_title": "Specification",
+            "field": "spec",
+            "width": "2fr"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "s1",
+            "room": "Kitchen",
+            "item": "Countertop",
+            "spec": "Quartz, honed, Calacatta-look, 3 cm",
+            "price": 6840,
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "s2",
+            "room": "Kitchen",
+            "item": "Pendants (3)",
+            "spec": "Ribbed glass, 8 in, aged brass",
+            "price": 1185,
+            "status": "Waiting on client",
+            "tone": "warning"
+          },
+          {
+            "id": "s3",
+            "room": "Primary bath",
+            "item": "Floor tile",
+            "spec": "Porcelain hex, 2 in, matte white",
+            "price": 920,
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "s4",
+            "room": "Primary bath",
+            "item": "Vanity faucet",
+            "spec": "Widespread, brushed nickel",
+            "price": 465,
+            "status": "Back-ordered",
+            "tone": "danger"
+          },
+          {
+            "id": "s5",
+            "room": "Powder room",
+            "item": "Wallpaper",
+            "spec": "Botanical, 3 rolls",
+            "price": 540,
+            "status": "Options sent",
+            "tone": "info"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "budget": {
+            "component": "stat",
+            "_label": "Budget",
+            "value": 18000,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "selected": {
+            "component": "stat",
+            "_label": "Selected",
+            "value": 9950,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "open": {
+            "component": "stat",
+            "_label": "Waiting on client",
+            "value": 2
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for approval",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The room and status shown"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The selections: records { id, room, item, spec, price, status, tone }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Budget, selected and waiting"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send open selections to the client"
+    }
+  ],
+  "summary": "Specifications and selections for a design project: each item by room with maker, finish, price and who approved it",
+  "category": "data",
+  "purposes": [
+    "track selections and specifications by room",
+    "get client approval on finishes and fixtures",
+    "see selections waiting on a decision"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:31d3a463358bfd3a0bbe05d9d54d421befc7505db79041d5bd4034ab8e7bde8c"
+  }
+}

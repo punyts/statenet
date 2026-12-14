@@ -1,0 +1,328 @@
+{
+  "@part": {
+    "id": "0bc6412b-e73c-5a8f-ad26-926ef2ab4e57",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sketch · 27 Larkspur Dr"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Appraisal 26-0814 · one story · measured 12 Dec"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Floor plan",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 560,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "living": {
+                "component": "polygon",
+                "points": [
+                  [
+                    60,
+                    60
+                  ],
+                  [
+                    380,
+                    60
+                  ],
+                  [
+                    380,
+                    180
+                  ],
+                  [
+                    300,
+                    180
+                  ],
+                  [
+                    300,
+                    300
+                  ],
+                  [
+                    60,
+                    300
+                  ]
+                ],
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2
+              },
+              "garage": {
+                "component": "rect",
+                "x": 380,
+                "y": 60,
+                "width": 140,
+                "height": 120,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "porch": {
+                "component": "rect",
+                "x": 140,
+                "y": 300,
+                "width": 120,
+                "height": 50,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}",
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "ll": {
+                "component": "drawText",
+                "x": 190,
+                "y": 180,
+                "_text": "Living · 1,050 sf",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "lg": {
+                "component": "drawText",
+                "x": 450,
+                "y": 124,
+                "_text": "Garage · 263 sf",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "lp": {
+                "component": "drawText",
+                "x": 200,
+                "y": 330,
+                "_text": "Porch · 90 sf",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "d1": {
+                "component": "drawText",
+                "x": 220,
+                "y": 50,
+                "_text": "40 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "d2": {
+                "component": "drawText",
+                "x": 50,
+                "y": 184,
+                "_text": "30 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "d3": {
+                "component": "drawText",
+                "x": 530,
+                "y": 124,
+                "_text": "15 ft",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "d4": {
+                "component": "drawText",
+                "x": 340,
+                "y": 194,
+                "_text": "10",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "d5": {
+                "component": "drawText",
+                "x": 306,
+                "y": 244,
+                "_text": "15",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "d7": {
+                "component": "drawText",
+                "x": 450,
+                "y": 50,
+                "_text": "17.5 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "d8": {
+                "component": "drawText",
+                "x": 220,
+                "y": 372,
+                "_text": "30 ft bottom wall",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "areas": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "area": {
+            "_title": "Area",
+            "field": "area",
+            "width": "2fr"
+          },
+          "calc": {
+            "_title": "Calculation",
+            "field": "calc",
+            "width": "2fr"
+          },
+          "sf": {
+            "_title": "Sq ft",
+            "field": "sf",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "a1",
+            "area": "Living, rear block",
+            "calc": "40 × 15",
+            "sf": 600
+          },
+          {
+            "id": "a2",
+            "area": "Living, front block",
+            "calc": "30 × 15",
+            "sf": 450
+          },
+          {
+            "id": "a3",
+            "area": "Garage, not living area",
+            "calc": "17.5 × 15",
+            "sf": 263
+          },
+          {
+            "id": "a4",
+            "area": "Covered porch, not living area",
+            "calc": "15 × 6",
+            "sf": 90
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "gla": {
+            "component": "stat",
+            "_label": "Gross living area",
+            "value": 1050,
+            "_unit": "sf"
+          },
+          "garage": {
+            "component": "stat",
+            "_label": "Garage",
+            "value": 263,
+            "_unit": "sf"
+          },
+          "porch": {
+            "component": "stat",
+            "_label": "Porch",
+            "value": 90,
+            "_unit": "sf"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "attach": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add to the report"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The property and assignment"
+    },
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The outline, its dimensions and area labels"
+    },
+    {
+      "path": "children.areas.items",
+      "description": "Area calculations: records { id, area, calc, sf }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Gross living area and the areas outside it"
+    },
+    {
+      "path": "children.actions.children.attach.on.press",
+      "description": "Add the sketch to the report"
+    }
+  ],
+  "summary": "A floor plan sketch for an appraisal: the outline with its dimensions, the areas it makes, and the gross living area",
+  "category": "graphics",
+  "purposes": [
+    "sketch a floor plan with dimensions for an appraisal",
+    "calculate gross living area from a sketch",
+    "separate garage and porch from living area"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:39593780175e893e7e504b492b9f73188fd7c3298aa7804b415de7fa02786f49"
+  }
+}

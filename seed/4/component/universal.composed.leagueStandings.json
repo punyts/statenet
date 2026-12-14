@@ -1,0 +1,224 @@
+{
+  "@part": {
+    "id": "c8ba5012-19cb-5428-a49b-6aa388d15b13",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "league": {
+            "component": "selectField",
+            "_label": "League",
+            "options": {
+              "u10": {
+                "_label": "U10 girls"
+              },
+              "u12": {
+                "_label": "U12 boys"
+              },
+              "adult": {
+                "_label": "Adult co-ed"
+              }
+            },
+            "value": "u10",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "div": {
+            "component": "selectField",
+            "_label": "Division",
+            "options": {
+              "a": {
+                "_label": "Division A"
+              },
+              "b": {
+                "_label": "Division B"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "table": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "rank": {
+            "_title": "#",
+            "field": "rank"
+          },
+          "team": {
+            "_title": "Team",
+            "field": "team",
+            "width": "2fr"
+          },
+          "gp": {
+            "_title": "GP",
+            "field": "gp",
+            "format": "number",
+            "align": "end"
+          },
+          "w": {
+            "_title": "W",
+            "field": "w",
+            "format": "number",
+            "align": "end"
+          },
+          "l": {
+            "_title": "L",
+            "field": "l",
+            "format": "number",
+            "align": "end"
+          },
+          "t": {
+            "_title": "T",
+            "field": "t",
+            "format": "number",
+            "align": "end"
+          },
+          "gf": {
+            "_title": "GF",
+            "field": "gf",
+            "format": "number",
+            "align": "end"
+          },
+          "ga": {
+            "_title": "GA",
+            "field": "ga",
+            "format": "number",
+            "align": "end"
+          },
+          "pts": {
+            "_title": "Pts",
+            "field": "pts",
+            "format": "number",
+            "align": "end"
+          },
+          "form": {
+            "_title": "Last 5",
+            "field": "form"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "rank": "1",
+            "team": "Riverside Hawks",
+            "gp": 8,
+            "w": 6,
+            "l": 1,
+            "t": 1,
+            "gf": 24,
+            "ga": 9,
+            "pts": 19,
+            "form": "W W D W W"
+          },
+          {
+            "id": "r2",
+            "rank": "2",
+            "team": "Fairview Comets",
+            "gp": 8,
+            "w": 5,
+            "l": 2,
+            "t": 1,
+            "gf": 19,
+            "ga": 11,
+            "pts": 16,
+            "form": "W L W W D"
+          },
+          {
+            "id": "r3",
+            "rank": "3",
+            "team": "Harbor United",
+            "gp": 8,
+            "w": 4,
+            "l": 3,
+            "t": 1,
+            "gf": 15,
+            "ga": 14,
+            "pts": 13,
+            "form": "L W W L W"
+          },
+          {
+            "id": "r4",
+            "rank": "4",
+            "team": "Oak Park Rovers",
+            "gp": 8,
+            "w": 2,
+            "l": 5,
+            "t": 1,
+            "gf": 10,
+            "ga": 18,
+            "pts": 7,
+            "form": "L L D W L"
+          },
+          {
+            "id": "r5",
+            "rank": "5",
+            "team": "Elm Street FC",
+            "gp": 8,
+            "w": 1,
+            "l": 7,
+            "t": 0,
+            "gf": 7,
+            "ga": 23,
+            "pts": 3,
+            "form": "L L L W L"
+          }
+        ]
+      },
+      "rule": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Win 3 points, tie 1. Ties in points broken by head to head, then goal difference."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The league and division"
+    },
+    {
+      "path": "children.table.items",
+      "description": "The teams in rank order: records { id, rank, team, gp, w, l, t, gf, ga, pts, form }"
+    },
+    {
+      "path": "children.rule._text",
+      "description": "How the standings are ranked"
+    }
+  ],
+  "summary": "League standings: each team's games, wins, losses, ties, points for and against, and the points that rank them",
+  "category": "data",
+  "purposes": [
+    "show league standings by division",
+    "rank teams by points or win percentage",
+    "show each team's recent form"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d5aeaa32d8fd47d91ebd9cdca3f18dde53a73fc452904e2fd67d384ad654ddca"
+  }
+}
