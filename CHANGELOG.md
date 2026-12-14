@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Library seed 4 holds the spreadsheet editor as the composed part `universal.sheets.spreadsheet`.** The pattern
+  `universal.sheets.editor` places it, and the `spreadsheets` guide topic says to place the part and reach the sheet
+  as `#spreadsheet.children.grid.trigger`. Test: `library:build` in stateui-mcp regenerates and validates the seed.
 - **An app page writes a settings menu's change only when it differs from the look in use.** A menu linked to the look or language raises `change` when the page sets it (a persona applied, another page), and that is not the person's choice: `settingsMode`, `settingsMotion` and `settingsLanguage` now write only a value other than the page's `data-mode`, `data-motion` or `lang`. Fix: applying a persona's look no longer saved it as the base setting. Test: `e2e/personas.spec.ts`.
 - **The live view page says when its changes are not saved.** `statenetChannel` takes `onSaving`, called from the
   server's `saving` messages and from `statenet.left` for the server's client; the view page writes `data-saving`
