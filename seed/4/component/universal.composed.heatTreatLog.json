@@ -1,0 +1,174 @@
+{
+  "@part": {
+    "id": "ec08bc61-0c67-59d5-b52a-6160699d8dbd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Charges this week",
+            "value": 11
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Pallets treated",
+            "value": 1980
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Failed charges",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "charge": {
+            "_title": "Charge",
+            "field": "charge"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "units": {
+            "_title": "Pallets",
+            "field": "units",
+            "format": "number",
+            "align": "end"
+          },
+          "core": {
+            "_title": "Core °C",
+            "field": "core",
+            "format": "number",
+            "align": "end"
+          },
+          "mins": {
+            "_title": "Minutes held",
+            "field": "mins",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "charge": "HT-0412",
+            "date": "14 Dec",
+            "units": 180,
+            "core": 57,
+            "mins": 34,
+            "status": "Stamped",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "charge": "HT-0411",
+            "date": "13 Dec",
+            "units": 180,
+            "core": 56.5,
+            "mins": 31,
+            "status": "Stamped",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "charge": "HT-0410",
+            "date": "13 Dec",
+            "units": 180,
+            "core": 54.8,
+            "mins": 30,
+            "status": "Retreat",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "charge": "HT-0409",
+            "date": "12 Dec",
+            "units": 180,
+            "core": 58,
+            "mins": 40,
+            "status": "Stamped",
+            "tone": "success"
+          }
+        ]
+      },
+      "rule": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "The standard",
+        "_text": "Core at 56 °C for at least 30 minutes. A charge below it is treated again before stamping."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a charge",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Charges this week, Pallets treated, Failed charges"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The kiln charges: records { id, charge, date, units, core, mins, status, tone }"
+    },
+    {
+      "path": "children.rule",
+      "description": "More of the record"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Start a charge"
+    }
+  ],
+  "summary": "Heat treatment of wood pallets for export: each kiln charge, core temperature held, the minutes and the stamp",
+  "category": "data",
+  "purposes": [
+    "log heat treatment of export pallets",
+    "prove core temperature held in a kiln charge",
+    "stamp pallets heat treated for export"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f8bece3b48383609d708271e4bf75c9b8d292162b1b717d996b7e7cf6999e599"
+  }
+}

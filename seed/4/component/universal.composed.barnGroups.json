@@ -1,0 +1,165 @@
+{
+  "@part": {
+    "id": "ce54e329-f5f0-5bc2-bdd7-02f862f485d3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Pigs on site",
+            "value": 5694
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Mortality, all groups",
+            "_unit": "%",
+            "value": 1.8,
+            "fractionDigits": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "group": {
+            "_title": "Group",
+            "field": "group"
+          },
+          "barn": {
+            "_title": "Barn",
+            "field": "barn"
+          },
+          "stage": {
+            "_title": "Stage",
+            "field": "stage"
+          },
+          "placed": {
+            "_title": "Placed",
+            "field": "placed",
+            "format": "number",
+            "align": "end"
+          },
+          "now": {
+            "_title": "Now",
+            "field": "now",
+            "format": "number",
+            "align": "end"
+          },
+          "mort": {
+            "_title": "Mortality, %",
+            "field": "mort"
+          },
+          "days": {
+            "_title": "Days",
+            "field": "days",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "group": "G-41",
+            "barn": "Finisher 1",
+            "stage": "Finishing",
+            "placed": 2400,
+            "now": 2352,
+            "mort": "2.0",
+            "days": 96,
+            "status": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "group": "G-43",
+            "barn": "Finisher 2",
+            "stage": "Finishing",
+            "placed": 2200,
+            "now": 2178,
+            "mort": "1.0",
+            "days": 61,
+            "status": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "group": "G-46",
+            "barn": "Nursery",
+            "stage": "Nursery",
+            "placed": 1200,
+            "now": 1164,
+            "mort": "3.0",
+            "days": 38,
+            "status": "Watch",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record deaths",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Pigs on site, Mortality, all groups"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Groups: records { id, group, barn, stage, placed, now, mort, days, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record deaths"
+    }
+  ],
+  "summary": "Pig barn groups through nursery and finishing: head placed, head now, mortality and days in the barn",
+  "category": "data",
+  "purposes": [
+    "track pig groups by barn and stage",
+    "watch mortality by barn group",
+    "plan pig groups moving to finishing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d6e5af455d4ef2b98359efb9ebfae045f9fa81d7fcc26a1211598aaf44708d85"
+  }
+}

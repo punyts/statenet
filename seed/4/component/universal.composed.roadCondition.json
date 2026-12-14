@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "05b592f2-f075-59f2-a901-4ff3f24bf071",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Road condition · 2026 rating"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "312 miles rated · average 6.4 of 10"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Rated segments",
+        "lat": 40.21,
+        "lng": -95.48,
+        "zoom": 11,
+        "markers": {
+          "r1": {
+            "lat": 40.24,
+            "lng": -95.52,
+            "_label": "County Rd 12 · rating 3 · reclaim"
+          },
+          "r2": {
+            "lat": 40.19,
+            "lng": -95.44,
+            "_label": "Mill Creek Rd · rating 5 · chip seal"
+          },
+          "r3": {
+            "lat": 40.22,
+            "lng": -95.4,
+            "_label": "Airport Rd · rating 8 · crack seal"
+          },
+          "r4": {
+            "lat": 40.17,
+            "lng": -95.5,
+            "_label": "River Rd · gravel · rating 6 · regrade"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "road": {
+            "_title": "Road",
+            "field": "road"
+          },
+          "from": {
+            "_title": "From–to",
+            "field": "from",
+            "width": "2fr"
+          },
+          "miles": {
+            "_title": "Miles",
+            "field": "miles",
+            "format": "number",
+            "align": "end"
+          },
+          "surface": {
+            "_title": "Surface",
+            "field": "surface"
+          },
+          "rating": {
+            "_title": "Rating",
+            "field": "rating",
+            "format": "number",
+            "align": "end"
+          },
+          "next": {
+            "_title": "Next work",
+            "field": "next"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "road": "County Rd 12",
+            "from": "Hwy 75 to Rd 40",
+            "miles": 4.2,
+            "surface": "Asphalt",
+            "rating": 3,
+            "next": "Full-depth reclaim 2027",
+            "status": "Poor",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "road": "Mill Creek Rd",
+            "from": "Rd 9 to Rd 16",
+            "miles": 6.8,
+            "surface": "Asphalt",
+            "rating": 5,
+            "next": "Chip seal 2026",
+            "status": "Fair",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "road": "Airport Rd",
+            "from": "Town limit to airport",
+            "miles": 2.1,
+            "surface": "Asphalt",
+            "rating": 8,
+            "next": "Crack seal",
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "road": "River Rd",
+            "from": "Rd 12 to bridge 14",
+            "miles": 5.5,
+            "surface": "Gravel",
+            "rating": 6,
+            "next": "Regrade spring",
+            "status": "Fair",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "rate": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Rate a segment"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.map.markers",
+      "description": "Segments on the map"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Segments: records { id, road, from, miles, surface, rating, next, status, tone }"
+    },
+    {
+      "path": "children.actions.children.rate.on.press",
+      "description": "Rate a segment"
+    }
+  ],
+  "summary": "County road condition by segment: each segment's rating on the map and in a list, the surface and the next work",
+  "category": "data",
+  "purposes": [
+    "rate county road condition by segment",
+    "map roads by pavement rating",
+    "plan road work from condition ratings"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d4651152b0548e025d9b9bea52769f196d850f2f1fa9b7f66f84f1606a766421"
+  }
+}

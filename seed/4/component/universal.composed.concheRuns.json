@@ -1,0 +1,169 @@
+{
+  "@part": {
+    "id": "fcac2a5c-b600-588f-bc20-44e7bbed2dbb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Batch C-88 · 72% dark"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Beans: lot TZ-14, single origin"
+          }
+        }
+      },
+      "roast": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "temp": {
+            "component": "textField",
+            "_label": "Roast",
+            "value": "128 °C"
+          },
+          "time": {
+            "component": "textField",
+            "_label": "Roast time",
+            "value": "24 min"
+          },
+          "conche": {
+            "component": "numberField",
+            "_label": "Conche, hours",
+            "value": 48
+          }
+        }
+      },
+      "mix": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Ingredient",
+            "field": "item",
+            "width": "2fr"
+          },
+          "kg": {
+            "_title": "Kg",
+            "field": "kg",
+            "format": "number",
+            "align": "end"
+          },
+          "pct": {
+            "_title": "% of batch",
+            "field": "pct"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Cocoa nibs",
+            "kg": 18,
+            "pct": "72"
+          },
+          {
+            "id": "r2",
+            "item": "Cane sugar",
+            "kg": 7,
+            "pct": "28"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "batch": {
+            "component": "stat",
+            "_label": "Batch",
+            "_unit": "kg",
+            "value": 25
+          },
+          "bars": {
+            "component": "stat",
+            "_label": "70 g bars",
+            "value": 350
+          },
+          "loss": {
+            "component": "stat",
+            "_label": "Loss",
+            "_unit": "kg",
+            "value": 0.5,
+            "fractionDigits": 1
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the run"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.roast.children",
+      "description": "Roast and conche"
+    },
+    {
+      "path": "children.mix.items",
+      "description": "Ingredients: records { id, item, kg, pct }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Batch, bars and loss"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the run"
+    }
+  ],
+  "summary": "Chocolate roast and conche runs by batch: bean origin, roast, hours in the conche, cocoa percent and yield",
+  "category": "forms",
+  "purposes": [
+    "log chocolate roast and conche runs",
+    "record cocoa percent of a chocolate batch",
+    "track chocolate yield by batch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:03fc2859b9ae026b8ebae64e213f507997bea52cf9cd7ad9207c872d14df024a"
+  }
+}

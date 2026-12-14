@@ -1,0 +1,160 @@
+{
+  "@part": {
+    "id": "3fd09530-2f88-5dbc-8e1b-c8c615da3f15",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Settlement · Reyes farms"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Crop year 2026 · modules 1–14"
+          }
+        }
+      },
+      "sum": {
+        "component": "descriptionList",
+        "record": {
+          "bales": "120",
+          "lint": "58,800 lb",
+          "avg": "490 lb",
+          "seed": "44.1 tons"
+        },
+        "items": {
+          "bales": {
+            "_term": "Bales",
+            "field": "bales"
+          },
+          "lint": {
+            "_term": "Lint",
+            "field": "lint"
+          },
+          "avg": {
+            "_term": "Average bale",
+            "field": "avg"
+          },
+          "seed": {
+            "_term": "Cottonseed",
+            "field": "seed"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Line",
+            "field": "item",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Lint at $0.72 a lb",
+            "amount": 42336
+          },
+          {
+            "id": "r2",
+            "item": "Ginning, 120 bales at $45",
+            "amount": -5400
+          },
+          {
+            "id": "r3",
+            "item": "Seed credit, 44.1 tons at $220",
+            "amount": 9702
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 1,
+          "gap": "md"
+        },
+        "children": {
+          "net": {
+            "component": "stat",
+            "_label": "Net due",
+            "value": 46638,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "pay": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Pay the grower",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.sum.record",
+      "description": "Bales, lint and seed"
+    },
+    {
+      "path": "children.lines.items",
+      "description": "Lines: records { id, item, amount }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Net due"
+    },
+    {
+      "path": "children.actions.children.pay.on.press",
+      "description": "Pay the grower"
+    }
+  ],
+  "summary": "A cotton grower's gin settlement: bales and lint pounds, lint value, ginning charges, seed credit and net due",
+  "category": "content",
+  "purposes": [
+    "settle a cotton grower's ginning account",
+    "credit cottonseed against ginning charges",
+    "show net due to a cotton grower"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a28c1c3aa759f8efd091ee67ccb77747d59454f3daeaacc6e016c7f9f3df5a8f"
+  }
+}

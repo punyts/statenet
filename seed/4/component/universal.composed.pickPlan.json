@@ -1,0 +1,299 @@
+{
+  "@part": {
+    "id": "4c786758-c8ef-57f4-bdac-eb99142e5d3b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Harbor point garage · level 3 steel"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "90 t crawler at grid C-4"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Picks",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 680,
+              "height": 360
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "r40": {
+                "component": "circle",
+                "cx": 340,
+                "cy": 180,
+                "r": 80,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              "r60": {
+                "component": "circle",
+                "cx": 340,
+                "cy": 180,
+                "r": 120,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              "r80": {
+                "component": "circle",
+                "cx": 340,
+                "cy": 180,
+                "r": 160,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              "l40": {
+                "component": "drawText",
+                "x": 420,
+                "y": 176,
+                "_text": "40 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "l60": {
+                "component": "drawText",
+                "x": 460,
+                "y": 176,
+                "_text": "60 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "l80": {
+                "component": "drawText",
+                "x": 500,
+                "y": 176,
+                "_text": "80 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "crane": {
+                "component": "rect",
+                "x": 325,
+                "y": 165,
+                "width": 30,
+                "height": 30,
+                "fill": "{color.accent.soft}",
+                "stroke": "{color.accent.base}"
+              },
+              "pW1": {
+                "component": "circle",
+                "cx": 260,
+                "cy": 120,
+                "r": 8,
+                "fill": "{color.success.base}"
+              },
+              "tW1": {
+                "component": "drawText",
+                "x": 250,
+                "y": 116,
+                "_text": "W1 · 4,200 lb",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "pB12": {
+                "component": "circle",
+                "cx": 400,
+                "cy": 60,
+                "r": 8,
+                "fill": "{color.success.base}"
+              },
+              "tB12": {
+                "component": "drawText",
+                "x": 412,
+                "y": 64,
+                "_text": "B12 · 1,850 lb",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "pT3": {
+                "component": "circle",
+                "cx": 196,
+                "cy": 250,
+                "r": 8,
+                "fill": "{color.warning.base}"
+              },
+              "tT3": {
+                "component": "drawText",
+                "x": 186,
+                "y": 254,
+                "_text": "T3 · 6,400 lb",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "pC4": {
+                "component": "circle",
+                "cx": 440,
+                "cy": 260,
+                "r": 8,
+                "fill": "{color.success.base}"
+              },
+              "tC4": {
+                "component": "drawText",
+                "x": 452,
+                "y": 264,
+                "_text": "C4 · 3,100 lb",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              }
+            }
+          }
+        }
+      },
+      "picks": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "piece": {
+            "_title": "Piece",
+            "field": "piece"
+          },
+          "weight": {
+            "_title": "Weight, lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "radius": {
+            "_title": "Radius, ft",
+            "field": "radius",
+            "format": "number",
+            "align": "end"
+          },
+          "cap": {
+            "_title": "Capacity, lb",
+            "field": "cap",
+            "format": "number",
+            "align": "end"
+          },
+          "pct": {
+            "_title": "% of chart",
+            "field": "pct"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "piece": "W1 beam",
+            "weight": 4200,
+            "radius": 44,
+            "cap": 12500,
+            "pct": "33.6",
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "piece": "B12 beam",
+            "weight": 1850,
+            "radius": 62,
+            "cap": 9800,
+            "pct": "18.9",
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "piece": "T3 truss",
+            "weight": 6400,
+            "radius": 79,
+            "cap": 8200,
+            "pct": "78.0",
+            "status": "Critical lift plan",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "piece": "C4 column",
+            "weight": 3100,
+            "radius": 52,
+            "cap": 14000,
+            "pct": "22.1",
+            "status": "OK",
+            "tone": "success"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The crane, radii and pieces"
+    },
+    {
+      "path": "children.picks.items",
+      "description": "Picks: records { id, piece, weight, radius, cap, pct, status, tone }"
+    }
+  ],
+  "summary": "A crane pick plan: the crane, its radius rings and each steel piece with its weight against the chart capacity",
+  "category": "graphics",
+  "purposes": [
+    "plan crane picks for steel erection",
+    "check pick weight against crane capacity",
+    "see crane radius to each steel piece"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e73f1ffd7fe74827f2400501aeec05b77e3236940a56f594a46fac3725e8e68e"
+  }
+}

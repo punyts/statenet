@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- **A hundred and forty composed parts for a third hundred businesses.** The library seed adds the screens
+  of the third hundred businesses in the catalog: forms and entries (`feedCall`, `grainShrink`, `goldBuy`,
+  `lensOrder`, `principalLimit`, `infusionRecord`, `driverBank`, `smokerLog`), documents (`batchTicket`,
+  `ginSettlement`, `exciseReturn`, `ownerStatement`, `postageStatement`, `hoodReport`, `birthRecord`, `nightAudit`),
+  lists and boards (`penSheet`, `runList`, `courtDocket`, `ballotTracking`, `prenatalFlowsheet`, `amortizationSchedule`)
+  and drawings and maps (`orchardRows`, `seamPlan`, `deckFraming`, `pickPlan`, `binLevels`, `cartLoad`, `panelLayout`,
+  `vinCertLabel`, `stallMap`, `rollGang`, `skinTestGrid`, `rackMap`, `rollOffs`, `pipelinePatrols`, `roadCondition`).
+  Fix: stat values in 76 parts were text with commas, signs or units ("60,500", "$3.87", "37%"), which the stat shows
+  as a dash; they are numbers now, with `format`, `currency`, `fractionDigits` and `_unit`.
+  Test: `test/library.test.ts`, `test/libraryTake.test.ts`.
 - **Library seed 4 takes a hundred and eighteen composed parts for a hundred new businesses**
   (`universal.composed.bundle` 1.14.0). Test: `src/seed.test.ts`.
 - **A write of an app no longer loads every component its owner has.** `loadPartSource` took a library component an

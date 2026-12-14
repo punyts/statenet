@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "4a97d167-9ef2-55e8-8efb-970b2710ee3b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Insulation certificate"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 Pine court · attic"
+          }
+        }
+      },
+      "cert": {
+        "component": "descriptionList",
+        "record": {
+          "material": "Loose-fill cellulose",
+          "r": "R-49",
+          "installed": "13.4 in",
+          "settled": "12 in",
+          "bags": "40",
+          "coverage": "1,200 sq ft",
+          "installer": "Summit insulation, crew 2",
+          "date": "11 Dec"
+        },
+        "items": {
+          "material": {
+            "_term": "Material",
+            "field": "material"
+          },
+          "r": {
+            "_term": "R-value",
+            "field": "r"
+          },
+          "installed": {
+            "_term": "Installed thickness",
+            "field": "installed"
+          },
+          "settled": {
+            "_term": "Settled thickness",
+            "field": "settled"
+          },
+          "bags": {
+            "_term": "Bags",
+            "field": "bags"
+          },
+          "coverage": {
+            "_term": "Coverage",
+            "field": "coverage"
+          },
+          "installer": {
+            "_term": "Installer",
+            "field": "installer"
+          },
+          "date": {
+            "_term": "Date",
+            "field": "date"
+          }
+        }
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Installer signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print for the attic",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.cert.record",
+      "description": "The certificate"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the certificate"
+    }
+  ],
+  "summary": "The insulation certificate left in the attic: material, R-value, installed and settled depth, bags and coverage",
+  "category": "content",
+  "purposes": [
+    "issue an attic insulation certificate",
+    "record installed insulation depth and R-value",
+    "leave proof of insulation for an inspector"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:987940f4c0ce5d2db0218a615e09be71b45b436945ba2666585b144dfa4ae1a6"
+  }
+}

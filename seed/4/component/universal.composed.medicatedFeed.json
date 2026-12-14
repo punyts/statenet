@@ -1,0 +1,128 @@
+{
+  "@part": {
+    "id": "fb1e9727-65d6-5641-82c2-5e603934beb6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "batch": {
+            "_title": "Batch",
+            "field": "batch"
+          },
+          "feed": {
+            "_title": "Feed",
+            "field": "feed",
+            "width": "2fr"
+          },
+          "drug": {
+            "_title": "Drug and level",
+            "field": "drug"
+          },
+          "order": {
+            "_title": "Vet order",
+            "field": "order"
+          },
+          "tons": {
+            "_title": "Tons",
+            "field": "tons",
+            "format": "number",
+            "align": "end"
+          },
+          "flush": {
+            "_title": "Flushed with",
+            "field": "flush"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "batch": "MF-2210",
+            "feed": "Hog grower 18 %",
+            "drug": "Chlortetracycline 400 g/t",
+            "order": "VFD 26-0418",
+            "tons": 6,
+            "flush": "Ground corn, 500 lb",
+            "status": "Made",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "batch": "MF-2211",
+            "feed": "Calf starter",
+            "drug": "Lasalocid 30 g/t",
+            "order": "Not needed",
+            "tons": 4,
+            "flush": "Ground corn, 500 lb",
+            "status": "Made",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "batch": "MF-2214",
+            "feed": "Hog finisher",
+            "drug": "Chlortetracycline 400 g/t",
+            "order": "VFD expired 10 Dec",
+            "tons": 8,
+            "flush": "—",
+            "status": "Held",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a batch",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The batches: records { id, batch, feed, drug, order, tons, flush, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record a batch"
+    }
+  ],
+  "summary": "Medicated feed made at a mill: each batch, the drug and its level, the order it was made under, and the flush after",
+  "category": "data",
+  "purposes": [
+    "record medicated feed batches at a feed mill",
+    "tie medicated feed to the vet order",
+    "log flushes after a medicated feed batch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:42cef6e3abeb99761d63b2fd9484fd2e02ed38961a6327fac3271eec2cec296d"
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "19532814-b852-50b1-b695-03372ce493d0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Wound 1 · left heel · E. Gallagher"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Diabetic foot ulcer · since 17 Nov"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "area": {
+            "component": "stat",
+            "_label": "Area now",
+            "value": 5.8,
+            "fractionDigits": 1,
+            "_unit": "cm²"
+          },
+          "start": {
+            "component": "stat",
+            "_label": "At the start",
+            "value": 12.6,
+            "fractionDigits": 1,
+            "_unit": "cm²"
+          },
+          "change": {
+            "component": "stat",
+            "_label": "Smaller by",
+            "value": 0.54,
+            "format": "percent"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "visit",
+        "_title": "Area, cm²",
+        "min": 0,
+        "series": {
+          "area": {
+            "field": "area",
+            "_label": "Area"
+          }
+        },
+        "records": [
+          {
+            "id": "v1",
+            "visit": "17 Nov",
+            "area": 12.6
+          },
+          {
+            "id": "v2",
+            "visit": "24 Nov",
+            "area": 10.3
+          },
+          {
+            "id": "v3",
+            "visit": "1 Dec",
+            "area": 7.9
+          },
+          {
+            "id": "v4",
+            "visit": "8 Dec",
+            "area": 5.8
+          }
+        ]
+      },
+      "visits": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "visit": {
+            "_title": "Visit",
+            "field": "visit"
+          },
+          "len": {
+            "_title": "Length, cm",
+            "field": "len",
+            "format": "number",
+            "align": "end"
+          },
+          "wid": {
+            "_title": "Width, cm",
+            "field": "wid",
+            "format": "number",
+            "align": "end"
+          },
+          "depth": {
+            "_title": "Depth, cm",
+            "field": "depth",
+            "format": "number",
+            "align": "end"
+          },
+          "area": {
+            "_title": "Area, cm²",
+            "field": "area",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "visit": "17 Nov",
+            "len": 4.2,
+            "wid": 3,
+            "depth": 0.4,
+            "area": 12.6
+          },
+          {
+            "id": "r2",
+            "visit": "24 Nov",
+            "len": 3.8,
+            "wid": 2.7,
+            "depth": 0.3,
+            "area": 10.3
+          },
+          {
+            "id": "r3",
+            "visit": "1 Dec",
+            "len": 3.3,
+            "wid": 2.4,
+            "depth": 0.3,
+            "area": 7.9
+          },
+          {
+            "id": "r4",
+            "visit": "8 Dec",
+            "len": 2.9,
+            "wid": 2,
+            "depth": 0.2,
+            "area": 5.8
+          }
+        ]
+      },
+      "pace": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Healing on pace",
+        "_text": "More than 40% smaller in 4 weeks."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Area now, at the start and the change"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Area by visit: records { id, visit, area }"
+    },
+    {
+      "path": "children.visits.items",
+      "description": "Measurements: records { id, visit, len, wid, depth, area }"
+    }
+  ],
+  "summary": "Wound measurements by visit: length, width and depth, the area over time and how much it has shrunk since the start",
+  "category": "data",
+  "purposes": [
+    "measure a wound at each visit",
+    "see wound area shrink over time",
+    "judge whether a wound is healing on pace"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d4c66d9ef2a7371fb899952759ac92f7cc8c4f5bf79b6567fef07c105e649262"
+  }
+}

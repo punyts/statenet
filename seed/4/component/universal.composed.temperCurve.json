@@ -1,0 +1,139 @@
+{
+  "@part": {
+    "id": "3f48d78d-61fc-542f-9427-405dc9db873c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Temper · batch C-88"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Dark chocolate · targets 50 / 27 / 31.5 °C"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "min",
+        "_title": "Temperature, °C",
+        "series": {
+          "temp": {
+            "field": "temp",
+            "_label": "Chocolate"
+          },
+          "target": {
+            "field": "target",
+            "_label": "Target"
+          }
+        },
+        "records": [
+          {
+            "id": "m0",
+            "min": "0",
+            "temp": 45,
+            "target": 50
+          },
+          {
+            "id": "m5",
+            "min": "5",
+            "temp": 50,
+            "target": 50
+          },
+          {
+            "id": "m10",
+            "min": "10",
+            "temp": 38,
+            "target": 27
+          },
+          {
+            "id": "m15",
+            "min": "15",
+            "temp": 28,
+            "target": 27
+          },
+          {
+            "id": "m20",
+            "min": "20",
+            "temp": 27,
+            "target": 27
+          },
+          {
+            "id": "m25",
+            "min": "25",
+            "temp": 31,
+            "target": 31.5
+          },
+          {
+            "id": "m30",
+            "min": "30",
+            "temp": 31.5,
+            "target": 31.5
+          }
+        ]
+      },
+      "test": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Temper test passed",
+        "_text": "Set in 4 minutes at 20 °C with a clean snap and gloss."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record the temper"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Temperature by minute: records { id, min, temp, target }"
+    },
+    {
+      "path": "children.test",
+      "description": "The temper test"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Record the temper"
+    }
+  ],
+  "summary": "A chocolate temper curve: temperature through melt, cool and rework against the targets, and the test result",
+  "category": "data",
+  "purposes": [
+    "follow a chocolate tempering curve",
+    "check melt, cool and working temperatures",
+    "record a temper test for chocolate"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9653915464b614acfa11aab75e0ca62ea7f9c2476c145b0423ea9eaceba87c03"
+  }
+}

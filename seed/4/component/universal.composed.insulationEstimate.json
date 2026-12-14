@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "6ac7cdd9-f1cc-5094-b0e5-317fac69112b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "14 Pine court"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cellulose in attic and walls · foam at the rim"
+          }
+        }
+      },
+      "areas": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "area": {
+            "_title": "Area",
+            "field": "area",
+            "width": "2fr"
+          },
+          "sqft": {
+            "_title": "Sq ft",
+            "field": "sqft",
+            "format": "number",
+            "align": "end"
+          },
+          "r": {
+            "_title": "Target R",
+            "field": "r"
+          },
+          "depth": {
+            "_title": "Depth",
+            "field": "depth"
+          },
+          "qty": {
+            "_title": "Material",
+            "field": "qty"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "area": "Attic, blown",
+            "sqft": 1200,
+            "r": "R-49",
+            "depth": "13.4 in",
+            "qty": "40 bags",
+            "price": 1860
+          },
+          {
+            "id": "r2",
+            "area": "Walls, dense pack",
+            "sqft": 800,
+            "r": "R-13",
+            "depth": "3.5 in",
+            "qty": "37 bags",
+            "price": 2140
+          },
+          {
+            "id": "r3",
+            "area": "Rim joist, spray foam",
+            "sqft": 140,
+            "r": "R-15",
+            "depth": "2 in",
+            "qty": "140 lin ft",
+            "price": 980
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "bags": {
+            "component": "stat",
+            "_label": "Bags of cellulose",
+            "value": 77
+          },
+          "price": {
+            "component": "stat",
+            "_label": "Price",
+            "value": 4980,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the estimate",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.areas.items",
+      "description": "Areas: records { id, area, sqft, r, depth, qty, price }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Bags and price"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the estimate"
+    }
+  ],
+  "summary": "An insulation estimate by area: square feet, the R-value wanted, depth and the bags or foam it takes",
+  "category": "forms",
+  "purposes": [
+    "estimate insulation by area and R-value",
+    "work out bags of blown insulation",
+    "price an insulation job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1edd0cce9bcc8d08bdc90dca51ec29d3a28dd73477dce5902a7679cb066599a0"
+  }
+}

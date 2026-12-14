@@ -1,0 +1,171 @@
+{
+  "@part": {
+    "id": "23a81d64-4a1c-5e11-8bd8-f4f6036d1a0c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Firing 26-212 · glaze, cone 6"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Kiln 2 · 28 pieces · 3 shelves"
+          }
+        }
+      },
+      "segments": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "seg": {
+            "_title": "Segment",
+            "field": "seg"
+          },
+          "rate": {
+            "_title": "Rate, °F/h",
+            "field": "rate",
+            "format": "number",
+            "align": "end"
+          },
+          "target": {
+            "_title": "Target, °F",
+            "field": "target",
+            "format": "number",
+            "align": "end"
+          },
+          "hold": {
+            "_title": "Hold, min",
+            "field": "hold",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "seg": "s1",
+            "rate": 200,
+            "target": 220,
+            "hold": 30
+          },
+          {
+            "id": "r2",
+            "seg": "s2",
+            "rate": 350,
+            "target": 2000,
+            "hold": 0
+          },
+          {
+            "id": "r3",
+            "seg": "s3",
+            "rate": 150,
+            "target": 2185,
+            "hold": 10
+          },
+          {
+            "id": "r4",
+            "seg": "s4",
+            "rate": 500,
+            "target": 1900,
+            "hold": 0
+          },
+          {
+            "id": "r5",
+            "seg": "s5",
+            "rate": 125,
+            "target": 1500,
+            "hold": 0
+          }
+        ]
+      },
+      "cone": {
+        "component": "descriptionList",
+        "record": {
+          "witness": "Cone 6 at 4 o'clock",
+          "time": "11 h 40 min",
+          "opened": "16 Dec 08:00"
+        },
+        "items": {
+          "witness": {
+            "_term": "Witness cone",
+            "field": "witness"
+          },
+          "time": {
+            "_term": "Firing time",
+            "field": "time"
+          },
+          "opened": {
+            "_term": "Opened",
+            "field": "opened"
+          }
+        }
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Result",
+        "rows": 2,
+        "value": "Two pieces with crawling on the celadon; re-glaze."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the firing"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.segments.items",
+      "description": "Segments: records { id, seg, rate, target, hold }"
+    },
+    {
+      "path": "children.cone.record",
+      "description": "Cone and times"
+    },
+    {
+      "path": "children.notes.value",
+      "description": "The result"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the firing"
+    }
+  ],
+  "summary": "A kiln firing: the load, the schedule by segment with rate, target and hold, and the cone and result",
+  "category": "forms",
+  "purposes": [
+    "program a kiln firing schedule",
+    "log a glaze firing and its cone",
+    "record what was in a kiln load"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aa06fc686d37b8e15eb825655178f8ed5113854e7204e73020ba580f87014a67"
+  }
+}

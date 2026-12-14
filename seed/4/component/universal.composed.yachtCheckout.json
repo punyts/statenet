@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "b5d5f902-3738-5abd-bf2c-0fe110f3bac6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Check-out · Saltmarsh, 38 ft sloop"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Charter 14–21 Dec · skipper R. Tanaka"
+          }
+        }
+      },
+      "gear": {
+        "component": "card",
+        "_title": "Gear on board",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Life jackets, 6",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Flares in date",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Dinghy and outboard",
+            "checked": true
+          },
+          "c4": {
+            "component": "checkField",
+            "_label": "Anchor and 50 m chain",
+            "checked": true
+          }
+        }
+      },
+      "sys": {
+        "component": "card",
+        "_title": "Systems shown",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Engine start and stop",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Furling and reefing",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Head and holding tank",
+            "checked": true
+          },
+          "c4": {
+            "component": "checkField",
+            "_label": "VHF and chartplotter",
+            "checked": false
+          }
+        }
+      },
+      "levels": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "fuel": {
+            "component": "selectField",
+            "_label": "Fuel",
+            "options": {
+              "full": {
+                "_label": "Full"
+              },
+              "tq": {
+                "_label": "3/4"
+              },
+              "half": {
+                "_label": "1/2"
+              }
+            },
+            "value": "full"
+          },
+          "water": {
+            "component": "selectField",
+            "_label": "Water",
+            "options": {
+              "full": {
+                "_label": "Full"
+              },
+              "tq": {
+                "_label": "3/4"
+              },
+              "half": {
+                "_label": "1/2"
+              }
+            },
+            "value": "full"
+          }
+        }
+      },
+      "damage": {
+        "component": "textareaField",
+        "_label": "Damage noted",
+        "rows": 2,
+        "value": "Scratch on port topside, 30 cm, photographed."
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Skipper signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "go": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Hand over the boat"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.gear.children",
+      "description": "Gear checks"
+    },
+    {
+      "path": "children.sys.children",
+      "description": "Systems shown"
+    },
+    {
+      "path": "children.damage.value",
+      "description": "Damage noted"
+    },
+    {
+      "path": "children.actions.children.go.on.press",
+      "description": "Hand over the boat"
+    }
+  ],
+  "summary": "A charter yacht check-out with the skipper: the boat's gear and systems checked, damage noted, fuel, and sign-off",
+  "category": "forms",
+  "purposes": [
+    "check out a charter yacht with the skipper",
+    "note damage on a charter yacht before sailing",
+    "record fuel and water at yacht check-out"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a8a7adcb12426368e176d33f78ca2a35d5814c3679f0b362c596ffebbd6ace45"
+  }
+}

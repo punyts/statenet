@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "6f42b66a-4468-5358-8c19-74f786768d75",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Birth record · baby Moreau"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Born at home, 4 Mar"
+          }
+        }
+      },
+      "birth": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "time": {
+            "component": "textField",
+            "_label": "Time of birth",
+            "value": "03:42"
+          },
+          "placenta": {
+            "component": "textField",
+            "_label": "Placenta delivered",
+            "value": "03:58, complete"
+          },
+          "loss": {
+            "component": "numberField",
+            "_label": "Blood loss, mL",
+            "value": 300
+          }
+        }
+      },
+      "baby": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "apgar1": {
+            "component": "numberField",
+            "_label": "Apgar at 1 minute",
+            "value": 8
+          },
+          "apgar5": {
+            "component": "numberField",
+            "_label": "Apgar at 5 minutes",
+            "value": 9
+          },
+          "weight": {
+            "component": "textField",
+            "_label": "Weight",
+            "value": "3,450 g (7 lb 10 oz)"
+          },
+          "length": {
+            "component": "numberField",
+            "_label": "Length, cm",
+            "value": 51
+          },
+          "head": {
+            "component": "numberField",
+            "_label": "Head, cm",
+            "value": 35
+          },
+          "feed": {
+            "component": "selectField",
+            "_label": "First feed",
+            "options": {
+              "b": {
+                "_label": "Breast within the hour"
+              },
+              "l": {
+                "_label": "Later"
+              }
+            },
+            "value": "b"
+          }
+        }
+      },
+      "team": {
+        "component": "textField",
+        "_label": "Attended by",
+        "value": "M. Lindgren, CPM; J. Ortega, assistant"
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Labor 9 h. Small first-degree tear, no repair. Baby pink and vigorous."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the record",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.birth.children",
+      "description": "Time, placenta and blood loss"
+    },
+    {
+      "path": "children.baby.children",
+      "description": "The baby's scores and measurements"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Notes"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the record"
+    }
+  ],
+  "summary": "A home birth record: time and place, Apgar scores, the baby's measurements, blood loss, placenta and who attended",
+  "category": "forms",
+  "purposes": [
+    "record a home birth",
+    "note Apgar scores and newborn measurements",
+    "record blood loss and placenta at a birth"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f6e0bec79e03b9901c7e5c49081a60fbe9fbf5f78be426c4610e61bba8572e52"
+  }
+}

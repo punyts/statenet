@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "dd1f2c15-d868-5451-8199-764fa3aed0f4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Quote · 9 Larkspur Ct"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Measured from the satellite view and on site"
+          }
+        }
+      },
+      "surfaces": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "surface": {
+            "_title": "Surface",
+            "field": "surface",
+            "width": "2fr"
+          },
+          "area": {
+            "_title": "Sq ft",
+            "field": "area",
+            "format": "number",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Per sq ft",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "surface": "Driveway, concrete",
+            "area": 1200,
+            "rate": 0.18,
+            "amount": 216
+          },
+          {
+            "id": "r2",
+            "surface": "House siding, vinyl, soft wash",
+            "area": 2400,
+            "rate": 0.22,
+            "amount": 528
+          },
+          {
+            "id": "r3",
+            "surface": "Deck, wood",
+            "area": 380,
+            "rate": 0.45,
+            "amount": 171
+          }
+        ]
+      },
+      "addons": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "seal": {
+            "component": "checkField",
+            "_label": "Seal the deck after (+$190)",
+            "checked": false
+          },
+          "gutters": {
+            "component": "checkField",
+            "_label": "Brighten the gutters (+$60)",
+            "checked": false
+          }
+        }
+      },
+      "total": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Total",
+            "value": 915,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "min": {
+            "component": "stat",
+            "_label": "Minimum charge",
+            "value": 175,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the quote",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.surfaces.items",
+      "description": "Surfaces: records { id, surface, area, rate, amount }"
+    },
+    {
+      "path": "children.addons.children",
+      "description": "Add-ons"
+    },
+    {
+      "path": "children.total.children",
+      "description": "Total and minimum"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the quote"
+    }
+  ],
+  "summary": "A pressure washing quote: each surface by square feet and rate, add-ons, the total and the minimum charge",
+  "category": "forms",
+  "purposes": [
+    "quote pressure washing by square foot",
+    "price driveways siding and decks to wash",
+    "send a washing quote to a homeowner"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:311cb91da89eab37910688293487c8175a75fb636b8374cf37b9d73b4fc91d03"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "@part": {
+    "id": "4c146339-19b4-5289-8184-31f4f0c3770a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Batch K-1203 · ginger"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bottled 10 Dec · 1,440 bottles"
+          }
+        }
+      },
+      "readings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "sample": {
+            "_title": "Sample",
+            "field": "sample"
+          },
+          "method": {
+            "_title": "Method",
+            "field": "method"
+          },
+          "abv": {
+            "_title": "Alcohol, % by volume",
+            "field": "abv"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "sample": "Bottle 1, day 0",
+            "method": "Enzymatic",
+            "abv": "0.31"
+          },
+          {
+            "id": "r2",
+            "sample": "Bottle 2, day 3",
+            "method": "Enzymatic",
+            "abv": "0.38"
+          },
+          {
+            "id": "r3",
+            "sample": "Bottle 3, day 3, warm",
+            "method": "Enzymatic",
+            "abv": "0.44"
+          }
+        ]
+      },
+      "limit": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Under 0.5% in every sample",
+        "_text": "The warm-held bottle stayed under the limit; the batch can ship."
+      },
+      "decision": {
+        "component": "segmented",
+        "_label": "Decision",
+        "value": "release",
+        "options": {
+          "release": {
+            "_label": "Release"
+          },
+          "hold": {
+            "_label": "Hold"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record the release"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.readings.items",
+      "description": "Readings: records { id, sample, method, abv }"
+    },
+    {
+      "path": "children.limit",
+      "description": "Whether the batch passed"
+    },
+    {
+      "path": "children.decision.value",
+      "description": "Release or hold"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Record the decision"
+    }
+  ],
+  "summary": "Testing a kombucha batch's alcohol before release: the readings, the 0.5% limit and the release decision",
+  "category": "forms",
+  "purposes": [
+    "test kombucha alcohol before release",
+    "hold a batch over the alcohol limit",
+    "release a non-alcoholic drink batch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2b4e7d5fa5c500739336eb530d957148c721d796f229453400e75c2d1e9c8eb7"
+  }
+}

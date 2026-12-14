@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "6fbaab41-22bf-509b-9140-3153f2bfc625",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lot 22 · Willow run"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "½ in walls · ⅝ in ceilings"
+          }
+        }
+      },
+      "rooms": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "room": {
+            "_title": "Room",
+            "field": "room",
+            "width": "2fr"
+          },
+          "walls": {
+            "_title": "Walls, sq ft",
+            "field": "walls",
+            "format": "number",
+            "align": "end"
+          },
+          "ceiling": {
+            "_title": "Ceiling, sq ft",
+            "field": "ceiling",
+            "format": "number",
+            "align": "end"
+          },
+          "sheets": {
+            "_title": "4×12 sheets",
+            "field": "sheets",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "room": "Kitchen",
+            "walls": 420,
+            "ceiling": 180,
+            "sheets": 13
+          },
+          {
+            "id": "r2",
+            "room": "Living room",
+            "walls": 640,
+            "ceiling": 300,
+            "sheets": 20
+          },
+          {
+            "id": "r3",
+            "room": "Bedroom 1",
+            "walls": 480,
+            "ceiling": 168,
+            "sheets": 14
+          }
+        ]
+      },
+      "waste": {
+        "component": "numberField",
+        "_label": "Waste, %",
+        "value": 10
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "area": {
+            "component": "stat",
+            "_label": "Area",
+            "_unit": "sq ft",
+            "value": 2188
+          },
+          "net": {
+            "component": "stat",
+            "_label": "Sheets",
+            "value": 47
+          },
+          "order": {
+            "component": "stat",
+            "_label": "Order with waste",
+            "value": 52
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a room",
+            "icon": "plus"
+          },
+          "order": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the order"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rooms.items",
+      "description": "Rooms: records { id, room, walls, ceiling, sheets }"
+    },
+    {
+      "path": "children.waste.value",
+      "description": "Waste percent"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Area, sheets and order"
+    },
+    {
+      "path": "children.actions.children.order.on.press",
+      "description": "Send the order"
+    }
+  ],
+  "summary": "A drywall board takeoff by room: wall and ceiling area, 4×12 sheets, waste, and the order",
+  "category": "forms",
+  "purposes": [
+    "take off drywall sheets by room",
+    "add waste to a drywall order",
+    "order drywall for a house"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:37c864f75d9ce6825d21c981af4ab0adfac2e456461191a640b072959e75e8da"
+  }
+}

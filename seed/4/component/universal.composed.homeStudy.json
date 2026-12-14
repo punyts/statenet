@@ -1,0 +1,196 @@
+{
+  "@part": {
+    "id": "c1c2d2d6-1db6-5e4d-a17d-299631c3513f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Home study · Nwosu family"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Started 2 Oct · worker J. Price"
+          }
+        }
+      },
+      "progress": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "7 of 10 steps done",
+        "_text": "Remaining: the fire inspection, one reference and the worker's report."
+      },
+      "steps": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "step": {
+            "_title": "Step",
+            "field": "step",
+            "width": "2fr"
+          },
+          "who": {
+            "_title": "Who",
+            "field": "who"
+          },
+          "done": {
+            "_title": "Done",
+            "field": "done"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "step": "Orientation",
+            "who": "Both adults",
+            "done": "4 Oct",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "step": "Pre-service training, 27 h",
+            "who": "Both adults",
+            "done": "20 Nov",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "step": "Fingerprint background checks",
+            "who": "Both adults",
+            "done": "12 Oct",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "step": "Child abuse registry checks",
+            "who": "Both adults",
+            "done": "12 Oct",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "step": "Medical statements",
+            "who": "Both adults",
+            "done": "30 Oct",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "step": "References (3)",
+            "who": "2 of 3 back",
+            "done": "—",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "step": "Home safety walkthrough",
+            "who": "J. Price",
+            "done": "18 Nov",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r8",
+            "step": "Fire inspection",
+            "who": "County fire marshal",
+            "done": "—",
+            "status": "Booked 17 Dec",
+            "tone": "info"
+          },
+          {
+            "id": "r9",
+            "step": "Interviews with each adult",
+            "who": "J. Price",
+            "done": "25 Nov",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r10",
+            "step": "Worker's report and recommendation",
+            "who": "J. Price",
+            "done": "—",
+            "status": "Not started",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "remind": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Remind the reference",
+            "icon": "send"
+          },
+          "report": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start the report"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.progress",
+      "description": "How far the study is"
+    },
+    {
+      "path": "children.steps.items",
+      "description": "Steps: records { id, step, who, done, status, tone }"
+    },
+    {
+      "path": "children.actions.children.report.on.press",
+      "description": "Start the report"
+    }
+  ],
+  "summary": "A foster home study's steps: training hours, checks, references, the home inspection and the worker's report",
+  "category": "data",
+  "purposes": [
+    "track the steps of a foster home study",
+    "check training and background checks for a home",
+    "see what remains before a home is licensed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8a4b3893333892eaa9485bb386f2a0adba38345991f9edb8f1950b9efbe8247e"
+  }
+}

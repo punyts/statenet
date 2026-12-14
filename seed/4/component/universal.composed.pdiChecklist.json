@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "de9c6046-5951-56e6-b3e6-2dec0e45ad83",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "PDI · 2026 Strider 650 · VIN ending 22871"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sold to K. Brennan · delivery Sat"
+          }
+        }
+      },
+      "setup": {
+        "component": "card",
+        "_title": "Setup",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Mirrors, bars and levers set",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Battery charged and fitted",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Tire pressure 33 / 36 psi",
+            "checked": true
+          }
+        }
+      },
+      "fluids": {
+        "component": "card",
+        "_title": "Fluids",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Oil level",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Coolant",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Brake fluid front and rear",
+            "checked": true
+          }
+        }
+      },
+      "controls": {
+        "component": "card",
+        "_title": "Controls and lights",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Throttle returns freely",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Clutch free play",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Head, tail, brake, signals, horn",
+            "checked": false
+          }
+        }
+      },
+      "road": {
+        "component": "textareaField",
+        "_label": "Road test",
+        "rows": 2,
+        "value": "5 mi; shifts clean; left rear signal out — bulb replaced, recheck."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign off the PDI"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.setup.children",
+      "description": "Setup checks"
+    },
+    {
+      "path": "children.fluids.children",
+      "description": "Fluid checks"
+    },
+    {
+      "path": "children.controls.children",
+      "description": "Control and light checks"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Sign off the inspection"
+    }
+  ],
+  "summary": "A pre-delivery inspection of a motorcycle or ATV: setup, fluids, controls, lights, the road test and sign-off",
+  "category": "forms",
+  "purposes": [
+    "inspect a motorcycle before delivery",
+    "record the road test of a powersports unit",
+    "sign off a pre-delivery inspection"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e78124bcf2a7a08f58f618e8f5eb7bdbf4b9732e007fe08136d089e41828196"
+  }
+}

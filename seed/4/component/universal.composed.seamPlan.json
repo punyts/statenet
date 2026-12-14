@@ -1,0 +1,229 @@
+{
+  "@part": {
+    "id": "dd95bd42-3c96-54a9-8fd9-50face74afa7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Family room · 15 × 20 ft"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "12 ft roll · pile runs toward the windows"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Seam plan",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 680,
+              "height": 360
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "room": {
+                "component": "rect",
+                "x": 40,
+                "y": 30,
+                "width": 600,
+                "height": 300,
+                "fill": "transparent",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "drop1": {
+                "component": "rect",
+                "x": 40,
+                "y": 30,
+                "width": 600,
+                "height": 240,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "d1T": {
+                "component": "drawText",
+                "x": 340,
+                "y": 155,
+                "_text": "Drop 1 · 12 × 20 ft",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "drop2": {
+                "component": "rect",
+                "x": 40,
+                "y": 270,
+                "width": 600,
+                "height": 60,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "d2T": {
+                "component": "drawText",
+                "x": 340,
+                "y": 305,
+                "_text": "Fill · 3 × 20 ft from drop 2",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "seam": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    270
+                  ],
+                  [
+                    640,
+                    270
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 3,
+                "dash": [
+                  8,
+                  4
+                ]
+              },
+              "seamT": {
+                "component": "drawText",
+                "x": 630,
+                "y": 262,
+                "_text": "Seam",
+                "fontSize": 12,
+                "fill": "{color.danger.base}",
+                "anchor": "end"
+              },
+              "win": {
+                "component": "line",
+                "points": [
+                  [
+                    200,
+                    30
+                  ],
+                  [
+                    480,
+                    30
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 6
+              },
+              "winT": {
+                "component": "drawText",
+                "x": 340,
+                "y": 22,
+                "_text": "Windows",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "w": {
+                "component": "drawText",
+                "x": 340,
+                "y": 348,
+                "_text": "20 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "h": {
+                "component": "drawText",
+                "x": 30,
+                "y": 185,
+                "_text": "15 ft",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              }
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "room": {
+            "component": "stat",
+            "_label": "Room",
+            "_unit": "sq ft",
+            "value": 300
+          },
+          "ordered": {
+            "component": "stat",
+            "_label": "Ordered",
+            "value": 12,
+            "_unit": "× 40 ft"
+          },
+          "waste": {
+            "component": "stat",
+            "_label": "Waste",
+            "_unit": "sq ft",
+            "value": 180
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The drops and the seam"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Room, ordered and waste"
+    }
+  ],
+  "summary": "A carpet seam plan for a room: the drops off a 12 ft roll, where the seam falls, and the waste",
+  "category": "graphics",
+  "purposes": [
+    "plan carpet seams in a room",
+    "lay out carpet drops off a roll",
+    "work out carpet waste for a room"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:082199191186d901a5013069ea8a61b5ecf2bcd133ae844d63429d11946159da"
+  }
+}

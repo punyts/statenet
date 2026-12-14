@@ -1,0 +1,148 @@
+{
+  "@part": {
+    "id": "f30f2c08-567b-588d-b1d9-08787aa89065",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Behind-the-wheel hours"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Class 26-04 · 40 hours needed: 16 range, 24 road"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "range": {
+            "_title": "Range",
+            "field": "range",
+            "format": "number",
+            "align": "end"
+          },
+          "road": {
+            "_title": "Road",
+            "field": "road",
+            "format": "number",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "number",
+            "align": "end"
+          },
+          "test": {
+            "_title": "Skills test",
+            "field": "test"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "student": "J. Okafor",
+            "range": 16,
+            "road": 24,
+            "total": 40,
+            "test": "16 Dec",
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "student": "M. Fitzgerald",
+            "range": 16,
+            "road": 15,
+            "total": 31,
+            "test": "22 Dec",
+            "status": "Needs road hours",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "student": "A. Sato",
+            "range": 11,
+            "road": 8,
+            "total": 19,
+            "test": "Not booked",
+            "status": "Behind",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log hours",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Students and their hours: records { id, student, range, road, total, test, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log hours"
+    }
+  ],
+  "summary": "Behind-the-wheel hours by truck driving student: range and road hours logged against the hours the program needs",
+  "category": "data",
+  "purposes": [
+    "log behind-the-wheel hours for driving students",
+    "see which students still need road hours",
+    "schedule students short of driving hours"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c06dcb42b9df16942d3633220165a120baebfd12381fd13ed656a0f3ae20fe33"
+  }
+}

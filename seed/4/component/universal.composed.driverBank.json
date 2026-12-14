@@ -1,0 +1,122 @@
+{
+  "@part": {
+    "id": "93980eec-a14d-5f98-8a6b-8d4448d6a708",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Driver close · K. Ferris"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tue 15 Dec · 17:00–22:30 · 14 runs, 41 miles"
+          }
+        }
+      },
+      "money": {
+        "component": "descriptionList",
+        "record": {
+          "start": "$40.00",
+          "cash": "$212.60",
+          "cardTips": "$38.00",
+          "miles": "$18.45",
+          "due": "$196.15",
+          "counted": "$196.15"
+        },
+        "items": {
+          "start": {
+            "_term": "Starting bank",
+            "field": "start"
+          },
+          "cash": {
+            "_term": "Cash collected",
+            "field": "cash"
+          },
+          "cardTips": {
+            "_term": "Card tips",
+            "field": "cardTips"
+          },
+          "miles": {
+            "_term": "Mileage at $0.45 × 41",
+            "field": "miles"
+          },
+          "due": {
+            "_term": "Cash due back",
+            "field": "due"
+          },
+          "counted": {
+            "_term": "Counted",
+            "field": "counted"
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Balanced",
+        "_text": "Due back = $40.00 + $212.60 − $38.00 card tips − $18.45 mileage = $196.15."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the slip",
+            "icon": "printer"
+          },
+          "close": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close out"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.money.record",
+      "description": "The bank, cash, tips and mileage"
+    },
+    {
+      "path": "children.note",
+      "description": "Whether it balances"
+    },
+    {
+      "path": "children.actions.children.close.on.press",
+      "description": "Close out the driver"
+    }
+  ],
+  "summary": "A delivery driver's bank at close: starting bank, cash taken on deliveries, tips, mileage owed and cash due back",
+  "category": "forms",
+  "purposes": [
+    "close out a pizza driver's bank",
+    "pay a delivery driver mileage and tips",
+    "reconcile cash a driver brings back"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1941394b246956295dbe14bfbaf97b0edf48e4e5e686c2f1f8a13677e3dba28f"
+  }
+}

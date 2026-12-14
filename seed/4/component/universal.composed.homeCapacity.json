@@ -1,0 +1,238 @@
+{
+  "@part": {
+    "id": "b9757fbc-eee1-5c26-9286-e87c13bb8ee5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Foster homes"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "28 licensed homes · 9 open beds"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "age": {
+            "component": "selectField",
+            "_label": "Age accepted",
+            "options": {
+              "any": {
+                "_label": "Any age"
+              },
+              "inf": {
+                "_label": "0–2"
+              },
+              "school": {
+                "_label": "6–12"
+              },
+              "teen": {
+                "_label": "13–17"
+              }
+            },
+            "value": "any",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "need": {
+            "component": "selectField",
+            "_label": "Needs",
+            "options": {
+              "any": {
+                "_label": "Any"
+              },
+              "med": {
+                "_label": "Medical"
+              },
+              "sib": {
+                "_label": "Sibling groups"
+              },
+              "beh": {
+                "_label": "Behavioural"
+              }
+            },
+            "value": "any",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "home": {
+            "_title": "Home",
+            "field": "home"
+          },
+          "area": {
+            "_title": "Area",
+            "field": "area"
+          },
+          "licensed": {
+            "_title": "Licensed",
+            "field": "licensed",
+            "format": "number",
+            "align": "end"
+          },
+          "placed": {
+            "_title": "Placed",
+            "field": "placed",
+            "format": "number",
+            "align": "end"
+          },
+          "ages": {
+            "_title": "Ages",
+            "field": "ages"
+          },
+          "needs": {
+            "_title": "Accepts",
+            "field": "needs",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "home": "Alvarez",
+            "area": "North",
+            "licensed": 4,
+            "placed": 2,
+            "ages": "0–10",
+            "needs": "Sibling groups",
+            "status": "2 open",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "home": "Brennan",
+            "area": "East",
+            "licensed": 3,
+            "placed": 3,
+            "ages": "6–17",
+            "needs": "Behavioural",
+            "status": "Full",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "home": "Chau",
+            "area": "West",
+            "licensed": 2,
+            "placed": 1,
+            "ages": "0–5",
+            "needs": "Medical",
+            "status": "1 open",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "home": "Dalton",
+            "area": "South",
+            "licensed": 5,
+            "placed": 4,
+            "ages": "10–17",
+            "needs": "Teens, behavioural",
+            "status": "1 open",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "home": "Ekwueme",
+            "area": "North",
+            "licensed": 2,
+            "placed": 0,
+            "ages": "0–12",
+            "needs": "Any",
+            "status": "On hold, renewal",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Request a placement",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The homes: records { id, home, area, licensed, placed, ages, needs, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Request a placement"
+    }
+  ],
+  "summary": "Foster homes by capacity: licensed beds, children placed, ages and needs accepted, and open beds for a placement",
+  "category": "data",
+  "purposes": [
+    "find a foster home with an open bed",
+    "match a child to a foster home by age",
+    "see licensed capacity of foster homes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dccbeea3c5921f698c1e26bef8e4e3834f4b653348c62c7d0828c824a1ba1b89"
+  }
+}

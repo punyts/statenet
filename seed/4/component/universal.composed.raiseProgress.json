@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "5845a3ba-9fb6-551b-91f1-c29159c8605d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hilltop Creamery · community offering"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Revenue share notes · closes 6 Jan"
+          }
+        }
+      },
+      "progress": {
+        "component": "progress",
+        "_label": "Committed $362,400 of the $500,000 target (72%)",
+        "value": 72,
+        "max": 100
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "inv": {
+            "component": "stat",
+            "_label": "Investors",
+            "value": 418
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Average",
+            "value": 867,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Days left",
+            "value": 19
+          },
+          "max": {
+            "component": "stat",
+            "_label": "Maximum",
+            "value": 1000000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "recent": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "when": {
+            "_title": "When",
+            "field": "when"
+          },
+          "investor": {
+            "_title": "Investor",
+            "field": "investor"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "when": "Today 10:12",
+            "investor": "J. Whitcomb",
+            "amount": 1000
+          },
+          {
+            "id": "r2",
+            "when": "Today 09:40",
+            "investor": "R. Adeyemi",
+            "amount": 250
+          },
+          {
+            "id": "r3",
+            "when": "Yesterday",
+            "investor": "Halvorsen family trust",
+            "amount": 5000
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Closing early",
+        "_text": "The issuer may close early once the target is met and 21 days have passed."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.progress.value",
+      "description": "Percent of the target committed"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Investors, average, days left and maximum"
+    },
+    {
+      "path": "children.recent.items",
+      "description": "Recent commitments: records { id, when, investor, amount }"
+    }
+  ],
+  "summary": "A crowdfunding offering's raise: committed against the target and maximum, investors, days left and recent commitments",
+  "category": "data",
+  "purposes": [
+    "track an offering raise against its target",
+    "see investors and commitments in an offering",
+    "know when an offering can close"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:957b8ea0705a2760adb77cc7c227f18686abaa18f6bebb1ece76e30ef91b13db"
+  }
+}

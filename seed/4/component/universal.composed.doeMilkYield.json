@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "5d4159db-4b86-595e-855c-5962fa388905",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Milking string · 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4 does shown · test day"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "doe",
+        "_title": "Milk, lb a day",
+        "series": {
+          "lb": {
+            "field": "lb",
+            "_label": "Milk, lb"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "doe": "Clover",
+            "lb": 9.2
+          },
+          {
+            "id": "d2",
+            "doe": "Juniper",
+            "lb": 7.8
+          },
+          {
+            "id": "d3",
+            "doe": "Maple",
+            "lb": 6.1
+          },
+          {
+            "id": "d4",
+            "doe": "Willow",
+            "lb": 3.4
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "doe": {
+            "_title": "Doe",
+            "field": "doe"
+          },
+          "dim": {
+            "_title": "Days in milk",
+            "field": "dim",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Lb a day",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "fat": {
+            "_title": "Butterfat, %",
+            "field": "fat"
+          },
+          "proj": {
+            "_title": "305-day, lb",
+            "field": "proj",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "doe": "Clover",
+            "dim": 64,
+            "lb": 9.2,
+            "fat": "3.6",
+            "proj": 2420
+          },
+          {
+            "id": "r2",
+            "doe": "Juniper",
+            "dim": 120,
+            "lb": 7.8,
+            "fat": "4.0",
+            "proj": 2180
+          },
+          {
+            "id": "r3",
+            "doe": "Maple",
+            "dim": 30,
+            "lb": 6.1,
+            "fat": "3.8",
+            "proj": 1760
+          },
+          {
+            "id": "r4",
+            "doe": "Willow",
+            "dim": 210,
+            "lb": 3.4,
+            "fat": "4.4",
+            "proj": 1310
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Yield by doe: records { id, doe, lb }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Does: records { id, doe, dim, lb, fat, proj }"
+    }
+  ],
+  "summary": "Milk yield by goat doe: pounds a day, days in milk, butterfat and the lactation projected to 305 days",
+  "category": "data",
+  "purposes": [
+    "compare milk yield by goat doe",
+    "project a dairy goat lactation",
+    "find low-producing does to cull"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d8ac1d08f10d7acccbef247f0cc623112ba5243f350360cb7818deaf03964e11"
+  }
+}

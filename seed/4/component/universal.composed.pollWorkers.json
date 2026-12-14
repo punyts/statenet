@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "f06b8ec7-de15-5340-82ad-7dc46df5d7ff",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Poll workers · general election"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "42 precincts · 286 positions"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Filled",
+            "_unit": "of 286",
+            "value": 271
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Trained",
+            "value": 248
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Precincts short",
+            "value": 6
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "precinct": {
+            "_title": "Precinct",
+            "field": "precinct"
+          },
+          "place": {
+            "_title": "Polling place",
+            "field": "place",
+            "width": "2fr"
+          },
+          "need": {
+            "_title": "Need",
+            "field": "need",
+            "format": "number",
+            "align": "end"
+          },
+          "filled": {
+            "_title": "Filled",
+            "field": "filled",
+            "format": "number",
+            "align": "end"
+          },
+          "parties": {
+            "_title": "Party split",
+            "field": "parties"
+          },
+          "trained": {
+            "_title": "Trained",
+            "field": "trained",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "precinct": "12",
+            "place": "Lincoln elementary gym",
+            "need": 8,
+            "filled": 8,
+            "parties": "4 · 4",
+            "trained": 8,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "precinct": "17",
+            "place": "First Methodist hall",
+            "need": 6,
+            "filled": 4,
+            "parties": "3 · 1",
+            "trained": 3,
+            "status": "Short 2",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "precinct": "23",
+            "place": "Fire station 3",
+            "need": 6,
+            "filled": 6,
+            "parties": "3 · 3",
+            "trained": 5,
+            "status": "Training due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "precinct": "31",
+            "place": "Community center",
+            "need": 10,
+            "filled": 9,
+            "parties": "5 · 4",
+            "trained": 9,
+            "status": "Short 1",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign a worker",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Filled, Trained, Precincts short"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The precincts: records { id, precinct, place, need, filled, parties, trained, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Assign a worker"
+    }
+  ],
+  "summary": "Poll workers by precinct: each precinct's positions filled against need, party balance, training done and gaps",
+  "category": "data",
+  "purposes": [
+    "staff polling places with poll workers",
+    "see precinct poll worker gaps",
+    "check poll worker training and party balance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b9d4b0fc2347dfae82120eff9cb4a57ff5f7cd5b861824cbe1ba618793d70b0b"
+  }
+}

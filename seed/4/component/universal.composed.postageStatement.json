@@ -1,0 +1,174 @@
+{
+  "@part": {
+    "id": "5f67076f-609f-58fe-b658-9a1d297f0463",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Postage statement · Harvest Fair postcard"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Marketing mail, letters · permit 2207 · drop 18 Dec"
+          }
+        }
+      },
+      "levels": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "level": {
+            "_title": "Sort level",
+            "field": "level",
+            "width": "2fr"
+          },
+          "pieces": {
+            "_title": "Pieces",
+            "field": "pieces",
+            "format": "number",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Rate",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "postage": {
+            "_title": "Postage",
+            "field": "postage",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "level": "5-digit",
+            "pieces": 4210,
+            "rate": 0.312,
+            "postage": 1313.52
+          },
+          {
+            "id": "r2",
+            "level": "3-digit",
+            "pieces": 2860,
+            "rate": 0.343,
+            "postage": 980.98
+          },
+          {
+            "id": "r3",
+            "level": "AADC",
+            "pieces": 1140,
+            "rate": 0.372,
+            "postage": 424.08
+          },
+          {
+            "id": "r4",
+            "level": "Mixed AADC",
+            "pieces": 290,
+            "rate": 0.419,
+            "postage": 121.51
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "pieces": {
+            "component": "stat",
+            "_label": "Pieces",
+            "value": 8500
+          },
+          "postage": {
+            "component": "stat",
+            "_label": "Postage",
+            "value": 2840.09,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "balance": {
+            "component": "stat",
+            "_label": "Permit balance after",
+            "value": 1912.4,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the statement",
+            "icon": "printer"
+          },
+          "file": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "File it electronically",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.levels.items",
+      "description": "Pieces by sort level: records { id, level, pieces, rate, postage }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Pieces, postage and permit balance"
+    },
+    {
+      "path": "children.actions.children.file.on.press",
+      "description": "File the statement"
+    }
+  ],
+  "summary": "A postage statement for a bulk mailing: pieces by sort level at their rates, the total postage and the permit charged",
+  "category": "content",
+  "purposes": [
+    "prepare a postage statement for a bulk mailing",
+    "price mail pieces by presort level",
+    "charge bulk postage to a mailing permit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:211bd8957de88fbea1c75e1f020d3d69a67ce2eb864492ebea07451c5a5884d4"
+  }
+}

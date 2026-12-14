@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "d9263de5-4193-5a8a-95d7-c2ab21146079",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sow 4471 · parity 5"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Gilt from line B · in gestation barn 2, crate 38"
+          }
+        }
+      },
+      "sum": {
+        "component": "descriptionList",
+        "record": {
+          "bred": "22 Oct",
+          "due": "13 Feb",
+          "boar": "AI · D-118",
+          "avg": "11.6 a litter"
+        },
+        "items": {
+          "bred": {
+            "_term": "Bred",
+            "field": "bred"
+          },
+          "due": {
+            "_term": "Due to farrow",
+            "field": "due"
+          },
+          "boar": {
+            "_term": "Boar",
+            "field": "boar"
+          },
+          "avg": {
+            "_term": "Average weaned",
+            "field": "avg"
+          }
+        }
+      },
+      "litters": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "farrowed": {
+            "_title": "Farrowed",
+            "field": "farrowed"
+          },
+          "born": {
+            "_title": "Born alive",
+            "field": "born",
+            "format": "number",
+            "align": "end"
+          },
+          "still": {
+            "_title": "Stillborn",
+            "field": "still",
+            "format": "number",
+            "align": "end"
+          },
+          "weaned": {
+            "_title": "Weaned",
+            "field": "weaned",
+            "format": "number",
+            "align": "end"
+          },
+          "wt": {
+            "_title": "Weaning wt, lb",
+            "field": "wt"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "farrowed": "Nov 2024",
+            "born": 13,
+            "still": 1,
+            "weaned": 12,
+            "wt": "13.2"
+          },
+          {
+            "id": "r2",
+            "farrowed": "Apr 2025",
+            "born": 14,
+            "still": 0,
+            "weaned": 12,
+            "wt": "12.8"
+          },
+          {
+            "id": "r3",
+            "farrowed": "Oct 2025",
+            "born": 12,
+            "still": 2,
+            "weaned": 11,
+            "wt": "13.6"
+          },
+          {
+            "id": "r4",
+            "farrowed": "Mar 2026",
+            "born": 13,
+            "still": 1,
+            "weaned": 12,
+            "wt": "13.0"
+          },
+          {
+            "id": "r5",
+            "farrowed": "Aug 2026",
+            "born": 12,
+            "still": 1,
+            "weaned": 11,
+            "wt": "12.4"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "cull": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Mark to cull"
+          },
+          "keep": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Keep in the herd"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.sum.record",
+      "description": "The current service"
+    },
+    {
+      "path": "children.litters.items",
+      "description": "Litters: records { id, farrowed, born, still, weaned, wt }"
+    },
+    {
+      "path": "children.actions.children.keep.on.press",
+      "description": "Keep the sow"
+    }
+  ],
+  "summary": "A sow card: parity, the litters she has farrowed with pigs born, stillborn and weaned, and her next service",
+  "category": "data",
+  "purposes": [
+    "keep a sow card by parity and litter",
+    "record pigs born and weaned for a sow",
+    "decide whether to keep or cull a sow"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dd08da56f6782a1b630a2003080968cde0d7315e1e7d2aab8bf18788ef959bcb"
+  }
+}

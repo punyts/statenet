@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "9a81db07-0a56-57f7-ad87-d608d901c4fd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Spec P-48 · Ridgeway foods"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "48 × 40 in · 4-way notched stringer"
+          }
+        }
+      },
+      "spec": {
+        "component": "descriptionList",
+        "record": {
+          "size": "48 × 40 in",
+          "deck": "7 boards, ⅝ × 3½ in",
+          "bottom": "5 boards, ⅝ × 3½ in",
+          "stringers": "3, 1½ × 3½ × 48 in, notched",
+          "ht": "Heat treated, HT stamp",
+          "load": "2,500 lb dynamic"
+        },
+        "items": {
+          "size": {
+            "_term": "Size",
+            "field": "size"
+          },
+          "deck": {
+            "_term": "Top deck",
+            "field": "deck"
+          },
+          "bottom": {
+            "_term": "Bottom deck",
+            "field": "bottom"
+          },
+          "stringers": {
+            "_term": "Stringers",
+            "field": "stringers"
+          },
+          "ht": {
+            "_term": "Treatment",
+            "field": "ht"
+          },
+          "load": {
+            "_term": "Load rating",
+            "field": "load"
+          }
+        }
+      },
+      "lumber": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "bf": {
+            "_title": "Board feet",
+            "field": "bf",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "part": "Top deck boards",
+            "qty": 7,
+            "bf": 4.25
+          },
+          {
+            "id": "r2",
+            "part": "Bottom deck boards",
+            "qty": 5,
+            "bf": 3.04
+          },
+          {
+            "id": "r3",
+            "part": "Stringers",
+            "qty": 3,
+            "bf": 5.25
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "bf": {
+            "component": "stat",
+            "_label": "Board feet a pallet",
+            "value": 12.54,
+            "fractionDigits": 2
+          },
+          "price": {
+            "component": "stat",
+            "_label": "Price",
+            "value": 11.8,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.spec.record",
+      "description": "The specification"
+    },
+    {
+      "path": "children.lumber.items",
+      "description": "Lumber: records { id, part, qty, bf }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Board feet and price"
+    }
+  ],
+  "summary": "A customer's pallet spec: size, deck boards, stringers, heat treatment and load rating, with the board feet",
+  "category": "content",
+  "purposes": [
+    "write a pallet specification for a customer",
+    "count board feet in a pallet",
+    "mark pallets heat treated for export"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:20e4d1d1d8d785654e8b13db9305a4a8587afafddbc3b9f63cd96834c482df49"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "4c8a7a4d-b6b8-5d4c-9fd9-b81783dcb91f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cooks · Tue 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "White dent corn · food-grade lime at 1%"
+          }
+        }
+      },
+      "cooks": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cook": {
+            "_title": "Cook",
+            "field": "cook"
+          },
+          "corn": {
+            "_title": "Corn, lb",
+            "field": "corn",
+            "format": "number",
+            "align": "end"
+          },
+          "lime": {
+            "_title": "Lime, lb",
+            "field": "lime",
+            "format": "number",
+            "align": "end"
+          },
+          "cookMin": {
+            "_title": "Cook, min",
+            "field": "cookMin",
+            "format": "number",
+            "align": "end"
+          },
+          "steep": {
+            "_title": "Steep, h",
+            "field": "steep"
+          },
+          "milled": {
+            "_title": "Milled",
+            "field": "milled"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cook": "N-1",
+            "corn": 500,
+            "lime": 5,
+            "cookMin": 35,
+            "steep": "12",
+            "milled": "05:10",
+            "status": "Milled",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "cook": "N-2",
+            "corn": 500,
+            "lime": 5,
+            "cookMin": 35,
+            "steep": "10",
+            "milled": "06:40",
+            "status": "Milled",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "cook": "N-3",
+            "corn": 500,
+            "lime": 5,
+            "cookMin": 38,
+            "steep": "8 so far",
+            "milled": "—",
+            "status": "Steeping",
+            "tone": "info"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "corn": {
+            "component": "stat",
+            "_label": "Corn cooked",
+            "_unit": "lb",
+            "value": 1500
+          },
+          "masa": {
+            "component": "stat",
+            "_label": "Masa milled",
+            "_unit": "lb",
+            "value": 1800
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a cook",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.cooks.items",
+      "description": "Cooks: records { id, cook, corn, lime, cookMin, steep, milled, status, tone }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Corn and masa"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Start a cook"
+    }
+  ],
+  "summary": "Nixtamal cooks at a tortilla factory: corn and lime by weight, cook and steep times, and when the masa is milled",
+  "category": "forms",
+  "purposes": [
+    "log nixtamal cooks of corn and lime",
+    "time corn steeping before milling",
+    "record masa batches for tortillas"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:eec969e3134ef68a774fe81166e578565768b912848abe2767699da4be399ac0"
+  }
+}

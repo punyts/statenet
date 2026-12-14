@@ -1,0 +1,162 @@
+{
+  "@part": {
+    "id": "826d07f3-0e4a-5680-8aa7-b568b65527ed",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Degree days, last 7",
+            "value": 214
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Tanks to fill this week",
+            "value": 38
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Gallons to deliver",
+            "value": 9860
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cust": {
+            "_title": "Customer",
+            "field": "cust"
+          },
+          "tank": {
+            "_title": "Tank, gal",
+            "field": "tank",
+            "format": "number",
+            "align": "end"
+          },
+          "kfactor": {
+            "_title": "Gal per DD",
+            "field": "kfactor",
+            "format": "number",
+            "align": "end"
+          },
+          "now": {
+            "_title": "Now",
+            "field": "now"
+          },
+          "reorder": {
+            "_title": "Hits 25 %",
+            "field": "reorder"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cust": "M. Holt",
+            "tank": 500,
+            "kfactor": 1.9,
+            "now": "31 %",
+            "reorder": "Tue",
+            "status": "Fill this week",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "cust": "Cedar Farm",
+            "tank": 1000,
+            "kfactor": 3.4,
+            "now": "44 %",
+            "reorder": "28 Dec",
+            "status": "Fine",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "cust": "B. Ingram",
+            "tank": 250,
+            "kfactor": 0.8,
+            "now": "22 %",
+            "reorder": "Now",
+            "status": "Fill now",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "cust": "Lakeview Church",
+            "tank": 1000,
+            "kfactor": 2.6,
+            "now": "58 %",
+            "reorder": "3 Jan",
+            "status": "Fine",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make the route",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Degree days, last 7, Tanks to fill this week, Gallons to deliver"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The tanks: records { id, cust, tank, kfactor, now, reorder, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Make the route"
+    }
+  ],
+  "summary": "Propane tanks forecast by degree days: each tank's use per degree day, percent now, and the day it reaches reorder",
+  "category": "data",
+  "purposes": [
+    "forecast propane tank levels by degree days",
+    "see propane tanks reaching reorder",
+    "plan propane deliveries before tanks run low"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7a599dee7b848a7062b6ae9910b105ade81e79f5e209ecc064a58ceb7416d7e3"
+  }
+}

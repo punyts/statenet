@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "ebab938d-d0cb-53ce-8898-f9f86a311f63",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Props · \"The Lighthouse Keeper\""
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "24 props · 18 found"
+          }
+        }
+      },
+      "props": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "prop": {
+            "_title": "Prop",
+            "field": "prop",
+            "width": "2fr"
+          },
+          "scene": {
+            "_title": "Scene",
+            "field": "scene"
+          },
+          "who": {
+            "_title": "Handled by",
+            "field": "who"
+          },
+          "preset": {
+            "_title": "Preset",
+            "field": "preset"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "prop": "Brass lantern, working",
+            "scene": "1.1, 2.4",
+            "who": "Tobias",
+            "preset": "Stage left table",
+            "status": "Found",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "prop": "Logbook, aged",
+            "scene": "1.2",
+            "who": "Ines",
+            "preset": "Desk drawer",
+            "status": "Building",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "prop": "Telescope",
+            "scene": "1.3",
+            "who": "Inspector",
+            "preset": "Stage right",
+            "status": "Borrow from the school",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "prop": "Fish basket with 3 fish",
+            "scene": "2.1",
+            "who": "Chorus",
+            "preset": "Off right",
+            "status": "To buy",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "prop": "Letter in envelope (new each show)",
+            "scene": "2.3",
+            "who": "Mae",
+            "preset": "Her coat pocket",
+            "status": "Found",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a prop",
+            "icon": "plus"
+          },
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the preset list",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.props.items",
+      "description": "Props: records { id, prop, scene, who, preset, status, tone }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the preset list"
+    }
+  ],
+  "summary": "A props list for a production: each prop by scene, who handles it, where it is preset, and whether it is found yet",
+  "category": "data",
+  "purposes": [
+    "keep a props list by scene",
+    "track props to borrow, buy or build",
+    "check props are preset before a show"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e5f840758f2a2150c46c050acbf6f988f0f42d17c3abe42032166182d360dfa7"
+  }
+}

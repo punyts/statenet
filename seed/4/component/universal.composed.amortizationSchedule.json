@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "4563a518-cde9-56ec-af7e-2e1fec9119ce",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Note 26-0418 · 2019 hatchback · T. Rowe"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "$8,000 at 18% APR for 36 months"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "pay": {
+            "component": "stat",
+            "_label": "Monthly payment",
+            "value": 289.22,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "interest": {
+            "component": "stat",
+            "_label": "Total interest",
+            "value": 2411.92,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Total of payments",
+            "value": 10411.92,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "schedule": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "n": {
+            "_title": "No.",
+            "field": "n"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "pay": {
+            "_title": "Payment",
+            "field": "pay",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "interest": {
+            "_title": "Interest",
+            "field": "interest",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "principal": {
+            "_title": "Principal",
+            "field": "principal",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "balance": {
+            "_title": "Balance",
+            "field": "balance",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "n": "P1",
+            "due": "15 Jan",
+            "pay": 289.22,
+            "interest": 120,
+            "principal": 169.22,
+            "balance": 7830.78
+          },
+          {
+            "id": "r2",
+            "n": "P2",
+            "due": "15 Feb",
+            "pay": 289.22,
+            "interest": 117.46,
+            "principal": 171.76,
+            "balance": 7659.02
+          },
+          {
+            "id": "r3",
+            "n": "P3",
+            "due": "15 Mar",
+            "pay": 289.22,
+            "interest": 114.89,
+            "principal": 174.33,
+            "balance": 7484.69
+          },
+          {
+            "id": "r4",
+            "n": "P4",
+            "due": "15 Apr",
+            "pay": 289.22,
+            "interest": 112.27,
+            "principal": 176.95,
+            "balance": 7307.74
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the schedule",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Payment, total interest and total of payments"
+    },
+    {
+      "path": "children.schedule.items",
+      "description": "Payments: records { id, n, due, pay, interest, principal, balance }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the schedule"
+    }
+  ],
+  "summary": "A loan's payment schedule: amount, rate and term, the payment, and each payment split into interest and principal",
+  "category": "data",
+  "purposes": [
+    "show a car loan payment schedule",
+    "split each loan payment into interest and principal",
+    "see the balance left after each payment"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f434868742d1b206d3f60f3712d1e03e081e01e8b503b85275a5052f015bc20d"
+  }
+}

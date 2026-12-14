@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "080d3ef5-348a-5b9e-8162-94f10604a9e6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Today's specials · Tue 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Shown on the board and the menu screen"
+          }
+        }
+      },
+      "board": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "soup": {
+            "component": "card",
+            "_title": "Soup",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "text",
+                "_text": "Chicken and dumpling · cup $4.50 · bowl $6.75"
+              }
+            }
+          },
+          "plate": {
+            "component": "card",
+            "_title": "Blue plate",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "text",
+                "_text": "Meatloaf, mashed, green beans · $13.95"
+              }
+            }
+          },
+          "pie": {
+            "component": "card",
+            "_title": "Pie",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "text",
+                "_text": "Sour cherry · slice $5.25 · à la mode +$1.50"
+              },
+              "out": {
+                "component": "badge",
+                "tone": "danger",
+                "_text": "Sold out"
+              }
+            }
+          },
+          "drink": {
+            "component": "card",
+            "_title": "Shake",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "text",
+                "_text": "Peppermint · $6.00"
+              }
+            }
+          }
+        }
+      },
+      "edit": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "item": {
+            "component": "selectField",
+            "_label": "Special",
+            "options": {
+              "soup": {
+                "_label": "Soup"
+              },
+              "plate": {
+                "_label": "Blue plate"
+              },
+              "pie": {
+                "_label": "Pie"
+              },
+              "drink": {
+                "_label": "Shake"
+              }
+            },
+            "value": "pie"
+          },
+          "price": {
+            "component": "textField",
+            "_label": "Price",
+            "value": "$5.25"
+          },
+          "out": {
+            "component": "checkField",
+            "_label": "Sold out",
+            "checked": true
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "show": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Update the board"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.children",
+      "description": "The specials"
+    },
+    {
+      "path": "children.edit.children",
+      "description": "Edit a special"
+    },
+    {
+      "path": "children.actions.children.show.on.press",
+      "description": "Update the board"
+    }
+  ],
+  "summary": "A diner's specials board for the day: the soup, blue plate, pie and drink with prices, and what has run out",
+  "category": "content",
+  "purposes": [
+    "write the daily specials board",
+    "mark a special as sold out",
+    "set prices for today's specials"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7b362e70a731e7dde849dc3705cf3e78af974677e439ee2e6e1f6aae6da908e0"
+  }
+}

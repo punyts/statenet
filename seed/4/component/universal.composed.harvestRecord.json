@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "8aa2c0f6-21ee-550d-acb5-7702e8a96f7e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Harvest · Ridge Hollow lodge"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Week 3 · whitetail rifle"
+          }
+        }
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "hunter": {
+            "component": "selectField",
+            "_label": "Hunter",
+            "options": {
+              "a": {
+                "_label": "M. Brandt"
+              },
+              "b": {
+                "_label": "S. Ochoa"
+              },
+              "c": {
+                "_label": "P. Lund"
+              }
+            },
+            "value": "a"
+          },
+          "guide": {
+            "component": "selectField",
+            "_label": "Guide",
+            "options": {
+              "r": {
+                "_label": "R. Tate"
+              },
+              "w": {
+                "_label": "W. Coyle"
+              }
+            },
+            "value": "r"
+          }
+        }
+      },
+      "what": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "species": {
+            "component": "selectField",
+            "_label": "Species",
+            "options": {
+              "wt": {
+                "_label": "Whitetail deer"
+              },
+              "tk": {
+                "_label": "Wild turkey"
+              },
+              "hg": {
+                "_label": "Feral hog"
+              }
+            },
+            "value": "wt"
+          },
+          "sex": {
+            "component": "segmented",
+            "_label": "Sex",
+            "value": "m",
+            "options": {
+              "m": {
+                "_label": "Male"
+              },
+              "f": {
+                "_label": "Female"
+              }
+            }
+          },
+          "points": {
+            "component": "numberField",
+            "_label": "Points",
+            "value": 8
+          }
+        }
+      },
+      "where": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "stand": {
+            "component": "textField",
+            "_label": "Stand",
+            "value": "Creek bottom 4"
+          },
+          "time": {
+            "component": "textField",
+            "_label": "Time",
+            "value": "07:12"
+          },
+          "tag": {
+            "component": "textField",
+            "_label": "Tag number",
+            "value": "DT-448210"
+          }
+        }
+      },
+      "check": {
+        "component": "textField",
+        "_label": "State check-in number",
+        "value": "CK-9093318"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "photo": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a photo",
+            "icon": "camera"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the harvest"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.who.children",
+      "description": "Hunter and guide"
+    },
+    {
+      "path": "children.what.children",
+      "description": "Species, sex and points"
+    },
+    {
+      "path": "children.where.children",
+      "description": "Stand, time and tag"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the harvest"
+    }
+  ],
+  "summary": "A harvest record at a hunting lodge: the hunter, tag, species, sex and points, where taken, and check-in",
+  "category": "forms",
+  "purposes": [
+    "record game harvested by a hunter",
+    "log a harvest tag and check-in number",
+    "keep a lodge's harvest records"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:97d9a1049a567e7e470fcd5cff5d340f85ce61b3085c23343910106a3824a182"
+  }
+}

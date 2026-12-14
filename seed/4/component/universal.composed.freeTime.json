@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "b6f7f1d6-9ca3-5d5d-a515-6707825f24fe",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "late": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 past free time"
+          },
+          "today": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "4 last day today"
+          },
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "19 within free time"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "box": {
+            "_title": "Container",
+            "field": "box"
+          },
+          "term": {
+            "_title": "Terminal",
+            "field": "term"
+          },
+          "where": {
+            "_title": "Where",
+            "field": "where",
+            "width": "2fr"
+          },
+          "lfd": {
+            "_title": "Last free day",
+            "field": "lfd"
+          },
+          "cost": {
+            "_title": "Charges so far",
+            "field": "cost",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "box": "TGHU 418827 0",
+            "term": "Pier 3",
+            "where": "At terminal",
+            "lfd": "Today",
+            "cost": 0,
+            "status": "Pull today",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "box": "MSKU 771203 4",
+            "term": "Pier 3",
+            "where": "At customer, Elm Park",
+            "lfd": "11 Dec",
+            "cost": 450,
+            "status": "Per diem",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "box": "CMAU 902118 6",
+            "term": "Bay Terminal",
+            "where": "At terminal",
+            "lfd": "18 Dec",
+            "cost": 0,
+            "status": "Appointment Wed",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "box": "OOLU 556301 2",
+            "term": "Bay Terminal",
+            "where": "Empty, to return",
+            "lfd": "16 Dec",
+            "cost": 0,
+            "status": "Return Tue",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book an appointment",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The containers: records { id, box, term, where, lfd, cost, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Book an appointment"
+    }
+  ],
+  "summary": "Containers out on drayage by last free day: terminal, where it is, days left before demurrage, and per diem",
+  "category": "data",
+  "purposes": [
+    "see containers by last free day",
+    "avoid demurrage on import containers",
+    "track per diem on containers out"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4da29af9c0f636e8d71036f80a293a095d076079626e7bd8d193562e6fdd3135"
+  }
+}

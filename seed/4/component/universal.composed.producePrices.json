@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "1fc60842-ea24-564c-ace5-c54918d6d659",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "cat": {
+            "component": "selectField",
+            "_label": "Category",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "veg": {
+                "_label": "Vegetables"
+              },
+              "fruit": {
+                "_label": "Fruit"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "pack": {
+            "_title": "Pack",
+            "field": "pack"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "chg": {
+            "_title": "Change",
+            "field": "chg"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Romaine",
+            "pack": "24 ct carton",
+            "count": "24",
+            "grade": "US No. 1",
+            "price": 32.5,
+            "chg": "+$2.00"
+          },
+          {
+            "id": "r2",
+            "item": "Roma tomatoes",
+            "pack": "25 lb",
+            "count": "XL",
+            "grade": "US No. 1",
+            "price": 21,
+            "chg": "−$1.50"
+          },
+          {
+            "id": "r3",
+            "item": "Hass avocados",
+            "pack": "25 lb",
+            "count": "48s",
+            "grade": "No. 1",
+            "price": 44,
+            "chg": "0"
+          },
+          {
+            "id": "r4",
+            "item": "Navel oranges",
+            "pack": "40 lb",
+            "count": "88s",
+            "grade": "Fancy",
+            "price": 28.75,
+            "chg": "+$0.75"
+          },
+          {
+            "id": "r5",
+            "item": "Yellow onions",
+            "pack": "50 lb",
+            "count": "Jumbo",
+            "grade": "US No. 1",
+            "price": 18,
+            "chg": "0"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to customers",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The prices: records { id, item, pack, count, grade, price, chg }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send to customers"
+    }
+  ],
+  "summary": "A produce house's prices for the day: each item by pack, count and grade, the price, and the change since yesterday",
+  "category": "data",
+  "purposes": [
+    "publish wholesale produce prices for the day",
+    "price produce by pack count and grade",
+    "see produce price changes since yesterday"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f87c5652051e934678f2f8f9884cc4b6ddbfd70f0f757afd5f32e63dcaae7c78"
+  }
+}

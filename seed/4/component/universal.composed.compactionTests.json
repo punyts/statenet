@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "722fabb4-6bfd-5771-bf12-6b6daf75a462",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Compaction · Brookline Commons, building pad"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Proctor 124.5 pcf at 10.8% · spec 95%"
+          }
+        }
+      },
+      "tests": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "test": {
+            "_title": "Test",
+            "field": "test"
+          },
+          "where": {
+            "_title": "Location",
+            "field": "where",
+            "width": "2fr"
+          },
+          "lift": {
+            "_title": "Lift",
+            "field": "lift"
+          },
+          "density": {
+            "_title": "Dry density, pcf",
+            "field": "density",
+            "format": "number",
+            "align": "end"
+          },
+          "moist": {
+            "_title": "Moisture",
+            "field": "moist"
+          },
+          "pct": {
+            "_title": "Compaction",
+            "field": "pct"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "test": "T1",
+            "where": "Grid C-4",
+            "lift": "Lift 3",
+            "density": 120.1,
+            "moist": "10.2%",
+            "pct": "96.5%",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "test": "T2",
+            "where": "Grid D-6",
+            "lift": "Lift 3",
+            "density": 116.9,
+            "moist": "13.1%",
+            "pct": "93.9%",
+            "status": "Fail",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "test": "T3",
+            "where": "Grid B-2",
+            "lift": "Lift 3",
+            "density": 119,
+            "moist": "11.0%",
+            "pct": "95.6%",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "test": "T2R",
+            "where": "Grid D-6, retest",
+            "lift": "Lift 3",
+            "density": 118.8,
+            "moist": "11.4%",
+            "pct": "95.4%",
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Field note",
+        "rows": 2,
+        "value": "T2 too wet; contractor reworked and rolled D-6 before the retest."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a test",
+            "icon": "plus"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the report",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tests.items",
+      "description": "Tests: records { id, test, where, lift, density, moist, pct, status, tone }"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Field note"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the report"
+    }
+  ],
+  "summary": "Field compaction tests: each test's location, dry density and moisture against the proctor, percent compaction and pass",
+  "category": "data",
+  "purposes": [
+    "record nuclear gauge compaction tests",
+    "compare field density with the proctor",
+    "flag failed compaction tests for a retest"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5012cf8e3e44e63bb622153e98058ed4490f2420b24d2b20c0cc1944a0a1fc43"
+  }
+}

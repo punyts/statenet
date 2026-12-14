@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "f842c1f7-40bf-50c0-8f4c-2b6975751249",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "The Clockmaker's Study · team \"Owl Squad\""
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Started 19:02 · 5 players"
+          }
+        }
+      },
+      "clock": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "left": {
+            "component": "stat",
+            "_label": "Time left",
+            "value": 1420,
+            "format": "duration"
+          },
+          "solved": {
+            "component": "stat",
+            "_label": "Puzzles solved",
+            "_unit": "of 11",
+            "value": 6
+          },
+          "hints": {
+            "component": "stat",
+            "_label": "Hints given",
+            "_unit": "of 3 free",
+            "value": 2
+          }
+        }
+      },
+      "puzzles": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "puzzle": {
+            "_title": "Puzzle",
+            "field": "puzzle",
+            "width": "2fr"
+          },
+          "solved": {
+            "_title": "Solved at",
+            "field": "solved"
+          },
+          "hint": {
+            "_title": "Hint",
+            "field": "hint"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "puzzle": "Desk drawer lock",
+            "solved": "19:09",
+            "hint": "—"
+          },
+          {
+            "id": "r2",
+            "puzzle": "Pendulum order",
+            "solved": "19:18",
+            "hint": "19:15 \"Count the chimes\""
+          },
+          {
+            "id": "r3",
+            "puzzle": "Gear wall",
+            "solved": "19:27",
+            "hint": "—"
+          },
+          {
+            "id": "r4",
+            "puzzle": "Map coordinates",
+            "solved": "19:31",
+            "hint": "—"
+          },
+          {
+            "id": "r5",
+            "puzzle": "Hidden ledger",
+            "solved": "19:36",
+            "hint": "19:34 \"Read the spines\""
+          },
+          {
+            "id": "r6",
+            "puzzle": "Cuckoo door",
+            "solved": "19:38",
+            "hint": "—"
+          },
+          {
+            "id": "r7",
+            "puzzle": "Star chart",
+            "solved": "—",
+            "hint": "—"
+          }
+        ]
+      },
+      "send": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "hint": {
+            "component": "textareaField",
+            "_label": "Hint to send to the screen",
+            "rows": 2,
+            "value": "The stars line up only when the lights are off."
+          },
+          "result": {
+            "component": "selectField",
+            "_label": "Result",
+            "options": {
+              "going": {
+                "_label": "In play"
+              },
+              "esc": {
+                "_label": "Escaped"
+              },
+              "fail": {
+                "_label": "Out of time"
+              }
+            },
+            "value": "going"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the hint",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.clock.children",
+      "description": "Time left, puzzles and hints"
+    },
+    {
+      "path": "children.puzzles.items",
+      "description": "Puzzles: records { id, puzzle, solved, hint }"
+    },
+    {
+      "path": "children.send.children",
+      "description": "Hint and result"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the hint"
+    }
+  ],
+  "summary": "The game master's hint log for an escape room game: time left, each puzzle solved, hints given and the outcome",
+  "category": "forms",
+  "purposes": [
+    "log hints during an escape room game",
+    "see puzzle progress against the clock",
+    "record an escape room team's result"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d6c3c005cae6de374fb2ba619b2342a4385ee483f0d0d3f397b6ad8a90f95922"
+  }
+}

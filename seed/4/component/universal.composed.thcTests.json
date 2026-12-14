@@ -1,0 +1,139 @@
+{
+  "@part": {
+    "id": "335f876d-7d4c-58c1-8c20-fafefa823266",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Lot H-04 over the limit",
+        "_text": "Total THC 0.41%. Remediate or destroy under the licence; notify the agency within 48 hours."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "variety": {
+            "_title": "Variety",
+            "field": "variety",
+            "width": "2fr"
+          },
+          "sampled": {
+            "_title": "Sampled",
+            "field": "sampled"
+          },
+          "thc": {
+            "_title": "Total THC, %",
+            "field": "thc"
+          },
+          "harvestBy": {
+            "_title": "Harvest by",
+            "field": "harvestBy"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "H-01",
+            "variety": "Cherry Wine 2",
+            "sampled": "1 Sep",
+            "thc": "0.21",
+            "harvestBy": "30 Sep",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "lot": "H-02",
+            "variety": "Cherry Wine 2",
+            "sampled": "1 Sep",
+            "thc": "0.24",
+            "harvestBy": "30 Sep",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "H-03",
+            "variety": "Fiber 14",
+            "sampled": "4 Sep",
+            "thc": "0.08",
+            "harvestBy": "3 Oct",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "lot": "H-04",
+            "variety": "Lifter 7",
+            "sampled": "4 Sep",
+            "thc": "0.41",
+            "harvestBy": "—",
+            "status": "Over limit",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a sample",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lots: records { id, lot, variety, sampled, thc, harvestBy, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record a sample"
+    }
+  ],
+  "summary": "Pre-harvest THC tests of hemp lots: sample dates, total THC against the 0.3% limit and harvest deadlines",
+  "category": "data",
+  "purposes": [
+    "track pre-harvest THC sampling of hemp lots",
+    "see hemp lots over the THC limit",
+    "meet the harvest deadline after a THC sample"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:92ce9a1d9715de148bfc40310265c18fef7388e5cc167d2266bce23640d90216"
+  }
+}

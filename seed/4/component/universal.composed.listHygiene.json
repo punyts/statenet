@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "7fb25a06-89a6-54d4-b129-1d3cda251af5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "List processing · Harvest Fair postcard"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Client list uploaded 15 Dec"
+          }
+        }
+      },
+      "steps": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "step": {
+            "_title": "Step",
+            "field": "step",
+            "width": "2fr"
+          },
+          "records": {
+            "_title": "Records",
+            "field": "records",
+            "format": "number",
+            "align": "end"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "step": "Records in",
+            "records": 12400,
+            "note": ""
+          },
+          {
+            "id": "r2",
+            "step": "Duplicates removed",
+            "records": -310,
+            "note": "Same name and address"
+          },
+          {
+            "id": "r3",
+            "step": "Moved, forwarding address used or removed",
+            "records": -402,
+            "note": "Change of address check"
+          },
+          {
+            "id": "r4",
+            "step": "Undeliverable removed",
+            "records": -188,
+            "note": "Address does not exist"
+          },
+          {
+            "id": "r5",
+            "step": "Addresses corrected, kept",
+            "records": 0,
+            "note": "1,120 standardized"
+          },
+          {
+            "id": "r6",
+            "step": "Will mail",
+            "records": 11500,
+            "note": ""
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Count changed",
+        "_text": "The quote was for 12,000 pieces. Postage will be worked out on 11,500."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "download": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Download the clean list"
+          },
+          "approve": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve for print",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.steps.items",
+      "description": "Processing steps: records { id, step, records, note }"
+    },
+    {
+      "path": "children.note",
+      "description": "A note on the count"
+    },
+    {
+      "path": "children.actions.children.approve.on.press",
+      "description": "Approve the list"
+    }
+  ],
+  "summary": "Mailing list hygiene before a drop: records in, duplicates, moves and bad addresses removed, and pieces left to mail",
+  "category": "data",
+  "purposes": [
+    "clean a mailing list before printing",
+    "remove duplicates and moved addresses from a list",
+    "count mailable records after list processing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:375cf23b56d1d78b066044e531d4792ceee86700ee5889d8041678c197fdeffe"
+  }
+}

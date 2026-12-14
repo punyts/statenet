@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "d271c10e-4189-53c8-8693-e288722d6912",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Speed building · K. Esposito"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Goal: 225 wpm at 95% for certification"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "week",
+        "_title": "Highest speed passed, wpm",
+        "min": 100,
+        "series": {
+          "wpm": {
+            "field": "wpm",
+            "_label": "Passed"
+          },
+          "goal": {
+            "field": "goal",
+            "_label": "Goal"
+          }
+        },
+        "records": [
+          {
+            "id": "w1",
+            "week": "Sep",
+            "wpm": 140,
+            "goal": 225
+          },
+          {
+            "id": "w2",
+            "week": "Oct",
+            "wpm": 160,
+            "goal": 225
+          },
+          {
+            "id": "w3",
+            "week": "Nov",
+            "wpm": 180,
+            "goal": 225
+          },
+          {
+            "id": "w4",
+            "week": "Dec",
+            "wpm": 190,
+            "goal": 225
+          }
+        ]
+      },
+      "tests": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "kind": {
+            "_title": "Material",
+            "field": "kind"
+          },
+          "speed": {
+            "_title": "Wpm",
+            "field": "speed",
+            "format": "number",
+            "align": "end"
+          },
+          "acc": {
+            "_title": "Accuracy",
+            "field": "acc"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "15 Dec",
+            "kind": "Jury charge",
+            "speed": 200,
+            "acc": "93.8%",
+            "status": "Not passed",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "date": "11 Dec",
+            "kind": "Literary",
+            "speed": 190,
+            "acc": "96.1%",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "date": "8 Dec",
+            "kind": "Two-voice Q&A",
+            "speed": 190,
+            "acc": "95.2%",
+            "status": "Passed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a test",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Speed by month: records { id, week, wpm, goal }"
+    },
+    {
+      "path": "children.tests.items",
+      "description": "Tests: records { id, date, kind, speed, acc, status, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a test"
+    }
+  ],
+  "summary": "A court reporting student's speed tests: words per minute passed over the term, accuracy by test, and the goal",
+  "category": "data",
+  "purposes": [
+    "track stenography speed tests",
+    "see a student's words per minute over time",
+    "record speed test accuracy"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2b9a88f4f759a61c5bda7f8458b70c14053e5892f036018ead98b057fce5a89e"
+  }
+}

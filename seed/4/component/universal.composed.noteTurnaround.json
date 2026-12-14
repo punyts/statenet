@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "e54131c7-0c36-56c2-81b4-cc6c0838f963",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Note queue"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Target: signed-ready within 24 hours"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "38 open"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "4 near target"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 late"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "visit": {
+            "_title": "Visit",
+            "field": "visit"
+          },
+          "provider": {
+            "_title": "Provider",
+            "field": "provider"
+          },
+          "received": {
+            "_title": "Received",
+            "field": "received"
+          },
+          "open": {
+            "_title": "Hours open",
+            "field": "open",
+            "format": "number",
+            "align": "end"
+          },
+          "scribe": {
+            "_title": "Scribe",
+            "field": "scribe"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "visit": "Follow-up, knee",
+            "provider": "Dr. A. Petrov",
+            "received": "15 Dec 08:10",
+            "open": 26,
+            "scribe": "J. Lam",
+            "status": "Late",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "visit": "New patient, rash",
+            "provider": "Dr. S. Moyo",
+            "received": "15 Dec 14:30",
+            "open": 20,
+            "scribe": "K. Reyes",
+            "status": "Near target",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "visit": "Annual visit",
+            "provider": "Dr. S. Moyo",
+            "received": "16 Dec 09:05",
+            "open": 5,
+            "scribe": "",
+            "status": "Unassigned",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign to me",
+            "icon": "user"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Notes: records { id, visit, provider, received, open, scribe, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Assign to me"
+    }
+  ],
+  "summary": "Scribe note queue: each visit note with the provider, when it was received, hours open against the turnaround target",
+  "category": "data",
+  "purposes": [
+    "work a queue of visit notes to scribe",
+    "see notes close to their turnaround target",
+    "assign visit notes to scribes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50d792333dadab8a8e642db79bd702853ee44e1a5277848c66e3822deb1a0b66"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "5f963bdb-87a9-5975-a2b1-aae42c2c5484",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "grade": {
+            "_title": "Grade",
+            "field": "grade",
+            "width": "2fr"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "index": {
+            "_title": "Index",
+            "field": "index",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "spread": {
+            "_title": "Spread",
+            "field": "spread",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "paid": {
+            "_title": "We pay",
+            "field": "paid",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "chg": {
+            "_title": "Change",
+            "field": "chg"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "grade": "#1 busheling",
+            "unit": "gross ton",
+            "index": 410,
+            "spread": 95,
+            "paid": 315,
+            "chg": "+$10"
+          },
+          {
+            "id": "r2",
+            "grade": "Plate and structural",
+            "unit": "gross ton",
+            "index": 355,
+            "spread": 90,
+            "paid": 265,
+            "chg": "0"
+          },
+          {
+            "id": "r3",
+            "grade": "Copper #2",
+            "unit": "lb",
+            "index": 3.82,
+            "spread": 0.42,
+            "paid": 3.4,
+            "chg": "−$0.05"
+          },
+          {
+            "id": "r4",
+            "grade": "Aluminum turnings",
+            "unit": "lb",
+            "index": 0.68,
+            "spread": 0.23,
+            "paid": 0.45,
+            "chg": "0"
+          },
+          {
+            "id": "r5",
+            "grade": "Stainless 304",
+            "unit": "lb",
+            "index": 0.71,
+            "spread": 0.16,
+            "paid": 0.55,
+            "chg": "+$0.02"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Publish today's prices",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "The prices: records { id, grade, unit, index, spread, paid, chg }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Publish today's prices"
+    }
+  ],
+  "summary": "Scrap prices by grade set from the market each day: the index, the spread, the price paid and the change",
+  "category": "data",
+  "purposes": [
+    "set scrap buying prices from the market",
+    "see the spread under the index by scrap grade",
+    "publish scrap prices to industrial accounts"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:938475101d34b29c33de21a6c4056958930aba7fac7042da3d6f27cf2f3e9bcb"
+  }
+}

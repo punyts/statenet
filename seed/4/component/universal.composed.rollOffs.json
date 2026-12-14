@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "eaa3e92e-280a-57ee-99e8-ed4404435fbe",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Roll-offs out · 38 boxes"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Swap requests today: 4"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Roll-off boxes",
+        "lat": 41.88,
+        "lng": -87.72,
+        "zoom": 12,
+        "markers": {
+          "r1": {
+            "lat": 41.892,
+            "lng": -87.735,
+            "_label": "Delta Stamping · #1 busheling · full"
+          },
+          "r2": {
+            "lat": 41.871,
+            "lng": -87.705,
+            "_label": "Corliss Machining · aluminum turnings · 70 %"
+          },
+          "r3": {
+            "lat": 41.866,
+            "lng": -87.742,
+            "_label": "Westside Fab · plate and structural · full"
+          },
+          "r4": {
+            "lat": 41.9,
+            "lng": -87.7,
+            "_label": "Union Wire · copper #2 · 40 %"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "acct": {
+            "_title": "Account",
+            "field": "acct",
+            "width": "2fr"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "fill": {
+            "_title": "Fill",
+            "field": "fill"
+          },
+          "next": {
+            "_title": "Next swap",
+            "field": "next"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "acct": "Delta Stamping",
+            "grade": "#1 busheling",
+            "fill": "Full",
+            "next": "Today"
+          },
+          {
+            "id": "r2",
+            "acct": "Westside Fab",
+            "grade": "Plate and structural",
+            "fill": "Full",
+            "next": "Today"
+          },
+          {
+            "id": "r3",
+            "acct": "Corliss Machining",
+            "grade": "Aluminum turnings",
+            "fill": "70 %",
+            "next": "Thu"
+          },
+          {
+            "id": "r4",
+            "acct": "Union Wire",
+            "grade": "Copper #2",
+            "fill": "40 %",
+            "next": "Next week"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "swap": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Schedule swaps"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.map.markers",
+      "description": "The boxes on the map"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Boxes: records { id, acct, grade, fill, next }"
+    },
+    {
+      "path": "children.actions.children.swap.on.press",
+      "description": "Schedule swaps"
+    }
+  ],
+  "summary": "Scrap roll-off boxes at industrial accounts on a map: what each holds, how full, and the next swap",
+  "category": "data",
+  "purposes": [
+    "see scrap roll-off boxes at accounts on a map",
+    "schedule swaps of full scrap boxes",
+    "see what scrap grade each box holds"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a4a2c0ef7e2175141874b5a6426ecd34e0dc054834c1555ad5dbda4f9d36d75e"
+  }
+}

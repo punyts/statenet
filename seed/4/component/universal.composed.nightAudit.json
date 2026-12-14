@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "d176f9bd-1104-5b52-a6d3-3f0b6e1e2fc1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Night audit · Mon 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pinecrest Motor Lodge · auditor S. Kahn · 03:00"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "sold": {
+            "component": "stat",
+            "_label": "Rooms sold",
+            "_unit": "of 32",
+            "value": 24
+          },
+          "occ": {
+            "component": "stat",
+            "_label": "Occupancy",
+            "_unit": "%",
+            "value": 75
+          },
+          "adr": {
+            "component": "stat",
+            "_label": "Average rate",
+            "value": 82.5,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "rev": {
+            "component": "stat",
+            "_label": "Room revenue",
+            "value": 1980,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "posted": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "line": {
+            "_title": "Posted",
+            "field": "line"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "line": "Room revenue, 24 rooms",
+            "amount": 1980
+          },
+          {
+            "id": "r2",
+            "line": "Lodging tax 12 %",
+            "amount": 237.6
+          },
+          {
+            "id": "r3",
+            "line": "Total charges",
+            "amount": 2217.6
+          }
+        ]
+      },
+      "paid": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "type": {
+            "_title": "Payments",
+            "field": "type"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "type": "Cards",
+            "amount": 1950
+          },
+          {
+            "id": "r2",
+            "type": "Cash",
+            "amount": 267.6
+          },
+          {
+            "id": "r3",
+            "type": "Total payments",
+            "amount": 2217.6
+          }
+        ]
+      },
+      "balance": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "In balance",
+        "_text": "Charges $2,217.60 equal payments $2,217.60. 3 no-shows billed to card guarantee are in the card total."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the report",
+            "icon": "printer"
+          },
+          "close": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the day"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Rooms, occupancy and revenue"
+    },
+    {
+      "path": "children.posted.items",
+      "description": "Charges posted: records { id, line, amount }"
+    },
+    {
+      "path": "children.paid.items",
+      "description": "Payments: records { id, type, amount }"
+    },
+    {
+      "path": "children.balance",
+      "description": "Whether it balances"
+    },
+    {
+      "path": "children.actions.children.close.on.press",
+      "description": "Close the day"
+    }
+  ],
+  "summary": "A motel's night audit: rooms sold and occupancy, room revenue and tax posted, payments by type, and the balance",
+  "category": "content",
+  "purposes": [
+    "run a motel night audit",
+    "post room and tax for the night",
+    "balance payments against revenue at close"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1161f57361f96997cef8bb4676a1ef3ac711ea2e9fe522d96be3d680efa1b0ce"
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "277bc22b-fa97-53b6-aed3-b170515c32eb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "E-file acknowledgements"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sent this week"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "41 accepted"
+          },
+          "r": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "3 rejected"
+          },
+          "w": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "5 waiting"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "client": {
+            "_title": "Client",
+            "field": "client"
+          },
+          "ret": {
+            "_title": "Return",
+            "field": "ret"
+          },
+          "sent": {
+            "_title": "Sent",
+            "field": "sent"
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code"
+          },
+          "fix": {
+            "_title": "What to fix",
+            "field": "fix",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "client": "Q. Abernathy",
+            "ret": "Federal",
+            "sent": "14 Dec",
+            "code": "IND-031",
+            "fix": "Prior-year AGI does not match",
+            "status": "Rejected",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "client": "L. & M. Ortiz",
+            "ret": "Federal",
+            "sent": "14 Dec",
+            "code": "",
+            "fix": "Refund $3,184",
+            "status": "Accepted",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "client": "D. Kowalczyk",
+            "ret": "State",
+            "sent": "15 Dec",
+            "code": "R0000-504",
+            "fix": "Dependent claimed on another return",
+            "status": "Rejected",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "client": "P. Hargrove",
+            "ret": "Federal",
+            "sent": "15 Dec",
+            "code": "",
+            "fix": "",
+            "status": "Waiting",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Resend fixed returns",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Acknowledgements: records { id, client, ret, sent, code, fix, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Resend fixed returns"
+    }
+  ],
+  "summary": "E-file acknowledgements for a tax office: returns sent, accepted or rejected with the reject code, and what to fix",
+  "category": "data",
+  "purposes": [
+    "track e-file acceptances for tax returns",
+    "fix rejected electronic tax returns",
+    "see refunds on accepted returns"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:442368982c31424ddedacc45c1169ce5dc246a398f943084a05f3e83f2beb23d"
+  }
+}

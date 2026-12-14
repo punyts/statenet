@@ -1,0 +1,149 @@
+{
+  "@part": {
+    "id": "68beb000-76ff-5a96-bd5f-6ecce020e665",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Press run 26-31 · Sat 3 Oct"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Blend: Gala, Northern Spy, cider rows"
+          }
+        }
+      },
+      "inputs": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "bushels": {
+            "component": "numberField",
+            "_label": "Apples, bushels",
+            "value": 40
+          },
+          "gallons": {
+            "component": "numberField",
+            "_label": "Juice, gallons",
+            "value": 120
+          },
+          "brix": {
+            "component": "numberField",
+            "_label": "Sugar, °Brix",
+            "value": 12.5
+          }
+        }
+      },
+      "treat": {
+        "component": "segmented",
+        "_label": "Treatment",
+        "value": "uv",
+        "options": {
+          "uv": {
+            "_label": "UV treated"
+          },
+          "pasteurized": {
+            "_label": "Pasteurized"
+          },
+          "raw": {
+            "_label": "Raw, labelled"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "yield": {
+            "component": "stat",
+            "_label": "Yield",
+            "_unit": "gal/bu",
+            "value": 3,
+            "fractionDigits": 1
+          },
+          "jugs": {
+            "component": "stat",
+            "_label": "Half-gallon jugs",
+            "value": 240
+          },
+          "pomace": {
+            "component": "stat",
+            "_label": "Pomace",
+            "_unit": "lb",
+            "value": 1680
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the run"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.inputs.children",
+      "description": "Apples in, juice out and sugar"
+    },
+    {
+      "path": "children.treat.value",
+      "description": "The treatment"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Yield, jugs and pomace"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the run"
+    }
+  ],
+  "summary": "A cider pressing run: apples in by the bushel, juice out by the gallon, the yield, sugar and the treatment",
+  "category": "forms",
+  "purposes": [
+    "record a cider pressing run",
+    "track juice yield per bushel of apples",
+    "log juice sugar and pasteurizing for a press run"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:12e32aee0af2108e21e6cbb98769581a7d9b2424eb320fce9fa91bb352043d2a"
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "@part": {
+    "id": "aed5860e-a81a-5269-b711-f5a6b911761f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Portfolio · Lena Whitaker · grade 5"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2026–27 · evaluator review in June"
+          }
+        }
+      },
+      "subjects": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "subject": {
+            "_title": "Subject",
+            "field": "subject"
+          },
+          "samples": {
+            "_title": "Samples",
+            "field": "samples",
+            "format": "number",
+            "align": "end"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "latest": {
+            "_title": "Latest sample",
+            "field": "latest",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "subject": "Mathematics",
+            "samples": 6,
+            "hours": 84,
+            "latest": "Fractions unit test, 92%"
+          },
+          {
+            "id": "r2",
+            "subject": "Language arts",
+            "samples": 8,
+            "hours": 96,
+            "latest": "Book report: a pioneer journal"
+          },
+          {
+            "id": "r3",
+            "subject": "Science",
+            "samples": 4,
+            "hours": 51,
+            "latest": "Pond water lab with drawings"
+          },
+          {
+            "id": "r4",
+            "subject": "History",
+            "samples": 3,
+            "hours": 40,
+            "latest": "Timeline of the river towns"
+          }
+        ]
+      },
+      "upload": {
+        "component": "fileField",
+        "_label": "Add work samples",
+        "accept": [
+          "image/jpeg",
+          "image/png",
+          "application/pdf"
+        ],
+        "maxFiles": 6
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Evaluator notes",
+        "rows": 2,
+        "value": "Strong writing. Show more written work in science."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "share": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Share with the evaluator",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.subjects.items",
+      "description": "Subjects: records { id, subject, samples, hours, latest }"
+    },
+    {
+      "path": "children.notes.value",
+      "description": "Evaluator notes"
+    },
+    {
+      "path": "children.actions.children.share.on.press",
+      "description": "Share the portfolio"
+    }
+  ],
+  "summary": "A homeschool student's portfolio for the year: work samples by subject, hours and the evaluator's notes",
+  "category": "content",
+  "purposes": [
+    "keep a homeschool portfolio by subject",
+    "attach work samples to a homeschool record",
+    "prepare a homeschool portfolio for review"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9b46a614716d5bcfa2cc1dc0b1f638f9f1c0c9d1474a8d3b25150069c9baa9ef"
+  }
+}

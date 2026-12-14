@@ -1,0 +1,162 @@
+{
+  "@part": {
+    "id": "a4ea1dcd-59dd-5e72-af90-15e437f0f34b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Settlement S-2614 · Hollis Farms"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Contract C-1188 · corn · 5,000 bu at $4.38"
+          }
+        }
+      },
+      "loads": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "dry": {
+            "_title": "Dry bu",
+            "field": "dry",
+            "format": "number",
+            "align": "end"
+          },
+          "disc": {
+            "_title": "Discounts",
+            "field": "disc",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "88412",
+            "date": "12 Dec",
+            "dry": 794.1,
+            "disc": 116.9
+          },
+          {
+            "id": "r2",
+            "ticket": "88419",
+            "date": "12 Dec",
+            "dry": 812.4,
+            "disc": 62.4
+          },
+          {
+            "id": "r3",
+            "ticket": "88431",
+            "date": "13 Dec",
+            "dry": 840,
+            "disc": 0
+          }
+        ]
+      },
+      "sum": {
+        "component": "descriptionList",
+        "record": {
+          "bu": "2,446.5",
+          "gross": "$10,715.67",
+          "disc": "−$179.30",
+          "check": "−$107.16",
+          "net": "$10,429.21"
+        },
+        "items": {
+          "bu": {
+            "_term": "Dry bushels",
+            "field": "bu"
+          },
+          "gross": {
+            "_term": "Gross at $4.38",
+            "field": "gross"
+          },
+          "disc": {
+            "_term": "Drying and discounts",
+            "field": "disc"
+          },
+          "check": {
+            "_term": "State checkoff at 1 %",
+            "field": "check"
+          },
+          "net": {
+            "_term": "Net paid",
+            "field": "net"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print",
+            "icon": "printer"
+          },
+          "pay": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Pay the grower"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.loads.items",
+      "description": "Loads settled: records { id, ticket, date, dry, disc }"
+    },
+    {
+      "path": "children.sum",
+      "description": "The totals"
+    },
+    {
+      "path": "children.actions.children.pay.on.press",
+      "description": "Pay the grower"
+    }
+  ],
+  "summary": "A grower's grain settlement: loads sold on a contract, dry bushels, price, discounts, checkoff and the net paid",
+  "category": "content",
+  "purposes": [
+    "settle a grain sale with a grower",
+    "show grain discounts and checkoff on a settlement",
+    "pay a grower for delivered grain"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:945b602588d6c57ee9585238c4fc0b78ec3bef6bc1c0c3c317beef0ba7846e2e"
+  }
+}

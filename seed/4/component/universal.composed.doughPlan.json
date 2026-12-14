@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "83780b23-a1b7-53c1-9995-e3919f9a0e30",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Dough plan · Wed–Fri"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cold ferment 48 h · mix today for Thursday"
+          }
+        }
+      },
+      "plan": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "day": {
+            "_title": "Day",
+            "field": "day"
+          },
+          "small": {
+            "_title": "10″ balls",
+            "field": "small",
+            "format": "number",
+            "align": "end"
+          },
+          "large": {
+            "_title": "14″ balls",
+            "field": "large",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Left over",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "mix": {
+            "_title": "Batches",
+            "field": "mix",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "day": "Wed 16 Dec",
+            "small": 60,
+            "large": 140,
+            "left": 12,
+            "mix": 0
+          },
+          {
+            "id": "r2",
+            "day": "Thu 17 Dec",
+            "small": 70,
+            "large": 160,
+            "left": 0,
+            "mix": 4
+          },
+          {
+            "id": "r3",
+            "day": "Fri 18 Dec",
+            "small": 110,
+            "large": 240,
+            "left": 0,
+            "mix": 6
+          }
+        ]
+      },
+      "batch": {
+        "component": "descriptionList",
+        "record": {
+          "flour": "25 kg",
+          "water": "15.5 kg (62 %)",
+          "yeast": "50 g",
+          "salt": "625 g",
+          "yield": "58 balls of 14″ or 82 of 10″"
+        },
+        "items": {
+          "flour": {
+            "_term": "Flour per batch",
+            "field": "flour"
+          },
+          "water": {
+            "_term": "Water",
+            "field": "water"
+          },
+          "yeast": {
+            "_term": "Yeast",
+            "field": "yeast"
+          },
+          "salt": {
+            "_term": "Salt",
+            "field": "salt"
+          },
+          "yield": {
+            "_term": "Yield",
+            "field": "yield"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "mix": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a mix",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.items",
+      "description": "Dough by day: records { id, day, small, large, left, mix }"
+    },
+    {
+      "path": "children.batch.record",
+      "description": "The batch recipe"
+    },
+    {
+      "path": "children.actions.children.mix.on.press",
+      "description": "Log a mix"
+    }
+  ],
+  "summary": "A pizza dough plan from the forecast: balls needed by size for each day, the batch to mix and balls left over",
+  "category": "forms",
+  "purposes": [
+    "plan pizza dough from a sales forecast",
+    "size dough batches by ball count",
+    "track leftover dough balls"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c40f19f044d567e04621a176a751524121a01677a9338c1651ac32ffb76a6daa"
+  }
+}

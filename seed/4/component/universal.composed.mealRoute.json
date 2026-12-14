@@ -1,0 +1,236 @@
+{
+  "@part": {
+    "id": "752e51e9-b6a2-5446-97d3-8f94cc62249a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Route 7 · Mon 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Driver: volunteer P. Sandoval · 9 stops"
+          }
+        }
+      },
+      "load": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "diet": {
+            "_title": "Diet",
+            "field": "diet"
+          },
+          "hot": {
+            "_title": "Hot",
+            "field": "hot",
+            "format": "number",
+            "align": "end"
+          },
+          "cold": {
+            "_title": "Cold",
+            "field": "cold",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "diet": "Regular",
+            "hot": 5,
+            "cold": 5
+          },
+          {
+            "id": "r2",
+            "diet": "Diabetic",
+            "hot": 2,
+            "cold": 2
+          },
+          {
+            "id": "r3",
+            "diet": "Renal",
+            "hot": 1,
+            "cold": 1
+          },
+          {
+            "id": "r4",
+            "diet": "Pureed",
+            "hot": 1,
+            "cold": 1
+          }
+        ]
+      },
+      "stops": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "n": {
+            "_title": "Stop",
+            "field": "n"
+          },
+          "client": {
+            "_title": "Client",
+            "field": "client"
+          },
+          "diet": {
+            "_title": "Diet",
+            "field": "diet"
+          },
+          "note": {
+            "_title": "Door note",
+            "field": "note",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "n": "s01",
+            "client": "H. Lowe",
+            "diet": "Diabetic",
+            "note": "Knock loud; side door",
+            "status": "Delivered 10:52",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "n": "s02",
+            "client": "M. Ortiz",
+            "diet": "Regular ×2",
+            "note": "Spouse also",
+            "status": "Delivered 11:05",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "n": "s03",
+            "client": "B. Kerr",
+            "diet": "Renal",
+            "note": "Key in lockbox, code from office",
+            "status": "Next",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "n": "s04",
+            "client": "D. Faye",
+            "diet": "Pureed",
+            "note": "Ring twice",
+            "status": "To go",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "well": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "seen": {
+            "component": "checkField",
+            "_label": "Saw the client in person",
+            "checked": false
+          },
+          "ok": {
+            "component": "selectField",
+            "_label": "How they seemed",
+            "options": {
+              "ok": {
+                "_label": "Well"
+              },
+              "concern": {
+                "_label": "A concern to report"
+              },
+              "none": {
+                "_label": "No answer"
+              }
+            },
+            "value": "ok"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "skip": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "No answer"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Delivered",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.load.items",
+      "description": "Meals by diet: records { id, diet, hot, cold }"
+    },
+    {
+      "path": "children.stops.items",
+      "description": "Stops in order: records { id, n, client, diet, note, status, tone }"
+    },
+    {
+      "path": "children.well.children",
+      "description": "The wellness check"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Mark delivered"
+    }
+  ],
+  "summary": "A meals route on a phone: each stop in order with the meals by diet, a door note, delivered and a wellness check",
+  "category": "forms",
+  "purposes": [
+    "deliver home meals on a route",
+    "check meals by diet at each stop",
+    "record a wellness check at delivery"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4185744923c804fd97a6d0501efefc824a8da7949d27ffedc0fd32b4a8550352"
+  }
+}

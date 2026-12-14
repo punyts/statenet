@@ -1,0 +1,232 @@
+{
+  "@part": {
+    "id": "532e425b-1e05-5f60-937c-9a04a2cd7d1d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Mail ballots · general election"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "18,420 sent"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "status": {
+            "component": "selectField",
+            "_label": "Status",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "ret": {
+                "_label": "Returned"
+              },
+              "cure": {
+                "_label": "Needs cure"
+              },
+              "count": {
+                "_label": "Counted"
+              }
+            },
+            "value": "cure",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "precinct": {
+            "component": "selectField",
+            "_label": "Precinct",
+            "options": {
+              "all": {
+                "_label": "All precincts"
+              },
+              "p12": {
+                "_label": "Precinct 12"
+              },
+              "p31": {
+                "_label": "Precinct 31"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Returned",
+            "value": 12906
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Counted",
+            "value": 12410
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "To cure",
+            "value": 138
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ballot": {
+            "_title": "Ballot",
+            "field": "ballot"
+          },
+          "precinct": {
+            "_title": "Precinct",
+            "field": "precinct"
+          },
+          "sent": {
+            "_title": "Sent",
+            "field": "sent"
+          },
+          "returned": {
+            "_title": "Returned",
+            "field": "returned"
+          },
+          "issue": {
+            "_title": "Issue",
+            "field": "issue",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ballot": "MB-0041183",
+            "precinct": "Precinct 12",
+            "sent": "7 Oct",
+            "returned": "28 Oct",
+            "issue": "Signature does not match",
+            "status": "Letter sent 29 Oct",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "ballot": "MB-0052207",
+            "precinct": "Precinct 31",
+            "sent": "7 Oct",
+            "returned": "30 Oct",
+            "issue": "Envelope not signed",
+            "status": "Called voter",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "ballot": "MB-0039912",
+            "precinct": "Precinct 12",
+            "sent": "7 Oct",
+            "returned": "25 Oct",
+            "issue": "Signature cured 31 Oct",
+            "status": "Counted",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send cure letters",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Returned, Counted, To cure"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The ballots: records { id, ballot, precinct, sent, returned, issue, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send cure letters"
+    }
+  ],
+  "summary": "Mail ballots by status: each voter's ballot sent, returned, signature checked, cured or counted, with totals",
+  "category": "data",
+  "purposes": [
+    "track mail ballots from sent to counted",
+    "find ballots with a signature problem to cure",
+    "count mail ballots returned by status"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:25a9d04155a205ad3baa9fbb44205ca0fe7e25fede143533bfabe698af528d85"
+  }
+}

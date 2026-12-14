@@ -1,0 +1,181 @@
+{
+  "@part": {
+    "id": "9cd12ea1-5a4a-5bd7-aa83-43bbcf37507c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "use": {
+            "component": "selectField",
+            "_label": "Use",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "flat": {
+                "_label": "Flatwork"
+              },
+              "struct": {
+                "_label": "Structural"
+              },
+              "pump": {
+                "_label": "Pump"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "mix": {
+            "_title": "Mix",
+            "field": "mix"
+          },
+          "psi": {
+            "_title": "Strength, psi",
+            "field": "psi",
+            "format": "number",
+            "align": "end"
+          },
+          "cement": {
+            "_title": "Cement, lb/yd³",
+            "field": "cement",
+            "format": "number",
+            "align": "end"
+          },
+          "wc": {
+            "_title": "w/c",
+            "field": "wc",
+            "format": "number",
+            "align": "end"
+          },
+          "slump": {
+            "_title": "Slump, in",
+            "field": "slump"
+          },
+          "air": {
+            "_title": "Air, %",
+            "field": "air"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "mix": "3000-F",
+            "psi": 3000,
+            "cement": 517,
+            "wc": 0.55,
+            "slump": "4 ± 1",
+            "air": "6 ± 1.5",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "mix": "4000-S",
+            "psi": 4000,
+            "cement": 611,
+            "wc": 0.45,
+            "slump": "4 ± 1",
+            "air": "—",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "mix": "4000-P",
+            "psi": 4000,
+            "cement": 635,
+            "wc": 0.45,
+            "slump": "6 ± 1",
+            "air": "5 ± 1.5",
+            "status": "Approved",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "mix": "5000-HE",
+            "psi": 5000,
+            "cement": 705,
+            "wc": 0.4,
+            "slump": "5 ± 1",
+            "air": "—",
+            "status": "Trial batch",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New mix design",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The mix designs: records { id, mix, psi, cement, wc, slump, air, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "New mix design"
+    }
+  ],
+  "summary": "Concrete mix designs: strength, cement and water by the cubic yard, slump, air and where each is approved",
+  "category": "data",
+  "purposes": [
+    "keep concrete mix designs",
+    "see cement and water per yard by mix",
+    "check a mix is approved for a job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:edc59e56f5512b7567dab09cd989701be90e293f055704859f6c5b67a16cd96a"
+  }
+}

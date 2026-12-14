@@ -1,0 +1,219 @@
+{
+  "@part": {
+    "id": "f8dcbba8-ccee-5705-a6bc-e6600b9c521b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lens order · A. Whitaker"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Rx from Dr. P. Lund, 2 Dec"
+          }
+        }
+      },
+      "rx": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "eye": {
+            "_title": "Eye",
+            "field": "eye"
+          },
+          "sph": {
+            "_title": "Sphere",
+            "field": "sph"
+          },
+          "cyl": {
+            "_title": "Cylinder",
+            "field": "cyl"
+          },
+          "axis": {
+            "_title": "Axis",
+            "field": "axis"
+          },
+          "add": {
+            "_title": "Add",
+            "field": "add"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "eye": "Right (OD)",
+            "sph": "−2.25",
+            "cyl": "−0.75",
+            "axis": "180",
+            "add": "+2.00"
+          },
+          {
+            "id": "r2",
+            "eye": "Left (OS)",
+            "sph": "−2.50",
+            "cyl": "−0.50",
+            "axis": "170",
+            "add": "+2.00"
+          }
+        ]
+      },
+      "fit": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "pd": {
+            "component": "textField",
+            "_label": "Pupil distance, mm",
+            "value": "31.5 / 32.0"
+          },
+          "ht": {
+            "component": "textField",
+            "_label": "Fitting height, mm",
+            "value": "19 / 19"
+          },
+          "frame": {
+            "component": "textField",
+            "_label": "Frame",
+            "value": "Wren 52-18-140, tortoise"
+          }
+        }
+      },
+      "lens": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "type": {
+            "component": "selectField",
+            "_label": "Lens",
+            "options": {
+              "sv": {
+                "_label": "Single vision"
+              },
+              "prog": {
+                "_label": "Progressive"
+              },
+              "bif": {
+                "_label": "Bifocal"
+              }
+            },
+            "value": "prog"
+          },
+          "mat": {
+            "component": "selectField",
+            "_label": "Material",
+            "options": {
+              "cr": {
+                "_label": "Plastic 1.50"
+              },
+              "poly": {
+                "_label": "Polycarbonate"
+              },
+              "hi": {
+                "_label": "High index 1.67"
+              }
+            },
+            "value": "poly"
+          }
+        }
+      },
+      "coat": {
+        "component": "card",
+        "_title": "Coatings",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "ar": {
+            "component": "checkField",
+            "_label": "Anti-reflective",
+            "checked": true
+          },
+          "blue": {
+            "component": "checkField",
+            "_label": "Blue light filter",
+            "checked": false
+          },
+          "photo": {
+            "component": "checkField",
+            "_label": "Light-reactive",
+            "checked": true
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the lab",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rx.items",
+      "description": "The prescription by eye"
+    },
+    {
+      "path": "children.fit.children",
+      "description": "Fit measurements"
+    },
+    {
+      "path": "children.lens.children",
+      "description": "Lens and material"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the order to the lab"
+    }
+  ],
+  "summary": "A spectacle lens order: the prescription by eye, pupil distance and heights, the frame, the lens and coatings",
+  "category": "forms",
+  "purposes": [
+    "order spectacle lenses from a prescription",
+    "record pupil distance and fitting heights",
+    "choose lens material and coatings"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:10ddd1b138d9e98d57e848899af4ffb7711b94881b2358d178f10ddbce199a66"
+  }
+}

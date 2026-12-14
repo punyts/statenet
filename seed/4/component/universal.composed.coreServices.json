@@ -1,0 +1,173 @@
+{
+  "@part": {
+    "id": "2998b2c1-f83f-5130-b645-257c8e28f522",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Haddad family · 5 people"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Arrived 1 Dec · case worker N. Farah"
+          }
+        }
+      },
+      "late": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "1 service overdue",
+        "_text": "School enrolment was due within 30 days for two children of school age."
+      },
+      "services": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "service": {
+            "_title": "Service",
+            "field": "service",
+            "width": "2fr"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "done": {
+            "_title": "Done",
+            "field": "done"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "service": "Met at the airport, taken home",
+            "due": "Day 0",
+            "done": "1 Dec",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "service": "Home visit, safety orientation",
+            "due": "Day 5",
+            "done": "3 Dec",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "service": "Social Security cards applied for",
+            "due": "Day 7",
+            "done": "5 Dec",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "service": "Health screening",
+            "due": "Day 30",
+            "done": "—",
+            "status": "Booked 18 Dec",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "service": "School enrolment",
+            "due": "Day 30",
+            "done": "—",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "service": "Cultural orientation",
+            "due": "Day 30",
+            "done": "—",
+            "status": "In progress",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "service": "Employment services referral",
+            "due": "Day 30",
+            "done": "9 Dec",
+            "status": "Done",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a note",
+            "icon": "note"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark a service done",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.late",
+      "description": "Overdue services"
+    },
+    {
+      "path": "children.services.items",
+      "description": "Services: records { id, service, due, done, status, tone }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Mark a service done"
+    }
+  ],
+  "summary": "Core resettlement services for an arriving family: each service with its deadline in days from arrival and its state",
+  "category": "data",
+  "purposes": [
+    "track resettlement core services by deadline",
+    "see which arrival services are overdue",
+    "check off services for a refugee family"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:afe2b2b869385b6e8851b05b95a46dd9adc02a5cc0549362c096e4222ca35b2a"
+  }
+}

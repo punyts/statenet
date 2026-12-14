@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "9f22badb-68b3-5b56-a397-ea38ae68372b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Days of instruction · Whitaker family"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "180 days needed by 15 June"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "done": {
+            "component": "stat",
+            "_label": "Days so far",
+            "value": 82
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Still needed",
+            "value": 98
+          },
+          "weeks": {
+            "component": "stat",
+            "_label": "School weeks left",
+            "value": 24
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "month",
+        "_title": "Days by month",
+        "min": 0,
+        "series": {
+          "days": {
+            "field": "days",
+            "_label": "Days"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "month": "Aug",
+            "days": 14
+          },
+          {
+            "id": "m2",
+            "month": "Sep",
+            "days": 20
+          },
+          {
+            "id": "m3",
+            "month": "Oct",
+            "days": 21
+          },
+          {
+            "id": "m4",
+            "month": "Nov",
+            "days": 17
+          },
+          {
+            "id": "m5",
+            "month": "Dec",
+            "days": 10
+          }
+        ]
+      },
+      "pace": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "On pace",
+        "_text": "98 days in 24 weeks is about 4 days a week."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Days done and needed"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Days by month: records { id, month, days }"
+    },
+    {
+      "path": "children.pace",
+      "description": "Whether the year is on pace"
+    }
+  ],
+  "summary": "Homeschool days of instruction by month against the days the state asks for, with the days still to reach the year",
+  "category": "data",
+  "purposes": [
+    "count homeschool days of instruction",
+    "compare instruction days with the state rule",
+    "plan the days left in a homeschool year"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:520d9b13bd915eb02c0aa378f4701eb7bed71c8b03e5e98594d70bad9a29b0d3"
+  }
+}

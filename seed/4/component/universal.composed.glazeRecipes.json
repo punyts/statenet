@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "9eadf515-279d-5067-92f1-940dd4b8bd48",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Glazes"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4 recipes · cone 6 oxidation"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "glaze": {
+            "_title": "Glaze",
+            "field": "glaze",
+            "width": "2fr"
+          },
+          "cone": {
+            "_title": "Cone",
+            "field": "cone"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "glaze": "Studio celadon",
+            "cone": "6",
+            "status": "In use",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "glaze": "Rutile blue",
+            "cone": "6",
+            "status": "In use",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "glaze": "Satin white",
+            "cone": "6",
+            "status": "Testing",
+            "tone": "info"
+          }
+        ]
+      },
+      "recipe": {
+        "component": "card",
+        "_title": "Studio celadon · 5,000 g batch",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "parts": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "none",
+            "columns": {
+              "material": {
+                "_title": "Material",
+                "field": "material",
+                "width": "2fr"
+              },
+              "pct": {
+                "_title": "Parts",
+                "field": "pct",
+                "format": "number",
+                "align": "end"
+              },
+              "grams": {
+                "_title": "Grams",
+                "field": "grams",
+                "format": "number",
+                "align": "end"
+              }
+            },
+            "items": [
+              {
+                "id": "r1",
+                "material": "Custer feldspar",
+                "pct": 30,
+                "grams": 1500
+              },
+              {
+                "id": "r2",
+                "material": "Silica",
+                "pct": 25,
+                "grams": 1250
+              },
+              {
+                "id": "r3",
+                "material": "Whiting",
+                "pct": 20,
+                "grams": 1000
+              },
+              {
+                "id": "r4",
+                "material": "EPK kaolin",
+                "pct": 15,
+                "grams": 750
+              },
+              {
+                "id": "r5",
+                "material": "Wollastonite",
+                "pct": 10,
+                "grams": 500
+              },
+              {
+                "id": "r6",
+                "material": "Add: iron oxide",
+                "pct": 1,
+                "grams": 50
+              }
+            ]
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a recipe",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "Glazes: records { id, glaze, cone, status, tone }"
+    },
+    {
+      "path": "children.recipe.children.parts.items",
+      "description": "The recipe: records { id, material, pct, grams }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a recipe"
+    }
+  ],
+  "summary": "Glaze recipes for a pottery studio: each glaze's cone and status, and the recipe of one in parts that sum to 100",
+  "category": "data",
+  "purposes": [
+    "keep glaze recipes for a pottery studio",
+    "scale a glaze recipe by batch weight",
+    "track glaze test tiles"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:75234e258fa8f10df628cc1f89fb9b346d3d7e1b5e38bbf6a2054a068bf9d005"
+  }
+}

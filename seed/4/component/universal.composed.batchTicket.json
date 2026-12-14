@@ -1,0 +1,217 @@
+{
+  "@part": {
+    "id": "aa26c96a-3297-5ffd-88a5-42770e64cd93",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ticket 26-118204 · truck 41"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Mix 4000-P · 9.0 yd³ · Ridge Point lot 7"
+          }
+        }
+      },
+      "times": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "batched": {
+            "component": "textField",
+            "_label": "Batched",
+            "value": "07:12"
+          },
+          "left": {
+            "component": "textField",
+            "_label": "Left plant",
+            "value": "07:18"
+          },
+          "arrived": {
+            "component": "textField",
+            "_label": "Arrived",
+            "value": "07:51"
+          }
+        }
+      },
+      "weights": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Material",
+            "field": "item",
+            "width": "2fr"
+          },
+          "target": {
+            "_title": "Target, lb",
+            "field": "target",
+            "format": "number",
+            "align": "end"
+          },
+          "actual": {
+            "_title": "Batched, lb",
+            "field": "actual",
+            "format": "number",
+            "align": "end"
+          },
+          "diff": {
+            "_title": "Off",
+            "field": "diff"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Cement",
+            "target": 5715,
+            "actual": 5730,
+            "diff": "+0.3 %"
+          },
+          {
+            "id": "r2",
+            "item": "Fly ash",
+            "target": 1215,
+            "actual": 1210,
+            "diff": "−0.4 %"
+          },
+          {
+            "id": "r3",
+            "item": "Sand",
+            "target": 11700,
+            "actual": 11640,
+            "diff": "−0.5 %"
+          },
+          {
+            "id": "r4",
+            "item": "Stone #57",
+            "target": 16020,
+            "actual": 16100,
+            "diff": "+0.5 %"
+          },
+          {
+            "id": "r5",
+            "item": "Water",
+            "target": 2570,
+            "actual": 2560,
+            "diff": "−0.4 %"
+          }
+        ]
+      },
+      "water": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "added": {
+            "component": "numberField",
+            "_label": "Water added on site, gal",
+            "value": 8
+          },
+          "by": {
+            "component": "textField",
+            "_label": "Added at the request of",
+            "value": "J. Ruiz, foreman"
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "8 gal added",
+        "_text": "Allowed on this mix: up to 12 gal for the load. Slump after: 5.5 in."
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Received by",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the ticket",
+            "icon": "printer"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the ticket"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.weights.items",
+      "description": "Batched weights: records { id, item, target, actual, diff }"
+    },
+    {
+      "path": "children.water.children",
+      "description": "Water added on site"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Close the ticket"
+    }
+  ],
+  "summary": "A ready-mix batch ticket: the load, the mix, yards, batched weights against target, water added on site and signatures",
+  "category": "content",
+  "purposes": [
+    "print a ready-mix batch ticket",
+    "record water added to a concrete load",
+    "compare batched weights with the mix target"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:be9cd38aa01fc75eb1d4564b82f10a85800195018782ca59d6e1164ab254d8e0"
+  }
+}

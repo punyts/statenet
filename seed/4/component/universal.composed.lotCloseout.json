@@ -1,0 +1,199 @@
+{
+  "@part": {
+    "id": "25735d4d-c083-5b0f-9f63-dbef8c2321fb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Closeout · lot L-2611"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Owner: Dry Creek cattle · 180 days on feed"
+          }
+        }
+      },
+      "sum": {
+        "component": "descriptionList",
+        "record": {
+          "in": "200",
+          "died": "3",
+          "out": "197",
+          "loss": "1.5%",
+          "inWt": "750 lb",
+          "outWt": "1,350 lb",
+          "gain": "600 lb",
+          "adg": "3.33 lb",
+          "conv": "6.1 : 1",
+          "cog": "$0.98 a lb"
+        },
+        "items": {
+          "in": {
+            "_term": "Head in",
+            "field": "in"
+          },
+          "died": {
+            "_term": "Died",
+            "field": "died"
+          },
+          "out": {
+            "_term": "Head shipped",
+            "field": "out"
+          },
+          "loss": {
+            "_term": "Death loss",
+            "field": "loss"
+          },
+          "inWt": {
+            "_term": "In weight",
+            "field": "inWt"
+          },
+          "outWt": {
+            "_term": "Out weight",
+            "field": "outWt"
+          },
+          "gain": {
+            "_term": "Gain a head",
+            "field": "gain"
+          },
+          "adg": {
+            "_term": "Daily gain",
+            "field": "adg"
+          },
+          "conv": {
+            "_term": "Feed to gain (dry)",
+            "field": "conv"
+          },
+          "cog": {
+            "_term": "Cost of gain",
+            "field": "cog"
+          }
+        }
+      },
+      "costs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Charge",
+            "field": "item",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Feed",
+            "amount": 98450
+          },
+          {
+            "id": "r2",
+            "item": "Yardage",
+            "amount": 7092
+          },
+          {
+            "id": "r3",
+            "item": "Medicine and processing",
+            "amount": 4280
+          },
+          {
+            "id": "r4",
+            "item": "Interest",
+            "amount": 6020
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "cost": {
+            "component": "stat",
+            "_label": "Total charges",
+            "value": 115842,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "perHead": {
+            "component": "stat",
+            "_label": "A head shipped",
+            "value": 588.03,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the owner",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.sum.record",
+      "description": "The lot's performance"
+    },
+    {
+      "path": "children.costs.items",
+      "description": "Charges: records { id, item, amount }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the closeout"
+    }
+  ],
+  "summary": "A feedlot lot closeout: head in and out, death loss, weights, daily gain, feed conversion and cost of gain",
+  "category": "content",
+  "purposes": [
+    "close out a lot of feedlot cattle",
+    "report daily gain and feed conversion for a lot",
+    "work out cost of gain for a cattle lot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4c3c7aab64fe6799b4e6dbb9ed56dc5c453c111ec112ca87439e389bcce5d617"
+  }
+}

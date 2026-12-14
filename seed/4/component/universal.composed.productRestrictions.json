@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "3e0b0a94-5bec-5a4f-8b29-d08cb30eda74",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "store": {
+            "component": "selectField",
+            "_label": "Store",
+            "options": {
+              "a": {
+                "_label": "Maple Ave"
+              },
+              "b": {
+                "_label": "Route 9"
+              }
+            },
+            "value": "a",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "product": {
+            "_title": "Product",
+            "field": "product",
+            "width": "2fr"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "rule": {
+            "_title": "Local rule",
+            "field": "rule"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "product": "Cloudline Mango pods 5 %",
+            "kind": "Flavoured vape",
+            "rule": "Flavours banned in Maple Ridge",
+            "status": "Pulled",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "product": "Cloudline Tobacco pods 3 %",
+            "kind": "Vape",
+            "rule": "Allowed",
+            "status": "On sale",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "product": "Harbor Menthol 20s",
+            "kind": "Menthol cigarette",
+            "rule": "Allowed until 1 Jul",
+            "status": "Ends soon",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "product": "Disposable 50 mg",
+            "kind": "Vape",
+            "rule": "Over the 20 mg limit",
+            "status": "Pulled",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Pull a product",
+            "icon": "minus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The products: records { id, product, kind, rule, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Pull a product"
+    }
+  ],
+  "summary": "Tobacco and vape products against local rules: what each town bans or limits, and products pulled from sale",
+  "category": "data",
+  "purposes": [
+    "check tobacco products against local bans",
+    "pull vape products a town has banned",
+    "see flavour and nicotine limits by town"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f901987e97482bf26a822bdf863517fc35e95248f624adc53c1b9385a0968235"
+  }
+}

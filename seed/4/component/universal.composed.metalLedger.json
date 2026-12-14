@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "490e6e66-fe3c-50f4-80a8-168ac8f766b4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Metal ledger · 14k yellow"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bench: M. Ferreira · December"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "On hand",
+            "_unit": "g",
+            "value": 61.4,
+            "fractionDigits": 2
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Out at the bench",
+            "_unit": "g",
+            "value": 18.25,
+            "fractionDigits": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Loss this month",
+            "_unit": "g",
+            "value": 0.82,
+            "fractionDigits": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "job": {
+            "_title": "Job",
+            "field": "job"
+          },
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "out": {
+            "_title": "Issued, g",
+            "field": "out",
+            "format": "number",
+            "align": "end"
+          },
+          "back": {
+            "_title": "Returned, g",
+            "field": "back",
+            "format": "number",
+            "align": "end"
+          },
+          "filings": {
+            "_title": "Filings, g",
+            "field": "filings",
+            "format": "number",
+            "align": "end"
+          },
+          "loss": {
+            "_title": "Loss, g",
+            "field": "loss",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "job": "J-221",
+            "item": "Signet ring",
+            "out": 12.4,
+            "back": 9.1,
+            "filings": 3.05,
+            "loss": 0.25
+          },
+          {
+            "id": "r2",
+            "job": "J-224",
+            "item": "Pendant bail",
+            "out": 3.2,
+            "back": 2.4,
+            "filings": 0.7,
+            "loss": 0.1
+          },
+          {
+            "id": "r3",
+            "job": "J-226",
+            "item": "Wedding band",
+            "out": 8.6,
+            "back": 6.9,
+            "filings": 1.42,
+            "loss": 0.28
+          },
+          {
+            "id": "r4",
+            "job": "J-229",
+            "item": "Earring posts",
+            "out": 1.8,
+            "back": 1.4,
+            "filings": 0.21,
+            "loss": 0.19
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "How loss is worked",
+        "_text": "Issued, less returned and filings recovered. Filings go to refining each quarter."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "issue": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue metal",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Metal on hand, out and lost"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Jobs: records { id, job, item, out, back, filings, loss }"
+    },
+    {
+      "path": "children.actions.children.issue.on.press",
+      "description": "Issue metal to a job"
+    }
+  ],
+  "summary": "A goldsmith's metal ledger: metal issued to the bench and returned by weight, with filings and loss on each job",
+  "category": "data",
+  "purposes": [
+    "track gold and silver by weight at the bench",
+    "see metal loss on each jewelry job",
+    "issue metal to a jeweler for a job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:830ce5703f86dcaa5fc8999e5bce23d1ab49ae5e15a774c7c332949d736cbd98"
+  }
+}

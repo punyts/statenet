@@ -1,0 +1,153 @@
+{
+  "@part": {
+    "id": "e18099b9-72ff-5fc5-be4d-3c6b98d92879",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Reset · The Clockmaker's Study"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Next game 20:30 · 14 min"
+          }
+        }
+      },
+      "locks": {
+        "component": "card",
+        "_title": "Locks",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "d": {
+            "component": "checkField",
+            "_label": "Desk drawer: 4-digit set to 0000",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Cabinet: directional lock reset",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Box: key back on the hook",
+            "checked": false
+          }
+        }
+      },
+      "props": {
+        "component": "card",
+        "_title": "Props and clues",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "p": {
+            "component": "checkField",
+            "_label": "Pendulum stopped at 12",
+            "checked": true
+          },
+          "g": {
+            "component": "checkField",
+            "_label": "Gears back in the crate, 7 pieces",
+            "checked": false
+          },
+          "m": {
+            "component": "checkField",
+            "_label": "Map rolled in the umbrella stand",
+            "checked": false
+          },
+          "l": {
+            "component": "checkField",
+            "_label": "Ledger on the third shelf",
+            "checked": false
+          }
+        }
+      },
+      "tech": {
+        "component": "card",
+        "_title": "Tech",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "m": {
+            "component": "checkField",
+            "_label": "Magnet on the cuckoo door armed",
+            "checked": false
+          },
+          "s": {
+            "component": "checkField",
+            "_label": "Screen shows 60:00",
+            "checked": false
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "ready": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Room ready",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.locks.children",
+      "description": "Locks"
+    },
+    {
+      "path": "children.props.children",
+      "description": "Props and clues"
+    },
+    {
+      "path": "children.tech.children",
+      "description": "Tech"
+    },
+    {
+      "path": "children.actions.children.ready.on.press",
+      "description": "Mark the room ready"
+    }
+  ],
+  "summary": "An escape room reset checklist between games: each lock set, prop back in place, clues hidden and the room photo",
+  "category": "forms",
+  "purposes": [
+    "reset an escape room between games",
+    "check every lock and prop is in place",
+    "confirm a room is ready for the next team"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:38d336609fdfc40898dc997498df57065b18d08ec3add2b4facf6594f6e4adde"
+  }
+}

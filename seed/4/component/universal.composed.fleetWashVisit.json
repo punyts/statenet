@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "f7467550-a124-50aa-9e51-f59d3b25c62f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Visit · Ridgeway Logistics yard"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Wed 16 Dec · crew 2 · water reclaim mat used"
+          }
+        }
+      },
+      "units": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "rate": {
+            "_title": "Rate",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "unit": "T-104",
+            "type": "Tractor",
+            "rate": 45,
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "unit": "T-112",
+            "type": "Tractor",
+            "rate": 45,
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "unit": "TR-530",
+            "type": "Trailer 53′",
+            "rate": 65,
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "unit": "TR-544",
+            "type": "Trailer 53′",
+            "rate": 65,
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "unit": "V-21",
+            "type": "Box van",
+            "rate": 35,
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "unit": "T-118",
+            "type": "Tractor",
+            "rate": 45,
+            "status": "Out on a run",
+            "tone": "warning"
+          }
+        ]
+      },
+      "total": {
+        "component": "descriptionList",
+        "record": {
+          "washed": "5 of 6",
+          "total": "$255.00"
+        },
+        "items": {
+          "washed": {
+            "_term": "Units washed",
+            "field": "washed"
+          },
+          "total": {
+            "_term": "Visit total",
+            "field": "total"
+          }
+        }
+      },
+      "sign": {
+        "component": "textField",
+        "_label": "Yard manager",
+        "value": "D. Okafor"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "photo": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add photos",
+            "icon": "camera"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish the visit"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.units.items",
+      "description": "Units: records { id, unit, type, rate, status, tone }"
+    },
+    {
+      "path": "children.total.record",
+      "description": "Units washed and the total"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Finish the visit"
+    }
+  ],
+  "summary": "A fleet wash visit on a phone: each unit washed by number and type, the rate, skipped units and the visit total",
+  "category": "forms",
+  "purposes": [
+    "record fleet vehicles washed on a visit",
+    "bill a fleet wash per unit",
+    "note fleet units not available to wash"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:908ba50d8718734eda3f229cb6afd045307e524d2a06594fe37b173a0fba8bdf"
+  }
+}

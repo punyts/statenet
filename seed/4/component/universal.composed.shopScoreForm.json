@@ -1,0 +1,162 @@
+{
+  "@part": {
+    "id": "39a3c8c6-8ea5-5f5a-8bf8-5b7b6e2c1a26",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Shop 4471 · Corner Bean Café, Elm St"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Visit window 14–18 Dec · lunch"
+          }
+        }
+      },
+      "when": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "arrive": {
+            "component": "textField",
+            "_label": "Arrived",
+            "value": "12:14"
+          },
+          "wait": {
+            "component": "numberField",
+            "_label": "Wait to order, minutes",
+            "value": 4
+          },
+          "total": {
+            "component": "textField",
+            "_label": "Score",
+            "value": "8 of 10"
+          }
+        }
+      },
+      "score": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "q1": {
+            "component": "checkField",
+            "_label": "Greeted within 10 seconds",
+            "checked": true
+          },
+          "q2": {
+            "component": "checkField",
+            "_label": "Offered a pastry with the drink",
+            "checked": false
+          },
+          "q3": {
+            "component": "checkField",
+            "_label": "Name on the cup",
+            "checked": true
+          },
+          "q4": {
+            "component": "checkField",
+            "_label": "Order correct",
+            "checked": true
+          },
+          "q5": {
+            "component": "checkField",
+            "_label": "Table area clean",
+            "checked": true
+          },
+          "q6": {
+            "component": "checkField",
+            "_label": "Thanked at the end",
+            "checked": true
+          }
+        }
+      },
+      "comments": {
+        "component": "textareaField",
+        "_label": "Comments",
+        "rows": 3,
+        "value": "Busy line but quick. No upsell offered. Tables wiped while I waited."
+      },
+      "receipt": {
+        "component": "fileField",
+        "_label": "Receipt photo",
+        "accept": [
+          "image/jpeg",
+          "image/png"
+        ],
+        "maxFiles": 1
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "submit": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Submit the shop",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.when.children",
+      "description": "Times and score"
+    },
+    {
+      "path": "children.score.children",
+      "description": "The questions"
+    },
+    {
+      "path": "children.comments.value",
+      "description": "Comments"
+    },
+    {
+      "path": "children.actions.children.submit.on.press",
+      "description": "Submit the shop"
+    }
+  ],
+  "summary": "A mystery shopper's scored visit form: arrival and wait times, questions scored yes or no, comments and receipt photo",
+  "category": "forms",
+  "purposes": [
+    "fill in a mystery shop visit form",
+    "score a store visit question by question",
+    "attach a receipt to a mystery shop"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c36eb80a4cece9fd3c50cfef97496f16981309b8d9f1bccba164743c504104b5"
+  }
+}

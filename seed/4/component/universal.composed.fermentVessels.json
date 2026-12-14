@@ -1,0 +1,130 @@
+{
+  "@part": {
+    "id": "00fa3dc6-bea5-5054-ba75-3c6c78e045eb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "vessel": {
+            "_title": "Vessel",
+            "field": "vessel"
+          },
+          "batch": {
+            "_title": "Batch",
+            "field": "batch"
+          },
+          "day": {
+            "_title": "Day",
+            "field": "day",
+            "format": "number",
+            "align": "end"
+          },
+          "ph": {
+            "_title": "pH",
+            "field": "ph"
+          },
+          "brix": {
+            "_title": "°Brix",
+            "field": "brix"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "vessel": "FV1",
+            "batch": "K-1207 green tea",
+            "day": 9,
+            "ph": "3.0",
+            "brix": "5.5",
+            "status": "Ready to flavour",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "vessel": "FV2",
+            "batch": "K-1209 black tea",
+            "day": 7,
+            "ph": "3.2",
+            "brix": "6.2",
+            "status": "Fermenting",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "vessel": "FV3",
+            "batch": "K-1211 green tea",
+            "day": 3,
+            "ph": "3.9",
+            "brix": "8.1",
+            "status": "Fermenting",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "vessel": "FV4",
+            "batch": "—",
+            "day": 0,
+            "ph": "—",
+            "brix": "—",
+            "status": "Clean, empty",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record readings",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "Vessels: records { id, vessel, batch, day, ph, brix, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record readings"
+    }
+  ],
+  "summary": "Kombucha fermentation vessels: the batch in each, day, pH and sugar, and when it is ready to flavour",
+  "category": "data",
+  "purposes": [
+    "track kombucha batches by fermentation vessel",
+    "log pH and brix of fermenting batches",
+    "see which kombucha batches are ready"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e8e276b126c9a320c40aab5eb01816c03d0e8d07faafd70ddcf33f3fdcda7a1b"
+  }
+}

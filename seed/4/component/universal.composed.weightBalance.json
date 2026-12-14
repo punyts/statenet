@@ -115,20 +115,35 @@
           "t1": {
             "component": "stat",
             "_label": "Takeoff weight",
-            "value": "2,612 of 2,800",
-            "_unit": "lb"
+            "_unit": "of 2,800 lb",
+            "value": 2612
           },
           "t2": {
             "component": "stat",
             "_label": "Centre of gravity",
-            "value": "102.4",
-            "_unit": "in"
+            "_unit": "in",
+            "value": 102.4,
+            "fractionDigits": 1
           },
           "t3": {
-            "component": "stat",
-            "_label": "Limits",
-            "value": "92–108",
-            "_unit": "in"
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "label": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Limits"
+              },
+              "value": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "92–108"
+              }
+            }
           }
         }
       },
@@ -178,7 +193,7 @@
     "check the centre of gravity before takeoff"
   ],
   "@version": {
-    "version": "1.0.0",
-    "hash": "sha256:88c8887f5dabc88b313a8353677a18231a6a1f303eaa1e8b052ee8fbef0c37f5"
+    "version": "2.0.0",
+    "hash": "sha256:c31041196d3df4a97ca4b2e4e14248242568c070c1aeff3c4e304b6347ab5d29"
   }
 }

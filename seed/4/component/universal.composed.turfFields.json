@@ -1,0 +1,199 @@
+{
+  "@part": {
+    "id": "c7a41fae-0b0f-5ea2-b711-b209942e4e62",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "grass": {
+            "component": "selectField",
+            "_label": "Grass",
+            "options": {
+              "all": {
+                "_label": "All grasses"
+              },
+              "b": {
+                "_label": "Bluegrass blend"
+              },
+              "f": {
+                "_label": "Tall fescue"
+              },
+              "z": {
+                "_label": "Zoysia"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Ready to cut",
+            "_unit": "acres",
+            "value": 38
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Growing in",
+            "_unit": "acres",
+            "value": 54
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "field": {
+            "_title": "Field",
+            "field": "field"
+          },
+          "grass": {
+            "_title": "Grass",
+            "field": "grass",
+            "width": "2fr"
+          },
+          "acres": {
+            "_title": "Acres",
+            "field": "acres",
+            "format": "number",
+            "align": "end"
+          },
+          "seeded": {
+            "_title": "Seeded",
+            "field": "seeded"
+          },
+          "left": {
+            "_title": "Left, sq yd",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "field": "F1",
+            "grass": "Bluegrass blend",
+            "acres": 22,
+            "seeded": "Apr 2025",
+            "left": 64000,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "field": "F2",
+            "grass": "Tall fescue",
+            "acres": 16,
+            "seeded": "Sep 2025",
+            "left": 77400,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "field": "F3",
+            "grass": "Zoysia",
+            "acres": 30,
+            "seeded": "Jun 2025",
+            "left": 145200,
+            "status": "Growing",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "field": "F4",
+            "grass": "Bluegrass blend",
+            "acres": 24,
+            "seeded": "Oct 2025",
+            "left": 116100,
+            "status": "Growing",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Plan a harvest",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Ready to cut, Growing in"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Fields: records { id, field, grass, acres, seeded, left, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Plan a harvest"
+    }
+  ],
+  "summary": "Sod fields by grass and readiness: acres, when each was seeded, the next cut and what is left to sell",
+  "category": "data",
+  "purposes": [
+    "track sod fields by grass type",
+    "see which sod fields are ready to cut",
+    "count sod left to sell by field"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c90ebf0f941f79b2c08d704c82a4a931a6051ab561c38f582577bc18890896b1"
+  }
+}

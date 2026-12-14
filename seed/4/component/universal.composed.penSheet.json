@@ -1,0 +1,173 @@
+{
+  "@part": {
+    "id": "eb3d2638-6373-50d5-8088-a0ef1be048df",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "full": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "14 pens full"
+          },
+          "ship": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 ready to ship"
+          },
+          "sick": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 pen with pulls"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "pen": {
+            "_title": "Pen",
+            "field": "pen"
+          },
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "head": {
+            "_title": "Head",
+            "field": "head",
+            "format": "number",
+            "align": "end"
+          },
+          "dof": {
+            "_title": "Days on feed",
+            "field": "dof",
+            "format": "number",
+            "align": "end"
+          },
+          "wt": {
+            "_title": "Est. weight, lb",
+            "field": "wt",
+            "format": "number",
+            "align": "end"
+          },
+          "ration": {
+            "_title": "Ration",
+            "field": "ration"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "pen": "12",
+            "lot": "L-2611",
+            "head": 180,
+            "dof": 162,
+            "wt": 1310,
+            "ration": "Finisher",
+            "status": "Ship next week",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "pen": "14",
+            "lot": "L-2618",
+            "head": 196,
+            "dof": 118,
+            "wt": 1140,
+            "ration": "Finisher",
+            "status": "On feed",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "pen": "21",
+            "lot": "L-2702",
+            "head": 210,
+            "dof": 34,
+            "wt": 820,
+            "ration": "Step-up 2",
+            "status": "Pulls today",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "pen": "22",
+            "lot": "L-2705",
+            "head": 205,
+            "dof": 12,
+            "wt": 760,
+            "ration": "Receiving",
+            "status": "On feed",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Move cattle",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Pens: records { id, pen, lot, head, dof, wt, ration, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Move cattle"
+    }
+  ],
+  "summary": "Feedlot pens: the lot in each, head, days on feed, estimated weight, the ration and when it ships",
+  "category": "data",
+  "purposes": [
+    "see head count and days on feed by pen",
+    "track the ration fed in each feedlot pen",
+    "plan feedlot cattle ready to ship"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:22d35cf5ca9c326e1d4ee2c4d8a79bb310573ffd891d8a4f13b0ab1a7f43c259"
+  }
+}
