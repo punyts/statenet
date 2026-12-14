@@ -15,6 +15,8 @@ export type ViewMessage =
           /** `attach`: the first message of a view; `document`: load or write the changed document */
           readonly reason: 'attach' | 'document';
           readonly revision: number;
+          /** The app part's revision the document was assembled from: the one a write of the app is sent at */
+          readonly part: number;
           readonly document: JsonObject;
           readonly icons: Readonly<Record<string, string>>;
       }

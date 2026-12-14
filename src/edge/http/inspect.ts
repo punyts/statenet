@@ -310,6 +310,19 @@ function labelFor(name) {
 }
 function nodeLabel(node) { return node.component + ' · ' + lastKey(node.path); }
 
+// What the page reads of its app (/assets/reads.js): without it, each read says it failed
+const reads = window.magneticReads;
+if (reads && document.body.classList.contains('editing')) reads.prepare();
+/**
+ * A read the page computes from the document the live view holds (/assets/reads.js): its answer, or an error with
+ * status 404 where there is nothing to read
+ */
+async function readHeld(what, ...args) {
+    const answer = await reads[what](...args);
+    if (answer === undefined) throw Object.assign(new Error(T['inspect.requestFailed']), { status: 404 });
+    return answer;
+}
+
 async function getJson(path) {
     const response = await fetch(base + path);
     const body = await response.json().catch(() => ({}));
@@ -365,10 +378,23 @@ function refusalText(error, operations) {
     return error && error.message;
 }
 
+/**
+ * Sends one node write. The live app draws it at once (reads.draw), before the server answers; the server's document
+ * confirms it, and a write refused or not sent shows the server's again
+ */
 async function sendNodes(operations, step, revision) {
     says(T['inspect.saving']);
-    const response = await fetch(base + '/nodes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ operations, revision }) });
+    let drawn = false;
+    let response;
+    try {
+        drawn = Boolean(reads && reads.draw(operations));
+        response = await fetch(base + '/nodes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ operations, revision }) });
+    } catch (error) {
+        if (drawn) reads.undraw();
+        throw error;
+    }
     const body = await response.json().catch(() => ({}));
+    if (!response.ok && drawn) reads.undraw();
     if (response.status === 409) {
         // The app changed elsewhere: what is shown is read again, the field written included (what was typed was not
         // written), and the step back no longer fits
@@ -632,7 +658,7 @@ function sectionsOf(box, out = [], root = true) {
 
 /**
  * Shows where a component can go: every layout section of the screen worked on, outlined with its name and layout,
- * from the screen's layout tree (/views/screen) measured in the live frame. A dataset goes on the screen's parts that
+ * from the screen's layout tree (the page's reads) measured in the live frame. A dataset goes on the screen's parts that
  * show records instead (its records); a screen with none shown takes it on the board
  */
 async function showSections() {
@@ -642,10 +668,8 @@ async function showSections() {
     const screen = live ? live.screen : null;
     if (!screen) { if (data) showZones('board'); return; }
     try {
-        const response = await fetch(base + '/views/screen?screen=' + encodeURIComponent(screen));
-        if (!response.ok || run !== sectionsRun) return;
-        const info = await response.json();
-        if (!info.layout || run !== sectionsRun) return;
+        const info = await reads.screen(screen);
+        if (!info || !info.layout || run !== sectionsRun) return;
         const boxes = data ? (info.records || []).slice(0, MAX_PATHS) : sectionsOf(info.layout).slice(0, MAX_PATHS);
         const pathOf = (box) => (data ? box.node : box.path);
         const answer = await host.inspect({ paths: boxes.map(pathOf) });
@@ -2806,7 +2830,7 @@ function settle() {
  */
 async function readNode(path, inWrite) {
     if (!inWrite) await shell.written();
-    const [info, scope] = await Promise.all([getJson('/node?path=' + encodeURIComponent(path)), getJson('/scope?path=' + encodeURIComponent(path))]);
+    const [info, scope] = await Promise.all([readHeld('node', path), readHeld('scope', path)]);
     shell.revised(Math.min(info.revision, scope.revision));
     return { info, scope };
 }
@@ -2849,14 +2873,14 @@ async function select(pathOrPaths) {
         let found;
         for (const each of paths) {
             try {
-                found = await getJson('/node?path=' + encodeURIComponent(each));
+                found = await readHeld('node', each);
                 path = each;
                 break;
             } catch (error) {
                 if (error.status !== 404 || each === paths[paths.length - 1]) throw error;
             }
         }
-        const scope = await getJson('/scope?path=' + encodeURIComponent(path));
+        const scope = await readHeld('scope', path);
         shell.revised(Math.min(found.revision, scope.revision));
         read = { info: found, scope };
     } catch (error) {
@@ -3152,7 +3176,7 @@ function showDetail(path) {
 
 async function loadState() {
     try {
-        stateInfo = await getJson('/state');
+        stateInfo = await readHeld('state');
     } catch (error) {
         says(error.message, true);
         return;

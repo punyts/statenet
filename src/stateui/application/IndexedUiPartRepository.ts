@@ -26,6 +26,7 @@ export type PartChangeListener = (kind: PartKind, name: string) => void;
 export class IndexedUiPartRepository implements UiPartRepository {
     private building: Promise<UsageIndex> | undefined;
     private readonly listeners = new Set<PartChangeListener>();
+    private readonly resyncListeners = new Set<() => void>();
 
     constructor(
         private readonly inner: UiPartRepository,
@@ -74,9 +75,25 @@ export class IndexedUiPartRepository implements UiPartRepository {
         return installed;
     }
 
-    /** Changes made elsewhere may have been missed: the index is built again from storage on its next use */
+    /**
+     * Changes made elsewhere may have been missed (or a seed installed parts): the index is built again from storage on
+     * its next use, and the listeners of `onResync` are told
+     */
     resync(): void {
         this.building = undefined;
+        for (const listener of [...this.resyncListeners]) {
+            try {
+                listener();
+            } catch {
+                // a listener's failure is its own
+            }
+        }
+    }
+
+    /** Calls `listener` at every resync (`resync`), when any part may have changed; returns the function that stops it */
+    onResync(listener: () => void): () => void {
+        this.resyncListeners.add(listener);
+        return () => this.resyncListeners.delete(listener);
     }
 
     private changed(kind: PartKind, name: string): void {

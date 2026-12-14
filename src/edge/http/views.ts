@@ -141,7 +141,10 @@ function element(tag, attributes, children) {
  * until the person closes it (dismiss), the next change is made, or the view changes; one closed is open again for the next
  */
 let said = '';
+/** The clearing of a Saved line still to come, which a newer line cancels: an earlier save's would clear a later one's */
+let saidClear = 0;
 function says(text, refused) {
+    clearTimeout(saidClear);
     said = text || '';
     const fields = { status: refused ? '' : said, refusal: refused ? said : '', noRefusal: !refused || !said, refusalOpen: true };
     if (page) { pageWrite(fields); return; }
@@ -237,7 +240,7 @@ async function sendChange(what, body, reread, ofApp, step) {
         // The page's one revision of the app: the answer of a change that wrote the app has the one it left
         shell.revised(answer.appRevision);
         says(T['views.saved']);
-        setTimeout(() => { if (said === T['views.saved']) says(''); }, 1500);
+        saidClear = setTimeout(() => says(''), 1500);
         return answer;
     } catch (error) { connectionLost(error, ofApp); return undefined; }
 }
@@ -1912,13 +1915,12 @@ async function writeUnit(id, value, held) {
  * again, typing does not. Save sends the whole unit once, at the page's revision
  */
 let unitOpen = null;
-/** The app scope the forms choose places from (GET /edit/<id>/scope without a path), with the logic read's functions */
+/** The app scope the forms choose places from (the page's own read, /assets/reads.js), with the logic read's functions */
 let logicScope = null;
 async function scopeForForms() {
     let answer = {};
     try {
-        const response = await fetch('/edit/' + encodeURIComponent(appId) + '/scope');
-        if (response.ok) answer = await response.json();
+        answer = (await window.magneticReads.scope()) || {};
     } catch { /* the forms still offer a typed path */ }
     logicScope = { ...answer, functions: (logic && logic.functions) || [] };
     return logicScope;
@@ -2226,7 +2228,7 @@ function tiles() {
 async function infoOf(name) {
     const revision = document.body.dataset.revision || '';
     if (revision !== infoRevision) { infos.clear(); infoRevision = revision; }
-    if (!infos.has(name)) infos.set(name, getJson('/screen?screen=' + encodeURIComponent(name)).catch(() => null));
+    if (!infos.has(name)) infos.set(name, window.magneticReads.screen(name).then((info) => info || null, () => null));
     return infos.get(name);
 }
 

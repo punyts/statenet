@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **A Saved line stays its full time after a quick second save.** Each line the editor's views say cancels the clearing an
+  earlier Saved set up, so a save made within 1.5 s of the one before keeps its Saved instead of losing it at once to
+  the earlier save's timer. Fix. Covered by e2e `build-by-hand.spec.ts`, "Statenet: a model with fields of three types, one
+  removed, and a dataset of it with records added and edited, bound to the app".
 - **Record and field rights on a workspace's datasets.** A dataset's setting gains "Only what you allow" (`read`).
   The Data page lists and gives rights to change, or ask to change, the dataset, a record, a field of every record or a
   field of a record, to a person, the org's members, a role or a group, and takes them back (`do: give`, `do:

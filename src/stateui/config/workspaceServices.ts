@@ -489,6 +489,10 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
     if (mounts !== undefined) authorities.onClose(() => mounts.detachAll());
     const instanceStates = new AuthorityInstanceStates(parts, instances, authorities, ownerId, (message, fields) => options.report.info(message, fields), datasets, instancesOf, external, options.placement, owners, options.ownerLocale, defaults, mounts);
     states = instanceStates;
+    instanceStates.watchParts((listener) => {
+        parts.onChange(listener);
+        parts.onResync(listener);
+    });
     instanceHost = (address) => instanceStates.hosted(address);
     instanceRelease = (address) => instanceStates.release(address);
     const instanceViews = new InstanceViews(parts, parts, instanceStates, options.icons, options.coreIconNames, ownerId, owners.of(ownerId));

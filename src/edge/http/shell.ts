@@ -99,6 +99,7 @@ export function shellPage(options: ShellPageOptions): string {
         textBlock(options.look.language, options.brand),
         `<script src="/assets/page/${escapeHtml(options.pageBundle)}.js"></script>`,
         '<script type="module" src="/assets/host.js"></script>',
+        '<script type="module" src="/assets/reads.js"></script>',
         '<script type="module" src="/assets/settings.js"></script>',
         '<script type="module" src="/assets/shell.js"></script>',
         '<script type="module" src="/assets/inspect.js"></script>',
@@ -1296,12 +1297,47 @@ function revised(next, read) {
     appRevision = next;
     for (const listener of revisionListeners) listener(next, read === true);
 }
-/** Reads the app's revision (the screens answer it); the one the page then holds, null when it could not be read */
+// The app's revision comes with each document the live view gets over its sync (stateui:document, the app part's
+// revision the document was assembled from): the page asks the server for none. A write whose answer was lost is
+// settled by the first one after it
+let documentWaiters = [];
+addEventListener('stateui:document', (event) => {
+    const part = event.detail ? event.detail.part : undefined;
+    if (typeof part !== 'number') return;
+    if (lostWrite !== null) settleLostWrite(part);
+    else revised(part, true);
+    const waiting = documentWaiters;
+    documentWaiters = [];
+    for (const resolve of waiting) resolve();
+});
+/** How long a read of the revision waits for the live view's next document before it answers with the one it has */
+const REVISION_WAIT_MS = 5000;
+/**
+ * The app's revision, newer than the one the page holds when there is one: the part revision of the document the live
+ * view shows or one heard while a write was being sent, else of the next document it gets (a refused write's newer
+ * revision is on its way over the sync). It is taken at once, even while a write is sent: a write asks for it only
+ * once it was refused, so the revision is not its own. The one the page then holds, null when none came
+ */
 async function readRevision() {
-    try {
-        const response = await fetch(base + '/screens');
-        if (response.ok) revised((await response.json()).revision, true);
-    } catch { /* offline: the next write says so */ }
+    const held = appRevision;
+    const newest = () => {
+        const shown = host && host.snapshot ? host.snapshot() : undefined;
+        const part = shown && typeof shown.part === 'number' ? shown.part : null;
+        return [part, heldRead].reduce((most, each) => (each !== null && (most === null || each > most) ? each : most), null);
+    };
+    const take = () => {
+        const next = newest();
+        if (next === null || (appRevision !== null && next <= appRevision)) return false;
+        appRevision = next;
+        for (const listener of revisionListeners) listener(next, true);
+        return true;
+    };
+    if (take() || (appRevision !== null && appRevision !== held)) return appRevision;
+    await new Promise((resolve) => {
+        const timer = setTimeout(resolve, REVISION_WAIT_MS);
+        documentWaiters.push(() => { clearTimeout(timer); resolve(); });
+    });
+    take();
     return appRevision;
 }
 // The page's writes of the app go one at a time, whichever script makes them: each is sent at the revision the one
@@ -1318,7 +1354,6 @@ function writeApp(send) {
             // The connection dropped while the write was sent (fetch refuses with a TypeError): its answer is lost
             if (error instanceof TypeError && typeof revision === 'number') {
                 lostWrite = lostWrite === null ? revision : Math.min(lostWrite, revision);
-                void checkLostWrite();
             }
             throw error;
         } finally {
@@ -1336,33 +1371,17 @@ let lostWrite = null;
 // Those who hear whether a write whose answer was lost was made (onLostWrite): views.js says it in its view's line
 const lostWriteListeners = [];
 /**
- * Asks the server for the app's revision. With a write whose answer was lost, the inspector's line then says Saved when
- * the revision moved past the one it was sent at, else Not saved; while the server cannot be read the write stays lost
- * and the next reconnect asks again
+ * With a write whose answer was lost, the app's revision in the next document the live view gets (its reconnect sends
+ * one): the inspector's line says Saved when the revision moved past the one the write was sent at, else Not saved
  */
-async function checkLostWrite() {
-    if (lostWrite === null) { if (editing()) void readRevision(); return; }
-    let now = null;
-    try {
-        const response = await fetch(base + '/screens');
-        if (response.ok) now = (await response.json()).revision;
-    } catch { /* still offline */ }
-    const saved = lostWriteSaved(lostWrite, typeof now === 'number' ? now : null);
+function settleLostWrite(now) {
+    const saved = lostWriteSaved(lostWrite, now);
     if (saved === null) return;
     lostWrite = null;
     revised(now, true);
     ed({ inspectorStatus: T[saved ? 'inspect.saved' : 'inspect.notSaved'] });
     for (const listener of lostWriteListeners) listener(saved);
 }
-// On reconnect (the live view's sync status, body[data-sync], back to online, or the browser back online) the page asks
-// the server for the latest revision, and says whether a write whose answer was lost was made
-let viewSync = document.body.dataset.sync;
-new MutationObserver(() => {
-    const next = document.body.dataset.sync;
-    if (next === 'online' && viewSync !== undefined && viewSync !== 'online') void checkLostWrite();
-    viewSync = next;
-}).observe(document.body, { attributes: true, attributeFilter: ['data-sync'] });
-addEventListener('online', () => void checkLostWrite());
 // The page holds a revision from the start, so its first write is never sent without one
 if (document.body.classList.contains('editing')) void readRevision();
 

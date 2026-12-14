@@ -2,7 +2,8 @@
 // - the embedded live view page's host script (hostPage.ts), one classic script a server serves as /assets/host.js
 //   (`loadHostScript`);
 // - the statenet view page (statenetView.ts), an ES module a page imports (`@punyts/statenet/stateui/view`), such as
-//   stateui-mcp's Vite view page
+//   stateui-mcp's Vite view page;
+// - the editor's reads (src/edge/browser/editorReads.ts), one classic script the edge serves as /assets/reads.js
 import { build } from 'esbuild';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,4 +22,11 @@ await build({
     entryPoints: [resolve(root, 'src/stateui/browser/statenetView.ts')],
     outfile: resolve(root, 'dist/stateui/browser/statenetView.js'),
     format: 'esm'
+});
+await build({
+    ...common,
+    entryPoints: [resolve(root, 'src/edge/browser/editorReads.ts')],
+    outfile: resolve(root, 'dist/edge/browser/reads.js'),
+    format: 'iife',
+    minify: true
 });

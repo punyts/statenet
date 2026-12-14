@@ -71,7 +71,7 @@ export class InstanceViews {
         const core = new Set(this.coreIconNames);
         const own = appIconNames(document['icons']);
         const wanted = [...collectIconNames(document, this.catalog)].filter((name) => !own.has(name) && !core.has(name)).sort();
-        return { type: 'app', reason, revision: this.revisionOf(app.id, JSON.stringify(document)), document, icons: { ...this.catalog.iconPaths(wanted) } };
+        return { type: 'app', reason, revision: this.revisionOf(app.id, JSON.stringify(document)), part: app.revision, document, icons: { ...this.catalog.iconPaths(wanted) } };
     }
 
     /**

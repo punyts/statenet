@@ -62,7 +62,10 @@
  *   (`isLanguageCode`) is ignored. A code the app and the library lack is refused by the runtime with
  *   `SUI-LOCALE-UNKNOWN`: the view keeps the language it shows (a refused load shows the app's own), and the error is
  *   the view's choice, so it is not reported as the app's.
- * - `snapshot()` is a copy of what the app frame shows: the document and its icons and revision, the synced
+ * - `draw(document)` shows a document drawn ahead of the server's (an editor's write before it is confirmed) and
+ *   `undraw()` the server's again, for a write refused; the server's next document replaces a drawn one.
+ * - `snapshot()` is a copy of what the app frame shows: the document and its icons and revision, the app part's
+ *   revision it was assembled from (`part`, absent while the page shows the copy it kept from before), the synced
  *   `data` and `route`, and `locale`, the language the view shows the app in when it shows another than the app's
  *   own (`view({ locale })`, `?locale=`, `data-locale`), absent after the runtime refused it (undefined before the
  *   server sent a document). An editor draws its other screens with it, each
@@ -89,6 +92,8 @@
  *   and `stateui:raised` on the element. It refuses every other app.
  *
  * A page with no `data-app-id` has no app of its own: it only mounts panels.
+ *
+ * Each document the server sends is heard on `window` as `stateui:document` with `{ revision, part }`.
  *
  * `document.body.dataset` tells Playwright what the view shows: `status` is `loading`, `ready` or `failed`, `revision`
  * is the document revision the runtime rendered, and `sync` is the sync status (`connecting`, `online`, `offline`).
@@ -549,6 +554,8 @@ export class LiveView {
     private ready = false;
     /** The document the view shows or will show */
     private app: AppMessage | undefined;
+    /** The server's document while the frame shows one drawn ahead of it (`draw`), which `undraw` shows again */
+    private drawnOver: AppMessage | undefined;
     private sentDocument: JsonRecord | undefined;
     /** The synced state as the sync client shows it; undefined until it has one */
     private synced: ViewState | undefined;
@@ -765,7 +772,10 @@ export class LiveView {
                 } catch {
                     // a full local store keeps the app working in memory; the document comes again with the next connection
                 }
+                this.drawnOver = undefined;
                 this.onApp(message);
+                // The editor laid over the page hears each document the server sends, with the part revision it is of
+                window.dispatchEvent(new CustomEvent('stateui:document', { detail: { revision: message.revision, ...(typeof message.part === 'number' && { part: message.part }) } }));
                 break;
             case 'command':
                 this.onCommand(message);
@@ -1179,7 +1189,27 @@ export class LiveView {
      * A copy of what the frame shows: the document, the synced data and route, and the language the view asked for and
      * the runtime did not refuse; undefined before there is a document
      */
-    snapshot(): { document: JsonRecord; icons?: Record<string, string>; revision: number; data: JsonRecord; route?: Json; locale?: string } | undefined {
+    /**
+     * Shows a document drawn ahead of the server's (an editor's write, before it is confirmed) as the frame's writes,
+     * keeping the server's to show again if the write is refused. The snapshot keeps the server's part revision, so
+     * the editor's reads wait for the server's own document once the write moved the revision on
+     */
+    draw(document: JsonRecord): void {
+        const app = this.app;
+        if (app === undefined) return;
+        this.drawnOver ??= app;
+        this.onApp({ ...app, document } as AppMessage);
+    }
+
+    /** Shows the server's document again after a drawn one (`draw`) whose write was refused */
+    undraw(): void {
+        const before = this.drawnOver;
+        if (before === undefined) return;
+        this.drawnOver = undefined;
+        this.onApp(before);
+    }
+
+    snapshot(): { document: JsonRecord; icons?: Record<string, string>; revision: number; part?: number; data: JsonRecord; route?: Json; locale?: string } | undefined {
         const app = this.app;
         if (app === undefined) return undefined;
         const state = this.synced ?? this.shown;
@@ -1187,6 +1217,7 @@ export class LiveView {
             document: copy(app.document),
             ...(app.icons !== undefined && { icons: copy(app.icons) }),
             revision: app.revision,
+            ...(typeof app.part === 'number' && { part: app.part }),
             data: copy(state.data),
             ...(state.route !== undefined && { route: copy(state.route) }),
             ...(this.locale !== undefined && { locale: this.locale })
@@ -1768,6 +1799,8 @@ export function installHostApi(live: LiveView | undefined): void {
         navigate: (screen: string, params?: Json) => live?.navigate(screen, params),
         view: (change: { locale?: string; mode?: string; motion?: string }) => live?.view(change),
         snapshot: () => live?.snapshot(),
+        draw: (document: JsonRecord) => live?.draw(document),
+        undraw: () => live?.undraw(),
         apps,
         /** The page's own pages, which its embeddedApp nodes open by name */
         pages: (provider: SitePages) => {

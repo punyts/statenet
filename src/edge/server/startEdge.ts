@@ -1,8 +1,10 @@
 import type { BundleTerms } from '@punyts/stateui-app/core';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
+import { gzipSync } from 'node:zlib';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
-import { buildServerInstructions, createAgentTools, createStateUiServices, StateUiComponentCatalog } from '../../stateui/index.js';
+import { APP_PAGE_CSP, COMMON_HEADERS, copyAppParts, HttpError, installStarters, isNetworkRequest, loadChunk3d, loadHostScript, loadReadsScript, loadRuntimeBundle, MemoryGrantKeys, PathTokens, requestHostName, startHttpServer } from '../../stateui/index.js';
+import { buildServerInstructions, createAgentTools, createStateUiServices, StateUiComponentCatalog, toComponentView } from '../../stateui/index.js';
+import { editorLibrary, editorSourceParts } from '../inspector/reads.js';
 import { appNamespace, defaultsPersonOf, starterId } from '../../stateui/index.js';
 import type { GrantKeys, HttpTenant, NetworkListener, PreviewBrowser, TenantAnswer, UiToolDefinition } from '../../stateui/index.js';
 import type { StateUiServices } from '../../stateui/index.js';
@@ -141,7 +143,7 @@ const MAX_REQUEST_CHARS = 4000;
 /** The routes of the editor's inspector under `/edit/<id>` */
 /** The icons of the editor's layout presets (src/http/inspect.ts, `LAYOUT_ICONS`), sent with the components' */
 const LAYOUT_ICONS = ['layout-columns', 'layout-rows', 'layout-grid', 'layout-board'];
-const INSPECT_ROUTES = new Set(['/node', '/scope', '/nodes', '/components', '/state', '/trace', '/screens']);
+const INSPECT_ROUTES = new Set(['/source', '/nodes', '/components', '/trace', '/screens']);
 /** The largest node write the inspector sends; its most operations are the tool's (`MAX_NODE_OPERATIONS`) */
 const MAX_NODE_WRITE_BYTES = 65_536;
 /** The largest Code pane write: a whole part as JSON (docs/design/magnetic-code-mode.md) */
@@ -543,6 +545,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     const pageBundle = runtime.page.hash;
     const chunk3d = loadChunk3d(options.chunk3dDir);
     const hostScript = loadHostScript();
+    const readsScript = loadReadsScript().toString('utf8');
     await backend.assertReady();
     const box = options.secretKey === undefined ? undefined : new SecretBox(options.secretKey);
     // The product's settings: the system seed's until the seed owners are installed below, then the dataset's
@@ -1189,6 +1192,23 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     });
     // The component library's own texts by language: the Locale view's and the inspector's Translations
     const localeTexts = localeLibrary(catalogFile, (name, code) => backend.components.overlay(name, code));
+    // What the editor page reads of the library, once (`/assets/editor-library.json`): the catalog, what the inspector
+    // shows of each component and their shipped texts, gzipped, with a tag its next read is answered 304 to
+    const libraryFile = (() => {
+        const body = Buffer.from(
+            JSON.stringify(
+                editorLibrary(
+                    catalogFile as never,
+                    (name) => {
+                        const entry = iconCatalog.get(name);
+                        return entry === undefined ? undefined : (toComponentView(entry) as Record<string, unknown>);
+                    },
+                    (name, code) => backend.components.overlay(name, code)
+                )
+            )
+        );
+        return { gzip: gzipSync(body), tag: `"${createHash('sha256').update(body).digest('base64url').slice(0, 22)}"` };
+    })();
     // The editor's views: Screens, Statenet, Theme, Logic and Locale (docs/design/magnetic-show-views.md)
     const handleViews = viewRoutes({
         pageModels: new Set([...EDITOR_MODELS, ...HOME_MODELS]),
@@ -2066,6 +2086,20 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             sendAsset(response, 'text/javascript', CODE_JS);
             return true;
         }
+        if (method === 'GET' && path === '/assets/reads.js') {
+            sendAsset(response, 'text/javascript', readsScript);
+            return true;
+        }
+        if (method === 'GET' && path === '/assets/editor-library.json') {
+            if (request.headers['if-none-match'] === libraryFile.tag) {
+                response.writeHead(304, { ...COMMON_HEADERS, ETag: libraryFile.tag, 'Cache-Control': 'no-cache' });
+                response.end();
+                return true;
+            }
+            response.writeHead(200, { ...COMMON_HEADERS, 'Content-Type': 'application/json; charset=utf-8', 'Content-Encoding': 'gzip', ETag: libraryFile.tag, 'Cache-Control': 'no-cache', Vary: 'Accept-Encoding' });
+            response.end(libraryFile.gzip);
+            return true;
+        }
         if (method === 'GET' && path === '/assets/inspect.js') {
             sendAsset(response, 'text/javascript', INSPECT_JS);
             return true;
@@ -2257,7 +2291,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             redirect(response, `/apps/${encodeURIComponent(decodeURIComponent(own[1] as string))}?screen=${own[2].slice('/screens/'.length)}`);
             return true;
         }
-        const edit = /^\/edit\/([^/]+)(?:\/screens\/[a-z][a-z0-9-]*|(\/events|\/turns|\/stop|\/share|\/share\/org|\/share\/[^/]+\/revoke|\/node|\/scope|\/nodes|\/components|\/state|\/trace|\/screens|\/connections|\/shared-data|\/feedback|\/budget|\/views\/[a-z]+|\/mounts|\/mounts\/order|\/mounts\/m[0-9a-f]{8}\/remove|\/branches|\/branches\/[0-9a-fA-F-]{36}\/revoke))?$/.exec(path);
+        const edit = /^\/edit\/([^/]+)(?:\/screens\/[a-z][a-z0-9-]*|(\/events|\/turns|\/stop|\/share|\/share\/org|\/share\/[^/]+\/revoke|\/source|\/nodes|\/components|\/trace|\/screens|\/connections|\/shared-data|\/feedback|\/budget|\/views\/[a-z]+|\/mounts|\/mounts\/order|\/mounts\/m[0-9a-f]{8}\/remove|\/branches|\/branches\/[0-9a-fA-F-]{36}\/revoke))?$/.exec(path);
         if (edit !== null) {
             await editRoute(request, response, method, decodeURIComponent(edit[1] as string), edit[2]);
             return true;
@@ -2568,68 +2602,17 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     }
 
     /**
-     * What the editor's inspector reads and writes of an app, each with the person's own tools: a node and its
-     * component (`/node`), what it may name (`/scope`), one checked node write (`/nodes`), the component library (`/components`), the state with
-     * the nodes and logic that use each path (`/state`), the latest logic runs (`/trace`) and the screens (`/screens`)
+     * What the editor's inspector reads and writes of an app, each with the person's own tools: the app's source for the
+     * reads the page computes itself (`/source`), one checked node write (`/nodes`), the component library
+     * (`/components`), the latest logic runs of the server (`/trace`) and the changes to the screens (`POST /screens`)
      */
     async function inspectRoute(request: IncomingMessage, response: ServerResponse, method: string, services: StateUiServices, app: AppPart, what: string): Promise<void> {
         const tools = toolsOf(services);
         const url = new URL(request.url ?? '/', 'http://localhost');
-        if (what === '/node' && method === 'GET') {
-            const path = url.searchParams.get('path') ?? '';
-            const { document } = await services.instanceViews.message(app, 'attach');
-            const node = nodeAt(document as Record<string, unknown>, path);
-            const tree = treeOf(path);
-            if (node === undefined || tree === undefined) {
-                sendJson(response, 404, { message: 'No node at this path.' });
-                return;
-            }
-            const component = await run(tools, 'ui_component_get', { name: node['component'] }).catch(() => undefined);
-            const parent = parentPath(path);
-            // The app's languages and the part's texts in each: the inspector's Translations
-            const translated = nodeLocale(document as Record<string, unknown>, app.body as unknown as Record<string, unknown>, localeTexts, tree, path);
-            sendJson(response, 200, {
-                path,
-                tree,
-                revision: app.revision,
-                // The name logic, links and `on` targets find it by, once it has one
-                id: typeof node['@id'] === 'string' ? node['@id'] : null,
-                settings: ownSettings(node),
-                // The nodes of its slots (a list's row), which its settings leave out
-                slots: slotsOf(node, shapes),
-                children: Object.keys(isRecord(node['children']) ? node['children'] : {}),
-                // The layout the node's parent lays it out with (its Placement fields), and its children's placements,
-                // which a change of its own layout type may clear
-                parentLayout: parent === undefined ? null : (layoutTypeOf(nodeAt(document as Record<string, unknown>, parent)) ?? null),
-                childPlacements: childPlacements(node),
-                languages: translated.languages,
-                translations: translated.translations,
-                library: translated.library,
-                component:
-                    component === undefined
-                        ? undefined
-                        : {
-                              name: component['name'],
-                              summary: component['summary'],
-                              properties: component['properties'],
-                              events: component['events'],
-                              layout: component['layout'] === true
-                          }
-            });
-            return;
-        }
-        // What the node may name: the app's screens, the other parts of its tree, the names taken and what names it
-        if (what === '/scope' && method === 'GET') {
-            const [{ document }, parts] = await Promise.all([services.instanceViews.message(app, 'attach'), scopePartsOf(services, app)]);
-            const path = url.searchParams.get('path');
-            // Without a path, what a logic unit may name across the app
-            if (path === null) {
-                sendJson(response, 200, { revision: app.revision, ...appScopeOf(document as Record<string, unknown>, shapes, parts) });
-                return;
-            }
-            const scope = scopeOf(document as Record<string, unknown>, path, shapes, parts);
-            if (scope === undefined) sendJson(response, 404, { message: 'No node at this path.' });
-            else sendJson(response, 200, { revision: app.revision, ...scope });
+        // The app's source for the editor's reads in the page (`/assets/reads.js`): the part's revision and body, and the
+        // parts its bindings name, each dataset as its model only; the page computes the rest from the document it holds
+        if (what === '/source' && method === 'GET') {
+            sendJson(response, 200, { revision: app.revision, body: app.body, parts: editorSourceParts(await scopePartsOf(services, app)) });
             return;
         }
         if (what === '/nodes' && method === 'POST') {
@@ -2662,12 +2645,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const result = (outcome.body ?? {}) as Record<string, unknown>;
             if (outcome.isError) sendJson(response, result['error'] === 'conflict' ? 409 : 400, { message: typeof result['message'] === 'string' ? result['message'] : 'The change was refused.', errors: result['errors'] ?? [] });
             else sendJson(response, 200, { revision: result['revision'], added: result['added'] });
-            return;
-        }
-        // The app's screens, for the Screens panel: their names and titles in order, and the one the app opens on
-        if (what === '/screens' && method === 'GET') {
-            const { document } = await services.instanceViews.message(app, 'attach');
-            sendJson(response, 200, { revision: app.revision, ...screensOf(document as Record<string, unknown>) });
             return;
         }
         // One change to the screens, through the same tools as the agent's: add (blank), copy, rename, delete, home, order
@@ -2730,12 +2707,6 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         }
         if (what === '/components' && method === 'GET') {
             sendJson(response, 200, { categories: COMPONENT_CATEGORIES, components: library, layouts: LAYOUTS, icons: iconPaths(libraryIcons) });
-            return;
-        }
-        if (what === '/state' && method === 'GET') {
-            const { document } = await services.instanceViews.message(app, 'attach');
-            const state = await run(tools, 'ui_state_get', { app: app.name, path: '$.data', full: true }).catch(() => ({}) as Record<string, unknown>);
-            sendJson(response, 200, { data: state['value'] ?? {}, bindings: bindingsOf(document as Record<string, unknown>, shapes), logic: logicOf(document as Record<string, unknown>) });
             return;
         }
         if (what === '/trace' && method === 'GET') {

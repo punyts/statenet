@@ -108,8 +108,6 @@ class Refused extends Error {
  * The routes of the editor's views, `/edit/<id>/views/<what>` (docs/design/magnetic-show-views.md), each through the
  * person's own tools as the agent's are, or the ConnectionStore page's code for a connection:
  *
- * - `GET screen?screen=`: a screen's layout tree, the paths it uses, its handlers, where it leads and the units
- *   touching it (the Screens view's layers).
  * - `GET graph`: the owner's tree of state paths (`ownerTreeOf`). `GET part?kind=data|models|logic&name=`: one
  *   dataset, model or logic module. `POST add`: what a + of the tree makes (`addPart`). `GET state?path=` and
  *   `POST state`: a path of the running state. `POST data`: a dataset's records or a model's fields.
@@ -1097,12 +1095,6 @@ export function viewRoutes(context: ViewRouteContext) {
             let answer: unknown;
             const key = `${method} ${what}`;
             switch (key) {
-                case 'GET screen': {
-                    const info = screenInfoOf(await documentOf(place), url.searchParams.get('screen') ?? '', context.shapes);
-                    if (info === undefined) throw new Refused(404, 'No such screen.');
-                    answer = { revision: place.app.revision, ...info };
-                    break;
-                }
                 case 'GET graph':
                     answer = await graph(place);
                     break;

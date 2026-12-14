@@ -32,6 +32,7 @@ export * from './http/dataChoices.js';
 export * from './http/pressActions.js';
 export * from './http/saveRecord.js';
 export * from './inspector/constants.js';
+export * from './inspector/reads.js';
 export * from './locale/LocalePage.js';
 export * from './logic/LogicPage.js';
 export * from './orgs/AppAccess.js';

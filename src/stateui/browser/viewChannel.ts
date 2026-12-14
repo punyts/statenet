@@ -17,7 +17,8 @@ import type { Json, JsonRecord } from './documentUpdate.js';
 
 /** What the server tells a view; the host turns each into protocol messages for the runtime */
 export type ServerMessage =
-    | { type: 'app'; reason: 'attach' | 'document'; revision: number; document: JsonRecord; icons: Record<string, string> }
+    /** `part`: the app part's revision the document was assembled from; absent on the copy a page kept from before */
+    | { type: 'app'; reason: 'attach' | 'document'; revision: number; part?: number; document: JsonRecord; icons: Record<string, string> }
     | { type: 'command'; id: string; target: string; command: string; value?: Json; expiresAt: string }
     | { type: 'locale'; locale: string }
     | { type: 'theme'; kind: string; name: string }

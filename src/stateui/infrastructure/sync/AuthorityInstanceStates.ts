@@ -33,6 +33,19 @@ interface Running {
     /** The authority, attached to the dataset hub; made on first use */
     ready?: Promise<Authority>;
     readonly key: InstanceKey;
+    /**
+     * What the newest start was assembled from: the parts' generation, the app part's revision, the library and the
+     * owner's locale. A call with the same assembles nothing
+     */
+    from?: AssembledFrom;
+}
+
+/** What an assembly of an instance's start read: a call that finds the same reuses the start */
+interface AssembledFrom {
+    readonly generation: number;
+    readonly revision: number;
+    readonly library: unknown;
+    readonly locale: string;
 }
 
 /**
@@ -42,7 +55,8 @@ interface Running {
  * views' sockets reach the last two (`authority` with a person). Each call assembles the app again; when the assembled
  * document differs from the one the instance runs (the app or a part it reaches was written), the instance's authority
  * is closed, its state saved as its instance, and started again over the new definition, so the
- * views reconnect to it. A change of only the records of a shared dataset is not a definition change: the dataset hub
+ * views reconnect to it. An assembly is reused while nothing it reads changed: the app part's revision, the owner's
+ * parts (`watchParts`, which the workspace's services start), the library and the owner's locale. A change of only the records of a shared dataset is not a definition change: the dataset hub
  * (`DatasetHub`), which the instance's authority is attached to when it starts, writes it into the running state, a
  * test run's copy included.
  *
@@ -57,6 +71,10 @@ interface Running {
 export class AuthorityInstanceStates implements InstanceStates {
     private readonly running = new Map<string, Running>();
     private readonly lock = new KeyedLock();
+    /** Moved on by every change of the owner's parts (`watchParts`): an assembly of an older one is assembled again */
+    private generation = 0;
+    /** Whether every change of the owner's parts is heard; until then each call assembles the app again */
+    private watched = false;
     /**
      * The person of the owner's test runs (docs/design/stateui-test-runs.md): the tools' instance, and a view's when it
      * names no person. Its definition is the one the views are sent
@@ -89,6 +107,18 @@ export class AuthorityInstanceStates implements InstanceStates {
     ) {
         this.tester = testPersonOf(ownerId);
         this.defaultsPerson = defaultsPersonOf(ownerId);
+    }
+
+    /**
+     * Hears every change of the owner's parts, here or by another server (`subscribe`, the indexed repository's
+     * `onChange`): from then on an instance reuses its assembly until its app part or any part of the owner changes,
+     * since an app reaches its parts by name
+     */
+    watchParts(subscribe: (listener: () => void) => unknown): void {
+        this.watched = true;
+        subscribe(() => {
+            this.generation += 1;
+        });
     }
 
     async shape(app: UiPart<'apps'>): Promise<InstanceShape> {
@@ -298,16 +328,22 @@ export class AuthorityInstanceStates implements InstanceStates {
         const running = await this.lock.run(text, async () => {
             const library = this.authorities.library;
             if (library === undefined) throw new Error('Instances need the component library of the authorities logic');
-            const start = await assembleInstance(this.parts, app, key, library, await this.ownerLocale?.());
-            const document = definitionText(start);
+            const ownerLocale = await this.ownerLocale?.();
+            const from: AssembledFrom = { generation: this.generation, revision: app.revision, library, locale: ownerLocale === undefined ? '' : JSON.stringify(ownerLocale) };
             const current = this.running.get(text);
+            // Nothing the assembly reads changed since the last: the start stands (an app part's revision only moves on)
+            const was = current?.from;
+            if (this.watched && current !== undefined && was !== undefined && was.generation === from.generation && was.revision === from.revision && was.library === from.library && was.locale === from.locale) return current;
+            const start = await assembleInstance(this.parts, app, key, library, ownerLocale);
+            const document = definitionText(start);
             if (current !== undefined && current.document === document) {
                 current.start = start;
+                current.from = from;
                 return current;
             }
             if (current !== undefined) await this.forget(text);
             const instances = person === this.ownerId ? this.instances : this.instancesOf(person);
-            const started: Running = { start, instances, document, key };
+            const started: Running = { start, instances, document, key, from };
             this.running.set(text, started);
             return started;
         });

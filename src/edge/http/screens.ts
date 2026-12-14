@@ -7,7 +7,7 @@ import { SCRIPT_TEXTS } from './text.js';
  * `/assets/screens.js`: the app's screens in the editor, after `/assets/shell.js` and `/assets/inspect.js`.
  *
  * - **The Screens panel** (the editor app's `screens`, beside the rail in the library's place) lists the screens from
- *   `GET /edit/<id>/screens`, marks the one worked on, and adds, renames, copies, deletes one and chooses the one the
+ *   the page's reads (/assets/reads.js), marks the one worked on, and adds, renames, copies, deletes one and chooses the one the
  *   app opens on with `POST /edit/<id>/screens`, through the same tools as the agent's.
  * - **The board** is Magnetic's page `magnetic-screens` (`src/screens/ScreensPage.ts`, `/assets/screens.json`), which
  *   the editor places first on its stage, under its panels, and the shell hands over (`magneticShell.page`). This
@@ -149,16 +149,15 @@ function titleOf(name) {
 }
 
 /**
- * Reads the screens, and with them the app's revision, which the page takes as its own: the list is read again with
+ * Reads the screens from the document the live view holds (/assets/reads.js), and with them the app's revision, which the page takes as its own: the list is read again with
  * every new document (a turn of the agent, another window), so the page follows the app, and what the inspector shows
  * of a part is read again with it (magneticShell.onRevision). A write is then a conflict only when the app changed
  * and the page has not read it yet
  */
 async function load() {
     try {
-        const response = await fetch(base + '/screens');
-        if (!response.ok) return;
-        const answer = await response.json();
+        const answer = await window.magneticReads.screens();
+        if (!answer) return;
         shell.revised(answer.revision, true);
         apply(answer);
     } catch { /* offline: the panel keeps what it had */ }
