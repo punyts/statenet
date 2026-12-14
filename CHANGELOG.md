@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **The live view page says when its changes are not saved.** `statenetChannel` takes `onSaving`, called from the
+  server's `saving` messages and from `statenet.left` for the server's client; the view page writes `data-saving`
+  (`on`, `off`, off as well when nothing is heard within 3 seconds) and `PAGE_CSS` draws a notice above the app while
+  off. A change made then was silently undone when the server came back. Test:
+  `src/stateui/browser/statenetChannel.test.ts`.
 - **Northwind Ops shows its latest orders without empty rows, and its tables as cards on phones.** Fix: the dashboard's
   query took a window of six orders but left the table's total at every order, so the table drew grey placeholders for
   the rest; a set after it caps the total at six. The orders, products and latest-orders tables stack below `md`, with

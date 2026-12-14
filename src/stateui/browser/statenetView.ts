@@ -18,6 +18,9 @@
  *   frame has no streams URL, and pictures and uploads go over the relay
  *
  * `?kind=headless` (or a HeadlessChrome user agent) marks the view of the server's own headless browser.
+ *
+ * `data-saving` on the body says whether the page's changes are saved (`on`, `off`): off when the server says so or
+ * goes, and when it has not said on within `SAVING_WAIT_MS` of the view starting. The page sheet draws a notice while off.
  */
 
 import { createSyncClient } from '@punyts/state-sync';
@@ -28,6 +31,8 @@ import { installHostApi, LiveView } from './host.js';
 import { statenetChannel } from './statenetChannel.js';
 
 const DEFAULT_STATENET_PORT = 4200;
+/** How long a view waits for the server to say it saves before the page says it does not */
+const SAVING_WAIT_MS = 3000;
 
 const query = new URLSearchParams(window.location.search);
 
@@ -198,7 +203,13 @@ function appPage(url: string, appId: string): void {
             if (streams !== undefined && streams !== '') body.dataset['paths'] = streams.replace('{app}', encodeURIComponent(appId.toLowerCase()));
             const live = new LiveView(body);
             installHostApi(live);
-            live.start((view) => statenetChannel({ statenetUrl: url, appId, viewId: view.viewId, viewKind: view.viewKind }));
+            const saving = (on: boolean): void => {
+                body.dataset['saving'] = on ? 'on' : 'off';
+            };
+            setTimeout(() => {
+                if (body.dataset['saving'] === undefined) saving(false);
+            }, SAVING_WAIT_MS);
+            live.start((view) => statenetChannel({ statenetUrl: url, appId, viewId: view.viewId, viewKind: view.viewKind, onSaving: saving }));
         },
         () => {
             directory.emit(OPEN_EMIT, { appId });

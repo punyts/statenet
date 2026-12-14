@@ -17,6 +17,7 @@ body.view iframe { border: 0; width: 100%; flex: 1; display: block; }
 /* an app in the page fills it as the runtime page's body fills its frame */
 body.view > [data-app-frame] { flex: 1; display: grid; min-height: 0; }
 body.view[data-status="loading"]::after { content: "Loading..."; position: fixed; top: 0.5rem; right: 0.75rem; font-size: 0.8rem; color: #666; }
+body.view[data-saving="off"]::before { content: "Changes are not being saved: the StateUI server is not running. What you change now is undone when it starts."; display: block; padding: 0.4rem 0.75rem; font-size: 0.85rem; background: #fff4ce; color: #4d3800; border-bottom: 1px solid #e0c870; }
 body.view[data-status="failed"]::after { content: attr(data-note); position: fixed; top: 0.5rem; left: 0.75rem; font-size: 0.9rem; color: #b00020; }
 `;
 

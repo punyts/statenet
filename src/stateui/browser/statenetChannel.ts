@@ -41,7 +41,15 @@ export interface StatenetChannelOptions {
     readonly appId: string;
     readonly viewId: string;
     readonly viewKind: 'browser' | 'headless';
+    /**
+     * Whether the page's changes are saved: true when the server says it takes them, false when it says it does not
+     * or its client leaves the namespace (a change made then is undone when the server comes back)
+     */
+    readonly onSaving?: (on: boolean) => void;
 }
+
+/** The statenet's notice that a client left the namespace: `{ clientId }` (`LEFT_EMIT` of `Statenet.ts`) */
+const LEFT_EMIT = 'statenet.left';
 
 export function statenetChannel(options: StatenetChannelOptions): ViewChannel {
     const { appId, viewId } = options;
@@ -53,6 +61,8 @@ export function statenetChannel(options: StatenetChannelOptions): ViewChannel {
     let online = false;
     let deliver: ((message: ServerMessage) => void) | undefined;
     let sequence = 0;
+    /** The server client whose `saving` message the page last heard */
+    let savingClient: string | undefined;
 
     const sendNow = (message: unknown): boolean => {
         if (client === undefined || !online) return false;
@@ -114,6 +124,11 @@ export function statenetChannel(options: StatenetChannelOptions): ViewChannel {
                 // The server joined (again): it learns of this view from its hello
                 hello();
                 return;
+            case 'saving':
+                if (typeof record['on'] !== 'boolean' || typeof record['clientId'] !== 'string') return;
+                savingClient = record['clientId'];
+                options.onSaving?.(record['on']);
+                return;
         }
     };
 
@@ -155,6 +170,10 @@ export function statenetChannel(options: StatenetChannelOptions): ViewChannel {
             if (name === SERVER_EMIT) {
                 onServer(value);
                 return true;
+            }
+            if (name === LEFT_EMIT && savingClient !== undefined && typeof value === 'object' && value !== null && !Array.isArray(value) && value['clientId'] === savingClient) {
+                savingClient = undefined;
+                options.onSaving?.(false);
             }
             // The statenet's own notices (a client left) are not the app's
             return name.startsWith('statenet.');
