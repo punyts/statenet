@@ -3,7 +3,9 @@ import type { Authority, AuthorityOptions, EpochStorage, GrantContext, RequestOp
 import type { PartNode } from '../../application/ports/PartNode.js';
 import { datasetOfAddress, datasetStateAddress, OWNER_IDS } from '../../domain/StateAddress.js';
 import type { OwnerNames } from '../../domain/StateAddress.js';
-import type { JsonValue } from '../../domain/JsonValue.js';
+import { isJsonObject } from '../../domain/JsonValue.js';
+import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
+import { isAtOrBelow } from './dataWrites.js';
 import type { PartNamespaces } from '../statenet/PartNamespaces.js';
 import { recordsReason } from './DatasetModels.js';
 import { PART_LOG_LENGTH } from '../statenet/PartNamespaces.js';
@@ -53,6 +55,18 @@ export interface DatasetNamespacesOptions {
     readonly requests?: RequestOptions;
     /** Where the datasets keep their byte values: the node's byte tier and the owner it keeps them for */
     readonly bytes?: AuthorityOptions['bytes'];
+    /**
+     * A record was added to a dataset by an actor (an owner number), once ordered: whoever adds a record may get a
+     * right to change it (docs/design/statenet-record-field-rights.md)
+     */
+    readonly created?: (dataset: string, key: string, actor: string) => void;
+}
+
+/** The keys of the records a state holds */
+function recordKeys(state: unknown): Set<string> {
+    const records = isJsonObject(state as JsonValue) ? (state as JsonObject).data : undefined;
+    const map = isJsonObject(records as JsonValue) ? (records as JsonObject).records : undefined;
+    return new Set(isJsonObject(map as JsonValue) ? Object.keys(map as JsonObject) : []);
 }
 
 /**
@@ -162,6 +176,19 @@ export class DatasetNamespaces {
                     const reason = recordsReason(model, name, RECORDS_PATH, (path) => get(path) as JsonValue | undefined, [write as ServerWrite]);
                     return reason === undefined ? undefined : { result: 'reject', reason };
                 });
+                const created = this.options.created;
+                if (created !== undefined) {
+                    let known = recordKeys(made.state());
+                    made.onChanges((changes) => {
+                        const now = recordKeys(made.state());
+                        for (const change of changes) {
+                            if (change.actor === undefined || change.op === 'delete' || !isAtOrBelow(change.path, RECORDS_PATH)) continue;
+                            const keys = change.path === RECORDS_PATH ? Object.keys(isJsonObject(change.value as JsonValue) ? (change.value as JsonObject) : {}) : [change.path.slice(RECORDS_PATH.length + 1).split('.')[0] ?? ''];
+                            for (const key of keys) if (key !== '' && !known.has(key) && now.has(key)) created(name, key, change.actor);
+                        }
+                        known = now;
+                    });
+                }
                 this.options.parts?.attach(address, made);
                 // the model its state names is read before any write is ordered; the dataset's own part is not read here,
                 // since that read would wait for this authority

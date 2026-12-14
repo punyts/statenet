@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util';
 import { createSyncClient, randomId } from '@punyts/state-sync';
 import type { JsonValue as SyncJson, LocalChange, StoreBridge, SyncClient, SyncRequest, SyncState, SyncTransport } from '@punyts/state-sync';
-import { readGrant } from '@punyts/state-sync/authority';
+import { addressPath, grantPattern, patternReach, readGrant } from '@punyts/state-sync/authority';
 import type { Access, AuthorityConnection, AuthoritySession } from '@punyts/state-sync/authority';
 import { isJsonObject } from '../../domain/JsonValue.js';
 import type { JsonObject, JsonValue } from '../../domain/JsonValue.js';
@@ -84,6 +84,32 @@ export interface DatasetSessionOptions {
     readonly onRequests: (requests: readonly SyncRequest[]) => void;
     /** The authority refused a change of this session, with its reason */
     readonly onRejected: (reason: string) => void;
+    /**
+     * What the session may change, read on every connection: the patterns of the namespace it writes or asks to
+     * change (`$.data.records`, a record, a field of every record `$.data.records.*.<field>`), or undefined when
+     * it may change everything (docs/design/statenet-record-field-rights.md)
+     */
+    readonly onAccess?: (write: readonly string[] | undefined) => void;
+}
+
+/**
+ * The patterns of a dataset's namespace an access writes or asks to change: undefined for an access without grants
+ * (the workspace's own, or unchecked), `$.data.records` for a grant on the dataset or above it, and a record or field
+ * pattern for a grant on one
+ */
+export function writablePatterns(address: string, access: Access | undefined): string[] | undefined {
+    if (access === undefined || access.grants === undefined) return undefined;
+    const records = addressPath(address, RECORDS_PATH).path;
+    const patterns = new Set<string>();
+    for (const token of access.grants) {
+        const claims = readGrant(token);
+        if (claims === undefined || !claims.rights.some((right) => right === 'write' || right === 'request')) continue;
+        const pattern = grantPattern(claims.pattern);
+        const reach = pattern === undefined ? 'none' : patternReach(pattern, records);
+        if (reach === 'covers') patterns.add(RECORDS_PATH);
+        else if (reach === 'below') patterns.add(`${RECORDS_PATH}${claims.pattern.slice(claims.pattern.indexOf('.data.records.', '$.data.'.length) + '.data.records'.length)}`);
+    }
+    return [...patterns];
 }
 
 /**
@@ -198,6 +224,11 @@ export class DatasetSession {
         return reason;
     }
 
+    /** Connects again now, with the access as it is now: the person's rights on the dataset changed */
+    renew(): void {
+        this.connection?.close();
+    }
+
     close(): void {
         this.client.stop();
         this.loaded();
@@ -209,8 +240,10 @@ export class DatasetSession {
         const access = await this.options.access();
         const session = await this.options.connect(this.options.address, connection, access);
         this.connection = connection;
-        const expires = access?.grant === undefined ? undefined : readGrant(access.grant)?.expires;
-        if (expires === undefined || !Number.isFinite(expires)) return session;
+        this.options.onAccess?.(writablePatterns(this.options.address, access));
+        const expiries = (access?.grants ?? []).map((grant) => readGrant(grant)?.expires ?? Number.POSITIVE_INFINITY).filter((expires) => Number.isFinite(expires));
+        if (expiries.length === 0) return session;
+        const expires = Math.min(...expiries);
         const wait = Math.min(TIMER_MAX_MS, Math.max(RENEW_MIN_MS, expires - Date.now() - (this.options.renewBeforeMs ?? RENEW_BEFORE_MS)));
         const timer = setTimeout(() => connection.close(), wait);
         timer.unref?.();

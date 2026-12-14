@@ -455,7 +455,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
         const policy = await options.policy?.(scope.owner);
         if (policy?.devices === false) return refuse('policy', `${scope.owner} lets no device take a token`);
         // the device orders every change its patterns match, so the person must write every path they can match
-        const access: Access = { subject: session.subject, ...(message.grant === undefined ? {} : { grant: message.grant }), ...(session.agent === undefined ? {} : { agent: session.agent }) };
+        const access: Access = { subject: session.subject, ...(message.grant === undefined ? {} : { grants: [message.grant] }), ...(session.agent === undefined ? {} : { agent: session.agent }) };
         const chain = new Set<string>();
         let cap = Number.POSITIVE_INFINITY;
         for (const [address, patterns] of scope.namespaces) {
@@ -586,7 +586,7 @@ export function createWriteTokens(options: WriteTokensOptions): WriteTokens {
         if (claims.subject !== session.subject || claims.agent !== session.agent || !(await checkHeldProof(claims, message))) {
             return { type: 'token-refused', rid: message.rid, code: 'proof', reason: 'the proof does not check' };
         }
-        const access: Access = { subject: claims.subject, ...(typeof message.grant === 'string' ? { grant: message.grant } : {}), ...(claims.agent === undefined ? {} : { agent: claims.agent }) };
+        const access: Access = { subject: claims.subject, ...(typeof message.grant === 'string' ? { grants: [message.grant] } : {}), ...(claims.agent === undefined ? {} : { agent: claims.agent }) };
         const requested = await asRequests(claims, access, message.batches, async (address) => {
             const placed = await options.node.place(address).catch(() => undefined);
             return placed?.here === true ? options.node.authorityOf(address) : undefined;

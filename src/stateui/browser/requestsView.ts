@@ -10,6 +10,11 @@ import type { Json, JsonRecord } from './documentUpdate.js';
 export const BOUND_REQUESTS = 'sync.requests';
 /** The emit that decides a request of a shared binding: `{ action, id, note }` */
 export const BOUND_DECIDE = 'sync.decide';
+/**
+ * The emit that carries what the person may change of the instance's shared bindings, `{ write, bound }`, and asks for
+ * it again (the server's `DatasetHub`, docs/design/statenet-record-field-rights.md)
+ */
+export const BOUND_ACCESS = 'sync.access';
 
 /** A request as an entry of `$.runtime.requests`: everything the client knows of it but the revision it was based on */
 export function requestEntry(request: SyncRequest): JsonRecord {

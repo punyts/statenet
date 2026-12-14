@@ -5,7 +5,7 @@ import type { EdgeStores } from '../stores/index.js';
 import { type EdgeDirectory } from '../stores/directory.js';
 import { OrgError } from '../stores/orgs.js';
 import { type User } from '../accounts/identity.js';
-import type { StateGrants } from '../grants/StateGrants.js';
+import type { DatasetRightHolder, StateGrants } from '../grants/StateGrants.js';
 import { datasetAddress, datasetOf } from '../grants/StateGrants.js';
 import { dataTextsOf } from '../http/dataText.js';
 import type { DataSaid, DataTextKey } from '../http/dataText.js';
@@ -50,7 +50,7 @@ class Refused extends Error {
 const refused = (key: DataTextKey, values?: Record<string, string>): Refused => new Refused({ key, ...(values !== undefined && { values }) });
 
 /** What a change did, named in the next page's `done` with the dataset opened and whom it was shared with (`to`) */
-const DONE = ['shared', 'already', 'stopped', 'settingSaved'] as const;
+const DONE = ['shared', 'already', 'stopped', 'settingSaved', 'given', 'taken'] as const;
 type Done = (typeof DONE)[number];
 
 /** What a change did: the dataset, and the workspace it was shared with or no longer is */
@@ -96,13 +96,22 @@ export function dataRoutes(context: DataRouteContext) {
             const part = await services.parts.findByName('data', summary.name);
             if (part === undefined) continue;
             const body = part.body as { model?: string; records?: Record<string, unknown> };
+            const model = body.model === undefined || body.model === '' ? undefined : await services.parts.findByName('models', body.model);
+            const fields = Object.keys((model?.body as { fields?: Record<string, unknown> } | undefined)?.fields ?? {});
+            const rights = grants === undefined ? [] : await grants.datasetRights(workspaceId, summary.name);
+            const named = await principalsOf(
+                directory,
+                rights.flatMap((right) => ('person' in right.holder ? [right.holder.person] : []))
+            );
             datasets.push({
                 name: summary.name,
                 model: body.model ?? '',
                 count: Object.keys(body.records ?? {}).length,
                 shares: shares.filter((share) => datasetOf(share.address)?.dataset === summary.name).map((share) => ({ id: share.id, with: people.get(share.subject) as Principal })),
                 setting: settings.get(summary.name) ?? DEFAULT_DATASET_SETTING,
-                waiting: waiting.get(summary.name) ?? 0
+                waiting: waiting.get(summary.name) ?? 0,
+                rights: rights.map((right) => ('person' in right.holder ? { ...right, named: named.get(right.holder.person) as Principal } : right)),
+                fields
             });
         }
         return datasets;
@@ -129,6 +138,8 @@ export function dataRoutes(context: DataRouteContext) {
         const workspace = workspaces.find((each) => each.id === workspaceId) ?? (workspaces[0] as ManagedWorkspace);
         const look = await context.lookOf(request, user.id);
         const datasets = await datasetsOf(workspace.id);
+        const org = (await orgs.of(user.id)).find((each) => each.workspaceId === workspace.id);
+        const groups = org === undefined ? undefined : (await orgs.groups(user.id, org.id)).map((group) => ({ id: group.id, name: group.name }));
         const notice = extra.done === undefined ? undefined : await doneOf(extra.done, datasets, dataTextsOf(look.language));
         await context.sendSeedPage(
             request,
@@ -144,6 +155,7 @@ export function dataRoutes(context: DataRouteContext) {
                 ...(extra.opened !== undefined && { opened: extra.opened }),
                 sharedWithUs: await sharedWith(workspace.id),
                 canShare: grants !== undefined,
+                ...(groups !== undefined && { groups }),
                 ...(notice !== undefined && { notice }),
                 ...(extra.error !== undefined && { error: extra.error })
             }),
@@ -156,7 +168,7 @@ export function dataRoutes(context: DataRouteContext) {
         const done = query.get('done') as Done | null;
         const dataset = query.get('d') ?? '';
         if (done === null || !DONE.includes(done) || !datasets.some((each) => each.name === dataset)) return undefined;
-        if (done === 'settingSaved' || done === 'stopped') return { key: `data.${done}`, values: { dataset } };
+        if (done === 'settingSaved' || done === 'stopped' || done === 'given' || done === 'taken') return { key: `data.${done}`, values: { dataset } };
         // a name only of whom the dataset is shared with now: an address must not look up anyone else
         const to = query.get('to') ?? '';
         const share = datasets.find((each) => each.name === dataset)?.shares.find((each) => each.with.id === to);
@@ -173,6 +185,24 @@ export function dataRoutes(context: DataRouteContext) {
         const org = await orgs.bySlug(to.toLowerCase());
         if (org === undefined) throw refused('data.noOrg', { to });
         return { id: org.workspaceId, name: org.name, org: true };
+    }
+
+    /** Who a right is given to: a person by verified email, or the members, a role or a group of the workspace's org */
+    async function holderOf(user: User, workspaceId: string, who: string, email: string): Promise<DatasetRightHolder> {
+        if (who === 'person') {
+            const row = email.includes('@') ? await directory.verifiedPerson(email) : undefined;
+            if (row === undefined) throw refused('data.noPerson', { to: email });
+            if (row.id === workspaceId) throw refused('data.self');
+            return { person: row.id };
+        }
+        const org = (await orgs.of(user.id)).find((each) => each.workspaceId === workspaceId);
+        if (org === undefined) throw refused('data.badRight');
+        if (who === 'members') return { members: true };
+        if (who === 'role-admin') return { role: 'admin' };
+        if (who === 'role-builder') return { role: 'builder' };
+        const group = who.startsWith('group-') ? (await orgs.groups(user.id, org.id)).find((each) => each.id === who.slice('group-'.length)) : undefined;
+        if (group === undefined) throw refused('data.badRight');
+        return { group: group.id };
     }
 
     async function change(user: User, form: URLSearchParams): Promise<Changed> {
@@ -206,12 +236,39 @@ export function dataRoutes(context: DataRouteContext) {
                 const dataset = (form.get('dataset') ?? '').trim();
                 const rights = form.get('rights');
                 const requestDays = Number(form.get('days') ?? '');
-                if ((rights !== 'write' && rights !== 'request') || !Number.isInteger(requestDays) || requestDays < 1 || requestDays > 30) throw refused('data.badSetting');
+                if ((rights !== 'write' && rights !== 'request' && rights !== 'read') || !Number.isInteger(requestDays) || requestDays < 1 || requestDays > 30) throw refused('data.badSetting');
                 const services = await context.workspace(workspaceId);
                 if ((await services.parts.findByName('data', dataset)) === undefined) throw refused('data.noDataset', { dataset });
                 const revoked = await grants.setDatasetSetting(workspaceId, dataset, { rights, requestDays }, user.id);
                 context.report('Dataset setting saved', { workspace: workspaceId, dataset, rights, requestDays, revoked });
                 return { done: 'settingSaved', dataset };
+            }
+            case 'give': {
+                const dataset = (form.get('dataset') ?? '').trim();
+                const services = await context.workspace(workspaceId);
+                const part = await services.parts.findByName('data', dataset);
+                if (part === undefined) throw refused('data.noDataset', { dataset });
+                const right = form.get('right');
+                const key = (form.get('key') ?? '').trim();
+                const field = (form.get('field') ?? '').trim();
+                if (right !== 'write' && right !== 'request') throw refused('data.badRight');
+                if (field !== '') {
+                    const modelName = (part.body as { model?: string }).model ?? '';
+                    const model = modelName === '' ? undefined : await services.parts.findByName('models', modelName);
+                    if (!Object.hasOwn((model?.body as { fields?: Record<string, unknown> } | undefined)?.fields ?? {}, field)) throw refused('data.badRight');
+                }
+                const holder = await holderOf(user, workspaceId, form.get('who') ?? 'person', (form.get('email') ?? '').trim());
+                await grants.giveDatasetRight(workspaceId, dataset, { holder, ...(key !== '' && { key }), ...(field !== '' && { field }), right }, user.id);
+                context.report('Dataset right given', { workspace: workspaceId, dataset, right });
+                return { done: 'given', dataset };
+            }
+            case 'remove': {
+                const dataset = await grants.removeDatasetRight(workspaceId, form.get('id') ?? '', user.id).catch((error: unknown) => {
+                    if (error instanceof OrgError && error.status === 404) throw refused('data.noRight');
+                    throw error;
+                });
+                context.report('Dataset right taken back', { workspace: workspaceId, dataset });
+                return { done: 'taken', dataset };
             }
             default:
                 throw refused('data.unknown');

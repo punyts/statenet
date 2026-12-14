@@ -4,7 +4,7 @@ import type { Access, GrantContext, GrantRight } from '@punyts/state-sync/author
 import type { OwnerNumbers } from '../../node/index.js';
 import { type DatasetSetting, DEFAULT_DATASET_SETTING } from '../stores/apps.js';
 import { type EdgeStores } from '../stores/index.js';
-import { membersSubject, ownerSubject, type Permission, PermissionError, type PermissionStore } from '../stores/permissions.js';
+import { groupSubject, membersSubject, ownerSubject, type Permission, PermissionError, type PermissionStore } from '../stores/permissions.js';
 import { OrgError, type OrgPolicyStore } from '../stores/orgs.js';
 import { type OwnerKeyStore } from '../stores/keys.js';
 
@@ -21,7 +21,7 @@ const DAY_MS = 86_400_000;
 export type GrantStores = Pick<EdgeStores, 'permissions' | 'directory' | 'apps' | 'datasetSettings'>;
 
 /** The rights of a `bound` entry under a setting */
-const boundRights = (setting: DatasetSetting): GrantRight[] => (setting.rights === 'request' ? ['read', 'request'] : ['read', 'write']);
+const boundRights = (setting: DatasetSetting): GrantRight[] => (setting.rights === 'request' ? ['read', 'request'] : setting.rights === 'read' ? ['read'] : ['read', 'write']);
 
 /** A state grant or dataset share, with people, workspaces and orgs by their ids */
 export interface GrantRecord {
@@ -81,7 +81,7 @@ const PREFIX = /^\$(\.[^.\s]+)*$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const STATE_KINDS = "('share', 'passed', 'org-read')";
 /** The kinds of entry this class reads */
-const ACCESS_KIND = { share: ['share'], bound: ['bound'], orgRead: ['org-read'] } as const;
+const ACCESS_KIND = { share: ['share'], bound: ['bound'], orgRead: ['org-read'], rights: ['data', 'created'], given: ['data'] } as const;
 
 /** The name a subject goes by in a token: an owner by its number, an org's admins as the org reads (`org:<number>`) */
 export function subjectName(subject: string): string {
@@ -101,9 +101,64 @@ function subjectOfName(name: string): string {
  */
 export function addressOfEntry(entry: Pick<Permission, 'owner' | 'pattern'>): { readonly address: string; readonly prefix: string } {
     const [, branch, name, ...rest] = entry.pattern.split('.');
+    const scope = datasetScope(entry.pattern);
+    if (scope !== undefined) return { address: `${entry.owner}/data/${scope.dataset}`, prefix: scope.key === undefined && scope.field === undefined ? '$' : `$.data.records.${scope.key ?? '*'}${scope.field === undefined ? '' : `.${scope.field}`}` };
     if (branch === 'data' && name !== undefined) return { address: `${entry.owner}/data/${[name, ...rest].join('.')}`, prefix: '$' };
     if ((branch === 'instance' || branch === 'component') && name !== undefined) return { address: `${entry.owner}/${branch}/${name}`, prefix: ['$', ...rest].join('.') };
     return { address: entry.owner, prefix: entry.pattern };
+}
+
+/** Where a dataset's namespace keeps its records, as steps of a right's pattern in the owner's tree */
+const RECORDS_STEPS = '.data.records';
+/** A record's key and a field's name in a right */
+export const RIGHT_KEY = /^[A-Za-z0-9_-]{1,200}$/;
+export const RIGHT_FIELD = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
+
+/**
+ * The pattern of a right on a workspace's dataset in its owner's tree (docs/design/statenet-record-field-rights.md):
+ * the dataset, one record by its key, one field of every record, or one field of one record. A dataset's authority
+ * keeps its records at `$.data.records` of its namespace `<owner>/data/<dataset>`, so a record is
+ * `$.data.<dataset>.data.records.<key>`
+ */
+export function datasetPattern(dataset: string, key?: string, field?: string): string {
+    if (key === undefined && field === undefined) return `$.data.${dataset}`;
+    return `$.data.${dataset}${RECORDS_STEPS}.${key ?? '*'}${field === undefined ? '' : `.${field}`}`;
+}
+
+/** What a right's pattern covers: its dataset and, for a narrower right, the record's key and the field; undefined when it is not on one dataset */
+export function datasetScope(pattern: string): { readonly dataset: string; readonly key?: string; readonly field?: string } | undefined {
+    if (!pattern.startsWith('$.data.')) return undefined;
+    const rest = pattern.slice('$.data.'.length);
+    const at = rest.indexOf(`${RECORDS_STEPS}.`);
+    if (at < 0) return rest.includes('*') || rest.includes('{') ? undefined : { dataset: rest };
+    const [key, field, ...more] = rest.slice(at + RECORDS_STEPS.length + 1).split('.');
+    if (key === undefined || more.length > 0) return undefined;
+    return { dataset: rest.slice(0, at), ...(key !== '*' && { key }), ...(field !== undefined && { field }) };
+}
+
+/** Who a right on a dataset is given to, as the Data page names them: a person by id, the org's members, a role and above, or a group by id */
+export type DatasetRightHolder = { readonly person: string } | { readonly members: true } | { readonly role: 'admin' | 'builder' } | { readonly group: string };
+
+/** A right on a dataset as the Data page lists it */
+export interface DatasetRight {
+    readonly id: string;
+    readonly holder: DatasetRightHolder;
+    readonly key?: string;
+    readonly field?: string;
+    readonly right: 'write' | 'request';
+}
+
+/** The most rights a person holds on one dataset: each is a token of their sessions */
+export const MAX_DATASET_RIGHTS = 64;
+
+/** What a workspace's datasets' sessions are checked with (`StateGrants.datasetAccessFor`) */
+export interface WorkspaceDatasetAccess {
+    context(): GrantContext;
+    accessFor(person: string, dataset: string): Promise<Access>;
+    /** Calls back with a dataset whose rights changed, so its sessions connect again with what people hold now */
+    watch(listener: (dataset: string) => void): () => void;
+    /** A person (by owner number) added a record: under a setting lower than write, they get a right to change it */
+    created(actor: string, dataset: string, key: string): void;
 }
 
 /** Turns the table's refusal into the org error the routes answer */
@@ -131,6 +186,7 @@ async function refusing<T>(work: () => Promise<T>): Promise<T> {
 export class StateGrants {
     /** Entries revoked within a token's life, as `refreshRevoked` last read them and `revoke` added since */
     private revokedIds = new Set<string>();
+    private readonly datasetWatchers = new Set<(owner: string, dataset: string) => void>();
 
     constructor(
         private readonly stores: GrantStores,
@@ -222,7 +278,7 @@ export class StateGrants {
     }
 
     /** A short-lived token for an entry that still holds, its chain included, each signed by its issuer's current key */
-    async tokenFor(grantId: string, now: Date = new Date(), depth = 0): Promise<string> {
+    async tokenFor(grantId: string, now: Date = new Date(), depth = 0, holder?: string): Promise<string> {
         if (depth > 8) throw new OrgError(400, 'That grant was passed on too many times.');
         const table = this.table(now);
         const entry = await table.get(grantId);
@@ -239,7 +295,8 @@ export class StateGrants {
                 entry: entry.id,
                 kid: key.kid,
                 issuer,
-                subject: subjectName(entry.subject),
+                // a right of the org's members, a role or a group is signed to the person who holds it through them
+                subject: depth === 0 && holder !== undefined ? holder : subjectName(entry.subject),
                 owner: entry.owner,
                 pattern: entry.pattern,
                 rights: entry.rights.filter((right): right is GrantRight => right === 'read' || right === 'write' || right === 'request'),
@@ -258,8 +315,8 @@ export class StateGrants {
         // who asks and what for, by their numbers, as the token and the address's owner are
         if (access !== undefined) access = { ...access, subject: await this.owners.nameOf(access.subject) };
         need = { ...need, address: await this.owners.address(need.address) };
-        if (access?.grant !== undefined) await this.keys.load(access.grant);
-        const revoked = access?.grant === undefined ? new Set<string>() : await this.stores.permissions.revokedAmong(chainIds(access.grant));
+        for (const grant of access?.grants ?? []) await this.keys.load(grant);
+        const revoked = await this.stores.permissions.revokedAmong((access?.grants ?? []).flatMap(chainIds));
         const result = checkAccess(access, need, { keyOf: (kid) => this.keys.keyOf(kid), now: now.getTime(), revoked: (id) => revoked.has(id) });
         return result.ok ? { ok: true } : { ok: false, reason: result.reason };
     }
@@ -332,7 +389,7 @@ export class StateGrants {
         } catch {
             return { read: false, write: false };
         }
-        const access = { subject: need.person, grant };
+        const access = { subject: need.person, grants: [grant] };
         const address = `${need.owner}/instance/${need.appId}`;
         const read = (await this.check(access, { address, path: need.path, right: 'read' }, now)).ok;
         const write = read && (await this.check(access, { address, path: need.path, right: 'write' }, now)).ok;
@@ -370,10 +427,11 @@ export class StateGrants {
     /**
      * The access an instance's binding of a workspace's dataset connects with, as the person it acts for (an owner id;
      * docs/design/statenet-requests.md, R3b): the workspace itself for its own instance (the person is the workspace's
-     * owner), otherwise a token
-     * for the person's standing `bound` entry on the dataset, made the first time they bind it and kept until revoked,
-     * with the rights the dataset's setting gives (R3c: read and write, or read and request). The token's keys are
-     * loaded, so a check with `accessContext` reads them synchronously
+     * owner), otherwise a token for the person's standing `bound` entry on the dataset, made the first time they bind
+     * it and kept until revoked, with the rights the dataset's setting gives (write, request or only read), and one for
+     * each record or field right they hold on it, given to them, their org's members, a role or a group, or made when
+     * they added a record (docs/design/statenet-record-field-rights.md). A right held through the org is signed to the
+     * person. The tokens' keys are loaded, so a check with `accessContext` reads them synchronously
      */
     async boundAccess(personId: string, workspaceId: string, dataset: string, now: Date = new Date()): Promise<Access> {
         const owner = await this.owners.nameOf(workspaceId);
@@ -381,7 +439,7 @@ export class StateGrants {
         const person = await this.owners.nameOf(personId);
         const table = this.table(now);
         const subject = ownerSubject(person);
-        const pattern = `$.data.${dataset}`;
+        const pattern = datasetPattern(dataset);
         const setting = await this.datasetSetting(workspaceId, dataset);
         const rights = boundRights(setting);
         let existing = (await table.held({ kinds: ACCESS_KIND.bound, owner, subject, pattern, live: true }))[0];
@@ -390,9 +448,152 @@ export class StateGrants {
             existing = undefined;
         }
         const id = existing?.id ?? (await table.make({ owner, pattern, subject, rights, kind: 'bound', ...(setting.rights === 'request' && { requestDays: setting.requestDays }) })).id;
-        const grant = await this.tokenFor(id, now);
-        await this.keys.load(grant);
-        return { subject: person, grant };
+        const grants = [await this.tokenFor(id, now)];
+        for (const right of (await this.rightsHeld(personId, owner, dataset, now)).slice(0, MAX_DATASET_RIGHTS)) grants.push(await this.tokenFor(right.id, now, 0, person));
+        for (const grant of grants) await this.keys.load(grant);
+        return { subject: person, grants };
+    }
+
+    /** The record and field rights a person holds on a dataset now: through themself, the org's members, a role or a group */
+    private async rightsHeld(personId: string, owner: string, dataset: string, now: Date): Promise<Permission[]> {
+        const holder = await this.stores.permissions.holder(personId);
+        if (holder === undefined) return [];
+        const subjects = new Set(holder.subjects.filter((subject) => holder.orgSubjects.get(subject) !== owner && subject !== 'everyone'));
+        const entries = await this.table(now).held({ owner, datasets: true, kinds: ACCESS_KIND.rights, holdingAt: now, newestFirst: true, limit: 1000 });
+        return entries.filter((entry) => subjects.has(entry.subject) && datasetScope(entry.pattern)?.dataset === dataset);
+    }
+
+    /** The rights given on the Data page on one of a workspace's datasets that hold now, newest first */
+    async datasetRights(workspaceId: string, dataset: string, now: Date = new Date()): Promise<DatasetRight[]> {
+        const owner = await this.owners.nameOf(workspaceId);
+        const entries = await this.table(now).held({ owner, datasets: true, kinds: ACCESS_KIND.given, holdingAt: now, newestFirst: true, limit: 1000 });
+        const rights: DatasetRight[] = [];
+        for (const entry of entries) {
+            const scope = datasetScope(entry.pattern);
+            if (scope?.dataset !== dataset) continue;
+            const holder = await this.holderOf(entry.subject);
+            if (holder === undefined) continue;
+            rights.push({
+                id: entry.id,
+                holder,
+                ...(scope.key !== undefined && { key: scope.key }),
+                ...(scope.field !== undefined && { field: scope.field }),
+                right: entry.rights.includes('write') ? 'write' : 'request'
+            });
+        }
+        return rights;
+    }
+
+    /** Who an entry's subject names, as the Data page lists them */
+    private async holderOf(subject: string): Promise<DatasetRightHolder | undefined> {
+        const [kind = '', rest = ''] = subject.split(':');
+        if (kind === 'owner') return { person: await this.owners.idOfName(rest) };
+        if (kind === 'group') return { group: rest.slice(rest.indexOf('.') + 1) };
+        if (kind !== 'members') return undefined;
+        const role = rest.split('.')[1];
+        return role === undefined || role === 'member' ? { members: true } : role === 'admin' || role === 'builder' ? { role } : undefined;
+    }
+
+    /**
+     * Gives a right on one of a workspace's datasets, one of its records, one field of every record, or one field of
+     * one record, to a person (by id), the org's members, a role and above, or a group (docs/design/statenet-record-
+     * field-rights.md). A person outside the org is refused when its policy keeps grants in the org; nobody holds more
+     * than `MAX_DATASET_RIGHTS` on one dataset. The sessions of the dataset connect again with it
+     */
+    async giveDatasetRight(
+        workspaceId: string,
+        dataset: string,
+        give: { readonly holder: DatasetRightHolder; readonly key?: string; readonly field?: string; readonly right: 'write' | 'request' },
+        by: string,
+        now: Date = new Date()
+    ): Promise<string> {
+        if (give.key !== undefined && !RIGHT_KEY.test(give.key)) throw new OrgError(400, 'A record is named by its key.');
+        if (give.field !== undefined && !RIGHT_FIELD.test(give.field)) throw new OrgError(400, 'A field is named as the model names it.');
+        const owner = await this.owners.nameOf(workspaceId);
+        const subject = await this.subjectOf(owner, give.holder);
+        const address = datasetAddress(owner, dataset);
+        if ('person' in give.holder) await this.checkPolicy(address, await this.owners.nameOf(give.holder.person));
+        const table = this.table(now);
+        const held = (await table.held({ owner, datasets: true, subject, kinds: ACCESS_KIND.rights, holdingAt: now, limit: 1000 })).filter((entry) => datasetScope(entry.pattern)?.dataset === dataset);
+        if (held.length >= MAX_DATASET_RIGHTS) throw new OrgError(409, `Nobody holds more than ${MAX_DATASET_RIGHTS} rights on one dataset.`);
+        const setting = await this.datasetSetting(workspaceId, dataset);
+        const made = await table.make({
+            owner,
+            pattern: datasetPattern(dataset, give.key, give.field),
+            subject,
+            rights: [give.right],
+            kind: 'data',
+            ...(give.right === 'request' && { requestDays: setting.requestDays }),
+            ...(UUID.test(by) && { madeBy: by })
+        });
+        this.changed(owner, dataset);
+        return made.id;
+    }
+
+    /** Takes back a right given on the Data page on one of a workspace's datasets; the dataset it was on */
+    async removeDatasetRight(workspaceId: string, id: string, by: string, now: Date = new Date()): Promise<string> {
+        const owner = await this.owners.nameOf(workspaceId);
+        const table = this.table(now);
+        const entry = await table.get(id);
+        const scope = entry === undefined ? undefined : datasetScope(entry.pattern);
+        if (entry === undefined || entry.owner !== owner || entry.kind !== 'data' || scope === undefined) throw new OrgError(404, 'No such right.');
+        for (const revoked of await table.revoke(id, UUID.test(by) ? by : undefined)) this.revokedIds.add(revoked);
+        this.changed(owner, scope.dataset);
+        return scope.dataset;
+    }
+
+    /** The subject a holder is to the table: a person by number, or the members, a role or a group of the org the workspace is */
+    private async subjectOf(owner: string, holder: DatasetRightHolder): Promise<string> {
+        if ('person' in holder) return ownerSubject(await this.owners.nameOf(holder.person));
+        const orgId = (await this.stores.directory.orgOfWorkspace(await this.owners.idOfName(owner)))?.orgId;
+        if (orgId === undefined) throw new OrgError(400, 'Only an org has members, roles and groups.');
+        if ('members' in holder) return membersSubject(owner);
+        if ('role' in holder) return membersSubject(owner, holder.role);
+        return groupSubject(owner, holder.group);
+    }
+
+    /**
+     * A person (by owner number) added a record to a workspace's dataset: when people only read it or ask to change it,
+     * they get a right to change that record (a `created` entry), once. The dataset's sessions connect again with it
+     */
+    async recordCreated(workspaceId: string, dataset: string, key: string, actor: string, now: Date = new Date()): Promise<void> {
+        // a person by their owner number; an agent writing for the owner holds nothing of its own
+        if (!RIGHT_KEY.test(key) || !/^\d+$/.test(actor)) return;
+        const setting = await this.datasetSetting(workspaceId, dataset);
+        if (setting.rights === 'write') return;
+        const owner = await this.owners.nameOf(workspaceId);
+        if (actor === owner) return;
+        const table = this.table(now);
+        const pattern = datasetPattern(dataset, key);
+        const subject = ownerSubject(actor);
+        if ((await table.held({ owner, pattern, subject, kinds: ['created'], live: true, limit: 1 })).length > 0) return;
+        await table.make({ owner, pattern, subject, rights: ['write'], kind: 'created' });
+        this.changed(owner, dataset);
+    }
+
+    /** Calls back with a workspace's owner number and a dataset whose rights changed */
+    watchDatasets(listener: (owner: string, dataset: string) => void): () => void {
+        this.datasetWatchers.add(listener);
+        return () => this.datasetWatchers.delete(listener);
+    }
+
+    private changed(owner: string, dataset: string): void {
+        for (const listener of this.datasetWatchers) listener(owner, dataset);
+    }
+
+    /** What the sessions of a workspace's datasets are checked with, renewed with and told of new records by */
+    datasetAccessFor(workspaceId: string, report: (message: string, fields?: Record<string, unknown>) => void = () => undefined): WorkspaceDatasetAccess {
+        return {
+            context: () => this.accessContext(),
+            accessFor: (person, dataset) => this.boundAccess(person, workspaceId, dataset),
+            watch: (listener) =>
+                this.watchDatasets((changed, dataset) => {
+                    void this.owners.nameOf(workspaceId).then((owner) => changed === owner && listener(dataset));
+                }),
+            created: (actor, dataset, key) => {
+                this.recordCreated(workspaceId, dataset, key, actor).catch((error: unknown) => report('A right to an added record was not made', { dataset, error: error instanceof Error ? error.message : 'unknown' }));
+            }
+        };
     }
 
     /** What people using a workspace's apps may do to one of its datasets; the default when nobody set it */
@@ -411,7 +612,7 @@ export class StateGrants {
      * days alone is written to them. Answers how many entries were revoked
      */
     async setDatasetSetting(workspaceId: string, dataset: string, setting: DatasetSetting, by: string, now: Date = new Date()): Promise<number> {
-        if (setting.rights !== 'write' && setting.rights !== 'request') throw new OrgError(400, 'People using the apps either write a dataset or request changes.');
+        if (setting.rights !== 'write' && setting.rights !== 'request' && setting.rights !== 'read') throw new OrgError(400, 'People using the apps write a dataset, request changes or only read it.');
         if (!Number.isInteger(setting.requestDays) || setting.requestDays < 1 || setting.requestDays > 30) throw new OrgError(400, 'Requests wait 1 to 30 days.');
         const partId = await this.stores.datasetSettings.partId(workspaceId, dataset);
         if (partId === undefined) throw new OrgError(404, 'No such dataset.');
@@ -422,6 +623,7 @@ export class StateGrants {
         if (previous.rights !== setting.rights) {
             const revoked = await this.table(now).revokeAll({ kinds: ACCESS_KIND.bound, owner, pattern }, UUID.test(by) ? by : undefined);
             for (const id of revoked) this.revokedIds.add(id);
+            this.changed(owner, dataset);
             return revoked.length;
         }
         if (setting.rights === 'request' && previous.requestDays !== setting.requestDays) {

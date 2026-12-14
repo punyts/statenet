@@ -826,7 +826,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     ...(isOrg && { teamDefaults: true }),
                     // Who may write the workspace's datasets: each binding connects as its person (docs/design/statenet-requests.md, R3b)
                     ...(stateGrants !== undefined && {
-                        datasetAccess: { context: () => stateGrants.accessContext(), accessFor: (person: string, dataset: string) => stateGrants.boundAccess(person, workspaceId, dataset) },
+                        datasetAccess: stateGrants.datasetAccessFor(workspaceId, (message, fields) => report.info(message, fields)),
                         // the grants of the branches people mounted, checked again while they are mounted (docs/design/instance-layers-and-history.md)
                         mountAccess: { rights: (need) => stateGrants.mountRights(need) }
                     })

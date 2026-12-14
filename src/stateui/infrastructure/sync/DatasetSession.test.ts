@@ -3,7 +3,7 @@ import type { Access, Authority, GrantKey, GrantRight } from '@punyts/state-sync
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { syncNamespaceOf } from './DatasetNamespaces.js';
 import { DatasetSessions } from './DatasetSessions.js';
-import { DatasetSession } from './DatasetSession.js';
+import { DatasetSession, writablePatterns } from './DatasetSession.js';
 
 const OWNER = '00000000-0000-4000-8000-0000000000cc';
 const ADDRESS = `${OWNER}/data/catalog`;
@@ -49,7 +49,7 @@ describe('DatasetSession', () => {
         // Arrange
         const firstExpires = Date.now() + 2_000;
         const tokens = [grantUntil(firstExpires), grantUntil(Date.now() + 3_600_000)];
-        const access = vi.fn(async (): Promise<Access> => ({ subject: 'person-1', grant: tokens.shift() ?? grantUntil(Date.now() + 3_600_000) }));
+        const access = vi.fn(async (): Promise<Access> => ({ subject: 'person-1', grants: [tokens.shift() ?? grantUntil(Date.now() + 3_600_000)] }));
         const onRejected = vi.fn<(reason: string) => void>();
         session = open(access, onRejected);
         await session.ready(1_000);
@@ -69,7 +69,7 @@ describe('DatasetSession', () => {
     it('should reconnect at once when a change is refused for access, so changed rights take effect', async () => {
         // Arrange: the first access only reads; the next may write
         const tokens = [grantUntil(Date.now() + 3_600_000, ['read']), grantUntil(Date.now() + 3_600_000)];
-        const access = vi.fn(async (): Promise<Access> => ({ subject: 'person-1', grant: tokens.shift() ?? grantUntil(Date.now() + 3_600_000) }));
+        const access = vi.fn(async (): Promise<Access> => ({ subject: 'person-1', grants: [tokens.shift() ?? grantUntil(Date.now() + 3_600_000)] }));
         const onRejected = vi.fn<(reason: string) => void>();
         session = open(access, onRejected);
         await session.ready(1_000);
@@ -110,7 +110,7 @@ describe('DatasetSessions', () => {
     it('should list a pending request to the owner with the records, and apply it on approval', async () => {
         // Arrange: a person who may only request suggests a record
         const grant = grantUntil(Date.now() + 3_600_000, ['read', 'request']);
-        session = open(async () => ({ subject: 'person-1', grant }), () => undefined);
+        session = open(async () => ({ subject: 'person-1', grants: [grant] }), () => undefined);
         await session.ready(1_000);
         session.write([{ key: 'p1', value: { name: 'Lamp' } }]);
         await session.settled();
@@ -149,5 +149,28 @@ describe('DatasetSessions', () => {
         // Assert
         expect(seen).toEqual([{ p1: { name: 'Lamp' } }, { p1: { name: 'Lamp' }, p2: { name: 'Desk' } }]);
         expect(await sessions.follow('other', async () => ({ subject: OWNER }), () => undefined)).toBeUndefined();
+    });
+});
+
+describe('writablePatterns', () => {
+    const token = (pattern: string, rights: GrantRight[]): string =>
+        signGrant({ kid: 'owner-1', issuer: OWNER, subject: 'person-1', owner: OWNER, pattern, rights, issued: Date.now(), expires: Date.now() + 60_000 }, KEY.privateKey);
+
+    it('should name the records for a grant on the dataset, a record or field pattern for a narrower one, and nothing for a read', () => {
+        // Arrange
+        const access: Access = {
+            subject: 'person-1',
+            grants: [token('$.data.catalog', ['read']), token('$.data.catalog.data.records.*.price', ['write']), token('$.data.catalog.data.records.tea', ['request']), token('$.data.other.data.records.tea', ['write'])]
+        };
+
+        // Act
+        const patterns = writablePatterns(ADDRESS, access);
+        const whole = writablePatterns(ADDRESS, { subject: 'person-1', grants: [token('$.data.catalog', ['read', 'write'])] });
+        const unchecked = writablePatterns(ADDRESS, { subject: OWNER });
+
+        // Assert
+        expect(patterns).toEqual(['$.data.records.*.price', '$.data.records.tea']);
+        expect(whole).toEqual(['$.data.records']);
+        expect(unchecked).toBeUndefined();
     });
 });

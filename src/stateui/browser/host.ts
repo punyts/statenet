@@ -103,7 +103,7 @@ import type { Json, JsonRecord, PathWrite } from './documentUpdate.js';
 import { createSettleGate } from './settleGate.js';
 import { mediaPieces, pathsSource, windowPieces } from './mediaWindow.js';
 import type { MediaWindowOutcome } from './mediaWindow.js';
-import { BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
+import { BOUND_ACCESS, BOUND_DECIDE, BOUND_REQUESTS, newRequests, requestEntries } from './requestsView.js';
 import { renderedReport } from './renderedReport.js';
 import type { ServerMessage, ViewChannel } from './viewChannel.js';
 import type { ViewRun } from './fileExport.js';
@@ -568,6 +568,11 @@ export class LiveView {
      * docs/design/statenet-requests.md, R3b), with paths below the binding
      */
     private boundRequests: readonly SyncRequest[] = [];
+    /**
+     * What the person may change of the instance's shared bindings (`sync.access`), as the runtime's
+     * `$.runtime.access` `{ write, bound }`; undefined until the server tells it (docs/design/statenet-record-field-rights.md)
+     */
+    private access: JsonRecord | undefined;
     /** The next list of the bindings' requests answers the call made on going online: it announces nothing */
     private boundWelcome = true;
     /** The ids of this view's own requests it has told the app of with `sync.requested`, or found in a welcome */
@@ -689,6 +694,10 @@ export class LiveView {
             onEmit: (name, value) => {
                 if (name === BOUND_REQUESTS && Array.isArray(value)) {
                     this.onBoundRequests(value as unknown as SyncRequest[]);
+                    return;
+                }
+                if (name === BOUND_ACCESS) {
+                    this.onAccess(value);
                     return;
                 }
                 if (this.channel.receive?.(name, value) === true) return;
@@ -841,11 +850,21 @@ export class LiveView {
         else this.client.withdraw(id);
     }
 
+    /** What the person may change of the shared bindings, written to the runtime at `$.runtime.access` */
+    private onAccess(value: unknown): void {
+        if (value === null || typeof value !== 'object' || Array.isArray(value)) return;
+        const { write, bound } = value as { write?: unknown; bound?: unknown };
+        const strings = (list: unknown): string[] => (Array.isArray(list) ? list.filter((each): each is string => typeof each === 'string') : []);
+        this.access = { write: strings(write), bound: strings(bound) };
+        if (this.loaded) this.post({ type: 'write', writes: [{ path: '$.runtime.access', value: this.access }] });
+    }
+
     private onSyncStatus(report: SyncStatusReport): void {
         // On going online the server is asked for the bindings' requests, which it sends only as they change
         if (report.status === 'online' && this.syncStatus.status !== 'online') {
             this.boundWelcome = true;
             this.client?.emit(BOUND_REQUESTS);
+            this.client?.emit(BOUND_ACCESS);
         }
         this.syncStatus = { mode: 'full', status: report.status, waiting: report.waiting };
         this.channel.status?.(report.status);
@@ -1011,7 +1030,10 @@ export class LiveView {
             ...(at !== undefined && { open: at }),
             ...(paths !== undefined && { paths })
         });
-        this.post({ type: 'write', writes: [{ path: '$.runtime.sync', value: this.syncStatus }, { path: '$.runtime.requests', value: this.requests }] });
+        this.post({
+            type: 'write',
+            writes: [{ path: '$.runtime.sync', value: this.syncStatus }, { path: '$.runtime.requests', value: this.requests }, ...(this.access === undefined ? [] : [{ path: '$.runtime.access', value: this.access }])]
+        });
         this.loaded = true;
         this.sentDocument = app.document;
         this.sentIcons.clear();

@@ -20,6 +20,10 @@ export type PermissionKind =
     | 'passed'
     | 'org-read'
     | 'bound'
+    /** A right to change a dataset, its records or its fields, given on the Data page (docs/design/statenet-record-field-rights.md) */
+    | 'data'
+    /** Whoever added a record writes it (docs/design/statenet-record-field-rights.md) */
+    | 'created'
     /** The org's members read its team defaults of its apps (`$.defaults`, docs/design/instance-layers-and-history.md) */
     | 'defaults';
 

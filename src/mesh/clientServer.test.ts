@@ -70,7 +70,7 @@ describe("a relay's browsers", () => {
     it("should tell a browser that may only request of its request and of the owner's decision, and give it the requests waiting when it connects again", async () => {
         // Arrange: bob may read and request alice's notes, through the relay
         let grant = '';
-        const { alice, authority, clients } = await serve(() => ({ subject: 'bob', grant }));
+        const { alice, authority, clients } = await serve(() => ({ subject: 'bob', grants: [grant] }));
         grant = signGrant({ kid: 'alice-1', issuer: 'alice', subject: 'bob', owner: 'alice', pattern: '$.notes.user.data', rights: ['read', 'request'], issued: Date.now(), expires: Date.now() + HOUR }, alice.privateKey);
         const bob = browser(clients.url);
         await vi.waitFor(() => expect(bob.store.get('$.data.title')).toBe('Mine'));
@@ -97,7 +97,7 @@ describe("a relay's browsers", () => {
         const { alice, authority, clients } = await serve(() => ({ subject: 'alice' }));
         const grant = signGrant({ kid: 'alice-1', issuer: 'alice', subject: 'bob', owner: 'alice', pattern: '$.notes.user.data', rights: ['request'], issued: Date.now(), expires: Date.now() + HOUR }, alice.privateKey);
         const asked: Change = { id: 'r1', path: '$.data.title', op: 'set', value: 'Suggested', base: 0 };
-        const bob = authority.connect({ send: () => undefined, close: () => undefined }, { subject: 'bob', grant });
+        const bob = authority.connect({ send: () => undefined, close: () => undefined }, { subject: 'bob', grants: [grant] });
         const wire = createSyncWire();
         bob.receive(wire.write({ type: 'hello', namespace: namespaceOfAddress(ADDRESS), revision: 0, clientId: 'bob-1', protocol: 4 }));
         bob.receive(wire.write({ type: 'change', change: asked }));

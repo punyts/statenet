@@ -2,6 +2,7 @@ import { dataTextsOf } from '../http/dataText.js';
 import type { DataSaid, DataTexts } from '../http/dataText.js';
 import type { PageLook } from '../http/pages.js';
 import { fill } from '../http/text.js';
+import type { DatasetRight } from '../grants/StateGrants.js';
 import type { DatasetSetting } from '../stores/apps.js';
 import { recordKey, workspaceRecords } from './SettingsPages.js';
 import type { ManagedWorkspace } from './SettingsPages.js';
@@ -27,6 +28,10 @@ export interface OwnDataset {
     readonly setting: DatasetSetting;
     /** How many of their changes wait for a decision */
     readonly waiting: number;
+    /** The rights given on it, with the person or group each names (docs/design/statenet-record-field-rights.md) */
+    readonly rights: ReadonlyArray<DatasetRight & { readonly named?: Principal }>;
+    /** The fields of its model, which a right may name */
+    readonly fields: readonly string[];
 }
 
 /** One dataset another owner shared with the workspace */
@@ -46,6 +51,8 @@ export interface DataView {
     readonly sharedWithUs: readonly SharedDataset[];
     /** False: this server has no signing key, so nothing can be shared */
     readonly canShare: boolean;
+    /** The org's groups when the workspace is an org's: a right may be given to its members, a role or a group */
+    readonly groups?: ReadonlyArray<{ readonly id: string; readonly name: string }>;
     readonly notice?: DataSaid;
     readonly error?: DataSaid;
 }
@@ -62,7 +69,7 @@ export const dataHref = (workspaceId: string, dataset?: string): string => `/set
 
 /**
  * What the Data page writes into its app once it is ready, by state path: the workspaces, the datasets, the one opened
- * with whom it is shared and its setting, the datasets shared with the workspace, and what was just done or refused, in
+ * with whom it is shared, its setting and who may change what of it, the datasets shared with the workspace, and what was just done or refused, in
  * the person's language
  */
 export function dataData(view: DataView): Record<string, unknown> {
@@ -73,7 +80,35 @@ export function dataData(view: DataView): Record<string, unknown> {
     const summary = (dataset: OwnDataset): string => fill(t['data.summary'], { count: String(dataset.count), model: dataset.model });
     const opened = view.datasets.find((each) => each.name === view.opened) ?? view.datasets[0];
     const waiting = opened?.waiting ?? 0;
+    const groups = view.groups ?? [];
+    const groupName = (id: string): string => groups.find((group) => group.id === id)?.name ?? id;
+    const who = (right: OwnDataset['rights'][number]): string => {
+        const holder = right.holder;
+        if ('person' in holder) return right.named === undefined ? holder.person : principalName(t, right.named);
+        if ('members' in holder) return t['data.members'];
+        if ('role' in holder) return holder.role === 'admin' ? t['data.admins'] : t['data.builders'];
+        return fill(t['data.group'], { name: groupName(holder.group) });
+    };
+    const what = (right: DatasetRight): string => {
+        const scope =
+            right.key === undefined && right.field === undefined
+                ? t['data.whatAll']
+                : right.field === undefined
+                  ? fill(t['data.whatRecord'], { key: right.key ?? '' })
+                  : right.key === undefined
+                    ? fill(t['data.whatField'], { field: right.field })
+                    : fill(t['data.whatRecordField'], { key: right.key, field: right.field });
+        return fill(t[right.right === 'write' ? 'data.canWrite' : 'data.canRequest'], { what: scope });
+    };
+    const holders: Array<[string, string]> = [['person', t['data.aPerson']]];
+    if (view.groups !== undefined) {
+        holders.push(['members', t['data.members']], ['role-admin', t['data.admins']], ['role-builder', t['data.builders']]);
+        for (const group of groups) holders.push([`group-${group.id}`, fill(t['data.group'], { name: group.name })]);
+    }
     return {
+        '$.data.rights': Object.fromEntries((opened?.rights ?? []).map((right, index) => [recordKey(index), { id: right.id, who: who(right), what: what(right) }])),
+        '$.data.holders': Object.fromEntries(holders.map(([id, name]) => [id, { id, name }])),
+        '$.data.fields': Object.fromEntries([['every', { id: '', name: t['data.everyField'] }], ...(opened?.fields ?? []).map((name) => [`field-${name}`, { id: name, name }])]),
         '$.data.workspaces': workspaceRecords(view.workspaces, t['data.own']),
         '$.data.datasets': Object.fromEntries(view.datasets.map((dataset, index) => [recordKey(index), { id: dataset.name, name: dataset.name, summary: summary(dataset), href: dataHref(w, dataset.name) }])),
         '$.data.shares': Object.fromEntries((opened?.shares ?? []).map((share, index) => [recordKey(index), { id: share.id, name: principalName(t, share.with) }])),
@@ -100,6 +135,8 @@ export function dataData(view: DataView): Record<string, unknown> {
                 summary: summary(opened),
                 rights: opened.setting.rights,
                 days: opened.setting.requestDays,
+                isOrg: view.groups !== undefined,
+                noRightsLine: opened.rights.length === 0 ? fill(t['data.noRights'], { dataset: opened.name }) : '',
                 waitingLine: waiting === 0 ? '' : `${fill(t['data.waiting'], { count: String(waiting) })} ${fill(t['data.waitingDrop'], { count: String(waiting) })}`
             })
         }

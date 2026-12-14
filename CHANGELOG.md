@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- **Record and field rights on a workspace's datasets.** A dataset's setting gains "Only what you allow" (`read`).
+  The Data page lists and gives rights to change, or ask to change, the dataset, a record, a field of every record or a
+  field of a record, to a person, the org's members, a role or a group, and takes them back (`do: give`, `do:
+  remove`; at most 64 per holder and dataset). Whoever adds a record gets a `created` write entry on it under
+  "Only what you allow" and "Wait for your approval". `StateGrants.boundAccess` carries a token for every right the
+  person holds, signed to the person for a right of their org; `datasetAccessFor` gives the workspace services the
+  access, a watch that renews the dataset's sessions when its rights change, and the `created` hook. The hub emits
+  `sync.access` `{ write, bound }` to an instance's clients in its binding names, and the view host writes it to
+  `$.runtime.access`. Breaking: `Access.grant` is `grants` throughout. Covered by `DatasetSession.test.ts`
+  ("writablePatterns") and statenet-server's `src/server/recordRights.test.ts`.
 - **The editor reads the app it edits in the page.** `window.magneticReads` (`/assets/reads.js`,
   `src/edge/browser/editorReads.ts` over `src/edge/inspector/reads.ts`) computes a node, what it may name, the screens,
   a screen's layout and the State tab from the document the live view holds, the editor library
@@ -27,6 +37,8 @@
   a node the part brings (the spreadsheet editor's toolbar after Undo) was written whole and replaced that node. It now
   descends along the document with its composed parts expanded (`expandComposed`). Test:
   `src/stateui/browser/documentUpdate.test.ts`.
+- **Library seed 4 takes sixty-four composed parts for a hundred more businesses** (`universal.composed.bundle`
+  1.12.0). Test: `src/seed.test.ts`.
 - **Library seed 4 takes twelve composed parts for a machine shop, an airport services desk, home health, a mine and a
   courier** (`universal.composed.bundle` 1.11.0). Test: `src/seed.test.ts`.
 - **Library seed 4 takes four composed parts for a dry cleaner** (`universal.composed.bundle` 1.10.0). Test:

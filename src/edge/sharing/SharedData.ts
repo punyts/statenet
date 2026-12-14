@@ -63,7 +63,7 @@ export class SharedData {
             return;
         }
         // The token a relay would be shown: signed with the owner's key, checked against the keys and the revocations
-        const checked = await this.grants.check({ subject: readerId, grant: await this.grants.tokenFor(share.id) }, { address: datasetAddress(owner, dataset), path: '$', right: 'read' });
+        const checked = await this.grants.check({ subject: readerId, grants: [await this.grants.tokenFor(share.id)] }, { address: datasetAddress(owner, dataset), path: '$', right: 'read' });
         if (read.closed) return;
         if (!checked.ok) {
             this.end(read, checked.reason);

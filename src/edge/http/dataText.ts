@@ -27,7 +27,24 @@ const EN = {
     'data.waiting': '{count} changes wait for your approval.',
     'data.waitingDrop': 'Saving their changes at once drops the {count} changes that wait.',
     'data.settingSaved': 'Saved for {dataset}. People using your apps get it with their next change.',
-    'data.badSetting': 'Choose whether changes are saved or wait, and a wait of 1 to 30 days.'
+    'data.badSetting': 'Choose whether changes are saved or wait, and a wait of 1 to 30 days.',
+    'data.everyField': 'Every field',
+    'data.aPerson': 'A person',
+    'data.members': 'Every member',
+    'data.admins': 'Admins',
+    'data.builders': 'Builders and admins',
+    'data.group': 'Group {name}',
+    'data.whatAll': 'the whole dataset',
+    'data.whatRecord': 'record {key}',
+    'data.whatField': 'field {field} of every record',
+    'data.whatRecordField': 'field {field} of record {key}',
+    'data.canWrite': 'may change {what}',
+    'data.canRequest': 'may ask to change {what}',
+    'data.noRights': 'Nobody has a right of their own on {dataset} yet.',
+    'data.given': 'The right on {dataset} is given. Their apps get it at once.',
+    'data.taken': 'The right on {dataset} is taken back.',
+    'data.noRight': 'That right is not there any more.',
+    'data.badRight': 'Choose who, a right, and a record key or a field the dataset has.'
 };
 
 export type DataTextKey = keyof typeof EN;
@@ -55,7 +72,24 @@ const DE: DataTexts = {
     'data.waiting': '{count} Änderungen warten auf deine Zustimmung.',
     'data.waitingDrop': 'Wenn ihre Änderungen sofort gespeichert werden, entfallen die {count} wartenden Änderungen.',
     'data.settingSaved': 'Für {dataset} gespeichert. Wer deine Apps nutzt, bekommt es mit der nächsten Änderung.',
-    'data.badSetting': 'Wähle, ob Änderungen gespeichert werden oder warten, und eine Wartezeit von 1 bis 30 Tagen.'
+    'data.badSetting': 'Wähle, ob Änderungen gespeichert werden oder warten, und eine Wartezeit von 1 bis 30 Tagen.',
+    'data.everyField': 'Alle Felder',
+    'data.aPerson': 'Eine Person',
+    'data.members': 'Alle Mitglieder',
+    'data.admins': 'Admins',
+    'data.builders': 'Builder und Admins',
+    'data.group': 'Gruppe {name}',
+    'data.whatAll': 'den ganzen Datensatz',
+    'data.whatRecord': 'Eintrag {key}',
+    'data.whatField': 'Feld {field} aller Einträge',
+    'data.whatRecordField': 'Feld {field} von Eintrag {key}',
+    'data.canWrite': 'darf {what} ändern',
+    'data.canRequest': 'darf Änderungen an {what} erbitten',
+    'data.noRights': 'Noch niemand hat ein eigenes Recht an {dataset}.',
+    'data.given': 'Das Recht an {dataset} ist gegeben. Ihre Apps bekommen es sofort.',
+    'data.taken': 'Das Recht an {dataset} ist zurückgenommen.',
+    'data.noRight': 'Dieses Recht gibt es nicht mehr.',
+    'data.badRight': 'Wähle, wer, ein Recht und einen Schlüssel oder ein Feld des Datensatzes.'
 };
 
 const FR: DataTexts = {
@@ -80,7 +114,24 @@ const FR: DataTexts = {
     'data.waiting': '{count} changements attendent votre accord.',
     'data.waitingDrop': 'Enregistrer leurs changements tout de suite abandonne les {count} changements en attente.',
     'data.settingSaved': 'Enregistré pour {dataset}. Les personnes qui utilisent vos apps l’ont à leur prochain changement.',
-    'data.badSetting': 'Choisissez si les changements sont enregistrés ou attendent, et une attente de 1 à 30 jours.'
+    'data.badSetting': 'Choisissez si les changements sont enregistrés ou attendent, et une attente de 1 à 30 jours.',
+    'data.everyField': 'Tous les champs',
+    'data.aPerson': 'Une personne',
+    'data.members': 'Tous les membres',
+    'data.admins': 'Les admins',
+    'data.builders': 'Les créateurs et les admins',
+    'data.group': 'Groupe {name}',
+    'data.whatAll': 'tout le jeu de données',
+    'data.whatRecord': 'l’enregistrement {key}',
+    'data.whatField': 'le champ {field} de chaque enregistrement',
+    'data.whatRecordField': 'le champ {field} de l’enregistrement {key}',
+    'data.canWrite': 'peut changer {what}',
+    'data.canRequest': 'peut demander à changer {what}',
+    'data.noRights': 'Personne n’a encore de droit propre sur {dataset}.',
+    'data.given': 'Le droit sur {dataset} est donné. Leurs apps l’ont tout de suite.',
+    'data.taken': 'Le droit sur {dataset} est retiré.',
+    'data.noRight': 'Ce droit n’existe plus.',
+    'data.badRight': 'Choisissez qui, un droit, et une clé ou un champ du jeu de données.'
 };
 
 const ES: DataTexts = {
@@ -105,7 +156,24 @@ const ES: DataTexts = {
     'data.waiting': '{count} cambios esperan tu aprobación.',
     'data.waitingDrop': 'Guardar sus cambios al momento descarta los {count} cambios que esperan.',
     'data.settingSaved': 'Guardado para {dataset}. Quien usa tus apps lo tendrá con su próximo cambio.',
-    'data.badSetting': 'Elige si los cambios se guardan o esperan, y una espera de 1 a 30 días.'
+    'data.badSetting': 'Elige si los cambios se guardan o esperan, y una espera de 1 a 30 días.',
+    'data.everyField': 'Todos los campos',
+    'data.aPerson': 'Una persona',
+    'data.members': 'Todos los miembros',
+    'data.admins': 'Los administradores',
+    'data.builders': 'Los creadores y los administradores',
+    'data.group': 'Grupo {name}',
+    'data.whatAll': 'todo el conjunto de datos',
+    'data.whatRecord': 'el registro {key}',
+    'data.whatField': 'el campo {field} de cada registro',
+    'data.whatRecordField': 'el campo {field} del registro {key}',
+    'data.canWrite': 'puede cambiar {what}',
+    'data.canRequest': 'puede pedir cambiar {what}',
+    'data.noRights': 'Nadie tiene todavía un derecho propio sobre {dataset}.',
+    'data.given': 'El derecho sobre {dataset} está dado. Sus apps lo tienen al momento.',
+    'data.taken': 'El derecho sobre {dataset} está retirado.',
+    'data.noRight': 'Ese derecho ya no existe.',
+    'data.badRight': 'Elige quién, un derecho, y una clave o un campo del conjunto de datos.'
 };
 
 const ALL: Record<Language, DataTexts> = { en: EN, de: DE, fr: FR, es: ES };

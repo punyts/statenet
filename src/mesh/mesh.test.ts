@@ -252,7 +252,7 @@ describe('the mesh', () => {
         const carol = { ...follower('$.data'), closed: '' };
 
         // Act
-        edge.relay.subscribe(ADDRESS, '$.data', undefined, bob.listener, { subject: 'bob', grant });
+        edge.relay.subscribe(ADDRESS, '$.data', undefined, bob.listener, { subject: 'bob', grants: [grant] });
         edge.relay.subscribe(ADDRESS, '$.data', undefined, { ...carol.listener, closed: (reason) => (carol.closed = reason) }, { subject: 'carol' });
 
         // Assert

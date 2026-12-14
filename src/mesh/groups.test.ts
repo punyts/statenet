@@ -463,7 +463,7 @@ describe('requests across groups', () => {
         const asked = change('$.data.title', 'Suggested');
 
         // Act
-        const outcome = await nodes('b1').node.write(ADDRESS, asked, 'b1', { subject: 'bob', grant });
+        const outcome = await nodes('b1').node.write(ADDRESS, asked, 'b1', { subject: 'bob', grants: [grant] });
         const authority = (await nodes('a1').node.authorityOf(ADDRESS)) as Authority;
         const before = authority.get('$.data.title');
         const decided = authority.decide({ id: asked.id, action: 'approve' }, { subject: 'alice' });

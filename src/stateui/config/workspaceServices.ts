@@ -117,6 +117,13 @@ export interface DatasetAccess {
     accessFor(person: string, dataset: string): Promise<Access>;
     /** Requests of people who may request and not write */
     readonly requests?: RequestOptions;
+    /**
+     * Calls back with a dataset whose rights changed, so the sessions of its bindings connect again with what their
+     * people hold now (docs/design/statenet-record-field-rights.md); answers what stops it
+     */
+    watch?(listener: (dataset: string) => void): () => void;
+    /** A person (an owner number) added a record to a dataset */
+    created?(actor: string, dataset: string, key: string): void;
 }
 
 /**
@@ -338,7 +345,8 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
         models,
         parts: partNamespaces,
         ...(access !== undefined && { context: () => access.context() }),
-        ...(access?.requests !== undefined && { requests: access.requests })
+        ...(access?.requests !== undefined && { requests: access.requests }),
+        ...(access?.created !== undefined && { created: (dataset: string, key: string, actor: string) => access.created?.(actor, dataset, key) })
     });
     let instanceHost: ((address: string) => Promise<Authority | undefined>) | undefined;
     let instanceRelease: ((address: string) => Promise<void>) | undefined;
@@ -398,6 +406,7 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
             }),
         options.report
     );
+    const unwatchRights = access?.watch?.((dataset) => datasets.renew(dataset));
     const authorities = new AppAuthorities(
         (appId, name, value, viewId) => {
             hub.recordEvent(appId, viewId, name, value);
@@ -428,7 +437,10 @@ export function createWorkspaceServices(options: WorkspaceServicesOptions): Work
                   }
               })
     );
-    authorities.onClose(() => datasets.close());
+    authorities.onClose(() => {
+        unwatchRights?.();
+        datasets.close();
+    });
     authorities.onClosed(async () => {
         await partNamespaces.settled();
         await local?.stop();

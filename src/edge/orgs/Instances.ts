@@ -55,7 +55,7 @@ export class AppInstances {
         if (this.grants !== undefined && (await this.stores.directory.isMember(orgId, userId))) {
             grantId = await this.grants.orgRead(orgId, userId);
             const token = await this.grants.tokenFor(grantId);
-            const checked = await this.grants.check({ subject: orgSubject(orgId), grant: token }, { address: userStateAddress(userId, appId), path: '$', right: 'read' });
+            const checked = await this.grants.check({ subject: orgSubject(orgId), grants: [token] }, { address: userStateAddress(userId, appId), path: '$', right: 'read' });
             if (!checked.ok) throw new OrgError(403, `The org may not read that person's state: ${checked.reason}`);
         }
         const role = await this.orgs.role(orgId, actorId);

@@ -2,8 +2,12 @@
  * What people using a workspace's apps may do to one of its datasets (docs/design/statenet-requests.md, R3c): write it,
  * or request changes, which wait `requestDays` for a decision
  */
+/**
+ * What people using a workspace's apps may do to one of its datasets: change it (`write`), ask to (`request`), or
+ * only read it and change what record and field rights give them (`read`, docs/design/statenet-record-field-rights.md)
+ */
 export interface DatasetSetting {
-    readonly rights: 'write' | 'request';
+    readonly rights: 'write' | 'request' | 'read';
     readonly requestDays: number;
 }
 
