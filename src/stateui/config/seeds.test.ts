@@ -19,7 +19,7 @@ function parts(): ReturnType<typeof createStatenetParts> {
 }
 
 describe('the shapes showcase starters', () => {
-    it('should hold the shapes showcase apps, their scheme themes and a link to the shapes org for every shape they draw', async () => {
+    it('should hold the shapes showcase board, its scheme themes and a link to the shapes org for every shape they draw', async () => {
         // Arrange
         const names = (value: unknown, found: Set<string>): Set<string> => {
             if (Array.isArray(value)) value.forEach((item) => names(item, found));
@@ -34,8 +34,8 @@ describe('the shapes showcase starters', () => {
         const apps = seed.filter((namespace) => (namespace.state['@part'] as { kind: string }).kind === 'apps');
         const themes = seed.filter((namespace) => (namespace.state['@part'] as { kind: string }).kind === 'themes');
         const links = new Map(seed.filter((namespace) => '@link' in namespace.state).map((namespace) => [namespace.path.split('/')[1] as string, namespace.state]));
-        expect(apps.map((app) => app.path.split('/')[1])).toEqual([`${SHAPE_SHOWCASE_PREFIX}clipart`, `${SHAPE_SHOWCASE_PREFIX}engineering`, `${SHAPE_SHOWCASE_PREFIX}infographics`, `${SHAPE_SHOWCASE_PREFIX}mechanical`, `${SHAPE_SHOWCASE_PREFIX}places`, `${SHAPE_SHOWCASE_PREFIX}software`, `${SHAPE_SHOWCASE_PREFIX}work`, `${SHAPE_SHOWCASE_PREFIX}world`]);
-        expect(themes.map((theme) => theme.path.split('/')[1])).toEqual(['duotone', 'mono', 'outline', 'spectrum', 'tritone'].map((scheme) => `${SHAPE_SHOWCASE_PREFIX}${scheme}`));
+        expect(apps.map((app) => app.path.split('/')[1])).toEqual([`${SHAPE_SHOWCASE_PREFIX}board`]);
+        expect(themes.map((theme) => theme.path.split('/')[1])).toEqual(['duotone', 'mono', 'outline', 'spectrum', 'tritone', 'vivid'].map((scheme) => `${SHAPE_SHOWCASE_PREFIX}${scheme}`));
         expect(apps.length + themes.length + links.size).toBe(seed.length);
         const drawn = [...names(apps.map((app) => app.state), new Set())].filter((name) => name.startsWith('universal.'));
         expect(drawn.length).toBeGreaterThan(300);
@@ -50,15 +50,15 @@ describe('the shapes showcase starters', () => {
 
         // Act
         await installStarters({ parts: made.parts, report: quiet });
-        const places = await made.parts.findByName('apps', `${SHAPE_SHOWCASE_PREFIX}places`);
-        await made.parts.delete('apps', `${SHAPE_SHOWCASE_PREFIX}places`, places?.revision ?? 0);
+        const installed = (await made.parts.list('apps')).map((app) => app.name);
+        const board = await made.parts.findByName('apps', `${SHAPE_SHOWCASE_PREFIX}board`);
+        await made.parts.delete('apps', `${SHAPE_SHOWCASE_PREFIX}board`, board?.revision ?? 0);
         const again = await installStarters({ parts: made.parts, report: quiet });
 
         // Assert
         const apps = (await made.parts.list('apps')).map((app) => app.name);
-        expect(apps).toContain(`${SHAPE_SHOWCASE_PREFIX}software`);
-        expect(apps).toContain(`${SHAPE_SHOWCASE_PREFIX}engineering`);
-        expect(apps).not.toContain(`${SHAPE_SHOWCASE_PREFIX}places`);
+        expect(installed).toContain(`${SHAPE_SHOWCASE_PREFIX}board`);
+        expect(apps).not.toContain(`${SHAPE_SHOWCASE_PREFIX}board`);
         expect(apps).not.toContain(SHOWCASE_APP);
         expect(again).toBe(false);
     });
