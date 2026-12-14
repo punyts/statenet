@@ -1,0 +1,879 @@
+{
+  "@part": {
+    "id": "05591820-4216-5239-bc2a-17797896fa7d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Alder Court remodel · P-101 ground floor plumbing"
+          },
+          "scale": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Scale 1:50 · sheet 3 of 7 · measured 14 Dec 2026"
+          }
+        }
+      },
+      "tool": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "label": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Measure"
+          },
+          "choice": {
+            "component": "segmented",
+            "_label": "Measure",
+            "value": "length",
+            "options": {
+              "length": {
+                "_label": "Length"
+              },
+              "count": {
+                "_label": "Count"
+              },
+              "area": {
+                "_label": "Area"
+              }
+            }
+          }
+        }
+      },
+      "tools": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "layer": {
+            "component": "selectField",
+            "_label": "Item",
+            "options": {
+              "cold": {
+                "_label": "Cold supply, PEX ½ in"
+              },
+              "hot": {
+                "_label": "Hot supply, PEX ½ in"
+              },
+              "drain": {
+                "_label": "Drain, PVC 3 in"
+              },
+              "fixture": {
+                "_label": "Fixtures"
+              }
+            },
+            "value": "cold",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "sheet": {
+            "component": "selectField",
+            "_label": "Sheet",
+            "options": {
+              "p101": {
+                "_label": "P-101 ground floor"
+              },
+              "p102": {
+                "_label": "P-102 basement"
+              },
+              "p103": {
+                "_label": "P-103 riser"
+              }
+            },
+            "value": "p101",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "legend": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "cold": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "Cold supply"
+          },
+          "hot": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "Hot supply"
+          },
+          "drain": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "Drain and waste"
+          },
+          "area": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Slab cut"
+          }
+        }
+      },
+      "frame": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Plan takeoff",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 400
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "walls": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 600,
+                "height": 360,
+                "fill": "{color.surface.base}",
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 3
+              },
+              "wallA": {
+                "component": "line",
+                "points": [
+                  [
+                    260,
+                    20
+                  ],
+                  [
+                    260,
+                    200
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 3
+              },
+              "wallB": {
+                "component": "line",
+                "points": [
+                  [
+                    20,
+                    240
+                  ],
+                  [
+                    240,
+                    240
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 3
+              },
+              "wallC": {
+                "component": "line",
+                "points": [
+                  [
+                    240,
+                    240
+                  ],
+                  [
+                    240,
+                    380
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 3
+              },
+              "bath": {
+                "component": "drawText",
+                "x": 140,
+                "y": 225,
+                "_text": "Bath",
+                "anchor": "middle",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "kitchen": {
+                "component": "drawText",
+                "x": 540,
+                "y": 140,
+                "_text": "Kitchen",
+                "anchor": "middle",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "laundry": {
+                "component": "drawText",
+                "x": 130,
+                "y": 370,
+                "_text": "Laundry",
+                "anchor": "middle",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "slab": {
+                "component": "polygon",
+                "points": [
+                  [
+                    80,
+                    180
+                  ],
+                  [
+                    610,
+                    180
+                  ],
+                  [
+                    610,
+                    200
+                  ],
+                  [
+                    80,
+                    200
+                  ]
+                ],
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}",
+                "pattern": "stripes",
+                "opacity": 0.8
+              },
+              "drain": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "line",
+                  "stroke": "{color.text.muted}",
+                  "strokeWidth": 4,
+                  "cap": "round",
+                  "dash": [
+                    8,
+                    4
+                  ],
+                  "<-points": "$row.points"
+                },
+                "records": [
+                  {
+                    "id": "d1",
+                    "points": [
+                      [
+                        90,
+                        60
+                      ],
+                      [
+                        90,
+                        190
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "d2",
+                    "points": [
+                      [
+                        90,
+                        190
+                      ],
+                      [
+                        600,
+                        190
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "d3",
+                    "points": [
+                      [
+                        440,
+                        60
+                      ],
+                      [
+                        440,
+                        190
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "d4",
+                    "points": [
+                      [
+                        75,
+                        330
+                      ],
+                      [
+                        75,
+                        190
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "cold": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "line",
+                  "stroke": "{color.info.base}",
+                  "strokeWidth": 3,
+                  "cap": "round",
+                  "<-points": "$row.points"
+                },
+                "records": [
+                  {
+                    "id": "c1",
+                    "points": [
+                      [
+                        630,
+                        215
+                      ],
+                      [
+                        80,
+                        215
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "c2",
+                    "points": [
+                      [
+                        80,
+                        215
+                      ],
+                      [
+                        80,
+                        75
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "c3",
+                    "points": [
+                      [
+                        170,
+                        215
+                      ],
+                      [
+                        170,
+                        75
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "c4",
+                    "points": [
+                      [
+                        420,
+                        215
+                      ],
+                      [
+                        420,
+                        75
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "c5",
+                    "points": [
+                      [
+                        175,
+                        215
+                      ],
+                      [
+                        175,
+                        315
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "hot": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "line",
+                  "stroke": "{color.danger.base}",
+                  "strokeWidth": 3,
+                  "cap": "round",
+                  "<-points": "$row.points"
+                },
+                "records": [
+                  {
+                    "id": "h1",
+                    "points": [
+                      [
+                        190,
+                        315
+                      ],
+                      [
+                        190,
+                        225
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "h2",
+                    "points": [
+                      [
+                        190,
+                        225
+                      ],
+                      [
+                        430,
+                        225
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "h3",
+                    "points": [
+                      [
+                        180,
+                        225
+                      ],
+                      [
+                        180,
+                        75
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "h4",
+                    "points": [
+                      [
+                        430,
+                        225
+                      ],
+                      [
+                        430,
+                        75
+                      ]
+                    ]
+                  },
+                  {
+                    "id": "h5",
+                    "points": [
+                      [
+                        110,
+                        225
+                      ],
+                      [
+                        110,
+                        140
+                      ]
+                    ]
+                  }
+                ]
+              },
+              "fixtures": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "rect",
+                  "interactive": true,
+                  "fill": "{color.surface.raised}",
+                  "stroke": "{color.text.base}",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "<-width": "$row.w",
+                  "<-height": "$row.h",
+                  "<-_label": "$row.code"
+                },
+                "records": [
+                  {
+                    "id": "wc",
+                    "code": "WC",
+                    "x": 70,
+                    "y": 35,
+                    "w": 40,
+                    "h": 40,
+                    "cx": 90,
+                    "cy": 55
+                  },
+                  {
+                    "id": "lav",
+                    "code": "LAV",
+                    "x": 150,
+                    "y": 35,
+                    "w": 50,
+                    "h": 30,
+                    "cx": 175,
+                    "cy": 50
+                  },
+                  {
+                    "id": "tub",
+                    "code": "TUB",
+                    "x": 35,
+                    "y": 120,
+                    "w": 130,
+                    "h": 50,
+                    "cx": 100,
+                    "cy": 145
+                  },
+                  {
+                    "id": "ks",
+                    "code": "KS",
+                    "x": 400,
+                    "y": 35,
+                    "w": 60,
+                    "h": 30,
+                    "cx": 430,
+                    "cy": 50
+                  },
+                  {
+                    "id": "dw",
+                    "code": "DW",
+                    "x": 470,
+                    "y": 35,
+                    "w": 40,
+                    "h": 40,
+                    "cx": 490,
+                    "cy": 55
+                  },
+                  {
+                    "id": "cw",
+                    "code": "CW",
+                    "x": 50,
+                    "y": 310,
+                    "w": 50,
+                    "h": 45,
+                    "cx": 75,
+                    "cy": 332.5
+                  },
+                  {
+                    "id": "wh",
+                    "code": "WH",
+                    "x": 160,
+                    "y": 300,
+                    "w": 45,
+                    "h": 45,
+                    "cx": 182.5,
+                    "cy": 322.5
+                  }
+                ]
+              },
+              "codes": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawText",
+                  "anchor": "middle",
+                  "baseline": "middle",
+                  "fontSize": 11,
+                  "fill": "{color.text.base}",
+                  "<-x": "$row.cx",
+                  "<-y": "$row.cy",
+                  "<-_text": "$row.code"
+                },
+                "records": [
+                  {
+                    "id": "wc",
+                    "code": "WC",
+                    "x": 70,
+                    "y": 35,
+                    "w": 40,
+                    "h": 40,
+                    "cx": 90,
+                    "cy": 55
+                  },
+                  {
+                    "id": "lav",
+                    "code": "LAV",
+                    "x": 150,
+                    "y": 35,
+                    "w": 50,
+                    "h": 30,
+                    "cx": 175,
+                    "cy": 50
+                  },
+                  {
+                    "id": "tub",
+                    "code": "TUB",
+                    "x": 35,
+                    "y": 120,
+                    "w": 130,
+                    "h": 50,
+                    "cx": 100,
+                    "cy": 145
+                  },
+                  {
+                    "id": "ks",
+                    "code": "KS",
+                    "x": 400,
+                    "y": 35,
+                    "w": 60,
+                    "h": 30,
+                    "cx": 430,
+                    "cy": 50
+                  },
+                  {
+                    "id": "dw",
+                    "code": "DW",
+                    "x": 470,
+                    "y": 35,
+                    "w": 40,
+                    "h": 40,
+                    "cx": 490,
+                    "cy": 55
+                  },
+                  {
+                    "id": "cw",
+                    "code": "CW",
+                    "x": 50,
+                    "y": 310,
+                    "w": 50,
+                    "h": 45,
+                    "cx": 75,
+                    "cy": 332.5
+                  },
+                  {
+                    "id": "wh",
+                    "code": "WH",
+                    "x": 160,
+                    "y": 300,
+                    "w": 45,
+                    "h": 45,
+                    "cx": 182.5,
+                    "cy": 322.5
+                  }
+                ]
+              },
+              "runCold": {
+                "component": "drawText",
+                "x": 520,
+                "y": 210,
+                "_text": "13.8 m",
+                "anchor": "middle",
+                "fontSize": 11,
+                "fill": "{color.info.base}"
+              },
+              "runHot": {
+                "component": "drawText",
+                "x": 330,
+                "y": 240,
+                "_text": "6.0 m",
+                "anchor": "middle",
+                "fontSize": 11,
+                "fill": "{color.danger.base}"
+              }
+            }
+          }
+        }
+      },
+      "quantities": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "measure": {
+            "_title": "Measured as",
+            "field": "measure"
+          },
+          "qty": {
+            "_title": "Quantity",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "code": {
+            "_title": "Cost code",
+            "field": "code"
+          }
+        },
+        "items": [
+          {
+            "id": "q1",
+            "item": "Cold supply, PEX ½ in",
+            "measure": "Length",
+            "qty": 26.5,
+            "unit": "m",
+            "code": "22 11 16"
+          },
+          {
+            "id": "q2",
+            "item": "Hot supply, PEX ½ in",
+            "measure": "Length",
+            "qty": 19.2,
+            "unit": "m",
+            "code": "22 11 16"
+          },
+          {
+            "id": "q3",
+            "item": "Drain and waste, PVC 3 in",
+            "measure": "Length",
+            "qty": 24.5,
+            "unit": "m",
+            "code": "22 13 16"
+          },
+          {
+            "id": "q4",
+            "item": "Fixtures: WC, lavatory, tub, sink, dishwasher, washer",
+            "measure": "Count",
+            "qty": 6,
+            "unit": "each",
+            "code": "22 40 00"
+          },
+          {
+            "id": "q5",
+            "item": "Water heater, 190 l",
+            "measure": "Count",
+            "qty": 1,
+            "unit": "each",
+            "code": "22 33 00"
+          },
+          {
+            "id": "q6",
+            "item": "Slab cut and patch",
+            "measure": "Area",
+            "qty": 6.6,
+            "unit": "m²",
+            "code": "03 30 00"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "start",
+          "wrap": true
+        },
+        "children": {
+          "runs": {
+            "component": "stat",
+            "_label": "Pipe measured",
+            "value": 70.2,
+            "_unit": "m"
+          },
+          "count": {
+            "component": "stat",
+            "_label": "Fixtures counted",
+            "value": 7
+          },
+          "area": {
+            "component": "stat",
+            "_label": "Area traced",
+            "value": 6.6,
+            "_unit": "m²"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "clear": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Undo last"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the estimate",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.tool.children.choice.value",
+      "description": "The measuring tool: length, count or area"
+    },
+    {
+      "path": "children.tools.children.layer.value",
+      "description": "The item the next measurement is counted against"
+    },
+    {
+      "path": "children.frame.children.plan.viewBox",
+      "description": "The plan's size in drawing units"
+    },
+    {
+      "path": "children.frame.children.plan.children.cold.records",
+      "description": "Cold supply runs measured: records { id, points: [[x, y], [x, y]] }"
+    },
+    {
+      "path": "children.frame.children.plan.children.hot.records",
+      "description": "Hot supply runs measured: records { id, points }"
+    },
+    {
+      "path": "children.frame.children.plan.children.drain.records",
+      "description": "Drain and waste runs measured: records { id, points }"
+    },
+    {
+      "path": "children.frame.children.plan.children.fixtures.records",
+      "description": "Fixtures counted: records { id, code, x, y, w, h }"
+    },
+    {
+      "path": "children.frame.children.plan.children.slab.points",
+      "description": "The area traced, as the corners of a polygon"
+    },
+    {
+      "path": "children.quantities.items",
+      "description": "The quantities by item with their unit and cost code"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the quantities to the estimate lines"
+    }
+  ],
+  "summary": "A takeoff on a plan: runs measured, fixtures counted and areas traced on a drawing, with the quantities by cost code",
+  "category": "graphics",
+  "purposes": [
+    "measure pipe and wire runs on a plan",
+    "count fixtures on a drawing for an estimate",
+    "trace areas on a plan for quantities"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:59a0312de9855b210e8d83004515fa6e1d6a7a01fb0d6b5cfe2a1d45dacb8e9c"
+  }
+}

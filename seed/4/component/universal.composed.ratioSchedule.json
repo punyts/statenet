@@ -1,0 +1,500 @@
+{
+  "@part": {
+    "id": "79bba35c-fbee-545e-a4d4-19d330457401",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "date": {
+            "component": "dateField",
+            "_label": "Day",
+            "value": "2026-12-14",
+            "placement": {
+              "grow": 1,
+              "minWidth": "10rem"
+            }
+          },
+          "centre": {
+            "component": "selectField",
+            "_label": "Centre",
+            "options": {
+              "maple": {
+                "_label": "Maple Street centre"
+              },
+              "river": {
+                "_label": "Riverside centre"
+              }
+            },
+            "value": "maple",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "stats": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "lg",
+          "align": "start",
+          "wrap": true
+        },
+        "children": {
+          "children": {
+            "component": "stat",
+            "_label": "Children today",
+            "value": 68
+          },
+          "staff": {
+            "component": "stat",
+            "_label": "Staff on shift",
+            "value": 11
+          },
+          "short": {
+            "component": "stat",
+            "_label": "Room hours short",
+            "value": 1
+          },
+          "ratio": {
+            "component": "stat",
+            "_label": "Within ratio",
+            "value": 98,
+            "_unit": "%"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Short of staff",
+        "_text": "Toddlers 15:00. Move a floater or stagger a break."
+      },
+      "key": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Each hour shows children present / staff on the floor: green meets the ratio, red is short, grey has a spare adult."
+      },
+      "frame": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "grid": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "none",
+            "columns": {
+              "room": {
+                "_title": "Room",
+                "field": "room",
+                "width": "7rem"
+              },
+              "ratio": {
+                "_title": "Ratio",
+                "field": "ratio",
+                "width": "4.5rem"
+              },
+              "h07": {
+                "_title": "07:00",
+                "field": "h07",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h07",
+                  "<-tone": "$row.t07"
+                }
+              },
+              "h08": {
+                "_title": "08:00",
+                "field": "h08",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h08",
+                  "<-tone": "$row.t08"
+                }
+              },
+              "h09": {
+                "_title": "09:00",
+                "field": "h09",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h09",
+                  "<-tone": "$row.t09"
+                }
+              },
+              "h10": {
+                "_title": "10:00",
+                "field": "h10",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h10",
+                  "<-tone": "$row.t10"
+                }
+              },
+              "h11": {
+                "_title": "11:00",
+                "field": "h11",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h11",
+                  "<-tone": "$row.t11"
+                }
+              },
+              "h12": {
+                "_title": "12:00",
+                "field": "h12",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h12",
+                  "<-tone": "$row.t12"
+                }
+              },
+              "h13": {
+                "_title": "13:00",
+                "field": "h13",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h13",
+                  "<-tone": "$row.t13"
+                }
+              },
+              "h14": {
+                "_title": "14:00",
+                "field": "h14",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h14",
+                  "<-tone": "$row.t14"
+                }
+              },
+              "h15": {
+                "_title": "15:00",
+                "field": "h15",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h15",
+                  "<-tone": "$row.t15"
+                }
+              },
+              "h16": {
+                "_title": "16:00",
+                "field": "h16",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h16",
+                  "<-tone": "$row.t16"
+                }
+              },
+              "h17": {
+                "_title": "17:00",
+                "field": "h17",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.h17",
+                  "<-tone": "$row.t17"
+                }
+              }
+            },
+            "items": [
+              {
+                "id": "infants",
+                "room": "Infants",
+                "ages": "6 wk – 12 mo",
+                "ratio": "1 : 4",
+                "h07": "2 / 1",
+                "t07": "success",
+                "h08": "5 / 2",
+                "t08": "success",
+                "h09": "8 / 2",
+                "t09": "success",
+                "h10": "8 / 2",
+                "t10": "success",
+                "h11": "8 / 2",
+                "t11": "success",
+                "h12": "8 / 2",
+                "t12": "success",
+                "h13": "8 / 2",
+                "t13": "success",
+                "h14": "8 / 2",
+                "t14": "success",
+                "h15": "7 / 2",
+                "t15": "success",
+                "h16": "6 / 2",
+                "t16": "success",
+                "h17": "3 / 1",
+                "t17": "success"
+              },
+              {
+                "id": "toddlers",
+                "room": "Toddlers",
+                "ages": "12 – 24 mo",
+                "ratio": "1 : 6",
+                "h07": "3 / 1",
+                "t07": "success",
+                "h08": "7 / 2",
+                "t08": "success",
+                "h09": "11 / 2",
+                "t09": "success",
+                "h10": "12 / 2",
+                "t10": "success",
+                "h11": "12 / 2",
+                "t11": "success",
+                "h12": "12 / 2",
+                "t12": "success",
+                "h13": "12 / 2",
+                "t13": "success",
+                "h14": "12 / 2",
+                "t14": "success",
+                "h15": "12 / 1",
+                "t15": "danger",
+                "h16": "9 / 2",
+                "t16": "success",
+                "h17": "4 / 1",
+                "t17": "success"
+              },
+              {
+                "id": "twos",
+                "room": "Twos",
+                "ages": "2 years",
+                "ratio": "1 : 8",
+                "h07": "2 / 1",
+                "t07": "success",
+                "h08": "8 / 1",
+                "t08": "success",
+                "h09": "14 / 2",
+                "t09": "success",
+                "h10": "16 / 2",
+                "t10": "success",
+                "h11": "16 / 2",
+                "t11": "success",
+                "h12": "16 / 2",
+                "t12": "success",
+                "h13": "16 / 2",
+                "t13": "success",
+                "h14": "16 / 2",
+                "t14": "success",
+                "h15": "14 / 2",
+                "t15": "success",
+                "h16": "10 / 2",
+                "t16": "success",
+                "h17": "5 / 1",
+                "t17": "success"
+              },
+              {
+                "id": "preschool",
+                "room": "Preschool",
+                "ages": "3 – 5 years",
+                "ratio": "1 : 10",
+                "h07": "4 / 2",
+                "t07": "neutral",
+                "h08": "12 / 2",
+                "t08": "success",
+                "h09": "18 / 2",
+                "t09": "success",
+                "h10": "20 / 2",
+                "t10": "success",
+                "h11": "20 / 2",
+                "t11": "success",
+                "h12": "20 / 2",
+                "t12": "success",
+                "h13": "20 / 2",
+                "t13": "success",
+                "h14": "20 / 2",
+                "t14": "success",
+                "h15": "17 / 2",
+                "t15": "success",
+                "h16": "12 / 2",
+                "t16": "success",
+                "h17": "6 / 1",
+                "t17": "success"
+              }
+            ],
+            "placement": {
+              "grow": 1,
+              "minWidth": "56rem"
+            }
+          }
+        }
+      },
+      "staff": {
+        "component": "card",
+        "_title": "Staff on the floor",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "name": {
+                "_title": "Name",
+                "field": "name",
+                "width": "2fr"
+              },
+              "room": {
+                "_title": "Room",
+                "field": "room"
+              },
+              "shift": {
+                "_title": "Shift",
+                "field": "shift"
+              },
+              "brk": {
+                "_title": "Break",
+                "field": "brk"
+              },
+              "role": {
+                "_title": "Role",
+                "field": "role",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.role",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "items": [
+              {
+                "id": "s1",
+                "name": "Hannah Pryce",
+                "room": "Infants",
+                "shift": "07:00 – 15:30",
+                "brk": "12:00",
+                "role": "Lead",
+                "tone": "info"
+              },
+              {
+                "id": "s2",
+                "name": "Omar Said",
+                "room": "Infants",
+                "shift": "08:00 – 17:30",
+                "brk": "13:00",
+                "role": "Assistant",
+                "tone": "neutral"
+              },
+              {
+                "id": "s3",
+                "name": "Grace Whitfield",
+                "room": "Toddlers",
+                "shift": "07:00 – 15:00",
+                "brk": "12:30",
+                "role": "Lead",
+                "tone": "info"
+              },
+              {
+                "id": "s4",
+                "name": "Lena Morales",
+                "room": "Toddlers",
+                "shift": "08:00 – 14:00",
+                "brk": "11:00",
+                "role": "Part time",
+                "tone": "warning"
+              },
+              {
+                "id": "s5",
+                "name": "Theo Barnes",
+                "room": "Floater",
+                "shift": "09:00 – 17:30",
+                "brk": "13:30",
+                "role": "Floater",
+                "tone": "success"
+              }
+            ]
+          },
+          "add": {
+            "component": "toolbar",
+            "align": "start",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Add a shift",
+                "icon": "plus"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the day",
+            "icon": "printer"
+          },
+          "publish": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Publish schedule"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children.date.value",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.frame.children.grid.items",
+      "description": "The rooms by hour: records { id, room, ages, ratio, hNN: \"children / staff\", tNN: tone } for hours 07 to 17"
+    },
+    {
+      "path": "children.alert",
+      "description": "The room hours short of staff; hide it when none are"
+    },
+    {
+      "path": "children.stats.children",
+      "description": "The day's children, staff, short hours and share within ratio"
+    },
+    {
+      "path": "children.staff.children.list.items",
+      "description": "The shifts with their room, times, break and role"
+    },
+    {
+      "path": "children.actions.children.publish.on.press",
+      "description": "Publish the schedule to staff"
+    }
+  ],
+  "summary": "Staffing against ratios by room: children present and staff on the floor each hour, with the hours short",
+  "category": "data",
+  "purposes": [
+    "check staff to child ratios by room and hour",
+    "find the hours a room is short of staff",
+    "plan staffing for a childcare centre day"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:90a0d8c59a7d5d8488b4c7d3642d4761a75f1c7ccdf2c0dfe9939db42e127aa4"
+  }
+}
