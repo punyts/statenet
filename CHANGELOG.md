@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The spreadsheet topics cover the new functions, conditional formats and range charts.** `spreadsheets` lists the
+  functions and the part `universal.sheets.chart`; `sheet-commands` lists `conditionalFormats`, `highlight`,
+  `clearHighlights` and the range data. Library seed 4 carries the chart part and the editor 2.3. Covered by
+  `src/stateui/config/seeds.test.ts`.
 - **The `spreadsheets` guide topic covers workbooks.** Sheets in tabs, references across sheets, the workbook model, a
   sheet linked to a record and the viewer part `universal.sheets.viewer`; library seed 4 carries them. The styles, exposed
   state and commands move to a new topic, `sheet-commands`, so each stays under the topic cap. Covered by

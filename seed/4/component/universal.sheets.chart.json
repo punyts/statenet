@@ -1,0 +1,123 @@
+{
+  "@part": {
+    "id": "ced96fb8-1718-5717-8b44-4100455d6b89",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "none"
+    },
+    "children": {
+      "data": {
+        "component": "sheet",
+        "editable": false,
+        "hidden": true,
+        "dataRange": "A1:B4",
+        "sheets": {
+          "s1": {
+            "name": "Sheet1",
+            "columnCount": 2,
+            "rowCount": 4,
+            "cells": {
+              "A1": {
+                "input": "Item"
+              },
+              "B1": {
+                "input": "Monthly"
+              },
+              "A2": {
+                "input": "Rent"
+              },
+              "B2": {
+                "input": "1200"
+              },
+              "A3": {
+                "input": "Food"
+              },
+              "B3": {
+                "input": "450"
+              },
+              "A4": {
+                "input": "Transport"
+              },
+              "B4": {
+                "input": "180"
+              }
+            }
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "_title": "Chart",
+        "<-records": "#chart.children.data.rangeRecords",
+        "<-series": "#chart.children.data.rangeSeries",
+        "<-x": "#chart.children.data.rangeX",
+        "placement": {
+          "height": "16rem"
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.data.sheets",
+      "description": "The workbook the chart reads: link it to a workbook record (<-sheets: $.data.<binding>.<id>.sheets) so it follows the editor"
+    },
+    {
+      "path": "children.data.dataRange",
+      "description": "The range charted, such as A1:C7 or Costs!A1:C7: its first column the categories, each other column a series"
+    },
+    {
+      "path": "children.data.dataHeader",
+      "description": "false when the range's first row is data rather than the series labels"
+    },
+    {
+      "path": "children.chart.type",
+      "description": "The kind of chart: bar, line, area, donut, scatter or radar"
+    },
+    {
+      "path": "children.chart.stacked",
+      "description": "true stacks the series in a bar or area chart"
+    },
+    {
+      "path": "children.chart.format",
+      "description": "How the values show: number, percent, currency or duration"
+    },
+    {
+      "path": "children.chart.currency",
+      "description": "The ISO 4217 code for a currency format, such as EUR"
+    },
+    {
+      "path": "children.chart.legend",
+      "description": "Where the legend sits: below, end or none"
+    },
+    {
+      "path": "children.chart._title",
+      "description": "The chart's title, read by screen readers"
+    },
+    {
+      "path": "children.chart.placement",
+      "description": "The chart's size: a height, or grow 1 in a column"
+    },
+    {
+      "path": "placement",
+      "description": "Where the chart sits in its parent: give it grow 1 in a column, or a height"
+    }
+  ],
+  "summary": "A chart of a spreadsheet range that follows its formulas, linked to a workbook record for a screen, document or slide",
+  "category": "data",
+  "purposes": [
+    "chart a range of a spreadsheet",
+    "show a workbook's numbers as a bar, line or donut chart",
+    "keep a chart in step with a spreadsheet's formulas"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0aaa31870faea794777d4b03298e956aa884c98437a8c573eb4db6f1b4c7ad0c"
+  }
+}

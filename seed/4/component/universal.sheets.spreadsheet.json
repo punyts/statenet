@@ -511,6 +511,238 @@
             },
             "shortcut": "Ctrl+\\"
           },
+          "highlight": {
+            "component": "menu",
+            "_label": "Conditional format",
+            "trigger": {
+              "component": "button",
+              "size": "sm",
+              "variant": "ghost",
+              "_title": "Conditional format",
+              "icon": "highlight",
+              "iconPosition": "only"
+            },
+            "children": {
+              "greater": {
+                "component": "menuItem",
+                "_label": "Greater than the active value",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "greater"
+                    }
+                  }
+                }
+              },
+              "less": {
+                "component": "menuItem",
+                "_label": "Less than the active value",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "less"
+                    }
+                  }
+                }
+              },
+              "equal": {
+                "component": "menuItem",
+                "_label": "Equal to the active value",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "equal"
+                    }
+                  }
+                }
+              },
+              "contains": {
+                "component": "menuItem",
+                "_label": "Text that contains the active value",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "contains"
+                    }
+                  }
+                }
+              },
+              "lineCompare": {
+                "component": "divider"
+              },
+              "top": {
+                "component": "menuItem",
+                "_label": "Top 10",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "top",
+                      "value": 10
+                    }
+                  }
+                }
+              },
+              "bottom": {
+                "component": "menuItem",
+                "_label": "Bottom 10",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "bottom",
+                      "value": 10
+                    }
+                  }
+                }
+              },
+              "above": {
+                "component": "menuItem",
+                "_label": "Above average",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "aboveAverage",
+                      "style": {
+                        "fill": "success",
+                        "color": "success"
+                      }
+                    }
+                  }
+                }
+              },
+              "below": {
+                "component": "menuItem",
+                "_label": "Below average",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "belowAverage"
+                    }
+                  }
+                }
+              },
+              "duplicate": {
+                "component": "menuItem",
+                "_label": "Duplicate values",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "duplicate",
+                      "style": {
+                        "fill": "warning",
+                        "color": "warning"
+                      }
+                    }
+                  }
+                }
+              },
+              "errors": {
+                "component": "menuItem",
+                "_label": "Errors",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "test": "error"
+                    }
+                  }
+                }
+              },
+              "lineScale": {
+                "component": "divider"
+              },
+              "scaleGood": {
+                "component": "menuItem",
+                "_label": "Colour scale, green to red",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "scale": [
+                        "success",
+                        "warning",
+                        "danger"
+                      ]
+                    }
+                  }
+                }
+              },
+              "scaleBad": {
+                "component": "menuItem",
+                "_label": "Colour scale, red to green",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "scale": [
+                        "danger",
+                        "warning",
+                        "success"
+                      ]
+                    }
+                  }
+                }
+              },
+              "bar": {
+                "component": "menuItem",
+                "_label": "Data bars",
+                "on": {
+                  "press": {
+                    "command": "highlight",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": {
+                      "bar": "accent"
+                    }
+                  }
+                }
+              },
+              "lineClear": {
+                "component": "divider"
+              },
+              "clearHere": {
+                "component": "menuItem",
+                "_label": "Clear from the selection",
+                "icon": "highlight-off",
+                "on": {
+                  "press": {
+                    "command": "clearHighlights",
+                    "target": "#spreadsheet.children.grid.trigger"
+                  }
+                }
+              },
+              "clearAll": {
+                "component": "menuItem",
+                "_label": "Clear from the sheet",
+                "on": {
+                  "press": {
+                    "command": "clearHighlights",
+                    "target": "#spreadsheet.children.grid.trigger",
+                    "value": "all"
+                  }
+                }
+              }
+            }
+          },
           "lineD": {
             "component": "divider",
             "orientation": "vertical"
@@ -2322,7 +2554,7 @@
     "right-click menu for cells, rows and columns"
   ],
   "@version": {
-    "version": "2.2.0",
-    "hash": "sha256:55539e676ae802f2ffe330e2acbc78fb51326f273eb91bea17da956af8205eab"
+    "version": "2.3.0",
+    "hash": "sha256:bbca65746fbf5e40e394f1a2f08d6da2ad654ac7c55c39d4f525d73c1f09d9c6"
   }
 }
