@@ -9,7 +9,7 @@ const body = <K extends keyof UiPartBodies>(value: object): UiPartBodies[K] => v
 const SHOP = body<'apps'>({
     uses: { themes: ['brand'], data: { stock: { dataset: 'stock' } } },
     app: { component: 'stack' },
-    screens: { home: { root: { component: 'stack', children: { a: { component: 'card' }, b: { component: 'text' }, c: { component: 'button' }, d: { component: 'image' } } } } },
+    screens: { home: { root: { component: 'stack', children: { a: { component: 'card' }, b: { component: 'text' }, c: { component: 'button' }, d: { component: 'image' }, e: { component: 'baner' } } } } },
     start: 'home'
 });
 
@@ -20,11 +20,12 @@ async function owner() {
     await parts.create({ kind: 'themes', name: 'brand', body: body<'themes'>({ tokens: { color: { accent: '#3047d8' } } }) });
     await parts.create({ kind: 'components', name: 'card', body: body<'components'>({ tree: { component: 'stack', children: { title: { component: 'text' } } } }) });
     await parts.create({ kind: 'components', name: 'banner', body: body<'components'>({ tree: { component: 'text' } }) });
+    await parts.create({ kind: 'components', name: 'hero', body: body<'components'>({ tree: { component: 'text' } }) });
     return parts;
 }
 
 describe('loadPartSource', () => {
-    it('should load the parts an app reaches and every component of the owner when it names a library component', async () => {
+    it('should load the parts an app reaches and, for a name the owner has none of, only its parts of near names', async () => {
         // Arrange
         const parts = await owner();
 
@@ -38,7 +39,7 @@ describe('loadPartSource', () => {
         expect(Object.keys(source.components ?? {}).sort()).toEqual(['banner', 'card']);
     });
 
-    it('should read no part for a name the owner has none of, listing each kind once', async () => {
+    it('should read only the parts of near names for a name the owner has none of, listing each kind once', async () => {
         // Arrange
         const parts = await owner();
         const find = vi.spyOn(parts, 'findByName');

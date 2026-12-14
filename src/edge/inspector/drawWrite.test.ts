@@ -6,7 +6,7 @@ const document = {
 };
 
 describe('a node write drawn before the server answers', () => {
-    it("should apply a write's operations to its screen's tree and leave the document given as it was", () => {
+    it("should apply a write's operations to its screen's tree, name the node an add made, and leave the document given as it was", () => {
         // Act
         const drawn = drawnDocument(document, [
             { op: 'set', path: '$.screens.home.children.title._text', value: 'Hello' },
@@ -14,10 +14,11 @@ describe('a node write drawn before the server answers', () => {
         ]);
 
         // Assert
-        expect(drawn).toEqual({
+        expect(drawn?.document).toEqual({
             app: { component: 'appFrame' },
             screens: { home: { title: 'Home', root: { component: 'panel', children: { title: { component: 'text', _text: 'Hello' }, go: { component: 'button', _label: 'Go' } } } } }
         });
+        expect(drawn?.added).toEqual(['$.screens.home.children.go']);
         expect(document.screens.home.root.children.title._text).toBe('Hi');
     });
 

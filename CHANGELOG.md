@@ -1,6 +1,16 @@
 # Changelog
 
 ## Unreleased
+- **A write of an app no longer loads every component its owner has.** `loadPartSource` took a library component an
+  app names (`panel`, `text`) as a missing part and loaded every component of the owner, so an owner with 393 made each
+  node write, and each assembly of its live document, take about 800 ms. For a name the owner has no part of, it now loads
+  only the owner's parts of near names (`nearestNames`), which the error names. A node write takes about 150 ms. Fix.
+  Test: `src/stateui/application/partSource.test.ts`.
+- **An editor that opens builds its owner's usage index.** `GET /edit/<id>/source` starts the build, which the first
+  write waited for (1.4 s for an owner with hundreds of parts). Fix.
+- **A dropped block is selected as soon as it is drawn.** `drawnDocument` returns the document and the node paths its
+  adds made, `window.magneticReads.draw` returns those paths, and the inspector selects the dropped node from them
+  without waiting for the server's answer. Test: `src/edge/inspector/drawWrite.test.ts`.
 - **Library seed 4 takes a hundred and sixty-one composed parts for a second hundred businesses**
   (`universal.composed.bundle` 1.13.0). Test: `src/seed.test.ts`.
 - **A Saved line stays its full time after a quick second save.** Each line the editor's views say cancels the clearing an

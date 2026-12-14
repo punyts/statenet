@@ -1,5 +1,6 @@
 import { MAX_APP_ICONS, type PartRef, type PartSource } from '@punyts/stateui-app/core';
 import type { PartKind } from '../domain/partName.js';
+import { nearestNames } from '../domain/nearestNames.js';
 import { partReferences } from '../domain/partReferences.js';
 import type { UiPartRepository } from './ports/UiPartRepository.js';
 
@@ -17,8 +18,9 @@ const SOURCE_KEYS: Partial<Record<PartKind, keyof PartSource>> = {
 /**
  * The owner parts reachable from `start`, loaded into a `PartSource`: each part found brings in the parts it names
  * (a module's models, a dataset's model, a component's nested components). Names the owner has no part of (library
- * components, missing parts) are left out, so assembling reports them; when one is missing, every part of its kind is
- * loaded too, so the error can name the nearest names the owner has. Given the body being assembled (an app, or the
+ * components, missing parts) are left out, so assembling reports them; the owner's parts of the kind with names near one
+ * (`nearestNames`) are loaded too, so the error can name them. Only those: an app names library components, and loading
+ * every component of an owner who has hundreds made each write of the app take a second. Given the body being assembled (an app, or the
  * component or pattern a probe app holds), the owner's icon parts it or any loaded part names are loaded too (`icons`)
  */
 export async function loadPartSource(parts: UiPartRepository, start: readonly PartRef[], body?: unknown): Promise<PartSource> {
@@ -26,7 +28,6 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
     const seen = new Set<string>();
     // The names of each kind, listed once: a name the owner has no part of is known without reading it
     const names = new Map<PartKind, ReadonlySet<string>>();
-    const missed = new Set<PartKind>();
     const queue = [...start];
     for (let ref = queue.shift(); ref !== undefined; ref = queue.shift()) {
         const key = SOURCE_KEYS[ref.kind];
@@ -40,11 +41,8 @@ export async function loadPartSource(parts: UiPartRepository, start: readonly Pa
         }
         const part = owned.has(ref.name) ? await parts.findByName(ref.kind, ref.name) : undefined;
         if (part === undefined) {
-            // A library component is not missing, but the kind's names are what a misspelt owner component is near too
-            if (!missed.has(ref.kind)) {
-                missed.add(ref.kind);
-                for (const name of owned) queue.push({ kind: ref.kind, name });
-            }
+            // A library component is not missing, but a misspelt owner component is near the names the owner has
+            for (const name of nearestNames(ref.name, owned)) queue.push({ kind: ref.kind, name });
             continue;
         }
         (source[key] ??= {})[ref.name] = part.body;

@@ -2612,6 +2612,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         // The app's source for the editor's reads in the page (`/assets/reads.js`): the part's revision and body, and the
         // parts its bindings name, each dataset as its model only; the page computes the rest from the document it holds
         if (what === '/source' && method === 'GET') {
+            // An editor opened: the owner's usage index, which the first write waits for (a second with hundreds of
+            // parts), is built now, while the person looks
+            void services.parts.usage().catch(() => undefined);
             sendJson(response, 200, { revision: app.revision, body: app.body, parts: editorSourceParts(await scopePartsOf(services, app)) });
             return;
         }

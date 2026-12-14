@@ -340,11 +340,12 @@ const EXPRESSION_FUNCTIONS = ${JSON.stringify(LOGIC_FUNCTION_NAMES)};
  * One checked write of nodes, after the page's writes before it (the inspector's, the Screens panel's, a view's): each
  * goes at the revision the page holds then, which the answer moves on. way is how a setting write is taken back,
  * { what, operations } (the node write back) or { what, back } (the writes back, history.ts), and makes it the next
- * Undo; a write without one empties Undo and Redo
+ * Undo; a write without one empties Undo and Redo. drawn hears the node paths the write's adds made once it is drawn in
+ * the live app, before the server answers (a drop selects its node then)
  */
-function writeNodes(operations, way) {
+function writeNodes(operations, way, drawn) {
     const step = way ? { what: way.what, forward: [{ operations }], back: way.back || [{ operations: way.operations }] } : undefined;
-    return shell.write((revision) => sendNodes(operations, step, revision));
+    return shell.write((revision) => sendNodes(operations, step, revision, drawn));
 }
 
 /**
@@ -382,12 +383,14 @@ function refusalText(error, operations) {
  * Sends one node write. The live app draws it at once (reads.draw), before the server answers; the server's document
  * confirms it, and a write refused or not sent shows the server's again
  */
-async function sendNodes(operations, step, revision) {
+async function sendNodes(operations, step, revision, heard) {
     says(T['inspect.saving']);
     let drawn = false;
     let response;
     try {
-        drawn = Boolean(reads && reads.draw(operations));
+        const added = reads ? reads.draw(operations) : undefined;
+        drawn = Boolean(added);
+        if (added && heard) heard(added);
         response = await fetch(base + '/nodes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ operations, revision }) });
     } catch (error) {
         if (drawn) reads.undraw();
@@ -786,8 +789,14 @@ async function commitDrop() {
         if (what.value && (where.kind === 'row' || where.kind === 'column')) value.placement = { grow: 1 };
         else if (what.value && where.kind === 'adhoc') value.placement = { x: '0px', y: '0px', width: '100%', height: '100%' };
         else if (where.kind === 'adhoc') value.placement = { x: where.x + 'px', y: where.y + 'px' };
-        const result = await writeNodes([{ op: 'add', path: where.target.path, value, ...position }]);
-        const key = result ? addedKey(result) : null;
+        // The new node is selected once it is drawn; when it could not be drawn, once the server answers
+        let chosen = false;
+        const result = await writeNodes([{ op: 'add', path: where.target.path, value, ...position }], undefined, (added) => {
+            if (typeof added[0] !== 'string') return;
+            chosen = true;
+            requestAnimationFrame(() => select(added[0], true));
+        });
+        const key = result && !chosen ? addedKey(result) : null;
         if (key) setTimeout(() => select(where.target.path + '.children.' + key), 300);
         return;
     }
@@ -2860,15 +2869,17 @@ async function reread(redraw, inWrite) {
 
 /**
  * Selects a part. Given the paths a click went through, innermost first, it selects the first the document holds: a
- * part a component draws itself, such as a list's record view, is not one, so a click on it selects the list
+ * part a component draws itself, such as a list's record view, is not one, so a click on it selects the list. It reads
+ * after the page's writes on their way, unless drawn says the part is in the document the live app draws already (a
+ * dropped node, selected before the server answers)
  */
-async function select(pathOrPaths) {
+async function select(pathOrPaths, drawn) {
     hover = null;
     const paths = Array.isArray(pathOrPaths) ? pathOrPaths : [pathOrPaths];
     let read;
     let path;
     try {
-        await shell.written();
+        if (!drawn) await shell.written();
         // Each path alone first (a part the document does not hold answers 404); what it may name only for the one found
         let found;
         for (const each of paths) {

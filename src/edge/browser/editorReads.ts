@@ -152,16 +152,17 @@ page.magneticReads = {
         return at === undefined ? undefined : readState(at.snapshot.document, at.snapshot.data, at.library);
     },
     /**
-     * Draws a node write in the live app before the server answers it (`drawnDocument`); true when it was drawn. The
-     * server's document replaces it; `undraw` shows the server's again for a write refused
+     * Draws a node write in the live app before the server answers it (`drawnDocument`): the node paths its adds made,
+     * undefined when it was not drawn. The server's document replaces it; `undraw` shows the server's again for a write
+     * refused
      */
-    draw: (operations: readonly unknown[]): boolean => {
+    draw: (operations: readonly unknown[]): readonly string[] | undefined => {
         const host = page.stateuiHost;
         const snapshot = host?.snapshot();
         const drawn = snapshot === undefined ? undefined : drawnDocument(snapshot.document, operations);
-        if (host === undefined || drawn === undefined) return false;
-        host.draw(drawn);
-        return true;
+        if (host === undefined || drawn === undefined) return undefined;
+        host.draw(drawn.document);
+        return drawn.added;
     },
     undraw: () => page.stateuiHost?.undraw(),
     /** Reads the editor library ahead of the first read */
