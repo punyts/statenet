@@ -1,0 +1,221 @@
+{
+  "@part": {
+    "id": "62ae9aff-08d2-5bb9-af80-2c225411f90a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "RO 10482 · front brakes"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2019 Arden Tamarack LX · 2.0 L · AWD · 84,210 mi"
+          }
+        }
+      },
+      "quotes": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "valley": {
+            "_title": "Valley Auto Supply",
+            "field": "valley"
+          },
+          "metro": {
+            "_title": "Metro Parts",
+            "field": "metro"
+          },
+          "coast": {
+            "_title": "Coastline Distributors",
+            "field": "coast"
+          }
+        },
+        "items": [
+          {
+            "id": "q1",
+            "part": "Front pads, ceramic",
+            "qty": 1,
+            "valley": "$64.90 · on hand",
+            "metro": "$61.20 · 2 pm",
+            "coast": "$66.00 · tomorrow"
+          },
+          {
+            "id": "q2",
+            "part": "Front rotor",
+            "qty": 2,
+            "valley": "$78.40 · on hand",
+            "metro": "$74.10 · 2 pm",
+            "coast": "$71.50 · tomorrow"
+          },
+          {
+            "id": "q3",
+            "part": "Pad hardware kit",
+            "qty": 1,
+            "valley": "$14.75 · on hand",
+            "metro": "$15.10 · 2 pm",
+            "coast": "Not stocked"
+          },
+          {
+            "id": "q4",
+            "part": "Brake fluid, DOT 4, 1 l",
+            "qty": 1,
+            "valley": "$12.30 · on hand",
+            "metro": "$11.90 · 2 pm",
+            "coast": "$12.80 · tomorrow"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "valley": {
+            "component": "stat",
+            "_label": "Valley Auto Supply",
+            "value": 248.75,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "metro": {
+            "component": "stat",
+            "_label": "Metro Parts",
+            "value": 236.4,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "coast": {
+            "component": "stat",
+            "_label": "Coastline, one missing",
+            "value": 221.8,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "pick": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "label": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Order from"
+          },
+          "choice": {
+            "component": "segmented",
+            "_label": "Order from",
+            "value": "metro",
+            "options": {
+              "valley": {
+                "_label": "Valley"
+              },
+              "metro": {
+                "_label": "Metro"
+              },
+              "coast": {
+                "_label": "Coastline"
+              },
+              "split": {
+                "_label": "Cheapest each"
+              }
+            }
+          }
+        }
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Metro Parts saves $12.35 and arrives at 2 pm; the car is promised for 5 pm."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "again": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Ask for quotes again"
+          },
+          "order": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Order the parts"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.quotes.columns",
+      "description": "One column per supplier asked"
+    },
+    {
+      "path": "children.quotes.items",
+      "description": "The parts with each supplier's price and delivery"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The total from each supplier"
+    },
+    {
+      "path": "children.pick.children.choice.value",
+      "description": "The supplier chosen, or the cheapest for each part"
+    },
+    {
+      "path": "children.actions.children.order.on.press",
+      "description": "Order the parts from the supplier chosen"
+    }
+  ],
+  "summary": "Parts quotes from several suppliers for one job, side by side with price and delivery, and the supplier chosen",
+  "category": "forms",
+  "purposes": [
+    "compare parts prices from several suppliers",
+    "choose a supplier for the parts on a job",
+    "order quoted parts for a repair order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f46fe631e00e7300c088976d06d28890a69d67cffc78774249bfe74097dcef61"
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "@part": {
+    "id": "4bd8cb9a-496a-56c7-bd5e-aa64e60fd053",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "vin": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "field": {
+            "component": "textField",
+            "_label": "VIN",
+            "value": "4A3TK8F26KS012874",
+            "_placeholder": "Scan or type the 17 characters",
+            "placement": {
+              "grow": 1,
+              "minWidth": "14rem"
+            }
+          },
+          "decode": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Decode",
+            "icon": "search"
+          }
+        }
+      },
+      "plate": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "number": {
+            "component": "textField",
+            "_label": "Or plate",
+            "value": "",
+            "_placeholder": "Plate number",
+            "placement": {
+              "grow": 1,
+              "minWidth": "8rem"
+            }
+          },
+          "state": {
+            "component": "selectField",
+            "_label": "State",
+            "options": {
+              "or": {
+                "_label": "Oregon"
+              },
+              "wa": {
+                "_label": "Washington"
+              },
+              "ca": {
+                "_label": "California"
+              }
+            },
+            "value": "or",
+            "placement": {
+              "grow": 1,
+              "minWidth": "8rem"
+            }
+          },
+          "lookup": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Look up"
+          }
+        }
+      },
+      "vehicle": {
+        "component": "card",
+        "_title": "2019 Arden Tamarack LX",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "found": {
+            "component": "descriptionList",
+            "record": {
+              "engine": "2.0 L 4-cylinder, direct injection",
+              "drive": "All-wheel drive",
+              "trans": "CVT",
+              "fuel": "Gasoline",
+              "body": "4-door SUV",
+              "plant": "Lakeport assembly, 03/2019"
+            },
+            "items": {
+              "engine": {
+                "_term": "Engine",
+                "field": "engine"
+              },
+              "drive": {
+                "_term": "Drive",
+                "field": "drive"
+              },
+              "trans": {
+                "_term": "Transmission",
+                "field": "trans"
+              },
+              "fuel": {
+                "_term": "Fuel",
+                "field": "fuel"
+              },
+              "body": {
+                "_term": "Body",
+                "field": "body"
+              },
+              "plant": {
+                "_term": "Built",
+                "field": "plant"
+              }
+            },
+            "columns": 2,
+            "stackBelow": "sm"
+          },
+          "last": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Last here 11 Jun 2026 at 78,940 mi: oil service, rotate tires."
+          }
+        }
+      },
+      "visit": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "miles": {
+            "component": "numberField",
+            "_label": "Mileage in",
+            "value": 84210,
+            "step": 1
+          },
+          "customer": {
+            "component": "selectField",
+            "_label": "Customer",
+            "options": {
+              "c1": {
+                "_label": "Priya Natarajan · (503) 555-0142"
+              },
+              "c2": {
+                "_label": "New customer"
+              }
+            },
+            "value": "c1"
+          }
+        }
+      },
+      "concern": {
+        "component": "textareaField",
+        "_label": "Concern",
+        "rows": 3,
+        "value": "Grinding from the front when braking; check engine light came on last week."
+      },
+      "wait": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "label": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Customer is"
+          },
+          "choice": {
+            "component": "segmented",
+            "_label": "Customer is",
+            "value": "drop",
+            "options": {
+              "waiting": {
+                "_label": "Waiting"
+              },
+              "drop": {
+                "_label": "Dropping off"
+              },
+              "tow": {
+                "_label": "Towed in"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "cancel": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Cancel"
+          },
+          "create": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Create repair order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.vin.children.field.value",
+      "description": "The VIN entered"
+    },
+    {
+      "path": "children.vin.children.decode.on.press",
+      "description": "Decode the VIN with the shop's vehicle data source"
+    },
+    {
+      "path": "children.vehicle._title",
+      "description": "The decoded year, make, model and trim"
+    },
+    {
+      "path": "children.vehicle.children.found.record",
+      "description": "The decoded vehicle { engine, drive, trans, fuel, body, plant }"
+    },
+    {
+      "path": "children.visit.children.miles.value",
+      "description": "The mileage in"
+    },
+    {
+      "path": "children.concern.value",
+      "description": "The customer's concern in their words"
+    },
+    {
+      "path": "children.actions.children.create.on.press",
+      "description": "Create the repair order for this vehicle"
+    }
+  ],
+  "summary": "Vehicle check-in: a VIN or plate decoded to the vehicle, the mileage in, the customer and their concern",
+  "category": "forms",
+  "purposes": [
+    "decode a VIN at vehicle check-in",
+    "look up a vehicle by its licence plate",
+    "start a repair order from a decoded vehicle"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:28ef180e04f109c391de54f4381532501124d28ed71f46c530d1ea04f575a709"
+  }
+}

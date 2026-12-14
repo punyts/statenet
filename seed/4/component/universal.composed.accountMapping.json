@@ -1,0 +1,225 @@
+{
+  "@part": {
+    "id": "0a1bd762-199a-5454-926b-076d21cdcb63",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "stepper": {
+        "component": "stepper",
+        "active": "map",
+        "completed": [
+          "upload"
+        ],
+        "steps": {
+          "upload": {
+            "_label": "Upload"
+          },
+          "map": {
+            "_label": "Map accounts"
+          },
+          "review": {
+            "_label": "Review"
+          }
+        }
+      },
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Brookfield Supply · trial balance at 31 Dec 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "brookfield-tb-2026.xlsx · 142 accounts · debits $4,812,330.18 equal credits"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "mapped": {
+            "component": "stat",
+            "_label": "Mapped",
+            "value": 131
+          },
+          "suggested": {
+            "component": "stat",
+            "_label": "Suggested",
+            "value": 8
+          },
+          "unmapped": {
+            "component": "stat",
+            "_label": "Not mapped",
+            "value": 3
+          }
+        }
+      },
+      "only": {
+        "component": "checkField",
+        "_label": "Show only accounts not yet mapped",
+        "checked": false
+      },
+      "accounts": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "number": {
+            "_title": "Client account",
+            "field": "number"
+          },
+          "name": {
+            "_title": "Name",
+            "field": "name",
+            "width": "2fr"
+          },
+          "balance": {
+            "_title": "Balance",
+            "field": "balance",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "group": {
+            "_title": "Mapped to",
+            "field": "group",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "m1",
+            "number": "1010",
+            "name": "Operating checking",
+            "balance": 182440.12,
+            "group": "A · Cash and equivalents",
+            "status": "Mapped",
+            "tone": "success"
+          },
+          {
+            "id": "m2",
+            "number": "1015",
+            "name": "Payroll checking",
+            "balance": 21880,
+            "group": "A · Cash and equivalents",
+            "status": "Mapped",
+            "tone": "success"
+          },
+          {
+            "id": "m3",
+            "number": "1205",
+            "name": "Due from officer",
+            "balance": 15000,
+            "group": "C · Related party receivables",
+            "status": "Suggested",
+            "tone": "info"
+          },
+          {
+            "id": "m4",
+            "number": "1480",
+            "name": "Clearing, miscellaneous",
+            "balance": -2318.4,
+            "group": "—",
+            "status": "Not mapped",
+            "tone": "danger"
+          },
+          {
+            "id": "m5",
+            "number": "6120",
+            "name": "Truck expense",
+            "balance": 48210.66,
+            "group": "60 · Vehicle expense",
+            "status": "Mapped",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "back": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Back"
+          },
+          "accept": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Accept suggestions"
+          },
+          "next": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Review",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.stepper.active",
+      "description": "The step shown: upload, map or review"
+    },
+    {
+      "path": "children.head.children.sub._text",
+      "description": "The file, the account count and whether debits equal credits"
+    },
+    {
+      "path": "children.accounts.items",
+      "description": "The client accounts: records { id, number, name, balance, group, status, tone }"
+    },
+    {
+      "path": "children.accounts.on.select",
+      "description": "An account picked: choose its group"
+    },
+    {
+      "path": "children.actions.children.next.on.press",
+      "description": "Go on to review the mapped trial balance"
+    }
+  ],
+  "summary": "A client trial balance imported and mapped: each client account matched to the firm's grouping, totals checked",
+  "category": "forms",
+  "purposes": [
+    "import a client trial balance",
+    "map client accounts to a standard chart",
+    "check an imported trial balance is in balance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5d8513120ae39a643dd49667cb2c4894361a7135e25f95130a51b0d0e879c9d9"
+  }
+}

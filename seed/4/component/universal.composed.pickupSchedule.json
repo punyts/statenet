@@ -1,0 +1,371 @@
+{
+  "@part": {
+    "id": "0cdc849d-1095-5155-a516-12590f7674ae",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "date": {
+            "component": "dateField",
+            "_label": "Pickup day",
+            "value": "2026-12-19",
+            "placement": {
+              "grow": 1,
+              "minWidth": "10rem"
+            }
+          },
+          "show": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "all": {
+                "_label": "All orders"
+              },
+              "open": {
+                "_label": "Not picked up"
+              },
+              "unpaid": {
+                "_label": "Not paid"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "orders": {
+            "component": "stat",
+            "_label": "Orders",
+            "value": 7
+          },
+          "dozens": {
+            "component": "stat",
+            "_label": "Dozens",
+            "value": 10
+          },
+          "trays": {
+            "component": "stat",
+            "_label": "Trays",
+            "value": 2
+          },
+          "unpaid": {
+            "component": "stat",
+            "_label": "Not paid",
+            "value": 2
+          }
+        }
+      },
+      "slots": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "s0700": {
+            "component": "card",
+            "_title": "07:00 – 08:00",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "orders": {
+                "component": "list",
+                "divided": true,
+                "overflow": "visible",
+                "rowHeight": "xl",
+                "row": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center"
+                  },
+                  "children": {
+                    "what": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "column",
+                        "gap": "none"
+                      },
+                      "children": {
+                        "who": {
+                          "component": "text",
+                          "textRole": "label",
+                          "<-_text": "$row.who"
+                        },
+                        "items": {
+                          "component": "text",
+                          "textRole": "caption",
+                          "<-_text": "$row.items"
+                        }
+                      },
+                      "placement": {
+                        "grow": 1,
+                        "minWidth": "0"
+                      }
+                    },
+                    "state": {
+                      "component": "badge",
+                      "<-_text": "$row.status",
+                      "<-tone": "$row.tone"
+                    }
+                  }
+                },
+                "items": [
+                  {
+                    "id": "a1",
+                    "status": "Ready",
+                    "tone": "success",
+                    "who": "Hollis Dental",
+                    "items": "3 dz bagels, cream cheese"
+                  },
+                  {
+                    "id": "a2",
+                    "status": "Picked up",
+                    "tone": "neutral",
+                    "who": "J. Marsh",
+                    "items": "1 dz croissants"
+                  }
+                ]
+              }
+            }
+          },
+          "s0800": {
+            "component": "card",
+            "_title": "08:00 – 09:00",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "orders": {
+                "component": "list",
+                "divided": true,
+                "overflow": "visible",
+                "rowHeight": "xl",
+                "row": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center"
+                  },
+                  "children": {
+                    "what": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "column",
+                        "gap": "none"
+                      },
+                      "children": {
+                        "who": {
+                          "component": "text",
+                          "textRole": "label",
+                          "<-_text": "$row.who"
+                        },
+                        "items": {
+                          "component": "text",
+                          "textRole": "caption",
+                          "<-_text": "$row.items"
+                        }
+                      },
+                      "placement": {
+                        "grow": 1,
+                        "minWidth": "0"
+                      }
+                    },
+                    "state": {
+                      "component": "badge",
+                      "<-_text": "$row.status",
+                      "<-tone": "$row.tone"
+                    }
+                  }
+                },
+                "items": [
+                  {
+                    "id": "b1",
+                    "status": "Ready",
+                    "tone": "success",
+                    "who": "Cedar Elementary",
+                    "items": "2 trays muffins"
+                  },
+                  {
+                    "id": "b2",
+                    "status": "Baking",
+                    "tone": "warning",
+                    "who": "R. Alvarez",
+                    "items": "2 dz donuts · not paid"
+                  },
+                  {
+                    "id": "b3",
+                    "status": "Ready",
+                    "tone": "success",
+                    "who": "T. Nguyen",
+                    "items": "sourdough × 3"
+                  }
+                ]
+              }
+            }
+          },
+          "s1100": {
+            "component": "card",
+            "_title": "11:00 – 12:00",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "orders": {
+                "component": "list",
+                "divided": true,
+                "overflow": "visible",
+                "rowHeight": "xl",
+                "row": {
+                  "component": "panel",
+                  "padding": "none",
+                  "layout": {
+                    "type": "row",
+                    "gap": "sm",
+                    "align": "center"
+                  },
+                  "children": {
+                    "what": {
+                      "component": "panel",
+                      "padding": "none",
+                      "layout": {
+                        "type": "column",
+                        "gap": "none"
+                      },
+                      "children": {
+                        "who": {
+                          "component": "text",
+                          "textRole": "label",
+                          "<-_text": "$row.who"
+                        },
+                        "items": {
+                          "component": "text",
+                          "textRole": "caption",
+                          "<-_text": "$row.items"
+                        }
+                      },
+                      "placement": {
+                        "grow": 1,
+                        "minWidth": "0"
+                      }
+                    },
+                    "state": {
+                      "component": "badge",
+                      "<-_text": "$row.status",
+                      "<-tone": "$row.tone"
+                    }
+                  }
+                },
+                "items": [
+                  {
+                    "id": "c1",
+                    "status": "Decorating",
+                    "tone": "info",
+                    "who": "Brightline Office",
+                    "items": "4 dz cookies"
+                  },
+                  {
+                    "id": "c2",
+                    "status": "Decorating",
+                    "tone": "info",
+                    "who": "M. Duval",
+                    "items": "birthday cake, 8 in · not paid"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print pickup tags",
+            "icon": "printer"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New pre-order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children.date.value",
+      "description": "The pickup day shown"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The day's orders, dozens, trays and those not paid"
+    },
+    {
+      "path": "children.slots.children",
+      "description": "One card per pickup slot: its _title the time, children.orders.items its orders { id, who, items, status, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Take a new pre-order"
+    }
+  ],
+  "summary": "A day's pre-orders by pickup time: each slot with its orders, what is in them, paid or not, and ready or not",
+  "category": "data",
+  "purposes": [
+    "see pre-orders by pickup time",
+    "check which orders are ready for pickup",
+    "plan a day of customer pickups"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b7b080ccea9d097c39ad1a1dfb75578ee06b145fbfcd49b26bb0176943999136"
+  }
+}

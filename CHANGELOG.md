@@ -14,6 +14,8 @@
   a node the part brings (the spreadsheet editor's toolbar after Undo) was written whole and replaced that node. It now
   descends along the document with its composed parts expanded (`expandComposed`). Test:
   `src/stateui/browser/documentUpdate.test.ts`.
+- **Library seed 4 takes twelve composed parts for an auto repair shop, a bakery and an accounting firm**
+  (`universal.composed.bundle` 1.9.0). Test: `src/seed.test.ts`.
 - **Library seed 4 takes two composed parts for a plumber and a daycare** (`universal.composed.bundle` 1.8.0): the
   takeoff on a plan and the staffing schedule against ratios. Test: `src/seed.test.ts`.
 - **Library seed 4 takes eleven composed parts for farms, a vending operator and a uniform service**

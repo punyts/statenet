@@ -1,0 +1,229 @@
+{
+  "@part": {
+    "id": "3fed2401-cbf8-5c52-920c-56dfa4de314c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Labor guide"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2019 Arden Tamarack LX · 2.0 L · AWD · 84,210 mi"
+          }
+        }
+      },
+      "find": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "search": {
+            "component": "searchBox",
+            "_label": "Find a job",
+            "value": "brake",
+            "placement": {
+              "grow": 1,
+              "minWidth": "14rem"
+            }
+          },
+          "system": {
+            "component": "selectField",
+            "_label": "System",
+            "options": {
+              "all": {
+                "_label": "All systems"
+              },
+              "brakes": {
+                "_label": "Brakes"
+              },
+              "engine": {
+                "_label": "Engine"
+              },
+              "steering": {
+                "_label": "Steering and suspension"
+              },
+              "hvac": {
+                "_label": "Heating and A/C"
+              }
+            },
+            "value": "brakes",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "times": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "op": {
+            "_title": "Operation",
+            "field": "op",
+            "width": "3fr"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "skill": {
+            "_title": "Skill",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "labor": {
+            "_title": "Labor",
+            "field": "labor",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "inc": {
+            "_title": "Includes",
+            "field": "inc",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "o1",
+            "op": "Front pads, replace",
+            "hours": 1.1,
+            "status": "B",
+            "tone": "neutral",
+            "labor": 159.5,
+            "inc": "Both sides, bed in"
+          },
+          {
+            "id": "o2",
+            "op": "Front rotors and pads, replace",
+            "hours": 1.6,
+            "status": "B",
+            "tone": "neutral",
+            "labor": 232,
+            "inc": "Both sides, clean hubs"
+          },
+          {
+            "id": "o3",
+            "op": "Rear pads, replace",
+            "hours": 1.3,
+            "status": "B",
+            "tone": "neutral",
+            "labor": 188.5,
+            "inc": "Electric park brake service mode"
+          },
+          {
+            "id": "o4",
+            "op": "Front caliper, replace one",
+            "hours": 1,
+            "status": "B",
+            "tone": "neutral",
+            "labor": 145,
+            "inc": "Bleed that wheel"
+          },
+          {
+            "id": "o5",
+            "op": "Brake fluid, flush",
+            "hours": 0.8,
+            "status": "C",
+            "tone": "success",
+            "labor": 116,
+            "inc": "All four wheels"
+          },
+          {
+            "id": "o6",
+            "op": "ABS wheel speed sensor, front, replace",
+            "hours": 0.7,
+            "status": "A",
+            "tone": "warning",
+            "labor": 101.5,
+            "inc": "Clear codes, road test"
+          }
+        ]
+      },
+      "rate": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Labor rate $145.00 an hour. Skill: A diagnosis-level, B general repair, C maintenance."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add to repair order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.sub._text",
+      "description": "The vehicle the times are for"
+    },
+    {
+      "path": "children.find.children.search.value",
+      "description": "The job searched for"
+    },
+    {
+      "path": "children.find.children.system.value",
+      "description": "The vehicle system shown"
+    },
+    {
+      "path": "children.times.items",
+      "description": "The operations: records { id, op, hours, status (skill), tone, labor, inc }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add the selected operations to the repair order"
+    }
+  ],
+  "summary": "Labor times for a vehicle: operations by system with their book hours, skill level and what each includes",
+  "category": "data",
+  "purposes": [
+    "look up book labor hours for a repair",
+    "price labor on an estimate from a labor guide",
+    "find the operations for a vehicle system"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2a1d0054313dc5b60fec2c87e11431c55b6bb801bc4a7556563943a80a0b805d"
+  }
+}

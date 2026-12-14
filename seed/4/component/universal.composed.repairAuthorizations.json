@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "b7f23554-afdd-54c1-af9b-4455e89e6076",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "period": {
+            "component": "dateRangeField",
+            "_label": "Period",
+            "placement": {
+              "grow": 1,
+              "minWidth": "14rem"
+            }
+          },
+          "status": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "all": {
+                "_label": "All repair orders"
+              },
+              "over": {
+                "_label": "Over the estimate"
+              },
+              "missing": {
+                "_label": "Missing an authorisation"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "record": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ro": {
+            "_title": "RO",
+            "field": "ro"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer",
+            "width": "2fr"
+          },
+          "estimate": {
+            "_title": "Estimate",
+            "field": "estimate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "authorised": {
+            "_title": "Authorised",
+            "field": "authorised",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "how": {
+            "_title": "How",
+            "field": "how",
+            "width": "2fr"
+          },
+          "parts": {
+            "_title": "Old parts",
+            "field": "parts"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ro": "10482",
+            "customer": "Priya Natarajan",
+            "estimate": 657.6,
+            "authorised": 894,
+            "how": "Signed 08:12; text link 11:40",
+            "parts": "Declined",
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "ro": "10481",
+            "customer": "Gordon Pike",
+            "estimate": 389,
+            "authorised": 389,
+            "how": "Signed at the counter 07:55",
+            "parts": "Returned",
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "ro": "10479",
+            "customer": "Lucia Ferreira",
+            "estimate": 1240,
+            "authorised": 1460,
+            "how": "Phone 14:05, taken by D. Moss",
+            "parts": "Declined",
+            "status": "Unsigned",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "ro": "10476",
+            "customer": "Westbrook Landscaping",
+            "estimate": 2310,
+            "authorised": 2310,
+            "how": "Fleet PO 7781",
+            "parts": "Core return",
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "ro": "10474",
+            "customer": "Sam Okafor",
+            "estimate": 180,
+            "authorised": 0,
+            "how": "None recorded",
+            "parts": "—",
+            "status": "Missing",
+            "tone": "danger"
+          }
+        ]
+      },
+      "keep": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Each record keeps the estimate as signed, every added authorisation with its time, method and who took it, and the old parts offer. Kept three years."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children.period.value",
+      "description": "The period shown"
+    },
+    {
+      "path": "children.record.items",
+      "description": "The repair orders: records { id, ro, customer, estimate, authorised, how, parts, status, tone }"
+    },
+    {
+      "path": "children.record.on.select",
+      "description": "A repair order picked: open its estimate and authorisations"
+    }
+  ],
+  "summary": "The repair act record of each repair order: the written estimate, who authorised what, how and when, and old parts",
+  "category": "data",
+  "purposes": [
+    "keep the written estimate and authorisation of each repair",
+    "show when and how a customer approved more work",
+    "record replaced parts offered back to the customer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:af2b8439dbaef21ed4252422bcd421737edf4110e89f1de327640b44ca41968e"
+  }
+}

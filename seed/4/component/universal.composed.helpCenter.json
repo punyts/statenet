@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "499905b5-0068-5e41-b1c0-51873903ff49",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "lg"
+    },
+    "children": {
+      "hero": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "title": {
+            "component": "text",
+            "element": "h2",
+            "textRole": "title",
+            "_text": "How can we help?"
+          },
+          "search": {
+            "component": "searchBox",
+            "_label": "Search the help center"
+          }
+        }
+      },
+      "topics": {
+        "component": "recordGrid",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 9)"
+          }
+        },
+        "row": {
+          "component": "panel",
+          "bordered": true,
+          "padding": "md",
+          "layout": {
+            "type": "column",
+            "gap": "sm"
+          },
+          "children": {
+            "name": {
+              "component": "text",
+              "textRole": "label",
+              "<-_text": "$row.name"
+            },
+            "about": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.about"
+            },
+            "count": {
+              "component": "badge",
+              "tone": "neutral",
+              "<-_text": "$row.count"
+            }
+          }
+        },
+        "records": [
+          {
+            "id": "t1",
+            "name": "Getting started",
+            "about": "Your portal, your team and the first upload",
+            "count": "8 articles"
+          },
+          {
+            "id": "t2",
+            "name": "Documents and uploads",
+            "about": "What to send, how to scan, where it goes",
+            "count": "14 articles"
+          },
+          {
+            "id": "t3",
+            "name": "Tax returns",
+            "about": "Organizers, extensions, signing and refunds",
+            "count": "19 articles"
+          },
+          {
+            "id": "t4",
+            "name": "Bookkeeping",
+            "about": "Bank feeds, receipts and monthly reports",
+            "count": "11 articles"
+          },
+          {
+            "id": "t5",
+            "name": "Payroll",
+            "about": "Pay runs, new hires and year-end forms",
+            "count": "9 articles"
+          },
+          {
+            "id": "t6",
+            "name": "Billing",
+            "about": "Invoices, payment methods and fees",
+            "count": "6 articles"
+          }
+        ]
+      },
+      "popular": {
+        "component": "card",
+        "_title": "Most read",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "title": {
+                "_title": "Article",
+                "field": "title",
+                "width": "3fr"
+              },
+              "topic": {
+                "_title": "Topic",
+                "field": "topic"
+              }
+            },
+            "items": [
+              {
+                "id": "a1",
+                "title": "Which documents do I need for my return?",
+                "topic": "Tax returns"
+              },
+              {
+                "id": "a2",
+                "title": "Signing your e-file authorization",
+                "topic": "Tax returns"
+              },
+              {
+                "id": "a3",
+                "title": "Connecting a bank account",
+                "topic": "Bookkeeping"
+              },
+              {
+                "id": "a4",
+                "title": "When will my refund arrive?",
+                "topic": "Tax returns"
+              }
+            ]
+          }
+        }
+      },
+      "contact": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "ask": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Did not find it?"
+          },
+          "go": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Ask us a question"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.hero.children.search.value",
+      "description": "The search entered"
+    },
+    {
+      "path": "children.topics.records",
+      "description": "The topics: records { id, name, about, count }"
+    },
+    {
+      "path": "children.topics.row.on.press",
+      "description": "A topic pressed: open its articles"
+    },
+    {
+      "path": "children.popular.children.list.items",
+      "description": "The most read articles { id, title, topic }"
+    },
+    {
+      "path": "children.contact.children.go.on.press",
+      "description": "Open a new request"
+    }
+  ],
+  "summary": "A knowledge base home: a search, the topics as cards with their article counts, and the most read articles",
+  "category": "content",
+  "purposes": [
+    "show a knowledge base home page",
+    "search help articles",
+    "browse help topics as cards"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:41fe09d85458feb4e1b12bf8b4c156dd4305043f177777ef38a94c741bfd5b8e"
+  }
+}

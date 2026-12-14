@@ -1,0 +1,277 @@
+{
+  "@part": {
+    "id": "1784af82-0601-5d20-9c2d-a3a537ff110a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "stepper": {
+        "component": "stepper",
+        "active": "send",
+        "completed": [
+          "findings",
+          "estimate"
+        ],
+        "steps": {
+          "findings": {
+            "_label": "Findings"
+          },
+          "estimate": {
+            "_label": "Estimate"
+          },
+          "send": {
+            "_label": "Send"
+          }
+        }
+      },
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "RO 10482 · Priya Natarajan"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2019 Arden Tamarack LX · 2.0 L · AWD · 84,210 mi"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "red": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 need attention now"
+          },
+          "yellow": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 soon"
+          },
+          "green": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "21 good"
+          }
+        }
+      },
+      "work": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Recommended",
+            "field": "item",
+            "width": "2fr"
+          },
+          "urgency": {
+            "_title": "Urgency",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "photos": {
+            "_title": "Photos",
+            "field": "photos",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "w1",
+            "item": "Front pads and rotors, 2 mm left",
+            "status": "Now",
+            "tone": "danger",
+            "photos": 2,
+            "price": 512.6
+          },
+          {
+            "id": "w2",
+            "item": "Check engine light: misfire, cylinder 3",
+            "status": "Now",
+            "tone": "danger",
+            "photos": 1,
+            "price": 145
+          },
+          {
+            "id": "w3",
+            "item": "Brake fluid, moisture 3 %",
+            "status": "Soon",
+            "tone": "warning",
+            "photos": 1,
+            "price": 145.9
+          },
+          {
+            "id": "w4",
+            "item": "Engine air filter",
+            "status": "Soon",
+            "tone": "warning",
+            "photos": 1,
+            "price": 48.5
+          },
+          {
+            "id": "w5",
+            "item": "Wiper blades",
+            "status": "Soon",
+            "tone": "warning",
+            "photos": 0,
+            "price": 42
+          }
+        ]
+      },
+      "total": {
+        "component": "text",
+        "textRole": "label",
+        "_text": "Estimate $894.00 before tax · parts warranty 24 months or 24,000 mi"
+      },
+      "how": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "label": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Send by"
+          },
+          "choice": {
+            "component": "segmented",
+            "_label": "Send by",
+            "value": "text",
+            "options": {
+              "text": {
+                "_label": "Text"
+              },
+              "email": {
+                "_label": "Email"
+              },
+              "both": {
+                "_label": "Both"
+              }
+            }
+          }
+        }
+      },
+      "to": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "phone": {
+            "component": "textField",
+            "_label": "Mobile",
+            "value": "(503) 555-0142"
+          },
+          "email": {
+            "component": "textField",
+            "_label": "Email",
+            "value": "priya.n@example.com"
+          }
+        }
+      },
+      "message": {
+        "component": "textareaField",
+        "_label": "Message",
+        "rows": 3,
+        "value": "Hi Priya, your Tamarack's inspection is ready. Two items need attention today. Review the photos and approve the work here: {link}"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "back": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Back"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the customer",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.stepper.active",
+      "description": "The step shown: findings, estimate or send"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "The inspection items counted by urgency"
+    },
+    {
+      "path": "children.work.items",
+      "description": "The recommended work: records { id, item, status (urgency), tone, photos, price }"
+    },
+    {
+      "path": "children.how.children.choice.value",
+      "description": "How the link is sent: text, email or both"
+    },
+    {
+      "path": "children.message.value",
+      "description": "The message, with {link} where the approval link goes"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the inspection and estimate for approval"
+    }
+  ],
+  "summary": "Sending an inspection and estimate to the customer: the findings by urgency, the work priced, and a text or email",
+  "category": "forms",
+  "purposes": [
+    "send a vehicle inspection to the customer",
+    "text an estimate to a customer for approval",
+    "show inspection findings by urgency"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:13fba0ca5efb65128645a5360588ac012dad4c7f3e2ed83c1710c41082f9d8ca"
+  }
+}

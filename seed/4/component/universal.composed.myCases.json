@@ -1,0 +1,189 @@
+{
+  "@part": {
+    "id": "9df3d2eb-1f1a-51c1-9504-e1a327392973",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "justify": "between"
+        },
+        "children": {
+          "title": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "My requests"
+              },
+              "who": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Hartwell Ceramics LLC"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New request",
+            "icon": "plus"
+          }
+        }
+      },
+      "show": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "label": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Show"
+          },
+          "choice": {
+            "component": "segmented",
+            "_label": "Show",
+            "value": "open",
+            "options": {
+              "open": {
+                "_label": "Open"
+              },
+              "closed": {
+                "_label": "Closed"
+              },
+              "all": {
+                "_label": "All"
+              }
+            }
+          }
+        }
+      },
+      "cases": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "number": {
+            "_title": "Number",
+            "field": "number"
+          },
+          "subject": {
+            "_title": "Subject",
+            "field": "subject",
+            "width": "3fr"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "updated": {
+            "_title": "Last update",
+            "field": "updated"
+          },
+          "owner": {
+            "_title": "With",
+            "field": "owner"
+          }
+        },
+        "items": [
+          {
+            "id": "k1",
+            "number": "R-2291",
+            "subject": "Missing 1099 from a customer for 2026",
+            "status": "Waiting on you",
+            "tone": "warning",
+            "updated": "Today 10:14",
+            "owner": "Mara Lindqvist"
+          },
+          {
+            "id": "k2",
+            "number": "R-2284",
+            "subject": "Question about the Q4 estimated payment",
+            "status": "In progress",
+            "tone": "info",
+            "updated": "Yesterday",
+            "owner": "Owen Castle"
+          },
+          {
+            "id": "k3",
+            "number": "R-2270",
+            "subject": "Add a new employee to payroll",
+            "status": "In progress",
+            "tone": "info",
+            "updated": "9 Dec",
+            "owner": "Payroll team"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "We answer within one business day. Requests waiting on you close after 14 days."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.title.children.who._text",
+      "description": "The customer signed in"
+    },
+    {
+      "path": "children.show.children.choice.value",
+      "description": "The requests shown: open, closed or all"
+    },
+    {
+      "path": "children.cases.items",
+      "description": "The customer's requests: records { id, number, subject, status, tone, updated, owner }"
+    },
+    {
+      "path": "children.cases.on.select",
+      "description": "A request picked: open its thread"
+    },
+    {
+      "path": "children.head.children.add.on.press",
+      "description": "Open a new request"
+    }
+  ],
+  "summary": "A customer's own requests in a portal: each with its status, last update and who has it, and a new request",
+  "category": "data",
+  "purposes": [
+    "show a customer their own support requests",
+    "let a client follow their open cases",
+    "open a new request from a portal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:65ec57d845c13f6b84d41d70d37282f026f5ff67d5647bf26191c7c50f30942d"
+  }
+}

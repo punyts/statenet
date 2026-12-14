@@ -1,0 +1,230 @@
+{
+  "@part": {
+    "id": "bc3b5819-dfb3-51f8-9c17-f8f52937e0fb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "engagement": {
+            "component": "selectField",
+            "_label": "Engagement",
+            "options": {
+              "all": {
+                "_label": "All engagements"
+              },
+              "t26": {
+                "_label": "2026 tax returns"
+              },
+              "a26": {
+                "_label": "2026 audit · Brookfield Supply"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "14rem"
+            }
+          },
+          "status": {
+            "component": "selectField",
+            "_label": "Status",
+            "options": {
+              "open": {
+                "_label": "Not received"
+              },
+              "all": {
+                "_label": "All"
+              },
+              "over": {
+                "_label": "Overdue"
+              }
+            },
+            "value": "open",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "asked": {
+            "component": "stat",
+            "_label": "Requested",
+            "value": 86
+          },
+          "received": {
+            "component": "stat",
+            "_label": "Received",
+            "value": 61
+          },
+          "over": {
+            "component": "stat",
+            "_label": "Overdue",
+            "value": 9
+          },
+          "done": {
+            "component": "stat",
+            "_label": "Clients complete",
+            "value": 12
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "client": {
+            "_title": "Client",
+            "field": "client",
+            "width": "2fr"
+          },
+          "doc": {
+            "_title": "Document",
+            "field": "doc",
+            "width": "2fr"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "nudges": {
+            "_title": "Reminders",
+            "field": "nudges",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "d1",
+            "client": "Brookfield Supply",
+            "doc": "Bank confirmations, all accounts",
+            "due": "9 Jan 2027",
+            "status": "Requested",
+            "tone": "neutral",
+            "nudges": 0
+          },
+          {
+            "id": "d2",
+            "client": "Brookfield Supply",
+            "doc": "Fixed asset additions over $5,000",
+            "due": "9 Jan 2027",
+            "status": "Partly received",
+            "tone": "info",
+            "nudges": 1
+          },
+          {
+            "id": "d3",
+            "client": "Elena and Marc Duval",
+            "doc": "Brokerage 1099 composite",
+            "due": "11 Dec 2026",
+            "status": "Overdue",
+            "tone": "danger",
+            "nudges": 2
+          },
+          {
+            "id": "d4",
+            "client": "Hartwell Ceramics LLC",
+            "doc": "Year-end inventory count",
+            "due": "5 Jan 2027",
+            "status": "Requested",
+            "tone": "neutral",
+            "nudges": 0
+          },
+          {
+            "id": "d5",
+            "client": "Gus Petrakis",
+            "doc": "Childcare provider tax ID",
+            "due": "8 Dec 2026",
+            "status": "Overdue",
+            "tone": "danger",
+            "nudges": 3
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "remind": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send reminders",
+            "icon": "send"
+          },
+          "request": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Request documents",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children.engagement.value",
+      "description": "The engagement shown"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The items requested, received and overdue, and clients complete"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The requests: records { id, client, doc, due, status, tone, nudges }"
+    },
+    {
+      "path": "children.actions.children.remind.on.press",
+      "description": "Remind the clients of the selected requests"
+    }
+  ],
+  "summary": "Documents asked of clients: what was asked, when it is due, received or not, and the reminders sent",
+  "category": "data",
+  "purposes": [
+    "track documents requested from clients",
+    "chase clients for overdue documents",
+    "see which requested items were received"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b20a9c5f95301aaf2bc11438f9a65fad71cad39b27cc54d5e9ded4faaca1225b"
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "@part": {
+    "id": "b6e5395d-393c-530d-8936-9b912924e8ff",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Parts catalog"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2019 Arden Tamarack LX · 2.0 L · AWD · 84,210 mi"
+          }
+        }
+      },
+      "body": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "cats": {
+            "component": "tree",
+            "key": "id",
+            "parentField": "parent",
+            "labelField": "label",
+            "expanded": [
+              "brakes"
+            ],
+            "selectable": "single",
+            "records": [
+              {
+                "id": "brakes",
+                "label": "Brakes"
+              },
+              {
+                "id": "pads",
+                "parent": "brakes",
+                "label": "Pads"
+              },
+              {
+                "id": "rotors",
+                "parent": "brakes",
+                "label": "Rotors"
+              },
+              {
+                "id": "calipers",
+                "parent": "brakes",
+                "label": "Calipers"
+              },
+              {
+                "id": "filters",
+                "label": "Filters"
+              },
+              {
+                "id": "ignition",
+                "label": "Ignition"
+              },
+              {
+                "id": "suspension",
+                "label": "Suspension"
+              }
+            ]
+          },
+          "list": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "placement": {
+              "span": 2
+            },
+            "children": {
+              "find": {
+                "component": "searchBox",
+                "_label": "Search parts"
+              },
+              "parts": {
+                "component": "table",
+                "key": "id",
+                "stackBelow": "sm",
+                "columns": {
+                  "part": {
+                    "_title": "Part",
+                    "field": "part",
+                    "width": "2fr"
+                  },
+                  "brand": {
+                    "_title": "Brand",
+                    "field": "brand"
+                  },
+                  "number": {
+                    "_title": "Number",
+                    "field": "number"
+                  },
+                  "price": {
+                    "_title": "Price",
+                    "field": "price",
+                    "format": "currency",
+                    "currency": "USD",
+                    "align": "end"
+                  },
+                  "stock": {
+                    "_title": "Stock",
+                    "field": "status",
+                    "cell": {
+                      "component": "badge",
+                      "<-_text": "$row.status",
+                      "<-tone": "$row.tone"
+                    }
+                  }
+                },
+                "items": [
+                  {
+                    "id": "p1",
+                    "part": "Front pads, ceramic",
+                    "brand": "Stopline",
+                    "number": "SL-1874C",
+                    "price": 64.9,
+                    "status": "On the shelf",
+                    "tone": "success"
+                  },
+                  {
+                    "id": "p2",
+                    "part": "Front pads, semi-metallic",
+                    "brand": "Stopline",
+                    "number": "SL-1874M",
+                    "price": 52.4,
+                    "status": "Today 2 pm",
+                    "tone": "info"
+                  },
+                  {
+                    "id": "p3",
+                    "part": "Front pads, ceramic",
+                    "brand": "Northcoast OE",
+                    "number": "NC-45022",
+                    "price": 89,
+                    "status": "Tomorrow",
+                    "tone": "warning"
+                  },
+                  {
+                    "id": "p4",
+                    "part": "Front pad hardware kit",
+                    "brand": "Stopline",
+                    "number": "SL-H5521",
+                    "price": 14.75,
+                    "status": "On the shelf",
+                    "tone": "success"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add to repair order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.sub._text",
+      "description": "The vehicle the parts fit"
+    },
+    {
+      "path": "children.body.children.cats.records",
+      "description": "The categories: records { id, parent?, label }"
+    },
+    {
+      "path": "children.body.children.list.children.parts.items",
+      "description": "The parts that fit: records { id, part, brand, number, price, status (stock), tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add the selected parts to the repair order"
+    }
+  ],
+  "summary": "Parts that fit a vehicle: categories in a tree, and each part with its brand, number, price and stock",
+  "category": "data",
+  "purposes": [
+    "find parts that fit a vehicle",
+    "browse a parts catalog by category",
+    "add a catalog part to a repair order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3f34051c344f2b9743b6ff99d8633b40a3aeff7dec4b7c82d2f8e1684cc94680"
+  }
+}

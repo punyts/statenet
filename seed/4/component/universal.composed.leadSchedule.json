@@ -1,0 +1,220 @@
+{
+  "@part": {
+    "id": "5ae4634b-24c1-52ec-b9db-8ded5d1a4f97",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "A · Cash and cash equivalents"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Brookfield Supply · year ended 31 Dec 2026 · materiality $85,000"
+          }
+        }
+      },
+      "signoff": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "prep": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Prepared · JL 6 Jan"
+          },
+          "rev": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Review open"
+          }
+        }
+      },
+      "lead": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "account": {
+            "_title": "Account",
+            "field": "account",
+            "width": "2fr"
+          },
+          "ref": {
+            "_title": "Ref",
+            "field": "ref"
+          },
+          "prior": {
+            "_title": "Prior year",
+            "field": "prior",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "unadj": {
+            "_title": "Unadjusted",
+            "field": "unadj",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "adj": {
+            "_title": "Adjustments",
+            "field": "adj",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "final": {
+            "_title": "Final",
+            "field": "final",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "change": {
+            "_title": "Change",
+            "field": "change",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "l1",
+            "account": "1010 Operating checking",
+            "ref": "A-1",
+            "prior": 214305.5,
+            "unadj": 182440.12,
+            "adj": 0,
+            "final": 182440.12,
+            "change": "−14.9 %"
+          },
+          {
+            "id": "l2",
+            "account": "1015 Payroll checking",
+            "ref": "A-2",
+            "prior": 18200,
+            "unadj": 21880,
+            "adj": -1240,
+            "final": 20640,
+            "change": "+13.4 %"
+          },
+          {
+            "id": "l3",
+            "account": "1020 Money market",
+            "ref": "A-3",
+            "prior": 250000,
+            "unadj": 305112.44,
+            "adj": 0,
+            "final": 305112.44,
+            "change": "+22.0 %"
+          },
+          {
+            "id": "l4",
+            "account": "1030 Petty cash",
+            "ref": "A-4",
+            "prior": 500,
+            "unadj": 500,
+            "adj": 0,
+            "final": 500,
+            "change": "0.0 %"
+          },
+          {
+            "id": "lt",
+            "account": "Total, agrees to the trial balance",
+            "ref": "TB",
+            "prior": 483005.5,
+            "unadj": 509932.56,
+            "adj": -1240,
+            "final": 508692.56,
+            "change": "+5.3 %"
+          }
+        ]
+      },
+      "adj": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "AJE 4: outstanding payroll check voided after year end, −$1,240.00."
+      },
+      "tick": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Final balances agreed to bank confirmations (A-1 to A-3) and a count (A-4). Changes over 10 % explained on A-5."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign off as reviewer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The audit area"
+    },
+    {
+      "path": "children.lead.items",
+      "description": "The accounts: records { id, account, ref, prior, unadj, adj, final, change }; the last row is the total"
+    },
+    {
+      "path": "children.lead.on.select",
+      "description": "An account picked: open its workpaper"
+    },
+    {
+      "path": "children.signoff.children",
+      "description": "The preparer and reviewer sign-off"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign off the lead schedule"
+    }
+  ],
+  "summary": "A lead schedule: one audit area's accounts with prior year, unadjusted, adjustments and final, tied to the ledger",
+  "category": "data",
+  "purposes": [
+    "show an audit lead schedule for an account group",
+    "compare final balances to the prior year",
+    "tie account balances to the trial balance and workpapers"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5f47cead7dfd70a402ddd97aabbbf18b4c66cc69228f112ea4433c5988d897cf"
+  }
+}
