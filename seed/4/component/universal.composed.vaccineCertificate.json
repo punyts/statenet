@@ -1,0 +1,305 @@
+{
+  "@part": {
+    "id": "625903c9-6b8c-546c-8f74-cc81c567b50c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "document",
+    "_title": "Rabies vaccination certificate",
+    "_exportName": "Rabies vaccination certificate",
+    "toolbar": {
+      "component": "toolbar",
+      "align": "end",
+      "children": {
+        "print": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Print",
+          "icon": "printer",
+          "on": {
+            "press": {
+              "command": "print",
+              "target": "#vaccineCertificate"
+            }
+          }
+        },
+        "export": {
+          "component": "button",
+          "variant": "outline",
+          "_title": "Export",
+          "icon": "download",
+          "on": {
+            "press": {
+              "command": "export",
+              "target": "#vaccineCertificate"
+            }
+          }
+        }
+      }
+    },
+    "children": {
+      "page": {
+        "component": "page",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "title": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Rabies vaccination certificate"
+              },
+              "by": {
+                "component": "text",
+                "textRole": "label",
+                "_text": "Willow Creek Animal Hospital"
+              },
+              "address": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "218 Larch Avenue · Millbrook · 55021 · (555) 014-2290"
+              }
+            }
+          },
+          "rule": {
+            "component": "divider"
+          },
+          "owner": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Owner"
+          },
+          "ownerList": {
+            "component": "descriptionList",
+            "record": {
+              "name": "Priya Natarajan",
+              "address": "41 Fernhill Road, Millbrook 55021",
+              "phone": "(555) 014-7781"
+            },
+            "items": {
+              "name": {
+                "_term": "Name",
+                "field": "name"
+              },
+              "address": {
+                "_term": "Address",
+                "field": "address"
+              },
+              "phone": {
+                "_term": "Phone",
+                "field": "phone"
+              }
+            }
+          },
+          "animal": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Animal"
+          },
+          "animalList": {
+            "component": "descriptionList",
+            "record": {
+              "name": "Biscuit",
+              "species": "Dog",
+              "breed": "Beagle mix",
+              "sex": "Male, neutered",
+              "colour": "Tan and white",
+              "age": "3 years",
+              "weight": "12.4 kg",
+              "microchip": "985 112 004 377 210"
+            },
+            "items": {
+              "name": {
+                "_term": "Name",
+                "field": "name"
+              },
+              "species": {
+                "_term": "Species",
+                "field": "species"
+              },
+              "breed": {
+                "_term": "Breed",
+                "field": "breed"
+              },
+              "sex": {
+                "_term": "Sex",
+                "field": "sex"
+              },
+              "colour": {
+                "_term": "Colour",
+                "field": "colour"
+              },
+              "age": {
+                "_term": "Age",
+                "field": "age"
+              },
+              "weight": {
+                "_term": "Weight",
+                "field": "weight"
+              },
+              "microchip": {
+                "_term": "Microchip",
+                "field": "microchip"
+              }
+            },
+            "columns": 2,
+            "stackBelow": "sm",
+            "density": "compact",
+            "termWidth": 12
+          },
+          "vaccine": {
+            "component": "text",
+            "element": "h3",
+            "textRole": "heading",
+            "_text": "Vaccine"
+          },
+          "vaccineList": {
+            "component": "descriptionList",
+            "record": {
+              "product": "Rabies vaccine, killed virus",
+              "maker": "Northfield Biologics",
+              "lot": "RB-24817",
+              "lotExpiry": "Aug 2027",
+              "given": "14 Dec 2026",
+              "route": "Subcutaneous, right hind leg",
+              "duration": "3 years",
+              "due": "14 Dec 2029",
+              "tag": "MB-2026-04412"
+            },
+            "items": {
+              "product": {
+                "_term": "Product",
+                "field": "product"
+              },
+              "maker": {
+                "_term": "Manufacturer",
+                "field": "maker"
+              },
+              "lot": {
+                "_term": "Serial or lot",
+                "field": "lot"
+              },
+              "lotExpiry": {
+                "_term": "Lot expires",
+                "field": "lotExpiry"
+              },
+              "given": {
+                "_term": "Given",
+                "field": "given"
+              },
+              "route": {
+                "_term": "Route and site",
+                "field": "route"
+              },
+              "duration": {
+                "_term": "Licensed for",
+                "field": "duration"
+              },
+              "due": {
+                "_term": "Next due",
+                "field": "due"
+              },
+              "tag": {
+                "_term": "Tag number",
+                "field": "tag"
+              }
+            },
+            "columns": 2,
+            "stackBelow": "sm",
+            "density": "compact",
+            "termWidth": 12
+          },
+          "note": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "First vaccination given on or after 12 weeks of age; a booster within one year of the first is considered current for three years."
+          },
+          "signatures": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "lg",
+              "align": "start",
+              "wrap": true
+            },
+            "children": {
+              "vet": {
+                "component": "panel",
+                "padding": "none",
+                "layout": {
+                  "type": "column",
+                  "gap": "none"
+                },
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "0"
+                },
+                "children": {
+                  "space": {
+                    "component": "panel",
+                    "padding": "lg",
+                    "children": {}
+                  },
+                  "line": {
+                    "component": "divider"
+                  },
+                  "who": {
+                    "component": "text",
+                    "textRole": "caption",
+                    "_text": "Dr. Hannah Weiss, DVM · licence 31872 · 14 Dec 2026"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.page.children.head",
+      "description": "The clinic's name and address: link the texts with <-_text"
+    },
+    {
+      "path": "children.page.children.ownerList.record",
+      "description": "The owner: link it with <-record to { name, address, phone }"
+    },
+    {
+      "path": "children.page.children.animalList.record",
+      "description": "The animal: link it with <-record to { name, species, breed, sex, colour, age, weight, microchip }"
+    },
+    {
+      "path": "children.page.children.vaccineList.record",
+      "description": "The vaccine given: { product, maker, lot, lotExpiry, given, route, duration, due, tag }; due follows from given and duration"
+    },
+    {
+      "path": "children.page.children.signatures.children.vet.children.who._text",
+      "description": "The vet who signs, with their licence number and the date"
+    }
+  ],
+  "summary": "A vaccination certificate on a paper page: the owner, the animal, the vaccine and lot, the tag and the vet's signature",
+  "category": "content",
+  "purposes": [
+    "issue a rabies vaccination certificate",
+    "print proof of a pet's vaccination",
+    "show when an animal's vaccine is next due"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:22b54fa9c12eae5056183fd3983a978032658f0108d991eb504497eee017a9ef"
+  }
+}

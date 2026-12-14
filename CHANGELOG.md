@@ -6,6 +6,9 @@
   a node the part brings (the spreadsheet editor's toolbar after Undo) was written whole and replaced that node. It now
   descends along the document with its composed parts expanded (`expandComposed`). Test:
   `src/stateui/browser/documentUpdate.test.ts`.
+- **Library seed 4 takes six composed parts for a veterinary clinic** (`universal.composed.bundle` 1.6.0): the rabies
+  and travel health certificates, the dispensing label, the inpatient treatment sheet, the anesthesia record and a
+  pet's report card. Test: `src/seed.test.ts`.
 - **Library seed 4 takes nine composed parts for a dental office** (`universal.composed.bundle` 1.5.0): the tooth
   chart, perio chart, clinical images, visit coding, eligibility check, prescription entry, controlled substance
   signing, note signing and chart access audit. Test: `src/seed.test.ts`.

@@ -1,0 +1,388 @@
+{
+  "@part": {
+    "id": "1c9376ce-8e66-584c-bc8d-99685350feed",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "who": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Biscuit, Beagle mix, 12.4 kg"
+              },
+              "detail": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Dental cleaning with two extractions · Dr. Hannah Weiss, anesthesia by Kim Morales"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "asa": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "ASA II"
+          }
+        }
+      },
+      "drugs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time",
+            "width": "5rem"
+          },
+          "drug": {
+            "_title": "Drug",
+            "field": "drug",
+            "width": "2fr"
+          },
+          "dose": {
+            "_title": "Dose",
+            "field": "dose"
+          },
+          "amount": {
+            "_title": "Given",
+            "field": "amount"
+          },
+          "route": {
+            "_title": "Route",
+            "field": "route",
+            "hideBelow": "md"
+          }
+        },
+        "items": [
+          {
+            "id": "d1",
+            "time": "09:10",
+            "drug": "Dexmedetomidine",
+            "dose": "5 µg/kg",
+            "amount": "0.12 mL",
+            "route": "IM"
+          },
+          {
+            "id": "d2",
+            "time": "09:10",
+            "drug": "Butorphanol",
+            "dose": "0.2 mg/kg",
+            "amount": "0.25 mL",
+            "route": "IM"
+          },
+          {
+            "id": "d3",
+            "time": "09:38",
+            "drug": "Propofol",
+            "dose": "3 mg/kg",
+            "amount": "3.7 mL",
+            "route": "IV"
+          },
+          {
+            "id": "d4",
+            "time": "09:40",
+            "drug": "Isoflurane in oxygen",
+            "dose": "1.5–2 %",
+            "amount": "1 L/min",
+            "route": "Inhaled"
+          }
+        ]
+      },
+      "vitals": {
+        "component": "chart",
+        "type": "line",
+        "x": "time",
+        "_title": "Vital signs",
+        "min": 0,
+        "series": {
+          "hr": {
+            "field": "hr",
+            "_label": "Heart rate"
+          },
+          "rr": {
+            "field": "rr",
+            "_label": "Breaths"
+          },
+          "spo2": {
+            "field": "spo2",
+            "_label": "SpO₂ %"
+          },
+          "etco2": {
+            "field": "etco2",
+            "_label": "EtCO₂ mmHg"
+          }
+        },
+        "records": [
+          {
+            "id": "r0",
+            "time": "09:40",
+            "hr": 96,
+            "rr": 14,
+            "spo2": 98,
+            "etco2": 38
+          },
+          {
+            "id": "r5",
+            "time": "09:45",
+            "hr": 97,
+            "rr": 15,
+            "spo2": 98,
+            "etco2": 40
+          },
+          {
+            "id": "r10",
+            "time": "09:50",
+            "hr": 98,
+            "rr": 15,
+            "spo2": 98,
+            "etco2": 41
+          },
+          {
+            "id": "r15",
+            "time": "09:55",
+            "hr": 97,
+            "rr": 15,
+            "spo2": 98,
+            "etco2": 41
+          },
+          {
+            "id": "r20",
+            "time": "10:00",
+            "hr": 94,
+            "rr": 15,
+            "spo2": 98,
+            "etco2": 40
+          },
+          {
+            "id": "r25",
+            "time": "10:05",
+            "hr": 90,
+            "rr": 13,
+            "spo2": 95,
+            "etco2": 39
+          },
+          {
+            "id": "r30",
+            "time": "10:10",
+            "hr": 85,
+            "rr": 12,
+            "spo2": 98,
+            "etco2": 37
+          },
+          {
+            "id": "r35",
+            "time": "10:15",
+            "hr": 80,
+            "rr": 11,
+            "spo2": 98,
+            "etco2": 36
+          },
+          {
+            "id": "r40",
+            "time": "10:20",
+            "hr": 77,
+            "rr": 10,
+            "spo2": 98,
+            "etco2": 35
+          },
+          {
+            "id": "r45",
+            "time": "10:25",
+            "hr": 75,
+            "rr": 10,
+            "spo2": 98,
+            "etco2": 35
+          },
+          {
+            "id": "r50",
+            "time": "10:30",
+            "hr": 75,
+            "rr": 10,
+            "spo2": 98,
+            "etco2": 36
+          },
+          {
+            "id": "r55",
+            "time": "10:35",
+            "hr": 77,
+            "rr": 11,
+            "spo2": 98,
+            "etco2": 37
+          },
+          {
+            "id": "r60",
+            "time": "10:40",
+            "hr": 78,
+            "rr": 12,
+            "spo2": 98,
+            "etco2": 39
+          }
+        ]
+      },
+      "reading": {
+        "component": "card",
+        "_title": "Add a reading",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "fields": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md"
+            },
+            "children": {
+              "hr": {
+                "component": "numberField",
+                "_label": "Heart rate",
+                "value": 78
+              },
+              "rr": {
+                "component": "numberField",
+                "_label": "Breaths",
+                "value": 11
+              },
+              "spo2": {
+                "component": "numberField",
+                "_label": "SpO₂ %",
+                "value": 98
+              },
+              "etco2": {
+                "component": "numberField",
+                "_label": "EtCO₂",
+                "value": 40
+              },
+              "iso": {
+                "component": "numberField",
+                "_label": "Isoflurane %",
+                "value": 1.5
+              },
+              "temp": {
+                "component": "numberField",
+                "_label": "Temp °C",
+                "value": 37.1
+              }
+            }
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Add reading",
+                "icon": "plus"
+              }
+            }
+          }
+        }
+      },
+      "events": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time",
+            "width": "5rem"
+          },
+          "event": {
+            "_title": "Event",
+            "field": "event",
+            "width": "3fr"
+          }
+        },
+        "items": [
+          {
+            "id": "e1",
+            "time": "09:38",
+            "event": "Induction"
+          },
+          {
+            "id": "e2",
+            "time": "09:40",
+            "event": "Intubated, 7.5 mm tube, cuff checked"
+          },
+          {
+            "id": "e3",
+            "time": "10:05",
+            "event": "SpO₂ 95 %, oxygen flow raised"
+          },
+          {
+            "id": "e4",
+            "time": "10:42",
+            "event": "Isoflurane off"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head",
+      "description": "The patient, the procedure, the people and the ASA risk class"
+    },
+    {
+      "path": "children.drugs.items",
+      "description": "The drugs given: records { id, time, drug, dose, amount, route }; controlled drugs also go to the controlled drug log"
+    },
+    {
+      "path": "children.vitals.records",
+      "description": "The readings: records { id, time, hr, rr, spo2, etco2 }, one every five minutes"
+    },
+    {
+      "path": "children.reading.children.actions.children.add.on.press",
+      "description": "Add the reading to the records at the current time"
+    },
+    {
+      "path": "children.events.items",
+      "description": "The events of the anesthesia: records { id, time, event }"
+    }
+  ],
+  "summary": "An anesthesia record: risk, drugs given with doses, vital signs every five minutes on a chart, and the events",
+  "category": "data",
+  "purposes": [
+    "keep an anesthesia record during surgery",
+    "chart heart rate, breathing and oxygen under anesthesia",
+    "log the anesthetic drugs and doses given"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:862f78ffcff807d980c382c1262ceb2ae6eb6b090b21bd6ba0087067d5bbc967"
+  }
+}
