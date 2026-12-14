@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "5e8b7a7f-825b-5762-92df-2b41c4ad2a31",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "fuel": {
+        "component": "segmented",
+        "_label": "Fuel",
+        "value": "all",
+        "options": {
+          "all": {
+            "_label": "All"
+          },
+          "jet": {
+            "_label": "Jet-A"
+          },
+          "avgas": {
+            "_label": "100LL"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "requested": {
+            "_title": "Requested"
+          },
+          "assigned": {
+            "_title": "Assigned"
+          },
+          "fueling": {
+            "_title": "Fueling"
+          },
+          "done": {
+            "_title": "Done"
+          }
+        },
+        "records": [
+          {
+            "id": "u1",
+            "column": "requested",
+            "title": "N72WP · Jet-A",
+            "detail": "Top off · arriving 11:15",
+            "badge": "Additive",
+            "tone": "neutral"
+          },
+          {
+            "id": "u2",
+            "column": "requested",
+            "title": "N61RL · Jet-A",
+            "detail": "150 gal · leaves 14:20",
+            "badge": "Quick turn",
+            "tone": "warning"
+          },
+          {
+            "id": "u3",
+            "column": "assigned",
+            "title": "N905GT · 100LL",
+            "detail": "40 gal · truck 3, Diego",
+            "badge": "Tie-down 12",
+            "tone": "neutral"
+          },
+          {
+            "id": "u4",
+            "column": "fueling",
+            "title": "N418KC · Jet-A",
+            "detail": "300 gal · truck 1, Mia",
+            "badge": "180 gal in",
+            "tone": "info"
+          },
+          {
+            "id": "u5",
+            "column": "done",
+            "title": "N33HB · Jet-A",
+            "detail": "220 gal · truck 1 · 09:50",
+            "badge": "Ticket 7741",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New fuel order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.fuel.value",
+      "description": "The fuel shown"
+    },
+    {
+      "path": "children.board.columns",
+      "description": "The stages of a fuel order"
+    },
+    {
+      "path": "children.board.records",
+      "description": "The orders: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Take a new fuel order"
+    }
+  ],
+  "summary": "Fuel orders on a board: requested, assigned to a truck, fueling and done, each with tail, fuel and gallons",
+  "category": "data",
+  "purposes": [
+    "track aircraft fuel orders from request to done",
+    "assign a fuel order to a truck and line technician",
+    "see the fuel orders waiting on the ramp"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:11e43b846f9bec6fbe97bfc121e4fd006332f55722126b67d411d1d5b07ab052"
+  }
+}

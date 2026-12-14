@@ -1,0 +1,261 @@
+{
+  "@part": {
+    "id": "e3fb738f-759b-5a4c-b7c7-6a166e80bb1d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "stepper": {
+        "component": "stepper",
+        "active": "functional",
+        "completed": [
+          "visit",
+          "clinical"
+        ],
+        "steps": {
+          "visit": {
+            "_label": "Visit"
+          },
+          "clinical": {
+            "_label": "Clinical"
+          },
+          "functional": {
+            "_label": "Functional"
+          },
+          "meds": {
+            "_label": "Medications"
+          },
+          "review": {
+            "_label": "Review"
+          }
+        }
+      },
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Start of care · Ruth Abernathy"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Visit 14 Dec 2026 · Maya Okafor, RN · episode from 14 Dec"
+          }
+        }
+      },
+      "items": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "m1800": {
+            "component": "selectField",
+            "_label": "M1800 Grooming",
+            "options": {
+              "r0": {
+                "_label": "0 · Able, unaided"
+              },
+              "r1": {
+                "_label": "1 · With utensils placed"
+              },
+              "r2": {
+                "_label": "2 · Someone must assist"
+              },
+              "r3": {
+                "_label": "3 · Dependent"
+              }
+            },
+            "value": "r1"
+          },
+          "m1810": {
+            "component": "selectField",
+            "_label": "M1810 Dress upper body",
+            "options": {
+              "r0": {
+                "_label": "0 · Able"
+              },
+              "r1": {
+                "_label": "1 · With clothes laid out"
+              },
+              "r2": {
+                "_label": "2 · Someone must help"
+              },
+              "r3": {
+                "_label": "3 · Dependent"
+              }
+            },
+            "value": "r2"
+          },
+          "m1830": {
+            "component": "selectField",
+            "_label": "M1830 Bathing",
+            "options": {
+              "r0": {
+                "_label": "0 · Independent in shower"
+              },
+              "r1": {
+                "_label": "1 · With devices"
+              },
+              "r2": {
+                "_label": "2 · Intermittent help"
+              },
+              "r3": {
+                "_label": "3 · Needs presence"
+              },
+              "r4": {
+                "_label": "4 · Bathes in bed"
+              },
+              "r5": {
+                "_label": "5 · Dependent"
+              }
+            },
+            "value": "r3"
+          },
+          "m1840": {
+            "component": "selectField",
+            "_label": "M1840 Toilet transferring",
+            "options": {
+              "r0": {
+                "_label": "0 · Able"
+              },
+              "r1": {
+                "_label": "1 · When reminded or assisted"
+              },
+              "r2": {
+                "_label": "2 · Bedside commode"
+              },
+              "r3": {
+                "_label": "3 · Bedpan or urinal"
+              },
+              "r4": {
+                "_label": "4 · Dependent"
+              }
+            },
+            "value": "r1"
+          },
+          "m1850": {
+            "component": "selectField",
+            "_label": "M1850 Transferring",
+            "options": {
+              "r0": {
+                "_label": "0 · Able"
+              },
+              "r1": {
+                "_label": "1 · Minimal help"
+              },
+              "r2": {
+                "_label": "2 · Bears weight, cannot transfer"
+              },
+              "r3": {
+                "_label": "3 · Unable to bear weight"
+              }
+            },
+            "value": "r1"
+          },
+          "m1860": {
+            "component": "selectField",
+            "_label": "M1860 Ambulation",
+            "options": {
+              "r0": {
+                "_label": "0 · Independent"
+              },
+              "r1": {
+                "_label": "1 · With a one-hand device"
+              },
+              "r2": {
+                "_label": "2 · Two-hand device or supervision"
+              },
+              "r3": {
+                "_label": "3 · Supervision at all times"
+              },
+              "r4": {
+                "_label": "4 · Chairfast, wheels self"
+              }
+            },
+            "value": "r2"
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Observation",
+        "rows": 3,
+        "value": "Uses a walker in the home; unsteady on the bathroom threshold. Daughter helps with bathing."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "back": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Back"
+          },
+          "save": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save draft"
+          },
+          "next": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Next: medications",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.stepper.active",
+      "description": "The step shown: visit, clinical, functional, meds or review"
+    },
+    {
+      "path": "children.head.children.name._text",
+      "description": "The assessment kind and patient"
+    },
+    {
+      "path": "children.items.children",
+      "description": "The items of the step, each a scored choice"
+    },
+    {
+      "path": "children.note.value",
+      "description": "The clinician's observation"
+    },
+    {
+      "path": "children.actions.children.next.on.press",
+      "description": "Save the step and go to the next"
+    }
+  ],
+  "summary": "A home health OASIS assessment in steps: the visit, clinical items, functional scores, medications and review",
+  "category": "forms",
+  "purposes": [
+    "complete an OASIS assessment at a home visit",
+    "score a patient's functional status item by item",
+    "step through a start of care assessment"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0508b2359f1acec5c15082ac29e3dbfa512690c07ddbef2d6013639087d3b151"
+  }
+}

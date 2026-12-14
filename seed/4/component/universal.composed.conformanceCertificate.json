@@ -1,0 +1,158 @@
+{
+  "@part": {
+    "id": "ab7d9549-26b0-555f-a7ee-7bea4b458a1a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Certificate of conformance C-26-0412"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Northgate Precision Machining · 14 Dec 2026"
+          }
+        }
+      },
+      "order": {
+        "component": "descriptionList",
+        "record": {
+          "customer": "Brackett Aero Structures",
+          "po": "55-1932, line 1",
+          "part": "AB-2210 actuator bracket, rev C",
+          "qty": "40",
+          "lot": "24-0871",
+          "material": "7075-T7351, heat H-88231, mill cert MC-55102",
+          "processes": "Anodize Type II per MIL-A-8625, Halvorsen Finishing cert HF-7781"
+        },
+        "items": {
+          "customer": {
+            "_term": "Customer",
+            "field": "customer"
+          },
+          "po": {
+            "_term": "Purchase order",
+            "field": "po"
+          },
+          "part": {
+            "_term": "Part and revision",
+            "field": "part"
+          },
+          "qty": {
+            "_term": "Quantity shipped",
+            "field": "qty"
+          },
+          "lot": {
+            "_term": "Lot",
+            "field": "lot"
+          },
+          "material": {
+            "_term": "Material",
+            "field": "material"
+          },
+          "processes": {
+            "_term": "Special processes",
+            "field": "processes"
+          }
+        }
+      },
+      "statement": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "We certify that the parts listed were made and inspected to the drawing, revision and purchase order named, and that the records supporting this are on file and open to the customer."
+      },
+      "sign": {
+        "component": "descriptionList",
+        "record": {
+          "by": "Leah Duarte",
+          "title": "Quality manager",
+          "date": "14 Dec 2026"
+        },
+        "items": {
+          "by": {
+            "_term": "Signed",
+            "field": "by"
+          },
+          "title": {
+            "_term": "Title",
+            "field": "title"
+          },
+          "date": {
+            "_term": "Date",
+            "field": "date"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send with the packing list",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The certificate number"
+    },
+    {
+      "path": "children.order.record",
+      "description": "The shipment's { customer, po, part, qty, lot, material, processes }"
+    },
+    {
+      "path": "children.statement._text",
+      "description": "The conformance statement"
+    },
+    {
+      "path": "children.sign.record",
+      "description": "Who signed: { by, title, date }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the certificate with the shipment"
+    }
+  ],
+  "summary": "A certificate of conformance for a shipment: the order, part, lot and material, the statement and who signed it",
+  "category": "content",
+  "purposes": [
+    "issue a certificate of conformance with a shipment",
+    "state that parts meet the drawing and purchase order",
+    "list the material and process certifications behind a lot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:90b0952f57f408961bbce9954d760be53446a2a8d45662922fae730166133c2c"
+  }
+}

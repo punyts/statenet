@@ -1,0 +1,213 @@
+{
+  "@part": {
+    "id": "7c9ff13c-ec43-5138-a7f4-04d6bcd5302e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Standard cost · AB-2210 rev C"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Rolled 14 Dec 2026 · labour $42.50/h · overhead 75 % of labour"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "cost": {
+            "component": "stat",
+            "_label": "New standard",
+            "value": 226.9,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "was": {
+            "component": "stat",
+            "_label": "Current standard",
+            "value": 214.4,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "change": {
+            "component": "stat",
+            "_label": "Change",
+            "value": 5.8,
+            "_unit": "%"
+          },
+          "price": {
+            "component": "stat",
+            "_label": "Quoted price",
+            "value": 318,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "3fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "align": "end"
+          },
+          "material": {
+            "_title": "Material",
+            "field": "material",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "labour": {
+            "_title": "Labour",
+            "field": "labour",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "overhead": {
+            "_title": "Overhead",
+            "field": "overhead",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "c1",
+            "item": "Actuator bracket assembly, AB-2210 rev C",
+            "qty": "1",
+            "material": 54.5,
+            "labour": 98.5,
+            "overhead": 73.9,
+            "total": 226.9
+          },
+          {
+            "id": "c2",
+            "item": "└ Bracket, machined, 7075-T7351",
+            "qty": "1",
+            "material": 42.1,
+            "labour": 68,
+            "overhead": 51,
+            "total": 161.1
+          },
+          {
+            "id": "c3",
+            "item": "└ Bushing, bronze",
+            "qty": "2",
+            "material": 6.8,
+            "labour": 8.5,
+            "overhead": 6.4,
+            "total": 21.7
+          },
+          {
+            "id": "c4",
+            "item": "└ Fastener kit",
+            "qty": "1",
+            "material": 5.6,
+            "labour": 0,
+            "overhead": 0,
+            "total": 5.6
+          },
+          {
+            "id": "c5",
+            "item": "└ Assemble and inspect",
+            "qty": "0.4 h",
+            "material": 0,
+            "labour": 22,
+            "overhead": 16.5,
+            "total": 38.5
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "set": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make it the standard"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The product rolled up"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The new and current standard, the change and the price"
+    },
+    {
+      "path": "children.lines.items",
+      "description": "The bill rolled up, parent first: records { id, item, qty, material, labour, overhead, total }"
+    },
+    {
+      "path": "children.actions.children.set.on.press",
+      "description": "Make the rolled cost the standard"
+    }
+  ],
+  "summary": "A standard cost rolled up an assembly: each component's material, labour and overhead summed to the parent",
+  "category": "data",
+  "purposes": [
+    "roll up the standard cost of an assembly",
+    "split a product's cost into material, labour and overhead",
+    "compare a new standard cost with the current one"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:665fb4bc2737a843ebc7423a1704cc55bcb29e4fc6e15c8e19dea38d3577cd2a"
+  }
+}

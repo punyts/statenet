@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "db2d979d-e082-5f8a-9b27-8c180c9c66dd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "5-axis 1"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ana Ferreira · second shift"
+          }
+        }
+      },
+      "now": {
+        "component": "card",
+        "_title": "Job 24-0871 · op 20, mill side A",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "part": {
+            "component": "descriptionList",
+            "record": {
+              "part": "AB-2210 bracket, rev C",
+              "due": "Fri 19 Dec",
+              "program": "O2210A, fixture F-14"
+            },
+            "items": {
+              "part": {
+                "_term": "Part",
+                "field": "part"
+              },
+              "due": {
+                "_term": "Due",
+                "field": "due"
+              },
+              "program": {
+                "_term": "Program",
+                "field": "program"
+              }
+            },
+            "stackBelow": "none"
+          },
+          "progress": {
+            "component": "progress",
+            "_label": "18 of 40 good",
+            "value": 18,
+            "max": 40,
+            "showValue": true
+          },
+          "counts": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "gap": "md"
+            },
+            "children": {
+              "good": {
+                "component": "numberField",
+                "_label": "Good",
+                "value": 18
+              },
+              "scrap": {
+                "component": "numberField",
+                "_label": "Scrap",
+                "value": 1
+              }
+            }
+          },
+          "note": {
+            "component": "alert",
+            "tone": "info",
+            "_title": "Setup note",
+            "_text": "Check bore B with the plug gauge every 5th part."
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "pause": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Pause"
+              },
+              "done": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Finish op",
+                "icon": "check"
+              }
+            }
+          }
+        }
+      },
+      "queue": {
+        "component": "card",
+        "_title": "Next at this machine",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "job": {
+                "_title": "Job",
+                "field": "job"
+              },
+              "part": {
+                "_title": "Part",
+                "field": "part",
+                "width": "2fr"
+              },
+              "qty": {
+                "_title": "Qty",
+                "field": "qty",
+                "format": "number",
+                "align": "end"
+              }
+            },
+            "items": [
+              {
+                "id": "q1",
+                "job": "24-0874 · op 30",
+                "part": "AB-2210 side B",
+                "qty": 40
+              },
+              {
+                "id": "q2",
+                "job": "24-0866 · op 10",
+                "part": "Housing, sensor, 6061",
+                "qty": 12
+              },
+              {
+                "id": "q3",
+                "job": "24-0880 · op 20",
+                "part": "Clevis, 17-4 PH",
+                "qty": 25
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The machine"
+    },
+    {
+      "path": "children.now._title",
+      "description": "The job and operation running"
+    },
+    {
+      "path": "children.now.children.progress.value",
+      "description": "Good parts; max is the job quantity"
+    },
+    {
+      "path": "children.now.children.counts.children",
+      "description": "The good and scrap counts entered"
+    },
+    {
+      "path": "children.now.children.actions.children.done.on.press",
+      "description": "Finish the operation and move the job on"
+    },
+    {
+      "path": "children.queue.children.list.items",
+      "description": "The queued jobs: records { id, job, part, qty }"
+    }
+  ],
+  "summary": "An operator's jobs at one machine: the job running with its count, the setup notes, and the jobs queued next",
+  "category": "forms",
+  "purposes": [
+    "show an operator the jobs queued at their machine",
+    "count good and scrap parts on the job running",
+    "start, pause and finish an operation at a machine"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dcc94a50aa0c84faea1b2636fd4341fcf2671b19fa8c941f6d0b902f3c6b84e8"
+  }
+}

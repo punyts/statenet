@@ -1,0 +1,672 @@
+{
+  "@part": {
+    "id": "63108ba5-f5f0-5179-85d1-71819cc99e8c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "bench": {
+            "component": "selectField",
+            "_label": "Bench",
+            "options": {
+              "b1": {
+                "_label": "Bench 1340"
+              },
+              "b2": {
+                "_label": "Bench 1330"
+              }
+            },
+            "value": "b1",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "blast": {
+            "component": "selectField",
+            "_label": "Blast",
+            "options": {
+              "b45": {
+                "_label": "Blast 26-45"
+              },
+              "b44": {
+                "_label": "Blast 26-44"
+              }
+            },
+            "value": "b45",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "legend": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "mill": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Mill, 1.00 g/t and up"
+          },
+          "stock": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Stockpile, 0.50 to 1.00"
+          },
+          "waste": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "Waste, under 0.50"
+          }
+        }
+      },
+      "frame": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Bench plan",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 290
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "crest": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    40
+                  ],
+                  [
+                    610,
+                    40
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2,
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "label": {
+                "component": "drawText",
+                "x": 30,
+                "y": 28,
+                "_text": "Crest, bench 1340 · blocks 10 × 10 m · Au g/t",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "mill": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "rect",
+                  "width": 66,
+                  "height": 66,
+                  "interactive": true,
+                  "fill": "{color.success.soft}",
+                  "stroke": "{color.border.strong}",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "<-_label": "$row.grade"
+                },
+                "records": [
+                  {
+                    "id": "b3",
+                    "x": 180,
+                    "y": 50,
+                    "cx": 215,
+                    "cy": 85,
+                    "grade": "1.48",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b4",
+                    "x": 250,
+                    "y": 50,
+                    "cx": 285,
+                    "cy": 85,
+                    "grade": "2.10",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b5",
+                    "x": 320,
+                    "y": 50,
+                    "cx": 355,
+                    "cy": 85,
+                    "grade": "1.75",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b10",
+                    "x": 110,
+                    "y": 120,
+                    "cx": 145,
+                    "cy": 155,
+                    "grade": "1.12",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b11",
+                    "x": 180,
+                    "y": 120,
+                    "cx": 215,
+                    "cy": 155,
+                    "grade": "2.64",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b12",
+                    "x": 250,
+                    "y": 120,
+                    "cx": 285,
+                    "cy": 155,
+                    "grade": "3.05",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b13",
+                    "x": 320,
+                    "y": 120,
+                    "cx": 355,
+                    "cy": 155,
+                    "grade": "1.90",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b19",
+                    "x": 180,
+                    "y": 190,
+                    "cx": 215,
+                    "cy": 225,
+                    "grade": "1.36",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b20",
+                    "x": 250,
+                    "y": 190,
+                    "cx": 285,
+                    "cy": 225,
+                    "grade": "1.82",
+                    "dest": "mill"
+                  },
+                  {
+                    "id": "b21",
+                    "x": 320,
+                    "y": 190,
+                    "cx": 355,
+                    "cy": 225,
+                    "grade": "1.21",
+                    "dest": "mill"
+                  }
+                ]
+              },
+              "stockpile": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "rect",
+                  "width": 66,
+                  "height": 66,
+                  "interactive": true,
+                  "fill": "{color.warning.soft}",
+                  "stroke": "{color.border.strong}",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "<-_label": "$row.grade"
+                },
+                "records": [
+                  {
+                    "id": "b2",
+                    "x": 110,
+                    "y": 50,
+                    "cx": 145,
+                    "cy": 85,
+                    "grade": "0.62",
+                    "dest": "stockpile"
+                  },
+                  {
+                    "id": "b6",
+                    "x": 390,
+                    "y": 50,
+                    "cx": 425,
+                    "cy": 85,
+                    "grade": "0.88",
+                    "dest": "stockpile"
+                  },
+                  {
+                    "id": "b9",
+                    "x": 40,
+                    "y": 120,
+                    "cx": 75,
+                    "cy": 155,
+                    "grade": "0.55",
+                    "dest": "stockpile"
+                  },
+                  {
+                    "id": "b14",
+                    "x": 390,
+                    "y": 120,
+                    "cx": 425,
+                    "cy": 155,
+                    "grade": "0.94",
+                    "dest": "stockpile"
+                  },
+                  {
+                    "id": "b15",
+                    "x": 460,
+                    "y": 120,
+                    "cx": 495,
+                    "cy": 155,
+                    "grade": "0.51",
+                    "dest": "stockpile"
+                  },
+                  {
+                    "id": "b18",
+                    "x": 110,
+                    "y": 190,
+                    "cx": 145,
+                    "cy": 225,
+                    "grade": "0.71",
+                    "dest": "stockpile"
+                  },
+                  {
+                    "id": "b22",
+                    "x": 390,
+                    "y": 190,
+                    "cx": 425,
+                    "cy": 225,
+                    "grade": "0.67",
+                    "dest": "stockpile"
+                  }
+                ]
+              },
+              "waste": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "rect",
+                  "width": 66,
+                  "height": 66,
+                  "interactive": true,
+                  "fill": "{color.surface.sunken}",
+                  "stroke": "{color.border.strong}",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "<-_label": "$row.grade"
+                },
+                "records": [
+                  {
+                    "id": "b1",
+                    "x": 40,
+                    "y": 50,
+                    "cx": 75,
+                    "cy": 85,
+                    "grade": "0.31",
+                    "dest": "waste"
+                  },
+                  {
+                    "id": "b7",
+                    "x": 460,
+                    "y": 50,
+                    "cx": 495,
+                    "cy": 85,
+                    "grade": "0.42",
+                    "dest": "waste"
+                  },
+                  {
+                    "id": "b8",
+                    "x": 530,
+                    "y": 50,
+                    "cx": 565,
+                    "cy": 85,
+                    "grade": "0.27",
+                    "dest": "waste"
+                  },
+                  {
+                    "id": "b16",
+                    "x": 530,
+                    "y": 120,
+                    "cx": 565,
+                    "cy": 155,
+                    "grade": "0.33",
+                    "dest": "waste"
+                  },
+                  {
+                    "id": "b17",
+                    "x": 40,
+                    "y": 190,
+                    "cx": 75,
+                    "cy": 225,
+                    "grade": "0.29",
+                    "dest": "waste"
+                  },
+                  {
+                    "id": "b23",
+                    "x": 460,
+                    "y": 190,
+                    "cx": 495,
+                    "cy": 225,
+                    "grade": "0.38",
+                    "dest": "waste"
+                  },
+                  {
+                    "id": "b24",
+                    "x": 530,
+                    "y": 190,
+                    "cx": 565,
+                    "cy": 225,
+                    "grade": "0.24",
+                    "dest": "waste"
+                  }
+                ]
+              },
+              "grades": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawText",
+                  "anchor": "middle",
+                  "baseline": "middle",
+                  "fontSize": 13,
+                  "fill": "{color.text.base}",
+                  "<-x": "$row.cx",
+                  "<-y": "$row.cy",
+                  "<-_text": "$row.grade"
+                },
+                "records": [
+                  {
+                    "id": "b1",
+                    "cx": 75,
+                    "cy": 85,
+                    "grade": "0.31"
+                  },
+                  {
+                    "id": "b2",
+                    "cx": 145,
+                    "cy": 85,
+                    "grade": "0.62"
+                  },
+                  {
+                    "id": "b3",
+                    "cx": 215,
+                    "cy": 85,
+                    "grade": "1.48"
+                  },
+                  {
+                    "id": "b4",
+                    "cx": 285,
+                    "cy": 85,
+                    "grade": "2.10"
+                  },
+                  {
+                    "id": "b5",
+                    "cx": 355,
+                    "cy": 85,
+                    "grade": "1.75"
+                  },
+                  {
+                    "id": "b6",
+                    "cx": 425,
+                    "cy": 85,
+                    "grade": "0.88"
+                  },
+                  {
+                    "id": "b7",
+                    "cx": 495,
+                    "cy": 85,
+                    "grade": "0.42"
+                  },
+                  {
+                    "id": "b8",
+                    "cx": 565,
+                    "cy": 85,
+                    "grade": "0.27"
+                  },
+                  {
+                    "id": "b9",
+                    "cx": 75,
+                    "cy": 155,
+                    "grade": "0.55"
+                  },
+                  {
+                    "id": "b10",
+                    "cx": 145,
+                    "cy": 155,
+                    "grade": "1.12"
+                  },
+                  {
+                    "id": "b11",
+                    "cx": 215,
+                    "cy": 155,
+                    "grade": "2.64"
+                  },
+                  {
+                    "id": "b12",
+                    "cx": 285,
+                    "cy": 155,
+                    "grade": "3.05"
+                  },
+                  {
+                    "id": "b13",
+                    "cx": 355,
+                    "cy": 155,
+                    "grade": "1.90"
+                  },
+                  {
+                    "id": "b14",
+                    "cx": 425,
+                    "cy": 155,
+                    "grade": "0.94"
+                  },
+                  {
+                    "id": "b15",
+                    "cx": 495,
+                    "cy": 155,
+                    "grade": "0.51"
+                  },
+                  {
+                    "id": "b16",
+                    "cx": 565,
+                    "cy": 155,
+                    "grade": "0.33"
+                  },
+                  {
+                    "id": "b17",
+                    "cx": 75,
+                    "cy": 225,
+                    "grade": "0.29"
+                  },
+                  {
+                    "id": "b18",
+                    "cx": 145,
+                    "cy": 225,
+                    "grade": "0.71"
+                  },
+                  {
+                    "id": "b19",
+                    "cx": 215,
+                    "cy": 225,
+                    "grade": "1.36"
+                  },
+                  {
+                    "id": "b20",
+                    "cx": 285,
+                    "cy": 225,
+                    "grade": "1.82"
+                  },
+                  {
+                    "id": "b21",
+                    "cx": 355,
+                    "cy": 225,
+                    "grade": "1.21"
+                  },
+                  {
+                    "id": "b22",
+                    "cx": 425,
+                    "cy": 225,
+                    "grade": "0.67"
+                  },
+                  {
+                    "id": "b23",
+                    "cx": 495,
+                    "cy": 225,
+                    "grade": "0.38"
+                  },
+                  {
+                    "id": "b24",
+                    "cx": 565,
+                    "cy": 225,
+                    "grade": "0.24"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "summary": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "dest": {
+            "_title": "Destination",
+            "field": "dest",
+            "width": "2fr"
+          },
+          "blocks": {
+            "_title": "Blocks",
+            "field": "blocks",
+            "format": "number",
+            "align": "end"
+          },
+          "tonnes": {
+            "_title": "Tonnes",
+            "field": "tonnes",
+            "format": "number",
+            "align": "end"
+          },
+          "grade": {
+            "_title": "Average g/t",
+            "field": "grade",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "mill",
+            "dest": "Mill",
+            "blocks": 10,
+            "tonnes": 24000,
+            "grade": "1.84"
+          },
+          {
+            "id": "stockpile",
+            "dest": "Low-grade stockpile",
+            "blocks": 7,
+            "tonnes": 16800,
+            "grade": "0.70"
+          },
+          {
+            "id": "waste",
+            "dest": "Waste dump",
+            "blocks": 7,
+            "tonnes": 16800,
+            "grade": "0.32"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to dispatch",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The bench and blast"
+    },
+    {
+      "path": "children.frame.children.plan.children.mill.records",
+      "description": "Blocks to the mill: records { id, x, y, grade }"
+    },
+    {
+      "path": "children.frame.children.plan.children.stockpile.records",
+      "description": "Blocks to the stockpile"
+    },
+    {
+      "path": "children.frame.children.plan.children.waste.records",
+      "description": "Blocks to waste"
+    },
+    {
+      "path": "children.frame.children.plan.children.grades.records",
+      "description": "Each block's grade label: records { id, cx, cy, grade }"
+    },
+    {
+      "path": "children.summary.items",
+      "description": "Tonnes by destination: records { id, dest, blocks, tonnes, grade }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the destinations to haul dispatch"
+    }
+  ],
+  "summary": "Grade control on a bench plan: blocks coloured by where each load goes, with grades, and tonnes by destination",
+  "category": "graphics",
+  "purposes": [
+    "send blasted blocks to the mill, stockpile or waste by grade",
+    "show assay grades on a bench plan",
+    "total ore and waste tonnes for a blast"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d1c755674ca661acb67c0ff4986412da5d57c8f628410bd62f90aceaa3aa0faf"
+  }
+}

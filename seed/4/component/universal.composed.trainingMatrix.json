@@ -1,0 +1,259 @@
+{
+  "@part": {
+    "id": "d2b5658a-82fe-5480-b4a8-40374f2a5f4c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "area": {
+            "component": "selectField",
+            "_label": "Area",
+            "options": {
+              "all": {
+                "_label": "Whole shop"
+              },
+              "machining": {
+                "_label": "Machining"
+              },
+              "quality": {
+                "_label": "Quality"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "show": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "all": {
+                "_label": "Everyone"
+              },
+              "gaps": {
+                "_label": "Gaps and expired only"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "expired": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 expired"
+          },
+          "training": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 in training"
+          },
+          "gaps": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "2 not trained"
+          }
+        }
+      },
+      "matrix": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Person",
+            "field": "name",
+            "width": "2fr"
+          },
+          "mill": {
+            "_title": "CNC mill",
+            "field": "mill",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.mill",
+              "<-tone": "$row.millTone"
+            }
+          },
+          "lathe": {
+            "_title": "CNC lathe",
+            "field": "lathe",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.lathe",
+              "<-tone": "$row.latheTone"
+            }
+          },
+          "cmm": {
+            "_title": "CMM",
+            "field": "cmm",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.cmm",
+              "<-tone": "$row.cmmTone"
+            }
+          },
+          "fai": {
+            "_title": "First article",
+            "field": "fai",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.fai",
+              "<-tone": "$row.faiTone"
+            }
+          },
+          "fod": {
+            "_title": "FOD awareness",
+            "field": "fod",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.fod",
+              "<-tone": "$row.fodTone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "p1",
+            "name": "Ana Ferreira",
+            "mill": "Trained",
+            "millTone": "success",
+            "lathe": "Trained",
+            "latheTone": "success",
+            "cmm": "Trained",
+            "cmmTone": "success",
+            "fai": "Trained",
+            "faiTone": "success",
+            "fod": "Trained",
+            "fodTone": "success"
+          },
+          {
+            "id": "p2",
+            "name": "Marcus Bell",
+            "mill": "Trained",
+            "millTone": "success",
+            "lathe": "Trained",
+            "latheTone": "success",
+            "cmm": "Expired",
+            "cmmTone": "danger",
+            "fai": "Trained",
+            "faiTone": "success",
+            "fod": "Trained",
+            "fodTone": "success"
+          },
+          {
+            "id": "p3",
+            "name": "Jun Park",
+            "mill": "In training",
+            "millTone": "warning",
+            "lathe": "Trained",
+            "latheTone": "success",
+            "cmm": "—",
+            "cmmTone": "neutral",
+            "fai": "—",
+            "faiTone": "neutral",
+            "fod": "Trained",
+            "fodTone": "success"
+          },
+          {
+            "id": "p4",
+            "name": "Leah Duarte",
+            "mill": "Trained",
+            "millTone": "success",
+            "lathe": "—",
+            "latheTone": "neutral",
+            "cmm": "Trained",
+            "cmmTone": "success",
+            "fai": "In training",
+            "faiTone": "warning",
+            "fod": "Trained",
+            "fodTone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record training",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The area and what to show"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Expired, in training and not trained, counted"
+    },
+    {
+      "path": "children.matrix.columns",
+      "description": "A column per skill, each a badge of the person's status"
+    },
+    {
+      "path": "children.matrix.items",
+      "description": "The people: records { id, name, and per skill a status and <skill>Tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Record training for a person"
+    }
+  ],
+  "summary": "A training matrix: each person against each skill or procedure, trained, in training or expired",
+  "category": "data",
+  "purposes": [
+    "show who is trained on which skill or procedure",
+    "find expired training before an audit",
+    "plan who to train next on a machine"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c9137f6189daa70ec9afd33143bebca16616dd6c684852f646f494da94cf06e6"
+  }
+}
