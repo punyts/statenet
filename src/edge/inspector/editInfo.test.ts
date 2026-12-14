@@ -1,4 +1,4 @@
-import { appScopeOf, bindingsOf, copiedTree, heldContent, isUnsafeOperation, linkWrites, nameClashes, nameFrom, nodeAt, scopeOf, slotsOf, treeOf } from './editInfo.js';
+import { appScopeOf, bindingsOf, copiedTree, heldContent, isUnsafeOperation, linkWrites, nameClashes, nameFrom, nodeAt, recordsProperty, scopeOf, slotsOf, treeOf } from './editInfo.js';
 
 /** The shapes of the components the app places, as the catalog holds them */
 const SHAPES = {
@@ -130,6 +130,17 @@ describe('What the inspector writes and what a node may name', () => {
         expect(linkWrites(SHAPES, 'text', '_text')).toBe(false);
         expect(linkWrites(SHAPES, 'textField', 'touched')).toBe(false);
         expect(linkWrites(SHAPES, 'textField', 'value')).toBe(true);
+    });
+
+    it('should find the property a component shows records from, and none for a component without or unknown', () => {
+        // Arrange
+        const shapes = { ...SHAPES, select: { properties: { _label: { type: 'string', kind: 'content' }, options: { type: ['array', 'map'] } } } };
+
+        // Act
+        const found = ['list', 'select', 'text', 'nothing'].map((component) => recordsProperty(shapes, component));
+
+        // Assert
+        expect(found).toEqual(['items', 'options', null, null]);
     });
 
     it('should make a name from a label: camel case, letters and digits, a letter first, at most 24 characters', () => {

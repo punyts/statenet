@@ -2,7 +2,7 @@ import { DEFAULT_TOKENS, flattenTokens, functionPaths, KIND_GROUPS, OVERLAY_KIND
 import type { FunctionEntry, JsonObject, ThemeSource } from '@punyts/stateui-app/core';
 import { logicRunOrder } from '@punyts/stateui-app/core';
 import type { LogicDocument } from '@punyts/stateui-app/core';
-import { linkWrites } from './editInfo.js';
+import { linkWrites, recordsProperty } from './editInfo.js';
 import type { Shapes } from './editInfo.js';
 
 /**
@@ -139,6 +139,19 @@ export interface ScreenInfo {
     readonly units: readonly UnitInfo[];
     /** The nodes of the screen a rule of the app runs on a press of (its trigger is `#<name>.pressed`), with the rule */
     readonly pressed: readonly Pressed[];
+    /** The nodes of the screen whose component shows records (a table, list, chart...): where a dataset can be dropped */
+    readonly records: readonly RecordsPart[];
+}
+
+/** A node that shows records: its path, key and component, the property its records go in, and what that holds now */
+export interface RecordsPart {
+    readonly node: string;
+    readonly key: string;
+    readonly component: string;
+    readonly property: string;
+    /** The state path the property links to, or null; `literal` when it holds records of its own */
+    readonly linked: string | null;
+    readonly literal: boolean;
 }
 
 /** A node a rule runs on a press of, and the rule as `rules.<name>` */
@@ -286,8 +299,14 @@ export function screenInfoOf(document: JsonRecord, screen: string, shapes: Shape
     const navigates: Navigate[] = [];
     const presses = pressRules(document);
     const pressed: Pressed[] = [];
+    const records: RecordsPart[] = [];
     walkNodes(root, `$.screens.${screen}`, (node, path) => {
         const name = typeof node['@id'] === 'string' ? node['@id'] : path.slice(path.lastIndexOf('.') + 1);
+        const property = recordsProperty(shapes, node['component']);
+        if (property !== null) {
+            const linked = node[`<-${property}`];
+            records.push({ node: path, key: path.slice(path.lastIndexOf('.') + 1), component: String(node['component']), property, linked: typeof linked === 'string' ? linked : null, literal: property in node });
+        }
         for (const unit of presses.get(name) ?? []) pressed.push({ node: path, part: name, unit });
         for (const [key, value] of Object.entries(node)) {
             if (typeof value !== 'string' || !key.startsWith('<-')) continue;
@@ -310,7 +329,7 @@ export function screenInfoOf(document: JsonRecord, screen: string, shapes: Shape
     const units = unitsOf(document).filter((unit) => [...unit.reads, ...unit.writes].some((path) => used.some((mine) => meets(path, mine))));
     const touching = new Set(units.map((unit) => `logic:${unit.group}.${unit.name}`));
     navigates.push(...logicNavigates(document).filter((navigate) => touching.has(navigate.from)));
-    return { screen, layout: boxOf(root, `$.screens.${screen}`, screen, 0), paths: [...paths.values()], handlers, navigates, units, pressed };
+    return { screen, layout: boxOf(root, `$.screens.${screen}`, screen, 0), paths: [...paths.values()], handlers, navigates, units, pressed, records };
 }
 
 // ---- The statenet tree ---------------------------------------------------------------------------------------------

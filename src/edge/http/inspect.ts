@@ -114,6 +114,11 @@ overlay.setAttribute('aria-hidden', 'true');
 layer.append(shield, overlay);
 // On the board page the editor places: the layer is part of the canvas, under the editor's panels
 if (shell) shell.boardLayer(layer);
+// The zones of a block over the board, in the board's own pixels: each takes the press that places the block there
+const zoneLayer = document.createElement('div');
+zoneLayer.className = 'zone-layer';
+zoneLayer.hidden = true;
+if (shell) shell.boardLayer(zoneLayer);
 /** How many frames the live app's element is kept before it is looked for again */
 const LOOK_AGAIN_FRAMES = 20;
 /** The live app: its element and screen, or null while none is on the board */
@@ -163,6 +168,11 @@ let drop = null;
 let sections = [];
 /** Bumped by each start and stop of placing, so a late answer for an earlier one is dropped */
 let sectionsRun = 0;
+/**
+ * While a block other than a component is placed, its zones on the board, outside the live app: the whole board for a
+ * theme, a logic module or a dataset the screen has no part for, the gaps between the screens' cards for a screen
+ */
+let zones = null;
 let crumbPaths = [];
 let fieldNames = [];
 /** A name logic, links and on targets find a part by */
@@ -422,7 +432,8 @@ function draw() {
     if (!placing && hover && overLayout(hover, hoverAt)) drawLayout(hover);
     else if (!placing && hover && !(selected && hover.path === selected.path)) addBox(hover.rect, 'hover', nodeLabel(hover));
     if (placing) for (const section of sections) addBox(section.rect, 'section', section.label);
-    if (placing && drop) {
+    if (placing && drop && drop.part) addBox(drop.rect, 'target', drop.label);
+    else if (placing && drop) {
         addBox(drop.target.rect, 'target', 'into ' + nodeLabel(drop.target));
         if (drop.line) {
             const line = document.createElement('div');
@@ -504,7 +515,8 @@ async function inspectAt(point) {
             const at = waiting;
             waiting = null;
             const answer = await host.inspect({ at });
-            if (placing) dropAt(answer, at);
+            if (placing && placing.block) drop = partAt(at);
+            else if (placing) dropAt(answer, at);
             else {
                 hover = answer && answer.nodes[0] ? answer.nodes[0] : null;
                 hoverAt = at;
@@ -572,16 +584,43 @@ function placingLine(message) {
     editor.set(message ? { placingHint: message, notPlacing: false } : { notPlacing: true });
 }
 
+/** What the line says while a block is placed, by what it is */
+function placingMessage(what) {
+    if (what.block) {
+        const key = { data: 'inspect.placeData', themes: 'inspect.placeTheme', logic: 'inspect.placeLogic', screens: 'inspect.placeScreen' }[what.layer];
+        return fill(T[key], { title: what.label });
+    }
+    return what.component ? fill(T['inspect.placeComponent'], { component: what.label || what.component }) : T['inspect.placeDrop'];
+}
+
+/**
+ * Starts placing what was chosen, with its zones: a component or a moved part goes in a layout section of the screen,
+ * a dataset on a part that shows records (or the board, when the screen has none), a theme or a logic module on the
+ * board, a screen in a gap between the screens' cards
+ */
 function startPlacing(what) {
-    placing = what;
+    // A block goes back to the tool it was picked with; a component placed is selected
+    placing = what.block ? { ...what, tool: shell.tool() } : what;
     drop = null;
     hover = null;
+    zones = null;
     shell.setTool('place');
-    const message = what.component ? fill(T['inspect.placeComponent'], { component: what.label || what.component }) : T['inspect.placeDrop'];
+    const message = placingMessage(what);
     says(message);
     placingLine(message);
     draw();
-    void showSections();
+    if (!what.block || what.layer === 'data') void showSections();
+    else showZones(what.layer === 'screens' ? 'gaps' : 'board');
+}
+
+/** The smallest part that shows records under a point of the live app, as a drop */
+function partAt(point) {
+    let best = null;
+    for (const section of sections) {
+        if (!section.part || !inside(section.rect, point)) continue;
+        if (!best || section.rect.width * section.rect.height < best.rect.width * best.rect.height) best = section;
+    }
+    return best;
 }
 
 /** The nodes of a layout tree that lay out others, and the screen's root even while it is empty */
@@ -593,34 +632,101 @@ function sectionsOf(box, out = [], root = true) {
 
 /**
  * Shows where a component can go: every layout section of the screen worked on, outlined with its name and layout,
- * from the screen's layout tree (/views/screen) measured in the live frame
+ * from the screen's layout tree (/views/screen) measured in the live frame. A dataset goes on the screen's parts that
+ * show records instead (its records); a screen with none shown takes it on the board
  */
 async function showSections() {
     const run = ++sectionsRun;
     sections = [];
+    const data = Boolean(placing && placing.block);
     const screen = live ? live.screen : null;
-    if (!screen) return;
+    if (!screen) { if (data) showZones('board'); return; }
     try {
         const response = await fetch(base + '/views/screen?screen=' + encodeURIComponent(screen));
         if (!response.ok || run !== sectionsRun) return;
         const info = await response.json();
         if (!info.layout || run !== sectionsRun) return;
-        const boxes = sectionsOf(info.layout).slice(0, MAX_PATHS);
-        const answer = await host.inspect({ paths: boxes.map((box) => box.path) });
+        const boxes = data ? (info.records || []).slice(0, MAX_PATHS) : sectionsOf(info.layout).slice(0, MAX_PATHS);
+        const pathOf = (box) => (data ? box.node : box.path);
+        const answer = await host.inspect({ paths: boxes.map(pathOf) });
         if (!answer || run !== sectionsRun) return;
         const rects = new Map(answer.nodes.filter((node) => node.rect && node.rect.width > 0 && node.rect.height > 0).map((node) => [node.path, node.rect]));
-        sections = boxes.filter((box) => rects.has(box.path)).map((box) => ({ rect: rects.get(box.path), label: box.layout === null ? box.key : box.key + ' · ' + box.layout }));
+        const shown = boxes.filter((box) => rects.has(pathOf(box)));
+        sections = data
+            ? shown.map((box) => ({ rect: rects.get(box.node), label: box.key + ' · ' + box.component, part: box }))
+            : shown.map((box) => ({ rect: rects.get(box.path), label: box.layout === null ? box.key : box.key + ' · ' + box.layout }));
+        if (data && sections.length === 0) {
+            const message = fill(T['inspect.placeDataApp'], { title: placing.label });
+            says(message);
+            placingLine(message);
+            showZones('board');
+        }
         draw();
-    } catch { /* the drop still works without the outlines */ }
+    } catch { if (data && run === sectionsRun) showZones('board'); }
+}
+
+/**
+ * Shows the zones of a block on the board: board, one over all of it (the app); gaps, one before the first screen's
+ * card and one after each card, in the room between them. They follow the board while it pans and zooms
+ */
+function showZones(kind) {
+    const mine = { kind, drawn: '' };
+    zones = mine;
+    zoneLayer.hidden = false;
+    requestAnimationFrame(() => followZones(mine));
+}
+function clearZones() {
+    zones = null;
+    zoneLayer.replaceChildren();
+    zoneLayer.hidden = true;
+}
+/** The zones where they are now, in the board's pixels: each its rect, its tag and what dropping there means */
+function zonesNow() {
+    const whole = (label, at) => [{ rect: { x: 12, y: 12, width: zoneLayer.clientWidth - 24, height: zoneLayer.clientHeight - 24 }, label, at, whole: true }];
+    if (zones.kind === 'board') return whole(T['inspect.zoneApp'], {});
+    const origin = zoneLayer.getBoundingClientRect();
+    const cards = (window.magneticScreens ? window.magneticScreens.cards() : []).map((card) => ({ name: card.name, box: card.element.getBoundingClientRect(), zoom: card.element.getBoundingClientRect().width / (card.element.offsetWidth || 1) || 1 }));
+    if (cards.length === 0) return whole(T['inspect.zoneFirst'], { first: true });
+    // The room between two cards is 160 of the screens' pixels; a zone takes the middle of it
+    const room = (card) => 160 * card.zoom;
+    const zone = (card, left, label, at) => ({ rect: { x: left - origin.left, y: card.box.top - origin.top, width: room(card) * 0.6, height: card.box.height }, label, at });
+    const first = cards.reduce((a, b) => (b.box.top < a.box.top - 1 || (Math.abs(b.box.top - a.box.top) <= 1 && b.box.left < a.box.left) ? b : a));
+    return [
+        zone(first, first.box.left - room(first) * 0.8, T['inspect.zoneFirst'], { first: true }),
+        ...cards.map((card) => zone(card, card.box.right + room(card) * 0.2, fill(T['inspect.zoneAfter'], { screen: card.name }), { after: card.name }))
+    ];
+}
+/** Keeps the zones on the board; ends once they are no longer the ones shown */
+function followZones(mine) {
+    if (zones !== mine) return;
+    const now = zonesNow();
+    const signature = JSON.stringify(now.map((each) => [Math.round(each.rect.x), Math.round(each.rect.y), Math.round(each.rect.width), Math.round(each.rect.height), each.label]));
+    if (signature !== zones.drawn) {
+        zones.drawn = signature;
+        zoneLayer.replaceChildren(...now.map((each) => {
+            const box = document.createElement('div');
+            box.className = each.whole ? 'zone whole' : 'zone';
+            rectStyle(box, each.rect);
+            const tag = document.createElement('span');
+            tag.className = 'tag';
+            tag.textContent = each.label;
+            box.append(tag);
+            box.addEventListener('click', (event) => { event.stopPropagation(); void commitBlock(each.at); });
+            return box;
+        }));
+    }
+    requestAnimationFrame(() => followZones(mine));
 }
 
 function stopPlacing(message) {
+    const back = placing && placing.block && placing.tool !== 'place' ? placing.tool : 'select';
     placing = null;
     drop = null;
     placingLine(null);
+    clearZones();
     sections = [];
     sectionsRun += 1;
-    if (shell.tool() === 'place') shell.setTool('select');
+    if (shell.tool() === 'place') shell.setTool(back);
     if (message !== undefined) says(message);
     draw();
 }
@@ -636,6 +742,14 @@ function addedKey(result) {
 async function commitDrop() {
     const what = placing;
     const where = drop;
+    // A block's drop on the live app: a dataset on a part that shows records; a screen, theme or logic goes on the board
+    if (what.block) {
+        if (what.layer === 'data' && where && where.part) { await commitBlock({ part: where.part }); return; }
+        const point = T[what.layer === 'data' && !zones ? 'inspect.pointData' : what.layer === 'screens' ? 'inspect.pointGap' : 'inspect.pointInside'];
+        says(point, true);
+        placingLine(point);
+        return;
+    }
     // A click outside every layout keeps the component in hand and says where it can go; a drag let go there drops it
     if (!where && !what.dragged) { says(T['inspect.pointInside'], true); placingLine(T['inspect.pointInside']); return; }
     if (!where) { stopPlacing(); says(T['inspect.pointInside'], true); return; }
@@ -769,7 +883,8 @@ shield.addEventListener('pointerup', async (event) => {
     press = null;
     const point = framePoint(event);
     if (placing) {
-        dropAt(await host.inspect({ at: point }), point);
+        if (placing.block) drop = partAt(point);
+        else dropAt(await host.inspect({ at: point }), point);
         await commitDrop();
         return;
     }
@@ -789,7 +904,7 @@ function closeInspector() {
 showShield();
 shell.onTool((tool) => {
     showShield();
-    if (tool !== 'place' && placing) { placing = null; drop = null; placingLine(null); }
+    if (tool !== 'place' && placing) { placing = null; drop = null; placingLine(null); clearZones(); }
     if (tool !== 'select' && tool !== 'place') hover = null;
     if (tool === 'select') shell.showInspector(true);
     if (tool === 'use') closeInspector();
@@ -2909,15 +3024,29 @@ async function showLayer(next) {
  * the app, by the server at the revision the page holds; a library screen or logic module is asked of the agent, which
  * binds the data it reads
  */
-async function useBlock(name) {
+/** A library block pressed: the modal closes and the block is placed, in the zones of what it is */
+function pickBlock(name) {
     const block = (blocksOf[blockLayer] || []).find((each) => each.name === name);
     if (!block) return;
     shell.showBlocks(false);
-    if (blockLayer === 'screens' || blockLayer === 'logic') {
-        await shell.request(fill(T[blockLayer === 'screens' ? 'blocks.askScreen' : 'blocks.askLogic'], { title: block.title, from: block.from || block.name }));
+    startPlacing({ block, layer: blockLayer, label: block.title });
+}
+
+/**
+ * A block dropped in one of its zones: a screen or a logic module is asked of the agent (a screen with its place among
+ * the others), a theme becomes the app's default, a dataset is bound in the app and, dropped on a part that shows
+ * records, linked from that part's records property in place of what it held
+ */
+async function commitBlock(at) {
+    if (!placing || !placing.block) return;
+    const { block, layer: shown } = placing;
+    stopPlacing();
+    if (shown === 'screens' || shown === 'logic') {
+        const where = shown !== 'screens' ? '' : at.first ? ' ' + T['blocks.screenFirst'] : at.after ? ' ' + fill(T['blocks.screenAfter'], { screen: at.after }) : '';
+        await shell.request(fill(T[shown === 'screens' ? 'blocks.askScreen' : 'blocks.askLogic'], { title: block.title, from: block.from || block.name }) + where);
         return;
     }
-    const shown = blockLayer;
+    const name = block.name;
     says(T['inspect.saving']);
     try {
         // After the page's writes before it, at the revision they leave
@@ -2928,6 +3057,13 @@ async function useBlock(name) {
             return { ok: response.ok, status: response.status, body: answer };
         });
         if (!ok) { says(status === 409 ? T['views.changedElsewhere'] : body.message || T['blocks.failed'], true); return; }
+        const part = at.part;
+        if (shown === 'data' && part && typeof body.path === 'string') {
+            const operations = [...(part.literal ? [{ op: 'remove', path: part.node + '.' + part.property }] : []), { op: 'set', path: part.node + '.<-' + part.property, value: body.path }];
+            if (!(await writeNodes(operations))) return;
+            says(fill(T['blocks.linked'], { part: part.key, title: block.title }));
+            return;
+        }
         says(fill(T[shown === 'themes' ? 'blocks.themed' : 'blocks.bound'], { title: block.title }));
     } catch {
         says(T['blocks.failed'], true);
@@ -3258,7 +3394,7 @@ function onHeard(name, payload) {
         case 'blockLayer': { const next = String(valueOf(payload) ?? 'components'); if (next !== blockLayer) void showLayer(next); return; }
         case 'place':
             if (typeof payload !== 'string') return;
-            if (blockLayer !== 'components') { void useBlock(payload); return; }
+            if (blockLayer !== 'components') { pickBlock(payload); return; }
             shell.showBlocks(false);
             startPlacing(libraryPick(payload, false));
             return;

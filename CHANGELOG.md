@@ -5,6 +5,16 @@
   check, receiving check and cash count of a liquor store to the deal worksheet and F&I menu of a car dealership, the
   trust reconciliation and offer comparison of a realtor, the drug review and controlled register of a pharmacy, and
   the room grid, rate calendar, kitchen tickets and spot map of a hotel or resort. Test: `src/seed.test.ts`.
+- **A block is placed in drop zones that fit it.** Pressing any card of the Blocks modal closes it and outlines where
+  that block can go. A component goes in a layout section, as before. A dataset goes on a part of the screen that shows
+  records: dropped there, it is bound in the app and that part's records property is linked to it. A screen with no
+  such part takes the dataset on the board. A theme or a logic module goes on the whole board. A screen goes in a gap
+  before or after the screens' cards, and the agent is asked to put it there. Board zones are a layer of the board page
+  that follows it. The screen's info (`GET views/screen`) lists its `records` parts, found by `recordsProperty`. Placing
+  a block returns to the tool it was picked with, and the blank app's hint goes while anything is placed. Breaking: a theme or a dataset is no longer used on the press alone.
+  Tests: `src/edge/inspector/editInfo.test.ts` ("should find the property a component shows records from…"),
+  `src/edge/inspector/viewInfo.test.ts` ("should list the parts of a screen that show records…"), `e2e/editor.spec.ts`
+  ("has a tab for each layer of blocks, and makes a theme pressed and dropped on the board the app's theme").
 - **Library seed 4 holds the spreadsheet editor as the composed part `universal.sheets.spreadsheet`.** The pattern
   `universal.sheets.editor` places it, and the `spreadsheets` guide topic says to place the part and reach the sheet
   as `#spreadsheet.children.grid.trigger`. Test: `library:build` in stateui-mcp regenerates and validates the seed.

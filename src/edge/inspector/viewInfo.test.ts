@@ -52,6 +52,20 @@ describe("The editor's views of an app", () => {
         expect(layoutOf(DOCUMENT, 'nowhere')).toBeUndefined();
     });
 
+    it('should list the parts of a screen that show records, with the property they take them in and what it holds', () => {
+        // Arrange
+        const document = { screens: { home: { root: { component: 'panel', children: { tasks: { component: 'list', '<-items': '$.data.tasks' }, picks: { component: 'list', items: [{ id: 'a' }] }, title: { component: 'text', _text: 'Tasks' } } } } } };
+
+        // Act
+        const info = screenInfoOf(document, 'home', SHAPES);
+
+        // Assert
+        expect(info?.records).toEqual([
+            { node: '$.screens.home.children.tasks', key: 'tasks', component: 'list', property: 'items', linked: '$.data.tasks', literal: false },
+            { node: '$.screens.home.children.picks', key: 'picks', component: 'list', property: 'items', linked: null, literal: true }
+        ]);
+    });
+
     it('should list where each unit runs, the server unless it says the browser', () => {
         // Act
         const units = unitsOf(DOCUMENT);

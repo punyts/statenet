@@ -126,6 +126,20 @@ function shapeProperties(shapes: Shapes, component: unknown): JsonRecord {
 }
 
 /**
+ * The property a component shows records from (a table's `items`, a chart's `records`, a select's `options`): the
+ * first of its shape that takes a list or a keyed map of records and is neither content nor runtime. Null for a
+ * component that shows none, or one the library does not have
+ */
+export function recordsProperty(shapes: Shapes, component: unknown): string | null {
+    for (const [name, shape] of Object.entries(shapeProperties(shapes, component))) {
+        if (!isRecord(shape) || name.startsWith('_') || shape['runtime'] === true || shape['kind'] === 'content') continue;
+        const type = shape['type'];
+        if (Array.isArray(type) && type.includes('array') && (type.includes('object') || type.includes('map'))) return name;
+    }
+    return null;
+}
+
+/**
  * Whether a linked property may write its target: a link is a store alias, so the component writes through it when it
  * writes the property at all. Content (`_text`) and runtime properties are never written by their component
  */

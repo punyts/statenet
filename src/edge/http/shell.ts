@@ -169,6 +169,13 @@ export const LAYERS_CSS = `.inspect-layer { position: absolute; left: 0; top: 0;
 .overlay .box.target { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 /* While a component is dragged: every layout section of the screen, its name and layout inside its top left */
 .overlay .box.section { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+/* A block's zones on the board (inspect.js): the whole board, or the gaps between the screens' cards; each takes a press */
+.zone-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.zone-layer[hidden] { display: none; }
+.zone-layer .zone { position: absolute; box-sizing: border-box; pointer-events: auto; cursor: copy; border: 2px dashed color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.zone-layer .zone:hover { border-style: solid; background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.zone-layer .zone.whole .tag { left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 4px 12px; font-size: 14px; }
+.zone-layer .zone .tag { position: absolute; left: 8px; top: 8px; padding: 1px 6px; border-radius: 4px; background: var(--accent); color: var(--paper); font: 12px system-ui, sans-serif; white-space: nowrap; }
 .overlay .box.section .tag { bottom: auto; top: 0; left: 0; margin: 0; background: color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 0 0 calc(3px / var(--zoom, 1)) 0; }
 .overlay .tag { position: absolute; left: -1px; bottom: 100%; margin-bottom: calc(2px / var(--zoom, 1)); padding: calc(1px / var(--zoom, 1)) calc(5px / var(--zoom, 1)); font: calc(11px / var(--zoom, 1)) system-ui, sans-serif; color: var(--paper); background: var(--accent); border-radius: calc(3px / var(--zoom, 1)); white-space: nowrap; }
 .overlay .drop { position: absolute; background: var(--accent); border-radius: calc(2px / var(--zoom, 1)); }
@@ -894,8 +901,11 @@ let chatOpen = false;
 let drawerTimer = null;
 /** The person closed the blank app's hint: it stays closed until the page loads again */
 let hintClosed = false;
-/** The blank app's hint shows over the frame of a blank app with screens, while the chat is closed, in the Screens view, until closed */
-function hintHidden() { return hintClosed || chatOpen || !editorState.blank || noScreens || appView; }
+/**
+ * The blank app's hint shows over the frame of a blank app with screens, while the chat is closed, in the Screens view,
+ * until closed. It also goes while something is placed, so the drop zones under it show
+ */
+function hintHidden() { return hintClosed || chatOpen || !editorState.blank || noScreens || appView || tool === 'place'; }
 /** Something was put on the app (inspect.js): it is no longer blank, and the hint goes */
 function appChanged() { if (editorState.blank) ed({ blank: false, notBlank: true, hintHidden: true }); }
 function showChat(open) {
@@ -1163,7 +1173,7 @@ function showTool() {
 }
 
 const toolListeners = [];
-function setTool(name) { tool = name; showTool(); for (const listener of toolListeners) listener(name); }
+function setTool(name) { tool = name; showTool(); ed({ hintHidden: hintHidden() }); for (const listener of toolListeners) listener(name); }
 
 /** The editor's keys: pressed on the page, or raised by an app in it that names them (the board's Escape) */
 const TOOL_KEYS = {
