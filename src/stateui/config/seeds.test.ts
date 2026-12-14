@@ -39,7 +39,7 @@ describe('the shapes showcase starters', () => {
         expect(apps.length + themes.length + links.size).toBe(seed.length);
         const drawn = [...names(apps.map((app) => app.state), new Set())].filter((name) => name.startsWith('universal.'));
         expect(drawn.length).toBeGreaterThan(300);
-        for (const name of drawn) expect(links.get(name)?.['@link'], name).toMatchObject({ owner: SHAPES_OWNER_ID, name, range: expect.stringMatching(/^\^1\./) });
+        for (const name of drawn) expect(links.get(name)?.['@link'], name).toMatchObject({ owner: SHAPES_OWNER_ID, name, range: expect.stringMatching(/^\^\d+\.\d+\.\d+$/) });
         for (const state of links.values()) expect(Object.keys(state).sort()).toEqual(['@link', '@part']);
     });
 
