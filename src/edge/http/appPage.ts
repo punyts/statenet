@@ -102,6 +102,11 @@ holder.addEventListener('stateui:raised', (event) => {
     if (key === undefined || report.event !== 'change' || window.magneticSettings === undefined) return;
     const value = report.value !== null && typeof report.value === 'object' ? report.value.value : report.value;
     if (typeof value !== 'string') return;
+    // A menu linked to the look or language in use raises a change when the page sets it (a persona, another page):
+    // that is no choice of the person's, so only a value other than the one in use is written
+    const root = document.documentElement;
+    const inUse = key === 'language' ? root.lang : key === 'persona' ? undefined : root.dataset[key] || 'system';
+    if (value === inUse) return;
     // A choice that is not saved is taken back: the app shows the look the page has
     window.magneticSettings.write({ [key]: key === 'persona' && value === '-' ? '' : value }).catch(() => {
         panel.view({ mode: document.documentElement.dataset.mode || 'system', motion: document.documentElement.dataset.motion || 'system' });
