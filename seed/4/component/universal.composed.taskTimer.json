@@ -1,0 +1,217 @@
+{
+  "@part": {
+    "id": "95c4d9e6-941c-555e-a6e4-e5aa2eea4095",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "bordered": true,
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "running": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "justify": "between"
+        },
+        "children": {
+          "time": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "label": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Running since 10:12"
+              },
+              "clock": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "1:24:37"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "state": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Billable"
+          }
+        }
+      },
+      "what": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "project": {
+            "component": "selectField",
+            "_label": "Project",
+            "options": {
+              "north": {
+                "_label": "North pasture fence"
+              },
+              "barn": {
+                "_label": "Barn roof repair"
+              },
+              "hay": {
+                "_label": "Hay harvest"
+              }
+            },
+            "value": "north"
+          },
+          "task": {
+            "component": "selectField",
+            "_label": "Task",
+            "options": {
+              "posts": {
+                "_label": "Set corner posts"
+              },
+              "wire": {
+                "_label": "String wire"
+              },
+              "gates": {
+                "_label": "Hang gates"
+              }
+            },
+            "value": "wire"
+          }
+        }
+      },
+      "note": {
+        "component": "textField",
+        "_label": "Note",
+        "value": "Second run along the creek"
+      },
+      "billable": {
+        "component": "switchField",
+        "_label": "Billable",
+        "checked": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "discard": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Discard"
+          },
+          "stop": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Stop and save",
+            "icon": "square"
+          }
+        }
+      },
+      "today": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "project": {
+            "_title": "Project",
+            "field": "project",
+            "width": "2fr"
+          },
+          "task": {
+            "_title": "Task",
+            "field": "task",
+            "width": "2fr",
+            "hideBelow": "md"
+          },
+          "from": {
+            "_title": "From",
+            "field": "from",
+            "width": "5rem"
+          },
+          "to": {
+            "_title": "To",
+            "field": "to",
+            "width": "5rem"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "fractionDigits": 2,
+            "width": "5rem"
+          }
+        },
+        "items": [
+          {
+            "id": "t1",
+            "project": "North pasture fence",
+            "task": "Set corner posts",
+            "from": "07:30",
+            "to": "09:45",
+            "hours": 2.25
+          },
+          {
+            "id": "t2",
+            "project": "Barn roof repair",
+            "task": "Order steel sheets",
+            "from": "09:50",
+            "to": "10:10",
+            "hours": 0.33
+          }
+        ]
+      },
+      "total": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Today 2.58 hours saved, 1.41 running"
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.running.children.time.children.clock._text",
+      "description": "The elapsed time, computed in app logic from the start time"
+    },
+    {
+      "path": "children.what.children",
+      "description": "The project and task the time is for"
+    },
+    {
+      "path": "children.actions.children.stop.on.press",
+      "description": "Stop the timer and save a time entry from the start to now"
+    },
+    {
+      "path": "children.today.items",
+      "description": "Today's time entries: records { id, project, task, from, to, hours }"
+    }
+  ],
+  "summary": "A running timer for work on a task: the project and task, start and stop, billable or not, and today's entries",
+  "category": "forms",
+  "purposes": [
+    "time work on a task with a stopwatch",
+    "start and stop a timer against a project",
+    "see the time entries recorded today"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9224d00ebb932d471573f7c2721f5731b73d02f23dac7b4cb80e3753cbd73c1e"
+  }
+}

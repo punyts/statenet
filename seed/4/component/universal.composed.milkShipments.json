@@ -1,0 +1,282 @@
+{
+  "@part": {
+    "id": "649262db-96a7-5844-b776-a4b7c3f1473a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "month": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "selectField",
+            "_label": "Month",
+            "options": {
+              "dec": {
+                "_label": "December 2026"
+              },
+              "nov": {
+                "_label": "November 2026"
+              }
+            },
+            "value": "dec"
+          },
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "shipped": {
+            "component": "stat",
+            "_label": "Shipped",
+            "value": 182400,
+            "_unit": "kg"
+          },
+          "fat": {
+            "component": "stat",
+            "_label": "Butterfat",
+            "value": 0.0412,
+            "format": "percent",
+            "fractionDigits": 2,
+            "delta": 0.0006,
+            "trend": "up"
+          },
+          "protein": {
+            "component": "stat",
+            "_label": "Protein",
+            "value": 0.0323,
+            "format": "percent",
+            "fractionDigits": 2
+          },
+          "scc": {
+            "component": "stat",
+            "_label": "Somatic cells",
+            "value": 142,
+            "_unit": "thousand/mL",
+            "delta": -18,
+            "trend": "down"
+          }
+        }
+      },
+      "components": {
+        "component": "chart",
+        "type": "line",
+        "x": "date",
+        "_title": "Fat and protein by pickup",
+        "format": "percent",
+        "fractionDigits": 2,
+        "min": 0.03,
+        "series": {
+          "fat": {
+            "field": "fat",
+            "_label": "Butterfat"
+          },
+          "protein": {
+            "field": "protein",
+            "_label": "Protein"
+          }
+        },
+        "records": [
+          {
+            "id": "p1",
+            "date": "1 Dec",
+            "fat": 0.0405,
+            "protein": 0.0321
+          },
+          {
+            "id": "p2",
+            "date": "3 Dec",
+            "fat": 0.0409,
+            "protein": 0.0322
+          },
+          {
+            "id": "p3",
+            "date": "5 Dec",
+            "fat": 0.0411,
+            "protein": 0.032
+          },
+          {
+            "id": "p4",
+            "date": "7 Dec",
+            "fat": 0.0414,
+            "protein": 0.0324
+          },
+          {
+            "id": "p5",
+            "date": "9 Dec",
+            "fat": 0.0416,
+            "protein": 0.0325
+          },
+          {
+            "id": "p6",
+            "date": "11 Dec",
+            "fat": 0.0413,
+            "protein": 0.0323
+          },
+          {
+            "id": "p7",
+            "date": "13 Dec",
+            "fat": 0.0418,
+            "protein": 0.0326
+          }
+        ]
+      },
+      "pickups": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Pickup",
+            "field": "date",
+            "width": "6rem"
+          },
+          "tank": {
+            "_title": "Tank",
+            "field": "tank",
+            "hideBelow": "md"
+          },
+          "kg": {
+            "_title": "Kg",
+            "field": "kg",
+            "format": "number"
+          },
+          "fat": {
+            "_title": "Fat",
+            "field": "fat",
+            "format": "percent",
+            "fractionDigits": 2
+          },
+          "protein": {
+            "_title": "Protein",
+            "field": "protein",
+            "format": "percent",
+            "fractionDigits": 2,
+            "hideBelow": "md"
+          },
+          "scc": {
+            "_title": "SCC",
+            "field": "scc",
+            "format": "number"
+          },
+          "temp": {
+            "_title": "°C",
+            "field": "temp",
+            "format": "number",
+            "fractionDigits": 1,
+            "hideBelow": "md"
+          },
+          "premium": {
+            "_title": "Quality",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "k7",
+            "date": "13 Dec",
+            "tank": "Tank 1",
+            "kg": 26300,
+            "fat": 0.0418,
+            "protein": 0.0326,
+            "scc": 128,
+            "temp": 3.1,
+            "status": "Premium",
+            "tone": "success"
+          },
+          {
+            "id": "k6",
+            "date": "11 Dec",
+            "tank": "Tank 1",
+            "kg": 25950,
+            "fat": 0.0413,
+            "protein": 0.0323,
+            "scc": 151,
+            "temp": 3.4,
+            "status": "Premium",
+            "tone": "success"
+          },
+          {
+            "id": "k5",
+            "date": "9 Dec",
+            "tank": "Tank 2",
+            "kg": 26120,
+            "fat": 0.0416,
+            "protein": 0.0325,
+            "scc": 212,
+            "temp": 3.9,
+            "status": "Base",
+            "tone": "neutral"
+          },
+          {
+            "id": "k4",
+            "date": "7 Dec",
+            "tank": "Tank 1",
+            "kg": 25780,
+            "fat": 0.0414,
+            "protein": 0.0324,
+            "scc": 139,
+            "temp": 3.2,
+            "status": "Premium",
+            "tone": "success"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.month.children.month.value",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The month's totals and weighted averages, computed in app logic from the pickups"
+    },
+    {
+      "path": "children.components.records",
+      "description": "Fat and protein by pickup: records { id, date, fat, protein } as fractions"
+    },
+    {
+      "path": "children.pickups.items",
+      "description": "The pickups from the processor's statement: records { id, date, tank, kg, fat, protein, scc, temp, status, tone }; status is the quality tier the SCC earns"
+    }
+  ],
+  "summary": "Milk shipped to the processor: each pickup's weight, fat, protein, cell count and temperature, and the month's averages",
+  "category": "data",
+  "purposes": [
+    "report milk shipped by pickup",
+    "track butterfat, protein and somatic cell count",
+    "see the quality premiums a month of milk earned"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:171827ce06deec077a75a404110176eae7b9fb9dbcd6c4c083362d334c157a4c"
+  }
+}

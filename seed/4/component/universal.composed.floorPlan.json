@@ -1,0 +1,469 @@
+{
+  "@part": {
+    "id": "4842954f-3480-580c-bc73-3a60213e8c53",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Break room market · Northgate Logistics"
+          },
+          "size": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5.5 × 3.3 m · 7 fixtures"
+          }
+        }
+      },
+      "legend": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "cooler": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "Cooler"
+          },
+          "freezer": {
+            "component": "badge",
+            "tone": "accent",
+            "_text": "Freezer"
+          },
+          "shelf": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "Shelf"
+          },
+          "coffee": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Coffee"
+          },
+          "kiosk": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Kiosk"
+          }
+        }
+      },
+      "frame": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Floor plan",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 560,
+              "height": 340
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "30rem"
+            },
+            "children": {
+              "room": {
+                "component": "rect",
+                "x": 5,
+                "y": 5,
+                "width": 550,
+                "height": 330,
+                "fill": "{color.surface.base}",
+                "stroke": "{color.border.strong}"
+              },
+              "door": {
+                "component": "line",
+                "points": [
+                  [
+                    400,
+                    335
+                  ],
+                  [
+                    460,
+                    335
+                  ]
+                ],
+                "stroke": "{color.surface.base}"
+              },
+              "doorLabel": {
+                "component": "drawText",
+                "x": 430,
+                "y": 322,
+                "_text": "Door",
+                "anchor": "middle",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "fixtures": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "rect",
+                  "interactive": true,
+                  "stroke": "{color.border.strong}",
+                  "<-x": "$row.x",
+                  "<-y": "$row.y",
+                  "<-width": "$row.w",
+                  "<-height": "$row.h",
+                  "<-fill": "$row.fill",
+                  "<-_label": "$row.name"
+                },
+                "records": [
+                  {
+                    "id": "f1",
+                    "name": "Cooler 1",
+                    "kind": "cooler",
+                    "x": 20,
+                    "y": 20,
+                    "w": 120,
+                    "h": 70,
+                    "fill": "{color.info.soft}",
+                    "cx": 80,
+                    "cy": 55
+                  },
+                  {
+                    "id": "f2",
+                    "name": "Cooler 2",
+                    "kind": "cooler",
+                    "x": 150,
+                    "y": 20,
+                    "w": 120,
+                    "h": 70,
+                    "fill": "{color.info.soft}",
+                    "cx": 210,
+                    "cy": 55
+                  },
+                  {
+                    "id": "f3",
+                    "name": "Freezer",
+                    "kind": "freezer",
+                    "x": 280,
+                    "y": 20,
+                    "w": 90,
+                    "h": 70,
+                    "fill": "{color.accent.soft}",
+                    "cx": 325,
+                    "cy": 55
+                  },
+                  {
+                    "id": "f4",
+                    "name": "Snack shelf A",
+                    "kind": "shelf",
+                    "x": 120,
+                    "y": 170,
+                    "w": 170,
+                    "h": 45,
+                    "fill": "{color.neutral.soft}",
+                    "cx": 205,
+                    "cy": 192.5
+                  },
+                  {
+                    "id": "f5",
+                    "name": "Snack shelf B",
+                    "kind": "shelf",
+                    "x": 120,
+                    "y": 250,
+                    "w": 170,
+                    "h": 45,
+                    "fill": "{color.neutral.soft}",
+                    "cx": 205,
+                    "cy": 272.5
+                  },
+                  {
+                    "id": "f6",
+                    "name": "Kiosk",
+                    "kind": "kiosk",
+                    "x": 470,
+                    "y": 250,
+                    "w": 60,
+                    "h": 60,
+                    "fill": "{color.success.soft}",
+                    "cx": 500,
+                    "cy": 280
+                  },
+                  {
+                    "id": "f7",
+                    "name": "Coffee",
+                    "kind": "coffee",
+                    "x": 430,
+                    "y": 20,
+                    "w": 100,
+                    "h": 60,
+                    "fill": "{color.warning.soft}",
+                    "cx": 480,
+                    "cy": 50
+                  }
+                ]
+              },
+              "labels": {
+                "component": "drawRepeat",
+                "row": {
+                  "component": "drawText",
+                  "anchor": "middle",
+                  "baseline": "middle",
+                  "fontSize": 12,
+                  "fill": "{color.text.base}",
+                  "<-x": "$row.cx",
+                  "<-y": "$row.cy",
+                  "<-_text": "$row.name"
+                },
+                "records": [
+                  {
+                    "id": "f1",
+                    "name": "Cooler 1",
+                    "kind": "cooler",
+                    "x": 20,
+                    "y": 20,
+                    "w": 120,
+                    "h": 70,
+                    "fill": "{color.info.soft}",
+                    "cx": 80,
+                    "cy": 55
+                  },
+                  {
+                    "id": "f2",
+                    "name": "Cooler 2",
+                    "kind": "cooler",
+                    "x": 150,
+                    "y": 20,
+                    "w": 120,
+                    "h": 70,
+                    "fill": "{color.info.soft}",
+                    "cx": 210,
+                    "cy": 55
+                  },
+                  {
+                    "id": "f3",
+                    "name": "Freezer",
+                    "kind": "freezer",
+                    "x": 280,
+                    "y": 20,
+                    "w": 90,
+                    "h": 70,
+                    "fill": "{color.accent.soft}",
+                    "cx": 325,
+                    "cy": 55
+                  },
+                  {
+                    "id": "f4",
+                    "name": "Snack shelf A",
+                    "kind": "shelf",
+                    "x": 120,
+                    "y": 170,
+                    "w": 170,
+                    "h": 45,
+                    "fill": "{color.neutral.soft}",
+                    "cx": 205,
+                    "cy": 192.5
+                  },
+                  {
+                    "id": "f5",
+                    "name": "Snack shelf B",
+                    "kind": "shelf",
+                    "x": 120,
+                    "y": 250,
+                    "w": 170,
+                    "h": 45,
+                    "fill": "{color.neutral.soft}",
+                    "cx": 205,
+                    "cy": 272.5
+                  },
+                  {
+                    "id": "f6",
+                    "name": "Kiosk",
+                    "kind": "kiosk",
+                    "x": 470,
+                    "y": 250,
+                    "w": 60,
+                    "h": 60,
+                    "fill": "{color.success.soft}",
+                    "cx": 500,
+                    "cy": 280
+                  },
+                  {
+                    "id": "f7",
+                    "name": "Coffee",
+                    "kind": "coffee",
+                    "x": 430,
+                    "y": 20,
+                    "w": 100,
+                    "h": 60,
+                    "fill": "{color.warning.soft}",
+                    "cx": 480,
+                    "cy": 50
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Fixture",
+            "field": "name",
+            "width": "2fr"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "size": {
+            "_title": "Size cm",
+            "field": "size"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "f1",
+            "name": "Cooler 1",
+            "kind": "Cooler",
+            "size": "120 × 70",
+            "status": "In service",
+            "tone": "success"
+          },
+          {
+            "id": "f2",
+            "name": "Cooler 2",
+            "kind": "Cooler",
+            "size": "120 × 70",
+            "status": "Running warm",
+            "tone": "warning"
+          },
+          {
+            "id": "f3",
+            "name": "Freezer",
+            "kind": "Freezer",
+            "size": "90 × 70",
+            "status": "In service",
+            "tone": "success"
+          },
+          {
+            "id": "f4",
+            "name": "Snack shelf A",
+            "kind": "Shelf",
+            "size": "170 × 45",
+            "status": "In service",
+            "tone": "success"
+          },
+          {
+            "id": "f5",
+            "name": "Snack shelf B",
+            "kind": "Shelf",
+            "size": "170 × 45",
+            "status": "Restock",
+            "tone": "info"
+          },
+          {
+            "id": "f7",
+            "name": "Coffee",
+            "kind": "Coffee",
+            "size": "100 × 60",
+            "status": "In service",
+            "tone": "success"
+          },
+          {
+            "id": "f6",
+            "name": "Kiosk",
+            "kind": "Kiosk",
+            "size": "60 × 60",
+            "status": "In service",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a fixture",
+            "icon": "plus"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save layout"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.frame.children.plan.viewBox",
+      "description": "The room's size in centimetres"
+    },
+    {
+      "path": "children.frame.children.plan.children.fixtures.records",
+      "description": "The fixtures placed: records { id, name, kind, x, y, w, h, fill } in centimetres; fill from the kind"
+    },
+    {
+      "path": "children.frame.children.plan.children.labels.records",
+      "description": "The fixture labels at each fixture's centre { id, name, cx, cy }"
+    },
+    {
+      "path": "children.frame.children.plan.children.fixtures.row.on.press",
+      "description": "A fixture pressed: open it with its planogram and service history"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The fixtures with their kind, size and state"
+    }
+  ],
+  "summary": "A floor plan with its fixtures: the room drawn with each fixture placed and coloured by kind, and the fixture list",
+  "category": "graphics",
+  "purposes": [
+    "lay out fixtures on a floor plan",
+    "show where coolers, shelves and kiosks stand in a room",
+    "pick a fixture on a plan to see its details"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:395c334f4a7b6ff7f3b0ff2b21a182d941194252900c0e717f9b32b4fe1a15df"
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "@part": {
+    "id": "9aa2af58-4b89-5ea1-8dc6-2e3c14bfa09e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "stored": {
+            "component": "stat",
+            "_label": "In storage",
+            "value": 128400,
+            "_unit": "bu"
+          },
+          "room": {
+            "component": "stat",
+            "_label": "Room left",
+            "value": 41600,
+            "_unit": "bu"
+          },
+          "warm": {
+            "component": "stat",
+            "_label": "Bins warming",
+            "value": 1
+          }
+        }
+      },
+      "bins": {
+        "component": "recordGrid",
+        "theme": {
+          "recordgrid": {
+            "itemmin": "calc({size.control.md} * 6)"
+          }
+        },
+        "row": {
+          "component": "panel",
+          "bordered": true,
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "sm"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "justify": "between"
+              },
+              "children": {
+                "name": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.name"
+                },
+                "crop": {
+                  "component": "badge",
+                  "tone": "neutral",
+                  "<-_text": "$row.crop"
+                }
+              }
+            },
+            "fill": {
+              "component": "progress",
+              "showValue": true,
+              "<-_label": "$row.amount",
+              "<-value": "$row.bushels",
+              "<-max": "$row.capacity"
+            },
+            "meta": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.meta"
+            },
+            "state": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "records": [
+          {
+            "id": "b1",
+            "name": "Bin 1",
+            "crop": "Corn",
+            "bushels": 27500,
+            "capacity": 30000,
+            "amount": "27,500 of 30,000 bu",
+            "meta": "15.1 % moisture · 6 °C · checked 12 Dec",
+            "status": "Fans off",
+            "tone": "neutral"
+          },
+          {
+            "id": "b2",
+            "name": "Bin 2",
+            "crop": "Corn",
+            "bushels": 30000,
+            "capacity": 30000,
+            "amount": "30,000 of 30,000 bu",
+            "meta": "15.4 % moisture · 11 °C · checked 12 Dec",
+            "status": "Warming, fans on",
+            "tone": "warning"
+          },
+          {
+            "id": "b3",
+            "name": "Bin 3",
+            "crop": "Soybeans",
+            "bushels": 18900,
+            "capacity": 25000,
+            "amount": "18,900 of 25,000 bu",
+            "meta": "12.8 % moisture · 5 °C · checked 10 Dec",
+            "status": "Fans off",
+            "tone": "neutral"
+          },
+          {
+            "id": "b4",
+            "name": "Bin 4",
+            "crop": "Soybeans",
+            "bushels": 22000,
+            "capacity": 25000,
+            "amount": "22,000 of 25,000 bu",
+            "meta": "13.0 % moisture · 5 °C · checked 10 Dec",
+            "status": "Fans off",
+            "tone": "neutral"
+          },
+          {
+            "id": "b5",
+            "name": "Bin 5",
+            "crop": "Wheat",
+            "bushels": 30000,
+            "capacity": 40000,
+            "amount": "30,000 of 40,000 bu",
+            "meta": "12.5 % moisture · 4 °C · checked 8 Dec",
+            "status": "Sold, haul in Jan",
+            "tone": "info"
+          },
+          {
+            "id": "b6",
+            "name": "Bin 6",
+            "crop": "Empty",
+            "bushels": 0,
+            "capacity": 20000,
+            "amount": "0 of 20,000 bu",
+            "meta": "Cleaned 2 Oct",
+            "status": "Empty",
+            "tone": "success"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "The totals across the bins, computed in app logic"
+    },
+    {
+      "path": "children.bins.records",
+      "description": "The bins: records { id, name, crop, bushels, capacity, amount, meta, status, tone }; meta joins the last moisture, temperature and check date"
+    },
+    {
+      "path": "children.bins.on.select",
+      "description": "A bin chosen: open its record with readings, loads in and out, and contracts"
+    }
+  ],
+  "summary": "Grain bins as cards: each bin's crop, bushels against capacity, moisture and temperature, and whether the fans are on",
+  "category": "data",
+  "purposes": [
+    "see how full each grain bin is",
+    "check grain moisture and temperature by bin",
+    "find a bin with room for a crop"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fed82072779aaadf2c12d5fd1070048d666ec463a7bbb47921ffd8cdda4d1ee0"
+  }
+}

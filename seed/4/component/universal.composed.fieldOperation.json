@@ -1,0 +1,332 @@
+{
+  "@part": {
+    "id": "d6e1818f-3f62-5a07-8854-0ee96bd43553",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "where": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "field": {
+            "component": "selectField",
+            "_label": "Field",
+            "options": {
+              "f12": {
+                "_label": "Creek 40 · 16.2 ha"
+              },
+              "f14": {
+                "_label": "Home quarter · 64.7 ha"
+              },
+              "f21": {
+                "_label": "South bottoms · 28.3 ha"
+              }
+            },
+            "value": "f14"
+          },
+          "crop": {
+            "component": "selectField",
+            "_label": "Crop",
+            "options": {
+              "soy": {
+                "_label": "Soybeans"
+              },
+              "corn": {
+                "_label": "Corn"
+              },
+              "wheat": {
+                "_label": "Winter wheat"
+              }
+            },
+            "value": "soy"
+          }
+        }
+      },
+      "job": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "label": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Operation"
+          },
+          "choice": {
+            "component": "segmented",
+            "_label": "Operation",
+            "value": "spray",
+            "options": {
+              "plant": {
+                "_label": "Planting"
+              },
+              "spray": {
+                "_label": "Spraying"
+              },
+              "feed": {
+                "_label": "Fertilizing"
+              },
+              "till": {
+                "_label": "Tillage"
+              },
+              "harvest": {
+                "_label": "Harvest"
+              }
+            }
+          }
+        }
+      },
+      "when": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "date": {
+            "component": "dateField",
+            "_label": "Date",
+            "value": "2026-06-18"
+          },
+          "start": {
+            "component": "timeField",
+            "_label": "Start",
+            "value": "07:10"
+          },
+          "end": {
+            "component": "timeField",
+            "_label": "End",
+            "value": "09:35"
+          }
+        }
+      },
+      "products": {
+        "component": "card",
+        "_title": "Products",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "sm",
+            "columns": {
+              "product": {
+                "_title": "Product",
+                "field": "product",
+                "width": "2fr"
+              },
+              "reg": {
+                "_title": "EPA reg. no.",
+                "field": "reg",
+                "hideBelow": "md"
+              },
+              "rate": {
+                "_title": "Rate per ha",
+                "field": "rate"
+              },
+              "total": {
+                "_title": "Total",
+                "field": "total"
+              }
+            },
+            "items": [
+              {
+                "id": "m1",
+                "product": "Glyphosate 540 g/L",
+                "reg": "100-1182",
+                "rate": "1.6 L",
+                "total": "103.5 L"
+              },
+              {
+                "id": "m2",
+                "product": "Ammonium sulfate",
+                "reg": "—",
+                "rate": "2.0 kg",
+                "total": "129.4 kg"
+              }
+            ]
+          },
+          "area": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Area treated 64.7 ha · water 94 L/ha · sprayer JD R4038"
+          },
+          "add": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Add a product",
+            "icon": "plus"
+          }
+        }
+      },
+      "weather": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "wind": {
+            "component": "numberField",
+            "_label": "Wind km/h",
+            "value": 9
+          },
+          "dir": {
+            "component": "selectField",
+            "_label": "From",
+            "options": {
+              "n": {
+                "_label": "N"
+              },
+              "e": {
+                "_label": "E"
+              },
+              "s": {
+                "_label": "S"
+              },
+              "w": {
+                "_label": "W"
+              },
+              "sw": {
+                "_label": "SW"
+              },
+              "nw": {
+                "_label": "NW"
+              }
+            },
+            "value": "sw"
+          },
+          "temp": {
+            "component": "numberField",
+            "_label": "Temp °C",
+            "value": 22
+          },
+          "humidity": {
+            "component": "numberField",
+            "_label": "Humidity %",
+            "value": 61
+          }
+        }
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "applicator": {
+            "component": "textField",
+            "_label": "Applicator",
+            "value": "Dale Hanson"
+          },
+          "licence": {
+            "component": "textField",
+            "_label": "Licence number",
+            "value": "CA-58213"
+          }
+        }
+      },
+      "rei": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "rei": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Re-entry after 18 Jun 2026 13:35 (4 h)"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "draft": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Save draft"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.where.children",
+      "description": "The field and crop"
+    },
+    {
+      "path": "children.job.children.choice.value",
+      "description": "The operation done"
+    },
+    {
+      "path": "children.products.children.list.items",
+      "description": "The products applied: records { id, product, reg, rate, total }; total follows from rate and the area"
+    },
+    {
+      "path": "children.weather.children",
+      "description": "The weather at application, kept for the pesticide record"
+    },
+    {
+      "path": "children.rei.children.rei._text",
+      "description": "When people may go back into the field, from the products' restricted-entry intervals"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Record the operation on the field and take the products from stock"
+    }
+  ],
+  "summary": "Recording a field operation or application: the field and job, products and rates, applicator, weather and re-entry time",
+  "category": "forms",
+  "purposes": [
+    "record a spray or fertilizer application on a field",
+    "log planting, tillage or harvest on a field",
+    "keep the applicator and weather for a pesticide record"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5f9e33abdc7487ff7c5d08cb0a891616f747cc8f7afafe623918607e2343d605"
+  }
+}

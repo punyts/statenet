@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "16c612fc-8f92-51a4-b117-60d35f0b4188",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "what": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "direction": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "label": {
+                "component": "text",
+                "textRole": "label",
+                "_text": "Scanning"
+              },
+              "choice": {
+                "component": "segmented",
+                "_label": "Scanning",
+                "value": "in",
+                "options": {
+                  "in": {
+                    "_label": "In from the customer"
+                  },
+                  "out": {
+                    "_label": "Out to the customer"
+                  }
+                }
+              }
+            }
+          },
+          "account": {
+            "component": "selectField",
+            "_label": "Account",
+            "options": {
+              "a1": {
+                "_label": "Harbor Auto Body · route 4"
+              },
+              "a2": {
+                "_label": "St. Clare Clinic · route 2"
+              }
+            },
+            "value": "a1"
+          }
+        }
+      },
+      "scan": {
+        "component": "textField",
+        "_label": "Tag",
+        "value": "",
+        "_placeholder": "Scan a barcode or RFID tag"
+      },
+      "last": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Shirt, navy, L · Marco Diaz",
+        "_text": "Tag 0041-2217 · locker 12 · sent to wash"
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "expected": {
+            "component": "stat",
+            "_label": "Expected",
+            "value": 46
+          },
+          "scanned": {
+            "component": "stat",
+            "_label": "Scanned",
+            "value": 42
+          },
+          "missing": {
+            "component": "stat",
+            "_label": "Missing",
+            "value": 5
+          },
+          "extra": {
+            "component": "stat",
+            "_label": "Not this account",
+            "value": 1
+          }
+        }
+      },
+      "scans": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag",
+            "width": "7rem"
+          },
+          "item": {
+            "_title": "Garment",
+            "field": "item",
+            "width": "2fr"
+          },
+          "wearer": {
+            "_title": "Wearer",
+            "field": "wearer",
+            "hideBelow": "md"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "s1",
+            "tag": "0041-2217",
+            "item": "Shirt, navy, L",
+            "wearer": "Marco Diaz",
+            "status": "Matched",
+            "tone": "success"
+          },
+          {
+            "id": "s2",
+            "tag": "0041-2230",
+            "item": "Pants, grey, 34/32",
+            "wearer": "Marco Diaz",
+            "status": "Needs repair",
+            "tone": "warning"
+          },
+          {
+            "id": "s3",
+            "tag": "0057-0912",
+            "item": "Coverall, blue, XL",
+            "wearer": "Unknown",
+            "status": "Other account",
+            "tone": "danger"
+          },
+          {
+            "id": "s4",
+            "tag": "0041-2241",
+            "item": "Shirt, navy, M",
+            "wearer": "Tina Ng",
+            "status": "Matched",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "missing": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Show missing"
+          },
+          "finish": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.what.children",
+      "description": "The direction (direction.children.choice) and the account scanned for"
+    },
+    {
+      "path": "children.scan.value",
+      "description": "The tag read: match it to a garment and its wearer"
+    },
+    {
+      "path": "children.last",
+      "description": "The last scan's result: tone and text from the match"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Expected, scanned, missing and other-account counts, computed in app logic"
+    },
+    {
+      "path": "children.scans.items",
+      "description": "The scans: records { id, tag, item, wearer, status, tone }"
+    },
+    {
+      "path": "children.actions.children.finish.on.press",
+      "description": "Close the scan, recording the missing garments for follow-up or charge"
+    }
+  ],
+  "summary": "Scanning tagged items in and out for an account: each scan matched, the counts expected and found, and what is missing",
+  "category": "forms",
+  "purposes": [
+    "scan garments in and out of the plant",
+    "check scanned items against what an account should return",
+    "find items missing from a pickup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f46961ba582aa7adf083064723c3e4eccb764e55014547389d5301f3cd2c6150"
+  }
+}

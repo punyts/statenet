@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "0f60868b-bf9e-5016-b753-c14a2abd771b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Riverside Bistro · 88 Mill Street"
+          },
+          "visit": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Weekly linen and mat service · 14 Dec 2026 09:20"
+          }
+        }
+      },
+      "photos": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "before": {
+            "component": "fileField",
+            "_label": "Before",
+            "accept": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "maxFiles": 4
+          },
+          "after": {
+            "component": "fileField",
+            "_label": "After",
+            "accept": [
+              "image/jpeg",
+              "image/png"
+            ],
+            "maxFiles": 4
+          }
+        }
+      },
+      "done": {
+        "component": "descriptionList",
+        "record": {
+          "delivered": "120 bar towels, 40 aprons, 6 mats",
+          "collected": "114 bar towels, 38 aprons, 6 mats",
+          "short": "6 bar towels, 2 aprons"
+        },
+        "items": {
+          "delivered": {
+            "_term": "Delivered",
+            "field": "delivered"
+          },
+          "collected": {
+            "_term": "Collected",
+            "field": "collected"
+          },
+          "short": {
+            "_term": "Short",
+            "field": "short"
+          }
+        }
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Mat at the back door is worn; replacement next visit."
+      },
+      "signer": {
+        "component": "textField",
+        "_label": "Customer name",
+        "value": "Elena Brooks"
+      },
+      "signature": {
+        "component": "paintField",
+        "_label": "Customer signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "later": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Sign later"
+          },
+          "finish": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish visit",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.photos.children",
+      "description": "The before and after photos, uploaded to the visit"
+    },
+    {
+      "path": "children.done.record",
+      "description": "What was done on the visit: { delivered, collected, short }"
+    },
+    {
+      "path": "children.signature.value",
+      "description": "The signature as an image, kept with the visit"
+    },
+    {
+      "path": "children.actions.children.finish.on.press",
+      "description": "Complete the visit with its photos, notes and signature, and send the receipt"
+    }
+  ],
+  "summary": "Proof of a service visit: before and after photos, the work done, the customer's name and signature",
+  "category": "forms",
+  "purposes": [
+    "take photos before and after a service visit",
+    "get the customer's signature on finished work",
+    "record notes at the end of a visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:70e7523eed5f365daf300e2df88f9ab0ba52cab2e1e07702a3d2481260308dea"
+  }
+}
