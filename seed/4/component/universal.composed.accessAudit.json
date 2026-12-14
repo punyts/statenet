@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "13af2b78-22bd-5409-ae9f-fe0d3b19a0a0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "toolbar",
+        "align": "start",
+        "overflow": "wrap",
+        "children": {
+          "patient": {
+            "component": "textField",
+            "_label": "Patient",
+            "value": "",
+            "_placeholder": "Any patient",
+            "width": "14rem"
+          },
+          "user": {
+            "component": "selectField",
+            "_label": "User",
+            "options": {
+              "any": {
+                "_label": "Anyone"
+              },
+              "lo": {
+                "_label": "Dr. Lena Ortiz"
+              },
+              "sp": {
+                "_label": "Sam Patel"
+              },
+              "jr": {
+                "_label": "Jo Rivera"
+              }
+            },
+            "value": "any",
+            "width": "12rem"
+          },
+          "range": {
+            "component": "dateRangeField",
+            "_label": "Dates",
+            "value": {
+              "start": "2026-12-08",
+              "end": "2026-12-14"
+            }
+          },
+          "flagged": {
+            "component": "checkField",
+            "_label": "Flagged only",
+            "checked": false
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "opens": {
+            "component": "stat",
+            "_label": "Records opened",
+            "value": 412
+          },
+          "users": {
+            "component": "stat",
+            "_label": "Users",
+            "value": 9
+          },
+          "flagged": {
+            "component": "stat",
+            "_label": "Flagged for review",
+            "value": 2
+          }
+        }
+      },
+      "log": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "at": {
+            "_title": "When",
+            "field": "at",
+            "format": "dateTime",
+            "width": "11rem"
+          },
+          "user": {
+            "_title": "User",
+            "field": "user"
+          },
+          "patient": {
+            "_title": "Patient",
+            "field": "patient"
+          },
+          "action": {
+            "_title": "Did",
+            "field": "action",
+            "width": "6rem"
+          },
+          "device": {
+            "_title": "From",
+            "field": "device",
+            "hideBelow": "lg"
+          },
+          "flag": {
+            "_title": "Flag",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "a1",
+            "at": "2026-12-14T09:02:00-05:00",
+            "user": "Sam Patel",
+            "patient": "Maya Jensen",
+            "action": "Viewed",
+            "device": "Op 2 workstation",
+            "status": "Scheduled visit",
+            "tone": "neutral"
+          },
+          {
+            "id": "a2",
+            "at": "2026-12-14T09:40:00-05:00",
+            "user": "Dr. Lena Ortiz",
+            "patient": "Maya Jensen",
+            "action": "Edited",
+            "device": "Op 2 workstation",
+            "status": "Scheduled visit",
+            "tone": "neutral"
+          },
+          {
+            "id": "a3",
+            "at": "2026-12-13T21:15:00-05:00",
+            "user": "Jo Rivera",
+            "patient": "Ana Rivera",
+            "action": "Viewed",
+            "device": "Front desk 1",
+            "status": "Same last name",
+            "tone": "danger"
+          },
+          {
+            "id": "a4",
+            "at": "2026-12-12T16:05:00-05:00",
+            "user": "Jo Rivera",
+            "patient": "Tom Becker",
+            "action": "Printed",
+            "device": "Front desk 1",
+            "status": "Records request",
+            "tone": "info"
+          },
+          {
+            "id": "a5",
+            "at": "2026-12-11T12:30:00-05:00",
+            "user": "Kim Lee",
+            "patient": "Paul Nguyen",
+            "action": "Exported",
+            "device": "Billing laptop",
+            "status": "No visit in 2 years",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "review": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark the flagged as reviewed"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters: patient, user, dates and flagged only"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The counts for the filtered entries, computed in app logic"
+    },
+    {
+      "path": "children.log.items",
+      "description": "The access log: records { id, at, user, patient, action, device, status, tone }, written by the server for every chart opened, never edited; status is the flag rule that matched"
+    },
+    {
+      "path": "children.log.on.select",
+      "description": "An entry chosen: open the review of that access"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Export the filtered log, for a patient's accounting of disclosures or an investigation"
+    }
+  ],
+  "summary": "Who opened which patient record: every view, edit, print and export with the user, time and device, flagged for review",
+  "category": "data",
+  "purposes": [
+    "audit who opened a patient chart",
+    "review flagged access to health records",
+    "export the access log for a records request"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e5582cb92b05a4860075aea1275fc72d752c48f39f82636ce133c7cc65d82535"
+  }
+}

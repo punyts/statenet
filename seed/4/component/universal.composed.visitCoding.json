@@ -1,0 +1,333 @@
+{
+  "@part": {
+    "id": "a4810506-33db-5b3c-b7e2-a746c424afb4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "visit": {
+        "component": "descriptionList",
+        "record": {
+          "patient": "Maya Jensen",
+          "provider": "Dr. Lena Ortiz",
+          "date": "2026-12-14",
+          "payer": "Bayside Dental PPO"
+        },
+        "items": {
+          "patient": {
+            "_term": "Patient",
+            "field": "patient"
+          },
+          "provider": {
+            "_term": "Provider",
+            "field": "provider"
+          },
+          "date": {
+            "field": "date",
+            "_term": "Date",
+            "format": "date"
+          },
+          "payer": {
+            "_term": "Payer",
+            "field": "payer"
+          }
+        },
+        "orientation": "vertical",
+        "columns": 4,
+        "stackBelow": "sm"
+      },
+      "dxTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Diagnoses"
+      },
+      "dx": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "pointer": {
+            "_title": "",
+            "field": "pointer",
+            "width": "3rem"
+          },
+          "code": {
+            "_title": "ICD-10",
+            "field": "code",
+            "width": "7rem"
+          },
+          "name": {
+            "_title": "Description",
+            "field": "name",
+            "truncate": 2
+          },
+          "remove": {
+            "_title": "",
+            "width": "64px",
+            "align": "end",
+            "cell": {
+              "component": "button",
+              "variant": "ghost",
+              "size": "sm",
+              "icon": "x",
+              "iconPosition": "only",
+              "_title": "Remove"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "A",
+            "pointer": "A",
+            "code": "K02.52",
+            "name": "Dental caries on pit and fissure surface penetrating into dentin"
+          },
+          {
+            "id": "B",
+            "pointer": "B",
+            "code": "K05.10",
+            "name": "Chronic gingivitis, plaque induced"
+          }
+        ]
+      },
+      "addDx": {
+        "component": "textField",
+        "_label": "Add a diagnosis",
+        "value": "",
+        "_placeholder": "Search ICD-10 by code or words"
+      },
+      "pxTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Procedures"
+      },
+      "px": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "code": {
+            "_title": "Code",
+            "field": "code",
+            "width": "6rem"
+          },
+          "name": {
+            "_title": "Procedure",
+            "field": "name",
+            "truncate": 2,
+            "width": "2fr"
+          },
+          "tooth": {
+            "_title": "Tooth",
+            "field": "tooth",
+            "width": "5rem",
+            "edit": "text"
+          },
+          "surface": {
+            "_title": "Surface",
+            "field": "surface",
+            "width": "5rem",
+            "edit": "text"
+          },
+          "dx": {
+            "_title": "Diagnoses",
+            "field": "dx",
+            "width": "6rem",
+            "edit": "text"
+          },
+          "units": {
+            "_title": "Units",
+            "field": "units",
+            "width": "5rem",
+            "edit": "number",
+            "min": 1,
+            "step": 1
+          },
+          "fee": {
+            "_title": "Fee",
+            "field": "fee",
+            "align": "end",
+            "format": "currency",
+            "currency": "EUR"
+          },
+          "remove": {
+            "_title": "",
+            "width": "64px",
+            "align": "end",
+            "cell": {
+              "component": "button",
+              "variant": "ghost",
+              "size": "sm",
+              "icon": "x",
+              "iconPosition": "only",
+              "_title": "Remove"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "p1",
+            "code": "D0120",
+            "name": "Periodic oral evaluation",
+            "tooth": "",
+            "surface": "",
+            "dx": "B",
+            "units": 1,
+            "fee": 58
+          },
+          {
+            "id": "p2",
+            "code": "D1110",
+            "name": "Prophylaxis, adult",
+            "tooth": "",
+            "surface": "",
+            "dx": "B",
+            "units": 1,
+            "fee": 112
+          },
+          {
+            "id": "p3",
+            "code": "D0274",
+            "name": "Bitewings, four images",
+            "tooth": "",
+            "surface": "",
+            "dx": "A",
+            "units": 1,
+            "fee": 74
+          },
+          {
+            "id": "p4",
+            "code": "D2391",
+            "name": "Resin composite, one surface, posterior",
+            "tooth": "12",
+            "surface": "O",
+            "dx": "A",
+            "units": 1,
+            "fee": 185
+          }
+        ]
+      },
+      "addPx": {
+        "component": "textField",
+        "_label": "Add a procedure",
+        "value": "",
+        "_placeholder": "Search CDT or CPT by code or words"
+      },
+      "foot": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true,
+          "justify": "between"
+        },
+        "children": {
+          "level": {
+            "component": "selectField",
+            "_label": "Visit level (E/M)",
+            "options": {
+              "none": {
+                "_label": "None"
+              },
+              "l2": {
+                "_label": "99212"
+              },
+              "l3": {
+                "_label": "99213"
+              },
+              "l4": {
+                "_label": "99214"
+              },
+              "l5": {
+                "_label": "99215"
+              }
+            },
+            "value": "none",
+            "width": "12rem"
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Total fees",
+            "format": "currency",
+            "currency": "EUR",
+            "fractionDigits": 2,
+            "value": 429
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save"
+          },
+          "claim": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make the claim",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.visit.record",
+      "description": "The visit: link it to the encounter { patient, provider, date, payer }"
+    },
+    {
+      "path": "children.dx.items",
+      "description": "The diagnoses: records { id, pointer, code, name }, the pointer A to L in order"
+    },
+    {
+      "path": "children.addDx.value",
+      "description": "The diagnosis search: look the code set up in a reference set and add the one chosen"
+    },
+    {
+      "path": "children.px.items",
+      "description": "The procedures: records { id, code, name, tooth, surface, dx, units, fee }; dx lists the diagnosis pointers; fee from the payer's fee schedule"
+    },
+    {
+      "path": "children.addPx.value",
+      "description": "The procedure search: CDT for dental work, CPT and HCPCS otherwise"
+    },
+    {
+      "path": "children.foot.children.level.value",
+      "description": "The evaluation and management level of a medical visit; none for dental"
+    },
+    {
+      "path": "children.foot.children.total.value",
+      "description": "The total of the fees times units, computed in app logic"
+    },
+    {
+      "path": "children.actions.children.claim.on.press",
+      "description": "Make the claim (837P or 837D) from the coded visit"
+    }
+  ],
+  "summary": "Coding a visit: diagnoses with ICD-10 codes, procedures with CPT or CDT codes, tooth, units and fees, then the claim",
+  "category": "forms",
+  "purposes": [
+    "code a visit with diagnosis and procedure codes",
+    "link procedures to diagnoses for a claim",
+    "enter the CDT codes of dental work done"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:951a4c3fd672229f4fe5c0c5c19db2f7d7b03d9ca4552c3d3b36d2d96c2e2619"
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "6fa1d5bc-ae8a-57ea-86df-e1cdb56359ad",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "title": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Visit note, 14 Dec 2026"
+              },
+              "by": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Written by Sam Patel, hygienist; to cosign by Dr. Lena Ortiz"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "state": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Waiting for signature"
+          }
+        }
+      },
+      "note": {
+        "component": "panel",
+        "bordered": true,
+        "padding": "lg",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "s1": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Reason for visit"
+          },
+          "t1": {
+            "component": "text",
+            "_text": "Six-month recall. Patient reports sensitivity to cold on the upper left."
+          },
+          "s2": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Findings"
+          },
+          "t2": {
+            "component": "text",
+            "_text": "Caries on 12 O, 13 O and 4 DO. Generalised mild gingivitis; pockets of 5 to 6 mm at 14 and 15."
+          },
+          "s3": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Done today"
+          },
+          "t3": {
+            "component": "text",
+            "_text": "Periodic evaluation, adult prophylaxis, four bitewings, resin composite on 12 O under local anaesthetic (2% lidocaine with 1:100,000 epinephrine, 1.8 ml)."
+          },
+          "s4": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Plan"
+          },
+          "t4": {
+            "component": "text",
+            "_text": "Composites on 13 and 4, onlay on 18, crown on 31. Scaling and root planing upper left; recall in 6 weeks."
+          }
+        }
+      },
+      "sign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "attest": {
+            "component": "checkField",
+            "_label": "I have reviewed this note and it is accurate and complete",
+            "checked": false
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "back": {
+                "component": "button",
+                "variant": "ghost",
+                "_title": "Send back for changes"
+              },
+              "sign": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Sign and lock",
+                "icon": "signature"
+              }
+            }
+          }
+        }
+      },
+      "addTitle": {
+        "component": "text",
+        "element": "h3",
+        "textRole": "heading",
+        "_text": "Addenda"
+      },
+      "addenda": {
+        "component": "timeline",
+        "_label": "Addenda",
+        "entries": [
+          {
+            "title": "Addendum by Dr. Lena Ortiz",
+            "time": "14 Dec 15:20",
+            "text": "Patient called: sensitivity gone. No change to the plan.",
+            "icon": "file-text"
+          }
+        ]
+      },
+      "add": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "reason": {
+            "component": "selectField",
+            "_label": "Why",
+            "options": {
+              "late": {
+                "_label": "Late entry"
+              },
+              "correction": {
+                "_label": "Correction"
+              },
+              "clarification": {
+                "_label": "Clarification"
+              }
+            },
+            "value": "clarification"
+          },
+          "body": {
+            "component": "textareaField",
+            "_label": "Addendum",
+            "rows": 3,
+            "value": ""
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "add": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Add and sign the addendum",
+                "icon": "plus"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head",
+      "description": "The note's title, author, cosigner and state: waiting, signed or amended"
+    },
+    {
+      "path": "children.note.children",
+      "description": "The note's sections as text: link them to the visit note"
+    },
+    {
+      "path": "children.sign.children.actions.children.sign.on.press",
+      "description": "Sign and lock the note; once signed, hide the sign panel and keep the note read only"
+    },
+    {
+      "path": "children.addenda.entries",
+      "description": "The addenda: records { title, time, text, icon }; a signed note is changed only through them"
+    },
+    {
+      "path": "children.add.children.actions.children.add.on.press",
+      "description": "Add the addendum with its reason, signed by the user, to the note"
+    }
+  ],
+  "summary": "Signing a clinical note: the note to review, the attestation and signature, then addenda added after it is locked",
+  "category": "forms",
+  "purposes": [
+    "sign and lock a clinical note",
+    "add an addendum to a signed note",
+    "cosign a note written by an assistant"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b9d20b9411025bd5d5e21bbe540a510bd253fa9492ff77c693f17f090d398917"
+  }
+}

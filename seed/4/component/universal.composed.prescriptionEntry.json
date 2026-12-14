@@ -1,0 +1,252 @@
+{
+  "@part": {
+    "id": "093bab75-110a-5671-832b-0961f050829d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "patient": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Maya Jensen"
+          },
+          "born": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Born 21 Apr 1988, 58 kg"
+          }
+        }
+      },
+      "allergies": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "label": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Allergies"
+          },
+          "penicillin": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "Penicillin"
+          },
+          "latex": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "Latex"
+          }
+        }
+      },
+      "drug": {
+        "component": "textField",
+        "_label": "Drug",
+        "value": "Ibuprofen 600 mg tablet",
+        "_placeholder": "Search by name"
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Interaction: ibuprofen and lisinopril",
+        "_text": "NSAIDs can lower the effect of lisinopril and strain the kidneys. The patient takes lisinopril 10 mg daily."
+      },
+      "sig": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "dose": {
+            "component": "textField",
+            "_label": "Dose",
+            "value": "1 tablet"
+          },
+          "route": {
+            "component": "selectField",
+            "_label": "Route",
+            "options": {
+              "oral": {
+                "_label": "By mouth"
+              },
+              "topical": {
+                "_label": "On the skin"
+              },
+              "rinse": {
+                "_label": "Rinse"
+              }
+            },
+            "value": "oral"
+          },
+          "often": {
+            "component": "selectField",
+            "_label": "How often",
+            "options": {
+              "q6": {
+                "_label": "Every 6 hours"
+              },
+              "q8": {
+                "_label": "Every 8 hours"
+              },
+              "bid": {
+                "_label": "Twice a day"
+              },
+              "tid": {
+                "_label": "Three times a day"
+              }
+            },
+            "value": "q6"
+          },
+          "needed": {
+            "component": "checkField",
+            "_label": "Only as needed for pain",
+            "checked": true
+          },
+          "days": {
+            "component": "numberField",
+            "_label": "Days",
+            "value": 5,
+            "min": 1,
+            "step": 1
+          },
+          "quantity": {
+            "component": "numberField",
+            "_label": "Quantity",
+            "value": 20,
+            "min": 1,
+            "step": 1
+          },
+          "refills": {
+            "component": "numberField",
+            "_label": "Refills",
+            "value": 0,
+            "min": 0,
+            "max": 11,
+            "step": 1
+          },
+          "daw": {
+            "component": "checkField",
+            "_label": "Dispense as written",
+            "checked": false
+          }
+        }
+      },
+      "directions": {
+        "component": "textareaField",
+        "_label": "Directions for the patient",
+        "rows": 2,
+        "value": "Take 1 tablet by mouth every 6 hours as needed for pain. Take with food."
+      },
+      "pharmacy": {
+        "component": "selectField",
+        "_label": "Pharmacy",
+        "options": {
+          "p1": {
+            "_label": "Corner Pharmacy, 12 Elm St"
+          },
+          "p2": {
+            "_label": "Northside Drugs, 480 Main St"
+          }
+        },
+        "value": "p1"
+      },
+      "note": {
+        "component": "textField",
+        "_label": "Note to the pharmacist",
+        "value": ""
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "draft": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Save as draft"
+          },
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the pharmacy",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.patient.children",
+      "description": "The patient"
+    },
+    {
+      "path": "children.allergies.children",
+      "description": "The patient's allergies: link the badges to the allergy list"
+    },
+    {
+      "path": "children.drug.value",
+      "description": "The drug searched for: look it up in the drug database and fill the dose options"
+    },
+    {
+      "path": "children.alert",
+      "description": "The worst allergy or interaction found for the drug and the patient's medications: hide it when there is none"
+    },
+    {
+      "path": "children.sig.children",
+      "description": "The directions: dose, route, frequency, as needed, days, quantity, refills and dispense as written"
+    },
+    {
+      "path": "children.directions.value",
+      "description": "The directions as the patient reads them: compose them from the fields in app logic"
+    },
+    {
+      "path": "children.pharmacy.value",
+      "description": "The patient's pharmacy"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the prescription (NCPDP SCRIPT) as an effect; a controlled drug goes to the EPCS signing first"
+    }
+  ],
+  "summary": "Writing a prescription: drug, dose and directions, quantity, refills and pharmacy, with allergy and interaction alerts",
+  "category": "forms",
+  "purposes": [
+    "write a prescription for a patient",
+    "send a prescription to a pharmacy",
+    "see allergy and interaction alerts while prescribing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a9e3e5e405dbc55314ad9d84283c0a5aa3070da5138de5018b782e31f49e8ea"
+  }
+}

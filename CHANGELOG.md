@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Library seed 4 takes nine composed parts for a dental office** (`universal.composed.bundle` 1.5.0): the tooth
+  chart, perio chart, clinical images, visit coding, eligibility check, prescription entry, controlled substance
+  signing, note signing and chart access audit. Test: `src/seed.test.ts`.
 - **Library seed 4 takes fifty composed parts for single businesses** (`universal.composed.bundle` 1.4.0): from the ID
   check, receiving check and cash count of a liquor store to the deal worksheet and F&I menu of a car dealership, the
   trust reconciliation and offer comparison of a realtor, the drug review and controlled register of a pharmacy, and

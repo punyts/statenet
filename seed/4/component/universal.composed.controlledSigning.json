@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "4e0a5847-be15-5097-b0a5-84cfb2076894",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "steps": {
+        "component": "stepper",
+        "active": "verify",
+        "completed": [
+          "review",
+          "pdmp"
+        ],
+        "steps": {
+          "review": {
+            "_label": "Review"
+          },
+          "pdmp": {
+            "_label": "PDMP"
+          },
+          "verify": {
+            "_label": "Sign"
+          }
+        }
+      },
+      "review": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "drug": {
+            "_title": "Drug",
+            "field": "drug",
+            "width": "2fr"
+          },
+          "directions": {
+            "_title": "Directions",
+            "field": "directions",
+            "truncate": 2,
+            "width": "2fr",
+            "hideBelow": "md"
+          },
+          "schedule": {
+            "_title": "Schedule",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "quantity": {
+            "_title": "Quantity",
+            "field": "quantity",
+            "align": "end",
+            "format": "number"
+          },
+          "pharmacy": {
+            "_title": "Pharmacy",
+            "field": "pharmacy",
+            "hideBelow": "md"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "drug": "Hydrocodone and acetaminophen 5/325 mg",
+            "directions": "1 tablet every 6 hours as needed, 3 days",
+            "status": "C-II",
+            "tone": "danger",
+            "quantity": 12,
+            "pharmacy": "Corner Pharmacy"
+          }
+        ]
+      },
+      "pdmp": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "checked": {
+            "component": "checkField",
+            "_label": "I checked the state PDMP for this patient today",
+            "checked": true
+          },
+          "at": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Checked 14 Dec 2026 10:41, no other prescribers"
+          }
+        }
+      },
+      "verify": {
+        "component": "panel",
+        "bordered": true,
+        "padding": "md",
+        "layout": {
+          "type": "column",
+          "gap": "md"
+        },
+        "children": {
+          "who": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Signing as Dr. Lena Ortiz, DEA FO1234563"
+          },
+          "pin": {
+            "component": "pinField",
+            "_label": "Your signing PIN",
+            "length": 6,
+            "masked": true
+          },
+          "code": {
+            "component": "pinField",
+            "_label": "Code from your token",
+            "length": 6
+          },
+          "attest": {
+            "component": "checkField",
+            "_label": "I have reviewed these prescriptions and sign them",
+            "checked": false
+          }
+        }
+      },
+      "nav": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "back": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Back",
+            "icon": "chevron-left"
+          },
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign and send",
+            "icon": "signature"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.steps.active",
+      "description": "The step shown: review, pdmp or verify; show its panel and hide the others in app logic"
+    },
+    {
+      "path": "children.review.items",
+      "description": "The controlled prescriptions waiting: records { id, drug, directions, status (the schedule), tone, quantity, pharmacy }"
+    },
+    {
+      "path": "children.pdmp.children.checked.checked",
+      "description": "Whether the prescriber checked the PDMP; required before signing where the state requires it"
+    },
+    {
+      "path": "children.verify.children.pin.value",
+      "description": "The prescriber's PIN, the first factor: never store or log it; pass it to the signing service"
+    },
+    {
+      "path": "children.verify.children.code.value",
+      "description": "The one-time code from the hard or soft token, the second factor"
+    },
+    {
+      "path": "children.nav.children.sign.on.press",
+      "description": "Sign through the EPCS service as an effect and send; record the signing in the audit log"
+    }
+  ],
+  "summary": "Signing controlled substance prescriptions with two factors: review, the PDMP check, then a PIN and a token code",
+  "category": "forms",
+  "purposes": [
+    "sign a controlled substance prescription",
+    "confirm the PDMP was checked before prescribing",
+    "sign with a PIN and a one-time code"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f26f0994f67311b881a6853d23540cff535e380baadd48045b549d6512acbd36"
+  }
+}
