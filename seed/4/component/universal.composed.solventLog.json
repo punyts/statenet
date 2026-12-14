@@ -1,0 +1,243 @@
+{
+  "@part": {
+    "id": "98bd90e2-e984-5618-a605-dd1836a54c34",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "solvent": {
+            "component": "selectField",
+            "_label": "Solvent",
+            "options": {
+              "perc": {
+                "_label": "Perchloroethylene"
+              },
+              "hydro": {
+                "_label": "Hydrocarbon"
+              }
+            },
+            "value": "perc",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "year": {
+            "component": "selectField",
+            "_label": "Year",
+            "options": {
+              "y26": {
+                "_label": "2026"
+              },
+              "y25": {
+                "_label": "2025"
+              }
+            },
+            "value": "y26",
+            "placement": {
+              "grow": 1,
+              "minWidth": "8rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "hand": {
+            "component": "stat",
+            "_label": "On hand",
+            "value": 18,
+            "_unit": "gal"
+          },
+          "bought": {
+            "component": "stat",
+            "_label": "Bought this year",
+            "value": 110,
+            "_unit": "gal"
+          },
+          "used": {
+            "component": "stat",
+            "_label": "Used, last 12 months",
+            "value": 104,
+            "_unit": "gal"
+          },
+          "limit": {
+            "component": "stat",
+            "_label": "Permit limit",
+            "value": 140,
+            "_unit": "gal"
+          }
+        }
+      },
+      "entries": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "kind": {
+            "_title": "Entry",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          },
+          "detail": {
+            "_title": "Detail",
+            "field": "detail",
+            "width": "2fr"
+          },
+          "gallons": {
+            "_title": "Gallons",
+            "field": "gallons",
+            "format": "number",
+            "align": "end"
+          },
+          "balance": {
+            "_title": "On hand",
+            "field": "balance",
+            "format": "number",
+            "align": "end"
+          },
+          "by": {
+            "_title": "By",
+            "field": "by"
+          }
+        },
+        "items": [
+          {
+            "id": "e1",
+            "date": "1 Dec 2026",
+            "status": "Purchase",
+            "tone": "info",
+            "detail": "Delivery from Keystone Solvents, invoice 88214",
+            "gallons": 30,
+            "balance": 38,
+            "by": "M. Ortiz"
+          },
+          {
+            "id": "e2",
+            "date": "3 Dec 2026",
+            "status": "Machine",
+            "tone": "neutral",
+            "detail": "Top-up, machine 1",
+            "gallons": -6,
+            "balance": 32,
+            "by": "M. Ortiz"
+          },
+          {
+            "id": "e3",
+            "date": "8 Dec 2026",
+            "status": "Machine",
+            "tone": "neutral",
+            "detail": "Top-up, machine 2",
+            "gallons": -5,
+            "balance": 27,
+            "by": "L. Park"
+          },
+          {
+            "id": "e4",
+            "date": "10 Dec 2026",
+            "status": "Waste",
+            "tone": "warning",
+            "detail": "Still bottoms, manifest HW-2026-14",
+            "gallons": -4,
+            "balance": 23,
+            "by": "M. Ortiz"
+          },
+          {
+            "id": "e5",
+            "date": "12 Dec 2026",
+            "status": "Machine",
+            "tone": "neutral",
+            "detail": "Top-up, machine 1",
+            "gallons": -5,
+            "balance": 18,
+            "by": "L. Park"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Usage is purchases less the change on hand; the permit limit applies to the 12 months to date."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record an entry",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children.solvent.value",
+      "description": "The solvent shown"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "On hand, bought, used and the permit limit"
+    },
+    {
+      "path": "children.entries.items",
+      "description": "The entries: records { id, date, status (purchase, machine, waste), tone, detail, gallons, balance, by }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Record a purchase, top-up or waste shipment"
+    }
+  ],
+  "summary": "A solvent register: each purchase, machine top-up and waste shipment with the gallons on hand and the yearly total",
+  "category": "data",
+  "purposes": [
+    "record dry cleaning solvent purchases and usage",
+    "keep a running balance of solvent on hand",
+    "report a year of perc consumption"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:69d92af3cf89e143914cdb5f33ba9a1afa45ce1e4e9903302804409b836073b0"
+  }
+}

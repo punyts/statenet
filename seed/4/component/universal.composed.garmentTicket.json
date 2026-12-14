@@ -1,0 +1,364 @@
+{
+  "@part": {
+    "id": "8b3c946f-beda-51c4-9ca8-50aaa76a8f38",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ticket 4471 · Daniel Whitcombe"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ready Thursday 18 Dec after 4 pm · house account"
+          }
+        }
+      },
+      "prefs": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "starch": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "Light starch"
+          },
+          "hang": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "Shirts on hangers"
+          }
+        }
+      },
+      "add": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "garment": {
+            "component": "selectField",
+            "_label": "Garment",
+            "options": {
+              "jacket": {
+                "_label": "Suit jacket"
+              },
+              "trousers": {
+                "_label": "Trousers"
+              },
+              "blouse": {
+                "_label": "Blouse"
+              },
+              "shirt": {
+                "_label": "Dress shirt"
+              },
+              "dress": {
+                "_label": "Dress"
+              },
+              "coat": {
+                "_label": "Coat"
+              }
+            },
+            "value": "shirt"
+          },
+          "service": {
+            "component": "selectField",
+            "_label": "Service",
+            "options": {
+              "dry": {
+                "_label": "Dry clean and press"
+              },
+              "wash": {
+                "_label": "Launder and press"
+              },
+              "press": {
+                "_label": "Press only"
+              }
+            },
+            "value": "wash"
+          },
+          "upcharge": {
+            "component": "selectField",
+            "_label": "Upcharge",
+            "options": {
+              "none": {
+                "_label": "None"
+              },
+              "silk": {
+                "_label": "Silk +$3.00"
+              },
+              "beads": {
+                "_label": "Beads or sequins +$6.00"
+              },
+              "pleats": {
+                "_label": "Pleats +$2.50"
+              }
+            },
+            "value": "none"
+          },
+          "note": {
+            "component": "textField",
+            "_label": "Stain or damage",
+            "value": "",
+            "_placeholder": "Where and what"
+          }
+        }
+      },
+      "addBar": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "photo": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Photo",
+            "icon": "camera"
+          },
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add garment",
+            "icon": "plus"
+          }
+        }
+      },
+      "items": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "garment": {
+            "_title": "Garment",
+            "field": "garment",
+            "width": "2fr"
+          },
+          "service": {
+            "_title": "Service",
+            "field": "service",
+            "width": "2fr"
+          },
+          "note": {
+            "_title": "Notes",
+            "field": "note",
+            "width": "2fr"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "g1",
+            "tag": "4471-1",
+            "garment": "Suit jacket, wool",
+            "service": "Dry clean and press",
+            "extra": "",
+            "note": "",
+            "price": 11.5
+          },
+          {
+            "id": "g2",
+            "tag": "4471-2",
+            "garment": "Suit trousers, wool",
+            "service": "Dry clean and press",
+            "extra": "",
+            "note": "",
+            "price": 8.25
+          },
+          {
+            "id": "g3",
+            "tag": "4471-3",
+            "garment": "Silk blouse",
+            "service": "Dry clean and press",
+            "extra": "Silk +$3.00",
+            "note": "Silk +$3.00 · coffee stain, left cuff",
+            "price": 12.75
+          },
+          {
+            "id": "g4",
+            "tag": "4471-4",
+            "garment": "Dress shirt",
+            "service": "Launder and press",
+            "extra": "",
+            "note": "Light starch",
+            "price": 3.75
+          },
+          {
+            "id": "g5",
+            "tag": "4471-5",
+            "garment": "Dress shirt",
+            "service": "Launder and press",
+            "extra": "",
+            "note": "Light starch, button missing",
+            "price": 3.75
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "pieces": {
+            "component": "stat",
+            "_label": "Pieces",
+            "value": 5
+          },
+          "subtotal": {
+            "component": "stat",
+            "_label": "Subtotal",
+            "value": 40,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "tax": {
+            "component": "stat",
+            "_label": "Tax",
+            "value": 0,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Total",
+            "value": 40,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "ready": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "date": {
+            "component": "dateField",
+            "_label": "Ready",
+            "value": "2026-12-18"
+          },
+          "pay": {
+            "component": "selectField",
+            "_label": "Payment",
+            "options": {
+              "account": {
+                "_label": "House account"
+              },
+              "now": {
+                "_label": "Pay now"
+              },
+              "pickup": {
+                "_label": "Pay at pickup"
+              }
+            },
+            "value": "account"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "cancel": {
+            "component": "button",
+            "variant": "ghost",
+            "_title": "Cancel"
+          },
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print tags and ticket",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The ticket number and customer"
+    },
+    {
+      "path": "children.prefs.children",
+      "description": "The customer's standing preferences"
+    },
+    {
+      "path": "children.add.children",
+      "description": "The garment being added: its type, service, upcharge and stain note"
+    },
+    {
+      "path": "children.addBar.children.add.on.press",
+      "description": "Add the garment to the ticket with the next tag"
+    },
+    {
+      "path": "children.items.items",
+      "description": "The garments: records { id, tag, garment, service, extra, note, price }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The pieces, subtotal, tax and total"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print a tag per garment and the customer's ticket"
+    }
+  ],
+  "summary": "A cleaning ticket at the counter: each garment tagged with its service, upcharges and stains, and the ticket total",
+  "category": "forms",
+  "purposes": [
+    "take in garments on a dry cleaning ticket",
+    "note stains and damage on a garment at intake",
+    "price garments by type and service with upcharges"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:23ff69fc4a3069119746938405d028cae902e8268d3425b9b78f8f45b3aba1de"
+  }
+}

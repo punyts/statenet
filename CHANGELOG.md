@@ -1,6 +1,19 @@
 # Changelog
 
 ## Unreleased
+- **The editor reads the app it edits in the page.** `window.magneticReads` (`/assets/reads.js`,
+  `src/edge/browser/editorReads.ts` over `src/edge/inspector/reads.ts`) computes a node, what it may name, the screens,
+  a screen's layout and the State tab from the document the live view holds, the editor library
+  (`/assets/editor-library.json`, gzipped with an ETag) and the app's source (`GET /edit/<id>/source`, datasets as their
+  model only). The app view message carries the part revision (`part`), the host raises `stateui:document`, and the
+  shell takes its revision from it. A node write is drawn at once (`drawWrite.ts`, the host's `draw` and `undraw`)
+  before the server confirms it. An instance reuses its assembly until its app or a part of the owner changes
+  (`AuthorityInstanceStates.watchParts`). Breaking: `GET /edit/<id>/node`, `scope`, `screens`, `state` and
+  `views/screen` are removed. Covered by `reads.test.ts`, `drawWrite.test.ts`, statenet-server's `inspectRoutes.test.ts`
+  and stateui-mcp's `instanceStates.test.ts`.
+- **The spreadsheet topics cover who may edit.** `sheet-commands` lists `canEdit`, `viewOnly`, `locked`,
+  `protect`, `unprotect` and `protectedRanges`; `spreadsheets` names the viewer's Edit link. Library seed 4 carries the
+  viewer with it. Covered by the guide's size test and the seed check.
 - **The spreadsheet topics cover the new functions, conditional formats and range charts.** `spreadsheets` lists the
   functions, the part `universal.sheets.chart` and pages over a dataset (`sources`, `source`); `sheet-commands` lists `conditionalFormats`, `highlight`,
   `clearHighlights` and the range data. Library seed 4 carries the chart part and the editor 2.3. Covered by
@@ -14,6 +27,8 @@
   a node the part brings (the spreadsheet editor's toolbar after Undo) was written whole and replaced that node. It now
   descends along the document with its composed parts expanded (`expandComposed`). Test:
   `src/stateui/browser/documentUpdate.test.ts`.
+- **Library seed 4 takes four composed parts for a dry cleaner** (`universal.composed.bundle` 1.10.0). Test:
+  `src/seed.test.ts`.
 - **Library seed 4 takes twelve composed parts for an auto repair shop, a bakery and an accounting firm**
   (`universal.composed.bundle` 1.9.0). Test: `src/seed.test.ts`.
 - **Library seed 4 takes two composed parts for a plumber and a daycare** (`universal.composed.bundle` 1.8.0): the

@@ -1,0 +1,277 @@
+{
+  "@part": {
+    "id": "2a1e3bfb-bfe8-51a1-8061-466e43c403d6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "route": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "column",
+              "gap": "none"
+            },
+            "children": {
+              "name": {
+                "component": "text",
+                "textRole": "title",
+                "_text": "Route 3 · Tuesday"
+              },
+              "sub": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "7 of 18 stops done · van 2"
+              }
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "0"
+            }
+          },
+          "map": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Map",
+            "icon": "map"
+          }
+        }
+      },
+      "progress": {
+        "component": "progress",
+        "_label": "Stops done",
+        "value": 7,
+        "max": 18
+      },
+      "stop": {
+        "component": "card",
+        "_title": "Stop 8 · Ellen Marsh",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "where": {
+            "component": "descriptionList",
+            "record": {
+              "address": "1420 Orchard Lane, unit 4",
+              "note": "Bag hangs on the side gate; code 2741",
+              "do": "Deliver 2 bags, pick up 1"
+            },
+            "items": {
+              "address": {
+                "_term": "Address",
+                "field": "address"
+              },
+              "note": {
+                "_term": "Instructions",
+                "field": "note"
+              },
+              "do": {
+                "_term": "Do",
+                "field": "do"
+              }
+            },
+            "stackBelow": "none"
+          },
+          "scan": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "end"
+            },
+            "children": {
+              "field": {
+                "component": "textField",
+                "_label": "Bag",
+                "value": "",
+                "_placeholder": "Scan the bag tag",
+                "placement": {
+                  "grow": 1,
+                  "minWidth": "10rem"
+                }
+              },
+              "go": {
+                "component": "button",
+                "variant": "outline",
+                "_title": "Scan",
+                "icon": "scan"
+              }
+            }
+          },
+          "bags": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "none",
+            "columns": {
+              "bag": {
+                "_title": "Bag",
+                "field": "bag"
+              },
+              "what": {
+                "_title": "For",
+                "field": "what",
+                "width": "2fr"
+              },
+              "state": {
+                "_title": "",
+                "field": "status",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.status",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "items": [
+              {
+                "id": "b1",
+                "bag": "B-0318",
+                "what": "Deliver · ticket 4459",
+                "status": "Dropped",
+                "tone": "success"
+              },
+              {
+                "id": "b2",
+                "bag": "B-0319",
+                "what": "Deliver · ticket 4460",
+                "status": "To scan",
+                "tone": "neutral"
+              },
+              {
+                "id": "b3",
+                "bag": "B-0101",
+                "what": "Pick up · her bag",
+                "status": "To scan",
+                "tone": "neutral"
+              }
+            ]
+          },
+          "actions": {
+            "component": "toolbar",
+            "align": "end",
+            "overflow": "wrap",
+            "children": {
+              "skip": {
+                "component": "button",
+                "variant": "ghost",
+                "_title": "Not home"
+              },
+              "done": {
+                "component": "button",
+                "variant": "solid",
+                "_title": "Stop done",
+                "icon": "check"
+              }
+            }
+          }
+        }
+      },
+      "next": {
+        "component": "card",
+        "_title": "Next stops",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "list": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "none",
+            "columns": {
+              "stop": {
+                "_title": "Stop",
+                "field": "stop",
+                "width": "2fr"
+              },
+              "do": {
+                "_title": "Do",
+                "field": "do"
+              }
+            },
+            "items": [
+              {
+                "id": "n1",
+                "stop": "9 · Harbor Inn front desk",
+                "do": "Pick up 6"
+              },
+              {
+                "id": "n2",
+                "stop": "10 · Locker, Elm Street",
+                "do": "Deliver 3"
+              },
+              {
+                "id": "n3",
+                "stop": "11 · R. Castillo",
+                "do": "Pick up 1"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.route.children.sub._text",
+      "description": "Stops done and the van"
+    },
+    {
+      "path": "children.progress.value",
+      "description": "Stops done; max is the stop count"
+    },
+    {
+      "path": "children.stop._title",
+      "description": "The stop now"
+    },
+    {
+      "path": "children.stop.children.where.record",
+      "description": "The stop's { address, note, do }"
+    },
+    {
+      "path": "children.stop.children.scan.children.field.value",
+      "description": "The bag scanned"
+    },
+    {
+      "path": "children.stop.children.bags.items",
+      "description": "The bags at this stop: records { id, bag, what, status, tone }"
+    },
+    {
+      "path": "children.stop.children.actions.children.done.on.press",
+      "description": "Finish the stop and go to the next"
+    },
+    {
+      "path": "children.next.children.list.items",
+      "description": "The stops left: records { id, stop, do }"
+    }
+  ],
+  "summary": "A driver's route on a phone: the stop now, bags scanned at pickup and drop-off, and the stops left",
+  "category": "forms",
+  "purposes": [
+    "run a pickup and delivery route on a phone",
+    "scan bags at pickup and drop-off",
+    "see the next stops on a driver's route"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e2e33cdbb15920a967286be150c0d71e1bc8a39ed380227fb83cc7c059cd45b"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "e6ce14e9-5f5f-5b92-9726-4726851f5e1a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "scan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "field": {
+            "component": "textField",
+            "_label": "Garment tag",
+            "value": "",
+            "_placeholder": "Scan the tag",
+            "placement": {
+              "grow": 1,
+              "minWidth": "10rem"
+            }
+          },
+          "go": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Scan",
+            "icon": "scan"
+          }
+        }
+      },
+      "last": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Tag 4471-4 · Dress shirt",
+        "_text": "Ticket 4471, Daniel Whitcombe · 4 of 5 assembled · slot 212"
+      },
+      "ticket": {
+        "component": "card",
+        "_title": "Ticket 4471 · Daniel Whitcombe",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "progress": {
+            "component": "progress",
+            "_label": "4 of 5 pieces",
+            "value": 4,
+            "max": 5,
+            "showValue": true
+          },
+          "pieces": {
+            "component": "table",
+            "key": "id",
+            "stackBelow": "none",
+            "columns": {
+              "tag": {
+                "_title": "Tag",
+                "field": "tag"
+              },
+              "garment": {
+                "_title": "Garment",
+                "field": "garment",
+                "width": "2fr"
+              },
+              "state": {
+                "_title": "",
+                "field": "status",
+                "cell": {
+                  "component": "badge",
+                  "<-_text": "$row.status",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "items": [
+              {
+                "id": "p1",
+                "tag": "4471-1",
+                "garment": "Suit jacket, wool",
+                "status": "Here",
+                "tone": "success"
+              },
+              {
+                "id": "p2",
+                "tag": "4471-2",
+                "garment": "Suit trousers, wool",
+                "status": "Here",
+                "tone": "success"
+              },
+              {
+                "id": "p3",
+                "tag": "4471-3",
+                "garment": "Silk blouse",
+                "status": "Re-clean",
+                "tone": "warning"
+              },
+              {
+                "id": "p4",
+                "tag": "4471-4",
+                "garment": "Dress shirt",
+                "status": "Here",
+                "tone": "success"
+              },
+              {
+                "id": "p5",
+                "tag": "4471-5",
+                "garment": "Dress shirt",
+                "status": "Here",
+                "tone": "success"
+              }
+            ]
+          },
+          "slot": {
+            "component": "descriptionList",
+            "record": {
+              "slot": "212",
+              "due": "Thu 18 Dec, 4 pm",
+              "bag": "Long bag, shirts folded on hangers"
+            },
+            "items": {
+              "slot": {
+                "_term": "Conveyor slot",
+                "field": "slot"
+              },
+              "due": {
+                "_term": "Ready",
+                "field": "due"
+              },
+              "bag": {
+                "_term": "Bag",
+                "field": "bag"
+              }
+            },
+            "stackBelow": "none"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "hold": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Hold in slot"
+          },
+          "bag": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Bag the ticket",
+            "disabled": true
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.scan.children.field.value",
+      "description": "The tag scanned"
+    },
+    {
+      "path": "children.last",
+      "description": "The last scan: the garment, its ticket and slot"
+    },
+    {
+      "path": "children.ticket._title",
+      "description": "The ticket being assembled"
+    },
+    {
+      "path": "children.ticket.children.progress",
+      "description": "Pieces assembled against the ticket's count"
+    },
+    {
+      "path": "children.ticket.children.pieces.items",
+      "description": "The ticket's garments: records { id, tag, garment, status, tone }"
+    },
+    {
+      "path": "children.actions.children.bag.disabled",
+      "description": "True until every piece is assembled"
+    },
+    {
+      "path": "children.actions.children.bag.on.press",
+      "description": "Send the complete ticket to bagging"
+    }
+  ],
+  "summary": "Assembling cleaned garments to their ticket: each tag scanned, what is still missing, the slot, and bag when complete",
+  "category": "forms",
+  "purposes": [
+    "assemble cleaned garments to their ticket",
+    "find which garments of a ticket are still missing",
+    "send a complete ticket to bagging and a conveyor slot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ecaf89798809dc21774eeffe58dc7a55050de47d5c05b112f99a38bebad63cdd"
+  }
+}
