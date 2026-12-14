@@ -125,141 +125,154 @@
           ]
         },
         "end": {
-          "component": "drawing",
-          "_title": "Task bars",
-          "fit": "width",
-          "viewBox": {
-            "x": 0,
-            "y": 0,
-            "width": 1000,
-            "height": 176
+          "component": "panel",
+          "layout": {
+            "type": "row",
+            "overflow": "scroll"
           },
           "children": {
-            "bars": {
-              "component": "drawRepeat",
-              "row": {
-                "component": "rect",
-                "height": 24,
-                "radius": 4,
-                "fill": "{color.accent.base}",
-                "interactive": true,
-                "<-x": "$row.x",
-                "<-y": "$row.y",
-                "<-width": "$row.width",
-                "<-_label": "$row.name"
+            "chart": {
+              "component": "drawing",
+              "_title": "Task bars",
+              "fit": "width",
+              "viewBox": {
+                "x": 0,
+                "y": 0,
+                "width": 1000,
+                "height": 176
               },
-              "records": [
-                {
-                  "id": "t1",
-                  "name": "Design",
-                  "start": "2026-12-01",
-                  "end": "2026-12-06",
-                  "owner": "Dana",
-                  "x": 0,
-                  "width": 180,
-                  "y": 16,
-                  "labelX": 8,
-                  "labelY": 28
+              "children": {
+                "bars": {
+                  "component": "drawRepeat",
+                  "row": {
+                    "component": "rect",
+                    "height": 24,
+                    "radius": 4,
+                    "fill": "{color.accent.base}",
+                    "interactive": true,
+                    "<-x": "$row.x",
+                    "<-y": "$row.y",
+                    "<-width": "$row.width",
+                    "<-_label": "$row.name"
+                  },
+                  "records": [
+                    {
+                      "id": "t1",
+                      "name": "Design",
+                      "start": "2026-12-01",
+                      "end": "2026-12-06",
+                      "owner": "Dana",
+                      "x": 0,
+                      "width": 180,
+                      "y": 16,
+                      "labelX": 8,
+                      "labelY": 28
+                    },
+                    {
+                      "id": "t2",
+                      "name": "Build",
+                      "start": "2026-12-05",
+                      "end": "2026-12-14",
+                      "owner": "Sam",
+                      "x": 150,
+                      "width": 380,
+                      "y": 56,
+                      "labelX": 158,
+                      "labelY": 68
+                    },
+                    {
+                      "id": "t3",
+                      "name": "Test",
+                      "start": "2026-12-14",
+                      "end": "2026-12-19",
+                      "owner": "Ana",
+                      "x": 500,
+                      "width": 220,
+                      "y": 96,
+                      "labelX": 508,
+                      "labelY": 108
+                    },
+                    {
+                      "id": "t4",
+                      "name": "Launch",
+                      "start": "2026-12-20",
+                      "end": "2026-12-23",
+                      "owner": "Dana",
+                      "x": 740,
+                      "width": 120,
+                      "y": 136,
+                      "labelX": 748,
+                      "labelY": 148
+                    }
+                  ]
                 },
-                {
-                  "id": "t2",
-                  "name": "Build",
-                  "start": "2026-12-05",
-                  "end": "2026-12-14",
-                  "owner": "Sam",
-                  "x": 150,
-                  "width": 380,
-                  "y": 56,
-                  "labelX": 158,
-                  "labelY": 68
-                },
-                {
-                  "id": "t3",
-                  "name": "Test",
-                  "start": "2026-12-14",
-                  "end": "2026-12-19",
-                  "owner": "Ana",
-                  "x": 500,
-                  "width": 220,
-                  "y": 96,
-                  "labelX": 508,
-                  "labelY": 108
-                },
-                {
-                  "id": "t4",
-                  "name": "Launch",
-                  "start": "2026-12-20",
-                  "end": "2026-12-23",
-                  "owner": "Dana",
-                  "x": 740,
-                  "width": 120,
-                  "y": 136,
-                  "labelX": 748,
-                  "labelY": 148
+                "labels": {
+                  "component": "drawRepeat",
+                  "row": {
+                    "component": "drawText",
+                    "fontSize": 16,
+                    "baseline": "middle",
+                    "fill": "{color.accent.on}",
+                    "<-x": "$row.labelX",
+                    "<-y": "$row.labelY",
+                    "<-_text": "$row.name"
+                  },
+                  "records": [
+                    {
+                      "id": "t1",
+                      "name": "Design",
+                      "start": "2026-12-01",
+                      "end": "2026-12-06",
+                      "owner": "Dana",
+                      "x": 0,
+                      "width": 180,
+                      "y": 16,
+                      "labelX": 8,
+                      "labelY": 28
+                    },
+                    {
+                      "id": "t2",
+                      "name": "Build",
+                      "start": "2026-12-05",
+                      "end": "2026-12-14",
+                      "owner": "Sam",
+                      "x": 150,
+                      "width": 380,
+                      "y": 56,
+                      "labelX": 158,
+                      "labelY": 68
+                    },
+                    {
+                      "id": "t3",
+                      "name": "Test",
+                      "start": "2026-12-14",
+                      "end": "2026-12-19",
+                      "owner": "Ana",
+                      "x": 500,
+                      "width": 220,
+                      "y": 96,
+                      "labelX": 508,
+                      "labelY": 108
+                    },
+                    {
+                      "id": "t4",
+                      "name": "Launch",
+                      "start": "2026-12-20",
+                      "end": "2026-12-23",
+                      "owner": "Dana",
+                      "x": 740,
+                      "width": 120,
+                      "y": 136,
+                      "labelX": 748,
+                      "labelY": 148
+                    }
+                  ]
                 }
-              ]
-            },
-            "labels": {
-              "component": "drawRepeat",
-              "row": {
-                "component": "drawText",
-                "fontSize": 14,
-                "baseline": "middle",
-                "fill": "{color.accent.on}",
-                "<-x": "$row.labelX",
-                "<-y": "$row.labelY",
-                "<-_text": "$row.name"
               },
-              "records": [
-                {
-                  "id": "t1",
-                  "name": "Design",
-                  "start": "2026-12-01",
-                  "end": "2026-12-06",
-                  "owner": "Dana",
-                  "x": 0,
-                  "width": 180,
-                  "y": 16,
-                  "labelX": 8,
-                  "labelY": 28
-                },
-                {
-                  "id": "t2",
-                  "name": "Build",
-                  "start": "2026-12-05",
-                  "end": "2026-12-14",
-                  "owner": "Sam",
-                  "x": 150,
-                  "width": 380,
-                  "y": 56,
-                  "labelX": 158,
-                  "labelY": 68
-                },
-                {
-                  "id": "t3",
-                  "name": "Test",
-                  "start": "2026-12-14",
-                  "end": "2026-12-19",
-                  "owner": "Ana",
-                  "x": 500,
-                  "width": 220,
-                  "y": 96,
-                  "labelX": 508,
-                  "labelY": 108
-                },
-                {
-                  "id": "t4",
-                  "name": "Launch",
-                  "start": "2026-12-20",
-                  "end": "2026-12-23",
-                  "owner": "Dana",
-                  "x": 740,
-                  "width": 120,
-                  "y": 136,
-                  "labelX": 748,
-                  "labelY": 148
-                }
-              ]
+              "placement": {
+                "grow": 1,
+                "minWidth": "44rem"
+              }
             }
           }
         }
@@ -272,11 +285,11 @@
       "description": "The tasks: link it with <-items to an array in $.data of records { id, name, start, end, owner, x, y, width, labelX, labelY }, start and end ISO dates"
     },
     {
-      "path": "children.panes.end.children.bars.records",
+      "path": "children.panes.end.children.chart.children.bars.records",
       "description": "The tasks the bars draw: link it with <-records to the same array as the table. A drawing takes no expressions, so logic writes each task's x (days from the range start times the scale), width (days from start to end times the scale) and y (its row times 32), and labelX and labelY (x plus 8, y plus 12)"
     },
     {
-      "path": "children.panes.end.children.labels.records",
+      "path": "children.panes.end.children.chart.children.labels.records",
       "description": "The tasks whose names are written on their bars: link it with <-records to the same array"
     },
     {
@@ -292,11 +305,11 @@
       "description": "The scale, day, week or month: link it with <-value to where the logic reads how many drawing units a day takes"
     },
     {
-      "path": "children.panes.end.viewBox",
+      "path": "children.panes.end.children.chart.viewBox",
       "description": "The drawing space { x, y, width, height }: width the days of the range times the scale, height the tasks times 32; link it with <-viewBox to an object logic writes"
     },
     {
-      "path": "children.panes.end.children.bars.row.on",
+      "path": "children.panes.end.children.chart.children.bars.row.on",
       "description": "What pressing a bar does, such as selecting its task"
     }
   ],
@@ -308,7 +321,7 @@
     "lay out a project schedule by task"
   ],
   "@version": {
-    "version": "2.0.0",
-    "hash": "sha256:35af6c6745be8a08f088bf0a770869de0b046c961c4cae84cfe1228b39d641a1"
+    "version": "3.0.0",
+    "hash": "sha256:25852899fa8d24b8056317be9b99f4d9b394746c4064b7d377b22908b2821bb9"
   }
 }
