@@ -1,0 +1,306 @@
+{
+  "@part": {
+    "id": "924e3eae-f29c-5235-b10a-37ac7e5ec5a3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Consolidation C-26-118 · 40 ft high cube"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Port Ellis to Harbor City · cut-off Fri 18 Dec"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Container from above",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 680,
+              "height": 260
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "shell": {
+                "component": "rect",
+                "x": 20,
+                "y": 40,
+                "width": 640,
+                "height": 200,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "door": {
+                "component": "drawText",
+                "x": 600,
+                "y": 30,
+                "_text": "Doors",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "nose": {
+                "component": "drawText",
+                "x": 20,
+                "y": 30,
+                "_text": "Nose",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "a": {
+                "component": "rect",
+                "x": 30,
+                "y": 50,
+                "width": 180,
+                "height": 180,
+                "fill": "{color.accent.soft}",
+                "stroke": "{color.border.strong}"
+              },
+              "at": {
+                "component": "drawText",
+                "x": 40,
+                "y": 140,
+                "_text": "Fernway Imports · 9 pallets",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "b": {
+                "component": "rect",
+                "x": 220,
+                "y": 50,
+                "width": 150,
+                "height": 110,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.border.strong}"
+              },
+              "bt": {
+                "component": "drawText",
+                "x": 228,
+                "y": 110,
+                "_text": "Coastline Tools · 14 cartons",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "c": {
+                "component": "rect",
+                "x": 220,
+                "y": 170,
+                "width": 150,
+                "height": 60,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.border.strong}"
+              },
+              "ct": {
+                "component": "drawText",
+                "x": 228,
+                "y": 205,
+                "_text": "Oak & Vine · 4 crates",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "d": {
+                "component": "rect",
+                "x": 380,
+                "y": 50,
+                "width": 120,
+                "height": 180,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.border.strong}"
+              },
+              "dt2": {
+                "component": "drawText",
+                "x": 388,
+                "y": 140,
+                "_text": "Brightline · 6 pallets",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "free": {
+                "component": "rect",
+                "x": 510,
+                "y": 50,
+                "width": 140,
+                "height": 180,
+                "fill": "transparent",
+                "stroke": "{color.border.strong}",
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "ft": {
+                "component": "drawText",
+                "x": 530,
+                "y": 140,
+                "_text": "Open: 11 m³",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "shipper": {
+            "_title": "Shipper",
+            "field": "shipper",
+            "width": "2fr"
+          },
+          "pkgs": {
+            "_title": "Packages",
+            "field": "pkgs"
+          },
+          "cbm": {
+            "_title": "m³",
+            "field": "cbm",
+            "format": "number",
+            "align": "end"
+          },
+          "kg": {
+            "_title": "kg",
+            "field": "kg",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "shipper": "Fernway Imports",
+            "pkgs": "9 pallets",
+            "cbm": 18.4,
+            "kg": 6120
+          },
+          {
+            "id": "r2",
+            "shipper": "Coastline Tools",
+            "pkgs": "14 cartons",
+            "cbm": 6.2,
+            "kg": 1840
+          },
+          {
+            "id": "r3",
+            "shipper": "Oak & Vine",
+            "pkgs": "4 crates",
+            "cbm": 3.1,
+            "kg": 920
+          },
+          {
+            "id": "r4",
+            "shipper": "Brightline",
+            "pkgs": "6 pallets",
+            "cbm": 13.6,
+            "kg": 3300
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Volume used",
+            "value": "41.3 of 76",
+            "_unit": "m³"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": "12,180",
+            "_unit": "kg"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Shippers",
+            "value": "4"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a shipment",
+            "icon": "plus"
+          },
+          "close": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the container"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The container and the cargo in it"
+    },
+    {
+      "path": "children.lines.items",
+      "description": "Shipments: records { id, shipper, pkgs, cbm, kg }"
+    },
+    {
+      "path": "children.actions.children.close.on.press",
+      "description": "Close the container"
+    }
+  ],
+  "summary": "Consolidating shipments into one container: the shippers' cargo laid out in the box, volume and weight used",
+  "category": "graphics",
+  "purposes": [
+    "consolidate shipments into one container",
+    "see container space used by each shipper",
+    "plan less-than-container cargo in a box"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cb75ad12c49babf38936526017eb8b44733b7868ed7fc21e186e5c5486b24f7d"
+  }
+}

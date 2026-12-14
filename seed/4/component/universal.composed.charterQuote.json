@@ -1,0 +1,197 @@
+{
+  "@part": {
+    "id": "4c1afb6d-db02-58ef-a42b-b59035180667",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Quote Q-2614 · Lakeside High band trip"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "56 passengers · 20–22 Mar"
+          }
+        }
+      },
+      "legs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "day": {
+            "_title": "Day",
+            "field": "day"
+          },
+          "from": {
+            "_title": "From",
+            "field": "from"
+          },
+          "to": {
+            "_title": "To",
+            "field": "to"
+          },
+          "miles": {
+            "_title": "Miles",
+            "field": "miles",
+            "format": "number",
+            "align": "end"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "day": "Fri 20",
+            "from": "Lakeside High",
+            "to": "Capital City",
+            "miles": 212,
+            "hours": 4.5
+          },
+          {
+            "id": "r2",
+            "day": "Sat 21",
+            "from": "Local use",
+            "to": "—",
+            "miles": 40,
+            "hours": 8
+          },
+          {
+            "id": "r3",
+            "day": "Sun 22",
+            "from": "Capital City",
+            "to": "Lakeside High",
+            "miles": 212,
+            "hours": 4.5
+          }
+        ]
+      },
+      "rate": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "coach": {
+            "component": "selectField",
+            "_label": "Coach",
+            "options": {
+              "c56": {
+                "_label": "56-seat coach"
+              },
+              "c35": {
+                "_label": "35-seat mini"
+              }
+            },
+            "value": "c56"
+          },
+          "rate": {
+            "component": "textField",
+            "_label": "Rate",
+            "value": "$3.20 / mile, 10 h minimum day"
+          },
+          "hotel": {
+            "component": "checkField",
+            "_label": "Driver room 2 nights",
+            "checked": true
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Mileage",
+            "value": "$1,491"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Daily minimums",
+            "value": "$2,400"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Driver lodging",
+            "value": "$280"
+          },
+          "t4": {
+            "component": "stat",
+            "_label": "Total",
+            "value": "$4,171"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the quote",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.legs.items",
+      "description": "Legs: records { id, day, from, to, miles, hours }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The quote's parts and total"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the quote"
+    }
+  ],
+  "summary": "A motorcoach charter quote: the trip's legs, miles and hours, driver overnight, the rate, and the total",
+  "category": "data",
+  "purposes": [
+    "quote a motorcoach charter",
+    "price a bus charter from miles and hours",
+    "add driver lodging to a charter quote"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:860c7b6e764676e6f2a0c0e000003257cfe348fd129b1b17346d8b76d4a3ee6c"
+  }
+}

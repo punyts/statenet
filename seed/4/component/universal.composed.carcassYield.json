@@ -1,0 +1,176 @@
+{
+  "@part": {
+    "id": "80fa62fc-724f-541c-9d81-fbe5cf138783",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Beef side 26-0412 · hanging 362 lb"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ridgeview Farm · cost $3.10/lb hanging"
+          }
+        }
+      },
+      "cuts": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cut": {
+            "_title": "Cut",
+            "field": "cut",
+            "width": "2fr"
+          },
+          "lb": {
+            "_title": "Weight, lb",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "share": {
+            "_title": "Share, %",
+            "field": "share",
+            "format": "number",
+            "align": "end"
+          },
+          "cost": {
+            "_title": "Cost/lb",
+            "field": "cost",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cut": "Ribeye",
+            "lb": 22,
+            "share": 6.1,
+            "cost": 15.8
+          },
+          {
+            "id": "r2",
+            "cut": "Strip loin",
+            "lb": 18,
+            "share": 5,
+            "cost": 14.2
+          },
+          {
+            "id": "r3",
+            "cut": "Chuck roasts",
+            "lb": 54,
+            "share": 14.9,
+            "cost": 6.4
+          },
+          {
+            "id": "r4",
+            "cut": "Ground beef",
+            "lb": 96,
+            "share": 26.5,
+            "cost": 5.1
+          },
+          {
+            "id": "r5",
+            "cut": "Bones and fat",
+            "lb": 58,
+            "share": 16,
+            "cost": 0
+          },
+          {
+            "id": "r6",
+            "cut": "Loss",
+            "lb": 14,
+            "share": 3.9,
+            "cost": 0
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Saleable",
+            "value": "80.1",
+            "_unit": "%"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Target",
+            "value": "78",
+            "_unit": "%"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Cost per saleable lb",
+            "value": "$3.87"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the breakdown"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.cuts.items",
+      "description": "Cuts: records { id, cut, lb, share, cost }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Yield and cost"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Close the breakdown"
+    }
+  ],
+  "summary": "Breaking a carcass down: hanging weight, each cut's weight and share, trim and loss, and yield against the target",
+  "category": "data",
+  "purposes": [
+    "record cut weights from a carcass breakdown",
+    "see carcass yield against a target",
+    "cost the retail cuts from a whole animal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:32b56844ef3b892aa3b6af3910659bf1098baa43d7cb6008776ad9e561340b11"
+  }
+}

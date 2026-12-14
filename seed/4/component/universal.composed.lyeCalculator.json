@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "2653fed6-dfe5-551c-b766-8abf14669a13",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Oat and honey bar"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Batch of 48 oz oils · cold process"
+          }
+        }
+      },
+      "oils": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "oil": {
+            "_title": "Oil",
+            "field": "oil",
+            "width": "2fr"
+          },
+          "oz": {
+            "_title": "Oz",
+            "field": "oz",
+            "format": "number",
+            "align": "end"
+          },
+          "pct": {
+            "_title": "Of oils",
+            "field": "pct"
+          },
+          "sap": {
+            "_title": "SAP NaOH",
+            "field": "sap"
+          },
+          "lye": {
+            "_title": "Lye, oz",
+            "field": "lye",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "oil": "Olive oil",
+            "oz": 19.2,
+            "pct": "40 %",
+            "sap": "0.135",
+            "lye": 2.59
+          },
+          {
+            "id": "r2",
+            "oil": "Coconut oil",
+            "oz": 14.4,
+            "pct": "30 %",
+            "sap": "0.183",
+            "lye": 2.64
+          },
+          {
+            "id": "r3",
+            "oil": "Shea butter",
+            "oz": 9.6,
+            "pct": "20 %",
+            "sap": "0.128",
+            "lye": 1.23
+          },
+          {
+            "id": "r4",
+            "oil": "Castor oil",
+            "oz": 4.8,
+            "pct": "10 %",
+            "sap": "0.128",
+            "lye": 0.61
+          }
+        ]
+      },
+      "settings": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "superfat": {
+            "component": "numberField",
+            "_label": "Superfat, %",
+            "value": 5
+          },
+          "water": {
+            "component": "numberField",
+            "_label": "Water to lye ratio",
+            "value": 2.2
+          },
+          "fragrance": {
+            "component": "numberField",
+            "_label": "Fragrance, oz",
+            "value": 1.5
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "lye": {
+            "component": "stat",
+            "_label": "Sodium hydroxide",
+            "value": "6.71",
+            "_unit": "oz"
+          },
+          "water": {
+            "component": "stat",
+            "_label": "Water",
+            "value": "14.76",
+            "_unit": "oz"
+          },
+          "bars": {
+            "component": "stat",
+            "_label": "Bars",
+            "value": "16"
+          }
+        }
+      },
+      "safety": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Weigh lye in a ventilated area",
+        "_text": "Add lye to water, never water to lye. Wear gloves and eye protection."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.oils.items",
+      "description": "Oils: records { id, oil, oz, pct, sap, lye }"
+    },
+    {
+      "path": "children.settings.children",
+      "description": "Superfat, water and fragrance"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Lye, water and bars"
+    }
+  ],
+  "summary": "A soap recipe with the lye worked out: oils by weight, their saponification values, superfat and the water",
+  "category": "forms",
+  "purposes": [
+    "work out lye for a soap recipe",
+    "set superfat and water for cold process soap",
+    "see oil percentages in a soap recipe"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:39a62805531b1adccd4bc650d38f40ffacddf4402ed403dd6bc9eecc68680589"
+  }
+}

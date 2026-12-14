@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "9c9c723e-3d85-515b-b653-811f3e46934c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "route": {
+            "component": "selectField",
+            "_label": "Route",
+            "options": {
+              "r4": {
+                "_label": "Route 4 Crosstown"
+              },
+              "r7": {
+                "_label": "Route 7 Hospital"
+              }
+            },
+            "value": "r4",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "period": {
+            "component": "selectField",
+            "_label": "Period",
+            "options": {
+              "wk": {
+                "_label": "Weekdays, Nov"
+              },
+              "sa": {
+                "_label": "Saturdays, Nov"
+              }
+            },
+            "value": "wk",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Average weekday boardings",
+            "value": "1,284"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Stops",
+            "value": "38"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Busiest",
+            "value": "Transit Center"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "stop": {
+            "_title": "Stop",
+            "field": "stop",
+            "width": "2fr"
+          },
+          "on": {
+            "_title": "Boardings",
+            "field": "on",
+            "format": "number",
+            "align": "end"
+          },
+          "off": {
+            "_title": "Alightings",
+            "field": "off",
+            "format": "number",
+            "align": "end"
+          },
+          "peak": {
+            "_title": "Peak hour",
+            "field": "peak",
+            "format": "number",
+            "align": "end"
+          },
+          "shelter": {
+            "_title": "Shelter",
+            "field": "shelter"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "stop": "Downtown Transit Center",
+            "on": 312,
+            "off": 298,
+            "peak": 64,
+            "shelter": "Yes"
+          },
+          {
+            "id": "r2",
+            "stop": "Main St & 4th",
+            "on": 141,
+            "off": 120,
+            "peak": 31,
+            "shelter": "Yes"
+          },
+          {
+            "id": "r3",
+            "stop": "Northfield Hospital",
+            "on": 128,
+            "off": 136,
+            "peak": 22,
+            "shelter": "Yes"
+          },
+          {
+            "id": "r4",
+            "stop": "Pine Ridge & Oak",
+            "on": 9,
+            "off": 12,
+            "peak": 2,
+            "shelter": "No"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Average weekday boardings, Stops, Busiest"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Ridership by stop: records { id, stop, on, off, peak, shelter }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Export"
+    }
+  ],
+  "summary": "Ridership by stop for a transit route: boardings and alightings by stop and time of day, and the busiest stops",
+  "category": "data",
+  "purposes": [
+    "see transit boardings by stop",
+    "find the busiest bus stops on a route",
+    "compare stop ridership by time of day"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2ad9ea2158ecf5fc6559f48b7142bb48c2cc68f0e216e68fb0eb4bd681a3e7c4"
+  }
+}

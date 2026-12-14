@@ -1,0 +1,177 @@
+{
+  "@part": {
+    "id": "3da44879-f013-53bb-98ac-760fc06ace80",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hive LO-214 · Lone Oak ranch"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Last inspected 21 days ago"
+          }
+        }
+      },
+      "colony": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "frames": {
+            "component": "numberField",
+            "_label": "Frames of bees",
+            "value": 9
+          },
+          "brood": {
+            "component": "selectField",
+            "_label": "Brood pattern",
+            "options": {
+              "solid": {
+                "_label": "Solid"
+              },
+              "spotty": {
+                "_label": "Spotty"
+              },
+              "none": {
+                "_label": "No brood"
+              }
+            },
+            "value": "solid"
+          }
+        }
+      },
+      "queen": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "seen": {
+            "component": "checkField",
+            "_label": "Queen seen",
+            "checked": true
+          },
+          "eggs": {
+            "component": "checkField",
+            "_label": "Eggs seen",
+            "checked": true
+          }
+        }
+      },
+      "mites": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "wash": {
+            "component": "numberField",
+            "_label": "Mites per 300 bees",
+            "value": 6
+          },
+          "temper": {
+            "component": "segmented",
+            "_label": "Temperament",
+            "value": "calm",
+            "options": {
+              "calm": {
+                "_label": "Calm"
+              },
+              "fair": {
+                "_label": "Fair"
+              },
+              "hot": {
+                "_label": "Hot"
+              }
+            }
+          }
+        }
+      },
+      "flag": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "2 % mites: above the threshold",
+        "_text": "Treat within a week. Queue an oxalic acid treatment."
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Note",
+        "rows": 2,
+        "value": "Strong colony; add a super next visit."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the inspection"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.colony.children",
+      "description": "Frames and brood"
+    },
+    {
+      "path": "children.mites.children",
+      "description": "Mites and temperament"
+    },
+    {
+      "path": "children.flag",
+      "description": "Whether mites are over the threshold"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the inspection"
+    }
+  ],
+  "summary": "Inspecting a beehive on a phone: brood pattern, queen seen, frames of bees, mite count and the treatment to do",
+  "category": "forms",
+  "purposes": [
+    "inspect a beehive on a phone",
+    "record a varroa mite count",
+    "note the queen and brood in a hive"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2aa5a2739c658a1778692f3a749e19b3332bc3eec37d1e6744692000b760661d"
+  }
+}

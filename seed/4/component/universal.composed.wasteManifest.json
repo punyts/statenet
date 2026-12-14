@@ -1,0 +1,271 @@
+{
+  "@part": {
+    "id": "33f7c56a-bb51-5133-9684-9950726099c8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Manifest 26-08817"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Septage · 3,400 gal · 12 Dec"
+          }
+        }
+      },
+      "parties": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "gen": {
+            "component": "card",
+            "_title": "Generator",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "d": {
+                "component": "descriptionList",
+                "record": {
+                  "name": "H. Lowell",
+                  "addr": "88 Mill Pond Rd"
+                },
+                "items": {
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  },
+                  "addr": {
+                    "_term": "Site",
+                    "field": "addr"
+                  }
+                }
+              }
+            }
+          },
+          "hauler": {
+            "component": "card",
+            "_title": "Hauler",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "d": {
+                "component": "descriptionList",
+                "record": {
+                  "name": "Clearwater Septic",
+                  "truck": "Unit 6, permit SH-221"
+                },
+                "items": {
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  },
+                  "truck": {
+                    "_term": "Truck",
+                    "field": "truck"
+                  }
+                }
+              }
+            }
+          },
+          "facility": {
+            "component": "card",
+            "_title": "Receiving facility",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "d": {
+                "component": "descriptionList",
+                "record": {
+                  "name": "Millbrook treatment plant",
+                  "permit": "WWTP-0447"
+                },
+                "items": {
+                  "name": {
+                    "_term": "Name",
+                    "field": "name"
+                  },
+                  "permit": {
+                    "_term": "Permit",
+                    "field": "permit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "waste": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "waste": {
+            "_title": "Waste",
+            "field": "waste",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Quantity",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "waste": "Domestic septage",
+            "qty": 3400,
+            "unit": "gal"
+          },
+          {
+            "id": "r2",
+            "waste": "Grease trap waste",
+            "qty": 0,
+            "unit": "gal"
+          }
+        ]
+      },
+      "signs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "who": {
+            "_title": "Signed by",
+            "field": "who"
+          },
+          "when": {
+            "_title": "When",
+            "field": "when"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "who": "Generator",
+            "when": "12 Dec 09:40",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "who": "Hauler",
+            "when": "12 Dec 09:42",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "who": "Facility",
+            "when": "—",
+            "status": "At delivery",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Facility signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the manifest"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.parties.children",
+      "description": "The generator, hauler and facility"
+    },
+    {
+      "path": "children.waste.items",
+      "description": "The waste: records { id, waste, qty, unit }"
+    },
+    {
+      "path": "children.signs.items",
+      "description": "Signatures: records { id, who, when, status, tone }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Close the manifest"
+    }
+  ],
+  "summary": "A waste manifest: the generator, hauler and receiving facility, the waste and quantity, and each party's signature",
+  "category": "content",
+  "purposes": [
+    "fill a waste manifest for a load",
+    "sign a manifest at pickup and delivery",
+    "track waste from generator to disposal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a6ca2c6a1fabfa81c05c9670f2bbb839b55d08dda753529a05ff7fa92c473a66"
+  }
+}

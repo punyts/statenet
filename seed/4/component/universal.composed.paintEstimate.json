@@ -1,0 +1,232 @@
+{
+  "@part": {
+    "id": "ec37f814-8db6-5841-a122-63e28526c785",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Moreno residence · interior repaint"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 rooms · eggshell walls, satin trim"
+          }
+        }
+      },
+      "rooms": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "room": {
+            "_title": "Room",
+            "field": "room",
+            "width": "2fr"
+          },
+          "walls": {
+            "_title": "Walls, sq ft",
+            "field": "walls",
+            "format": "number",
+            "align": "end"
+          },
+          "ceiling": {
+            "_title": "Ceiling, sq ft",
+            "field": "ceiling",
+            "format": "number",
+            "align": "end"
+          },
+          "trim": {
+            "_title": "Trim, ft",
+            "field": "trim",
+            "format": "number",
+            "align": "end"
+          },
+          "coats": {
+            "_title": "Coats",
+            "field": "coats"
+          },
+          "gal": {
+            "_title": "Gallons",
+            "field": "gal",
+            "format": "number",
+            "align": "end"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "room": "Living room",
+            "walls": 520,
+            "ceiling": 280,
+            "trim": 96,
+            "coats": "2",
+            "gal": 5,
+            "hours": 14
+          },
+          {
+            "id": "r2",
+            "room": "Kitchen",
+            "walls": 310,
+            "ceiling": 180,
+            "trim": 64,
+            "coats": "2",
+            "gal": 3,
+            "hours": 9
+          },
+          {
+            "id": "r3",
+            "room": "Primary bedroom",
+            "walls": 440,
+            "ceiling": 240,
+            "trim": 80,
+            "coats": "2",
+            "gal": 4,
+            "hours": 12
+          },
+          {
+            "id": "r4",
+            "room": "Hall and stairs",
+            "walls": 380,
+            "ceiling": 90,
+            "trim": 120,
+            "coats": "2",
+            "gal": 3,
+            "hours": 13
+          }
+        ]
+      },
+      "rates": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "labor": {
+            "component": "numberField",
+            "_label": "Labour per hour, $",
+            "value": 62
+          },
+          "paint": {
+            "component": "numberField",
+            "_label": "Paint per gallon, $",
+            "value": 58
+          },
+          "prep": {
+            "component": "selectField",
+            "_label": "Prep",
+            "options": {
+              "light": {
+                "_label": "Light"
+              },
+              "normal": {
+                "_label": "Normal"
+              },
+              "heavy": {
+                "_label": "Heavy patching"
+              }
+            },
+            "value": "normal"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "gal": {
+            "component": "stat",
+            "_label": "Paint",
+            "value": "15",
+            "_unit": "gal"
+          },
+          "hours": {
+            "component": "stat",
+            "_label": "Labour",
+            "value": "48",
+            "_unit": "h"
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Estimate",
+            "value": "$3,846"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the estimate",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rooms.items",
+      "description": "Rooms: records { id, room, walls, ceiling, trim, coats, gal, hours }"
+    },
+    {
+      "path": "children.rates.children",
+      "description": "Rates and prep"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Paint, labour and total"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the estimate"
+    }
+  ],
+  "summary": "A painting estimate room by room: surfaces in square feet, coats, gallons and labour hours, priced to a total",
+  "category": "forms",
+  "purposes": [
+    "estimate a painting job by room",
+    "work out gallons of paint from wall area",
+    "price painting labour by surface"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4fb024d0e67207d838d62b3c7b7d7a47cdfdd0274bd780f2037cd5ec452633d4"
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "@part": {
+    "id": "29ed909f-e2c8-5e5d-a54e-0d7f8d7394b9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Level 3 · Tue 16:30 · Lane 2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Instructor: B. Okafor · week 6 of 8"
+          }
+        }
+      },
+      "swimmer": {
+        "component": "selectField",
+        "_label": "Swimmer",
+        "options": {
+          "a": {
+            "_label": "Ava Lindqvist"
+          },
+          "b": {
+            "_label": "Noah Patel"
+          },
+          "c": {
+            "_label": "Eli Brandt"
+          }
+        },
+        "value": "a"
+      },
+      "skills": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "s1": {
+            "component": "checkField",
+            "_label": "Front crawl 15 m with side breathing",
+            "checked": true
+          },
+          "s2": {
+            "component": "checkField",
+            "_label": "Back crawl 15 m",
+            "checked": true
+          },
+          "s3": {
+            "component": "checkField",
+            "_label": "Treading water 1 min",
+            "checked": true
+          },
+          "s4": {
+            "component": "checkField",
+            "_label": "Elementary backstroke 10 m",
+            "checked": false
+          },
+          "s5": {
+            "component": "checkField",
+            "_label": "Kneeling dive",
+            "checked": false
+          },
+          "s6": {
+            "component": "checkField",
+            "_label": "Rolling from front to back and back",
+            "checked": true
+          }
+        }
+      },
+      "ready": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "4 of 6 skills passed",
+        "_text": "Elementary backstroke and the kneeling dive to go before Level 4."
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Note for parents",
+        "rows": 2,
+        "value": "Great progress on breathing; practise the glide in the backstroke."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save progress"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.swimmer.value",
+      "description": "The swimmer"
+    },
+    {
+      "path": "children.skills.children",
+      "description": "Skills of the level"
+    },
+    {
+      "path": "children.ready",
+      "description": "How many are passed"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save progress"
+    }
+  ],
+  "summary": "Swim skills for a level checked off per swimmer: each skill passed or still working, and when they move up",
+  "category": "forms",
+  "purposes": [
+    "check off swim skills by level",
+    "see what a swimmer needs to move up a level",
+    "record swim lesson progress"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35da1fa5bb2b20cd4affffadb8265f7c3205cd49accf0b3af4104d36805c738a"
+  }
+}

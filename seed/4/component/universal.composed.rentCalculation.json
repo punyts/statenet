@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "d9204eba-f35a-58c8-b500-cebcd1008d32",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Recertification · Lind household, unit 214"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Effective 1 Feb 2027 · 3 people, 1 child, 1 over 62"
+          }
+        }
+      },
+      "income": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "who": {
+            "_title": "Member",
+            "field": "who"
+          },
+          "source": {
+            "_title": "Source",
+            "field": "source",
+            "width": "2fr"
+          },
+          "annual": {
+            "_title": "Annual",
+            "field": "annual",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "who": "G. Lind",
+            "source": "Social Security",
+            "annual": 14820
+          },
+          {
+            "id": "r2",
+            "who": "A. Lind",
+            "source": "Wages, Harbor Logistics",
+            "annual": 28600
+          },
+          {
+            "id": "r3",
+            "who": "A. Lind",
+            "source": "Child support",
+            "annual": 3600
+          }
+        ]
+      },
+      "calc": {
+        "component": "descriptionList",
+        "record": {
+          "gross": "$47,020",
+          "dep": "−$480",
+          "elderly": "−$400",
+          "med": "−$1,190",
+          "adj": "$44,950",
+          "ttp": "$1,124",
+          "util": "−$96",
+          "rent": "$1,028 a month"
+        },
+        "items": {
+          "gross": {
+            "_term": "Annual income",
+            "field": "gross"
+          },
+          "dep": {
+            "_term": "Dependent deduction",
+            "field": "dep"
+          },
+          "elderly": {
+            "_term": "Elderly household deduction",
+            "field": "elderly"
+          },
+          "med": {
+            "_term": "Medical expenses over 3%",
+            "field": "med"
+          },
+          "adj": {
+            "_term": "Adjusted income",
+            "field": "adj"
+          },
+          "ttp": {
+            "_term": "Total tenant payment (30% of monthly adjusted)",
+            "field": "ttp"
+          },
+          "util": {
+            "_term": "Utility allowance",
+            "field": "util"
+          },
+          "rent": {
+            "_term": "Tenant rent",
+            "field": "rent"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "change": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Up $134 a month",
+        "_text": "Rent goes from $894 to $1,028. Give 30 days' notice before 1 Feb."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "notice": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the rent notice",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.income.items",
+      "description": "Income: records { id, who, source, annual }"
+    },
+    {
+      "path": "children.calc.record",
+      "description": "The rent worked out"
+    },
+    {
+      "path": "children.change",
+      "description": "The change from the last rent"
+    },
+    {
+      "path": "children.actions.children.notice.on.press",
+      "description": "Send the notice"
+    }
+  ],
+  "summary": "Working out a tenant's rent at a housing recertification: income, deductions, adjusted income and the rent share",
+  "category": "forms",
+  "purposes": [
+    "calculate tenant rent at an income recertification",
+    "apply deductions to household income",
+    "work out the tenant share of rent"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aebb6cd6d2897b2db041e8612a161b20f9d7a4db394e302116a419f880726c4f"
+  }
+}

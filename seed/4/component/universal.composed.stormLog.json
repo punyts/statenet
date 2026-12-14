@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "d974f157-2a24-5dc2-893b-096796e9cb08",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Storm 14 Dec · 9 in"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Started 02:00 · 18 of 24 sites done"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "18 plowed"
+          },
+          "salt": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "14 salted"
+          },
+          "left": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "6 to go"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "time": {
+            "_title": "Pushed",
+            "field": "time"
+          },
+          "depth": {
+            "_title": "Depth, in",
+            "field": "depth",
+            "format": "number",
+            "align": "end"
+          },
+          "salt": {
+            "_title": "Salt, lb",
+            "field": "salt",
+            "format": "number",
+            "align": "end"
+          },
+          "who": {
+            "_title": "Crew",
+            "field": "who"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "site": "Oakview Plaza",
+            "time": "03:10, 06:40",
+            "depth": 6,
+            "salt": 900,
+            "who": "Truck 2",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "site": "St. Brendan Church",
+            "time": "04:20",
+            "depth": 7,
+            "salt": 400,
+            "who": "Truck 4",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "site": "Maple Court HOA",
+            "time": "05:15",
+            "depth": 8,
+            "salt": 0,
+            "who": "Skid 1",
+            "status": "Salt to do",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "site": "Lakeside Dental",
+            "time": "—",
+            "depth": 9,
+            "salt": 0,
+            "who": "Truck 2",
+            "status": "Next",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a push",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Sites in the storm: records { id, site, time, depth, salt, who, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a push"
+    }
+  ],
+  "summary": "A snow storm log by site: when each lot was plowed, the snow depth, salt spread and who did it, for billing",
+  "category": "data",
+  "purposes": [
+    "log snow plowing by site in a storm",
+    "record salt spread at each lot",
+    "bill snow removal per push"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5de2ea3d42e6f454ab73bef225a8859cdb5862ec576db84c658f8516873ae746"
+  }
+}

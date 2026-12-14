@@ -1,0 +1,239 @@
+{
+  "@part": {
+    "id": "348ba985-dec1-5705-ab3d-f0d32934e697",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Batch 0412 · Harlow v. Pinecrest Supply"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "50 documents · 18 coded"
+          }
+        }
+      },
+      "panes": {
+        "component": "splitPane",
+        "split": 42,
+        "start": {
+          "component": "table",
+          "key": "id",
+          "stackBelow": "sm",
+          "columns": {
+            "doc": {
+              "_title": "Document",
+              "field": "doc"
+            },
+            "date": {
+              "_title": "Date",
+              "field": "date"
+            },
+            "from": {
+              "_title": "From",
+              "field": "from"
+            },
+            "state": {
+              "_title": "",
+              "field": "status",
+              "cell": {
+                "component": "badge",
+                "<-_text": "$row.status",
+                "<-tone": "$row.tone"
+              }
+            }
+          },
+          "items": [
+            {
+              "id": "r1",
+              "doc": "PSC-0048211",
+              "date": "3 Mar 2024",
+              "from": "L. Garrity",
+              "status": "Responsive",
+              "tone": "success"
+            },
+            {
+              "id": "r2",
+              "doc": "PSC-0048212",
+              "date": "3 Mar 2024",
+              "from": "Legal dept",
+              "status": "Privileged",
+              "tone": "warning"
+            },
+            {
+              "id": "r3",
+              "doc": "PSC-0048213",
+              "date": "4 Mar 2024",
+              "from": "D. Holm",
+              "status": "Not coded",
+              "tone": "neutral"
+            },
+            {
+              "id": "r4",
+              "doc": "PSC-0048214",
+              "date": "4 Mar 2024",
+              "from": "D. Holm",
+              "status": "Not coded",
+              "tone": "neutral"
+            }
+          ],
+          "selectable": "single",
+          "selected": "r3"
+        },
+        "end": {
+          "component": "panel",
+          "padding": "none",
+          "layout": {
+            "type": "column",
+            "gap": "md"
+          },
+          "children": {
+            "meta": {
+              "component": "descriptionList",
+              "record": {
+                "subject": "RE: Q1 delivery delays",
+                "custodian": "D. Holm",
+                "pages": "3"
+              },
+              "items": {
+                "subject": {
+                  "_term": "Subject",
+                  "field": "subject"
+                },
+                "custodian": {
+                  "_term": "Custodian",
+                  "field": "custodian"
+                },
+                "pages": {
+                  "_term": "Pages",
+                  "field": "pages"
+                }
+              }
+            },
+            "body": {
+              "component": "text",
+              "textRole": "body",
+              "_text": "Dana, the March loads to the Harlow site slipped again because the second supplier pulled out. Please do not put the reason in writing to the customer until we speak to counsel."
+            },
+            "resp": {
+              "component": "segmented",
+              "_label": "Responsive",
+              "value": "yes",
+              "options": {
+                "yes": {
+                  "_label": "Responsive"
+                },
+                "no": {
+                  "_label": "Not responsive"
+                }
+              }
+            },
+            "priv": {
+              "component": "selectField",
+              "_label": "Privilege",
+              "options": {
+                "none": {
+                  "_label": "None"
+                },
+                "ac": {
+                  "_label": "Attorney–client"
+                },
+                "wp": {
+                  "_label": "Work product"
+                }
+              },
+              "value": "none"
+            },
+            "issues": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center",
+                "wrap": true
+              },
+              "children": {
+                "i1": {
+                  "component": "checkField",
+                  "_label": "Delivery delays",
+                  "checked": true
+                },
+                "i2": {
+                  "component": "checkField",
+                  "_label": "Supplier change",
+                  "checked": true
+                },
+                "i3": {
+                  "component": "checkField",
+                  "_label": "Hot document",
+                  "checked": false
+                }
+              }
+            },
+            "actions": {
+              "component": "toolbar",
+              "align": "end",
+              "overflow": "wrap",
+              "children": {
+                "next": {
+                  "component": "button",
+                  "variant": "solid",
+                  "_title": "Save and next",
+                  "icon": "arrow-right"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.panes.start.items",
+      "description": "Documents of the batch: records { id, doc, date, from, status, tone }"
+    },
+    {
+      "path": "children.panes.end.children.resp.value",
+      "description": "Whether responsive"
+    },
+    {
+      "path": "children.panes.end.children.priv.value",
+      "description": "The privilege"
+    },
+    {
+      "path": "children.panes.end.children.actions.children.next.on.press",
+      "description": "Save the coding and go to the next document"
+    }
+  ],
+  "summary": "Coding documents in an e-discovery review: the batch on one side, the document and its coding fields on the other",
+  "category": "data",
+  "purposes": [
+    "code documents for responsiveness in review",
+    "tag privileged documents in a review batch",
+    "move through an e-discovery review batch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:82373f555c45597b57023b6ebf7580b0b7168391058cce30b3a0dfe0a7b2b579"
+  }
+}

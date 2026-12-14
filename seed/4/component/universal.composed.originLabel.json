@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "81da9a65-1f3a-546d-af17-48785e773210",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Label · case 26-8812"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Required at every sale to a retailer"
+          }
+        }
+      },
+      "fields": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "species": {
+            "component": "textField",
+            "_label": "Market name",
+            "value": "Sea scallops"
+          },
+          "method": {
+            "component": "segmented",
+            "_label": "Method",
+            "value": "wild",
+            "options": {
+              "wild": {
+                "_label": "Wild caught"
+              },
+              "farm": {
+                "_label": "Farm raised"
+              }
+            }
+          },
+          "origin": {
+            "component": "textField",
+            "_label": "Country of origin",
+            "value": "United States"
+          },
+          "area": {
+            "component": "textField",
+            "_label": "Catch area",
+            "value": "FAO 21 · Georges Bank"
+          }
+        }
+      },
+      "preview": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Label",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 420,
+              "height": 220
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "20rem"
+            },
+            "children": {
+              "box": {
+                "component": "rect",
+                "x": 10,
+                "y": 10,
+                "width": 400,
+                "height": 200,
+                "fill": "{color.surface.base}",
+                "stroke": "{color.text.base}"
+              },
+              "a": {
+                "component": "drawText",
+                "x": 30,
+                "y": 50,
+                "_text": "SEA SCALLOPS · U-10",
+                "fontSize": 20,
+                "fill": "{color.text.base}"
+              },
+              "b": {
+                "component": "drawText",
+                "x": 30,
+                "y": 86,
+                "_text": "Wild caught · Product of USA",
+                "fontSize": 15,
+                "fill": "{color.text.base}"
+              },
+              "c": {
+                "component": "drawText",
+                "x": 30,
+                "y": 116,
+                "_text": "FAO 21 · Georges Bank",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "d": {
+                "component": "drawText",
+                "x": 30,
+                "y": 146,
+                "_text": "Lot 26-8812 · packed 14 Dec",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "e": {
+                "component": "drawText",
+                "x": 30,
+                "y": 176,
+                "_text": "Net wt 10 lb · keep refrigerated",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print labels",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.fields.children",
+      "description": "Species, method, origin and area"
+    },
+    {
+      "path": "children.preview.children.plan.children",
+      "description": "The printed label"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print labels"
+    }
+  ],
+  "summary": "A seafood label with country of origin and method of production: species, wild or farmed, catch area and lot",
+  "category": "content",
+  "purposes": [
+    "print a seafood country of origin label",
+    "label seafood as wild or farmed",
+    "show catch area and lot on a seafood case"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b7f2d0d5f80bdc74e1df368ae0ea3e77e3b184785a93a47838c8999c87ea055f"
+  }
+}

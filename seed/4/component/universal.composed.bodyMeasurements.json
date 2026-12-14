@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "4e162c3a-6e7c-5bf7-a4eb-c11342f3f239",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "D. Ferris · measurement card"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Measured 14 Dec · inches"
+          }
+        }
+      },
+      "upper": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "chest": {
+            "component": "numberField",
+            "_label": "Chest",
+            "value": 41
+          },
+          "waist": {
+            "component": "numberField",
+            "_label": "Waist",
+            "value": 35
+          },
+          "seat": {
+            "component": "numberField",
+            "_label": "Seat",
+            "value": 40.5
+          },
+          "neck": {
+            "component": "numberField",
+            "_label": "Neck",
+            "value": 15.5
+          },
+          "shoulder": {
+            "component": "numberField",
+            "_label": "Shoulder",
+            "value": 18.25
+          },
+          "sleeve": {
+            "component": "numberField",
+            "_label": "Sleeve",
+            "value": 25
+          },
+          "back": {
+            "component": "numberField",
+            "_label": "Back length",
+            "value": 30.5
+          },
+          "bicep": {
+            "component": "numberField",
+            "_label": "Bicep",
+            "value": 13.5
+          }
+        }
+      },
+      "lower": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "inseam": {
+            "component": "numberField",
+            "_label": "Inseam",
+            "value": 31
+          },
+          "outseam": {
+            "component": "numberField",
+            "_label": "Outseam",
+            "value": 41.5
+          },
+          "thigh": {
+            "component": "numberField",
+            "_label": "Thigh",
+            "value": 23
+          },
+          "cuff": {
+            "component": "numberField",
+            "_label": "Trouser hem",
+            "value": 16
+          }
+        }
+      },
+      "fit": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "fit": {
+            "component": "selectField",
+            "_label": "Fit",
+            "options": {
+              "slim": {
+                "_label": "Slim"
+              },
+              "classic": {
+                "_label": "Classic"
+              },
+              "relaxed": {
+                "_label": "Relaxed"
+              }
+            },
+            "value": "slim"
+          },
+          "posture": {
+            "component": "selectField",
+            "_label": "Posture",
+            "options": {
+              "even": {
+                "_label": "Even"
+              },
+              "rs": {
+                "_label": "Right shoulder low"
+              },
+              "ls": {
+                "_label": "Left shoulder low"
+              }
+            },
+            "value": "rs"
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Prefers trousers with a slight break; watch worn on the left wrist."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the card"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.upper.children",
+      "description": "Upper body measurements"
+    },
+    {
+      "path": "children.lower.children",
+      "description": "Lower body measurements"
+    },
+    {
+      "path": "children.fit.children",
+      "description": "Fit and posture"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the card"
+    }
+  ],
+  "summary": "A tailor's measurements for a customer: chest, waist, seat, sleeve, inseam and more, with fit preferences and notes",
+  "category": "forms",
+  "purposes": [
+    "take body measurements for tailoring",
+    "record a customer fit preference",
+    "keep a customer measurement card"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e4cf604e3414adfb0b786e6d90a59bce3f054c9ccc9876d71793c797c41cdbd8"
+  }
+}

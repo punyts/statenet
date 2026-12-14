@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "55e394a8-0070-578a-b0a5-7cd7cf70b6b3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Draw 3 of 9 · E. Whitcombe · 08:20"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "12 Elm Ct · fasting since 20:00"
+          }
+        }
+      },
+      "id": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "name": {
+            "component": "checkField",
+            "_label": "Name and date of birth confirmed",
+            "checked": true
+          },
+          "fast": {
+            "component": "checkField",
+            "_label": "Fasting confirmed",
+            "checked": true
+          }
+        }
+      },
+      "tests": {
+        "component": "descriptionList",
+        "record": {
+          "tests": "CBC, comprehensive panel, lipid panel, PT/INR, HbA1c",
+          "dr": "Dr. A. Fenwick",
+          "lab": "Valley Regional lab"
+        },
+        "items": {
+          "tests": {
+            "_term": "Tests",
+            "field": "tests"
+          },
+          "dr": {
+            "_term": "Ordered by",
+            "field": "dr"
+          },
+          "lab": {
+            "_term": "Lab",
+            "field": "lab"
+          }
+        }
+      },
+      "tubes": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order",
+            "format": "number",
+            "align": "end"
+          },
+          "tube": {
+            "_title": "Tube",
+            "field": "tube",
+            "width": "2fr"
+          },
+          "tests": {
+            "_title": "For",
+            "field": "tests"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": 1,
+            "tube": "Light blue, citrate",
+            "tests": "PT/INR",
+            "status": "Drawn",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "order": 2,
+            "tube": "Gold, serum separator",
+            "tests": "Panel, lipids",
+            "status": "Drawn",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "order": 3,
+            "tube": "Lavender, EDTA",
+            "tests": "CBC, HbA1c",
+            "status": "To draw",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "labels": {
+        "component": "checkField",
+        "_label": "Tubes labelled at the bedside",
+        "checked": false
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "skip": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Could not draw"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish the draw"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.id.children",
+      "description": "Identity and fasting checks"
+    },
+    {
+      "path": "children.tubes.items",
+      "description": "Tubes in order of draw: records { id, order, tube, tests, status, tone }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Finish the draw"
+    }
+  ],
+  "summary": "A mobile blood draw: the patient checked, the requisition's tests, the tubes in order of draw, labels and drop-off",
+  "category": "forms",
+  "purposes": [
+    "draw blood at a patient's home from a requisition",
+    "collect tubes in the order of draw",
+    "label specimens at the bedside"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:47bb19206b44810361304ff8280d8ff900d69af3212031da0d5ea2dc40514b32"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "915428a2-4f84-53f2-9bce-0da25d832b9c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Roommate matching · fall term"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "38 placed · 6 to match"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "unit": {
+            "component": "selectField",
+            "_label": "Floor plan",
+            "options": {
+              "all": {
+                "_label": "All plans"
+              },
+              "a": {
+                "_label": "4×4"
+              },
+              "b": {
+                "_label": "2×2"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "resident": {
+            "_title": "Resident",
+            "field": "resident"
+          },
+          "prefs": {
+            "_title": "Preferences",
+            "field": "prefs",
+            "width": "2fr"
+          },
+          "bed": {
+            "_title": "Best open bed",
+            "field": "bed"
+          },
+          "fit": {
+            "_title": "Fit %",
+            "field": "fit",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "resident": "J. Ortega",
+            "prefs": "Quiet after 22:00, early riser, non-smoking",
+            "bed": "412-C with A. Lind, M. Cho",
+            "fit": 91,
+            "status": "Suggested",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "resident": "P. Nakamura",
+            "prefs": "Night owl, music, gaming",
+            "bed": "218-B with T. Brooks",
+            "fit": 84,
+            "status": "Suggested",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "resident": "S. Abara",
+            "prefs": "Requested by name: K. Moss",
+            "bed": "305-A with K. Moss",
+            "fit": 100,
+            "status": "Mutual request",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "resident": "D. Reyes",
+            "prefs": "Pet allergy, studies at home",
+            "bed": "No bed above 70%",
+            "fit": 62,
+            "status": "Needs review",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Skip"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Place in the bed",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Residents to match: records { id, resident, prefs, bed, fit, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Place in the bed"
+    }
+  ],
+  "summary": "Roommate matching for student housing: residents without a bed match, their preferences and the best open bed",
+  "category": "data",
+  "purposes": [
+    "match student residents to roommates",
+    "compare roommate preferences for a bed",
+    "place unmatched residents in open beds"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:72a77d69cc67271ac6f2844b3a2e693a0a752c021cc0ac02dc236a91d01a26f4"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "1a75595d-8902-5dc2-97dd-8625022539ea",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Blue Heron Diner · routine inspection"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 Dec 11:20 · permit FE-2201 · person in charge: S. Banks"
+          }
+        }
+      },
+      "violations": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "code": {
+            "_title": "Code",
+            "field": "code"
+          },
+          "what": {
+            "_title": "Violation",
+            "field": "what",
+            "width": "2fr"
+          },
+          "pts": {
+            "_title": "Points",
+            "field": "pts",
+            "format": "number",
+            "align": "end"
+          },
+          "fixed": {
+            "_title": "Corrected on site",
+            "field": "fixed"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "code": "3-501.16",
+            "what": "Cold holding at 47 °F in the prep cooler",
+            "pts": 4,
+            "fixed": "Yes, product discarded"
+          },
+          {
+            "id": "r2",
+            "code": "6-301.12",
+            "what": "No paper towels at the hand sink",
+            "pts": 2,
+            "fixed": "Yes"
+          },
+          {
+            "id": "r3",
+            "code": "4-601.11",
+            "what": "Slicer not clean to sight and touch",
+            "pts": 1,
+            "fixed": "No"
+          }
+        ]
+      },
+      "score": {
+        "component": "descriptionList",
+        "record": {
+          "score": "93 of 100",
+          "grade": "A",
+          "follow": "Not needed; cooler repair by 21 Dec"
+        },
+        "items": {
+          "score": {
+            "_term": "Score",
+            "field": "score"
+          },
+          "grade": {
+            "_term": "Grade",
+            "field": "grade"
+          },
+          "follow": {
+            "_term": "Follow-up",
+            "field": "follow"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Person in charge",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish and send the report"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.violations.items",
+      "description": "Violations: records { id, code, what, pts, fixed }"
+    },
+    {
+      "path": "children.score.record",
+      "description": "The score and follow-up"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Finish the inspection"
+    }
+  ],
+  "summary": "A restaurant inspection by the health department: violations by code with points, the score, and corrections on site",
+  "category": "forms",
+  "purposes": [
+    "inspect a food establishment for violations",
+    "score a restaurant health inspection",
+    "record food safety corrections made on site"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4bf2140bd5522f03835476ac439b8e912d658e734e6fc6d2d8544d84121bce60"
+  }
+}

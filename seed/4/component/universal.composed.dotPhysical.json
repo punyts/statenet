@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "ff99f934-edec-5ede-892d-551e18b51a5c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Driver exam · M. Kowalski"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Commercial driver · renewal · 14 Dec"
+          }
+        }
+      },
+      "vision": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "r": {
+            "component": "textField",
+            "_label": "Right eye",
+            "value": "20/25"
+          },
+          "l": {
+            "component": "textField",
+            "_label": "Left eye",
+            "value": "20/30"
+          },
+          "field": {
+            "component": "textField",
+            "_label": "Field, degrees",
+            "value": "85 each"
+          }
+        }
+      },
+      "hearing": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "whisper": {
+            "component": "selectField",
+            "_label": "Forced whisper at 5 ft",
+            "options": {
+              "y": {
+                "_label": "Heard, both ears"
+              },
+              "n": {
+                "_label": "Not heard"
+              }
+            },
+            "value": "y"
+          },
+          "aid": {
+            "component": "checkField",
+            "_label": "Uses a hearing aid",
+            "checked": false
+          }
+        }
+      },
+      "bp": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "sys": {
+            "component": "numberField",
+            "_label": "Systolic",
+            "value": 148
+          },
+          "dia": {
+            "component": "numberField",
+            "_label": "Diastolic",
+            "value": 92
+          },
+          "pulse": {
+            "component": "numberField",
+            "_label": "Pulse",
+            "value": 76
+          }
+        }
+      },
+      "history": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "sleep": {
+            "component": "checkField",
+            "_label": "Sleep apnea, treated",
+            "checked": true
+          },
+          "insulin": {
+            "component": "checkField",
+            "_label": "Insulin-treated diabetes",
+            "checked": false
+          },
+          "seizure": {
+            "component": "checkField",
+            "_label": "Seizures",
+            "checked": false
+          },
+          "heart": {
+            "component": "checkField",
+            "_label": "Heart condition",
+            "checked": false
+          }
+        }
+      },
+      "result": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Certify for 1 year",
+        "_text": "Blood pressure 140–159 / 90–99 allows a one-year certificate. CPAP use report on file."
+      },
+      "length": {
+        "component": "selectField",
+        "_label": "Certificate",
+        "options": {
+          "y2": {
+            "_label": "2 years"
+          },
+          "y1": {
+            "_label": "1 year"
+          },
+          "m3": {
+            "_label": "3 months, one time"
+          },
+          "no": {
+            "_label": "Does not meet standards"
+          }
+        },
+        "value": "y1"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "cert": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue the certificate"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.vision.children",
+      "description": "Vision"
+    },
+    {
+      "path": "children.bp.children",
+      "description": "Blood pressure and pulse"
+    },
+    {
+      "path": "children.result",
+      "description": "What the readings allow"
+    },
+    {
+      "path": "children.length.value",
+      "description": "The certificate length"
+    },
+    {
+      "path": "children.actions.children.cert.on.press",
+      "description": "Issue the certificate"
+    }
+  ],
+  "summary": "A commercial driver's medical exam: vision, hearing, blood pressure and history, and the certificate length it allows",
+  "category": "forms",
+  "purposes": [
+    "examine a commercial driver for medical fitness",
+    "set the length of a driver medical certificate",
+    "record vision hearing and blood pressure for a driver"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:09a9f5d592f44754687fc0c362ec27df7e98fd750e2ff173a5ab72faf82238e6"
+  }
+}

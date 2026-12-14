@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "e8513b4e-2f45-5132-a764-20744407de3b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Delivery · 2027 travel trailer 28 ft"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Buyer: Okafor · VIN …4471"
+          }
+        }
+      },
+      "systems": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "hitch": {
+            "component": "checkField",
+            "_label": "Hitch, brakes and breakaway",
+            "checked": true
+          },
+          "lp": {
+            "component": "checkField",
+            "_label": "LP tanks and leak test",
+            "checked": true
+          },
+          "water": {
+            "component": "checkField",
+            "_label": "Fresh water, pump and heater",
+            "checked": true
+          },
+          "slide": {
+            "component": "checkField",
+            "_label": "Slide-out and awning",
+            "checked": true
+          },
+          "power": {
+            "component": "checkField",
+            "_label": "Shore power, batteries and inverter",
+            "checked": false
+          },
+          "hvac": {
+            "component": "checkField",
+            "_label": "Air conditioning and furnace",
+            "checked": false
+          }
+        }
+      },
+      "found": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Item found",
+            "field": "item",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Awning arm rattles",
+            "status": "Fix before pickup",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "item": "Missing sewer hose cap",
+            "status": "Parts ordered",
+            "tone": "info"
+          }
+        ]
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Buyer signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Complete the delivery"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.systems.children",
+      "description": "Systems shown to the buyer"
+    },
+    {
+      "path": "children.found.items",
+      "description": "Items found: records { id, item, status, tone }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Complete the delivery"
+    }
+  ],
+  "summary": "The walk-through at an RV delivery: systems shown to the buyer one by one, items found, and signatures",
+  "category": "forms",
+  "purposes": [
+    "walk a buyer through an RV at delivery",
+    "check RV systems before hand-over",
+    "note items to fix after an RV delivery"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0850f3985f1d0d1694a6aa9e0a5ecead5fe5705003b9f7d3d4840c4e2210ebd0"
+  }
+}

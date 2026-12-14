@@ -1,0 +1,168 @@
+{
+  "@part": {
+    "id": "8f2e94eb-f26e-5ea4-906f-5fee36f297c6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Premium finance agreement PF-26-0881"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Insured: Harbor Logistics LLC · agent: Fairview Insurance"
+          }
+        }
+      },
+      "policies": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "policy": {
+            "_title": "Policy",
+            "field": "policy",
+            "width": "2fr"
+          },
+          "carrier": {
+            "_title": "Carrier",
+            "field": "carrier"
+          },
+          "premium": {
+            "_title": "Premium",
+            "field": "premium",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "policy": "Commercial auto",
+            "carrier": "Lakeshore Mutual",
+            "premium": 18400
+          },
+          {
+            "id": "r2",
+            "policy": "General liability",
+            "carrier": "Granite Casualty",
+            "premium": 6200
+          }
+        ]
+      },
+      "terms": {
+        "component": "descriptionList",
+        "record": {
+          "down": "$4,920",
+          "financed": "$19,680",
+          "charge": "$896",
+          "apr": "9.9 %",
+          "pay": "9 monthly of $2,286.22"
+        },
+        "items": {
+          "down": {
+            "_term": "Down payment",
+            "field": "down"
+          },
+          "financed": {
+            "_term": "Amount financed",
+            "field": "financed"
+          },
+          "charge": {
+            "_term": "Finance charge",
+            "field": "charge"
+          },
+          "apr": {
+            "_term": "Annual rate",
+            "field": "apr"
+          },
+          "pay": {
+            "_term": "Payments",
+            "field": "pay"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "notice": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Power to cancel",
+        "_text": "If a payment is missed, the lender may cancel the policies after 10 days' notice and collect the unearned premium."
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Insured signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for signature",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.policies.items",
+      "description": "Policies financed: records { id, policy, carrier, premium }"
+    },
+    {
+      "path": "children.terms.record",
+      "description": "The loan terms"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for signature"
+    }
+  ],
+  "summary": "An insurance premium finance agreement: policies financed, down payment, amount financed, the payment schedule",
+  "category": "content",
+  "purposes": [
+    "draw up a premium finance agreement",
+    "show a premium loan's payment schedule",
+    "disclose the finance charge on a premium loan"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bbac8f7233a60d2158231154679f8165d3e1e08e7ac8ee3b60ddf200da0d9380"
+  }
+}

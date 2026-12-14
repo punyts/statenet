@@ -1,0 +1,176 @@
+{
+  "@part": {
+    "id": "f2a553fa-4114-5004-87e0-99a428550357",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Biopsy log"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4 waiting on the lab · 1 result to tell"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "lab": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "4 at the lab"
+          },
+          "tell": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 to tell"
+          },
+          "late": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 overdue"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "patient": {
+            "_title": "Patient",
+            "field": "patient"
+          },
+          "site": {
+            "_title": "Site",
+            "field": "site"
+          },
+          "taken": {
+            "_title": "Taken",
+            "field": "taken"
+          },
+          "result": {
+            "_title": "Result",
+            "field": "result",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "patient": "R. Halvorsen",
+            "site": "Left upper back",
+            "taken": "14 Dec",
+            "result": "At the lab",
+            "status": "Waiting",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "patient": "T. Moreau",
+            "site": "Right cheek",
+            "taken": "2 Dec",
+            "result": "Basal cell carcinoma",
+            "status": "Tell the patient",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "patient": "J. Ibsen",
+            "site": "Left forearm",
+            "taken": "24 Nov",
+            "result": "No result in 14 days",
+            "status": "Call the lab",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "patient": "K. Osei",
+            "site": "Scalp",
+            "taken": "20 Nov",
+            "result": "Benign nevus",
+            "status": "Told 1 Dec",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a biopsy",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Biopsies: records { id, patient, site, taken, result, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a biopsy"
+    }
+  ],
+  "summary": "A biopsy log: each specimen from the procedure to the lab, the pathology result, and when the patient was told",
+  "category": "data",
+  "purposes": [
+    "track biopsies until the result is back",
+    "make sure every patient hears a biopsy result",
+    "see overdue pathology results"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:51c1e7fd5d0aede25ad1141dc0675bade607076bbe77ab4de17e4b4d1841356b"
+  }
+}

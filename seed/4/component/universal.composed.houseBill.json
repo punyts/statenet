@@ -1,0 +1,247 @@
+{
+  "@part": {
+    "id": "04e52228-c8ea-5db2-ac72-96e89aa799d6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "House bill of lading HBL-SEA-26-0918"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bluewater Forwarding · original 1 of 3"
+          }
+        }
+      },
+      "parties": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ship": {
+            "component": "card",
+            "_title": "Shipper",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "descriptionList",
+                "record": {
+                  "n": "Fernway Imports Ltd",
+                  "a": "18 Quay Road, Port Ellis"
+                },
+                "items": {
+                  "n": {
+                    "_term": "Name",
+                    "field": "n"
+                  },
+                  "a": {
+                    "_term": "Address",
+                    "field": "a"
+                  }
+                }
+              }
+            }
+          },
+          "cons": {
+            "component": "card",
+            "_title": "Consignee",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "descriptionList",
+                "record": {
+                  "n": "Oak & Vine Home",
+                  "a": "400 Market St, Midland"
+                },
+                "items": {
+                  "n": {
+                    "_term": "Name",
+                    "field": "n"
+                  },
+                  "a": {
+                    "_term": "Address",
+                    "field": "a"
+                  }
+                }
+              }
+            }
+          },
+          "notify": {
+            "component": "card",
+            "_title": "Notify",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "t": {
+                "component": "descriptionList",
+                "record": {
+                  "n": "Same as consignee",
+                  "a": "ops@example.com"
+                },
+                "items": {
+                  "n": {
+                    "_term": "Name",
+                    "field": "n"
+                  },
+                  "a": {
+                    "_term": "Contact",
+                    "field": "a"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "voyage": {
+        "component": "descriptionList",
+        "record": {
+          "vessel": "MV Coral Bay 412E",
+          "load": "Port Ellis",
+          "disch": "Harbor City",
+          "box": "BWFU 482117-3, 40 ft"
+        },
+        "items": {
+          "vessel": {
+            "_term": "Vessel and voyage",
+            "field": "vessel"
+          },
+          "load": {
+            "_term": "Port of loading",
+            "field": "load"
+          },
+          "disch": {
+            "_term": "Port of discharge",
+            "field": "disch"
+          },
+          "box": {
+            "_term": "Container",
+            "field": "box"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "cargo": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "marks": {
+            "_title": "Marks",
+            "field": "marks"
+          },
+          "pkgs": {
+            "_title": "Packages",
+            "field": "pkgs"
+          },
+          "desc": {
+            "_title": "Description",
+            "field": "desc",
+            "width": "2fr"
+          },
+          "kg": {
+            "_title": "Gross kg",
+            "field": "kg",
+            "format": "number",
+            "align": "end"
+          },
+          "cbm": {
+            "_title": "m³",
+            "field": "cbm",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "marks": "FI/OV 1-9",
+            "pkgs": "9 pallets",
+            "desc": "Ceramic tableware",
+            "kg": 6120,
+            "cbm": 18.4
+          }
+        ]
+      },
+      "terms": {
+        "component": "textareaField",
+        "_label": "Terms",
+        "rows": 2,
+        "value": "Freight collect. Shipper's load, stow and count."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the originals",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.parties.children",
+      "description": "Shipper, consignee and notify party"
+    },
+    {
+      "path": "children.voyage.record",
+      "description": "Vessel, ports and container"
+    },
+    {
+      "path": "children.cargo.items",
+      "description": "Cargo: records { id, marks, pkgs, desc, kg, cbm }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the bill"
+    }
+  ],
+  "summary": "A house bill of lading: shipper, consignee, notify party, vessel and ports, the cargo with marks and weight, and terms",
+  "category": "content",
+  "purposes": [
+    "issue a house bill of lading",
+    "show the cargo on a forwarder's bill of lading",
+    "name the consignee and notify party on a bill"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c6ad89a7d9c938efb7b04092b9b0456cfd99097954447b50fb16edac937ae275"
+  }
+}

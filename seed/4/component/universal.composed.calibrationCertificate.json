@@ -1,0 +1,234 @@
+{
+  "@part": {
+    "id": "5bd2d7d9-4fc7-5b64-9d2b-122f38ddd5e1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Certificate C-26-04418"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Issued 11 Dec 2026 · due again 11 Dec 2027"
+          }
+        }
+      },
+      "inst": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "what": {
+            "component": "descriptionList",
+            "record": {
+              "inst": "Digital pressure gauge",
+              "serial": "DPG-77120",
+              "owner": "Brookline Water Works",
+              "range": "0–300 psi"
+            },
+            "items": {
+              "inst": {
+                "_term": "Instrument",
+                "field": "inst"
+              },
+              "serial": {
+                "_term": "Serial",
+                "field": "serial"
+              },
+              "owner": {
+                "_term": "Customer",
+                "field": "owner"
+              },
+              "range": {
+                "_term": "Range",
+                "field": "range"
+              }
+            }
+          },
+          "how": {
+            "component": "descriptionList",
+            "record": {
+              "std": "Dead-weight tester DW-3, cert 25-118",
+              "trace": "National standards",
+              "env": "21.4 °C, 41% RH",
+              "tech": "M. Corcoran"
+            },
+            "items": {
+              "std": {
+                "_term": "Standard used",
+                "field": "std"
+              },
+              "trace": {
+                "_term": "Traceable to",
+                "field": "trace"
+              },
+              "env": {
+                "_term": "Conditions",
+                "field": "env"
+              },
+              "tech": {
+                "_term": "Technician",
+                "field": "tech"
+              }
+            }
+          }
+        }
+      },
+      "readings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "nominal": {
+            "_title": "Nominal, psi",
+            "field": "nominal",
+            "format": "number",
+            "align": "end"
+          },
+          "found": {
+            "_title": "As found",
+            "field": "found",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "As left",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "tol": {
+            "_title": "Tolerance",
+            "field": "tol"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "nominal": 0,
+            "found": 0.2,
+            "left": 0,
+            "tol": "±0.75",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "nominal": 75,
+            "found": 75.6,
+            "left": 75.1,
+            "tol": "±0.75",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "nominal": 150,
+            "found": 151.1,
+            "left": 150.2,
+            "tol": "±0.75",
+            "status": "Adjusted",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "nominal": 225,
+            "found": 226,
+            "left": 225.3,
+            "tol": "±0.75",
+            "status": "Adjusted",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "nominal": 300,
+            "found": 300.9,
+            "left": 300.4,
+            "tol": "±0.75",
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "result": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Out of tolerance as found at 150 and 225 psi",
+        "_text": "Adjusted and within tolerance as left. The customer is told of the as-found condition."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign and issue"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.inst.children",
+      "description": "The instrument and how it was calibrated"
+    },
+    {
+      "path": "children.readings.items",
+      "description": "Readings: records { id, nominal, found, left, tol, status, tone }"
+    },
+    {
+      "path": "children.result",
+      "description": "The result"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign and issue the certificate"
+    }
+  ],
+  "summary": "A calibration certificate: the instrument, the standards it traces to, as-found and as-left readings against tolerance",
+  "category": "content",
+  "purposes": [
+    "issue a calibration certificate",
+    "record as-found and as-left readings",
+    "show traceability of a calibration"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:69a0618f8282ff2be27aca18b977a37812fc4ab8b77588c78e7ca864a65075ed"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "2ad9c65a-9305-58aa-abe6-48257d48d4c4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Quote RQ-3318 · Lantern Films"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pickup Mon 4 Jan · return Fri 15 Jan (two weeks, 9 shoot days)"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "day": {
+            "_title": "Day",
+            "field": "day",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "week": {
+            "_title": "Week",
+            "field": "week",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Cinema camera package",
+            "qty": 1,
+            "day": 450,
+            "week": 1350,
+            "price": 2700
+          },
+          {
+            "id": "r2",
+            "item": "Prime lens set, 6 lenses",
+            "qty": 1,
+            "day": 300,
+            "week": 900,
+            "price": 1800
+          },
+          {
+            "id": "r3",
+            "item": "LED panel 2×1",
+            "qty": 4,
+            "day": 85,
+            "week": 255,
+            "price": 2040
+          },
+          {
+            "id": "r4",
+            "item": "Grip truck, 3-ton",
+            "qty": 1,
+            "day": 400,
+            "week": 1200,
+            "price": 2400
+          }
+        ]
+      },
+      "ins": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "cover": {
+            "component": "selectField",
+            "_label": "Insurance",
+            "options": {
+              "own": {
+                "_label": "Client certificate"
+              },
+              "ours": {
+                "_label": "Our damage waiver, 12 %"
+              }
+            },
+            "value": "own"
+          },
+          "disc": {
+            "component": "numberField",
+            "_label": "Discount, %",
+            "value": 10
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Subtotal",
+            "value": "$8,940"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Discount",
+            "value": "−$894"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Total",
+            "value": "$8,046"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the quote",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.lines.items",
+      "description": "Lines: records { id, item, qty, day, week, price }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Subtotal, discount and total"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the quote"
+    }
+  ],
+  "summary": "A camera and lighting rental quote: kit lines with day and week rates, the dates, insurance and the total",
+  "category": "data",
+  "purposes": [
+    "quote a camera and lighting rental",
+    "price gear rentals by day and week",
+    "add insurance to a gear rental quote"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ae41e0fbcb6bf7edddd1d924ed13b2159066c46dfb744c9c74ec7a5cfaff050b"
+  }
+}

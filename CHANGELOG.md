@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Library seed 4 takes a hundred and eighteen composed parts for a hundred new businesses**
+  (`universal.composed.bundle` 1.14.0). Test: `src/seed.test.ts`.
 - **A write of an app no longer loads every component its owner has.** `loadPartSource` took a library component an
   app names (`panel`, `text`) as a missing part and loaded every component of the owner, so an owner with 393 made each
   node write, and each assembly of its live document, take about 800 ms. For a name the owner has no part of, it now loads

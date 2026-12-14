@@ -1,0 +1,230 @@
+{
+  "@part": {
+    "id": "4c95cfa2-ee4a-5e22-a4ab-6e0082bf9c9e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Northfield Hospital café · lunch"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Week 2 of 4 · runs 14–18 Dec, again 11–15 Jan"
+          }
+        }
+      },
+      "week": {
+        "component": "segmented",
+        "_label": "Week of the cycle",
+        "value": "w2",
+        "options": {
+          "w1": {
+            "_label": "Week 1"
+          },
+          "w2": {
+            "_label": "Week 2"
+          },
+          "w3": {
+            "_label": "Week 3"
+          },
+          "w4": {
+            "_label": "Week 4"
+          }
+        }
+      },
+      "days": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 5,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "mon": {
+            "component": "card",
+            "_title": "Monday",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "e": {
+                "component": "text",
+                "_text": "Roast chicken",
+                "textRole": "heading"
+              },
+              "s": {
+                "component": "text",
+                "_text": "Rice pilaf, green beans"
+              },
+              "v": {
+                "component": "text",
+                "_text": "Vegetarian: Lentil curry",
+                "textRole": "caption"
+              }
+            }
+          },
+          "tue": {
+            "component": "card",
+            "_title": "Tuesday",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "e": {
+                "component": "text",
+                "_text": "Beef tacos",
+                "textRole": "heading"
+              },
+              "s": {
+                "component": "text",
+                "_text": "Black beans, corn"
+              },
+              "v": {
+                "component": "text",
+                "_text": "Vegetarian: Bean and cheese tacos",
+                "textRole": "caption"
+              }
+            }
+          },
+          "wed": {
+            "component": "card",
+            "_title": "Wednesday",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "e": {
+                "component": "text",
+                "_text": "Baked cod",
+                "textRole": "heading"
+              },
+              "s": {
+                "component": "text",
+                "_text": "Roasted potatoes, slaw"
+              },
+              "v": {
+                "component": "text",
+                "_text": "Vegetarian: Vegetable lasagna",
+                "textRole": "caption"
+              }
+            }
+          },
+          "thu": {
+            "component": "card",
+            "_title": "Thursday",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "e": {
+                "component": "text",
+                "_text": "Turkey meatloaf",
+                "textRole": "heading"
+              },
+              "s": {
+                "component": "text",
+                "_text": "Mashed potatoes, carrots"
+              },
+              "v": {
+                "component": "text",
+                "_text": "Vegetarian: Mushroom stroganoff",
+                "textRole": "caption"
+              }
+            }
+          },
+          "fri": {
+            "component": "card",
+            "_title": "Friday",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "e": {
+                "component": "text",
+                "_text": "Pasta bar",
+                "textRole": "heading"
+              },
+              "s": {
+                "component": "text",
+                "_text": "Caesar salad, garlic bread"
+              },
+              "v": {
+                "component": "text",
+                "_text": "Vegetarian: Pasta primavera",
+                "textRole": "caption"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "edit": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Edit the week",
+            "icon": "edit"
+          },
+          "publish": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Publish the menu"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.week.value",
+      "description": "The week of the cycle"
+    },
+    {
+      "path": "children.days.children",
+      "description": "The menu by day"
+    },
+    {
+      "path": "children.actions.children.publish.on.press",
+      "description": "Publish the menu"
+    }
+  ],
+  "summary": "A four-week menu cycle for a cafeteria: entrées, sides and the vegetarian dish by day, the week shown and its repeats",
+  "category": "data",
+  "purposes": [
+    "plan a cafeteria menu cycle",
+    "rotate menus over a four-week cycle",
+    "see the cafeteria menu by day of the week"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:077015dc1022dbda6c92f3b8b1ff2e91317d2da1c91e6d0f95ce65cd3a58f87b"
+  }
+}

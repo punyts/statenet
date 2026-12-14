@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "51331e84-c423-576c-9ee9-708261076ead",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Raceways"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Counted 12 Dec"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Fish on hand",
+            "value": "412,000"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Feed today",
+            "value": "186",
+            "_unit": "kg"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Due to stock",
+            "value": "2",
+            "_unit": "raceways"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "rw": {
+            "_title": "Raceway",
+            "field": "rw"
+          },
+          "species": {
+            "_title": "Species and lot",
+            "field": "species",
+            "width": "2fr"
+          },
+          "count": {
+            "_title": "Fish",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "size": {
+            "_title": "Fish per lb",
+            "field": "size"
+          },
+          "feed": {
+            "_title": "Feed, kg/day",
+            "field": "feed"
+          },
+          "stock": {
+            "_title": "Stock by",
+            "field": "stock"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "rw": "R1",
+            "species": "Rainbow trout · RT-26A",
+            "count": 84000,
+            "size": "4.2",
+            "feed": "38",
+            "stock": "Apr"
+          },
+          {
+            "id": "r2",
+            "rw": "R2",
+            "species": "Rainbow trout · RT-26B",
+            "count": 91000,
+            "size": "6.8",
+            "feed": "31",
+            "stock": "May"
+          },
+          {
+            "id": "r3",
+            "rw": "R3",
+            "species": "Brook trout · BK-26A",
+            "count": 62000,
+            "size": "12",
+            "feed": "18",
+            "stock": "Jun"
+          },
+          {
+            "id": "r4",
+            "rw": "R4",
+            "species": "Brown trout · BN-25C",
+            "count": 41000,
+            "size": "2.1",
+            "feed": "44",
+            "stock": "Mar"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a count",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Fish on hand, Feed today, Due to stock"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The raceways: records { id, rw, species, count, size, feed, stock }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record a count"
+    }
+  ],
+  "summary": "Fish in each hatchery raceway: species and lot, count and size, the daily feed rate and the days to stocking",
+  "category": "data",
+  "purposes": [
+    "count fish by hatchery raceway",
+    "set the daily feed by raceway",
+    "see fish size against stocking size"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9b39e0b32ed88c5cdba42cb9696683196f3163270a8e11304252856e136c8647"
+  }
+}

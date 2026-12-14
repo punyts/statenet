@@ -1,0 +1,216 @@
+{
+  "@part": {
+    "id": "5aff3770-41de-53cf-b54c-074e80792135",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Wingback chair · M. Okafor"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Seat cushion, welt on the arms"
+          }
+        }
+      },
+      "fabric": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "width": {
+            "component": "numberField",
+            "_label": "Fabric width, in",
+            "value": 54
+          },
+          "repeat": {
+            "component": "numberField",
+            "_label": "Pattern repeat, in",
+            "value": 13.5
+          },
+          "match": {
+            "component": "selectField",
+            "_label": "Match",
+            "options": {
+              "s": {
+                "_label": "Straight"
+              },
+              "h": {
+                "_label": "Half drop"
+              },
+              "n": {
+                "_label": "None"
+              }
+            },
+            "value": "s"
+          }
+        }
+      },
+      "parts": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "size": {
+            "_title": "Cut size, in",
+            "field": "size"
+          },
+          "count": {
+            "_title": "Cuts",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "yards": {
+            "_title": "Yards",
+            "field": "yards",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "part": "Inside back",
+            "size": "30 × 34",
+            "count": 1,
+            "yards": 1
+          },
+          {
+            "id": "r2",
+            "part": "Outside back",
+            "size": "30 × 32",
+            "count": 1,
+            "yards": 0.9
+          },
+          {
+            "id": "r3",
+            "part": "Inside and outside wings",
+            "size": "22 × 28",
+            "count": 4,
+            "yards": 1.6
+          },
+          {
+            "id": "r4",
+            "part": "Arms",
+            "size": "24 × 30",
+            "count": 2,
+            "yards": 1.4
+          },
+          {
+            "id": "r5",
+            "part": "Seat cushion with boxing",
+            "size": "24 × 24 + 90 × 5",
+            "count": 1,
+            "yards": 1.2
+          },
+          {
+            "id": "r6",
+            "part": "Welt",
+            "size": "1.5 in bias",
+            "count": 1,
+            "yards": 0.5
+          }
+        ]
+      },
+      "total": {
+        "component": "descriptionList",
+        "record": {
+          "yards": "7.5 yd (6.6 + repeat)",
+          "fabric": "$412.50 at $55/yd",
+          "labor": "$650.00",
+          "total": "$1,062.50"
+        },
+        "items": {
+          "yards": {
+            "_term": "Yards with repeat",
+            "field": "yards"
+          },
+          "fabric": {
+            "_term": "Fabric",
+            "field": "fabric"
+          },
+          "labor": {
+            "_term": "Labour",
+            "field": "labor"
+          },
+          "total": {
+            "_term": "Quote",
+            "field": "total"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "quote": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the quote",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.fabric.children",
+      "description": "Width, repeat and match"
+    },
+    {
+      "path": "children.parts.items",
+      "description": "Parts: records { id, part, size, count, yards }"
+    },
+    {
+      "path": "children.total.record",
+      "description": "Yards and price"
+    },
+    {
+      "path": "children.actions.children.quote.on.press",
+      "description": "Send the quote"
+    }
+  ],
+  "summary": "Fabric yardage for reupholstering a piece: the parts measured, repeat and width, the yards needed and the price",
+  "category": "forms",
+  "purposes": [
+    "estimate fabric yardage for upholstery",
+    "measure furniture parts for reupholstery",
+    "quote a reupholstery job with fabric"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5b681f9ff0a90c059597735969af7123d80e4c9bae01e22c327f5e1b75dcf995"
+  }
+}

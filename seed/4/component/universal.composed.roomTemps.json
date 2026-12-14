@@ -1,0 +1,251 @@
+{
+  "@part": {
+    "id": "1a83bf1d-6bce-5572-93f7-4be32a2c8ea0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rooms now"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Updated 14 Dec 09:42"
+          }
+        }
+      },
+      "alarm": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Room F3 above range",
+        "_text": "−8 °F against −10 °F for 22 minutes. Door sensor shows open."
+      },
+      "rooms": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "f1": {
+            "component": "card",
+            "_title": "Freezer F1",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set −10",
+                "value": "−11 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "In range"
+              }
+            }
+          },
+          "f2": {
+            "component": "card",
+            "_title": "Freezer F2",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set −10",
+                "value": "−10 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "In range"
+              }
+            }
+          },
+          "f3": {
+            "component": "card",
+            "_title": "Freezer F3",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set −10",
+                "value": "−8 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "danger",
+                "_text": "Alarm"
+              }
+            }
+          },
+          "b1": {
+            "component": "card",
+            "_title": "Blast B1",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set −30",
+                "value": "−28 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "In range"
+              }
+            }
+          },
+          "c1": {
+            "component": "card",
+            "_title": "Cooler C1",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set 34",
+                "value": "34 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "In range"
+              }
+            }
+          },
+          "c2": {
+            "component": "card",
+            "_title": "Cooler C2",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set 35",
+                "value": "37 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "Watch"
+              }
+            }
+          },
+          "d1": {
+            "component": "card",
+            "_title": "Dock",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set 40",
+                "value": "41 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "In range"
+              }
+            }
+          },
+          "c3": {
+            "component": "card",
+            "_title": "Cooler C3",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "s": {
+                "component": "stat",
+                "_label": "Set 34",
+                "value": "33 °F"
+              },
+              "b": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "In range"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "ack": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Acknowledge the alarm"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.alarm",
+      "description": "The alarm shown when one is active"
+    },
+    {
+      "path": "children.rooms.children",
+      "description": "The rooms as cards"
+    },
+    {
+      "path": "children.actions.children.ack.on.press",
+      "description": "Acknowledge the alarm"
+    }
+  ],
+  "summary": "Cold storage rooms at a glance: each room's temperature against its set point, alarms and the last check",
+  "category": "data",
+  "purposes": [
+    "watch cold storage room temperatures",
+    "see freezer rooms out of range",
+    "acknowledge a cold room alarm"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9990d25a0df7373970d0e2d682adf594117e2abbaf02923f9c8c7e7d640dfbca"
+  }
+}

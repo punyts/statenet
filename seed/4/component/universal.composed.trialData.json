@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "cd5dca4b-c868-5670-ad38-dce0166682fd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Session · Leo Hart, 6 · 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Articulation and language · 30 min"
+          }
+        }
+      },
+      "goal": {
+        "component": "selectField",
+        "_label": "Goal",
+        "options": {
+          "g1": {
+            "_label": "/r/ in initial position, words"
+          },
+          "g2": {
+            "_label": "/s/ blends in phrases"
+          },
+          "g3": {
+            "_label": "Following two-step directions"
+          }
+        },
+        "value": "g1"
+      },
+      "score": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ok": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Correct",
+            "icon": "check"
+          },
+          "cue": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "With a cue"
+          },
+          "no": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Incorrect",
+            "icon": "x"
+          }
+        }
+      },
+      "goals": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "goal": {
+            "_title": "Goal",
+            "field": "goal",
+            "width": "2fr"
+          },
+          "trials": {
+            "_title": "Trials",
+            "field": "trials",
+            "format": "number",
+            "align": "end"
+          },
+          "correct": {
+            "_title": "Correct",
+            "field": "correct",
+            "format": "number",
+            "align": "end"
+          },
+          "cued": {
+            "_title": "Cued",
+            "field": "cued",
+            "format": "number",
+            "align": "end"
+          },
+          "pct": {
+            "_title": "Correct",
+            "field": "pct"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "goal": "/r/ initial, words",
+            "trials": 20,
+            "correct": 14,
+            "cued": 4,
+            "pct": "70%"
+          },
+          {
+            "id": "r2",
+            "goal": "/s/ blends, phrases",
+            "trials": 15,
+            "correct": 12,
+            "cued": 2,
+            "pct": "80%"
+          },
+          {
+            "id": "r3",
+            "goal": "Two-step directions",
+            "trials": 10,
+            "correct": 6,
+            "cued": 3,
+            "pct": "60%"
+          }
+        ]
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Session note",
+        "rows": 2,
+        "value": "Best with a visual cue for /r/; carryover in conversation not yet."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the session"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.goal.value",
+      "description": "The goal being scored"
+    },
+    {
+      "path": "children.score.children",
+      "description": "Score a trial"
+    },
+    {
+      "path": "children.goals.items",
+      "description": "Goals: records { id, goal, trials, correct, cued, pct }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the session"
+    }
+  ],
+  "summary": "Speech therapy trial data: each goal's trials scored correct, cued or incorrect this session, with the percent correct",
+  "category": "forms",
+  "purposes": [
+    "score speech therapy trials by goal",
+    "record cueing level for each trial",
+    "see percent correct per therapy goal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:05f4b73da780aa7ade4b1aca39fe683275b8654934584df11928216fc2eb1fee"
+  }
+}

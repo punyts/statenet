@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "e094da52-27f1-5c0d-8e82-33765192c04d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fee bill · claim HO-26-44120"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Carrier: Lakeshore Mutual · schedule B · insured R. Cole"
+          }
+        }
+      },
+      "fee": {
+        "component": "descriptionList",
+        "record": {
+          "loss": "$38,400",
+          "band": "$25,001–$50,000",
+          "fee": "$1,450"
+        },
+        "items": {
+          "loss": {
+            "_term": "Gross loss",
+            "field": "loss"
+          },
+          "band": {
+            "_term": "Schedule band",
+            "field": "band"
+          },
+          "fee": {
+            "_term": "Fee",
+            "field": "fee"
+          }
+        },
+        "stackBelow": "none"
+      },
+      "exp": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Expense",
+            "field": "item",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Rate",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Mileage, miles",
+            "qty": 84,
+            "rate": 0.67,
+            "amount": 56.28
+          },
+          {
+            "id": "r2",
+            "item": "Photos",
+            "qty": 42,
+            "rate": 2,
+            "amount": 84
+          },
+          {
+            "id": "r3",
+            "item": "Re-inspection",
+            "qty": 1,
+            "rate": 175,
+            "amount": 175
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Fee",
+            "value": "$1,450.00"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Expenses",
+            "value": "$315.28"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Total",
+            "value": "$1,765.28"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the carrier",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.fee.record",
+      "description": "The fee from the schedule"
+    },
+    {
+      "path": "children.exp.items",
+      "description": "Expenses: records { id, item, qty, rate, amount }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the bill"
+    }
+  ],
+  "summary": "An adjuster's fee bill: the fee from the claim's gross loss on the carrier's schedule, plus time and expenses",
+  "category": "data",
+  "purposes": [
+    "bill an insurance claim on a fee schedule",
+    "add adjuster expenses to a fee bill",
+    "work out an adjuster fee from gross loss"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:31bedf81f0936c75156622255d81feb83fdff8d84245b2e28e891673b8364ad6"
+  }
+}

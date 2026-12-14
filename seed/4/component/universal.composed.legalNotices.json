@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "a920928a-c7b9-5ef6-8cbe-bd9d1c1fe923",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Kind",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "hear": {
+                "_label": "Public hearing"
+              },
+              "probate": {
+                "_label": "Probate"
+              },
+              "sale": {
+                "_label": "Foreclosure sale"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "notice": {
+            "_title": "Notice",
+            "field": "notice",
+            "width": "2fr"
+          },
+          "who": {
+            "_title": "Placed by",
+            "field": "who"
+          },
+          "runs": {
+            "_title": "Run dates",
+            "field": "runs"
+          },
+          "cost": {
+            "_title": "Cost",
+            "field": "cost",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "notice": "Hearing on zoning change, 18 Elm St",
+            "who": "City of Fairview",
+            "runs": "10, 17 Dec",
+            "cost": 142,
+            "status": "Affidavit sent",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "notice": "Notice to creditors, estate of R. Hale",
+            "who": "Byrne & Lind LLP",
+            "runs": "10, 17, 24 Dec",
+            "cost": 96,
+            "status": "Running",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "notice": "Trustee sale, 400 Oak Ln",
+            "who": "Coastal Trustee Services",
+            "runs": "17, 24, 31 Dec, 7 Jan",
+            "cost": 310,
+            "status": "Running",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "notice": "Bid request, road salt",
+            "who": "County roads",
+            "runs": "3 Dec",
+            "cost": 54,
+            "status": "Unpaid",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print affidavits",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The notices: records { id, notice, who, runs, cost, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Print affidavits"
+    }
+  ],
+  "summary": "Legal notices a newspaper runs: the notice, who placed it, the run dates, the cost and the affidavit of publication",
+  "category": "data",
+  "purposes": [
+    "schedule legal notices in a newspaper",
+    "bill for legal notice runs",
+    "issue affidavits of publication"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ebdb91c90ea247c191746d900dd651bba8eb6975aa03249efcbb1380e7e52a6a"
+  }
+}

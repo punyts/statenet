@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "01b825ae-db46-5e8c-ba1d-b15522506eb8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fleet now · Riverside"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "412 vehicles in service"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "368 ready"
+          },
+          "low": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "31 low battery"
+          },
+          "broke": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "9 reported broken"
+          },
+          "lost": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "4 not seen 24 h"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Vehicle",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "bike": {
+                "_label": "E-bikes"
+              },
+              "sc": {
+                "_label": "Scooters"
+              }
+            },
+            "value": "all"
+          },
+          "show": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "low": {
+                "_label": "Low battery"
+              },
+              "broke": {
+                "_label": "Broken"
+              }
+            },
+            "value": "low"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Fleet map",
+        "lat": 45.52,
+        "lng": -122.68,
+        "zoom": 14,
+        "markers": {
+          "s1": {
+            "lat": 45.523,
+            "lng": -122.676,
+            "_label": "Scooter S-2210 · 12 %"
+          },
+          "s2": {
+            "lat": 45.518,
+            "lng": -122.684,
+            "_label": "Scooter S-1987 · 9 %"
+          },
+          "b1": {
+            "lat": 45.526,
+            "lng": -122.69,
+            "_label": "E-bike B-410 · 14 %"
+          },
+          "s3": {
+            "lat": 45.515,
+            "lng": -122.672,
+            "_label": "Scooter S-2044 · broken stand"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "task": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make swap tasks"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.map.markers",
+      "description": "The vehicles shown"
+    },
+    {
+      "path": "children.actions.children.task.on.press",
+      "description": "Make battery swap tasks"
+    }
+  ],
+  "summary": "Shared bikes and scooters on a map: where each vehicle is, low batteries, the zones, and counts by state",
+  "category": "data",
+  "purposes": [
+    "see shared scooters and bikes on a map",
+    "find low battery vehicles in the field",
+    "count share vehicles by state"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7b7c0164718ebef2dc1af98ddda7b43b9805d262f0fa63beb638aada73233d3b"
+  }
+}

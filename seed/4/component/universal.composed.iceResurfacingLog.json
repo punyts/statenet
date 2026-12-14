@@ -1,0 +1,315 @@
+{
+  "@part": {
+    "id": "ea451632-63e4-5ace-81a6-f313fc5c298d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rink A · Sun 13 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Resurfaced 9 times · last 18:40"
+          }
+        }
+      },
+      "runs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "driver": {
+            "_title": "Driver",
+            "field": "driver"
+          },
+          "water": {
+            "_title": "Water, gal",
+            "field": "water",
+            "format": "number",
+            "align": "end"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "18:40",
+            "driver": "T. Banks",
+            "water": 180,
+            "note": "After youth game"
+          },
+          {
+            "id": "r2",
+            "time": "16:50",
+            "driver": "T. Banks",
+            "water": 175,
+            "note": ""
+          },
+          {
+            "id": "r3",
+            "time": "15:00",
+            "driver": "A. Reyes",
+            "water": 190,
+            "note": "Edged the boards first"
+          }
+        ]
+      },
+      "depth": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Ice depth, inches",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 520,
+              "height": 230
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "26rem"
+            },
+            "children": {
+              "rink": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 480,
+                "height": 200,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "center": {
+                "component": "line",
+                "points": [
+                  [
+                    260,
+                    20
+                  ],
+                  [
+                    260,
+                    220
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 2
+              },
+              "b1": {
+                "component": "line",
+                "points": [
+                  [
+                    180,
+                    20
+                  ],
+                  [
+                    180,
+                    220
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 2
+              },
+              "b2": {
+                "component": "line",
+                "points": [
+                  [
+                    340,
+                    20
+                  ],
+                  [
+                    340,
+                    220
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 2
+              },
+              "p0": {
+                "component": "circle",
+                "cx": 60,
+                "cy": 60,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "v0": {
+                "component": "drawText",
+                "x": 69,
+                "y": 64,
+                "_text": "1.5",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "p1": {
+                "component": "circle",
+                "cx": 60,
+                "cy": 180,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "v1": {
+                "component": "drawText",
+                "x": 69,
+                "y": 184,
+                "_text": "1.6",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "p2": {
+                "component": "circle",
+                "cx": 260,
+                "cy": 120,
+                "r": 5,
+                "fill": "{color.danger.base}"
+              },
+              "v2": {
+                "component": "drawText",
+                "x": 269,
+                "y": 124,
+                "_text": "1.2",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "p3": {
+                "component": "circle",
+                "cx": 460,
+                "cy": 60,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "v3": {
+                "component": "drawText",
+                "x": 469,
+                "y": 64,
+                "_text": "1.4",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "p4": {
+                "component": "circle",
+                "cx": 460,
+                "cy": 180,
+                "r": 5,
+                "fill": "{color.danger.base}"
+              },
+              "v4": {
+                "component": "drawText",
+                "x": 469,
+                "y": 184,
+                "_text": "1.1",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "p5": {
+                "component": "circle",
+                "cx": 120,
+                "cy": 120,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "v5": {
+                "component": "drawText",
+                "x": 129,
+                "y": 124,
+                "_text": "1.5",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "p6": {
+                "component": "circle",
+                "cx": 400,
+                "cy": 120,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "v6": {
+                "component": "drawText",
+                "x": 409,
+                "y": 124,
+                "_text": "1.3",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              }
+            }
+          }
+        }
+      },
+      "low": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Thin ice at two points",
+        "_text": "Center ice 1.2 in and the north-east crease 1.1 in. Build up with extra water passes tonight."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a resurfacing",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.runs.items",
+      "description": "Resurfacing runs: records { id, time, driver, water, note }"
+    },
+    {
+      "path": "children.depth.children.plan.children",
+      "description": "Ice depth on the rink"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Log a resurfacing"
+    }
+  ],
+  "summary": "An ice rink resurfacing log: each cut with the driver, water used and ice depth at set points, from the rink drawing",
+  "category": "forms",
+  "purposes": [
+    "log ice resurfacing runs",
+    "record ice depth at points on a rink",
+    "track water and fuel used by the ice machine"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:44d2134a7e2f185edf1ee609de639dced9376b04c8acfbc0c60a5341989f8434"
+  }
+}

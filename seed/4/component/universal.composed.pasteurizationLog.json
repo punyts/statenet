@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "9070fa97-b518-55bf-bf0f-10bd3f29d43b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pasteurizer log"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "HTST 1 · minimum 175 °F for 25 s"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Batch 4418 diverted at 10:42",
+        "_text": "Hold dropped to 173.6 °F. The mix was re-run."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "batch": {
+            "_title": "Batch",
+            "field": "batch"
+          },
+          "mix": {
+            "_title": "Mix",
+            "field": "mix",
+            "width": "2fr"
+          },
+          "temp": {
+            "_title": "Hold, °F",
+            "field": "temp"
+          },
+          "time": {
+            "_title": "Hold, s",
+            "field": "time"
+          },
+          "by": {
+            "_title": "Checked by",
+            "field": "by"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "batch": "4416",
+            "mix": "Sweet cream base 14 %",
+            "temp": "176.2",
+            "time": "25",
+            "by": "L. Park",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "batch": "4417",
+            "mix": "Chocolate base",
+            "temp": "176.0",
+            "time": "25",
+            "by": "L. Park",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "batch": "4418",
+            "mix": "Sweet cream base 14 %",
+            "temp": "173.6",
+            "time": "25",
+            "by": "L. Park",
+            "status": "Diverted",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "batch": "4418-R",
+            "mix": "Sweet cream base 14 %",
+            "temp": "176.4",
+            "time": "25",
+            "by": "L. Park",
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a batch",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The batches: records { id, batch, mix, temp, time, by, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a batch"
+    }
+  ],
+  "summary": "A pasteurizer log for ice cream mix: each batch's hold temperature and time, the chart check and diversions",
+  "category": "data",
+  "purposes": [
+    "log pasteurizer temperature and hold time",
+    "record diverted batches of ice cream mix",
+    "check pasteurization records by batch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1fac7cd1e4cba3a355e3b3df57e3d4e461604011b5a00cfdf5d66ac375a19dd4"
+  }
+}

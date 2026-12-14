@@ -1,0 +1,197 @@
+{
+  "@part": {
+    "id": "133e21f2-906f-5939-b4d4-92fadfa6b934",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "map": {
+            "component": "selectField",
+            "_label": "Map",
+            "options": {
+              "all": {
+                "_label": "All maps"
+              },
+              "h": {
+                "_label": "Harbor"
+              },
+              "f": {
+                "_label": "Foundry"
+              },
+              "d": {
+                "_label": "Dunes"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Scrims, 30 days",
+            "value": "42"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Win rate",
+            "value": "57",
+            "_unit": "%"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Best map",
+            "value": "Harbor",
+            "_unit": "71% won"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "opp": {
+            "_title": "Opponent",
+            "field": "opp"
+          },
+          "map": {
+            "_title": "Map",
+            "field": "map"
+          },
+          "score": {
+            "_title": "Score",
+            "field": "score"
+          },
+          "side": {
+            "_title": "Started",
+            "field": "side"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "13 Dec",
+            "opp": "Night Owls",
+            "map": "Harbor",
+            "score": "13–9",
+            "side": "Attack",
+            "note": "Fast B executes worked",
+            "status": "Won",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "date": "13 Dec",
+            "opp": "Night Owls",
+            "map": "Foundry",
+            "score": "10–13",
+            "side": "Defense",
+            "note": "Lost pistol rounds",
+            "status": "Lost",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "date": "11 Dec",
+            "opp": "Iron Valley",
+            "map": "Dunes",
+            "score": "13–11",
+            "side": "Attack",
+            "note": "Overtime",
+            "status": "Won",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a scrim",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Scrims, 30 days, Win rate, Best map"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The scrims: records { id, date, opp, map, score, side, note, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a scrim"
+    }
+  ],
+  "summary": "Scrim results for an esports team: opponent, map, score and side, with win rate by map over the last weeks",
+  "category": "data",
+  "purposes": [
+    "log esports scrim results",
+    "see win rate by map from scrims",
+    "review scrims against an opponent"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ba2400945915c047c8f6a0c930866c056a7d2cac747f829bac1505d151497281"
+  }
+}

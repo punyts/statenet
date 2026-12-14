@@ -1,0 +1,304 @@
+{
+  "@part": {
+    "id": "04a7da1e-066f-5fab-bc3f-9a3a7a6ccedb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Room 3 · fruiting · lion's mane"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Day 4 of fruiting · last 24 hours"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "t": {
+            "component": "stat",
+            "_label": "Temperature",
+            "value": "17.8",
+            "_unit": "°C"
+          },
+          "rh": {
+            "component": "stat",
+            "_label": "Humidity",
+            "value": "91",
+            "_unit": "%"
+          },
+          "co2": {
+            "component": "stat",
+            "_label": "CO2",
+            "value": "1,240",
+            "_unit": "ppm"
+          },
+          "fae": {
+            "component": "stat",
+            "_label": "Air exchanges",
+            "value": "6",
+            "_unit": "/h"
+          }
+        }
+      },
+      "chart": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "CO2 over the day",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 640,
+              "height": 260
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "band": {
+                "component": "rect",
+                "x": 40,
+                "y": 120,
+                "width": 580,
+                "height": 70,
+                "fill": "{color.success.soft}",
+                "stroke": "transparent"
+              },
+              "bandT": {
+                "component": "drawText",
+                "x": 48,
+                "y": 136,
+                "_text": "Target 800–1,000 ppm",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "axis": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    230
+                  ],
+                  [
+                    620,
+                    230
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "yax": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    20
+                  ],
+                  [
+                    40,
+                    230
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "line": {
+                "component": "polyline",
+                "points": [
+                  [
+                    40,
+                    170
+                  ],
+                  [
+                    110,
+                    160
+                  ],
+                  [
+                    180,
+                    150
+                  ],
+                  [
+                    250,
+                    140
+                  ],
+                  [
+                    320,
+                    120
+                  ],
+                  [
+                    390,
+                    90
+                  ],
+                  [
+                    460,
+                    70
+                  ],
+                  [
+                    530,
+                    60
+                  ],
+                  [
+                    620,
+                    66
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 2,
+                "fill": "transparent"
+              },
+              "t0": {
+                "component": "drawText",
+                "x": 40,
+                "y": 250,
+                "_text": "00:00",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              },
+              "t1": {
+                "component": "drawText",
+                "x": 320,
+                "y": 250,
+                "_text": "12:00",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "t2": {
+                "component": "drawText",
+                "x": 620,
+                "y": 250,
+                "_text": "now",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              }
+            }
+          }
+        }
+      },
+      "alarm": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "CO2 above target since 14:10",
+        "_text": "Fresh air fan 2 reports low flow. Check the filter."
+      },
+      "targets": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "what": {
+            "_title": "Reading",
+            "field": "what"
+          },
+          "now": {
+            "_title": "Now",
+            "field": "now"
+          },
+          "target": {
+            "_title": "Target",
+            "field": "target"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "what": "Temperature",
+            "now": "17.8 °C",
+            "target": "16–19 °C",
+            "status": "In range",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "what": "Humidity",
+            "now": "91 %",
+            "target": "88–95 %",
+            "status": "In range",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "what": "CO2",
+            "now": "1,240 ppm",
+            "target": "800–1,000 ppm",
+            "status": "High",
+            "tone": "warning"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Current readings"
+    },
+    {
+      "path": "children.chart.children.plan.children",
+      "description": "The CO2 line against the target band"
+    },
+    {
+      "path": "children.alarm",
+      "description": "An alarm when a reading is out of range"
+    },
+    {
+      "path": "children.targets.items",
+      "description": "Readings against targets: records { id, what, now, target, status, tone }"
+    }
+  ],
+  "summary": "Climate in a mushroom grow room over a day: temperature, humidity and CO2 against the stage targets, with alarms",
+  "category": "data",
+  "purposes": [
+    "watch grow room temperature humidity and CO2",
+    "compare grow room climate with fruiting targets",
+    "see climate alarms for a mushroom room"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:97abfe1eaccb764ea426d77f364be16f2d5465819f1f92e23461f4dec68f8bf7"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "@part": {
+    "id": "b6f58222-d7ac-5451-b43d-9c1a58c38fe8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Maya Bennett & Theo Ruiz · 19 Dec, 16:00"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Willow Barn · about 22 minutes"
+          }
+        }
+      },
+      "order": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "when": {
+            "_title": "Min",
+            "field": "when"
+          },
+          "part": {
+            "_title": "Part",
+            "field": "part"
+          },
+          "who": {
+            "_title": "Who",
+            "field": "who"
+          },
+          "words": {
+            "_title": "Words",
+            "field": "words",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "when": "0",
+            "part": "Processional",
+            "who": "Musician",
+            "words": "Strings, \"Canon\" arrangement"
+          },
+          {
+            "id": "r2",
+            "when": "3",
+            "part": "Welcome",
+            "who": "Officiant",
+            "words": "Gathering words, the couple's story"
+          },
+          {
+            "id": "r3",
+            "when": "8",
+            "part": "Reading",
+            "who": "Lena Ruiz, sister",
+            "words": "A short poem the couple chose"
+          },
+          {
+            "id": "r4",
+            "when": "12",
+            "part": "Vows",
+            "who": "The couple",
+            "words": "Written by each; officiant holds copies"
+          },
+          {
+            "id": "r5",
+            "when": "17",
+            "part": "Rings",
+            "who": "Officiant, couple",
+            "words": "Ring exchange words"
+          },
+          {
+            "id": "r6",
+            "when": "20",
+            "part": "Pronouncement and kiss",
+            "who": "Officiant",
+            "words": "By the authority of the county"
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Licence",
+        "_text": "Sign the licence with two witnesses after the recessional; return it within 10 days."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "share": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Share with the couple",
+            "icon": "send"
+          },
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the script",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.order.items",
+      "description": "The ceremony order: records { id, when, part, who, words }"
+    },
+    {
+      "path": "children.note",
+      "description": "The licence reminder"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the script"
+    }
+  ],
+  "summary": "A wedding ceremony script: the order of the ceremony, who speaks, the readings and vows, and the length",
+  "category": "data",
+  "purposes": [
+    "write a wedding ceremony script",
+    "set the order of a wedding ceremony",
+    "plan readings and vows for a ceremony"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8c7e98abc75981e01c6b8e2a3206018c4b57add99702e8e887e1bc8aa27dd604"
+  }
+}

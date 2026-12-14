@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "9c0f7c6b-2eff-5c0a-a09a-37ac8df9ad55",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "month": {
+            "component": "selectField",
+            "_label": "Month",
+            "options": {
+              "n": {
+                "_label": "November"
+              },
+              "o": {
+                "_label": "October"
+              }
+            },
+            "value": "n",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Meals served",
+            "value": "48,210"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Cost per meal",
+            "value": "$4.62"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Contract rate",
+            "value": "$4.75"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "meals": {
+            "_title": "Meals",
+            "field": "meals",
+            "format": "number",
+            "align": "end"
+          },
+          "food": {
+            "_title": "Food / meal",
+            "field": "food",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "labor": {
+            "_title": "Labour / meal",
+            "field": "labor",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "supplies": {
+            "_title": "Supplies / meal",
+            "field": "supplies",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total / meal",
+            "field": "total",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "site": "Northfield Hospital",
+            "meals": 22140,
+            "food": 2.31,
+            "labor": 1.86,
+            "supplies": 0.29,
+            "total": 4.46,
+            "status": "Under rate",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "site": "Lakeside Schools",
+            "meals": 18630,
+            "food": 2.05,
+            "labor": 2.11,
+            "supplies": 0.33,
+            "total": 4.49,
+            "status": "Under rate",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "site": "Harbor Logistics plant",
+            "meals": 7440,
+            "food": 2.64,
+            "labor": 2.29,
+            "supplies": 0.31,
+            "total": 5.24,
+            "status": "Over rate",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Meals served, Cost per meal, Contract rate"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Cost by site: records { id, site, meals, food, labor, supplies, total, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Export"
+    }
+  ],
+  "summary": "Cost per meal by site for a contract food service: food, labour and supplies against the contract rate",
+  "category": "data",
+  "purposes": [
+    "report cost per meal against a food contract",
+    "compare food and labour cost by cafeteria",
+    "find cafeterias over the contract meal rate"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1a6b39022034144c948f50622250d748b1197965f80af37e38be0100036f6ac6"
+  }
+}

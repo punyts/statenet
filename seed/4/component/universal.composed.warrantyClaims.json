@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "20ed09b8-6c47-5582-ab76-7bd6c3d8c312",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "maker": {
+            "component": "selectField",
+            "_label": "Maker",
+            "options": {
+              "all": {
+                "_label": "All makers"
+              },
+              "a": {
+                "_label": "Northstar Coach"
+              },
+              "b": {
+                "_label": "Trailway Homes"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Open claims",
+            "value": "9"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Owed",
+            "value": "$14,280"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Paid this month",
+            "value": "$6,410"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "claim": {
+            "_title": "Claim",
+            "field": "claim"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "part": {
+            "_title": "Failed part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "hours": {
+            "_title": "Labour h",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "claim": "WC-2231",
+            "unit": "2025 Ridgeline 32",
+            "part": "Slide-out motor",
+            "hours": 3.5,
+            "amount": 1180,
+            "status": "Submitted",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "claim": "WC-2229",
+            "unit": "2026 Pathfinder 26",
+            "part": "Water heater igniter",
+            "hours": 1.2,
+            "amount": 312,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "claim": "WC-2226",
+            "unit": "2025 Ridgeline 28",
+            "part": "Roof seam leak",
+            "hours": 6,
+            "amount": 2140,
+            "status": "Needs photos",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "claim": "WC-2219",
+            "unit": "2026 Glade 21",
+            "part": "Awning arm",
+            "hours": 1,
+            "amount": 0,
+            "status": "Denied",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New claim",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Open claims, Owed, Paid this month"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The claims: records { id, claim, unit, part, hours, amount, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "New claim"
+    }
+  ],
+  "summary": "Warranty claims a dealer files with the maker: the unit, the failed part, labour hours, the amount and the answer",
+  "category": "data",
+  "purposes": [
+    "file warranty claims with a maker",
+    "track maker answers to dealer warranty claims",
+    "see warranty labour and parts owed to the dealer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7d9fe58b826200ca5afa7ff7874501587b19840feac3f2d239b92cc2372f1aa1"
+  }
+}

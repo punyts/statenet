@@ -1,0 +1,220 @@
+{
+  "@part": {
+    "id": "dc4883a5-6dee-5565-b7d6-e1cbc0955909",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sea trial · 2026 Bayrunner 24 · hull BRX24117"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Buyer: T. Okafor · Harbor Point launch, 10:30"
+          }
+        }
+      },
+      "cond": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "wind": {
+            "component": "textField",
+            "_label": "Wind",
+            "value": "8 kn SW"
+          },
+          "sea": {
+            "component": "selectField",
+            "_label": "Sea",
+            "options": {
+              "calm": {
+                "_label": "Calm"
+              },
+              "chop": {
+                "_label": "Light chop"
+              },
+              "rough": {
+                "_label": "Rough"
+              }
+            },
+            "value": "chop"
+          },
+          "load": {
+            "component": "textField",
+            "_label": "On board",
+            "value": "3 people, half tank"
+          }
+        }
+      },
+      "checks": {
+        "component": "card",
+        "_title": "Checks on the water",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Starts and idles cleanly",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Planes in under 6 s",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Steering and trim through full range",
+            "checked": true
+          },
+          "c4": {
+            "component": "checkField",
+            "_label": "Bilge pump and lights",
+            "checked": true
+          },
+          "c5": {
+            "component": "checkField",
+            "_label": "No leaks at the transom",
+            "checked": false
+          }
+        }
+      },
+      "read": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "rpm": {
+            "_title": "RPM",
+            "field": "rpm"
+          },
+          "speed": {
+            "_title": "Speed, kn",
+            "field": "speed",
+            "format": "number",
+            "align": "end"
+          },
+          "temp": {
+            "_title": "Temp, °F",
+            "field": "temp",
+            "format": "number",
+            "align": "end"
+          },
+          "psi": {
+            "_title": "Oil, psi",
+            "field": "psi",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "rpm": "Idle",
+            "speed": 0,
+            "temp": 142,
+            "psi": 22
+          },
+          {
+            "id": "r2",
+            "rpm": "3000",
+            "speed": 21,
+            "temp": 158,
+            "psi": 48
+          },
+          {
+            "id": "r3",
+            "rpm": "WOT 5800",
+            "speed": 44,
+            "temp": 166,
+            "psi": 62
+          }
+        ]
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Buyer signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish the sea trial"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.cond.children",
+      "description": "Conditions"
+    },
+    {
+      "path": "children.checks.children",
+      "description": "The checks"
+    },
+    {
+      "path": "children.read.items",
+      "description": "Readings: records { id, rpm, speed, temp, psi }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Finish the trial"
+    }
+  ],
+  "summary": "A sea trial with a buyer: the boat, conditions, the checks run on the water, readings and the buyer's sign-off",
+  "category": "forms",
+  "purposes": [
+    "run a sea trial of a boat with a buyer",
+    "record engine readings on a sea trial",
+    "sign off a boat after a sea trial"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:51ed29b1b2458a938cca9ec0a9202e7fc5d1d2144aa1435c0f3534acf4660bde"
+  }
+}

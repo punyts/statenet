@@ -1,0 +1,161 @@
+{
+  "@part": {
+    "id": "ae4c9e42-e1bd-523e-be88-df6ce3464341",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Overnight drill due",
+        "_text": "No overnight-shift drill this quarter. One is required by 31 Dec."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Drills this year",
+            "value": "11"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Average evacuation",
+            "value": "2:40",
+            "_unit": "min"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Slowest",
+            "value": "4:15",
+            "_unit": "min"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "shift": {
+            "_title": "Shift",
+            "field": "shift"
+          },
+          "time": {
+            "_title": "Evacuated in",
+            "field": "time"
+          },
+          "help": {
+            "_title": "Needed help",
+            "field": "help",
+            "width": "2fr"
+          },
+          "staff": {
+            "_title": "Staff",
+            "field": "staff"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "2 Dec 14:10",
+            "shift": "Day",
+            "time": "2:05",
+            "help": "none",
+            "staff": "K. Moss, P. Lind",
+            "status": "Met target",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "date": "18 Oct 19:40",
+            "shift": "Evening",
+            "time": "3:20",
+            "help": "Resident D. (wheelchair)",
+            "staff": "A. Reyes",
+            "status": "Met target",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "date": "9 Aug 05:30",
+            "shift": "Overnight",
+            "time": "4:15",
+            "help": "Residents D. and L.",
+            "staff": "T. Banks",
+            "status": "Over 3 min",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a drill",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Drills this year, Average evacuation, Slowest"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The drills: records { id, date, shift, time, help, staff, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record a drill"
+    }
+  ],
+  "summary": "Fire drills at a group home: date and shift, time to evacuate, residents who needed help and what to fix",
+  "category": "data",
+  "purposes": [
+    "log fire drills at a group home",
+    "time evacuations by shift",
+    "track residents needing help to evacuate"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:33ae657980915ed4d335ea84e993cfbf29a03243ddfa24e8b608014b1a54c6f8"
+  }
+}

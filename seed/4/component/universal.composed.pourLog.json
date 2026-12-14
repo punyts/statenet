@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "34474c24-160b-593c-a05a-6fda0e4f61d0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pour 14 · Harbor view podium slab"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4,000 psi · 86 yd³ ordered"
+          }
+        }
+      },
+      "trucks": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "time": {
+            "_title": "Arrived",
+            "field": "time"
+          },
+          "yd": {
+            "_title": "Yd³",
+            "field": "yd",
+            "format": "number",
+            "align": "end"
+          },
+          "slump": {
+            "_title": "Slump, in",
+            "field": "slump"
+          },
+          "air": {
+            "_title": "Air, %",
+            "field": "air"
+          },
+          "temp": {
+            "_title": "Temp, °F",
+            "field": "temp"
+          },
+          "cyl": {
+            "_title": "Cylinders",
+            "field": "cyl"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "55102",
+            "time": "06:42",
+            "yd": 10,
+            "slump": "4.5",
+            "air": "5.8",
+            "temp": "64",
+            "cyl": "Set A"
+          },
+          {
+            "id": "r2",
+            "ticket": "55107",
+            "time": "06:58",
+            "yd": 10,
+            "slump": "4",
+            "air": "6.0",
+            "temp": "65",
+            "cyl": "—"
+          },
+          {
+            "id": "r3",
+            "ticket": "55111",
+            "time": "07:15",
+            "yd": 10,
+            "slump": "5.5",
+            "air": "6.1",
+            "temp": "66",
+            "cyl": "Set B"
+          },
+          {
+            "id": "r4",
+            "ticket": "55118",
+            "time": "07:31",
+            "yd": 10,
+            "slump": "4.25",
+            "air": "5.9",
+            "temp": "66",
+            "cyl": "—"
+          }
+        ]
+      },
+      "flag": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Truck 55111 at 5.5 in slump",
+        "_text": "Within the 4 ± 1.5 in tolerance. Water added on site: none."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "placed": {
+            "component": "stat",
+            "_label": "Placed",
+            "value": "40",
+            "_unit": "yd³"
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Left to place",
+            "value": "46",
+            "_unit": "yd³"
+          },
+          "sets": {
+            "component": "stat",
+            "_label": "Cylinder sets",
+            "value": "2"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a truck",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.trucks.items",
+      "description": "Trucks: records { id, ticket, time, yd, slump, air, temp, cyl }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Placed, left and cylinder sets"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a truck"
+    }
+  ],
+  "summary": "A concrete pour log on site: each truck ticket with its arrival, slump, air and temperature, and cylinders taken",
+  "category": "forms",
+  "purposes": [
+    "log concrete trucks at a pour",
+    "record slump and air for each truck",
+    "note concrete test cylinders taken at a pour"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6d0b1b60cdd52fe05e616ba40362a305be7e30fa436fb254a225541a3bc6bc8b"
+  }
+}

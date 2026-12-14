@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "f38ed336-d11d-5ea8-b7bc-06d7a333ebbb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bike fit · J. Lindqvist · road"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Fitter: M. Ortiz · 12 Dec"
+          }
+        }
+      },
+      "body": {
+        "component": "card",
+        "_title": "Rider",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "g": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "height": {
+                "component": "numberField",
+                "_label": "Height, cm",
+                "value": 178
+              },
+              "inseam": {
+                "component": "numberField",
+                "_label": "Inseam, cm",
+                "value": 84
+              },
+              "arm": {
+                "component": "numberField",
+                "_label": "Arm, cm",
+                "value": 61
+              },
+              "feet": {
+                "component": "textField",
+                "_label": "Shoe size",
+                "value": "43"
+              },
+              "flex": {
+                "component": "selectField",
+                "_label": "Hamstrings",
+                "options": {
+                  "tight": {
+                    "_label": "Tight"
+                  },
+                  "avg": {
+                    "_label": "Average"
+                  },
+                  "loose": {
+                    "_label": "Flexible"
+                  }
+                },
+                "value": "tight"
+              },
+              "pain": {
+                "component": "textField",
+                "_label": "Complaint",
+                "value": "Numb hands after 40 km"
+              }
+            }
+          }
+        }
+      },
+      "setup": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Setting",
+            "field": "item"
+          },
+          "before": {
+            "_title": "Before",
+            "field": "before"
+          },
+          "after": {
+            "_title": "After",
+            "field": "after"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Saddle height",
+            "before": "742 mm",
+            "after": "734 mm"
+          },
+          {
+            "id": "r2",
+            "item": "Saddle setback",
+            "before": "68 mm",
+            "after": "62 mm"
+          },
+          {
+            "id": "r3",
+            "item": "Stem",
+            "before": "110 mm, −6°",
+            "after": "100 mm, +6°"
+          },
+          {
+            "id": "r4",
+            "item": "Bar drop",
+            "before": "92 mm",
+            "after": "74 mm"
+          },
+          {
+            "id": "r5",
+            "item": "Cleats",
+            "before": "Neutral",
+            "after": "2 mm back, 1° out"
+          }
+        ]
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Shorter, higher stem to take weight off the hands. Recheck in 4 weeks."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the fit"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.body.children.g.children",
+      "description": "Rider measurements"
+    },
+    {
+      "path": "children.setup.items",
+      "description": "Settings before and after: records { id, item, before, after }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the fit"
+    }
+  ],
+  "summary": "A bike fit: the rider's measurements and flexibility, the bike set up to them, and the changes made",
+  "category": "forms",
+  "purposes": [
+    "record a rider's bike fit measurements",
+    "set saddle height and reach for a rider",
+    "keep a bike fit record for a customer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d36c30a05ae5c4c5f9922cf0b143ad29a7c4e52ed810d04fe6546b2ab7353a6"
+  }
+}

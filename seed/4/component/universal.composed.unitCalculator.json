@@ -1,0 +1,152 @@
+{
+  "@part": {
+    "id": "3581e897-c634-5061-8a6b-872639900202",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Riverside music festival"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2 days · quote Q-26-0318"
+          }
+        }
+      },
+      "inputs": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "guests": {
+            "component": "numberField",
+            "_label": "Guests at peak",
+            "value": 2400
+          },
+          "hours": {
+            "component": "numberField",
+            "_label": "Hours a day",
+            "value": 10
+          },
+          "days": {
+            "component": "numberField",
+            "_label": "Days",
+            "value": 2
+          },
+          "alcohol": {
+            "component": "checkField",
+            "_label": "Alcohol served",
+            "checked": true
+          },
+          "food": {
+            "component": "checkField",
+            "_label": "Food served",
+            "checked": true
+          },
+          "ada": {
+            "component": "numberField",
+            "_label": "Accessible units, at least",
+            "value": 5
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "units": {
+            "component": "stat",
+            "_label": "Standard units",
+            "value": 42
+          },
+          "ada": {
+            "component": "stat",
+            "_label": "Accessible units",
+            "value": 5
+          },
+          "wash": {
+            "component": "stat",
+            "_label": "Handwash stations",
+            "value": 10
+          },
+          "svc": {
+            "component": "stat",
+            "_label": "Services a day",
+            "value": 2
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Alcohol adds 15% to units",
+        "_text": "At 2,400 guests for 10 hours the base is 36 units; with alcohol it is 42."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "quote": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make the quote"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.inputs.children",
+      "description": "Guests, hours, days and what is served"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Units, accessible units, handwash stations and services"
+    },
+    {
+      "path": "children.actions.children.quote.on.press",
+      "description": "Make the quote"
+    }
+  ],
+  "summary": "Portable toilets needed for an event: guests, hours, alcohol and food give the units, handwash stations and service",
+  "category": "forms",
+  "purposes": [
+    "work out portable toilets for an event",
+    "count handwash stations for an event",
+    "quote portable restrooms from guest count"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bff1c926a6895cd639e2e845450c39b506f3aaab8552b4feac7d339a54f13d13"
+  }
+}

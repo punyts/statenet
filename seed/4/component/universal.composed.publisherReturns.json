@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "97b9daea-c923-54cd-974b-b3a7d2b60a93",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Return to Larkspur Press"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Authorization RA-58210 · ship by 31 Dec"
+          }
+        }
+      },
+      "add": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "isbn": {
+            "component": "textField",
+            "_label": "ISBN",
+            "value": "",
+            "_placeholder": "Scan or type"
+          },
+          "qty": {
+            "component": "numberField",
+            "_label": "Quantity",
+            "value": 1
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "isbn": {
+            "_title": "ISBN",
+            "field": "isbn"
+          },
+          "title": {
+            "_title": "Title",
+            "field": "title",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "List",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "credit": {
+            "_title": "Credit",
+            "field": "credit",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "isbn": "978-1-55021-114-2",
+            "title": "The Lantern Coast",
+            "qty": 6,
+            "price": 27,
+            "credit": 81
+          },
+          {
+            "id": "r2",
+            "isbn": "978-1-55021-108-1",
+            "title": "Winter Orchard",
+            "qty": 4,
+            "price": 18,
+            "credit": 36
+          },
+          {
+            "id": "r3",
+            "isbn": "978-1-55021-097-8",
+            "title": "Small Engines of Mercy",
+            "qty": 3,
+            "price": 24,
+            "credit": 36
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Books",
+            "value": "13"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Credit at 50 %",
+            "value": "$153"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Cartons",
+            "value": "1"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add the line",
+            "icon": "plus"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the packing slip"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.lines.items",
+      "description": "Books returned: records { id, isbn, title, qty, price, credit }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Books, credit and cartons"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Print the packing slip"
+    }
+  ],
+  "summary": "Returning unsold books to a publisher: titles by ISBN, quantities, credit and the authorization number",
+  "category": "data",
+  "purposes": [
+    "return unsold books to a publisher",
+    "request a return authorization from a publisher",
+    "see credit expected for book returns"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0d3b3d4c411dfc8eaeb67652b790b8223d42f68a31facab35ad0499cf4e532ac"
+  }
+}

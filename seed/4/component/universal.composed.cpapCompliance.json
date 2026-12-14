@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "fb93a626-bf80-5de5-b957-19b2b30400d3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "CPAP · D. Albrecht"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Started 2 Jan · first 90 days"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "nights": {
+            "component": "stat",
+            "_label": "Nights over 4 h",
+            "value": "74%",
+            "_unit": "22 of 30"
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Average a night",
+            "value": "5.6 h"
+          },
+          "leak": {
+            "component": "stat",
+            "_label": "Leak, 95th percentile",
+            "value": "18 L/min"
+          },
+          "ahi": {
+            "component": "stat",
+            "_label": "Residual AHI",
+            "value": 3.1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "week",
+        "_title": "Average hours a night by week",
+        "min": 0,
+        "series": {
+          "hours": {
+            "field": "hours",
+            "_label": "Hours"
+          }
+        },
+        "records": [
+          {
+            "id": "w1",
+            "week": "Week 1",
+            "hours": 3.8
+          },
+          {
+            "id": "w2",
+            "week": "Week 2",
+            "hours": 5.1
+          },
+          {
+            "id": "w3",
+            "week": "Week 3",
+            "hours": 6
+          },
+          {
+            "id": "w4",
+            "week": "Week 4",
+            "hours": 6.4
+          }
+        ]
+      },
+      "rule": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Meets the rule so far",
+        "_text": "At least 4 hours on 70% of nights in a 30-day stretch."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "call": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Schedule a mask check"
+          },
+          "note": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the doctor",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Use, leak and residual events"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Hours by week: records { id, week, hours }"
+    },
+    {
+      "path": "children.rule",
+      "description": "Whether the use meets the rule"
+    },
+    {
+      "path": "children.actions.children.note.on.press",
+      "description": "Send the use report to the doctor"
+    }
+  ],
+  "summary": "CPAP use over the first months: hours a night, nights over four hours against the 70% needed, leak and residual events",
+  "category": "data",
+  "purposes": [
+    "check CPAP use against the compliance rule",
+    "see CPAP hours per night",
+    "find patients struggling with CPAP"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a5e78139eda7db4f005b1d763294a6270a6421eb27ece898b60866e3eb5c8604"
+  }
+}

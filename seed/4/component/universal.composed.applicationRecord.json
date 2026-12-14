@@ -1,0 +1,191 @@
+{
+  "@part": {
+    "id": "44c39b60-415a-5424-a6aa-a68b8a35c140",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Job 26-0412 · Kessler farms, field 7"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cotton · 312 acres"
+          }
+        }
+      },
+      "product": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "product": {
+            "component": "textField",
+            "_label": "Product",
+            "value": "Fungicide FX-20"
+          },
+          "reg": {
+            "component": "textField",
+            "_label": "Registration no.",
+            "value": "1001-55"
+          },
+          "rate": {
+            "component": "textField",
+            "_label": "Rate",
+            "value": "8 fl oz/acre"
+          }
+        }
+      },
+      "flight": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "start": {
+            "component": "textField",
+            "_label": "Start",
+            "value": "06:12"
+          },
+          "end": {
+            "component": "textField",
+            "_label": "End",
+            "value": "07:04"
+          },
+          "acres": {
+            "component": "numberField",
+            "_label": "Acres treated",
+            "value": 312
+          }
+        }
+      },
+      "weather": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "wind": {
+            "component": "textField",
+            "_label": "Wind",
+            "value": "6 mph SW"
+          },
+          "temp": {
+            "component": "textField",
+            "_label": "Temperature",
+            "value": "72 °F"
+          },
+          "rh": {
+            "component": "textField",
+            "_label": "Humidity",
+            "value": "64 %"
+          },
+          "inversion": {
+            "component": "checkField",
+            "_label": "No inversion seen",
+            "checked": true
+          }
+        }
+      },
+      "pilot": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "pilot": {
+            "component": "textField",
+            "_label": "Pilot",
+            "value": "R. Delgado"
+          },
+          "aircraft": {
+            "component": "textField",
+            "_label": "Aircraft",
+            "value": "N418AG"
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Buffers and sensitive sites",
+        "rows": 2,
+        "value": "100 ft buffer kept on the east creek."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the record"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.product.children",
+      "description": "Product and rate"
+    },
+    {
+      "path": "children.flight.children",
+      "description": "Times and acres"
+    },
+    {
+      "path": "children.weather.children",
+      "description": "Weather at application"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the record"
+    }
+  ],
+  "summary": "The record of an aerial spray flight: the field, product and rate, acres, weather at application and the pilot",
+  "category": "forms",
+  "purposes": [
+    "record an aerial pesticide application",
+    "log wind and weather at a spray flight",
+    "keep the applicator record for a field"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2c4944e19b5d83e6e9f8cd1bba4afb4facd8b3ce2651014b6bcf00a1cbe81d9a"
+  }
+}

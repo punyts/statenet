@@ -1,0 +1,192 @@
+{
+  "@part": {
+    "id": "848b94b6-f750-5d22-aa6e-426fc87b1f31",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Prices for Tue 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Order by 14:00 for next-morning delivery"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "cat": {
+            "component": "selectField",
+            "_label": "Category",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "fin": {
+                "_label": "Finfish"
+              },
+              "shell": {
+                "_label": "Shellfish"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "species": {
+            "_title": "Species",
+            "field": "species",
+            "width": "2fr"
+          },
+          "form": {
+            "_title": "Form",
+            "field": "form"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "origin": {
+            "_title": "Origin",
+            "field": "origin"
+          },
+          "price": {
+            "_title": "Per lb",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "species": "Haddock",
+            "form": "Skin-on fillet",
+            "size": "8–16 oz",
+            "origin": "Gulf of Maine",
+            "price": 9.75,
+            "status": "Good supply",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "species": "Sea scallops",
+            "form": "Dry, shucked",
+            "size": "U-10",
+            "origin": "Georges Bank",
+            "price": 28.5,
+            "status": "Short",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "species": "Atlantic salmon",
+            "form": "Whole, gutted",
+            "size": "10–12 lb",
+            "origin": "Farmed, Norway",
+            "price": 7.4,
+            "status": "Good supply",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "species": "Littleneck clams",
+            "form": "Live",
+            "size": "100 ct bag",
+            "origin": "Cape Cod",
+            "price": 0.42,
+            "status": "Per piece",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to customers",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The prices: records { id, species, form, size, origin, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send to customers"
+    }
+  ],
+  "summary": "A seafood wholesaler's daily price list: species, form and size, origin, price per pound and what is short today",
+  "category": "data",
+  "purposes": [
+    "publish the daily seafood price list",
+    "price fish by species form and size",
+    "mark seafood that is short today"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c281307f67b177502245fd82631cd2cf1154ccf5a0c471555765b87bc848f855"
+  }
+}

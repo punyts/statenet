@@ -1,0 +1,162 @@
+{
+  "@part": {
+    "id": "d01c64f5-bd4e-5361-ac29-9a60a2a4623d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Glass order · Lakeside clinic"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "To Clearview fabrication · 14 units"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Opening W-07 needs tempered glass",
+        "_text": "It is within 18 in of the floor. Marked tempered."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "opening": {
+            "_title": "Opening",
+            "field": "opening"
+          },
+          "w": {
+            "_title": "Width, in",
+            "field": "w"
+          },
+          "h": {
+            "_title": "Height, in",
+            "field": "h"
+          },
+          "makeup": {
+            "_title": "Make-up",
+            "field": "makeup",
+            "width": "2fr"
+          },
+          "temp": {
+            "_title": "Tempered",
+            "field": "temp"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "opening": "W-01",
+            "w": "47 1/2",
+            "h": "59 3/8",
+            "makeup": "1/4 low-E · 1/2 air · 1/4 clear",
+            "temp": "No",
+            "qty": 4
+          },
+          {
+            "id": "r2",
+            "opening": "W-04",
+            "w": "35 1/4",
+            "h": "71 7/8",
+            "makeup": "1/4 low-E · 1/2 argon · 1/4 clear",
+            "temp": "No",
+            "qty": 6
+          },
+          {
+            "id": "r3",
+            "opening": "W-07",
+            "w": "23 3/4",
+            "h": "83 1/2",
+            "makeup": "1/4 low-E · 1/2 argon · 1/4 clear",
+            "temp": "Yes",
+            "qty": 2
+          },
+          {
+            "id": "r4",
+            "opening": "SF-1",
+            "w": "46",
+            "h": "96",
+            "makeup": "1/4 low-E · 1/2 argon · 1/4 laminated",
+            "temp": "Yes",
+            "qty": 2
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add an opening",
+            "icon": "plus"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the order",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The glass units: records { id, opening, w, h, makeup, temp, qty }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Send the order"
+    }
+  ],
+  "summary": "A glass order by opening: each unit's size, make-up, coating, tempering and spacer, sent to the fabricator",
+  "category": "data",
+  "purposes": [
+    "order insulated glass units by opening",
+    "list glass sizes and make-up for a job",
+    "mark tempered glass in an order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:818c5d4c3fb21915ec98b6c2bd0deebcba2ff63e9ff81289c7dae0b57ed18af7"
+  }
+}

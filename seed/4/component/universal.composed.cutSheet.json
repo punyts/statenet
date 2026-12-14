@@ -1,0 +1,257 @@
+{
+  "@part": {
+    "id": "ecb82e8f-5377-5e75-9fe1-6c4e5d1908e3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cut sheet · Hilltop farm · beef half 02"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Hot weight 354 lb"
+          }
+        }
+      },
+      "steaks": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ribeye": {
+            "component": "selectField",
+            "_label": "Rib",
+            "options": {
+              "steak": {
+                "_label": "Ribeye steaks"
+              },
+              "roast": {
+                "_label": "Prime rib roast"
+              }
+            },
+            "value": "steak"
+          },
+          "thick": {
+            "component": "selectField",
+            "_label": "Steak thickness",
+            "options": {
+              "a": {
+                "_label": "3/4 in"
+              },
+              "b": {
+                "_label": "1 in"
+              },
+              "c": {
+                "_label": "1 1/4 in"
+              }
+            },
+            "value": "b"
+          },
+          "per": {
+            "component": "numberField",
+            "_label": "Steaks per pack",
+            "value": 2
+          }
+        }
+      },
+      "roasts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "chuck": {
+            "component": "selectField",
+            "_label": "Chuck",
+            "options": {
+              "roast": {
+                "_label": "Roasts"
+              },
+              "ground": {
+                "_label": "Ground"
+              }
+            },
+            "value": "roast"
+          },
+          "size": {
+            "component": "selectField",
+            "_label": "Roast size",
+            "options": {
+              "s": {
+                "_label": "2–3 lb"
+              },
+              "m": {
+                "_label": "3–4 lb"
+              }
+            },
+            "value": "s"
+          },
+          "brisket": {
+            "component": "checkField",
+            "_label": "Keep the brisket whole",
+            "checked": true
+          }
+        }
+      },
+      "ground": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "lean": {
+            "component": "selectField",
+            "_label": "Ground beef",
+            "options": {
+              "a": {
+                "_label": "80/20"
+              },
+              "b": {
+                "_label": "85/15"
+              },
+              "c": {
+                "_label": "90/10"
+              }
+            },
+            "value": "b"
+          },
+          "pack": {
+            "component": "selectField",
+            "_label": "Pack size",
+            "options": {
+              "one": {
+                "_label": "1 lb"
+              },
+              "two": {
+                "_label": "2 lb"
+              }
+            },
+            "value": "one"
+          },
+          "patties": {
+            "component": "checkField",
+            "_label": "Some as patties",
+            "checked": false
+          }
+        }
+      },
+      "extras": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "soup": {
+            "component": "checkField",
+            "_label": "Soup bones",
+            "checked": true
+          },
+          "liver": {
+            "component": "checkField",
+            "_label": "Liver",
+            "checked": true
+          },
+          "wrap": {
+            "component": "selectField",
+            "_label": "Wrap",
+            "options": {
+              "vac": {
+                "_label": "Vacuum sealed"
+              },
+              "paper": {
+                "_label": "Freezer paper"
+              }
+            },
+            "value": "vac"
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Note",
+        "rows": 2,
+        "value": ""
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the cut sheet"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.steaks.children",
+      "description": "Steaks"
+    },
+    {
+      "path": "children.roasts.children",
+      "description": "Roasts"
+    },
+    {
+      "path": "children.ground.children",
+      "description": "Ground beef"
+    },
+    {
+      "path": "children.extras.children",
+      "description": "Extras and wrap"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Send the cut sheet"
+    }
+  ],
+  "summary": "A customer's cut sheet for a beef or hog: steaks and thickness, roasts, ground, and how it is wrapped",
+  "category": "forms",
+  "purposes": [
+    "fill in a cut sheet for a beef half",
+    "choose steak thickness and roasts",
+    "say how custom meat is wrapped"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:17540558e59f7d6a6c9cfb649189f76f90db2ae3e42781f27c9344b5cbe00485"
+  }
+}

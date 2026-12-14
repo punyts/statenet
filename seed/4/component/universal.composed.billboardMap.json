@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "82f0c733-3c87-59f9-a07d-cf36ef7da417",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Faces · Route 9 corridor"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 faces · 3 open in January"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Faces",
+        "lat": 39.96,
+        "lng": -83,
+        "zoom": 12,
+        "markers": {
+          "f101": {
+            "lat": 39.972,
+            "lng": -83.021,
+            "_label": "F-101 · 14×48 · facing N"
+          },
+          "f102": {
+            "lat": 39.958,
+            "lng": -82.998,
+            "_label": "F-102 · digital · facing E"
+          },
+          "f107": {
+            "lat": 39.944,
+            "lng": -83.012,
+            "_label": "F-107 · 10×30 · open"
+          },
+          "f111": {
+            "lat": 39.965,
+            "lng": -82.979,
+            "_label": "F-111 · 12×24 · facing W"
+          }
+        }
+      },
+      "faces": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "face": {
+            "_title": "Face",
+            "field": "face"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "facing": {
+            "_title": "Facing",
+            "field": "facing"
+          },
+          "posted": {
+            "_title": "Posted",
+            "field": "posted",
+            "width": "2fr"
+          },
+          "until": {
+            "_title": "Until",
+            "field": "until"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "face": "F-101",
+            "size": "14×48 bulletin",
+            "facing": "N",
+            "posted": "Riverbend Auto · winter sales",
+            "until": "31 Jan",
+            "status": "Booked",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "face": "F-102",
+            "size": "Digital, 8 slots",
+            "facing": "E",
+            "posted": "6 of 8 slots sold",
+            "until": "Rolling",
+            "status": "Two slots open",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "face": "F-107",
+            "size": "10×30 poster",
+            "facing": "S",
+            "posted": "—",
+            "until": "—",
+            "status": "Open from 1 Jan",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "face": "F-111",
+            "size": "12×24 poster",
+            "facing": "W",
+            "posted": "County fair",
+            "until": "18 Dec",
+            "status": "Ends soon",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "hold": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Put a face on hold"
+          },
+          "book": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a flight",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.map.markers",
+      "description": "The faces on the map"
+    },
+    {
+      "path": "children.faces.items",
+      "description": "Faces: records { id, face, size, facing, posted, until, status, tone }"
+    },
+    {
+      "path": "children.actions.children.book.on.press",
+      "description": "Book a flight on a face"
+    }
+  ],
+  "summary": "Billboard faces on a map: each face by size and direction, what is posted and until when, and the faces open to sell",
+  "category": "data",
+  "purposes": [
+    "see billboard faces on a map",
+    "find open billboard faces to sell",
+    "see which ad is posted on each face"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a90affeca4fef98b4b63cb98c2e7599392675b1f88b462c509be8b65a9b44b0"
+  }
+}

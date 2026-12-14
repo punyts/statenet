@@ -1,0 +1,149 @@
+{
+  "@part": {
+    "id": "bae09a48-d8d1-5075-8331-b7fb7472b695",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cylinder breaks"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harbor view podium · specified 4,000 psi"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Pour 12 set B: 28-day average 3,610 psi",
+        "_text": "Below the specified strength. Notify the engineer; cores may be needed."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "pour": {
+            "_title": "Pour",
+            "field": "pour"
+          },
+          "set": {
+            "_title": "Set",
+            "field": "set"
+          },
+          "d7": {
+            "_title": "7-day, psi",
+            "field": "d7",
+            "format": "number",
+            "align": "end"
+          },
+          "d28": {
+            "_title": "28-day, psi",
+            "field": "d28",
+            "format": "number",
+            "align": "end"
+          },
+          "pct": {
+            "_title": "Of spec",
+            "field": "pct"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "pour": "Pour 11",
+            "set": "A",
+            "d7": 3120,
+            "d28": 4480,
+            "pct": "112 %",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "pour": "Pour 12",
+            "set": "A",
+            "d7": 2980,
+            "d28": 4150,
+            "pct": "104 %",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "pour": "Pour 12",
+            "set": "B",
+            "d7": 2540,
+            "d28": 3610,
+            "pct": "90 %",
+            "status": "Low",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "pour": "Pour 14",
+            "set": "A",
+            "d7": 3050,
+            "d28": "",
+            "pct": "—",
+            "status": "Waiting",
+            "tone": "neutral"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The cylinder sets: records { id, pour, set, d7, d28, pct, status, tone }"
+    }
+  ],
+  "summary": "Concrete cylinder breaks against the specified strength: each set at 7 and 28 days, with low breaks flagged",
+  "category": "data",
+  "purposes": [
+    "compare cylinder breaks with specified strength",
+    "flag low concrete strength results",
+    "track 7 and 28 day breaks by pour"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:62687f43c6d0c56a822bffba2fc0cc07b61d38b77f4ae21dae138dbf211139dd"
+  }
+}

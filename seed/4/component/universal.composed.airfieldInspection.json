@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "fda1a900-2b3d-5325-8405-0fb1893e97f2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Daily airfield inspection · 14 Dec 06:15"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harbor Point Municipal · inspector T. Banks"
+          }
+        }
+      },
+      "items": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Runway 4/22 pavement and markings",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Runway edge and threshold lights",
+            "checked": false
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Taxiway signs lit and legible",
+            "checked": true
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Wind cones and beacon",
+            "checked": true
+          },
+          "e": {
+            "component": "checkField",
+            "_label": "No foreign object debris",
+            "checked": true
+          },
+          "f": {
+            "component": "checkField",
+            "_label": "No wildlife on the field",
+            "checked": false
+          },
+          "g": {
+            "component": "checkField",
+            "_label": "Fencing and gates secure",
+            "checked": true
+          },
+          "h": {
+            "component": "checkField",
+            "_label": "Fuel farm and spill kit",
+            "checked": true
+          }
+        }
+      },
+      "found": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "what": {
+            "_title": "Discrepancy",
+            "field": "what",
+            "width": "2fr"
+          },
+          "where": {
+            "_title": "Where",
+            "field": "where"
+          },
+          "action": {
+            "_title": "Action",
+            "field": "action"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "what": "Two edge lights out",
+            "where": "Runway 22, north side",
+            "action": "Work order; NOTAM not needed"
+          },
+          {
+            "id": "r2",
+            "what": "Deer near the fence",
+            "where": "East of taxiway B",
+            "action": "Dispersed; checked the fence"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "notam": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Issue a NOTAM"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign the inspection"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.items.children",
+      "description": "The inspection items"
+    },
+    {
+      "path": "children.found.items",
+      "description": "Discrepancies: records { id, what, where, action }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Sign the inspection"
+    }
+  ],
+  "summary": "The daily airfield inspection at a small airport: runways, lights, signs, wildlife and FOD, with discrepancies found",
+  "category": "forms",
+  "purposes": [
+    "run a daily airfield inspection",
+    "check runway lights and signs",
+    "report wildlife and debris on an airfield"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:594c8950a2b71ad9d9f4cdbedf36c76840de42187a131953e3b6ee66eac0eb7d"
+  }
+}

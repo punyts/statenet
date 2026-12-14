@@ -1,0 +1,229 @@
+{
+  "@part": {
+    "id": "259317b1-845d-59bb-b082-67b74e5b7c89",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Mix for Hollis Dairy · 2,000 lb batch"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Heifer grower · target 16 % protein"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ing": {
+            "_title": "Ingredient",
+            "field": "ing",
+            "width": "2fr"
+          },
+          "lb": {
+            "_title": "Pounds",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "pct": {
+            "_title": "Share, %",
+            "field": "pct",
+            "format": "number",
+            "align": "end"
+          },
+          "cost": {
+            "_title": "Cost",
+            "field": "cost",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ing": "Cracked corn",
+            "lb": 900,
+            "pct": 45,
+            "cost": 108
+          },
+          {
+            "id": "r2",
+            "ing": "Soybean meal 48 %",
+            "lb": 500,
+            "pct": 25,
+            "cost": 155
+          },
+          {
+            "id": "r3",
+            "ing": "Wheat midds",
+            "lb": 400,
+            "pct": 20,
+            "cost": 52
+          },
+          {
+            "id": "r4",
+            "ing": "Molasses",
+            "lb": 120,
+            "pct": 6,
+            "cost": 30
+          },
+          {
+            "id": "r5",
+            "ing": "Mineral premix",
+            "lb": 80,
+            "pct": 4,
+            "cost": 64
+          }
+        ]
+      },
+      "analysis": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "n": {
+            "_title": "Nutrient",
+            "field": "n"
+          },
+          "got": {
+            "_title": "Mix",
+            "field": "got"
+          },
+          "target": {
+            "_title": "Target",
+            "field": "target"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "n": "Crude protein",
+            "got": "16.4 %",
+            "target": "16 %",
+            "status": "On",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "n": "Fat",
+            "got": "3.2 %",
+            "target": "3 %",
+            "status": "On",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "n": "Fibre",
+            "got": "5.8 %",
+            "target": "Under 6 %",
+            "status": "On",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "n": "Calcium",
+            "got": "0.6 %",
+            "target": "0.8 %",
+            "status": "Low",
+            "tone": "warning"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Batch cost",
+            "value": "$409"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Per ton",
+            "value": "$409"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Price per ton",
+            "value": "$486"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "mill": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the mill"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.lines.items",
+      "description": "Ingredients: records { id, ing, lb, pct, cost }"
+    },
+    {
+      "path": "children.analysis.items",
+      "description": "Nutrients against target: records { id, n, got, target, status, tone }"
+    },
+    {
+      "path": "children.actions.children.mill.on.press",
+      "description": "Send the batch to the mill"
+    }
+  ],
+  "summary": "A custom feed mix: ingredients by weight for a batch, the nutrient analysis against the target and the price",
+  "category": "data",
+  "purposes": [
+    "mix a custom livestock feed",
+    "see a feed mix's protein and fat against target",
+    "price a custom feed batch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c74f707a55c9a758aed6578067dd6718a7b6c2f967a0c65333760032d787472d"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "@part": {
+    "id": "aca66b87-646f-5378-a3ba-8aac7fcb2f6c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Control · Cedar Ridge project"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "State plane, north zone · NAVD 88"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "point": {
+            "_title": "Point",
+            "field": "point"
+          },
+          "north": {
+            "_title": "Northing",
+            "field": "north",
+            "format": "number",
+            "align": "end"
+          },
+          "east": {
+            "_title": "Easting",
+            "field": "east",
+            "format": "number",
+            "align": "end"
+          },
+          "elev": {
+            "_title": "Elevation, ft",
+            "field": "elev",
+            "format": "number",
+            "align": "end"
+          },
+          "how": {
+            "_title": "Set by",
+            "field": "how",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "point": "CP-1",
+            "north": 712408.21,
+            "east": 1824550.67,
+            "elev": 884.32,
+            "how": "GNSS static, 2 h",
+            "status": "Checked 9 Dec",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "point": "CP-2",
+            "north": 712961.04,
+            "east": 1825012.18,
+            "elev": 879.95,
+            "how": "GNSS RTK, network",
+            "status": "Checked 9 Dec",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "point": "CP-3",
+            "north": 713220.55,
+            "east": 1824101.3,
+            "elev": 891.07,
+            "how": "Traverse from CP-1",
+            "status": "Not checked this job",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "point": "BM-7",
+            "north": 712705.8,
+            "east": 1824790.12,
+            "elev": 882.61,
+            "how": "County benchmark",
+            "status": "Disturbed?",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export to the data collector",
+            "icon": "download"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a point",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The control points: records { id, point, north, east, elev, how, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a point"
+    }
+  ],
+  "summary": "Survey control points: each point's northing, easting and elevation, its datum, how it was set and when last checked",
+  "category": "data",
+  "purposes": [
+    "keep survey control point coordinates",
+    "record northing easting and elevation of a point",
+    "check survey control before field work"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8ac77ad48f5e9416aa9c81663ec4006d3198672936a7e74375797d0e55ec8abc"
+  }
+}

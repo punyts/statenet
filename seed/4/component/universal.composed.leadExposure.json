@@ -1,0 +1,362 @@
+{
+  "@part": {
+    "id": "0ca15ea3-38d9-5d3e-90ed-d6d753fe2c2c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lead monitoring · Ridgeline Range"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Air samples quarterly · blood lead every 6 months"
+          }
+        }
+      },
+      "air": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "area": {
+            "_title": "Area",
+            "field": "area",
+            "width": "2fr"
+          },
+          "date": {
+            "_title": "Sampled",
+            "field": "date"
+          },
+          "result": {
+            "_title": "µg/m³",
+            "field": "result",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "area": "Firing line, lane 4",
+            "date": "2 Dec",
+            "result": 22,
+            "status": "Under 50 limit",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "area": "Bullet trap service",
+            "date": "2 Dec",
+            "result": 64,
+            "status": "Over the limit",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "area": "Lobby and retail",
+            "date": "2 Dec",
+            "result": 3,
+            "status": "Under action 30",
+            "tone": "success"
+          }
+        ]
+      },
+      "trend": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Staff blood lead, µg/dL",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 580,
+              "height": 230
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "28rem"
+            },
+            "children": {
+              "axis": {
+                "component": "line",
+                "points": [
+                  [
+                    50,
+                    200
+                  ],
+                  [
+                    560,
+                    200
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "yaxis": {
+                "component": "line",
+                "points": [
+                  [
+                    50,
+                    20
+                  ],
+                  [
+                    50,
+                    200
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "action": {
+                "component": "line",
+                "points": [
+                  [
+                    50,
+                    80
+                  ],
+                  [
+                    560,
+                    80
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "actionT": {
+                "component": "drawText",
+                "x": 556,
+                "y": 72,
+                "_text": "Action level 20 µg/dL",
+                "fontSize": 12,
+                "fill": "{color.danger.base}",
+                "anchor": "end"
+              },
+              "y0": {
+                "component": "drawText",
+                "x": 42,
+                "y": 204,
+                "_text": "0",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "y1": {
+                "component": "drawText",
+                "x": 42,
+                "y": 144,
+                "_text": "10",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "y2": {
+                "component": "drawText",
+                "x": 42,
+                "y": 84,
+                "_text": "20",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "y3": {
+                "component": "drawText",
+                "x": 42,
+                "y": 24,
+                "_text": "30",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "a": {
+                "component": "polyline",
+                "points": [
+                  [
+                    80,
+                    158
+                  ],
+                  [
+                    210,
+                    146
+                  ],
+                  [
+                    340,
+                    128
+                  ],
+                  [
+                    470,
+                    104
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 2,
+                "fill": "transparent"
+              },
+              "b": {
+                "component": "polyline",
+                "points": [
+                  [
+                    80,
+                    176
+                  ],
+                  [
+                    210,
+                    170
+                  ],
+                  [
+                    340,
+                    172
+                  ],
+                  [
+                    470,
+                    164
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 2,
+                "fill": "transparent"
+              },
+              "m1": {
+                "component": "drawText",
+                "x": 80,
+                "y": 220,
+                "_text": "Feb",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "m2": {
+                "component": "drawText",
+                "x": 210,
+                "y": 220,
+                "_text": "May",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "m3": {
+                "component": "drawText",
+                "x": 340,
+                "y": 220,
+                "_text": "Aug",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "m4": {
+                "component": "drawText",
+                "x": 470,
+                "y": 220,
+                "_text": "Nov",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "ka": {
+                "component": "drawText",
+                "x": 478,
+                "y": 100,
+                "_text": "J. Rourke 16",
+                "fontSize": 12,
+                "fill": "{color.warning.base}"
+              },
+              "kb": {
+                "component": "drawText",
+                "x": 478,
+                "y": 168,
+                "_text": "Median 6",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "act": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Trap service needs respirators",
+        "_text": "Air at the bullet trap was over the limit. Use respirators and review ventilation before the next cleaning."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a sample",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.air.items",
+      "description": "Air samples: records { id, area, date, result, status, tone }"
+    },
+    {
+      "path": "children.trend.children.plan.children",
+      "description": "Blood lead over time"
+    },
+    {
+      "path": "children.act",
+      "description": "Action needed"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a sample"
+    }
+  ],
+  "summary": "Lead exposure at a shooting range: air samples by area against limits, staff blood lead over time and actions due",
+  "category": "data",
+  "purposes": [
+    "monitor lead exposure at a shooting range",
+    "track staff blood lead levels",
+    "compare range air samples to the lead limit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aeca8b716ab243b609462e22233a34b6fe07a3651b9b30ef3d6f189ea50d355b"
+  }
+}

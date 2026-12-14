@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "2a75d6f2-f326-5fdc-b6e6-a6e374ce8896",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Visit 7 · G. Ferreira · 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "45 minutes face to face"
+          }
+        }
+      },
+      "services": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "service": {
+            "_title": "Service",
+            "field": "service",
+            "width": "2fr"
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code"
+          },
+          "min": {
+            "_title": "Minutes",
+            "field": "min",
+            "format": "number",
+            "align": "end"
+          },
+          "units": {
+            "_title": "Units",
+            "field": "units",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "service": "Therapeutic exercise",
+            "code": "97110",
+            "min": 23,
+            "units": 2
+          },
+          {
+            "id": "r2",
+            "service": "Manual therapy",
+            "code": "97140",
+            "min": 12,
+            "units": 1
+          },
+          {
+            "id": "r3",
+            "service": "Gait training",
+            "code": "97116",
+            "min": 10,
+            "units": 1
+          },
+          {
+            "id": "r4",
+            "service": "Hot or cold pack",
+            "code": "97010",
+            "min": 10,
+            "units": 0
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "timed": {
+            "component": "stat",
+            "_label": "Timed minutes",
+            "value": 45
+          },
+          "units": {
+            "component": "stat",
+            "_label": "Units billed",
+            "value": 3
+          },
+          "rule": {
+            "component": "stat",
+            "_label": "Range for 3 units",
+            "value": "38–52 min"
+          }
+        }
+      },
+      "why": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Units follow total timed minutes",
+        "_text": "45 timed minutes bill 3 units: two of exercise, the largest, and one of manual therapy. Gait training's 10 minutes fall in the leftover. The cold pack is not timed."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the charges"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.services.items",
+      "description": "Services: records { id, service, code, min, units }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Timed minutes and units"
+    },
+    {
+      "path": "children.why",
+      "description": "How the units were reached"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the charges"
+    }
+  ],
+  "summary": "Timed therapy billing units: minutes of each timed service, the total, and the units billed under the eight-minute rule",
+  "category": "forms",
+  "purposes": [
+    "count timed therapy billing units",
+    "apply the eight-minute rule to a visit",
+    "bill therapy minutes by service code"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:319609be644303ed2ecbe7ec442405726f9f26cdaa643842a81f51d1101371ad"
+  }
+}

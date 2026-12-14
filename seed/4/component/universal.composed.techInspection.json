@@ -1,0 +1,163 @@
+{
+  "@part": {
+    "id": "2852dd8f-94e2-53e7-b962-c3077a656398",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Car 27 · Spec Touring · driver D. Ferris"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Fall Sprint at Ridgeline Raceway · 19 Dec"
+          }
+        }
+      },
+      "items": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Helmet rated and dated",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Harness belts in date",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Roll cage padding where the head may hit",
+            "checked": true
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Fire extinguisher mounted and charged",
+            "checked": true
+          },
+          "e": {
+            "component": "checkField",
+            "_label": "Master kill switch works and is marked",
+            "checked": true
+          },
+          "f": {
+            "component": "checkField",
+            "_label": "Window net latches",
+            "checked": false
+          },
+          "g": {
+            "component": "checkField",
+            "_label": "Tow hooks front and rear",
+            "checked": true
+          },
+          "h": {
+            "component": "checkField",
+            "_label": "No fluid leaks",
+            "checked": true
+          }
+        }
+      },
+      "weight": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "wt": {
+            "component": "numberField",
+            "_label": "Weight with driver, lb",
+            "value": 2615
+          },
+          "min": {
+            "component": "textField",
+            "_label": "Class minimum",
+            "value": "2,600 lb"
+          }
+        }
+      },
+      "fail": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Not passed",
+        "_text": "The window net latch does not hold. Fix it and bring the car back before practice."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "fail": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Fail with note"
+          },
+          "pass": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Grant the sticker",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.items.children",
+      "description": "The safety items"
+    },
+    {
+      "path": "children.weight.children",
+      "description": "Weight against the class minimum"
+    },
+    {
+      "path": "children.fail",
+      "description": "The result"
+    },
+    {
+      "path": "children.actions.children.pass.on.press",
+      "description": "Grant the sticker"
+    }
+  ],
+  "summary": "Technical inspection of a race car before an event: safety items checked, weight and the sticker granted or not",
+  "category": "forms",
+  "purposes": [
+    "run a race car technical inspection",
+    "check race car safety equipment",
+    "grant a tech sticker for a race"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:15d822213d0ea5d2deb213f78c87c72ff7b5fb7b3b53d0474dd33d990c75a17a"
+  }
+}

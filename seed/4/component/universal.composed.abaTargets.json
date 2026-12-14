@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "3e9a539a-3619-5c0b-a0ee-4d98f329665f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Session · client J.M. · 14 Dec 15:00–17:00"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "RBT: A. Soto · supervisor on site"
+          }
+        }
+      },
+      "targets": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "program": {
+            "_title": "Program",
+            "field": "program",
+            "width": "2fr"
+          },
+          "target": {
+            "_title": "Target",
+            "field": "target"
+          },
+          "trials": {
+            "_title": "Trials",
+            "field": "trials",
+            "format": "number",
+            "align": "end"
+          },
+          "indep": {
+            "_title": "Independent",
+            "field": "indep",
+            "format": "number",
+            "align": "end"
+          },
+          "prompt": {
+            "_title": "Most prompt",
+            "field": "prompt"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "program": "Manding",
+            "target": "\"open\"",
+            "trials": 10,
+            "indep": 8,
+            "prompt": "Gestural",
+            "status": "Near mastery",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "program": "Receptive ID",
+            "target": "Colours: green",
+            "trials": 10,
+            "indep": 5,
+            "prompt": "Partial physical",
+            "status": "Acquiring",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "program": "Imitation",
+            "target": "Clap then touch head",
+            "trials": 8,
+            "indep": 2,
+            "prompt": "Full physical",
+            "status": "Acquiring",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "program": "Tolerating \"no\"",
+            "target": "Denied item",
+            "trials": 6,
+            "indep": 4,
+            "prompt": "Verbal",
+            "status": "Acquiring",
+            "tone": "info"
+          }
+        ]
+      },
+      "behaviour": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "behaviour": {
+            "_title": "Behaviour",
+            "field": "behaviour",
+            "width": "2fr"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "behaviour": "Elopement",
+            "count": 2,
+            "note": "From the table, both at transitions"
+          },
+          {
+            "id": "r2",
+            "behaviour": "Crying over 1 min",
+            "count": 1,
+            "note": "After the tablet was put away"
+          }
+        ]
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Session note",
+        "rows": 2,
+        "value": "Good engagement; transitions needed a visual timer."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the session"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.targets.items",
+      "description": "Targets: records { id, program, target, trials, indep, prompt, status, tone }"
+    },
+    {
+      "path": "children.behaviour.items",
+      "description": "Behaviours: records { id, behaviour, count, note }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the session"
+    }
+  ],
+  "summary": "ABA session data by target: trials and prompt levels for each skill program, behaviour counts, and the session total",
+  "category": "forms",
+  "purposes": [
+    "record ABA session data by target",
+    "record prompt levels in discrete trials",
+    "count problem behaviours in a session"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5201ff274ec2d66e1dcccc1b87873ac495197f34e049a3106edfc2a23f382afa"
+  }
+}
