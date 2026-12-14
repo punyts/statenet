@@ -3051,7 +3051,7 @@ async function commitBlock(at) {
     try {
         // After the page's writes before it, at the revision they leave
         const { ok, status, body } = await shell.write(async (revision) => {
-            const response = await fetch(base + '/views/blocks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ layer: shown, name, revision }) });
+            const response = await fetch(base + '/views/blocks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ layer: shown, name, revision, ...(at.part && at.part.bare ? { component: at.part.component } : {}) }) });
             const answer = await response.json().catch(() => ({}));
             if (response.ok) shell.revised(answer.appRevision);
             return { ok: response.ok, status: response.status, body: answer };
@@ -3059,7 +3059,9 @@ async function commitBlock(at) {
         if (!ok) { says(status === 409 ? T['views.changedElsewhere'] : body.message || T['blocks.failed'], true); return; }
         const part = at.part;
         if (shown === 'data' && part && typeof body.path === 'string') {
-            const operations = [...(part.literal ? [{ op: 'remove', path: part.node + '.' + part.property }] : []), { op: 'set', path: part.node + '.<-' + part.property, value: body.path }];
+            // A part that names no fields takes them from the dataset's: a table its columns, a chart its x and series
+            const fills = part.bare && body.fill ? Object.entries(body.fill).map(([property, value]) => ({ op: 'set', path: part.node + '.' + property, value })) : [];
+            const operations = [...(part.literal ? [{ op: 'remove', path: part.node + '.' + part.property }] : []), { op: 'set', path: part.node + '.<-' + part.property, value: body.path }, ...fills];
             if (!(await writeNodes(operations))) return;
             says(fill(T['blocks.linked'], { part: part.key, title: block.title }));
             return;

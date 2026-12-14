@@ -1,4 +1,4 @@
-import { appScopeOf, bindingsOf, copiedTree, heldContent, isUnsafeOperation, linkWrites, nameClashes, nameFrom, nodeAt, recordsProperty, scopeOf, slotsOf, treeOf } from './editInfo.js';
+import { appScopeOf, bindingsOf, copiedTree, heldContent, isUnsafeOperation, linkWrites, nameClashes, nameFrom, namesNoFields, nodeAt, recordsProperty, scopeOf, slotsOf, treeOf } from './editInfo.js';
 
 /** The shapes of the components the app places, as the catalog holds them */
 const SHAPES = {
@@ -141,6 +141,24 @@ describe('What the inspector writes and what a node may name', () => {
 
         // Assert
         expect(found).toEqual(['items', 'options', null, null]);
+    });
+
+    it('should tell a table without columns and a chart without series from parts that name their fields', () => {
+        // Arrange
+        const nodes = [
+            { component: 'table' },
+            { component: 'table', columns: {} },
+            { component: 'table', columns: { name: { field: 'name' } } },
+            { component: 'table', '<-columns': '$.data.columns' },
+            { component: 'chart', series: {} },
+            { component: 'list' }
+        ];
+
+        // Act
+        const bare = nodes.map(namesNoFields);
+
+        // Assert
+        expect(bare).toEqual([true, true, false, false, true, false]);
     });
 
     it('should make a name from a label: camel case, letters and digits, a letter first, at most 24 characters', () => {

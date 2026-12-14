@@ -1,4 +1,5 @@
 import type { ReleasedBody } from '../../stateui/domain/releasedBody.js';
+import { FIELDS_PROPERTY } from '../inspector/editInfo.js';
 
 /**
  * The layers of blocks the editor's Blocks modal offers, in its order (docs/design/magnetic-editor-blocks.md): the
@@ -105,4 +106,30 @@ export function freeName(wanted: string, taken: (name: string) => boolean): stri
     let name = wanted;
     for (let index = 2; taken(name); index++) name = `${wanted}-${index}`;
     return name;
+}
+
+/** The most columns a table takes from a dataset's fields, and series a chart takes */
+const MOST_COLUMNS = 6;
+const MOST_SERIES = 3;
+/** The field types a table column shows as they are, a chart plots and a chart's x axis takes */
+const SHOWN_TYPES = new Set(['string', 'number', 'integer', 'boolean', 'url', 'date', 'dateTime', 'code', 'quantity']);
+const PLOTTED_TYPES = new Set(['number', 'integer', 'quantity']);
+const AXIS_TYPES = new Set(['string', 'date', 'dateTime', 'code']);
+
+/**
+ * What a part that shows records and names no fields takes from the fields of the dataset dropped on it, by property:
+ * a table a column for each field it can show, in the model's order; a chart its first text or date field as x and its
+ * number fields as series. Empty for a component that names no fields, or a model with none that fit
+ */
+export function fieldsFill(component: string, fields: unknown): Record<string, unknown> {
+    if (FIELDS_PROPERTY[component] === undefined || !isRecord(fields)) return {};
+    const typed = Object.entries(fields).flatMap(([name, field]) => (isRecord(field) && typeof field['type'] === 'string' ? [{ name, type: field['type'], label: textOf(field['label']) || wordsOf(name) }] : []));
+    if (component === 'table') {
+        const shown = typed.filter((field) => SHOWN_TYPES.has(field.type)).slice(0, MOST_COLUMNS);
+        return shown.length === 0 ? {} : { columns: Object.fromEntries(shown.map((field) => [field.name, { _title: field.label, field: field.name }])) };
+    }
+    const plotted = typed.filter((field) => PLOTTED_TYPES.has(field.type)).slice(0, MOST_SERIES);
+    if (plotted.length === 0) return {};
+    const axis = typed.find((field) => AXIS_TYPES.has(field.type));
+    return { ...(axis === undefined ? {} : { x: axis.name }), series: Object.fromEntries(plotted.map((field) => [field.name, { field: field.name, _label: field.label }])) };
 }

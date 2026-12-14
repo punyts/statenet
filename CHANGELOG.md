@@ -4,6 +4,11 @@
 - **Library seed 4 takes nine composed parts for a dental office** (`universal.composed.bundle` 1.5.0): the tooth
   chart, perio chart, clinical images, visit coding, eligibility check, prescription entry, controlled substance
   signing, note signing and chart access audit. Test: `src/seed.test.ts`.
+- **A dataset dropped on a bare table or chart fills its columns or series.** A table without columns takes a column
+  for each field of the dataset's model it shows as it is, up to six; a chart without series takes the first text or
+  date field as x and up to three number fields as series. `POST views/blocks` with `component` answers the `fill`
+  (`fieldsFill`), and the editor writes it with the link; the screen's records parts say `bare`. Tests:
+  `src/edge/server/blocks.test.ts`, `src/edge/inspector/editInfo.test.ts`, statenet-server's `blocksRoutes.test.ts`.
 - **Library seed 4 takes fifty composed parts for single businesses** (`universal.composed.bundle` 1.4.0): from the ID
   check, receiving check and cash count of a liquor store to the deal worksheet and F&I menu of a car dealership, the
   trust reconciliation and offer comparison of a realtor, the drug review and controlled register of a pharmacy, and

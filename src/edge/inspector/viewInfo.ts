@@ -2,7 +2,7 @@ import { DEFAULT_TOKENS, flattenTokens, functionPaths, KIND_GROUPS, OVERLAY_KIND
 import type { FunctionEntry, JsonObject, ThemeSource } from '@punyts/stateui-app/core';
 import { logicRunOrder } from '@punyts/stateui-app/core';
 import type { LogicDocument } from '@punyts/stateui-app/core';
-import { linkWrites, recordsProperty } from './editInfo.js';
+import { linkWrites, namesNoFields, recordsProperty } from './editInfo.js';
 import type { Shapes } from './editInfo.js';
 
 /**
@@ -152,6 +152,8 @@ export interface RecordsPart {
     /** The state path the property links to, or null; `literal` when it holds records of its own */
     readonly linked: string | null;
     readonly literal: boolean;
+    /** It names no fields to show (a table without columns, a chart without series): a dataset dropped on it fills them */
+    readonly bare: boolean;
 }
 
 /** A node a rule runs on a press of, and the rule as `rules.<name>` */
@@ -305,7 +307,7 @@ export function screenInfoOf(document: JsonRecord, screen: string, shapes: Shape
         const property = recordsProperty(shapes, node['component']);
         if (property !== null) {
             const linked = node[`<-${property}`];
-            records.push({ node: path, key: path.slice(path.lastIndexOf('.') + 1), component: String(node['component']), property, linked: typeof linked === 'string' ? linked : null, literal: property in node });
+            records.push({ node: path, key: path.slice(path.lastIndexOf('.') + 1), component: String(node['component']), property, linked: typeof linked === 'string' ? linked : null, literal: property in node, bare: namesNoFields(node) });
         }
         for (const unit of presses.get(name) ?? []) pressed.push({ node: path, part: name, unit });
         for (const [key, value] of Object.entries(node)) {

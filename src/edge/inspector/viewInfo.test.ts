@@ -61,8 +61,8 @@ describe("The editor's views of an app", () => {
 
         // Assert
         expect(info?.records).toEqual([
-            { node: '$.screens.home.children.tasks', key: 'tasks', component: 'list', property: 'items', linked: '$.data.tasks', literal: false },
-            { node: '$.screens.home.children.picks', key: 'picks', component: 'list', property: 'items', linked: null, literal: true }
+            { node: '$.screens.home.children.tasks', key: 'tasks', component: 'list', property: 'items', linked: '$.data.tasks', literal: false, bare: false },
+            { node: '$.screens.home.children.picks', key: 'picks', component: 'list', property: 'items', linked: null, literal: true, bare: false }
         ]);
     });
 

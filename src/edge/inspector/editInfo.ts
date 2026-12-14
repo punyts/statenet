@@ -130,6 +130,17 @@ function shapeProperties(shapes: Shapes, component: unknown): JsonRecord {
  * first of its shape that takes a list or a keyed map of records and is neither content nor runtime. Null for a
  * component that shows none, or one the library does not have
  */
+/** The property of a part that shows records which names the fields it shows: a table's columns, a chart's series */
+export const FIELDS_PROPERTY: Readonly<Record<string, string>> = { table: 'columns', chart: 'series' };
+
+/** Whether a node that shows records names no fields to show: a table without columns, a chart without series */
+export function namesNoFields(node: Record<string, unknown>): boolean {
+    const property = FIELDS_PROPERTY[String(node['component'])];
+    if (property === undefined || `<-${property}` in node) return false;
+    const value = node[property];
+    return value === undefined || value === null || (typeof value === 'object' && Object.keys(value).length === 0);
+}
+
 export function recordsProperty(shapes: Shapes, component: unknown): string | null {
     for (const [name, shape] of Object.entries(shapeProperties(shapes, component))) {
         if (!isRecord(shape) || name.startsWith('_') || shape['runtime'] === true || shape['kind'] === 'content') continue;

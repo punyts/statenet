@@ -1,5 +1,5 @@
 import type { ReleasedBody } from '../../stateui/domain/releasedBody.js';
-import { bindingOfSample, freeName, libraryBlocks, themeBlocks, wordsOf } from './blocks.js';
+import { bindingOfSample, fieldsFill, freeName, libraryBlocks, themeBlocks, wordsOf } from './blocks.js';
 
 const release = (kind: ReleasedBody['kind'], name: string, body: ReleasedBody['body']): ReleasedBody => ({ kind, id: name, name, version: '1.0.0', hash: 'h', body });
 const isLibrary = (library: boolean) => (): boolean => library;
@@ -65,5 +65,33 @@ describe('the editor blocks', () => {
         expect(words).toBe('Sample cash entries');
         expect(binding).toBe('cashEntries');
         expect(name).toBe('nord-3');
+    });
+
+    it('should fill the columns of a table and the x and series of a chart from the fields of a model, and nothing for other parts', () => {
+        // Arrange
+        const fields = {
+            date: { type: 'date' },
+            amount: { type: 'number', label: 'Amount (EUR)' },
+            memo: { type: 'string' },
+            tags: { type: 'array' },
+            balanceAfter: { type: 'quantity', units: 'money' }
+        };
+
+        // Act
+        const table = fieldsFill('table', fields);
+        const chart = fieldsFill('chart', fields);
+        const list = fieldsFill('list', fields);
+        const noNumbers = fieldsFill('chart', { memo: { type: 'string' } });
+
+        // Assert
+        expect(table).toEqual({ columns: {
+            date: { _title: 'Date', field: 'date' },
+            amount: { _title: 'Amount (EUR)', field: 'amount' },
+            memo: { _title: 'Memo', field: 'memo' },
+            balanceAfter: { _title: 'Balance after', field: 'balanceAfter' }
+        } });
+        expect(chart).toEqual({ x: 'date', series: { amount: { field: 'amount', _label: 'Amount (EUR)' }, balanceAfter: { field: 'balanceAfter', _label: 'Balance after' } } });
+        expect(list).toEqual({});
+        expect(noNumbers).toEqual({});
     });
 });

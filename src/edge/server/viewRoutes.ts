@@ -19,7 +19,7 @@ import { FACET_KINDS, isFacetKind, namedFacets, resolveModel, resolveTheme } fro
 import type { FacetedTheme } from '@punyts/stateui-app/core';
 import { CodeRefusal, MOST_OPERATIONS, batches, codePath, componentsOf, logicOperations as logicCodeOperations, modelOperations, sameJson, themeOperations, treeOperations } from './codeDiff.js';
 import type { LocaleLibrary } from '../locale/localeInfo.js';
-import { bindingOfSample, freeName, isLibraryLayer, LAYER_ICONS, libraryBlocks, themeBlocks } from './blocks.js';
+import { bindingOfSample, fieldsFill, freeName, isLibraryLayer, LAYER_ICONS, libraryBlocks, themeBlocks } from './blocks.js';
 import type { Block } from './blocks.js';
 import { themeOrgPresets } from '../../stateui/infrastructure/ThemeOrgPresets.js';
 
@@ -1036,7 +1036,8 @@ export function viewRoutes(context: ViewRouteContext) {
      * A press of a block the server makes whole, at the revision the page holds: a theme preset becomes a theme of the
      * owner's, the app's default; a sample dataset of the library is written as a dataset of the owner's with its records
      * (its model linked from the library) under a name of the owner's, and bound in the app by the name the library's screens read it under (`sampleCashEntries`
-     * as `cashEntries`). Pressed again, it is bound once
+     * as `cashEntries`). Pressed again, it is bound once. Dropped on a part that names no fields (`component`: a
+     * table, a chart), the answer's `fill` holds the columns or series it takes from the model's fields
      */
     async function useBlock(place: ViewPlace, body: JsonRecord): Promise<JsonRecord> {
         const name = typeof body['name'] === 'string' ? body['name'] : '';
@@ -1059,12 +1060,14 @@ export function viewRoutes(context: ViewRouteContext) {
                 if (release === undefined || typeof model !== 'string') throw new Refused(404, 'No library dataset with that name.');
                 const revision = await madeAt(place, body);
                 const wanted = bindingOfSample(name);
+                const component = typeof body['component'] === 'string' ? body['component'] : '';
+                const fill = component === '' ? {} : fieldsFill(component, (await releases!.latest(['models'])).find((each) => each.name === model && releases!.ownerIdOf(each) === library)?.body['fields']);
                 const uses = usesOf(await appNow(place));
                 const data = isRecord(uses['data']) ? uses['data'] : {};
                 // The app binds a dataset of the sample's model by the sample's name already: it is not made twice
                 const bound = data[wanted];
                 const held = isRecord(bound) && typeof bound['dataset'] === 'string' ? await place.services.parts.findByName('data', bound['dataset']) : undefined;
-                if (held !== undefined && (held.body as unknown as JsonRecord)['model'] === model) return { path: `$.data.${wanted}`, appRevision: revision };
+                if (held !== undefined && (held.body as unknown as JsonRecord)['model'] === model) return { path: `$.data.${wanted}`, fill, appRevision: revision };
                 // The model linked from the library (a dataset is never taken alone), then a dataset of the owner's with the
                 // sample's records, under a name of its own
                 if ((await place.services.parts.findByName('models', model)) === undefined) await call(place.services, 'ui_version', { take: 'link', from: `library.model.${model}` });
@@ -1076,7 +1079,7 @@ export function viewRoutes(context: ViewRouteContext) {
                 let binding = wanted;
                 for (let index = 2; Object.hasOwn(data, binding); index++) binding = `${wanted}${index}`;
                 const appRevision = await useInApp(place, revision, (now) => ({ ...now, data: { ...(isRecord(now['data']) ? now['data'] : {}), [binding]: { dataset } } }));
-                return { path: `$.data.${binding}`, appRevision };
+                return { path: `$.data.${binding}`, fill, appRevision };
             }
             default:
                 throw new Refused(400, 'Say themes or data: screens and logic are asked of the agent.');
