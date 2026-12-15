@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { AgentSessions } from './AgentSessions.js';
 import { BROWSER_TOOLS, withheldTools } from './AgentTurns.js';
-import { agentSystemPrompt, magneticInstructions } from './instructions.js';
+import { agentSystemPrompt, KNOWLEDGE_INSTRUCTIONS, magneticInstructions } from './instructions.js';
 
 describe('AgentSessions', () => {
     it('should keep one session per workspace, ending the one before', () => {
@@ -75,5 +75,17 @@ describe("The agent's browser tools", () => {
         // Assert
         expect(instructions).toContain('Each turn has a limit of 25 tool calls');
         expect(instructions).not.toContain('{toolCalls}');
+    });
+});
+
+describe("The agent's knowledge instructions", () => {
+    it('should tell the agent how to use knowledge_search only when the server has it', () => {
+        // Act
+        const withKnowledge = agentSystemPrompt({ categoryIndex: [], presets: [] }, false, 40, true);
+        const without = agentSystemPrompt({ categoryIndex: [], presets: [] }, false, 40);
+
+        // Assert
+        expect(withKnowledge).toContain(KNOWLEDGE_INSTRUCTIONS);
+        expect(without).not.toContain('knowledge_search');
     });
 });

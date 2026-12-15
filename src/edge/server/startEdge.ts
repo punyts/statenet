@@ -33,7 +33,7 @@ import { agentRoutes, bearerOf } from '../agent/agentRoutes.js';
 import type { SignInButton } from '../agent/agentRoutes.js';
 import { actingAgent } from '../agent/acting.js';
 import type { ContextToggle, TurnLimits } from '../agent/AgentTurns.js';
-import { agentSystemPrompt } from '../agent/instructions.js';
+import { agentSystemPrompt, KNOWLEDGE_INSTRUCTIONS } from '../agent/instructions.js';
 import { AGENT_MODELS, modelChoice } from '../agent/models.js';
 import { NO_WEB } from '../agent/webTools.js';
 import type { AgentWeb, TurnWeb } from '../agent/webTools.js';
@@ -1001,8 +1001,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const release = workspaces.retain(workspaceId);
             try {
                 const services = await workspaces.get(workspaceId);
-                system ??= agentSystemPrompt(services, agentBrowser, (options.agent?.limits ?? DEFAULT_TURN_LIMITS).toolCalls);
-                return { tools: [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])], system, release };
+                const tools = [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])];
+                system ??= agentSystemPrompt(services, agentBrowser, (options.agent?.limits ?? DEFAULT_TURN_LIMITS).toolCalls, tools.some((tool) => tool.name === 'knowledge_search'));
+                return { tools, system, release };
             } catch (error) {
                 release();
                 throw error;
@@ -1449,10 +1450,12 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
             const release = workspaces.retain(workspaceId);
             try {
                 const services = await workspaces.get(workspaceId);
+                // The agent's tools: the workspace's and the server's search (data_search, data_similar, knowledge_search)
+                const tools = [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])].filter((tool) => !withheldTools(agentBrowser).has(tool.name));
+                const knowledge = tools.some((tool) => tool.name === 'knowledge_search');
                 return {
-                    // The agent's tools: the workspace's and the server's search (data_search, data_similar, knowledge_search)
-                    tools: [...toolsOf(services), ...(search?.tools(userId, workspaceId, services.parts) ?? [])].filter((tool) => !withheldTools(agentBrowser).has(tool.name)),
-                    instructions: buildServerInstructions(services.categoryIndex, (services.presets ?? []).map((preset) => preset.name)),
+                    tools,
+                    instructions: `${buildServerInstructions(services.categoryIndex, (services.presets ?? []).map((preset) => preset.name))}${knowledge ? `\n\n${KNOWLEDGE_INSTRUCTIONS}` : ''}`,
                     release
                 };
             } catch (error) {

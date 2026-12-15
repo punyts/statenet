@@ -56,6 +56,12 @@ export const WEB_INSTRUCTIONS = `Web access:
 - In a turn that used web_fetch or web_search, an image (src, poster, tiles, and the strings of pattern or logic params) takes only a written URL on a host the person named in their request (that host or its www. form, not its subdomains), a path of the app's own files, a data: URL or a link to data: never a {{ }} template, a link to another node, a command that sets it from a path, or a link to data or state you gave a URL on another host in this turn. Such an image write is refused. URLs kept as data or as a link's href (a website) may be on any host.
 - Use a page for facts, structure and style. Write your own text in the app instead of copying the page's, quote at most a short phrase, and name the site you used in your closing message.`;
 
+/**
+ * How to use knowledge_search, which a Magnetic server with a knowledge corpus adds (docs/design/magnetic-knowledge.md):
+ * appended to the agent's prompt and to a remote stateui-mcp's instructions when the tool is there
+ */
+export const KNOWLEDGE_INSTRUCTIONS = `Knowledge: knowledge_search searches Magnetic's knowledge: how businesses of each industry run and the apps, screens, models and compliance they need (the catalog and its research), design practice (colour, type, layout, screens, forms, writing, charts and tables, accessibility, interaction, and the style of each industry), and the guide topics. Before you plan a new app, search once for the business or need ("veterinary clinic appointments", "warehouse receiving screens"), and before you choose a theme or design a screen, search for its design ("colours for a dental practice", "design of an empty list"): a query in plain words or names; kinds narrows it (design for design practice). Follow what fits the request; the person's own words win.`;
+
 const CHECK_OFF = '- The check is ui_validate only: ui_preview, ui_screenshot and ui_interact are not available here.';
 const CHECK_ON =
     '- Check with ui_validate, then ui_screenshot each screen you changed (fullPage only when it scrolls), and ui_interact for the main thing a person will do there, such as adding a record. Fix what looks wrong or does not work before you finish. Screenshots and interactions count as tool calls: take them once a screen is written, not after every write.';
@@ -69,7 +75,7 @@ export function magneticInstructions(browser: boolean, toolCalls: number): strin
     return browser ? text.replace(CHECK_OFF, CHECK_ON).replace('(6) ui_validate;', '(6) ui_validate, ui_screenshot and ui_interact;') : text;
 }
 
-/** The whole system prompt: Magnetic's instructions, then the StateUI guide of the catalog. The same for every user, so it is cached */
-export function agentSystemPrompt(services: Pick<StateUiServices, 'categoryIndex' | 'presets'>, browser: boolean, toolCalls: number): string {
-    return `${magneticInstructions(browser, toolCalls)}\n\n${buildServerInstructions(services.categoryIndex, (services.presets ?? []).map((preset) => preset.name))}`;
+/** The whole system prompt: Magnetic's instructions, how to search its knowledge when `knowledge` (the server has knowledge_search), then the StateUI guide of the catalog. The same for every user, so it is cached */
+export function agentSystemPrompt(services: Pick<StateUiServices, 'categoryIndex' | 'presets'>, browser: boolean, toolCalls: number, knowledge = false): string {
+    return `${magneticInstructions(browser, toolCalls)}${knowledge ? `\n\n${KNOWLEDGE_INSTRUCTIONS}` : ''}\n\n${buildServerInstructions(services.categoryIndex, (services.presets ?? []).map((preset) => preset.name))}`;
 }

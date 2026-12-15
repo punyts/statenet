@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- **The agent and a remote stateui-mcp are told how to use knowledge_search.** `KNOWLEDGE_INSTRUCTIONS` is appended
+  to the agent's system prompt (`agentSystemPrompt`'s `knowledge`) and to `/agent/tools`' instructions when the
+  server's search tools include `knowledge_search`: search for the business or need before planning an app, and for
+  the design before choosing a theme or designing a screen. Test: `src/edge/agent/AgentSessions.test.ts`.
 - **A hundred and twenty-nine composed parts for an eighth hundred businesses.** The library seed adds the
   screens of the eighth hundred businesses in the catalog: forms and entries (`uPickTally`, `fleeceGrades`,
   `peanutGrades`, `pipeVoicing`, `hoseAssembly`, `moveSurvey`, `refurbGrades`, `crateReturns`, `poolWaterTest`,
