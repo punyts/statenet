@@ -365,6 +365,19 @@ function articulation(value: Json): Json | undefined {
  * below `$.screens.{name}`, `$.route` and `$.theme.active` (the person's choice of theme and overlays, never the
  * tokens). `$.locale` stays in the view
  */
+/**
+ * The document with each top-level data value the synced state holds taken from the state whole. The runtime lays the
+ * state's data over the document's, key by key, so a record the state no longer has (a cart emptied since the app was
+ * assembled) would show from the document; a value the state does not hold stays the document's
+ */
+function syncedData(document: JsonRecord, data: unknown): JsonRecord {
+    const own = document['data'];
+    if (!isRecord(own) || !isRecord(data)) return document;
+    const taken = Object.keys(data).filter((key) => Object.hasOwn(own, key));
+    if (taken.length === 0) return document;
+    return { ...document, data: { ...own, ...Object.fromEntries(taken.map((key) => [key, data[key] as Json])) } };
+}
+
 function toSyncedChange(path: string, op: ChangeOp, value: Json | undefined, instance: boolean): { path: string; op: ChangeOp; value?: Json } | undefined {
     const segments = path.split('.');
     const branch = segments[1];
@@ -541,6 +554,8 @@ export class LiveView {
     private readonly instance: boolean;
     /** `?screen=` and `?params=`: where the view navigates once the app is first ready */
     private openAt: { screen: string; params?: Json } | undefined;
+    /** A load opened the screen asked for before the person's instance arrived: the instance lays it again */
+    private openWaits = false;
     /** The device's store, memory until `start` has opened IndexedDB */
     private store: LocalStore = createMemoryLocalStore();
     /** The windows the frame holds open over records' segments, by their `segments` path (`onMediaWindow`) */
@@ -944,6 +959,11 @@ export class LiveView {
     private showState(synced: ViewState): void {
         this.synced = synced;
         if (!this.loaded || this.app === undefined) return;
+        // The first instance after a load that opened a screen asked for: laid again, so the asked screen wins over the stored route
+        if (this.instance && this.openWaits) {
+            this.sendLoad();
+            return;
+        }
         // A change of the mounts themselves (added, removed, reordered) lays the app again; what they hold is shown as writes
         // compared as text: the same mounts in a new order are a change
         if (this.instance && JSON.stringify(this.mountsShown) !== JSON.stringify(synced.mounts)) {
@@ -1016,8 +1036,10 @@ export class LiveView {
         this.load++;
         this.setStatus('loading');
         // The mode, the language and the screen to open go with the document, so the first frame painted shows them
+        // The screen asked for waits for the person's instance: a load before it arrives is laid again with its route
         const at = this.openAt;
-        this.openAt = undefined;
+        this.openWaits = this.instance && this.synced === undefined && at !== undefined;
+        if (!this.openWaits) this.openAt = undefined;
         const paths = pathsSource(this.body.dataset['paths'], this.body.dataset['grant'], window.location.href);
         // The windows of the frame before this load are gone with it
         this.windows.clear();
@@ -1027,7 +1049,7 @@ export class LiveView {
         if (this.motion !== undefined && !this.instanceChose('motion')) active['motion'] = this.motion;
         this.post({
             type: 'load',
-            document: app.document,
+            document: this.synced !== undefined ? syncedData(app.document, this.synced.data) : app.document,
             mode: 'full',
             ...(this.synced !== undefined && (this.instance ? { instance: this.instanceOf(this.synced) } : { state: { data: this.synced.data, app: this.synced.app } })),
             ...(this.synced !== undefined && this.instance && isRecord(this.synced.defaults) && { defaults: defaultsLayer(this.synced.defaults) }),
