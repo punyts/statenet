@@ -88,6 +88,11 @@ export interface InstallStartersOptions {
      * was installed replaces the namespaces that differ, as one batch
      */
     readonly seedOwner?: boolean;
+    /**
+     * Whether a person's workspace gets copies of the shapes showcase apps (`shapeStarters`); true by default. The edge
+     * gives none: it opens the shapes org's own apps to every person
+     */
+    readonly shapeShowcase?: boolean;
 }
 
 /** The seeds of several folders as one, refusing two that hold the same namespace */
@@ -113,7 +118,7 @@ export async function seedsOf(dirs: readonly string[]): Promise<Seed> {
 export async function installStarters(options: InstallStartersOptions): Promise<boolean> {
     const installed = await installSeedOf(options, async () => seedsOf(options.seedDirs ?? STARTER_SEEDS.map(seedDirOf)), options.seedOwner === true ? { update: true } : {});
     // a person's workspace also gets the shapes showcase, beside whatever it holds, unless one of those parts was written
-    const shapes = options.seedDirs === undefined ? await installSeedOf(options, () => (shapeStartersRead ??= shapeStarters()), { alongside: true }, SHAPES_INSTALLED) : false;
+    const shapes = options.seedDirs === undefined && options.shapeShowcase !== false ? await installSeedOf(options, () => (shapeStartersRead ??= shapeStarters()), { alongside: true }, SHAPES_INSTALLED) : false;
     return installed || shapes;
 }
 

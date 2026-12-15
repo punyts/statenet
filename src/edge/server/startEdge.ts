@@ -835,12 +835,13 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
                     })
                 });
                 made = services;
-                // A person's own workspace starts with copies of the starter seeds (the showcase and the demo apps); an org's starts empty
+                // A person's own workspace starts with copies of the starter seeds (the showcase and the demo apps), not of the
+                // shapes showcase, which is the shapes org's (`shapeShowcase`); an org's starts empty
                 if ((options.starter ?? 'showcase') === 'showcase' && !FIXED_WORKSPACES.has(workspaceId) && !isOrg) {
                     opening.set(workspaceId, services);
                     try {
                         // two servers opening the same new workspace install it once: the second finds the parts there
-                        await exclusive(`starters:${workspaceId}`, () => installStarters({ parts: services.parts, report: options.report }));
+                        await exclusive(`starters:${workspaceId}`, () => installStarters({ parts: services.parts, report: options.report, shapeShowcase: false }));
                     } finally {
                         opening.delete(workspaceId);
                     }
@@ -1069,8 +1070,20 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
     /** The open view sockets of org apps by `<userId>/<appId>`, closed when the person loses the app */
     const orgSockets = new Map<string, Set<(reason: string, revoked?: boolean) => void>>();
 
-    /** An app a person reaches: one of their own (they manage it), or one of an org's they may at least view */
+    /**
+     * One of the shapes org's showcase apps (docs/design/library-seeds.md): every signed-in person uses the shapes org's
+     * own, brought up to its seed at each start, never a copy in their workspace
+     */
+    async function shapeShowcase(appId: string): Promise<{ readonly services: StateUiServices; readonly app: AppPart } | undefined> {
+        const services = await workspaces.get(SHAPES_WORKSPACE_ID);
+        const app = await services.instanceViews.find(appId);
+        return app === undefined ? undefined : { services, app };
+    }
+
+    /** An app a person reaches: a shapes showcase (they use it), one of their own (they manage it), or one of an org's they may at least view */
     async function reach(userId: string, appId: string): Promise<{ readonly services: StateUiServices; readonly app: AppPart; readonly workspaceId: string; readonly orgId?: string; readonly permission: AppPermission } | undefined> {
+        const showcase = await shapeShowcase(appId);
+        if (showcase !== undefined) return { ...showcase, workspaceId: SHAPES_WORKSPACE_ID, permission: 'use' };
         const own = await workspaces.get(userId);
         const app = await own.instanceViews.find(appId);
         if (app !== undefined) return { services: own, app, workspaceId: userId, permission: 'manage' };
@@ -1486,11 +1499,11 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const services = await workspaces.get(who.user.id);
         const key = sessionKeyOf(who.token);
         const appId = APP_PATH.exec(new URL(request.url ?? '/', 'http://localhost').pathname)?.[1]?.toLowerCase();
-        if (appId !== undefined && (await services.instanceViews.find(appId)) === undefined) {
-            // An app of one of their orgs: their own instance (the person is their id), as far as their permission goes; the
-            // org's test run in the editor of someone who may edit it
+        if (appId !== undefined && ((await shapeShowcase(appId)) !== undefined || (await services.instanceViews.find(appId)) === undefined)) {
+            // An app of one of their orgs, or a shapes showcase: their own instance (the person is their id), as far as
+            // their permission goes; the org's test run in the editor of someone who may edit it
             const place = await reach(who.user.id, appId);
-            if (place?.orgId !== undefined) {
+            if (place !== undefined && (place.orgId !== undefined || place.workspaceId === SHAPES_WORKSPACE_ID)) {
                 const orgAnswer: HttpTenant = {
                     useCases: place.services.useCases,
                     hub: place.services.hub,
@@ -1699,7 +1712,9 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const changed = (at: Date): string => fill(t['home.changed'], { date: at.toLocaleDateString(look.language === 'en' ? 'en-GB' : look.language, { day: 'numeric', month: 'short', year: 'numeric' }) });
         // Their own: the apps of their own workspace, and those of their orgs they edit or manage (an org that keeps apps
         // in the org has their new ones there), newest first
-        const own: Array<{ readonly id: string; readonly name: string; readonly updatedAt: Date; readonly org?: string }> = [...all].filter((app) => app.name !== EDITOR_APP && app.name !== HOME_PAGE);
+        // the shapes showcases are the shapes org's, which every person uses (a copy a workspace still holds opens them too)
+        const showcases = await (await workspaces.get(SHAPES_WORKSPACE_ID)).instanceViews.list();
+        const own: Array<{ readonly id: string; readonly name: string; readonly updatedAt: Date; readonly org?: string }> = [...all].filter((app) => app.name !== EDITOR_APP && app.name !== HOME_PAGE && !showcases.some((showcase) => showcase.id === app.id));
         for (const membership of await orgs.of(user.id)) {
             const visible = await access.visibleApps(user.id, membership.workspaceId);
             if (![...visible.values()].some((permission) => permission === 'manage' || permission === 'edit')) continue;
@@ -1736,7 +1751,7 @@ export async function startEdge(options: EdgeOptions): Promise<RunningEdge> {
         const memberships: HomeCard[] = (await orgs.of(user.id)).map((org) => ({ id: org.id, name: org.name, note: fill(t['home.orgNote'], { role: roleWords(org.role) }) }));
         const invites: HomeCard[] = (await orgs.pendingFor(user.id)).map((invite) => ({ id: invite.id, name: fill(t['home.inviteName'], { org: invite.org.name }), note: fill(t['home.inviteNote'], { role: roleWords(invite.role), name: invite.invitedBy ?? settings.current.name }) }));
         const data: HomeData = {
-            apps: [...shared.filter((app) => app.answered !== true), ...apps, ...shared.filter((app) => app.answered === true)],
+            apps: [...shared.filter((app) => app.answered !== true), ...apps, ...shared.filter((app) => app.answered === true), ...showcases.map((app): HomeCard => ({ id: app.id, name: app.name, note: fill(t['home.sharedUse'], { owner: 'Shapes' }), own: false, answered: true }))],
             orgs: memberships,
             invites,
             admin: await admins.is(user.id),

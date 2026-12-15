@@ -1,6 +1,13 @@
 # Changelog
 
 ## Unreleased
+- **The edge opens the shapes org's own showcase.** Every signed-in person uses the shapes org's board, brought up to
+  its seed at each start, instead of a copy in their workspace that a changed seed never reached. `reach` tries the
+  shapes org first (`use`), the tenant serves it as an org app, Your apps lists it as "Shapes · use", and the edge
+  installs the starters with the new `shapeShowcase: false`. A copy a workspace already holds opens the org's board.
+  Fix: `seeds.test.ts`, deleted by mistake in the fifth hundred businesses commit, is back.
+  Test: `src/stateui/config/seeds.test.ts` ("should leave the shapes showcase out of a workspace when shapeShowcase is
+  off"); statenet-server `src/server/startEdge.test.ts`.
 - **A hundred and forty-one composed parts for a fifth hundred businesses.** The library seed adds the
   screens of the fifth hundred businesses in the catalog: forms and entries (`kilnLog`, `phLog`, `lambingRecord`,
   `cuppingScores`, `provisionOrder`, `lamenessExam`, `visitObservation`, `scaleTests`), documents (`scheduledProcess`,
