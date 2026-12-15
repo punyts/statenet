@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "85e7e548-4f7d-5f98-9315-621e5ac3a865",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Patina record · Heron 2/12"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Artist E. Navarro · ferric brown over liver of sulfur"
+          }
+        }
+      },
+      "steps": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "step": {
+            "_title": "Step",
+            "field": "step"
+          },
+          "chem": {
+            "_title": "Chemical",
+            "field": "chem"
+          },
+          "method": {
+            "_title": "Method",
+            "field": "method"
+          },
+          "coats": {
+            "_title": "Coats",
+            "field": "coats",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "step": "S1",
+            "chem": "Sandblast, 120 grit",
+            "method": "Blast",
+            "coats": 1
+          },
+          {
+            "id": "r2",
+            "step": "S2",
+            "chem": "Liver of sulfur",
+            "method": "Hot, torch",
+            "coats": 2
+          },
+          {
+            "id": "r3",
+            "step": "S3",
+            "chem": "Ferric nitrate",
+            "method": "Hot, brushed",
+            "coats": 4
+          },
+          {
+            "id": "r4",
+            "step": "S4",
+            "chem": "Paste wax, clear",
+            "method": "Warm, buffed",
+            "coats": 2
+          }
+        ]
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "chem": {
+            "component": "selectField",
+            "_label": "Add a step",
+            "options": {
+              "fn": {
+                "_label": "Ferric nitrate"
+              },
+              "cn": {
+                "_label": "Cupric nitrate"
+              },
+              "los": {
+                "_label": "Liver of sulfur"
+              },
+              "wax": {
+                "_label": "Wax"
+              }
+            },
+            "value": "fn"
+          },
+          "method": {
+            "component": "textField",
+            "_label": "Method",
+            "value": "Hot, sprayed"
+          },
+          "coats": {
+            "component": "numberField",
+            "_label": "Coats",
+            "value": 3
+          }
+        }
+      },
+      "ok": {
+        "component": "paintField",
+        "_label": "Artist approval",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the record",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.steps.items",
+      "description": "Steps: records { id, step, chem, method, coats }"
+    },
+    {
+      "path": "children.entry.children",
+      "description": "A new step"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save it"
+    }
+  ],
+  "summary": "The patina record of a bronze: chemicals, heat and coats in order, the wax and the colour the artist approved",
+  "category": "forms",
+  "purposes": [
+    "record the patina recipe of a bronze casting",
+    "repeat a patina across a bronze edition",
+    "get the artist's sign-off on a patina"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c9ac49027234e63a47cb88cd0b86b851f4ca07b7427f1871c0e6098e1d88cbde"
+  }
+}

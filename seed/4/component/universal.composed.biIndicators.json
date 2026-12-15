@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "90c6bc66-c408-5a7d-ba8a-0452fb7368cf",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Biological indicators"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "7 loads incubating"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "neg": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "12 negative"
+          },
+          "inc": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "7 incubating"
+          },
+          "pos": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 positive"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "load": {
+            "_title": "Load",
+            "field": "load"
+          },
+          "lot": {
+            "_title": "Customer lot",
+            "field": "lot"
+          },
+          "placed": {
+            "_title": "BIs",
+            "field": "placed",
+            "format": "number",
+            "align": "end"
+          },
+          "read": {
+            "_title": "Reads",
+            "field": "read"
+          },
+          "result": {
+            "_title": "Result",
+            "field": "result"
+          },
+          "state": {
+            "_title": "Load",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "load": "EO-24-0915",
+            "lot": "Ortho 5509",
+            "placed": 10,
+            "read": "13 Dec",
+            "result": "All negative",
+            "status": "Released",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "load": "EO-24-0916",
+            "lot": "Surgi-Tex 220",
+            "placed": 10,
+            "read": "14 Dec",
+            "result": "1 positive",
+            "status": "Held",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "load": "EO-24-0918",
+            "lot": "Ortho 5512",
+            "placed": 10,
+            "read": "16 Dec",
+            "result": "—",
+            "status": "Incubating",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "load": "GM-24-311",
+            "lot": "Larkfield Labs 88",
+            "placed": 6,
+            "read": "15 Dec",
+            "result": "—",
+            "status": "Incubating",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Read indicators",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Loads: records { id, load, lot, placed, read, result, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Read indicators"
+    }
+  ],
+  "summary": "Biological indicators by sterilizer load: placed, incubated and read, and whether the load may be released",
+  "category": "data",
+  "purposes": [
+    "track biological indicators by sterilizer load",
+    "read out incubated biological indicators",
+    "hold a sterilizer load with a positive indicator"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b8a26dac0d2085761cb7d1358319557e8184e4a4a8b2032f251f635c0b30264b"
+  }
+}

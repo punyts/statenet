@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "ea7c766b-b11e-5d0c-82e8-66ae6c1ac912",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Managed bins · Corwin Fabrication"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Visit Tuesday · 64 bins · aisle 3"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "low": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "9 below min"
+          },
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "55 stocked"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "bin": {
+            "_title": "Bin",
+            "field": "bin"
+          },
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "min": {
+            "_title": "Min",
+            "field": "min",
+            "format": "number",
+            "align": "end"
+          },
+          "refill": {
+            "_title": "Refill",
+            "field": "refill",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "bin": "3-A-01",
+            "part": "Hex bolt 3/8-16 × 1, grade 5",
+            "count": 140,
+            "min": 200,
+            "refill": 300,
+            "status": "Below min",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "bin": "3-A-02",
+            "part": "Flange nut 3/8-16",
+            "count": 410,
+            "min": 250,
+            "refill": 0,
+            "status": "Stocked",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "bin": "3-A-03",
+            "part": "Flat washer 3/8, zinc",
+            "count": 90,
+            "min": 300,
+            "refill": 500,
+            "status": "Below min",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "bin": "3-B-01",
+            "part": "Socket cap screw M8 × 25",
+            "count": 260,
+            "min": 150,
+            "refill": 0,
+            "status": "Stocked",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "bin": "3-B-02",
+            "part": "Rivet 3/16 aluminium",
+            "count": 1200,
+            "min": 1000,
+            "refill": 0,
+            "status": "Stocked",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print bin labels",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make the refill order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Bins: records { id, bin, part, count, min, refill, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Make the refill order"
+    }
+  ],
+  "summary": "Fastener bins the distributor manages at customer sites: each bin's part, the count, the min and the refill",
+  "category": "data",
+  "purposes": [
+    "count customer fastener bins on a service visit",
+    "refill vendor-managed bins below their minimum",
+    "see which customer bins need fasteners"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c3d3652bcc9b0dc6c249aa9cc7f56ea4da600fd925f64d1c23e287943c239029"
+  }
+}

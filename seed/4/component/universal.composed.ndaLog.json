@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "4a30f461-1fa3-5395-ac49-548e33e06229",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "NDA log · Bayside Print & Sign"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Listing L-0447 · 23 signed"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "memo": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "14 sent the memo"
+          },
+          "visit": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "5 visited"
+          },
+          "hold": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "4 not qualified"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "buyer": {
+            "_title": "Buyer",
+            "field": "buyer"
+          },
+          "signed": {
+            "_title": "Signed",
+            "field": "signed"
+          },
+          "funds": {
+            "_title": "Liquid funds",
+            "field": "funds",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "exp": {
+            "_title": "Background",
+            "field": "exp",
+            "width": "2fr"
+          },
+          "sent": {
+            "_title": "Sent",
+            "field": "sent"
+          },
+          "state": {
+            "_title": "Stage",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "buyer": "R. Castellanos",
+            "signed": "2 Dec",
+            "funds": 220000,
+            "exp": "Ran a print franchise",
+            "sent": "Memo, financials",
+            "status": "Visited",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "buyer": "Harlow Capital",
+            "signed": "4 Dec",
+            "funds": 1500000,
+            "exp": "Search fund",
+            "sent": "Memo",
+            "status": "Memo sent",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "buyer": "J. Whitley",
+            "signed": "8 Dec",
+            "funds": 60000,
+            "exp": "Sales manager",
+            "sent": "Nothing yet",
+            "status": "Not qualified",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "buyer": "M. & D. Ferreira",
+            "signed": "11 Dec",
+            "funds": 310000,
+            "exp": "Owned a sign shop",
+            "sent": "Memo, financials",
+            "status": "Offer due",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send the memo",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Schedule a visit",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Buyers: records { id, buyer, signed, funds, exp, sent, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Schedule a visit"
+    }
+  ],
+  "summary": "Buyers who signed a business listing's NDA: when, their funds and experience, and what they were sent",
+  "category": "data",
+  "purposes": [
+    "log buyers who signed a business sale NDA",
+    "see which business buyers received the offering memo",
+    "qualify buyers of a small business by funds"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f58c45119dfb62f60e4a8c0e2cfb28d6665440305c9c93d4b5ed2fda7a455a88"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "@part": {
+    "id": "5ef6bf40-3e15-5598-a872-ec3f1f7d4157",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Roundup · Sand Creek pasture"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4 Nov · 63 head through the chute"
+          }
+        }
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "tag": {
+            "component": "textField",
+            "_label": "Tag",
+            "value": "SC-2241"
+          },
+          "sex": {
+            "component": "selectField",
+            "_label": "Sex",
+            "options": {
+              "cow": {
+                "_label": "Cow"
+              },
+              "bull": {
+                "_label": "Bull"
+              },
+              "heifer": {
+                "_label": "Heifer"
+              },
+              "calf": {
+                "_label": "Calf"
+              }
+            },
+            "value": "heifer"
+          },
+          "weight": {
+            "component": "numberField",
+            "_label": "Weight, lb",
+            "value": 812
+          },
+          "sort": {
+            "component": "selectField",
+            "_label": "Sort",
+            "options": {
+              "keep": {
+                "_label": "Keep"
+              },
+              "sell": {
+                "_label": "Sell"
+              },
+              "cull": {
+                "_label": "Cull"
+              }
+            },
+            "value": "keep"
+          }
+        }
+      },
+      "vax": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Brucellosis",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Clostridial",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Pour-on",
+            "checked": false
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Preg check",
+            "checked": false
+          }
+        }
+      },
+      "done": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "sex": {
+            "_title": "Sex",
+            "field": "sex"
+          },
+          "weight": {
+            "_title": "Weight lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "sort": {
+            "_title": "Sort",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "SC-2238",
+            "sex": "Cow",
+            "weight": 1012,
+            "status": "Keep",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tag": "SC-2239",
+            "sex": "Calf",
+            "weight": 388,
+            "status": "Keep",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tag": "SC-2240",
+            "sex": "Bull",
+            "weight": 1540,
+            "status": "Sell",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "tag": "SC-1907",
+            "sex": "Cow",
+            "weight": 905,
+            "status": "Cull",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "next": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Next animal",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.entry.children",
+      "description": "Tag, sex, weight, sort"
+    },
+    {
+      "path": "children.done.items",
+      "description": "Animals through: records { id, tag, sex, weight, status, tone }"
+    },
+    {
+      "path": "children.actions.children.next.on.press",
+      "description": "Save and bring the next"
+    }
+  ],
+  "summary": "The roundup sheet of a bison herd: each animal through the chute with tag, sex, weight, vaccines and where it goes",
+  "category": "forms",
+  "purposes": [
+    "record each bison through the chute at roundup",
+    "weigh and vaccinate bison at the chute",
+    "sort bison into keep, sell and cull at roundup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:41c709bc9e224998383af84c57f45e6f3f6a665fda29025ee2745ae35dc72366"
+  }
+}

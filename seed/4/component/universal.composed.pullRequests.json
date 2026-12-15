@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "ee940a11-85ce-57d9-9d87-173f6805cb11",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pull requests"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cellar staff · Monday 14 Dec"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "new": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "5 new"
+          },
+          "pulled": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "3 pulled"
+          },
+          "gone": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "8 picked up"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "member": {
+            "_title": "Member",
+            "field": "member"
+          },
+          "wine": {
+            "_title": "Wine",
+            "field": "wine",
+            "width": "2fr"
+          },
+          "bottles": {
+            "_title": "Bottles",
+            "field": "bottles",
+            "format": "number",
+            "align": "end"
+          },
+          "rack": {
+            "_title": "Rack",
+            "field": "rack"
+          },
+          "wanted": {
+            "_title": "Wanted",
+            "field": "wanted"
+          },
+          "how": {
+            "_title": "Pickup",
+            "field": "how"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "member": "L. Hartwell",
+            "wine": "Domaine Fable Pinot 2016",
+            "bottles": 3,
+            "rack": "B-14-3",
+            "wanted": "Today 17:00",
+            "how": "Counter",
+            "status": "New",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "member": "G. Osei",
+            "wine": "Corvallo Riserva 2013",
+            "bottles": 6,
+            "rack": "D-02-1",
+            "wanted": "Tomorrow",
+            "how": "Delivery",
+            "status": "Pulled",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "member": "M. Vance",
+            "wine": "Seravelle Brut NV",
+            "bottles": 2,
+            "rack": "A-07-4",
+            "wanted": "Today 18:30",
+            "how": "Counter",
+            "status": "New",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "member": "P. Lindqvist",
+            "wine": "Hollow Oak Cabernet 2018",
+            "bottles": 12,
+            "rack": "C-21-2",
+            "wanted": "16 Dec",
+            "how": "Delivery",
+            "status": "New",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print pick list",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark pulled",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Pull requests: records { id, member, wine, bottles, rack, wanted, how, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Mark pulled"
+    }
+  ],
+  "summary": "Wine pull requests from storage members: the bottles asked for, their rack, when they are wanted and pickup",
+  "category": "data",
+  "purposes": [
+    "pull wine bottles from member lockers on request",
+    "stage wine pulls for pickup or delivery",
+    "find a stored bottle by its wine rack"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6557f1d9f79f42c4f56479619aeb0564ecea685c8998c83cc05da68cfd69b886"
+  }
+}

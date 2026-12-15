@@ -1,0 +1,294 @@
+{
+  "@part": {
+    "id": "610c6602-cd18-5776-8b97-085992c29f13",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tray racks"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Monday 15 Dec · 4 racks · 96 trays"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "trays": {
+            "component": "stat",
+            "_label": "Trays growing",
+            "value": 88
+          },
+          "today": {
+            "component": "stat",
+            "_label": "Harvest today",
+            "value": 14
+          },
+          "empty": {
+            "component": "stat",
+            "_label": "Empty slots",
+            "value": 8
+          }
+        }
+      },
+      "racks": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "rA": {
+            "component": "card",
+            "_title": "Rack A",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "top": {
+                "component": "text",
+                "_text": "Top: Pea shoots"
+              },
+              "bottom": {
+                "component": "text",
+                "_text": "Bottom: Sunflower"
+              },
+              "today": {
+                "component": "stat",
+                "_label": "Harvest today",
+                "value": 6
+              },
+              "empty": {
+                "component": "stat",
+                "_label": "Empty",
+                "value": 2
+              }
+            }
+          },
+          "rB": {
+            "component": "card",
+            "_title": "Rack B",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "top": {
+                "component": "text",
+                "_text": "Top: Radish"
+              },
+              "bottom": {
+                "component": "text",
+                "_text": "Bottom: Broccoli"
+              },
+              "today": {
+                "component": "stat",
+                "_label": "Harvest today",
+                "value": 4
+              },
+              "empty": {
+                "component": "stat",
+                "_label": "Empty",
+                "value": 0
+              }
+            }
+          },
+          "rC": {
+            "component": "card",
+            "_title": "Rack C",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "top": {
+                "component": "text",
+                "_text": "Top: Sunflower"
+              },
+              "bottom": {
+                "component": "text",
+                "_text": "Bottom: Basil"
+              },
+              "today": {
+                "component": "stat",
+                "_label": "Harvest today",
+                "value": 2
+              },
+              "empty": {
+                "component": "stat",
+                "_label": "Empty",
+                "value": 4
+              }
+            }
+          },
+          "rD": {
+            "component": "card",
+            "_title": "Rack D",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "top": {
+                "component": "text",
+                "_text": "Top: Mixed"
+              },
+              "bottom": {
+                "component": "text",
+                "_text": "Bottom: Cilantro"
+              },
+              "today": {
+                "component": "stat",
+                "_label": "Harvest today",
+                "value": 2
+              },
+              "empty": {
+                "component": "stat",
+                "_label": "Empty",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "trays": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tray": {
+            "_title": "Tray",
+            "field": "tray"
+          },
+          "crop": {
+            "_title": "Crop",
+            "field": "crop"
+          },
+          "sown": {
+            "_title": "Sown",
+            "field": "sown"
+          },
+          "harvest": {
+            "_title": "Harvest",
+            "field": "harvest"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tray": "A-03",
+            "crop": "Pea shoots",
+            "sown": "5 Dec",
+            "harvest": "15 Dec",
+            "status": "Harvest",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tray": "B-11",
+            "crop": "Radish",
+            "sown": "8 Dec",
+            "harvest": "15 Dec",
+            "status": "Harvest",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tray": "C-07",
+            "crop": "Basil",
+            "sown": "28 Nov",
+            "harvest": "19 Dec",
+            "status": "Growing",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "tray": "D-02",
+            "crop": "—",
+            "sown": "—",
+            "harvest": "—",
+            "status": "Empty",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "sow": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sow a tray",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.racks.children",
+      "description": "Racks"
+    },
+    {
+      "path": "children.trays.items",
+      "description": "Trays: records { id, tray, crop, sown, harvest, status, tone }"
+    },
+    {
+      "path": "children.actions.children.sow.on.press",
+      "description": "Sow a tray"
+    }
+  ],
+  "summary": "Microgreens trays on the grow racks: each shelf's crop, sowing day and harvest day, and empty slots",
+  "category": "data",
+  "purposes": [
+    "see microgreens trays on each grow rack shelf",
+    "find the microgreens trays to harvest today",
+    "fill empty microgreens rack slots"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a51482647c2288fb9bf3336edceca504dcc66595e3db889728c420b8a03df17"
+  }
+}

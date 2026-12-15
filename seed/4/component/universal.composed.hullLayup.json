@@ -1,0 +1,214 @@
+{
+  "@part": {
+    "id": "cd15eb97-b17d-537c-b1c5-591d7b582f0f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hull layup · build K-0312"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sea touring 16 ft · vacuum bagged"
+          }
+        }
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ply": {
+            "component": "selectField",
+            "_label": "Ply",
+            "options": {
+              "gel": {
+                "_label": "Gelcoat"
+              },
+              "g6": {
+                "_label": "6 oz glass"
+              },
+              "c5": {
+                "_label": "5.7 oz carbon"
+              },
+              "core": {
+                "_label": "Foam core"
+              }
+            },
+            "value": "c5"
+          },
+          "resin": {
+            "component": "numberField",
+            "_label": "Resin, g",
+            "value": 1240
+          },
+          "temp": {
+            "component": "numberField",
+            "_label": "Shop temp, °F",
+            "value": 72
+          }
+        }
+      },
+      "plies": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ply": {
+            "_title": "Ply",
+            "field": "ply"
+          },
+          "fabric": {
+            "_title": "Fabric",
+            "field": "fabric"
+          },
+          "resin": {
+            "_title": "Resin g",
+            "field": "resin",
+            "format": "number",
+            "align": "end"
+          },
+          "by": {
+            "_title": "By",
+            "field": "by"
+          },
+          "state": {
+            "_title": "Ply",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ply": "P1",
+            "fabric": "Gelcoat, white",
+            "resin": 2100,
+            "by": "M. Ortiz",
+            "status": "Laid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "ply": "P2",
+            "fabric": "6 oz glass",
+            "resin": 1450,
+            "by": "M. Ortiz",
+            "status": "Laid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "ply": "P3",
+            "fabric": "5.7 oz carbon",
+            "resin": 1240,
+            "by": "J. Park",
+            "status": "Laying",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "ply": "P4",
+            "fabric": "Foam core, keel",
+            "resin": 0,
+            "by": "—",
+            "status": "Next",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "cure": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "vac": {
+            "component": "checkField",
+            "_label": "Vacuum holds at 25 inHg",
+            "checked": true
+          },
+          "peel": {
+            "component": "checkField",
+            "_label": "Peel ply on",
+            "checked": false
+          },
+          "date": {
+            "component": "textField",
+            "_label": "Demold after",
+            "value": "16 Dec 08:00"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the ply",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.entry.children",
+      "description": "Ply, resin, temperature"
+    },
+    {
+      "path": "children.plies.items",
+      "description": "Plies: records { id, ply, fabric, resin, by, status, tone }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save a ply"
+    }
+  ],
+  "summary": "The layup of a kayak hull: each ply of glass or carbon with its weight and resin, and the cure",
+  "category": "forms",
+  "purposes": [
+    "record the layup schedule of a kayak hull",
+    "log resin weight for each hull ply",
+    "check a kayak hull layup before it cures"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:541ac6f7370a1c648f88178c1342fd9feeca15194a9fc42bef2d43dae69b7c34"
+  }
+}

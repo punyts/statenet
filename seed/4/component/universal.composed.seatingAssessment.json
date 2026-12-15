@@ -1,0 +1,199 @@
+{
+  "@part": {
+    "id": "07173e3e-d088-5586-954b-c6e1be99ce24",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Seating assessment"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "H. Delgado · referred by Westbrook PT"
+          }
+        }
+      },
+      "measures": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "hip": {
+            "component": "numberField",
+            "_label": "Hip width, in",
+            "value": 17
+          },
+          "depth": {
+            "component": "numberField",
+            "_label": "Seat depth, in",
+            "value": 18
+          },
+          "leg": {
+            "component": "numberField",
+            "_label": "Lower leg, in",
+            "value": 16.5
+          },
+          "back": {
+            "component": "numberField",
+            "_label": "Back height, in",
+            "value": 19
+          },
+          "weight": {
+            "component": "numberField",
+            "_label": "Weight, lb",
+            "value": 196
+          },
+          "reach": {
+            "component": "selectField",
+            "_label": "Transfers",
+            "options": {
+              "ind": {
+                "_label": "Independent"
+              },
+              "assist": {
+                "_label": "With help"
+              },
+              "lift": {
+                "_label": "With a lift"
+              }
+            },
+            "value": "assist"
+          }
+        }
+      },
+      "posture": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pelvic": {
+            "component": "checkField",
+            "_label": "Pelvic tilt, posterior",
+            "checked": true
+          },
+          "lean": {
+            "component": "checkField",
+            "_label": "Leans to the left",
+            "checked": false
+          },
+          "skin": {
+            "component": "checkField",
+            "_label": "History of pressure sores",
+            "checked": true
+          }
+        }
+      },
+      "fit": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "base": {
+            "component": "selectField",
+            "_label": "Base",
+            "options": {
+              "scooter": {
+                "_label": "Scooter, 4 wheel"
+              },
+              "chair": {
+                "_label": "Power chair, mid-wheel"
+              }
+            },
+            "value": "chair"
+          },
+          "cushion": {
+            "component": "selectField",
+            "_label": "Cushion",
+            "options": {
+              "foam": {
+                "_label": "Contoured foam"
+              },
+              "air": {
+                "_label": "Air cell"
+              }
+            },
+            "value": "air"
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Needs swing-away footrests for transfers."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the assessment",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.measures.children",
+      "description": "Measurements and transfers"
+    },
+    {
+      "path": "children.posture.children",
+      "description": "Posture and skin"
+    },
+    {
+      "path": "children.fit.children",
+      "description": "The base and cushion"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the assessment"
+    }
+  ],
+  "summary": "A mobility seating assessment: body measurements, posture and skin risk, transfers and the chair or scooter fitted",
+  "category": "forms",
+  "purposes": [
+    "measure a customer for a power chair or scooter",
+    "record posture and pressure risk in a seating fit",
+    "recommend a mobility seat cushion and back"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4cabb9f1b6bd72a4013cabe09f4ba425629664d5934cbd6bf7524b81a1e61825"
+  }
+}

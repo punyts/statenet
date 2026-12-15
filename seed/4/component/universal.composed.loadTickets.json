@@ -1,0 +1,254 @@
+{
+  "@part": {
+    "id": "f798bc22-da5b-56e9-860d-19ceeb90c8c0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Load tickets"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Week of 14 Dec · 5 trucks"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "landing": {
+            "component": "selectField",
+            "_label": "Landing",
+            "options": {
+              "all": {
+                "_label": "All landings"
+              },
+              "b7": {
+                "_label": "Bear Run 7"
+              },
+              "s2": {
+                "_label": "Sawyer Ridge 2"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "mill": {
+            "component": "selectField",
+            "_label": "Mill",
+            "options": {
+              "all": {
+                "_label": "All mills"
+              },
+              "ck": {
+                "_label": "Cold Kettle Lumber"
+              },
+              "ap": {
+                "_label": "Ashby Pulp"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Loads",
+            "value": 47
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Tons",
+            "value": 1263.5,
+            "fractionDigits": 1,
+            "_unit": "t"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Haul pay",
+            "value": 18953,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "truck": {
+            "_title": "Truck",
+            "field": "truck"
+          },
+          "landing": {
+            "_title": "Landing",
+            "field": "landing"
+          },
+          "mill": {
+            "_title": "Mill",
+            "field": "mill",
+            "width": "2fr"
+          },
+          "species": {
+            "_title": "Species",
+            "field": "species"
+          },
+          "tons": {
+            "_title": "Tons",
+            "field": "tons",
+            "format": "number",
+            "align": "end"
+          },
+          "pay": {
+            "_title": "Pay",
+            "field": "pay",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "LT-30411",
+            "truck": "T-12",
+            "landing": "Bear Run 7",
+            "mill": "Cold Kettle Lumber",
+            "species": "Pine sawlogs",
+            "tons": 27.4,
+            "pay": 411
+          },
+          {
+            "id": "r2",
+            "ticket": "LT-30412",
+            "truck": "T-08",
+            "landing": "Sawyer Ridge 2",
+            "mill": "Ashby Pulp",
+            "species": "Mixed pulpwood",
+            "tons": 28.9,
+            "pay": 376
+          },
+          {
+            "id": "r3",
+            "ticket": "LT-30413",
+            "truck": "T-15",
+            "landing": "Bear Run 7",
+            "mill": "Cold Kettle Lumber",
+            "species": "Pine sawlogs",
+            "tons": 26.1,
+            "pay": 392
+          },
+          {
+            "id": "r4",
+            "ticket": "LT-30414",
+            "truck": "T-12",
+            "landing": "Sawyer Ridge 2",
+            "mill": "Ashby Pulp",
+            "species": "Mixed pulpwood",
+            "tons": 29.3,
+            "pay": 381
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a ticket",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Loads, Tons, Haul pay"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Load tickets: records { id, ticket, truck, landing, mill, species, tons, pay }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a ticket"
+    }
+  ],
+  "summary": "Log load tickets by landing and mill: the truck, species, scaled tons and the pay to the hauler",
+  "category": "data",
+  "purposes": [
+    "track log truck loads from landing to mill",
+    "pay log haulers by scaled ton",
+    "see daily log loads delivered to each mill"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b91a8cf3872632120bb429a3fffa8a3c45d28b8df7d9e5caa0d1d0c3979a13e9"
+  }
+}

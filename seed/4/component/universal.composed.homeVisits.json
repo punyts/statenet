@@ -1,0 +1,236 @@
+{
+  "@part": {
+    "id": "996c7aee-bf18-5cf9-ac5c-5f4f705ac612",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Home visits"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Riverbend center · 2 visits a year per family"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "visitor": {
+            "component": "selectField",
+            "_label": "Visitor",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "ml": {
+                "_label": "M. Lowry"
+              },
+              "jc": {
+                "_label": "J. Chen"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "missed": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 missed"
+          },
+          "next": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "6 this week"
+          },
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "31 done"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "family": {
+            "_title": "Family",
+            "field": "family"
+          },
+          "child": {
+            "_title": "Child",
+            "field": "child"
+          },
+          "visitor": {
+            "_title": "Visitor",
+            "field": "visitor"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "focus": {
+            "_title": "Focus",
+            "field": "focus",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "family": "Alvarez",
+            "child": "Sofia, 4",
+            "visitor": "M. Lowry",
+            "date": "15 Dec",
+            "focus": "School readiness goals",
+            "status": "Booked",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "family": "Okonkwo",
+            "child": "Daniel, 3",
+            "visitor": "J. Chen",
+            "date": "15 Dec",
+            "focus": "Language at home",
+            "status": "Booked",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "family": "Brennan",
+            "child": "Ava, 4",
+            "visitor": "M. Lowry",
+            "date": "10 Dec",
+            "focus": "Family goals",
+            "status": "Missed",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "family": "Tran",
+            "child": "Leo, 3",
+            "visitor": "J. Chen",
+            "date": "8 Dec",
+            "focus": "Health and dental",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "family": "Haddad",
+            "child": "Yara, 4",
+            "visitor": "M. Lowry",
+            "date": "4 Dec",
+            "focus": "Transition to kindergarten",
+            "status": "Done",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Rebook",
+            "icon": "calendar"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a visit",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Visits: records { id, family, child, visitor, date, focus, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a visit"
+    }
+  ],
+  "summary": "Home visits to Head Start families: the family, visitor, date, the visit's focus and whether it happened",
+  "category": "data",
+  "purposes": [
+    "schedule home visits with early childhood families",
+    "see which family home visits are missed",
+    "record the focus of each family home visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:be5c47f2217c9395c39c6f6f6cc5ac92beb0e12ea00ae4d6326a6b7d2abf5e6b"
+  }
+}

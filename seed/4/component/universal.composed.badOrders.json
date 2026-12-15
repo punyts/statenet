@@ -1,0 +1,259 @@
+{
+  "@part": {
+    "id": "7fd0017a-e7b5-5374-b103-de724f8c5003",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bad-ordered cars"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Repair track · Kessler yard"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "track": {
+            "component": "selectField",
+            "_label": "Track",
+            "options": {
+              "all": {
+                "_label": "All tracks"
+              },
+              "r1": {
+                "_label": "RIP 1"
+              },
+              "r2": {
+                "_label": "RIP 2"
+              },
+              "r3": {
+                "_label": "RIP 3"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "owner": {
+            "component": "selectField",
+            "_label": "Owner",
+            "options": {
+              "all": {
+                "_label": "All owners"
+              },
+              "ttx": {
+                "_label": "NRLX"
+              },
+              "glcx": {
+                "_label": "GLCX"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "wait": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "7 waiting"
+          },
+          "work": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "4 in work"
+          },
+          "ready": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 ready to release"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "car": {
+            "_title": "Car",
+            "field": "car"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "defect": {
+            "_title": "Defect",
+            "field": "defect",
+            "width": "2fr"
+          },
+          "track": {
+            "_title": "Track",
+            "field": "track"
+          },
+          "crew": {
+            "_title": "Crew",
+            "field": "crew"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "car": "NRLX 204118",
+            "type": "Covered hopper",
+            "defect": "Broken brake rigging",
+            "track": "RIP 1",
+            "crew": "Duarte",
+            "status": "In work",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "car": "GLCX 77341",
+            "type": "Tank car",
+            "defect": "Worn wheel flange, L2",
+            "track": "RIP 2",
+            "crew": "Hollis",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "car": "NRLX 198002",
+            "type": "Boxcar",
+            "defect": "Door off its track",
+            "track": "RIP 1",
+            "crew": "Duarte",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "car": "KSCX 5012",
+            "type": "Gondola",
+            "defect": "Cracked side sill",
+            "track": "RIP 3",
+            "crew": "",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "car": "GLCX 77355",
+            "type": "Tank car",
+            "defect": "Leaking bottom valve",
+            "track": "RIP 2",
+            "crew": "Hollis",
+            "status": "In work",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Release",
+            "icon": "check"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign",
+            "icon": "user"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Cars: records { id, car, type, defect, track, crew, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Assign"
+    }
+  ],
+  "summary": "Railcars bad-ordered to the shop: the defect, the owner's mark, the track it waits on and who repairs it",
+  "category": "data",
+  "purposes": [
+    "work bad-ordered railcars waiting in the shop",
+    "assign railcar repairs to a track and crew",
+    "see railcar defects by car owner mark"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e87d784a2b15e028b431f84ac4d4dc11c3ae0905e8453cf204349b7fb07404eb"
+  }
+}

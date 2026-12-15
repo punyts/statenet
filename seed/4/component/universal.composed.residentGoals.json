@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "c4506a7d-c228-5847-8125-010d828b66c8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Resident goals · Unit 6, D. Whitaker"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Moved in 3 Jun · 12 months to move on"
+          }
+        }
+      },
+      "progress": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "done": {
+            "component": "stat",
+            "_label": "Goals met",
+            "value": 5,
+            "_unit": "of 8"
+          },
+          "saved": {
+            "component": "stat",
+            "_label": "Saved",
+            "value": 1450,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "months": {
+            "component": "stat",
+            "_label": "Months left",
+            "value": 6
+          }
+        }
+      },
+      "goals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "g1": {
+            "component": "checkField",
+            "_label": "Steady job, 30 hours a week",
+            "checked": true
+          },
+          "g2": {
+            "component": "checkField",
+            "_label": "Open a bank account",
+            "checked": true
+          },
+          "g3": {
+            "component": "checkField",
+            "_label": "Save $1,000 for a deposit",
+            "checked": true
+          },
+          "g4": {
+            "component": "checkField",
+            "_label": "Get state ID and birth certificate",
+            "checked": true
+          },
+          "g5": {
+            "component": "checkField",
+            "_label": "Finish the budgeting class",
+            "checked": true
+          },
+          "g6": {
+            "component": "checkField",
+            "_label": "Pay down one past utility bill",
+            "checked": false
+          },
+          "g7": {
+            "component": "checkField",
+            "_label": "Apply for 3 apartments",
+            "checked": false
+          },
+          "g8": {
+            "component": "checkField",
+            "_label": "Sign a lease",
+            "checked": false
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Case notes",
+        "rows": 2,
+        "value": "On track for a spring move. Wants help with the utility payment plan."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save progress",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.progress.children",
+      "description": "Goals met, savings, months left"
+    },
+    {
+      "path": "children.goals.children",
+      "description": "The goals"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Case notes"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save progress"
+    }
+  ],
+  "summary": "A transitional housing resident's goals toward moving on: income, savings, credit and a lease, each ticked off",
+  "category": "forms",
+  "purposes": [
+    "track a housing resident's goals toward moving out",
+    "tick off steps to permanent housing",
+    "review a resident's progress at a case meeting"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7a32bd3a887417180fb2ab25d066af935b2c6cb4f6dc574c263f96e1c5c9d9d1"
+  }
+}

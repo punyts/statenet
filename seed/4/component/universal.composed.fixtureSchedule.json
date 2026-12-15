@@ -1,0 +1,252 @@
+{
+  "@part": {
+    "id": "c5e1b8df-2d18-5fea-b9df-76e2ba13fa04",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fixture schedule · Whitfield remodel"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Primary bath and kitchen · finish brushed brass"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "room": {
+            "component": "selectField",
+            "_label": "Room",
+            "options": {
+              "all": {
+                "_label": "All rooms"
+              },
+              "bath": {
+                "_label": "Primary bath"
+              },
+              "kitchen": {
+                "_label": "Kitchen"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Fixtures",
+            "value": 11
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Selections total",
+            "value": 9870,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "On order",
+            "value": 6
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "room": {
+            "_title": "Room",
+            "field": "room"
+          },
+          "fixture": {
+            "_title": "Fixture",
+            "field": "fixture",
+            "width": "2fr"
+          },
+          "finish": {
+            "_title": "Finish",
+            "field": "finish"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "P-1",
+            "room": "Primary bath",
+            "fixture": "Freestanding tub, 66 in",
+            "finish": "White",
+            "qty": 1,
+            "price": 2480,
+            "status": "On order",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "tag": "P-2",
+            "room": "Primary bath",
+            "fixture": "Tub filler, floor mount",
+            "finish": "Brushed brass",
+            "qty": 1,
+            "price": 1190,
+            "status": "On order",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "tag": "P-3",
+            "room": "Primary bath",
+            "fixture": "Widespread lavatory faucet",
+            "finish": "Brushed brass",
+            "qty": 2,
+            "price": 640,
+            "status": "Received",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "tag": "K-1",
+            "room": "Kitchen",
+            "fixture": "Pull-down kitchen faucet",
+            "finish": "Brushed brass",
+            "qty": 1,
+            "price": 720,
+            "status": "Back-ordered",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "tag": "K-2",
+            "room": "Kitchen",
+            "fixture": "Undermount sink, 33 in",
+            "finish": "Stainless",
+            "qty": 1,
+            "price": 610,
+            "status": "Received",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print for the plumber",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a fixture",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Fixtures, Selections total, On order"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Fixtures: records { id, tag, room, fixture, finish, qty, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a fixture"
+    }
+  ],
+  "summary": "A kitchen and bath fixture schedule: each room's fixtures with model, finish, quantity, price and order status",
+  "category": "data",
+  "purposes": [
+    "list bath and kitchen fixtures selected for a job",
+    "order showroom fixtures by room and finish",
+    "track fixture deliveries for a remodel"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ea235fd3b8a1eefce5d8cfad92296fb75137a6b9695b666b0801f4d8915ed102"
+  }
+}

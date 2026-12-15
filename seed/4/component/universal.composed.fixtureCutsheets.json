@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "0309b29d-a57e-51f7-bf8a-ed8701b27f53",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fixture schedule · 3rd floor fit-out"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 types · 112 fixtures"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "desc": {
+            "_title": "Fixture",
+            "field": "desc",
+            "width": "2fr"
+          },
+          "model": {
+            "_title": "Model",
+            "field": "model"
+          },
+          "lumens": {
+            "_title": "Lumens",
+            "field": "lumens",
+            "format": "number",
+            "align": "end"
+          },
+          "cct": {
+            "_title": "CCT",
+            "field": "cct"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Cut sheet",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "type": "A",
+            "desc": "2×4 LED troffer",
+            "model": "Lumora LT24-40",
+            "lumens": 4000,
+            "cct": "3500 K",
+            "qty": 54,
+            "status": "Attached",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "type": "B",
+            "desc": "6 in downlight",
+            "model": "Lumora DL6-15",
+            "lumens": 1500,
+            "cct": "3000 K",
+            "qty": 28,
+            "status": "Attached",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "type": "C",
+            "desc": "Linear pendant, 8 ft",
+            "model": "Arcline P8",
+            "lumens": 6400,
+            "cct": "3500 K",
+            "qty": 12,
+            "status": "Substitution",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "type": "D",
+            "desc": "Wall wash",
+            "model": "Arcline WW4",
+            "lumens": 1800,
+            "cct": "3500 K",
+            "qty": 10,
+            "status": "Missing",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "type": "X",
+            "desc": "Exit sign, battery",
+            "model": "Signal EX-1",
+            "lumens": 0,
+            "cct": "—",
+            "qty": 8,
+            "status": "Attached",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Upload a cut sheet",
+            "icon": "upload"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue the schedule",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Fixture types: records { id, type, desc, model, lumens, cct, qty, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Issue the schedule"
+    }
+  ],
+  "summary": "The light fixtures specified on a project: type, maker's model, lumens, colour temperature and cut sheet",
+  "category": "data",
+  "purposes": [
+    "specify light fixtures by type for a project",
+    "attach cut sheets to a lighting fixture schedule",
+    "track substitutions of specified light fixtures"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:640e69d17881436ae51b6a94d8052c1ba368744c117ab971cb7d00258a9e619d"
+  }
+}

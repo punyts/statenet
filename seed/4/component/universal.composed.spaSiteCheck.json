@@ -1,0 +1,141 @@
+{
+  "@part": {
+    "id": "67ecf1e7-eba5-5e48-8910-e66eb8a71cc2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Site check · 18 Alder Way"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Crestline 6-seat spa · 92 × 92 × 36 in"
+          }
+        }
+      },
+      "items": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pad": {
+            "component": "checkField",
+            "_label": "Pad level, 4 in concrete, 8 × 8 ft",
+            "checked": true
+          },
+          "power": {
+            "component": "checkField",
+            "_label": "50 A GFCI disconnect within sight of the spa",
+            "checked": true
+          },
+          "gate": {
+            "component": "checkField",
+            "_label": "Every gate and turn at least 40 in wide",
+            "checked": true
+          },
+          "overhead": {
+            "component": "checkField",
+            "_label": "No lines or branches under 8 ft on the path",
+            "checked": false
+          },
+          "drain": {
+            "component": "checkField",
+            "_label": "Pad drains away from the house",
+            "checked": true
+          }
+        }
+      },
+      "sizes": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "gate": {
+            "component": "numberField",
+            "_label": "Narrowest gate, in",
+            "value": 48
+          },
+          "steps": {
+            "component": "numberField",
+            "_label": "Steps on the path",
+            "value": 2
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Low branch on the path",
+        "_text": "Customer to trim the maple before Thursday."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "resched": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Reschedule"
+          },
+          "ready": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark ready",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.items.children",
+      "description": "The checks"
+    },
+    {
+      "path": "children.sizes.children",
+      "description": "Widths and steps"
+    },
+    {
+      "path": "children.actions.children.ready.on.press",
+      "description": "Mark the site ready"
+    }
+  ],
+  "summary": "A hot tub site check before delivery: the pad, power, access widths and overhead clearance, ready or not",
+  "category": "forms",
+  "purposes": [
+    "check a hot tub pad and power before delivery",
+    "measure gates and turns on the way to a spa pad",
+    "mark a spa delivery ready or rescheduled"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fc9b9a52e5dcbe3d90381d00beaca929006787dc6efad9a5c9cf66b810162401"
+  }
+}

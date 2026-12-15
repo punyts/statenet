@@ -1,0 +1,218 @@
+{
+  "@part": {
+    "id": "163933d3-4b01-5a7d-be74-c7fd7f738a40",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Return credit"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Kestrel Mechanical · account 20417 · invoice 88-30412"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "cond": {
+            "_title": "Condition",
+            "field": "cond"
+          },
+          "price": {
+            "_title": "Each",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "credit": {
+            "_title": "Credit",
+            "field": "credit",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Copper elbow 3/4 in",
+            "qty": 40,
+            "cond": "New in bag",
+            "price": 2.85,
+            "credit": 114
+          },
+          {
+            "id": "r2",
+            "item": "Ball valve 1 in, lead free",
+            "qty": 6,
+            "cond": "New in box",
+            "price": 24.5,
+            "credit": 147
+          },
+          {
+            "id": "r3",
+            "item": "Special-order mixing valve",
+            "qty": 1,
+            "cond": "Opened",
+            "price": 412,
+            "credit": 329.6
+          }
+        ]
+      },
+      "fee": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "restock": {
+            "component": "selectField",
+            "_label": "Restocking",
+            "options": {
+              "none": {
+                "_label": "None"
+              },
+              "twenty": {
+                "_label": "20% on special orders"
+              }
+            },
+            "value": "twenty"
+          },
+          "reason": {
+            "component": "selectField",
+            "_label": "Reason",
+            "options": {
+              "over": {
+                "_label": "Over-ordered"
+              },
+              "wrong": {
+                "_label": "Wrong part"
+              },
+              "job": {
+                "_label": "Job cancelled"
+              }
+            },
+            "value": "over"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "lines": {
+            "component": "stat",
+            "_label": "Lines",
+            "value": 3
+          },
+          "fee": {
+            "component": "stat",
+            "_label": "Restocking fee",
+            "value": 82.4,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "credit": {
+            "component": "stat",
+            "_label": "Credit",
+            "value": 590.6,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the credit",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Post the credit",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.lines.items",
+      "description": "Lines returned: records { id, item, qty, cond, price, credit }"
+    },
+    {
+      "path": "children.fee.children",
+      "description": "Restocking and reason"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Lines, fee, credit"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Post the credit"
+    }
+  ],
+  "summary": "A counter return credit for unused plumbing material: the lines returned, condition, restocking fee and the credit",
+  "category": "forms",
+  "purposes": [
+    "credit a contractor for returned plumbing material",
+    "charge a restocking fee on special-order returns",
+    "check returned fittings back into stock"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5e15f8cbd9c82bb4b52cad60750caf87ec22f5f8ba04394a3a7c367aa7ed19e"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "@part": {
+    "id": "e1b6d17d-8f82-5bfe-a2b7-485bd1b8da02",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Session plan · M. Thornbury"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Thursday 17 Dec · 45 minutes · goals: speech and turn-taking"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order",
+            "format": "number",
+            "align": "end"
+          },
+          "song": {
+            "_title": "Song or activity",
+            "field": "song",
+            "width": "2fr"
+          },
+          "activity": {
+            "_title": "Activity",
+            "field": "activity"
+          },
+          "goal": {
+            "_title": "Goal",
+            "field": "goal"
+          },
+          "minutes": {
+            "_title": "Minutes",
+            "field": "minutes",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": 1,
+            "song": "Hello song",
+            "activity": "Sing along",
+            "goal": "Greeting by name",
+            "minutes": 5
+          },
+          {
+            "id": "r2",
+            "order": 2,
+            "song": "Drum echo",
+            "activity": "Call and response",
+            "goal": "Turn-taking",
+            "minutes": 8
+          },
+          {
+            "id": "r3",
+            "order": 3,
+            "song": "Wheels on the Wagon",
+            "activity": "Fill in the word",
+            "goal": "Word finding",
+            "minutes": 10
+          },
+          {
+            "id": "r4",
+            "order": 4,
+            "song": "Shaker freeze",
+            "activity": "Stop and go",
+            "goal": "Impulse control",
+            "minutes": 7
+          },
+          {
+            "id": "r5",
+            "order": 5,
+            "song": "Choose a song",
+            "activity": "Picture choice",
+            "goal": "Making a choice",
+            "minutes": 10
+          },
+          {
+            "id": "r6",
+            "order": 6,
+            "song": "Goodbye song",
+            "activity": "Sing along",
+            "goal": "Closing routine",
+            "minutes": 5
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Copy from a past session"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add an activity",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Activities: records { id, order, song, activity, goal, minutes }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add an activity"
+    }
+  ],
+  "summary": "A music therapy session plan: each song or activity in order, its goal and minutes, for one client",
+  "category": "data",
+  "purposes": [
+    "plan the songs of a music therapy session",
+    "tie each music therapy activity to a client goal",
+    "reuse a session plan for a music therapy group"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4d6451c5da31f580100863f6d2dd81c5de29903c4dfa2ee49f182a49eb4088ed"
+  }
+}

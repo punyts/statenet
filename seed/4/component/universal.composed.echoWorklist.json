@@ -1,0 +1,259 @@
+{
+  "@part": {
+    "id": "ac52fc8c-0b5a-5c9e-ad86-61bfba2f535d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Echo worklist"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Monday 14 Dec · 2 readers"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "reader": {
+            "component": "selectField",
+            "_label": "Reader",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "os": {
+                "_label": "Dr. Osei"
+              },
+              "pk": {
+                "_label": "Dr. Park"
+              },
+              "none": {
+                "_label": "Unassigned"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "pri": {
+            "component": "selectField",
+            "_label": "Priority",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "urgent": {
+                "_label": "Urgent"
+              },
+              "routine": {
+                "_label": "Routine"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "urgent": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 urgent"
+          },
+          "open": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "7 waiting"
+          },
+          "read": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "12 read today"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "patient": {
+            "_title": "Patient",
+            "field": "patient"
+          },
+          "study": {
+            "_title": "Study",
+            "field": "study",
+            "width": "2fr"
+          },
+          "tech": {
+            "_title": "Sonographer",
+            "field": "tech"
+          },
+          "waited": {
+            "_title": "Waiting",
+            "field": "waited"
+          },
+          "reader": {
+            "_title": "Reader",
+            "field": "reader"
+          },
+          "state": {
+            "_title": "Priority",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "patient": "L. Ferreira",
+            "study": "Transthoracic echo, complete",
+            "tech": "A. Kowal",
+            "waited": "3 h 10 m",
+            "reader": "Unassigned",
+            "status": "Urgent",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "patient": "G. Whitlock",
+            "study": "Stress echo",
+            "tech": "M. Tran",
+            "waited": "2 h 40 m",
+            "reader": "Dr. Park",
+            "status": "Urgent",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "patient": "N. Adeyemi",
+            "study": "Transthoracic echo, limited",
+            "tech": "A. Kowal",
+            "waited": "1 h 55 m",
+            "reader": "Dr. Osei",
+            "status": "Routine",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "patient": "P. Lindqvist",
+            "study": "Transthoracic echo, complete",
+            "tech": "M. Tran",
+            "waited": "1 h 20 m",
+            "reader": "Unassigned",
+            "status": "Routine",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "patient": "C. Ibarra",
+            "study": "Bubble study",
+            "tech": "A. Kowal",
+            "waited": "0 h 45 m",
+            "reader": "Dr. Osei",
+            "status": "Routine",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Assign",
+            "icon": "user"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open the study",
+            "icon": "eye"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Studies: records { id, patient, study, tech, waited, reader, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Open the study"
+    }
+  ],
+  "summary": "Echocardiograms waiting to be read: patient, study, sonographer, how long it has waited and who reads it",
+  "category": "data",
+  "purposes": [
+    "read echocardiogram studies waiting in the queue",
+    "assign echo studies to a reading cardiologist",
+    "see urgent echocardiograms waiting longest"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bb0912f1912fee57e422093d62288fd12a296755f25774ff852fbcdc5ee8b92e"
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "@part": {
+    "id": "3d8da0ca-c50f-5584-9e58-5853d738b359",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Match support"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "42 active matches · check in monthly"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "staff": {
+            "component": "selectField",
+            "_label": "Match specialist",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "rj": {
+                "_label": "R. Jordan"
+              },
+              "ap": {
+                "_label": "A. Patel"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "over": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "5 overdue"
+          },
+          "due": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "8 due this week"
+          },
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "29 current"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "mentor": {
+            "_title": "Mentor",
+            "field": "mentor"
+          },
+          "youth": {
+            "_title": "Youth",
+            "field": "youth"
+          },
+          "months": {
+            "_title": "Months",
+            "field": "months",
+            "format": "number",
+            "align": "end"
+          },
+          "last": {
+            "_title": "Last check-in",
+            "field": "last"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "mentor": "D. Harrow",
+            "youth": "Jaylen, 12",
+            "months": 14,
+            "last": "2 Dec",
+            "note": "Going to the science museum",
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "mentor": "S. Ito",
+            "youth": "Maria, 10",
+            "months": 3,
+            "last": "28 Oct",
+            "note": "Missed two outings",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "mentor": "B. Kowalczyk",
+            "youth": "Andre, 14",
+            "months": 26,
+            "last": "20 Nov",
+            "note": "Working on job applications",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "mentor": "T. Nwosu",
+            "youth": "Lily, 9",
+            "months": 7,
+            "last": "9 Dec",
+            "note": "Reading together weekly",
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "mentor": "G. Fairbanks",
+            "youth": "Noah, 11",
+            "months": 1,
+            "last": "—",
+            "note": "First outing planned",
+            "status": "Due",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a check-in",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Matches: records { id, mentor, youth, months, last, note, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a check-in"
+    }
+  ],
+  "summary": "Mentor and youth matches with their support contacts: months matched, the last check-in and how it is going",
+  "category": "data",
+  "purposes": [
+    "check in on each mentor and youth match",
+    "see mentoring matches overdue for a support call",
+    "track how long each mentoring match has lasted"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3f25d4271ae6b988a9d0e65d8917d9fec28566d89e92b71d4a450cd1a72b4583"
+  }
+}

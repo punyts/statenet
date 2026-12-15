@@ -1,0 +1,219 @@
+{
+  "@part": {
+    "id": "624ec2f7-b8e1-5e2e-9f19-5dccf83c55ad",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "In-bond log"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Class 3 bonded warehouse · Pier Road"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "importer": {
+            "component": "selectField",
+            "_label": "Importer",
+            "options": {
+              "all": {
+                "_label": "All importers"
+              },
+              "hv": {
+                "_label": "Harbor Vale Imports"
+              },
+              "ot": {
+                "_label": "Ostara Trading"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "2 entries near the five-year limit",
+        "_text": "Export, withdraw or destroy them before the bond period ends."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "entry": {
+            "_title": "Entry",
+            "field": "entry"
+          },
+          "importer": {
+            "_title": "Importer",
+            "field": "importer"
+          },
+          "goods": {
+            "_title": "Goods",
+            "field": "goods",
+            "width": "2fr"
+          },
+          "qtyIn": {
+            "_title": "In",
+            "field": "qtyIn",
+            "format": "number",
+            "align": "end"
+          },
+          "qtyOut": {
+            "_title": "Out",
+            "field": "qtyOut",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Days left",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "entry": "ENT 551-0041182",
+            "importer": "Harbor Vale Imports",
+            "goods": "Single malt, cases",
+            "qtyIn": 1200,
+            "qtyOut": 840,
+            "left": 912,
+            "status": "In bond",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "entry": "ENT 551-0039874",
+            "importer": "Ostara Trading",
+            "goods": "Machine parts, crates",
+            "qtyIn": 46,
+            "qtyOut": 40,
+            "left": 41,
+            "status": "Near limit",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "entry": "ENT 551-0042210",
+            "importer": "Harbor Vale Imports",
+            "goods": "Wine, cases",
+            "qtyIn": 600,
+            "qtyOut": 0,
+            "left": 1795,
+            "status": "In bond",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "entry": "ENT 551-0037750",
+            "importer": "Ostara Trading",
+            "goods": "Textiles, bales",
+            "qtyIn": 80,
+            "qtyOut": 80,
+            "left": 0,
+            "status": "Cleared",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the ledger",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Receive an entry",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Entries in bond: records { id, entry, importer, goods, qtyIn, qtyOut, left, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Receive an entry"
+    }
+  ],
+  "summary": "Goods held in bond by customs entry: the importer, the goods, quantity in and out and the days left in bond",
+  "category": "data",
+  "purposes": [
+    "log goods held in a customs bonded warehouse",
+    "see days left before bonded goods must leave",
+    "balance bonded quantities by customs entry"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a4211e28837b7a7c90ad526a738e726cc26d14140c30b55397d1c32def96a2cc"
+  }
+}

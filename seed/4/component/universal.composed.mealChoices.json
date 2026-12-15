@@ -1,0 +1,216 @@
+{
+  "@part": {
+    "id": "d8c8f5e2-4114-523a-bef6-9d9c79085cb3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Meal choices · Saturday"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Dinner 18:00 · curtain 19:30 · 142 guests"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Chicken",
+            "value": 61
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Short rib",
+            "value": 48
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Risotto",
+            "value": 33
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "table": {
+            "_title": "Table",
+            "field": "table"
+          },
+          "guests": {
+            "_title": "Guests",
+            "field": "guests",
+            "format": "number",
+            "align": "end"
+          },
+          "chicken": {
+            "_title": "Chicken",
+            "field": "chicken",
+            "format": "number",
+            "align": "end"
+          },
+          "beef": {
+            "_title": "Short rib",
+            "field": "beef",
+            "format": "number",
+            "align": "end"
+          },
+          "veg": {
+            "_title": "Risotto",
+            "field": "veg",
+            "format": "number",
+            "align": "end"
+          },
+          "notes": {
+            "_title": "Notes",
+            "field": "notes",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "table": "T1 · Hale party",
+            "guests": 8,
+            "chicken": 4,
+            "beef": 3,
+            "veg": 1,
+            "notes": "One gluten-free",
+            "status": "Taken",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "table": "T2",
+            "guests": 4,
+            "chicken": 2,
+            "beef": 2,
+            "veg": 0,
+            "notes": "",
+            "status": "Taken",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "table": "T3 · Birthday",
+            "guests": 6,
+            "chicken": 1,
+            "beef": 3,
+            "veg": 2,
+            "notes": "Nut allergy, seat 3",
+            "status": "Taken",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "table": "T4",
+            "guests": 4,
+            "chicken": 0,
+            "beef": 0,
+            "veg": 0,
+            "notes": "",
+            "status": "Not taken",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "table": "T5",
+            "guests": 2,
+            "chicken": 1,
+            "beef": 0,
+            "veg": 1,
+            "notes": "",
+            "status": "Taken",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to the kitchen",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take an order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Chicken, Short rib, Risotto"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tables: records { id, table, guests, chicken, beef, veg, notes, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Take an order"
+    }
+  ],
+  "summary": "Dinner theater meal choices by table: guests, each entrée ordered and allergies, so the kitchen fires in time",
+  "category": "data",
+  "purposes": [
+    "take dinner theater entrée choices by table",
+    "tell the kitchen entrée counts before curtain",
+    "note guest allergies for a dinner show"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e8612637b353c0ea05fc6d090bbb2351e001a3cd88edcb19b71976ce12997622"
+  }
+}

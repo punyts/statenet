@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "5dc8854f-16a8-5afe-9fea-9d9056138063",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Repair billing · GLCX 77341"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tank car · Kessler yard · released 14 Dec"
+          }
+        }
+      },
+      "facts": {
+        "component": "descriptionList",
+        "record": {
+          "owner": "Great Lakes Chemical Leasing",
+          "invoice": "KS-24-1188",
+          "inDate": "9 Dec",
+          "outDate": "14 Dec"
+        },
+        "items": {
+          "owner": {
+            "_term": "Car owner",
+            "field": "owner"
+          },
+          "invoice": {
+            "_term": "Invoice",
+            "field": "invoice"
+          },
+          "inDate": {
+            "_term": "Bad-ordered",
+            "field": "inDate"
+          },
+          "outDate": {
+            "_term": "Released",
+            "field": "outDate"
+          }
+        }
+      },
+      "jobs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "code": {
+            "_title": "Job code",
+            "field": "code"
+          },
+          "job": {
+            "_title": "Job",
+            "field": "job",
+            "width": "2fr"
+          },
+          "labor": {
+            "_title": "Labor",
+            "field": "labor",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "material": {
+            "_title": "Material",
+            "field": "material",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "code": "4120",
+            "job": "Replace wheel set, L2",
+            "labor": 612,
+            "material": 3880
+          },
+          {
+            "id": "r2",
+            "code": "2210",
+            "job": "Brake shoes, 4",
+            "labor": 96,
+            "material": 148
+          },
+          {
+            "id": "r3",
+            "code": "7010",
+            "job": "Air brake single-car test",
+            "labor": 120,
+            "material": 0
+          },
+          {
+            "id": "r4",
+            "code": "8800",
+            "job": "Stencil and mark",
+            "labor": 40,
+            "material": 12
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "labor": {
+            "component": "stat",
+            "_label": "Labor",
+            "value": 868,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "mat": {
+            "component": "stat",
+            "_label": "Material",
+            "value": 4040,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Total billed",
+            "value": 4908,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "pdf": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Download",
+            "icon": "download"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the owner",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.facts.record",
+      "description": "The bill"
+    },
+    {
+      "path": "children.jobs.items",
+      "description": "Jobs: records { id, code, job, labor, material }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Labor, material, total"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the bill"
+    }
+  ],
+  "summary": "A railcar repair bill to the car owner: each job by code with labor and material, and the total billed",
+  "category": "content",
+  "purposes": [
+    "bill a railcar owner for repairs by job code",
+    "total railcar labor and material for an invoice",
+    "send a car repair billing to the owner"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:558585d9502eb947c584179855ab125ff36819d40fc5522df6d47b5e97ab20af"
+  }
+}

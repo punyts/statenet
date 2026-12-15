@@ -1,0 +1,133 @@
+{
+  "@part": {
+    "id": "a22ee99e-346a-5ba2-b3a9-ccf1445a9f94",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Wednesday 16 Dec · 3 chambers · 11 treatments"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a treatment",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-16",
+        "key": "id",
+        "resourceField": "chamber",
+        "categoryField": "kind",
+        "resources": {
+          "ca": {
+            "_label": "Chamber A"
+          },
+          "cb": {
+            "_label": "Chamber B"
+          },
+          "cc": {
+            "_label": "Chamber C"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "chamber": "ca",
+            "title": "Castellanos · 15 of 30",
+            "kind": "treatment",
+            "start": "2026-12-16T08:00",
+            "end": "2026-12-16T10:15"
+          },
+          {
+            "id": "d2",
+            "chamber": "ca",
+            "title": "Cleaning",
+            "kind": "cleaning",
+            "start": "2026-12-16T10:15",
+            "end": "2026-12-16T10:45"
+          },
+          {
+            "id": "d3",
+            "chamber": "ca",
+            "title": "Whitmore · 3 of 40",
+            "kind": "treatment",
+            "start": "2026-12-16T10:45",
+            "end": "2026-12-16T13:00"
+          },
+          {
+            "id": "d4",
+            "chamber": "cb",
+            "title": "Okonjo · 22 of 30",
+            "kind": "treatment",
+            "start": "2026-12-16T09:00",
+            "end": "2026-12-16T11:15"
+          },
+          {
+            "id": "d5",
+            "chamber": "cb",
+            "title": "Pressure test",
+            "kind": "service",
+            "start": "2026-12-16T13:00",
+            "end": "2026-12-16T14:00"
+          },
+          {
+            "id": "d6",
+            "chamber": "cc",
+            "title": "Delacroix · 8 of 20",
+            "kind": "treatment",
+            "start": "2026-12-16T08:30",
+            "end": "2026-12-16T10:45"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Treatments and blocks: records { id, chamber, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The chambers"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a treatment"
+    }
+  ],
+  "summary": "Hyperbaric chambers by hour for one day: each patient's treatment slot, cleaning and maintenance",
+  "category": "data",
+  "purposes": [
+    "book hyperbaric treatments into chambers by hour",
+    "see which hyperbaric chamber is free today",
+    "block a chamber for cleaning or service"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:916b52a65e339d53c41aba09806d37aab1008e309e142ecaab6929201c0f0c06"
+  }
+}

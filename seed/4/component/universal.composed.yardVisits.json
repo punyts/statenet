@@ -1,0 +1,192 @@
+{
+  "@part": {
+    "id": "21138586-8c1f-5cf3-90a8-4766265addc9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Yard visits · Wednesday route"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "North side · 22 yards · weekly and twice-weekly"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "14 done"
+          },
+          "skipped": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 skipped"
+          },
+          "left": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "6 to go"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "yard": {
+            "_title": "Yard",
+            "field": "yard",
+            "width": "2fr"
+          },
+          "dogs": {
+            "_title": "Dogs",
+            "field": "dogs",
+            "format": "number",
+            "align": "end"
+          },
+          "plan": {
+            "_title": "Plan",
+            "field": "plan"
+          },
+          "gate": {
+            "_title": "Gate",
+            "field": "gate"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "yard": "118 Larch Ln · Okafor",
+            "dogs": 2,
+            "plan": "Weekly",
+            "gate": "Side gate, latch",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "yard": "42 Bramble Ct · Hale",
+            "dogs": 3,
+            "plan": "Twice a week",
+            "gate": "Code on file",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "yard": "9 Quarry Rd · Petrov",
+            "dogs": 1,
+            "plan": "Weekly",
+            "gate": "Dog loose, call first",
+            "status": "Skipped · dog out",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "yard": "77 Wren Way · Abara",
+            "dogs": 2,
+            "plan": "Weekly",
+            "gate": "Back gate",
+            "status": "Next",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "yard": "301 Fennel St · Costa",
+            "dogs": 1,
+            "plan": "Weekly",
+            "gate": "Locked, key in box",
+            "status": "To go",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Skip"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark done",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Yards: records { id, yard, dogs, plan, gate, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Mark done"
+    }
+  ],
+  "summary": "Pet waste yard visits by route day: each yard, its dogs, the gate code note, done or skipped and why",
+  "category": "data",
+  "purposes": [
+    "run a pet waste removal route by day",
+    "record a skipped yard visit and the reason",
+    "see dogs and gate notes for each yard"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8554e33e47138b03c715765d8695663c199c43d860c73d60d9cb23760f3401c7"
+  }
+}

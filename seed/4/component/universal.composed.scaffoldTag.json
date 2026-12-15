@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "94ab6780-7047-51c3-af53-cda406564c9d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Scaffold tag · 218 Water St, east face"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tag SC-0912"
+          }
+        }
+      },
+      "state": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "tag": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "Green · safe for use"
+          },
+          "until": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Valid through the shift of 15 Dec"
+          }
+        }
+      },
+      "meta": {
+        "component": "descriptionList",
+        "record": {
+          "by": "R. Banda, competent person",
+          "on": "14 Dec, 06:40",
+          "duty": "Medium, 50 psf",
+          "height": "26 ft, 4 lifts",
+          "access": "Ladder at bay 1"
+        },
+        "items": {
+          "by": {
+            "_term": "Inspected by",
+            "field": "by"
+          },
+          "on": {
+            "_term": "Inspected",
+            "field": "on"
+          },
+          "duty": {
+            "_term": "Duty rating",
+            "field": "duty"
+          },
+          "height": {
+            "_term": "Height",
+            "field": "height"
+          },
+          "access": {
+            "_term": "Access",
+            "field": "access"
+          }
+        }
+      },
+      "conditions": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Fully planked at every working lift",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Guardrails and toe boards on open sides",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Base plates on mud sills, level",
+            "checked": true
+          },
+          "c4": {
+            "component": "checkField",
+            "_label": "Ties to the building every 26 ft",
+            "checked": true
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "yellow": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Change to yellow"
+          },
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign the tag",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.state.children.tag",
+      "description": "The tag colour"
+    },
+    {
+      "path": "children.meta.record",
+      "description": "Inspection details"
+    },
+    {
+      "path": "children.conditions.children",
+      "description": "Conditions checked"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign the tag"
+    }
+  ],
+  "summary": "A scaffold's inspection tag: green, yellow or red, who inspected it, the duty rating and the conditions of use",
+  "category": "content",
+  "purposes": [
+    "tag a scaffold safe to use after inspection",
+    "show the conditions on a yellow scaffold tag",
+    "see when a scaffold was last inspected"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:00054875c1aa6ccb04126475410935c605f1d5c160f6dc83a73bf6d10def66a7"
+  }
+}

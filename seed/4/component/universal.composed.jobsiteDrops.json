@@ -1,0 +1,196 @@
+{
+  "@part": {
+    "id": "3e538c35-2961-5041-b9f7-416e4c41609e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Jobsite drops"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tuesday 15 Dec · 2 trucks"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "truck": {
+            "component": "selectField",
+            "_label": "Truck",
+            "options": {
+              "all": {
+                "_label": "All trucks"
+              },
+              "t1": {
+                "_label": "Flatbed 1"
+              },
+              "t2": {
+                "_label": "Box 2"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "contractor": {
+            "_title": "Contractor",
+            "field": "contractor"
+          },
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "load": {
+            "_title": "Load",
+            "field": "load",
+            "width": "2fr"
+          },
+          "window": {
+            "_title": "Window",
+            "field": "window"
+          },
+          "truck": {
+            "_title": "Truck",
+            "field": "truck"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "contractor": "Dunmore Plumbing",
+            "site": "418 Larch St, new build",
+            "load": "Water heaters, 2; PEX rough-in kit",
+            "window": "07:00–09:00",
+            "truck": "Flatbed 1",
+            "status": "Loaded",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "contractor": "Kestrel Mechanical",
+            "site": "Ridgeview Clinic, 2nd floor",
+            "load": "Cast iron 4 in, 12 lengths",
+            "window": "09:00–11:00",
+            "truck": "Flatbed 1",
+            "status": "Picking",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "contractor": "A. Novak & Sons",
+            "site": "77 Cooper Rd, remodel",
+            "load": "Tub, valve, trim",
+            "window": "13:00–15:00",
+            "truck": "Box 2",
+            "status": "Picking",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "contractor": "Dunmore Plumbing",
+            "site": "22 Fenwick Ct",
+            "load": "Sump pump, check valve",
+            "window": "10:00–12:00",
+            "truck": "Box 2",
+            "status": "Delivered",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print load sheets",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a drop",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Drops: records { id, contractor, site, load, window, truck, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a drop"
+    }
+  ],
+  "summary": "Plumbing supply drops to jobsites: the contractor, the site, what goes on the truck and the drop window",
+  "category": "data",
+  "purposes": [
+    "schedule plumbing supply drops at contractor jobsites",
+    "load the supply truck by jobsite drop",
+    "confirm a jobsite delivery with a photo"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:27956a4b71066e7d3de1ab53c8da9ad1d5a392025a500c107ad600981ddd3844"
+  }
+}

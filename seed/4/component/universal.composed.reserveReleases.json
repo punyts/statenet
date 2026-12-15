@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "9f67cf67-52c6-524f-8f33-ceeb7e97931c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Reserve releases"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Week of 14 Dec · 6 clients"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Reserve held",
+            "value": 84210,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Due to release",
+            "value": 12640,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "client": {
+            "_title": "Client",
+            "field": "client",
+            "width": "2fr"
+          },
+          "paid": {
+            "_title": "Invoices paid",
+            "field": "paid",
+            "format": "number",
+            "align": "end"
+          },
+          "reserve": {
+            "_title": "Reserve",
+            "field": "reserve",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "fees": {
+            "_title": "Fees",
+            "field": "fees",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "release": {
+            "_title": "Release",
+            "field": "release",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "client": "Northgate Freight LLC",
+            "paid": 6,
+            "reserve": 4120,
+            "fees": 610,
+            "release": 3510,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "client": "Alder Staffing",
+            "paid": 11,
+            "reserve": 5880,
+            "fees": 1020,
+            "release": 4860,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "client": "Copperline Electric",
+            "paid": 3,
+            "reserve": 2310,
+            "fees": 290,
+            "release": 2020,
+            "status": "Short paid",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "client": "Mesa Janitorial",
+            "paid": 4,
+            "reserve": 2650,
+            "fees": 400,
+            "release": 2250,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "client": "Tern Logistics",
+            "paid": 2,
+            "reserve": 1400,
+            "fees": 180,
+            "release": 1220,
+            "status": "Dispute",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Release the ready ones",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Reserve held, Due to release"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Releases: records { id, client, paid, reserve, fees, release, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Release the ready ones"
+    }
+  ],
+  "summary": "Reserve releases owed to factoring clients: the invoices paid by debtors, the reserve held, fees and the release",
+  "category": "data",
+  "purposes": [
+    "release factoring reserves when debtors pay",
+    "see the reserve held for each factoring client",
+    "net factoring fees from a reserve release"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:816bcc7aff369116f42b3c540eab69bb8a4998753ab7bbe97d390a7157bb1855"
+  }
+}

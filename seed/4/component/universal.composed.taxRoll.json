@@ -1,0 +1,283 @@
+{
+  "@part": {
+    "id": "fdfc3274-a9b9-5375-b2cf-3aa8cb4227d9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tax roll · 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pine County · first half due 31 Dec"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "district": {
+            "component": "selectField",
+            "_label": "District",
+            "options": {
+              "all": {
+                "_label": "All districts"
+              },
+              "city": {
+                "_label": "City of Larch"
+              },
+              "rural": {
+                "_label": "Rural"
+              },
+              "school": {
+                "_label": "School district 4"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "status": {
+            "component": "selectField",
+            "_label": "Status",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "due": {
+                "_label": "Balance due"
+              },
+              "paid": {
+                "_label": "Paid"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Levied",
+            "value": 48200000,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Collected",
+            "value": 0.61,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Parcels",
+            "value": 21480
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "parcel": {
+            "_title": "Parcel",
+            "field": "parcel"
+          },
+          "owner": {
+            "_title": "Owner",
+            "field": "owner",
+            "width": "2fr"
+          },
+          "assessed": {
+            "_title": "Assessed",
+            "field": "assessed",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "exempt": {
+            "_title": "Exemption",
+            "field": "exempt",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "tax": {
+            "_title": "Tax",
+            "field": "tax",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "paid": {
+            "_title": "Paid",
+            "field": "paid",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "parcel": "04-118-022",
+            "owner": "Okafor, J. and M.",
+            "assessed": 284000,
+            "exempt": 50000,
+            "tax": 3510,
+            "paid": 3510,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "parcel": "04-118-023",
+            "owner": "Halden Trust",
+            "assessed": 412000,
+            "exempt": 0,
+            "tax": 6180,
+            "paid": 3090,
+            "status": "Half paid",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "parcel": "07-002-310",
+            "owner": "Ridgeway Farms LLC",
+            "assessed": 1240000,
+            "exempt": 0,
+            "tax": 11160,
+            "paid": 0,
+            "status": "Due",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "parcel": "07-002-311",
+            "owner": "Brandt, K.",
+            "assessed": 198000,
+            "exempt": 50000,
+            "tax": 2220,
+            "paid": 2220,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "parcel": "11-450-009",
+            "owner": "Copperleaf Holdings",
+            "assessed": 865000,
+            "exempt": 0,
+            "tax": 12975,
+            "paid": 0,
+            "status": "Due",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print a bill",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take a payment",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Levied, Collected, Parcels"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Parcels: records { id, parcel, owner, assessed, exempt, tax, paid, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Take a payment"
+    }
+  ],
+  "summary": "The county tax roll by parcel: owner, assessed value, exemptions, the tax levied, paid to date and the balance",
+  "category": "data",
+  "purposes": [
+    "look up a parcel on the county tax roll",
+    "see property tax levied and paid by parcel",
+    "find parcels with a property tax balance"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:25a1108e04eb37dc7c2350dd577198663ec0702be312a3f34a4e7b1c6ce81b04"
+  }
+}

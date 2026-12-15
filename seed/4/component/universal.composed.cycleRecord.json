@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "7206ac02-823b-5447-9b52-aa1c963aceb5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cycle record · load EO-24-0918"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ethylene oxide chamber 2 · Ortho Instruments lot 5512"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "temp": {
+            "component": "stat",
+            "_label": "Exposure temp",
+            "value": 54,
+            "_unit": "°C"
+          },
+          "rh": {
+            "component": "stat",
+            "_label": "Humidity",
+            "value": 0.62,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "gas": {
+            "component": "stat",
+            "_label": "EO concentration",
+            "value": 600,
+            "_unit": "mg/L"
+          },
+          "time": {
+            "component": "stat",
+            "_label": "Exposure",
+            "value": 240,
+            "_unit": "min"
+          }
+        }
+      },
+      "phases": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "phase": {
+            "_title": "Phase",
+            "field": "phase"
+          },
+          "start": {
+            "_title": "Start",
+            "field": "start"
+          },
+          "minutes": {
+            "_title": "Minutes",
+            "field": "minutes",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "In limits",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "phase": "Preconditioning",
+            "start": "06:10",
+            "minutes": 720,
+            "status": "Yes",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "phase": "Vacuum and humidity",
+            "start": "18:10",
+            "minutes": 45,
+            "status": "Yes",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "phase": "Gas injection",
+            "start": "18:55",
+            "minutes": 12,
+            "status": "Yes",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "phase": "Exposure",
+            "start": "19:07",
+            "minutes": 240,
+            "status": "Yes",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "phase": "Aeration",
+            "start": "23:07",
+            "minutes": 2880,
+            "status": "Running",
+            "tone": "info"
+          }
+        ]
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Release waits on the indicators",
+        "_text": "Biological indicators read out on 16 Dec."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the record",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Temperature, humidity, gas, exposure"
+    },
+    {
+      "path": "children.phases.items",
+      "description": "Phases: records { id, phase, start, minutes, status, tone }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print it"
+    }
+  ],
+  "summary": "The cycle record of a sterilizer load: chamber phases, temperature and gas, the dose and release of the load",
+  "category": "content",
+  "purposes": [
+    "read the cycle record of a sterilizer load",
+    "check a sterilization load stayed in its limits",
+    "release a sterilized load to the customer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f9b9c025bcfcce3c6c38baf44209c4ac43779c9b460f92af805017fb4f7be4e7"
+  }
+}

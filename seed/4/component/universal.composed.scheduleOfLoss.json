@@ -1,0 +1,169 @@
+{
+  "@part": {
+    "id": "71f2dff1-bcfb-55ce-bdf6-4da03700967f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Schedule of loss · Ridgeline Supply v. Marsh"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Prepared for mediation on 12 Jan"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "claimed": {
+            "component": "stat",
+            "_label": "Claimed",
+            "value": 512000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "found": {
+            "component": "stat",
+            "_label": "Supported",
+            "value": 441900,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "interest": {
+            "component": "stat",
+            "_label": "Interest to date",
+            "value": 38600,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "loss": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cat": {
+            "_title": "Loss",
+            "field": "cat",
+            "width": "2fr"
+          },
+          "claimed": {
+            "_title": "Claimed",
+            "field": "claimed",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "found": {
+            "_title": "Supported",
+            "field": "found",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "basis": {
+            "_title": "Basis",
+            "field": "basis"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cat": "Diverted funds",
+            "claimed": 412000,
+            "found": 378700,
+            "basis": "Funds tracing, exhibit 4"
+          },
+          {
+            "id": "r2",
+            "cat": "Inflated vendor invoices",
+            "claimed": 54000,
+            "found": 41200,
+            "basis": "Invoice review, 63 items"
+          },
+          {
+            "id": "r3",
+            "cat": "Investigation costs",
+            "claimed": 28000,
+            "found": 22000,
+            "basis": "Fee invoices"
+          },
+          {
+            "id": "r4",
+            "cat": "Lost discounts",
+            "claimed": 18000,
+            "found": 0,
+            "basis": "Not supported"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "issue": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue the schedule",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Claimed, supported, interest"
+    },
+    {
+      "path": "children.loss.items",
+      "description": "Losses: records { id, cat, claimed, found, basis }"
+    },
+    {
+      "path": "children.actions.children.issue.on.press",
+      "description": "Issue the schedule"
+    }
+  ],
+  "summary": "A forensic schedule of loss: each category of loss with the amount claimed and found, and the basis",
+  "category": "content",
+  "purposes": [
+    "compute economic damages in a schedule of loss",
+    "compare damages claimed with damages supported",
+    "support each loss amount with its basis"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c614bbbec8974945a05f0beee94b54a57dd2c1994773d99c1abb64ca65c5c913"
+  }
+}

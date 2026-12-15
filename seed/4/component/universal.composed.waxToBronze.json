@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "91c58e0a-6a04-51de-ba68-98a271846d3a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Wax to bronze"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "9 editions in progress · next pour Thursday"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "wax": {
+            "_title": "Wax"
+          },
+          "shell": {
+            "_title": "Shell"
+          },
+          "pour": {
+            "_title": "Pour"
+          },
+          "chase": {
+            "_title": "Chasing"
+          },
+          "patina": {
+            "_title": "Patina"
+          }
+        },
+        "records": [
+          {
+            "id": "w1",
+            "column": "wax",
+            "title": "Heron, 3/12",
+            "detail": "E. Navarro · wax chased",
+            "tag": "Sprue",
+            "tone": "neutral"
+          },
+          {
+            "id": "w2",
+            "column": "shell",
+            "title": "Seated Figure, 1/6",
+            "detail": "7 dips, drying",
+            "tag": "Dip 8",
+            "tone": "info"
+          },
+          {
+            "id": "w3",
+            "column": "shell",
+            "title": "Fox Kit, 5/20",
+            "detail": "Ready to burn out",
+            "tag": "Burnout",
+            "tone": "warning"
+          },
+          {
+            "id": "w4",
+            "column": "pour",
+            "title": "Torso, 2/8",
+            "detail": "Silicon bronze, 46 lb",
+            "tag": "Thursday",
+            "tone": "warning"
+          },
+          {
+            "id": "w5",
+            "column": "chase",
+            "title": "River Stones, 1/3",
+            "detail": "Welding the base",
+            "tag": "Weld",
+            "tone": "info"
+          },
+          {
+            "id": "w6",
+            "column": "patina",
+            "title": "Heron, 2/12",
+            "detail": "Ferric brown",
+            "tag": "Client OK",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.tag",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a casting",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Castings: records { id, column, title, detail, tag, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a casting"
+    }
+  ],
+  "summary": "Each sculpture from wax to bronze: waxes, shells, pours, chasing and patina, by stage on a board",
+  "category": "data",
+  "purposes": [
+    "move bronze castings from wax to patina",
+    "see which sculptures are in the shell or pour",
+    "plan the art foundry's next pour"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c016e45196611e8645d859a00916ca0b74f19db7b218f50eaa39d5849536d28b"
+  }
+}

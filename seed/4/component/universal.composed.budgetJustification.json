@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "8be611b8-6cd3-595d-a423-74cb7468838f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Budget justification · Harbor Literacy"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ostrander Fund · adult literacy expansion · 2 years"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "ask": {
+            "component": "stat",
+            "_label": "Request",
+            "value": 148000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "match": {
+            "component": "stat",
+            "_label": "Match",
+            "value": 52000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Project total",
+            "value": 200000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "line": {
+            "_title": "Line",
+            "field": "line",
+            "width": "2fr"
+          },
+          "ask": {
+            "_title": "Request",
+            "field": "ask",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "match": {
+            "_title": "Match",
+            "field": "match",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "why": {
+            "_title": "Justification",
+            "field": "why",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "line": "Program coordinator, 0.75 FTE",
+            "ask": 78000,
+            "match": 26000,
+            "why": "Runs intake, tutor training and the evening classes"
+          },
+          {
+            "id": "r2",
+            "line": "Tutor stipends",
+            "ask": 36000,
+            "match": 0,
+            "why": "24 tutors at $750 a year"
+          },
+          {
+            "id": "r3",
+            "line": "Books and tablets",
+            "ask": 18000,
+            "match": 6000,
+            "why": "Leveled readers and 30 tablets for the lab"
+          },
+          {
+            "id": "r4",
+            "line": "Space",
+            "ask": 0,
+            "match": 20000,
+            "why": "Donated by the Fulton Branch Library"
+          },
+          {
+            "id": "r5",
+            "line": "Evaluation",
+            "ask": 16000,
+            "match": 0,
+            "why": "Outside evaluator, pre and post testing"
+          }
+        ]
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Narrative",
+        "rows": 2,
+        "value": "Personnel is 70 % of the request because tutoring is the program."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export to the proposal",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Request, match, total"
+    },
+    {
+      "path": "children.lines.items",
+      "description": "Lines: records { id, line, ask, match, why }"
+    },
+    {
+      "path": "children.notes.value",
+      "description": "Narrative"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Export"
+    }
+  ],
+  "summary": "A grant proposal's budget justification: each line's request, the match and the reason it is needed",
+  "category": "content",
+  "purposes": [
+    "write the budget justification of a grant proposal",
+    "show the cost share in a grant budget",
+    "explain each grant budget line to the funder"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34bbf72d92374cffb0218c091651dbcbb8fe9bf8b7e0a23a703e8d55a8b00eb4"
+  }
+}

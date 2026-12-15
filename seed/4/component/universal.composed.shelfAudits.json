@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "7fa3b241-56a0-5e85-b27a-40e5ef1f1839",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Shelf audit · Whisker & Wag, Elm St"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Aisle 6 · dog food and treats"
+          }
+        }
+      },
+      "scan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "code": {
+            "component": "textField",
+            "_label": "Scan or type a product",
+            "value": "",
+            "_placeholder": "UPC"
+          },
+          "go": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Scan",
+            "icon": "scan"
+          }
+        }
+      },
+      "facings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "product": {
+            "_title": "Product",
+            "field": "product",
+            "width": "2fr"
+          },
+          "facings": {
+            "_title": "Facings",
+            "field": "facings",
+            "format": "number",
+            "align": "end"
+          },
+          "onShelf": {
+            "_title": "On shelf",
+            "field": "onShelf",
+            "format": "number",
+            "align": "end"
+          },
+          "order": {
+            "_title": "Order",
+            "field": "order",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "product": "Prairie Hound adult 30 lb",
+            "facings": 3,
+            "onShelf": 1,
+            "order": 6
+          },
+          {
+            "id": "r2",
+            "product": "Prairie Hound puppy 15 lb",
+            "facings": 2,
+            "onShelf": 0,
+            "order": 4
+          },
+          {
+            "id": "r3",
+            "product": "Barkley Bites jerky 6 oz",
+            "facings": 4,
+            "onShelf": 9,
+            "order": 0
+          },
+          {
+            "id": "r4",
+            "product": "Oakmeadow grain-free 24 lb",
+            "facings": 2,
+            "onShelf": 2,
+            "order": 2
+          }
+        ]
+      },
+      "issues": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "oos": {
+            "component": "checkField",
+            "_label": "Out of stock tag on Prairie Hound puppy",
+            "checked": true
+          },
+          "price": {
+            "component": "checkField",
+            "_label": "Wrong price tag on Barkley jerky",
+            "checked": true
+          },
+          "dmg": {
+            "component": "checkField",
+            "_label": "Damaged bag pulled",
+            "checked": false
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Note for the store manager",
+        "rows": 2,
+        "value": "Moved the jerky to its new planogram spot."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the reorder",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.facings.items",
+      "description": "Facings: records { id, product, facings, onShelf, order }"
+    },
+    {
+      "path": "children.issues.children",
+      "description": "Shelf issues"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Send the reorder"
+    }
+  ],
+  "summary": "A pet supply shelf audit at a store: each facing counted, out of stock and wrong tags, and the reorder",
+  "category": "forms",
+  "purposes": [
+    "audit pet food shelves at a store on the route",
+    "note out-of-stock pet products on a shelf",
+    "reorder pet supplies after a shelf audit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aa7c02b62189d18b88382a6316c7752d77961a77235d3ec03a644194cf19eeb8"
+  }
+}

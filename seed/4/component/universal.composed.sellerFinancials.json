@@ -1,0 +1,195 @@
+{
+  "@part": {
+    "id": "701fe3ee-448e-5fc8-a5f4-7f2d9759c6bb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Seller financials · Bayside Print & Sign"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Listing L-0447 · asking $780,000"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "sde": {
+            "component": "stat",
+            "_label": "SDE, last year",
+            "value": 262400,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "multiple": {
+            "component": "stat",
+            "_label": "Asking multiple",
+            "value": 2.97,
+            "format": "number",
+            "fractionDigits": 2,
+            "_unit": "× SDE"
+          },
+          "margin": {
+            "component": "stat",
+            "_label": "SDE margin",
+            "value": 0.23,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "year",
+        "_title": "Revenue and SDE by year",
+        "min": 0,
+        "series": {
+          "revenue": {
+            "field": "revenue",
+            "_label": "Revenue"
+          },
+          "sde": {
+            "field": "sde",
+            "_label": "SDE"
+          }
+        },
+        "records": [
+          {
+            "id": "y1",
+            "year": "2023",
+            "revenue": 1018000,
+            "sde": 214500
+          },
+          {
+            "id": "y2",
+            "year": "2024",
+            "revenue": 1094000,
+            "sde": 238900
+          },
+          {
+            "id": "y3",
+            "year": "2025",
+            "revenue": 1141000,
+            "sde": 262400
+          }
+        ]
+      },
+      "addbacks": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Add-back",
+            "field": "item",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "2025",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Owner salary",
+            "amount": 96000
+          },
+          {
+            "id": "r2",
+            "item": "Owner health insurance",
+            "amount": 14200
+          },
+          {
+            "id": "r3",
+            "item": "Depreciation",
+            "amount": 31800
+          },
+          {
+            "id": "r4",
+            "item": "One-time roof repair",
+            "amount": 18500
+          },
+          {
+            "id": "r5",
+            "item": "Personal vehicle",
+            "amount": 9600
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "share": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Share with NDA buyers",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "SDE, multiple, margin"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "By year: records { id, year, revenue, sde }"
+    },
+    {
+      "path": "children.addbacks.items",
+      "description": "Add-backs: records { id, item, amount }"
+    },
+    {
+      "path": "children.actions.children.share.on.press",
+      "description": "Share the financials"
+    }
+  ],
+  "summary": "A business for sale's recast financials: revenue and seller's discretionary earnings by year, and the add-backs",
+  "category": "data",
+  "purposes": [
+    "recast a seller's financials with add-backs",
+    "chart seller's discretionary earnings by year",
+    "price a small business from its earnings"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cc0c19226b334a120686c97f395a856b31308a40b72149abaaab312302ba1aba"
+  }
+}

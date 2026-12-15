@@ -1,6 +1,19 @@
 # Changelog
 
 ## Unreleased
+- **A hundred and fifty composed parts for a sixth hundred businesses.** The library seed adds the
+  screens of the sixth hundred businesses in the catalog: forms and entries (`roundupSheet`, `hullLayup`,
+  `sailMeasurements`, `gearInspection`, `bindingRelease`, `seatingAssessment`, `merchantApplication`, `workingLengths`,
+  `diveLog`, `claimingSlips`, `inspectionResult`), documents (`packoutReport`, `cycleRecord`, `repairBilling`,
+  `scheduleOfAccounts`, `bindingAuthority`, `experienceMod`, `scheduleOfLoss`, `holterSummary`, `beneficiaryBudget`),
+  lists and boards (`inBondLog`, `standingOrderGrid`, `surfacingQueue`, `submissionQueue`, `echoWorklist`, `taxRoll`,
+  `delinquentNotices`) and drawings and maps (`berryRows`, `baleStack`, `tubeLayout`, `deckLayout`, `sailPlan`,
+  `dieLayout`, `harnessBoard`, `ringCourses`, `seatMap`, `escortRoutes`, `deliveryPath`, `adPlacement`, `tourRoute`,
+  `trailerYard`, `scaffoldElevation`, `fundsTracing`, `plantingPlan`, `turningCounts`, `signalTiming`, `boringPlan`,
+  `boringLog`, `photometricGrid`, `seatAssignments`, `veinMap`, `targetScores`, `tableFloor`, `ropesLayout`,
+  `tableSeating`, `carSpots`, `stationAssignments`, `dippingCabinet`, `engravingProof`, `gutterRun`, `inspectionRoute`,
+  `canalMap`).
+  Test: `test/library.test.ts`, `test/libraryTake.test.ts`.
 - **The edge opens the shapes org's own showcase.** Every signed-in person uses the shapes org's board, brought up to
   its seed at each start, instead of a copy in their workspace that a changed seed never reached. `reach` tries the
   shapes org first (`use`), the tenant serves it as an org app, Your apps lists it as "Shapes · use", and the edge

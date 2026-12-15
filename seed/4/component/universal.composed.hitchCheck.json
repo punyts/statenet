@@ -1,0 +1,167 @@
+{
+  "@part": {
+    "id": "d6173e9f-f4ef-5e57-861e-f2e4b0ae4940",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hitch check · U-14, 6×12 enclosed"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Renter A. Gallo · 2019 pickup · out until 17 Dec"
+          }
+        }
+      },
+      "vehicle": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "ball": {
+            "component": "selectField",
+            "_label": "Ball size",
+            "options": {
+              "s1": {
+                "_label": "1⅞ in"
+              },
+              "s2": {
+                "_label": "2 in"
+              },
+              "s3": {
+                "_label": "2 5/16 in"
+              }
+            },
+            "value": "s2"
+          },
+          "rating": {
+            "component": "numberField",
+            "_label": "Hitch rating, lb",
+            "value": 5000
+          },
+          "load": {
+            "component": "numberField",
+            "_label": "Loaded weight, lb",
+            "value": 2900
+          }
+        }
+      },
+      "checks": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Coupler latched and pinned on the ball",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Safety chains crossed under the tongue",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Breakaway cable clipped to the vehicle",
+            "checked": true
+          },
+          "c4": {
+            "component": "checkField",
+            "_label": "Running, brake and turn lights work",
+            "checked": true
+          },
+          "c5": {
+            "component": "checkField",
+            "_label": "Tires at 50 psi, no damage",
+            "checked": true
+          },
+          "c6": {
+            "component": "checkField",
+            "_label": "Ramp door latched",
+            "checked": false
+          }
+        }
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Existing damage",
+        "rows": 2,
+        "value": "Small dent, left rear corner."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "photo": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add photos",
+            "icon": "camera"
+          },
+          "out": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Release the trailer",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.vehicle.children",
+      "description": "Ball, rating and load"
+    },
+    {
+      "path": "children.checks.children",
+      "description": "The checks"
+    },
+    {
+      "path": "children.notes.value",
+      "description": "Damage noted"
+    },
+    {
+      "path": "children.actions.children.out.on.press",
+      "description": "Release the trailer"
+    }
+  ],
+  "summary": "The hitch check when a rental trailer goes out: ball size, coupler, chains, lights and brakes, signed by the renter",
+  "category": "forms",
+  "purposes": [
+    "check a trailer hitch before rental pickup",
+    "test trailer lights with the renter's vehicle",
+    "record the trailer condition at checkout"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fb8deeb2efa3c53dfe1de8bcd5ec56579a779439cd482d38d45d0c534510e573"
+  }
+}

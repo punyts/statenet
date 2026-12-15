@@ -1,0 +1,107 @@
+{
+  "@part": {
+    "id": "c58486d4-2822-530a-9d36-0832e9a982b6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Testimony calendar · Dr. H. Albright"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "January 2027 · 9 active engagements"
+          }
+        }
+      },
+      "cal": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2027-01-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "d1",
+            "title": "Report due · Kerr v. Delta Pump",
+            "kind": "report",
+            "start": "2027-01-06",
+            "end": "2027-01-06"
+          },
+          {
+            "id": "d2",
+            "title": "Deposition · Marlow v. Ridgefield",
+            "kind": "deposition",
+            "start": "2027-01-12",
+            "end": "2027-01-12"
+          },
+          {
+            "id": "d3",
+            "title": "Trial · Okafor v. Westline Rail",
+            "kind": "trial",
+            "start": "2027-01-19",
+            "end": "2027-01-21"
+          },
+          {
+            "id": "d4",
+            "title": "Rebuttal due · Kerr v. Delta Pump",
+            "kind": "report",
+            "start": "2027-01-27",
+            "end": "2027-01-27"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a date",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.cal.records",
+      "description": "Dates: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a date"
+    }
+  ],
+  "summary": "An expert witness's depositions, trials and report deadlines on a month calendar, with the case each belongs to",
+  "category": "data",
+  "purposes": [
+    "schedule an expert witness's depositions",
+    "see expert report deadlines on a calendar",
+    "block trial testimony days for an expert"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:84d15a8652beebd2efc32e1a9b29a22986cf36e392202c0dd8c7bfadd3da64b9"
+  }
+}

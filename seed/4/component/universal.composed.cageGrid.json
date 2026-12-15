@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "b5cde361-c1d3-5559-8b80-135df4482a74",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cages · Saturday 19 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5 cages · 9:00 to 21:00 · tokens or by the half hour"
+          }
+        }
+      },
+      "day": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "date": {
+            "component": "textField",
+            "_label": "Day",
+            "value": "19 Dec"
+          },
+          "show": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "all": {
+                "_label": "All bookings"
+              },
+              "open": {
+                "_label": "Open only"
+              }
+            },
+            "value": "all"
+          }
+        }
+      },
+      "grid": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "slot": {
+            "_title": "Time",
+            "field": "slot"
+          },
+          "cage1": {
+            "_title": "Cage 1 · 45 mph",
+            "field": "cage1"
+          },
+          "cage2": {
+            "_title": "Cage 2 · 55 mph",
+            "field": "cage2"
+          },
+          "cage3": {
+            "_title": "Cage 3 · 65 mph",
+            "field": "cage3"
+          },
+          "cage4": {
+            "_title": "Cage 4 · softball",
+            "field": "cage4"
+          },
+          "cage5": {
+            "_title": "Cage 5 · 75 mph",
+            "field": "cage5"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "slot": "09:00",
+            "cage1": "Open",
+            "cage2": "Lesson · Coach Ruiz",
+            "cage3": "Open",
+            "cage4": "Comets 12U",
+            "cage5": "Open"
+          },
+          {
+            "id": "r2",
+            "slot": "09:30",
+            "cage1": "T. Hale",
+            "cage2": "Lesson · Coach Ruiz",
+            "cage3": "Open",
+            "cage4": "Comets 12U",
+            "cage5": "Open"
+          },
+          {
+            "id": "r3",
+            "slot": "10:00",
+            "cage1": "Open",
+            "cage2": "Open",
+            "cage3": "Wildcats 14U",
+            "cage4": "Comets 12U",
+            "cage5": "J. Abara"
+          },
+          {
+            "id": "r4",
+            "slot": "10:30",
+            "cage1": "Birthday · Costa",
+            "cage2": "Birthday · Costa",
+            "cage3": "Wildcats 14U",
+            "cage4": "Open",
+            "cage5": "J. Abara"
+          },
+          {
+            "id": "r5",
+            "slot": "11:00",
+            "cage1": "Open",
+            "cage2": "K. Moreno",
+            "cage3": "Wildcats 14U",
+            "cage4": "Open",
+            "cage5": "Open"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "block": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Block for a team"
+          },
+          "book": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a cage",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.grid.items",
+      "description": "Cages by half hour: records { id, slot, cage1, cage2, cage3, cage4, cage5 }"
+    },
+    {
+      "path": "children.actions.children.book.on.press",
+      "description": "Book a cage"
+    }
+  ],
+  "summary": "Batting cage bookings by half hour: each cage's pitch speed, who has it, teams and lessons, and open slots",
+  "category": "data",
+  "purposes": [
+    "book batting cages by the half hour",
+    "see open batting cages and their pitch speed",
+    "block batting cages for a team practice"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:24ec7e84629ead105a8fee22653eee6a433dc97f9d8deddc94dfaed172588a44"
+  }
+}

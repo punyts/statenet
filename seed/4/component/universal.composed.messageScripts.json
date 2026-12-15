@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "94f6627b-a1b3-5cde-a7ed-1819b1185f24",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Call script · Fernvale Plumbing"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Used nights, weekends and holidays"
+          }
+        }
+      },
+      "client": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "client": {
+            "component": "selectField",
+            "_label": "Client",
+            "options": {
+              "fv": {
+                "_label": "Fernvale Plumbing"
+              },
+              "ol": {
+                "_label": "Oakline Property Mgmt"
+              },
+              "hd": {
+                "_label": "Dr. Harlow Dental"
+              }
+            },
+            "value": "fv"
+          },
+          "hours": {
+            "component": "selectField",
+            "_label": "Applies",
+            "options": {
+              "after": {
+                "_label": "After hours"
+              },
+              "all": {
+                "_label": "All calls"
+              },
+              "over": {
+                "_label": "Overflow only"
+              }
+            },
+            "value": "after"
+          }
+        }
+      },
+      "greeting": {
+        "component": "textareaField",
+        "_label": "Greeting",
+        "rows": 2,
+        "value": "Thank you for calling Fernvale Plumbing, this is the after-hours line. How can I help?"
+      },
+      "questions": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "q1": {
+            "component": "checkField",
+            "_label": "Caller name and callback number",
+            "checked": true
+          },
+          "q2": {
+            "component": "checkField",
+            "_label": "Service address",
+            "checked": true
+          },
+          "q3": {
+            "component": "checkField",
+            "_label": "Is water running now?",
+            "checked": true
+          },
+          "q4": {
+            "component": "checkField",
+            "_label": "Existing customer?",
+            "checked": false
+          },
+          "q5": {
+            "component": "checkField",
+            "_label": "Best time to call back",
+            "checked": true
+          }
+        }
+      },
+      "urgent": {
+        "component": "textareaField",
+        "_label": "Urgent when",
+        "rows": 2,
+        "value": "Active leak, no water, sewage backup or no heat below 40 °F."
+      },
+      "page": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "who": {
+            "component": "selectField",
+            "_label": "Page",
+            "options": {
+              "rota": {
+                "_label": "On-call rota"
+              },
+              "owner": {
+                "_label": "Owner, D. Fern"
+              },
+              "office": {
+                "_label": "Office voicemail"
+              }
+            },
+            "value": "rota"
+          },
+          "retry": {
+            "component": "numberField",
+            "_label": "Repage after minutes",
+            "value": 10
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "test": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Read it through",
+            "icon": "eye"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the script",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.client.children",
+      "description": "The client and when the script applies"
+    },
+    {
+      "path": "children.questions.children",
+      "description": "Questions to ask"
+    },
+    {
+      "path": "children.urgent.value",
+      "description": "What counts as urgent"
+    },
+    {
+      "path": "children.page.children",
+      "description": "Who to page"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the script"
+    }
+  ],
+  "summary": "The call script an answering service follows for one client: greeting, questions to ask, what is urgent and who to page",
+  "category": "forms",
+  "purposes": [
+    "write the call script operators read for a client",
+    "set which calls an answering service treats as urgent",
+    "choose the on-call contact operators page"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:535f500ff898000644b1e68e6360b35c104358bc948f399729759576d6e6035a"
+  }
+}

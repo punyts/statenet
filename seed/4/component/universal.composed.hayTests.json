@@ -1,0 +1,165 @@
+{
+  "@part": {
+    "id": "6c92b049-9e2c-5e4a-a28d-817ef7192779",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Forage tests"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2026 crop · 9 lots tested"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "cut": {
+            "_title": "Cutting",
+            "field": "cut"
+          },
+          "cp": {
+            "_title": "Protein",
+            "field": "cp"
+          },
+          "adf": {
+            "_title": "ADF",
+            "field": "adf"
+          },
+          "rfv": {
+            "_title": "RFV",
+            "field": "rfv",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Per ton",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "L-01",
+            "cut": "First cut alfalfa-grass",
+            "cp": "17.2%",
+            "adf": "34%",
+            "rfv": 128,
+            "price": 210,
+            "status": "Good",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "lot": "L-02",
+            "cut": "Second cut alfalfa",
+            "cp": "21.8%",
+            "adf": "29%",
+            "rfv": 162,
+            "price": 265,
+            "status": "Premium",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "L-03",
+            "cut": "Third cut alfalfa",
+            "cp": "22.4%",
+            "adf": "27%",
+            "rfv": 171,
+            "price": 280,
+            "status": "Premium",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "lot": "L-04",
+            "cut": "Grass, rained on",
+            "cp": "10.1%",
+            "adf": "41%",
+            "rfv": 88,
+            "price": 140,
+            "status": "Fair",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a test",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lots: records { id, lot, cut, cp, adf, rfv, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a test"
+    }
+  ],
+  "summary": "Forage tests of each hay lot: protein, fiber and relative feed value, so buyers see the quality they pay for",
+  "category": "data",
+  "purposes": [
+    "record the forage test of each hay lot",
+    "compare hay lots by protein and feed value",
+    "price hay by its tested quality"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de18b8361c8177b6dcc19c8d2711723894cce926c496b44bb96d0c8f290c0408"
+  }
+}

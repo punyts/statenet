@@ -1,0 +1,238 @@
+{
+  "@part": {
+    "id": "06084370-867b-532b-aec8-cc38c2111211",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cards issued"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Classes in December · cards valid 2 years"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "course": {
+            "component": "selectField",
+            "_label": "Course",
+            "options": {
+              "all": {
+                "_label": "All courses"
+              },
+              "bls": {
+                "_label": "Basic life support"
+              },
+              "fa": {
+                "_label": "First aid, CPR and AED"
+              },
+              "ped": {
+                "_label": "Pediatric first aid"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Issued this month",
+            "value": 46
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Not claimed",
+            "value": 5
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Renewals due in 60 days",
+            "value": 18
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "card": {
+            "_title": "Card",
+            "field": "card"
+          },
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "course": {
+            "_title": "Course",
+            "field": "course",
+            "width": "2fr"
+          },
+          "classDate": {
+            "_title": "Class",
+            "field": "classDate"
+          },
+          "expires": {
+            "_title": "Expires",
+            "field": "expires"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "card": "C-26-4411",
+            "student": "R. Nakamura",
+            "course": "Basic life support",
+            "classDate": "12 Dec",
+            "expires": "Dec 2028",
+            "status": "Claimed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "card": "C-26-4412",
+            "student": "L. Abernathy",
+            "course": "Basic life support",
+            "classDate": "12 Dec",
+            "expires": "Dec 2028",
+            "status": "Emailed",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "card": "C-26-4413",
+            "student": "H. Mbeki",
+            "course": "First aid, CPR and AED",
+            "classDate": "13 Dec",
+            "expires": "Dec 2028",
+            "status": "Not claimed",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "card": "C-26-4414",
+            "student": "D. Varga",
+            "course": "Pediatric first aid",
+            "classDate": "13 Dec",
+            "expires": "Dec 2028",
+            "status": "Claimed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "card": "C-24-2290",
+            "student": "F. Osei",
+            "course": "Basic life support",
+            "classDate": "Jan 2025",
+            "expires": "Jan 2027",
+            "status": "Renew soon",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send reminders",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue cards",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Issued this month, Not claimed, Renewals due in 60 days"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Cards: records { id, card, student, course, classDate, expires, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Issue cards"
+    }
+  ],
+  "summary": "CPR and first aid course cards issued: card number, student, course, class date, expiry and claim state",
+  "category": "data",
+  "purposes": [
+    "issue CPR course completion cards to students",
+    "see CPR cards expiring for renewal reminders",
+    "track first aid cards not yet claimed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fbd2c78c44d3135928cb5dc69dc688c422d0d667a2dfd1357f7d783d619d6765"
+  }
+}

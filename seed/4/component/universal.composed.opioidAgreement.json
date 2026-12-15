@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "7d230f76-049f-5b56-9d4e-94eff6e640af",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Treatment agreement · K. Vasquez"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Renewed yearly · last signed 15 Dec 2025"
+          }
+        }
+      },
+      "facts": {
+        "component": "descriptionList",
+        "record": {
+          "prescriber": "Dr. L. Amari",
+          "pharmacy": "Birchwood Pharmacy, Main St",
+          "review": "March 2027"
+        },
+        "items": {
+          "prescriber": {
+            "_term": "Prescriber",
+            "field": "prescriber"
+          },
+          "pharmacy": {
+            "_term": "Pharmacy",
+            "field": "pharmacy"
+          },
+          "review": {
+            "_term": "Next review",
+            "field": "review"
+          }
+        }
+      },
+      "terms": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "t1": {
+            "component": "checkField",
+            "_label": "I get pain prescriptions from this clinic only",
+            "checked": true
+          },
+          "t2": {
+            "component": "checkField",
+            "_label": "I fill them at the one pharmacy named",
+            "checked": true
+          },
+          "t3": {
+            "component": "checkField",
+            "_label": "I keep medicines stored safely and locked",
+            "checked": true
+          },
+          "t4": {
+            "component": "checkField",
+            "_label": "I agree to testing when the clinic asks",
+            "checked": true
+          },
+          "t5": {
+            "component": "checkField",
+            "_label": "Lost or early refills are not replaced",
+            "checked": true
+          },
+          "t6": {
+            "component": "checkField",
+            "_label": "I keep physical therapy and follow-up visits",
+            "checked": true
+          }
+        }
+      },
+      "sign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "patient": {
+            "component": "textField",
+            "_label": "Patient signature",
+            "value": "K. Vasquez"
+          },
+          "doctor": {
+            "component": "textField",
+            "_label": "Prescriber signature",
+            "value": "L. Amari"
+          },
+          "date": {
+            "component": "textField",
+            "_label": "Date",
+            "value": "14 Dec"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print a copy",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the agreement",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.facts.record",
+      "description": "Prescriber, pharmacy, review: { prescriber, pharmacy, review }"
+    },
+    {
+      "path": "children.terms.children",
+      "description": "The terms"
+    },
+    {
+      "path": "children.sign.children",
+      "description": "Signatures and date"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the agreement"
+    }
+  ],
+  "summary": "A pain clinic treatment agreement: the terms the patient accepts, the pharmacy named, and both signatures",
+  "category": "content",
+  "purposes": [
+    "sign a pain management treatment agreement",
+    "name the one pharmacy a pain patient uses",
+    "record the terms a pain patient agreed to"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0abca686ca92ce5b5331c988eda8175cc4fdde712f28b1b0fb85d10c5590d18c"
+  }
+}

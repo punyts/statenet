@@ -1,0 +1,228 @@
+{
+  "@part": {
+    "id": "c8702926-8a5b-5f11-a26e-414e6da17204",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rug intake"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ticket R-5520 · picked up from Lindgren, 14 Dec"
+          }
+        }
+      },
+      "rug": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "tag": {
+            "component": "textField",
+            "_label": "Tag",
+            "value": "R-5520-1"
+          },
+          "width": {
+            "component": "numberField",
+            "_label": "Width ft",
+            "value": 8
+          },
+          "length": {
+            "component": "numberField",
+            "_label": "Length ft",
+            "value": 10
+          }
+        }
+      },
+      "kind": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "fibre": {
+            "component": "selectField",
+            "_label": "Fibre",
+            "options": {
+              "wool": {
+                "_label": "Wool"
+              },
+              "silk": {
+                "_label": "Silk"
+              },
+              "cotton": {
+                "_label": "Cotton"
+              },
+              "synthetic": {
+                "_label": "Synthetic"
+              }
+            },
+            "value": "wool"
+          },
+          "weave": {
+            "component": "selectField",
+            "_label": "Construction",
+            "options": {
+              "hand": {
+                "_label": "Hand-knotted"
+              },
+              "tufted": {
+                "_label": "Tufted"
+              },
+              "flat": {
+                "_label": "Flatweave"
+              },
+              "machine": {
+                "_label": "Machine-made"
+              }
+            },
+            "value": "hand"
+          }
+        }
+      },
+      "condition": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Pet urine stains",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Moth damage",
+            "checked": false
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Fringe worn or missing",
+            "checked": true
+          },
+          "c4": {
+            "component": "checkField",
+            "_label": "Dyes bleed on the test spot",
+            "checked": false
+          },
+          "c5": {
+            "component": "checkField",
+            "_label": "Old repairs",
+            "checked": false
+          }
+        }
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Notes for the wash floor",
+        "rows": 2,
+        "value": "Urine treatment on the north corner. Hand-wash, low agitation."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "area": {
+            "component": "stat",
+            "_label": "Area",
+            "value": 80,
+            "_unit": "sq ft"
+          },
+          "quote": {
+            "component": "stat",
+            "_label": "Quote",
+            "value": 312,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "photo": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add photos",
+            "icon": "camera"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check in the rug",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rug.children",
+      "description": "Tag and size"
+    },
+    {
+      "path": "children.kind.children",
+      "description": "Fibre and construction"
+    },
+    {
+      "path": "children.condition.children",
+      "description": "Condition at intake"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Area and quote"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Check in the rug"
+    }
+  ],
+  "summary": "Rug intake at the cleaning plant: the tag, size, fibre and weave, its condition before cleaning and the quote",
+  "category": "forms",
+  "purposes": [
+    "tag a rug coming into the cleaning plant",
+    "record a rug's stains and damage at intake",
+    "quote rug cleaning by size and fibre"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fc7486e8a9d93cf253e1b490a84c2075275a07f50fdbf0465b030001c4f753af"
+  }
+}

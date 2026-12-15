@@ -1,0 +1,137 @@
+{
+  "@part": {
+    "id": "f2dd1516-5e65-565b-a4ee-e0f5b5e9541c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Binding authority · Contractors program"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Carrier: Granite Shield Insurance Co. · 1 Jan 2026 to 31 Dec 2026"
+          }
+        }
+      },
+      "terms": {
+        "component": "descriptionList",
+        "record": {
+          "states": "TX, OK, LA, AR, NM",
+          "classes": "Roofing, concrete, electrical, masonry, carpentry",
+          "limit": "$1M per occurrence / $2M aggregate",
+          "tiv": "$75,000",
+          "refer": "Wrap-ups, residential roofing over 3 stories, EIFS"
+        },
+        "items": {
+          "states": {
+            "_term": "States",
+            "field": "states"
+          },
+          "classes": {
+            "_term": "Classes",
+            "field": "classes"
+          },
+          "limit": {
+            "_term": "Max limit",
+            "field": "limit"
+          },
+          "tiv": {
+            "_term": "Max premium per risk",
+            "field": "tiv"
+          },
+          "refer": {
+            "_term": "Refer to carrier",
+            "field": "refer"
+          }
+        }
+      },
+      "used": {
+        "component": "meter",
+        "_label": "Premium written of the $12M cap",
+        "value": 8640000,
+        "min": 0,
+        "max": 12000000
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "written": {
+            "component": "stat",
+            "_label": "Written",
+            "value": 8640000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "policies": {
+            "component": "stat",
+            "_label": "Policies",
+            "value": 412
+          },
+          "loss": {
+            "component": "stat",
+            "_label": "Loss ratio",
+            "value": 0.48,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Audit in February",
+        "_text": "The carrier audits the files bound under this authority on 9 Feb."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.terms.record",
+      "description": "The terms"
+    },
+    {
+      "path": "children.used.value",
+      "description": "Premium written"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Written, policies, loss ratio"
+    }
+  ],
+  "summary": "An MGA's binding authority from its carrier: the classes, limits and states it may bind, and what is used",
+  "category": "content",
+  "purposes": [
+    "read the limits of an MGA binding authority",
+    "check a risk against delegated underwriting authority",
+    "track premium written under a binding agreement"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:17fb273563f41adaa929af1b545c8b9ba7386ecf990ec5b2d741c6da91fc2de1"
+  }
+}

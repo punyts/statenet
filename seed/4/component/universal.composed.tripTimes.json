@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "ad35a300-5f9a-595e-a2b7-b247383f9533",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Trip times · route 61204"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harlan to Ridge Mills · 6 stops · trip 1"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "trips": {
+            "component": "stat",
+            "_label": "Trips this month",
+            "value": 26
+          },
+          "ontime": {
+            "component": "stat",
+            "_label": "On time",
+            "value": 0.92,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "late": {
+            "component": "stat",
+            "_label": "Late trips",
+            "value": 2
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "stop",
+        "_title": "Minutes after 05:00 by stop",
+        "min": 0,
+        "series": {
+          "plan": {
+            "field": "plan",
+            "_label": "Contract"
+          },
+          "actual": {
+            "field": "actual",
+            "_label": "Today"
+          }
+        },
+        "records": [
+          {
+            "id": "s1",
+            "stop": "Harlan P&DC",
+            "plan": 0,
+            "actual": 0
+          },
+          {
+            "id": "s2",
+            "stop": "Ostend",
+            "plan": 35,
+            "actual": 37
+          },
+          {
+            "id": "s3",
+            "stop": "Bell Creek",
+            "plan": 62,
+            "actual": 66
+          },
+          {
+            "id": "s4",
+            "stop": "Tolley",
+            "plan": 90,
+            "actual": 101
+          },
+          {
+            "id": "s5",
+            "stop": "Marsh Gap",
+            "plan": 118,
+            "actual": 127
+          },
+          {
+            "id": "s6",
+            "stop": "Ridge Mills",
+            "plan": 150,
+            "actual": 158
+          }
+        ]
+      },
+      "late": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "stop": {
+            "_title": "Stop",
+            "field": "stop"
+          },
+          "minutes": {
+            "_title": "Minutes late",
+            "field": "minutes",
+            "format": "number",
+            "align": "end"
+          },
+          "reason": {
+            "_title": "Reason",
+            "field": "reason",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "3 Dec",
+            "stop": "Tolley",
+            "minutes": 14,
+            "reason": "Snow on Route 9"
+          },
+          {
+            "id": "r2",
+            "date": "11 Dec",
+            "stop": "Ridge Mills",
+            "minutes": 22,
+            "reason": "Late dispatch from the plant"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a trip",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Trips, on time, late"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Times by stop: records { id, stop, plan, actual }"
+    },
+    {
+      "path": "children.late.items",
+      "description": "Late trips: records { id, date, stop, minutes, reason }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Record a trip"
+    }
+  ],
+  "summary": "Contract mail trip times: each stop's actual arrival charted against the contract schedule, and late trips",
+  "category": "data",
+  "purposes": [
+    "compare mail route arrivals with the contract schedule",
+    "record late mail trips and their reason",
+    "chart postal route stop times by trip"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:554765955c6ab462ff75c64d844132981e022e469bf2b5b725b2962670a8b032"
+  }
+}

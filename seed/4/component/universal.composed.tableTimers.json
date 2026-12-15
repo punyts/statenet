@@ -1,0 +1,265 @@
+{
+  "@part": {
+    "id": "9ce8886d-0d7a-5bae-90ae-daa4ad1688f6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Table timers"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Friday 20:15 · $14 an hour, $18 after 21:00"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "live": {
+            "component": "stat",
+            "_label": "Tables running",
+            "value": 5
+          },
+          "mins": {
+            "component": "stat",
+            "_label": "Minutes today",
+            "value": 1460,
+            "_unit": "min"
+          },
+          "owed": {
+            "component": "stat",
+            "_label": "On the clocks",
+            "value": 71.4,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "cards": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "card",
+            "_title": "Table 1 · Okafor",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "time": {
+                "component": "stat",
+                "_label": "Time",
+                "value": 42,
+                "_unit": "min"
+              },
+              "owe": {
+                "component": "stat",
+                "_label": "Owes",
+                "value": 9.8,
+                "format": "currency",
+                "currency": "USD",
+                "fractionDigits": 2
+              },
+              "state": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "Open play"
+              }
+            }
+          },
+          "t2": {
+            "component": "card",
+            "_title": "Table 2 · Brandt",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "time": {
+                "component": "stat",
+                "_label": "Time",
+                "value": 75,
+                "_unit": "min"
+              },
+              "owe": {
+                "component": "stat",
+                "_label": "Owes",
+                "value": 17.5,
+                "format": "currency",
+                "currency": "USD",
+                "fractionDigits": 2
+              },
+              "state": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "Open play"
+              }
+            }
+          },
+          "t5": {
+            "component": "card",
+            "_title": "Table 5 · League",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "time": {
+                "component": "stat",
+                "_label": "Time",
+                "value": 20,
+                "_unit": "min"
+              },
+              "owe": {
+                "component": "stat",
+                "_label": "Owes",
+                "value": 0,
+                "format": "currency",
+                "currency": "USD",
+                "fractionDigits": 2
+              },
+              "state": {
+                "component": "badge",
+                "tone": "info",
+                "_text": "League, no charge"
+              }
+            }
+          },
+          "t7": {
+            "component": "card",
+            "_title": "Table 7 · Moreno",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "time": {
+                "component": "stat",
+                "_label": "Time",
+                "value": 125,
+                "_unit": "min"
+              },
+              "owe": {
+                "component": "stat",
+                "_label": "Owes",
+                "value": 29.2,
+                "format": "currency",
+                "currency": "USD",
+                "fractionDigits": 2
+              },
+              "state": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "Over 2 hours"
+              }
+            }
+          },
+          "t4": {
+            "component": "card",
+            "_title": "Table 4 · Reserved",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "time": {
+                "component": "stat",
+                "_label": "Starts in",
+                "value": 45,
+                "_unit": "min"
+              },
+              "owe": {
+                "component": "stat",
+                "_label": "Deposit",
+                "value": 10,
+                "format": "currency",
+                "currency": "USD"
+              },
+              "state": {
+                "component": "badge",
+                "tone": "neutral",
+                "_text": "Held for 19:00"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "stop": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Stop a clock"
+          },
+          "ring": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Ring up",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Running, minutes, owed"
+    },
+    {
+      "path": "children.cards.children",
+      "description": "A card for each table"
+    },
+    {
+      "path": "children.actions.children.ring.on.press",
+      "description": "Ring up a table"
+    }
+  ],
+  "summary": "Running table timers at a billiard hall: time on each table, the hourly rate and what the players owe so far",
+  "category": "data",
+  "purposes": [
+    "time pool table rentals by the minute",
+    "see what each billiard table owes so far",
+    "stop a table clock and ring up the time"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ce8226b7568cf5afb78d3a198142014f51e260fbd5436f57fd851085a07891ba"
+  }
+}

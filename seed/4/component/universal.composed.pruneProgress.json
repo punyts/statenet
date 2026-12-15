@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "b91f8876-e611-549c-9b41-02d4a0affa8f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pruning progress"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Winter pruning · 6 client vineyards · week 3 of 7"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "done": {
+            "component": "stat",
+            "_label": "Pruned",
+            "value": 0.46,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "vines": {
+            "component": "stat",
+            "_label": "Vines pruned",
+            "value": 41200
+          },
+          "hours": {
+            "component": "stat",
+            "_label": "Crew hours",
+            "value": 1180
+          },
+          "rate": {
+            "component": "stat",
+            "_label": "Vines an hour",
+            "value": 35
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "block",
+        "_title": "Share of vines pruned by block",
+        "min": 0,
+        "max": 1,
+        "series": {
+          "done": {
+            "field": "done",
+            "_label": "Pruned"
+          }
+        },
+        "records": [
+          {
+            "id": "k1",
+            "block": "Hillcrest 1",
+            "done": 1
+          },
+          {
+            "id": "k2",
+            "block": "Hillcrest 2",
+            "done": 0.8
+          },
+          {
+            "id": "k3",
+            "block": "Alder Bench",
+            "done": 0.55
+          },
+          {
+            "id": "k4",
+            "block": "Stone Ridge",
+            "done": 0.3
+          },
+          {
+            "id": "k5",
+            "block": "Cold Creek",
+            "done": 0
+          }
+        ]
+      },
+      "blocks": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "block": {
+            "_title": "Block",
+            "field": "block"
+          },
+          "vines": {
+            "_title": "Vines",
+            "field": "vines",
+            "format": "number",
+            "align": "end"
+          },
+          "crew": {
+            "_title": "Crew",
+            "field": "crew"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "block": "Alder Bench",
+            "vines": 9800,
+            "crew": "Crew 2",
+            "status": "Pruning",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "block": "Stone Ridge",
+            "vines": 12400,
+            "crew": "Crew 1",
+            "status": "Pruning",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "block": "Cold Creek",
+            "vines": 7600,
+            "crew": "—",
+            "status": "Not started",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "log": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log today's vines",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Pruned by block: records { id, block, done }"
+    },
+    {
+      "path": "children.blocks.items",
+      "description": "Blocks left: records { id, block, vines, crew, status, tone }"
+    },
+    {
+      "path": "children.actions.children.log.on.press",
+      "description": "Log the day"
+    }
+  ],
+  "summary": "Vineyard pruning progress by block: vines pruned against the plan, crew hours and the blocks left",
+  "category": "data",
+  "purposes": [
+    "track vineyard pruning progress by block",
+    "compare pruning crew hours with the plan",
+    "see which vineyard blocks are left to prune"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d0942c40c7f2955b6f28440ddb04882c3a081dffeb1782468634f935b9b6fd07"
+  }
+}

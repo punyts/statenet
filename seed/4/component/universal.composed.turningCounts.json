@@ -1,0 +1,350 @@
+{
+  "@part": {
+    "id": "b54b7935-db49-51e8-8460-1aba0ab318c2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Main St & Oak Ave"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Counted Tue 8 Dec · AM peak hour"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "peak": {
+            "component": "selectField",
+            "_label": "Peak",
+            "options": {
+              "am": {
+                "_label": "AM 07:30–08:30"
+              },
+              "mid": {
+                "_label": "Midday 12:00–13:00"
+              },
+              "pm": {
+                "_label": "PM 16:45–17:45"
+              }
+            },
+            "value": "am"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Turning movements",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 520,
+              "height": 520
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "26rem"
+            },
+            "children": {
+              "ew": {
+                "component": "rect",
+                "x": 20,
+                "y": 220,
+                "width": 480,
+                "height": 80,
+                "fill": "{color.surface.sunken}",
+                "stroke": "transparent"
+              },
+              "ns": {
+                "component": "rect",
+                "x": 220,
+                "y": 20,
+                "width": 80,
+                "height": 480,
+                "fill": "{color.surface.sunken}",
+                "stroke": "transparent"
+              },
+              "c1": {
+                "component": "line",
+                "points": [
+                  [
+                    20,
+                    260
+                  ],
+                  [
+                    220,
+                    260
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "c2": {
+                "component": "line",
+                "points": [
+                  [
+                    300,
+                    260
+                  ],
+                  [
+                    500,
+                    260
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "c3": {
+                "component": "line",
+                "points": [
+                  [
+                    260,
+                    20
+                  ],
+                  [
+                    260,
+                    220
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "c4": {
+                "component": "line",
+                "points": [
+                  [
+                    260,
+                    300
+                  ],
+                  [
+                    260,
+                    500
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  10,
+                  8
+                ]
+              },
+              "main": {
+                "component": "drawText",
+                "x": 40,
+                "y": 240,
+                "_text": "Main St",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "oak": {
+                "component": "drawText",
+                "x": 310,
+                "y": 40,
+                "_text": "Oak Ave",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "total": {
+                "component": "drawText",
+                "x": 260,
+                "y": 258,
+                "_text": "Total",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "totalV": {
+                "component": "drawText",
+                "x": 260,
+                "y": 274,
+                "_text": "1,846 veh/h",
+                "fontSize": 10,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sb": {
+                "component": "drawText",
+                "x": 310,
+                "y": 80,
+                "_text": "Southbound · 421",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "sbC": {
+                "component": "drawText",
+                "x": 310,
+                "y": 98,
+                "_text": "L 42 · T 318 · R 61",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "nb": {
+                "component": "drawText",
+                "x": 210,
+                "y": 440,
+                "_text": "Northbound · 398",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "nbC": {
+                "component": "drawText",
+                "x": 210,
+                "y": 458,
+                "_text": "L 55 · T 290 · R 53",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "wb": {
+                "component": "drawText",
+                "x": 500,
+                "y": 180,
+                "_text": "Westbound · 562",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "wbC": {
+                "component": "drawText",
+                "x": 500,
+                "y": 198,
+                "_text": "L 88 · T 402 · R 72",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "eb": {
+                "component": "drawText",
+                "x": 20,
+                "y": 330,
+                "_text": "Eastbound · 465",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "ebC": {
+                "component": "drawText",
+                "x": 20,
+                "y": 348,
+                "_text": "L 36 · T 371 · R 58",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "peak": {
+                "component": "drawText",
+                "x": 310,
+                "y": 470,
+                "_text": "AM peak 07:30–08:30",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Entering",
+            "value": 1846,
+            "_unit": "veh/h"
+          },
+          "phf": {
+            "component": "stat",
+            "_label": "Peak hour factor",
+            "value": 0.91,
+            "format": "number",
+            "fractionDigits": 2
+          },
+          "heavy": {
+            "component": "stat",
+            "_label": "Heavy vehicles",
+            "value": 0.04,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The intersection and counts"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Entering, peak hour factor, heavy vehicles"
+    },
+    {
+      "path": "children.filters.children.peak.value",
+      "description": "The peak hour shown"
+    }
+  ],
+  "summary": "Turning movement counts at an intersection: left, through and right for each approach in the peak hour",
+  "category": "graphics",
+  "purposes": [
+    "show turning movement counts at an intersection",
+    "compare peak hour volumes by approach",
+    "record left, through and right turns by leg"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2d72a1296916d4446b17e9b2976ac255097860ed519aa0ca7b23d556a755c9e2"
+  }
+}

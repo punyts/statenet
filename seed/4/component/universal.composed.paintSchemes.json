@@ -1,0 +1,197 @@
+{
+  "@part": {
+    "id": "22de5593-164b-57c2-951e-b307de314314",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Paint schemes"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "4 bodies · 22 schemes"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "body": {
+            "component": "selectField",
+            "_label": "Body",
+            "options": {
+              "all": {
+                "_label": "All bodies"
+              },
+              "crank": {
+                "_label": "Crankbait 2.5"
+              },
+              "jerk": {
+                "_label": "Jerkbait 110"
+              },
+              "pop": {
+                "_label": "Popper"
+              },
+              "spoon": {
+                "_label": "Spoon"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "scheme": {
+            "_title": "Scheme",
+            "field": "scheme"
+          },
+          "body": {
+            "_title": "Body",
+            "field": "body"
+          },
+          "colours": {
+            "_title": "Colours",
+            "field": "colours",
+            "width": "2fr"
+          },
+          "finish": {
+            "_title": "Finish",
+            "field": "finish"
+          },
+          "run": {
+            "_title": "Next run",
+            "field": "run",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Scheme",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "scheme": "Ghost Shad",
+            "body": "Jerkbait 110",
+            "colours": "Pearl, chartreuse back",
+            "finish": "Translucent",
+            "run": 120,
+            "status": "Best seller",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "scheme": "Red Craw",
+            "body": "Crankbait 2.5",
+            "colours": "Red, orange belly, black dots",
+            "finish": "Gloss",
+            "run": 200,
+            "status": "In stock",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "scheme": "Bone",
+            "body": "Popper",
+            "colours": "Bone white, red throat",
+            "finish": "Matte",
+            "run": 80,
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "scheme": "Firetiger",
+            "body": "Crankbait 2.5",
+            "colours": "Chartreuse, black bars, orange",
+            "finish": "Gloss",
+            "run": 0,
+            "status": "Retired",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a scheme",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Schemes: records { id, scheme, body, colours, finish, run, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a scheme"
+    }
+  ],
+  "summary": "Fishing lure paint schemes: the colours, finish and eyes for each lure body, and how many of each run",
+  "category": "data",
+  "purposes": [
+    "keep the paint schemes of each fishing lure body",
+    "plan a run of painted fishing lures",
+    "see which fishing lure colours sell"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0137a9e09dc61b7c9cdfec2b986147eaecee2ed8ed5f83e54918de650de60bc7"
+  }
+}

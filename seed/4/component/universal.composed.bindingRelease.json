@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "d93f857a-7a0c-5124-a688-be61cee55b7d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Binding release check"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ticket 4471 · Alpenrise 170 cm skis"
+          }
+        }
+      },
+      "skier": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "height": {
+            "component": "numberField",
+            "_label": "Height, in",
+            "value": 69
+          },
+          "weight": {
+            "component": "numberField",
+            "_label": "Weight, lb",
+            "value": 172
+          },
+          "age": {
+            "component": "numberField",
+            "_label": "Age",
+            "value": 34
+          },
+          "type": {
+            "component": "selectField",
+            "_label": "Skier type",
+            "options": {
+              "one": {
+                "_label": "Type 1, cautious"
+              },
+              "two": {
+                "_label": "Type 2, moderate"
+              },
+              "three": {
+                "_label": "Type 3, aggressive"
+              }
+            },
+            "value": "two"
+          },
+          "sole": {
+            "component": "numberField",
+            "_label": "Boot sole length, mm",
+            "value": 305
+          },
+          "boot": {
+            "component": "textField",
+            "_label": "Boot",
+            "value": "Granite Peak 110"
+          }
+        }
+      },
+      "result": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "din": {
+            "component": "stat",
+            "_label": "Release value",
+            "value": 7,
+            "fractionDigits": 1
+          },
+          "toe": {
+            "component": "stat",
+            "_label": "Toe test",
+            "value": 7.5,
+            "fractionDigits": 1
+          },
+          "heel": {
+            "component": "stat",
+            "_label": "Heel test",
+            "value": 7,
+            "fractionDigits": 1
+          }
+        }
+      },
+      "test": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "inRange": {
+            "component": "checkField",
+            "_label": "Both tests within the allowed range",
+            "checked": true
+          },
+          "forward": {
+            "component": "checkField",
+            "_label": "Forward pressure set",
+            "checked": true
+          },
+          "brake": {
+            "component": "checkField",
+            "_label": "Ski brakes clear the base",
+            "checked": true
+          }
+        }
+      },
+      "sign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "tech": {
+            "component": "textField",
+            "_label": "Technician",
+            "value": "K. Brandt"
+          },
+          "skier": {
+            "component": "textField",
+            "_label": "Skier signature",
+            "value": ""
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the check",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.skier.children",
+      "description": "The skier"
+    },
+    {
+      "path": "children.result.children",
+      "description": "Release value and tests"
+    },
+    {
+      "path": "children.test.children",
+      "description": "Bench checks"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the check"
+    }
+  ],
+  "summary": "A ski binding release check: the skier's height, weight, age, type and boot sole set the DIN, then a tested release",
+  "category": "forms",
+  "purposes": [
+    "set a ski binding release value for a skier",
+    "record a binding release test on the tune bench",
+    "have a skier sign the binding release form"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:08a32d9ed009b1083e6e1dea0ca79a1eb3624f3c0df36607990ad3a36f3f7ad2"
+  }
+}

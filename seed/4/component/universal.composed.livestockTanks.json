@@ -1,0 +1,274 @@
+{
+  "@part": {
+    "id": "5d08a02d-6fc4-5bc5-b4ee-f2b51db37e82",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fish room · livestock tanks"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "42 tanks · last walk-through 09:15"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "sale": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "31 for sale"
+          },
+          "q": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "8 in quarantine"
+          },
+          "sick": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 treating"
+          },
+          "empty": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "1 empty"
+          }
+        }
+      },
+      "tanks": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "a1": {
+            "component": "card",
+            "_title": "A1 · Cardinal tetras",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "n": {
+                "component": "stat",
+                "_label": "Count",
+                "value": 48
+              },
+              "q": {
+                "component": "stat",
+                "_label": "Days in",
+                "value": 12,
+                "_unit": "days"
+              },
+              "s": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "For sale"
+              }
+            }
+          },
+          "a2": {
+            "component": "card",
+            "_title": "A2 · Bristlenose pleco",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "n": {
+                "component": "stat",
+                "_label": "Count",
+                "value": 9
+              },
+              "q": {
+                "component": "stat",
+                "_label": "Days in",
+                "value": 3,
+                "_unit": "days"
+              },
+              "s": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "Quarantine"
+              }
+            }
+          },
+          "a3": {
+            "component": "card",
+            "_title": "A3 · Honey gourami",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "n": {
+                "component": "stat",
+                "_label": "Count",
+                "value": 14
+              },
+              "q": {
+                "component": "stat",
+                "_label": "Days in",
+                "value": 8,
+                "_unit": "days"
+              },
+              "s": {
+                "component": "badge",
+                "tone": "danger",
+                "_text": "Ich treatment"
+              }
+            }
+          },
+          "b1": {
+            "component": "card",
+            "_title": "B1 · Clownfish pair",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "n": {
+                "component": "stat",
+                "_label": "Count",
+                "value": 6
+              },
+              "q": {
+                "component": "stat",
+                "_label": "Days in",
+                "value": 21,
+                "_unit": "days"
+              },
+              "s": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "For sale"
+              }
+            }
+          },
+          "b2": {
+            "component": "card",
+            "_title": "B2 · Yellow tang",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "n": {
+                "component": "stat",
+                "_label": "Count",
+                "value": 3
+              },
+              "q": {
+                "component": "stat",
+                "_label": "Days in",
+                "value": 5,
+                "_unit": "days"
+              },
+              "s": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "Quarantine"
+              }
+            }
+          },
+          "b3": {
+            "component": "card",
+            "_title": "B3 · Corydoras",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "n": {
+                "component": "stat",
+                "_label": "Count",
+                "value": 22
+              },
+              "q": {
+                "component": "stat",
+                "_label": "Days in",
+                "value": 15,
+                "_unit": "days"
+              },
+              "s": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "For sale"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "walk": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a walk-through",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Tanks by state"
+    },
+    {
+      "path": "children.tanks.children",
+      "description": "The tanks"
+    },
+    {
+      "path": "children.actions.children.walk.on.press",
+      "description": "Start a walk-through"
+    }
+  ],
+  "summary": "An aquarium store's fish room: each livestock tank with its species, count, days in quarantine and health",
+  "category": "data",
+  "purposes": [
+    "see aquarium store livestock tank by tank",
+    "track fish quarantine days before sale",
+    "flag sick fish tanks in the store fish room"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:afc3db0881e26761f069aff384701614e3e6e8bf85dcd9fc0142c19d0bb2ff6f"
+  }
+}

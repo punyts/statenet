@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "675f8705-8b1f-53e0-91ff-e074e92724a3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Home exercises · week 6"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Patient: O. Lindgren, age 9 · next visit 21 Dec"
+          }
+        }
+      },
+      "done": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "days": {
+            "component": "stat",
+            "_label": "Days done",
+            "value": 5,
+            "_unit": "of 7"
+          },
+          "rate": {
+            "component": "stat",
+            "_label": "Exercises done",
+            "value": 0.8,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "exercises": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "e1": {
+            "component": "checkField",
+            "_label": "Pencil push-ups, 3 sets of 10 · 5 of 7 days",
+            "checked": true
+          },
+          "e2": {
+            "component": "checkField",
+            "_label": "Brock string, 5 minutes · 6 of 7 days",
+            "checked": true
+          },
+          "e3": {
+            "component": "checkField",
+            "_label": "Hart chart saccades, 2 rounds · 4 of 7 days",
+            "checked": true
+          },
+          "e4": {
+            "component": "checkField",
+            "_label": "Tracking worksheet · 2 of 7 days",
+            "checked": false
+          },
+          "e5": {
+            "component": "checkField",
+            "_label": "Eye-hand ball toss, 5 minutes · 5 of 7 days",
+            "checked": true
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Parent notes",
+        "rows": 2,
+        "value": "Brock string is easier now. Worksheet causes headaches after 5 minutes."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the therapist",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.done.children",
+      "description": "Days and share done"
+    },
+    {
+      "path": "children.exercises.children",
+      "description": "The exercises"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Parent notes"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the therapist"
+    }
+  ],
+  "summary": "Vision therapy home exercises for the week: each exercise with the days done and the parent's notes",
+  "category": "forms",
+  "purposes": [
+    "assign vision therapy exercises to do at home",
+    "tick off vision exercises done each day",
+    "see how often a patient did home exercises"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:45a39e23958bee27cc6f6a66bbd849a9f40dc84afee0d895b7959e3f56b0ad8a"
+  }
+}

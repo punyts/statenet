@@ -1,0 +1,186 @@
+{
+  "@part": {
+    "id": "a9aeac5b-2f0a-5d27-b5b6-694c474b9195",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pickups · The Lantern Keeper"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Narrator E. Vasquez · pickup session Thu 17 Dec, 10:00"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "open": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "7 to record"
+          },
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "12 recorded"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ch": {
+            "_title": "Chapter",
+            "field": "ch"
+          },
+          "at": {
+            "_title": "Timecode",
+            "field": "at"
+          },
+          "line": {
+            "_title": "Line",
+            "field": "line",
+            "width": "2fr"
+          },
+          "reason": {
+            "_title": "Reason",
+            "field": "reason"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ch": "Ch 11",
+            "at": "18:03",
+            "line": "\"…and Aoife lit the second lamp.\"",
+            "reason": "Name pronounced wrong",
+            "status": "To record",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "ch": "Ch 14",
+            "at": "06:47",
+            "line": "\"The tide came in twice that night.\"",
+            "reason": "Word skipped",
+            "status": "To record",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "ch": "Ch 15",
+            "at": "21:30",
+            "line": "\"Halloran's boat was gone.\"",
+            "reason": "Stomach noise",
+            "status": "To record",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "ch": "Ch 19",
+            "at": "02:12",
+            "line": "\"Not the lighthouse,\" she said.",
+            "reason": "Character voice off",
+            "status": "To record",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "ch": "Ch 9",
+            "at": "13:55",
+            "line": "\"…forty-one steps to the top.\"",
+            "reason": "Number misread",
+            "status": "Recorded",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to the narrator",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book the session",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Pickup lines: records { id, ch, at, line, reason, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Book the session"
+    }
+  ],
+  "summary": "Audiobook pickups to record: each line to re-read by chapter and timecode, the reason and the session",
+  "category": "data",
+  "purposes": [
+    "list audiobook pickups for the narrator",
+    "book a pickup session for flagged audiobook lines",
+    "track audiobook pickups through re-recording"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e2ee2659e35dcc2afc5a4d09ea0b809703e8db0b2b17f148a108bf2eb14a97a4"
+  }
+}

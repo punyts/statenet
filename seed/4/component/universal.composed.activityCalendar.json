@@ -1,0 +1,116 @@
+{
+  "@part": {
+    "id": "29d17aa2-9d20-5770-a215-bb617034c817",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "December · Maple Street Senior Center"
+          },
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the calendar",
+            "icon": "printer"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add an activity",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "a1",
+            "title": "Chair yoga",
+            "kind": "class",
+            "start": "2026-12-02",
+            "end": "2026-12-02"
+          },
+          {
+            "id": "a2",
+            "title": "Flu shot clinic",
+            "kind": "clinic",
+            "start": "2026-12-04",
+            "end": "2026-12-04"
+          },
+          {
+            "id": "a3",
+            "title": "Trip · holiday lights",
+            "kind": "trip",
+            "start": "2026-12-10",
+            "end": "2026-12-10"
+          },
+          {
+            "id": "a4",
+            "title": "Tablet help",
+            "kind": "class",
+            "start": "2026-12-15",
+            "end": "2026-12-15"
+          },
+          {
+            "id": "a5",
+            "title": "Holiday lunch",
+            "kind": "meal",
+            "start": "2026-12-18",
+            "end": "2026-12-18"
+          },
+          {
+            "id": "a6",
+            "title": "Bingo afternoon",
+            "kind": "social",
+            "start": "2026-12-22",
+            "end": "2026-12-22"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Activities: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add an activity"
+    }
+  ],
+  "summary": "A senior center's activity calendar for the month: classes, trips, clinics and meals, coloured by kind",
+  "category": "data",
+  "purposes": [
+    "plan a senior center's monthly activities",
+    "show seniors the classes and trips this month",
+    "book the senior center hall for an event"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:92887f614f15d20fd41241630560907bdd7706fae47c8172047cf7f96f2c75e3"
+  }
+}

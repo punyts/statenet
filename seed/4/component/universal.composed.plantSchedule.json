@@ -1,0 +1,155 @@
+{
+  "@part": {
+    "id": "cea2e8fc-2fa1-515f-9d7b-faf0dc568402",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Plant schedule · Fulton Branch Library"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sheet L-201 · 4 species, 46 plants"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "key": {
+            "_title": "Key",
+            "field": "key"
+          },
+          "botanical": {
+            "_title": "Botanical name",
+            "field": "botanical",
+            "width": "2fr"
+          },
+          "common": {
+            "_title": "Common name",
+            "field": "common"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "spacing": {
+            "_title": "Spacing",
+            "field": "spacing"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "key": "AR",
+            "botanical": "Acer rubrum 'October Glory'",
+            "common": "Red maple",
+            "size": "2½ in cal.",
+            "spacing": "As shown",
+            "qty": 2
+          },
+          {
+            "id": "r2",
+            "key": "IG",
+            "botanical": "Ilex glabra 'Shamrock'",
+            "common": "Inkberry holly",
+            "size": "3 gal",
+            "spacing": "40 in",
+            "qty": 5
+          },
+          {
+            "id": "r3",
+            "key": "HQ",
+            "botanical": "Hydrangea quercifolia",
+            "common": "Oakleaf hydrangea",
+            "size": "5 gal",
+            "spacing": "48 in",
+            "qty": 4
+          },
+          {
+            "id": "r4",
+            "key": "NC",
+            "botanical": "Nepeta × faassenii",
+            "common": "Catmint",
+            "size": "1 gal",
+            "spacing": "32 in",
+            "qty": 6
+          },
+          {
+            "id": "r5",
+            "key": "PV",
+            "botanical": "Panicum virgatum",
+            "common": "Switchgrass",
+            "size": "1 gal",
+            "spacing": "30 in",
+            "qty": 5
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export to the bid",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Plants: records { id, key, botanical, common, size, spacing, qty }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Export to the bid"
+    }
+  ],
+  "summary": "The plant schedule of a landscape plan: each key with its botanical and common name, size, spacing and count",
+  "category": "data",
+  "purposes": [
+    "list plants by key on a landscape plant schedule",
+    "count plants for a landscape bid",
+    "specify plant sizes and spacing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:47ff0419e67598552974d5b06167300ed3e53e76e587d2ed8ee6febd8513cc14"
+  }
+}

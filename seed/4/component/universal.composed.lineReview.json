@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "d6b138f4-3d0b-516a-8212-5f684ea0dea4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Line review · Spring 2027 Easter"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "18 cards · review closes 8 Jan"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "concept": {
+            "_title": "Concept"
+          },
+          "copy": {
+            "_title": "Copy"
+          },
+          "art": {
+            "_title": "Art"
+          },
+          "approved": {
+            "_title": "Approved"
+          }
+        },
+        "records": [
+          {
+            "id": "k1",
+            "column": "concept",
+            "title": "E27-014 · Bunny in rain boots",
+            "detail": "Humor · for kids",
+            "badge": "New",
+            "tone": "neutral"
+          },
+          {
+            "id": "k2",
+            "column": "copy",
+            "title": "E27-006 · Spring blessings",
+            "detail": "Verse too long for the front",
+            "badge": "Rewrite",
+            "tone": "warning"
+          },
+          {
+            "id": "k3",
+            "column": "copy",
+            "title": "E27-009 · For my grandson",
+            "detail": "Inside verse in review",
+            "badge": "Editor",
+            "tone": "info"
+          },
+          {
+            "id": "k4",
+            "column": "art",
+            "title": "E27-002 · Lilies, foil",
+            "detail": "Foil plate proof due 18 Dec",
+            "badge": "Foil",
+            "tone": "info"
+          },
+          {
+            "id": "k5",
+            "column": "art",
+            "title": "E27-011 · Pastel eggs",
+            "detail": "Colours too close to 2026",
+            "badge": "Redo",
+            "tone": "danger"
+          },
+          {
+            "id": "k6",
+            "column": "approved",
+            "title": "E27-001 · He is risen",
+            "detail": "Religious · $4.99",
+            "badge": "Approved",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a concept",
+            "icon": "plus"
+          },
+          "close": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the review",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Cards: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.close.on.press",
+      "description": "Close the review"
+    }
+  ],
+  "summary": "A new greeting card line moving through review: concepts, copy, art, final and approved, with each card's state",
+  "category": "data",
+  "purposes": [
+    "move greeting card designs through line review",
+    "see which greeting cards need copy or art changes",
+    "approve a greeting card line for print"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b7fe7971c4a5d549b57ac5e24feab15f04a4a777e7ee243934240fe23b817eeb"
+  }
+}

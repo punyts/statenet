@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "524e7821-f1a1-555b-a18c-b54fb65920cc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Project kits"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "12 kits · 3 low"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "craft": {
+            "component": "selectField",
+            "_label": "Craft",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "knit": {
+                "_label": "Knitting"
+              },
+              "crochet": {
+                "_label": "Crochet"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "kit": {
+            "_title": "Kit",
+            "field": "kit",
+            "width": "2fr"
+          },
+          "yarn": {
+            "_title": "Yarn",
+            "field": "yarn",
+            "width": "2fr"
+          },
+          "skeins": {
+            "_title": "Skeins",
+            "field": "skeins"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "shelf": {
+            "_title": "On shelf",
+            "field": "shelf",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "kit": "Harbor cowl",
+            "yarn": "Driftwood DK, Sea Glass",
+            "skeins": "2",
+            "price": 58,
+            "shelf": 9,
+            "status": "Stocked",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "kit": "Fireside raglan",
+            "yarn": "Hearthwool worsted, Ember",
+            "skeins": "S 5 · M 6 · L 7",
+            "price": 142,
+            "shelf": 2,
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "kit": "Granny square throw",
+            "yarn": "Meadow cotton, 6 colours",
+            "skeins": "12",
+            "price": 118,
+            "shelf": 4,
+            "status": "Stocked",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "kit": "First socks",
+            "yarn": "Pathway fingering, Moss",
+            "skeins": "1",
+            "price": 34,
+            "shelf": 1,
+            "status": "Low",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print kit cards",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Make a kit",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Kits: records { id, kit, yarn, skeins, price, shelf, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Make a kit"
+    }
+  ],
+  "summary": "Yarn shop project kits: the pattern, the yarn and skeins in each size, the price and kits on the shelf",
+  "category": "data",
+  "purposes": [
+    "sell knitting project kits with pattern and yarn",
+    "count skeins needed for a kit by size",
+    "restock yarn shop kits before they sell out"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ec44436a3895bee780029e8269dc952b27342e4bde3ffdfee7ae1dcbf445185"
+  }
+}

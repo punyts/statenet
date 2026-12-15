@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "fe92c0c9-a1b4-5737-a12e-5673cdc778ce",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Standing orders · flour and sugar"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Route 3 · week of 14 Dec"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "cust": {
+            "component": "stat",
+            "_label": "Customers",
+            "value": 6
+          },
+          "cases": {
+            "component": "stat",
+            "_label": "Cases this week",
+            "value": 214
+          },
+          "changed": {
+            "component": "stat",
+            "_label": "Changed this week",
+            "value": 2
+          }
+        }
+      },
+      "grid": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "customer": {
+            "_title": "Customer",
+            "field": "customer",
+            "width": "2fr"
+          },
+          "mon": {
+            "_title": "Mon",
+            "field": "mon",
+            "format": "number",
+            "align": "end"
+          },
+          "tue": {
+            "_title": "Tue",
+            "field": "tue",
+            "format": "number",
+            "align": "end"
+          },
+          "wed": {
+            "_title": "Wed",
+            "field": "wed",
+            "format": "number",
+            "align": "end"
+          },
+          "thu": {
+            "_title": "Thu",
+            "field": "thu",
+            "format": "number",
+            "align": "end"
+          },
+          "fri": {
+            "_title": "Fri",
+            "field": "fri",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "customer": "Rye & Ember Bakery",
+            "mon": 8,
+            "tue": 0,
+            "wed": 8,
+            "thu": 0,
+            "fri": 10
+          },
+          {
+            "id": "r2",
+            "customer": "Milltown Donuts",
+            "mon": 12,
+            "tue": 12,
+            "wed": 12,
+            "thu": 12,
+            "fri": 14
+          },
+          {
+            "id": "r3",
+            "customer": "Cobble Lane Café",
+            "mon": 2,
+            "tue": 0,
+            "wed": 2,
+            "thu": 0,
+            "fri": 2
+          },
+          {
+            "id": "r4",
+            "customer": "St. Agnes School Kitchen",
+            "mon": 6,
+            "tue": 6,
+            "wed": 6,
+            "thu": 6,
+            "fri": 0
+          },
+          {
+            "id": "r5",
+            "customer": "Brightloaf Wholesale",
+            "mon": 20,
+            "tue": 0,
+            "wed": 20,
+            "thu": 0,
+            "fri": 24
+          },
+          {
+            "id": "r6",
+            "customer": "Paloma Panadería",
+            "mon": 5,
+            "tue": 5,
+            "wed": 5,
+            "thu": 5,
+            "fri": 8
+          }
+        ]
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Holiday change",
+        "_text": "Brightloaf doubles Friday for the holiday week only."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "change": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Change this week"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the grid",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Customers, cases, changes"
+    },
+    {
+      "path": "children.grid.items",
+      "description": "Cases by weekday: records { id, customer, mon, tue, wed, thu, fri }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the grid"
+    }
+  ],
+  "summary": "A bakery supply standing order grid: each customer's usual cases by weekday, with this week's changes",
+  "category": "data",
+  "purposes": [
+    "set bakery customers' standing orders by weekday",
+    "change one week of a standing bakery order",
+    "total cases of flour and supplies per route day"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:48acc56a58cfab7b0711f6e590a8c29058f367784e77c3a6fa1fc689d8b98c04"
+  }
+}
