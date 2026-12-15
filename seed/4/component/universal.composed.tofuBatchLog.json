@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "ec5ca488-1695-560b-b849-e0e6ef42f6d1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Batch log · Tuesday 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Little Lotus Tofu · 4 batches · organic beans lot B-77"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Batches",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Blocks",
+            "value": 316
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Beans",
+            "value": 88,
+            "_unit": "kg"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "batch": {
+            "_title": "Batch",
+            "field": "batch"
+          },
+          "style": {
+            "_title": "Style",
+            "field": "style",
+            "width": "2fr"
+          },
+          "beans": {
+            "_title": "Beans, kg",
+            "field": "beans",
+            "format": "number",
+            "align": "end"
+          },
+          "brix": {
+            "_title": "Brix",
+            "field": "brix"
+          },
+          "coag": {
+            "_title": "Coagulant",
+            "field": "coag"
+          },
+          "press": {
+            "_title": "Press",
+            "field": "press"
+          },
+          "blocks": {
+            "_title": "Blocks",
+            "field": "blocks",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "batch": "T-1215-1",
+            "style": "Firm",
+            "beans": 22,
+            "brix": "12.1",
+            "coag": "Nigari",
+            "press": "25 min",
+            "blocks": 84,
+            "status": "Packed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "batch": "T-1215-2",
+            "style": "Extra firm",
+            "beans": 22,
+            "brix": "12.4",
+            "coag": "Nigari",
+            "press": "40 min",
+            "blocks": 72,
+            "status": "Packed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "batch": "T-1215-3",
+            "style": "Silken",
+            "beans": 20,
+            "brix": "11.8",
+            "coag": "GDL",
+            "press": "—",
+            "blocks": 96,
+            "status": "Cooling",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "batch": "T-1215-4",
+            "style": "Firm",
+            "beans": 24,
+            "brix": "10.9",
+            "coag": "Nigari",
+            "press": "25 min",
+            "blocks": 64,
+            "status": "Low Brix · hold",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a batch",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Batches, Blocks, Beans"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Batches: records { id, batch, style, beans, brix, coag, press, blocks, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Start a batch"
+    }
+  ],
+  "summary": "A tofu batch log: soybeans soaked, soy milk Brix, coagulant, press time and blocks made for each batch",
+  "category": "data",
+  "purposes": [
+    "log each tofu batch from soak to press",
+    "check soy milk Brix before coagulating",
+    "trace tofu blocks back to their batch"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f91a644d455d1d5770b3a3d0a2205714df39dbf148288e4f21d39904cf44c2f6"
+  }
+}

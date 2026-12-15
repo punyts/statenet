@@ -1,0 +1,240 @@
+{
+  "@part": {
+    "id": "08906210-793b-5a28-9302-eb09dbe2f813",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ferment log · tanks 1–3"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sour Barrel Pickle Co. · packed 1 Dec · safe below 4.6"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "day",
+        "_title": "pH by day",
+        "series": {
+          "t1": {
+            "field": "t1",
+            "_label": "Tank 1 · dill"
+          },
+          "t2": {
+            "field": "t2",
+            "_label": "Tank 2 · half-sour"
+          },
+          "t3": {
+            "field": "t3",
+            "_label": "Tank 3 · garlic dill"
+          },
+          "done": {
+            "field": "done",
+            "_label": "Done at 3.5"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "day": "Day 0",
+            "t1": 5.8,
+            "t2": 5.9,
+            "t3": 5.8,
+            "done": 3.5
+          },
+          {
+            "id": "d2",
+            "day": "Day 2",
+            "t1": 4.9,
+            "t2": 5.2,
+            "t3": 5,
+            "done": 3.5
+          },
+          {
+            "id": "d3",
+            "day": "Day 4",
+            "t1": 4.3,
+            "t2": 4.8,
+            "t3": 4.5,
+            "done": 3.5
+          },
+          {
+            "id": "d4",
+            "day": "Day 7",
+            "t1": 3.9,
+            "t2": 4.4,
+            "t3": 4,
+            "done": 3.5
+          },
+          {
+            "id": "d5",
+            "day": "Day 10",
+            "t1": 3.6,
+            "t2": 4.1,
+            "t3": 3.7,
+            "done": 3.5
+          },
+          {
+            "id": "d6",
+            "day": "Day 14",
+            "t1": 3.4,
+            "t2": 3.9,
+            "t3": 3.5,
+            "done": 3.5
+          }
+        ],
+        "min": 3
+      },
+      "today": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tank": {
+            "_title": "Tank",
+            "field": "tank"
+          },
+          "ph": {
+            "_title": "pH",
+            "field": "ph",
+            "format": "number",
+            "align": "end"
+          },
+          "temp": {
+            "_title": "Temp",
+            "field": "temp"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tank": "Tank 1",
+            "ph": 3.4,
+            "temp": "68 °F",
+            "note": "Done · pack Wednesday"
+          },
+          {
+            "id": "r2",
+            "tank": "Tank 2",
+            "ph": 3.9,
+            "temp": "66 °F",
+            "note": "Half-sour: pull now"
+          },
+          {
+            "id": "r3",
+            "tank": "Tank 3",
+            "ph": 3.5,
+            "temp": "68 °F",
+            "note": "Done tomorrow"
+          }
+        ]
+      },
+      "form": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "tank": {
+            "component": "selectField",
+            "_label": "Tank",
+            "options": {
+              "ta": {
+                "_label": "Tank 1"
+              },
+              "tb": {
+                "_label": "Tank 2"
+              },
+              "tc": {
+                "_label": "Tank 3"
+              }
+            },
+            "value": "tc"
+          },
+          "ph": {
+            "component": "numberField",
+            "_label": "pH",
+            "value": 3.5
+          },
+          "temp": {
+            "component": "numberField",
+            "_label": "Temp, °F",
+            "value": 68
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record the reading",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "pH by day: records { id, day, t1, t2, t3, done }"
+    },
+    {
+      "path": "children.today.items",
+      "description": "Readings: records { id, tank, ph, temp, note }"
+    },
+    {
+      "path": "children.form.children",
+      "description": "A new reading"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Record the reading"
+    }
+  ],
+  "summary": "A pickle fermentation log: pH by day for each tank charted down to done, with the day's readings",
+  "category": "data",
+  "purposes": [
+    "chart pH dropping in pickle fermentation tanks",
+    "record daily pH and temperature for each tank",
+    "show a pickle tank passed the safe pH"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0b24252de61d3bee4d7de17d7e98a9993d008c4007b92a82b278500439ddba73"
+  }
+}

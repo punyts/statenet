@@ -1,0 +1,385 @@
+{
+  "@part": {
+    "id": "3f341ad0-d085-53b8-a7c9-382a78bde0e4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ramp check · side entrance, Brookfield Library"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Measured 11 Dec by A. Moreno"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "rise": {
+            "component": "stat",
+            "_label": "Rise",
+            "value": 28,
+            "_unit": "in"
+          },
+          "run": {
+            "component": "stat",
+            "_label": "Run",
+            "value": 312,
+            "_unit": "in"
+          },
+          "slope": {
+            "component": "stat",
+            "_label": "Slope",
+            "value": 0.09,
+            "format": "percent",
+            "fractionDigits": 1
+          },
+          "limit": {
+            "component": "stat",
+            "_label": "Limit",
+            "value": 0.0833,
+            "format": "percent",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Ramp section",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 740,
+              "height": 320
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "body": {
+                "component": "polyline",
+                "points": [
+                  [
+                    40,
+                    250
+                  ],
+                  [
+                    130,
+                    250
+                  ],
+                  [
+                    530,
+                    160
+                  ],
+                  [
+                    620,
+                    160
+                  ],
+                  [
+                    620,
+                    250
+                  ],
+                  [
+                    40,
+                    250
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2,
+                "fill": "{color.surface.sunken}"
+              },
+              "ground": {
+                "component": "line",
+                "points": [
+                  [
+                    20,
+                    250
+                  ],
+                  [
+                    640,
+                    250
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "door": {
+                "component": "rect",
+                "x": 620,
+                "y": 70,
+                "width": 14,
+                "height": 90,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "doorT": {
+                "component": "drawText",
+                "x": 612,
+                "y": 90,
+                "_text": "Door",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "slope": {
+                "component": "drawText",
+                "x": 280,
+                "y": 170,
+                "_text": "Slope 1:11.1 · 9.0 %",
+                "fontSize": 12,
+                "fill": "{color.danger.base}",
+                "anchor": "middle"
+              },
+              "run": {
+                "component": "line",
+                "points": [
+                  [
+                    130,
+                    285
+                  ],
+                  [
+                    530,
+                    285
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5
+              },
+              "runA": {
+                "component": "line",
+                "points": [
+                  [
+                    130,
+                    278
+                  ],
+                  [
+                    130,
+                    292
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5
+              },
+              "runB": {
+                "component": "line",
+                "points": [
+                  [
+                    530,
+                    278
+                  ],
+                  [
+                    530,
+                    292
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5
+              },
+              "runT": {
+                "component": "drawText",
+                "x": 330,
+                "y": 304,
+                "_text": "Run 26 ft · 312 in",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "rise": {
+                "component": "line",
+                "points": [
+                  [
+                    650,
+                    160
+                  ],
+                  [
+                    650,
+                    250
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5
+              },
+              "riseA": {
+                "component": "line",
+                "points": [
+                  [
+                    643,
+                    160
+                  ],
+                  [
+                    657,
+                    160
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5
+              },
+              "riseB": {
+                "component": "line",
+                "points": [
+                  [
+                    643,
+                    250
+                  ],
+                  [
+                    657,
+                    250
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1.5
+              },
+              "riseT": {
+                "component": "drawText",
+                "x": 664,
+                "y": 209,
+                "_text": "Rise 28 in",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "lowT": {
+                "component": "drawText",
+                "x": 85,
+                "y": 272,
+                "_text": "Landing 60 in",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "topT": {
+                "component": "drawText",
+                "x": 575,
+                "y": 150,
+                "_text": "Landing 60 in",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Too steep",
+        "_text": "At 9.0 % the ramp exceeds 1:12 (8.33 %). A run of 336 in, or a lower rise, would meet it."
+      },
+      "checks": {
+        "component": "card",
+        "_title": "Other checks",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Landings at least 60 in long",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Handrails on both sides",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Edge protection",
+            "checked": false
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Clear width 36 in or more",
+            "checked": true
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the check",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Rise, run, slope and limit"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "The ramp in section"
+    },
+    {
+      "path": "children.alert",
+      "description": "The finding"
+    },
+    {
+      "path": "children.checks.children",
+      "description": "Other checks"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the check"
+    }
+  ],
+  "summary": "An accessibility ramp check: the ramp in section with rise, run, slope and landings measured against the limit",
+  "category": "graphics",
+  "purposes": [
+    "measure a ramp's rise, run and slope on site",
+    "compare a ramp slope with the 1:12 limit",
+    "record ramp landing lengths in an access audit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d2285348e77b0b48c450ce143a10bad1816c22d974886bdaa9e5d9b88e63f8d4"
+  }
+}

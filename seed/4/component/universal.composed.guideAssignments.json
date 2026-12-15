@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "29466efb-f03d-5263-a902-b3e3258b44e1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Guide assignments · Thursday 18 Jun"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Birch Point lodge · 5 guides · 5 boats"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Guests out",
+            "value": 11
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Guides",
+            "value": 5
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Shore lunch",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "party": {
+            "_title": "Party",
+            "field": "party",
+            "width": "2fr"
+          },
+          "guests": {
+            "_title": "Guests",
+            "field": "guests",
+            "format": "number",
+            "align": "end"
+          },
+          "guide": {
+            "_title": "Guide",
+            "field": "guide"
+          },
+          "boat": {
+            "_title": "Boat",
+            "field": "boat"
+          },
+          "water": {
+            "_title": "Water",
+            "field": "water"
+          },
+          "leaves": {
+            "_title": "Leaves",
+            "field": "leaves"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "party": "Whitaker party",
+            "guests": 3,
+            "guide": "Arne",
+            "boat": "Boat 1 · 18 ft",
+            "water": "North arm · walleye",
+            "leaves": "06:00",
+            "status": "Shore lunch",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "party": "Castellanos",
+            "guests": 2,
+            "guide": "Del",
+            "boat": "Boat 2 · 16 ft",
+            "water": "Pike bay",
+            "leaves": "06:30",
+            "status": "Shore lunch",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "party": "Novak and son",
+            "guests": 2,
+            "guide": "Marguerite",
+            "boat": "Boat 3 · 16 ft",
+            "water": "River mouth · smallmouth",
+            "leaves": "07:00",
+            "status": "Half day",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "party": "Ibarra party",
+            "guests": 3,
+            "guide": "Tomas",
+            "boat": "Boat 4 · 18 ft",
+            "water": "Outer islands · lake trout",
+            "leaves": "05:30",
+            "status": "Shore lunch",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "party": "Fraser",
+            "guests": 1,
+            "guide": "June",
+            "boat": "Boat 5 · 14 ft",
+            "water": "Fly-in lake",
+            "leaves": "07:30",
+            "status": "Floatplane 07:15",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the dock sheet",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign a guide",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Guests out, Guides, Shore lunch"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Parties: records { id, party, guests, guide, boat, water, leaves, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Assign a guide"
+    }
+  ],
+  "summary": "A fishing lodge's guide assignments for the day: each guest party with its guide, boat, water and departure",
+  "category": "data",
+  "purposes": [
+    "match lodge guests to fishing guides and boats",
+    "post the day's fishing guide assignments",
+    "keep a fishing guide from double-booking a boat"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:163dbf50816c0245672681464390e3b291c282adfa5ec888f7f499a63fbbd67b"
+  }
+}

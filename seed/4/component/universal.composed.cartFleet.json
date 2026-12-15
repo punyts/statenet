@@ -1,0 +1,259 @@
+{
+  "@part": {
+    "id": "b6ae4e73-1c9f-5a1f-bc07-806cee44f362",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cart fleet · Pine Hollow golf club"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "48 electric carts · serviced under contract"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "fleet": {
+            "component": "stat",
+            "_label": "Carts",
+            "value": 48
+          },
+          "ready": {
+            "component": "stat",
+            "_label": "Ready",
+            "value": 42
+          },
+          "down": {
+            "component": "stat",
+            "_label": "Down",
+            "value": 2
+          },
+          "due": {
+            "component": "stat",
+            "_label": "Service due",
+            "value": 4
+          }
+        }
+      },
+      "cards": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "bat": {
+            "component": "card",
+            "_title": "Battery packs",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "good": {
+                "component": "stat",
+                "_label": "Good",
+                "value": 36
+              },
+              "weak": {
+                "component": "stat",
+                "_label": "Weak",
+                "value": 10
+              },
+              "fail": {
+                "component": "stat",
+                "_label": "Failed",
+                "value": 2
+              },
+              "note": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Weak: under 80 % of rated capacity"
+              }
+            }
+          },
+          "svc": {
+            "component": "card",
+            "_title": "Service",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "done": {
+                "component": "stat",
+                "_label": "Serviced this quarter",
+                "value": 30
+              },
+              "due": {
+                "component": "stat",
+                "_label": "Due this month",
+                "value": 4
+              },
+              "next": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Next visit Tuesday 22 Dec"
+              }
+            }
+          },
+          "age": {
+            "component": "card",
+            "_title": "Fleet age",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "avg": {
+                "component": "stat",
+                "_label": "Average age",
+                "value": 4.2,
+                "_unit": "years",
+                "fractionDigits": 1
+              },
+              "old": {
+                "component": "stat",
+                "_label": "Over 6 years",
+                "value": 9
+              },
+              "note": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Replace 9 carts in the 2027 budget"
+              }
+            }
+          }
+        }
+      },
+      "down": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cart": {
+            "_title": "Cart",
+            "field": "cart"
+          },
+          "issue": {
+            "_title": "Issue",
+            "field": "issue",
+            "width": "2fr"
+          },
+          "since": {
+            "_title": "Down since",
+            "field": "since"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cart": "Cart 17",
+            "issue": "Pack failed · 2 batteries under 6 V",
+            "since": "12 Dec",
+            "status": "Batteries ordered",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "cart": "Cart 33",
+            "issue": "Brake cable snapped",
+            "since": "14 Dec",
+            "status": "In the shop",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "pull": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Pull a cart"
+          },
+          "book": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a service visit",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Carts, ready, down and due"
+    },
+    {
+      "path": "children.cards.children",
+      "description": "Batteries, service and age"
+    },
+    {
+      "path": "children.down.items",
+      "description": "Carts down: records { id, cart, issue, since, status, tone }"
+    },
+    {
+      "path": "children.actions.children.book.on.press",
+      "description": "Book a service visit"
+    }
+  ],
+  "summary": "A golf course's cart fleet: carts by battery health and service due, the carts down and the service plan",
+  "category": "data",
+  "purposes": [
+    "see a golf course's carts by battery health",
+    "plan golf cart service before the season",
+    "pull a golf cart with a weak battery pack"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1ff808092940ff09ad65a4a5aa8814abf0f0c4081b1ac8396d84fb665e4d007a"
+  }
+}

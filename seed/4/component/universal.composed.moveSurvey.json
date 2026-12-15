@@ -1,0 +1,277 @@
+{
+  "@part": {
+    "id": "6f391ac8-1ecf-5a50-b72c-4796b3f0c86a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Move survey · Lindqvist grand"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Surveyed 15 Dec by R. Tamura"
+          }
+        }
+      },
+      "piano": {
+        "component": "card",
+        "_title": "The piano",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "kind": {
+                "component": "selectField",
+                "_label": "Piano",
+                "options": {
+                  "upright": {
+                    "_label": "Upright"
+                  },
+                  "spinet": {
+                    "_label": "Spinet"
+                  },
+                  "baby": {
+                    "_label": "Baby grand"
+                  },
+                  "grand": {
+                    "_label": "Grand"
+                  }
+                },
+                "value": "grand"
+              },
+              "length": {
+                "component": "numberField",
+                "_label": "Length, ft",
+                "value": 7
+              },
+              "weight": {
+                "component": "numberField",
+                "_label": "Weight, lb",
+                "value": 750
+              }
+            }
+          }
+        }
+      },
+      "from": {
+        "component": "card",
+        "_title": "Pickup · 22 Larch St",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "stairs": {
+                "component": "numberField",
+                "_label": "Stairs",
+                "value": 12
+              },
+              "turns": {
+                "component": "numberField",
+                "_label": "Tight turns",
+                "value": 1
+              },
+              "door": {
+                "component": "numberField",
+                "_label": "Narrowest door, in",
+                "value": 34
+              }
+            }
+          },
+          "elevator": {
+            "component": "checkField",
+            "_label": "Elevator",
+            "checked": false
+          }
+        }
+      },
+      "to": {
+        "component": "card",
+        "_title": "Delivery · Hillview Apts, 4th floor",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "stairs": {
+                "component": "numberField",
+                "_label": "Stairs",
+                "value": 0
+              },
+              "turns": {
+                "component": "numberField",
+                "_label": "Tight turns",
+                "value": 2
+              },
+              "door": {
+                "component": "numberField",
+                "_label": "Narrowest door, in",
+                "value": 36
+              }
+            }
+          },
+          "elevator": {
+            "component": "checkField",
+            "_label": "Freight elevator, booked 10:00",
+            "checked": true
+          }
+        }
+      },
+      "crew": {
+        "component": "card",
+        "_title": "Crew and equipment",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "crew": {
+                "component": "numberField",
+                "_label": "Movers",
+                "value": 4
+              },
+              "board": {
+                "component": "selectField",
+                "_label": "Board",
+                "options": {
+                  "skid": {
+                    "_label": "Piano skid board"
+                  },
+                  "dolly": {
+                    "_label": "Dolly only"
+                  }
+                },
+                "value": "skid"
+              },
+              "legs": {
+                "component": "checkField",
+                "_label": "Remove the legs and lyre",
+                "checked": true
+              }
+            }
+          },
+          "note": {
+            "component": "textareaField",
+            "_label": "Notes",
+            "rows": 2,
+            "value": "Banister at the landing is loose: pad it. Freight elevator 7 ft deep."
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "draft": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save a draft"
+          },
+          "quote": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the quote",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.piano.children",
+      "description": "The piano"
+    },
+    {
+      "path": "children.from.children",
+      "description": "Pickup access"
+    },
+    {
+      "path": "children.to.children",
+      "description": "Delivery access"
+    },
+    {
+      "path": "children.crew.children",
+      "description": "Crew and equipment"
+    },
+    {
+      "path": "children.actions.children.quote.on.press",
+      "description": "Send the quote"
+    }
+  ],
+  "summary": "A piano move survey: the piano, the stairs and turns at pickup and delivery, the crew and equipment it needs",
+  "category": "forms",
+  "purposes": [
+    "survey a piano move before quoting it",
+    "count stairs and tight turns on a piano move",
+    "size the crew and dolly for a piano move"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ae38e5746d7f0ea2f79ba304c980c1255d0d476434a1894dcd4934e2e39f6841"
+  }
+}

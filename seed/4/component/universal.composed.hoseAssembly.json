@@ -1,0 +1,303 @@
+{
+  "@part": {
+    "id": "755ab87d-4f45-5e3c-98c3-6af9f409d183",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hose assembly · ticket H-5521"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Walk-in · loader boom cylinder"
+          }
+        }
+      },
+      "hose": {
+        "component": "card",
+        "_title": "Hose",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "type": {
+                "component": "selectField",
+                "_label": "Hose",
+                "options": {
+                  "sae2": {
+                    "_label": "1/2 in two-wire, 3,625 psi"
+                  },
+                  "sae4": {
+                    "_label": "1/2 in four-spiral, 6,000 psi"
+                  },
+                  "sae1": {
+                    "_label": "1/2 in one-wire, 2,275 psi"
+                  }
+                },
+                "value": "sae2"
+              },
+              "len": {
+                "component": "numberField",
+                "_label": "Overall length, in",
+                "value": 48
+              },
+              "sleeve": {
+                "component": "selectField",
+                "_label": "Sleeve",
+                "options": {
+                  "none": {
+                    "_label": "None"
+                  },
+                  "nylon": {
+                    "_label": "Nylon abrasion"
+                  },
+                  "spring": {
+                    "_label": "Spring guard"
+                  }
+                },
+                "value": "nylon"
+              }
+            }
+          }
+        }
+      },
+      "ends": {
+        "component": "card",
+        "_title": "Fittings and crimp",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 2,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "a": {
+                "component": "selectField",
+                "_label": "End A",
+                "options": {
+                  "jic": {
+                    "_label": "1/2 JIC female swivel"
+                  },
+                  "orfs": {
+                    "_label": "1/2 ORFS female"
+                  },
+                  "npt": {
+                    "_label": "1/2 NPT male"
+                  }
+                },
+                "value": "jic"
+              },
+              "b": {
+                "component": "selectField",
+                "_label": "End B",
+                "options": {
+                  "jic": {
+                    "_label": "1/2 JIC female swivel"
+                  },
+                  "orfs": {
+                    "_label": "1/2 ORFS female"
+                  },
+                  "npt": {
+                    "_label": "1/2 NPT male"
+                  }
+                },
+                "value": "npt"
+              }
+            }
+          },
+          "crimp": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "dia": {
+                "component": "numberField",
+                "_label": "Crimp diameter, mm",
+                "value": 25.6
+              },
+              "angle": {
+                "component": "numberField",
+                "_label": "Orientation, degrees",
+                "value": 0
+              },
+              "test": {
+                "component": "numberField",
+                "_label": "Proof test, psi",
+                "value": 7250
+              }
+            }
+          }
+        }
+      },
+      "bill": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Hose · 1/2 in two-wire, 48 in",
+            "qty": 1,
+            "price": 22.4
+          },
+          {
+            "id": "r2",
+            "item": "Fitting A · 1/2 JIC female swivel",
+            "qty": 1,
+            "price": 6.85
+          },
+          {
+            "id": "r3",
+            "item": "Fitting B · 1/2 NPT male",
+            "qty": 1,
+            "price": 4.9
+          },
+          {
+            "id": "r4",
+            "item": "Abrasion sleeve, 36 in",
+            "qty": 1,
+            "price": 7.2
+          },
+          {
+            "id": "r5",
+            "item": "Crimp and test labor",
+            "qty": 1,
+            "price": 18
+          }
+        ]
+      },
+      "total": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 1,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Total",
+            "value": 59.35,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "tag": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the hose tag",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Crimp and test",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.hose.children.pick.children",
+      "description": "Hose, length and sleeve"
+    },
+    {
+      "path": "children.ends.children",
+      "description": "Fittings and crimp"
+    },
+    {
+      "path": "children.bill.items",
+      "description": "Bill: records { id, item, qty, price }"
+    },
+    {
+      "path": "children.total.children",
+      "description": "The total"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Crimp and test"
+    }
+  ],
+  "summary": "A hydraulic hose assembly order: hose, both fittings, length, crimp diameter and test pressure, with the price",
+  "category": "forms",
+  "purposes": [
+    "build a hydraulic hose assembly to order",
+    "record crimp diameter for a hose fitting",
+    "price a hydraulic hose with its fittings"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:67ec12b1ab126cddf6fbbf8ccc452de0432f84c3aeb66468b13a7c35db333c13"
+  }
+}

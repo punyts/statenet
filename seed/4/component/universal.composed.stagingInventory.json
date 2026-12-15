@@ -1,0 +1,316 @@
+{
+  "@part": {
+    "id": "43f8aeb6-bc1b-5af4-afee-f0d4edb16354",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Job inventory · 27 Larkspur Way"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Staged 10 Dec · 3 rooms · 14 pieces"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "room": {
+            "component": "selectField",
+            "_label": "Room",
+            "options": {
+              "all": {
+                "_label": "All rooms"
+              },
+              "liv": {
+                "_label": "Living room"
+              },
+              "din": {
+                "_label": "Dining room"
+              },
+              "bed": {
+                "_label": "Primary bedroom"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Pieces",
+            "value": 14
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Replacement value",
+            "value": 11470,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Damaged",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "piece": {
+            "_title": "Piece",
+            "field": "piece",
+            "width": "2fr"
+          },
+          "room": {
+            "_title": "Room",
+            "field": "room"
+          },
+          "value": {
+            "_title": "Value",
+            "field": "value",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Condition",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "S-214",
+            "piece": "Sofa, gray linen",
+            "room": "Living room",
+            "value": 1850,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tag": "R-088",
+            "piece": "Rug, 8 × 10 wool",
+            "room": "Living room",
+            "value": 920,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tag": "T-131",
+            "piece": "Coffee table, oak",
+            "room": "Living room",
+            "value": 540,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "tag": "C-057",
+            "piece": "Armchair, rust",
+            "room": "Living room",
+            "value": 780,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "tag": "C-058",
+            "piece": "Armchair, rust",
+            "room": "Living room",
+            "value": 780,
+            "status": "Scuffed arm",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "tag": "M-019",
+            "piece": "Media console",
+            "room": "Living room",
+            "value": 690,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "tag": "L-203",
+            "piece": "Floor lamp",
+            "room": "Living room",
+            "value": 260,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r8",
+            "tag": "T-162",
+            "piece": "Side table",
+            "room": "Living room",
+            "value": 420,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r9",
+            "tag": "D-044",
+            "piece": "Dining table, walnut",
+            "room": "Dining room",
+            "value": 1600,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r10",
+            "tag": "D-101",
+            "piece": "Dining chairs, set of 6",
+            "room": "Dining room",
+            "value": 1140,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r11",
+            "tag": "B-030",
+            "piece": "Queen bed frame",
+            "room": "Primary bedroom",
+            "value": 1100,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r12",
+            "tag": "B-031",
+            "piece": "Bedding set, white",
+            "room": "Primary bedroom",
+            "value": 310,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r13",
+            "tag": "N-210",
+            "piece": "Nightstands, pair",
+            "room": "Primary bedroom",
+            "value": 680,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r14",
+            "tag": "A-512",
+            "piece": "Art, abstract canvas",
+            "room": "Primary bedroom",
+            "value": 400,
+            "status": "Good",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print pick list",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check in from pickup",
+            "icon": "truck"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Pieces, Replacement value, Damaged"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Pieces: records { id, tag, piece, room, value, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Check in from pickup"
+    }
+  ],
+  "summary": "A home staging job inventory: each piece sent to a house by room, its tag, condition out and back",
+  "category": "data",
+  "purposes": [
+    "list staging furniture sent to a house",
+    "check staging pieces back in after a job",
+    "note damage to staging pieces on pickup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8592f68616c999d565483e33b792dec812399cebce2cedcaad0bfb6235e35379"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "@part": {
+    "id": "445b2074-3ca7-55a3-9e7b-ec7d2d2a2c9e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Boxed cuts · Tuesday 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ironside Meats · coolers A–C"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "cooler": {
+            "component": "selectField",
+            "_label": "Cooler",
+            "options": {
+              "all": {
+                "_label": "All coolers"
+              },
+              "a": {
+                "_label": "Cooler A"
+              },
+              "b": {
+                "_label": "Cooler B"
+              },
+              "c": {
+                "_label": "Cooler C"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Boxes",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 423.6,
+            "_unit": "lb",
+            "fractionDigits": 1
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Ship first or hold",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "box": {
+            "_title": "Box",
+            "field": "box"
+          },
+          "cut": {
+            "_title": "Cut",
+            "field": "cut",
+            "width": "2fr"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "weight": {
+            "_title": "Lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "packed": {
+            "_title": "Packed",
+            "field": "packed"
+          },
+          "cooler": {
+            "_title": "Cooler",
+            "field": "cooler"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "box": "BX-77120",
+            "cut": "Ribeye, lip-on",
+            "grade": "Choice",
+            "weight": 61.4,
+            "packed": "Dec 8",
+            "cooler": "Cooler A",
+            "status": "Fresh",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "box": "BX-77121",
+            "cut": "Strip loin, boneless",
+            "grade": "Choice",
+            "weight": 58.9,
+            "packed": "Dec 8",
+            "cooler": "Cooler A",
+            "status": "Fresh",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "box": "BX-77098",
+            "cut": "Chuck roll",
+            "grade": "Select",
+            "weight": 72.2,
+            "packed": "Nov 30",
+            "cooler": "Cooler B",
+            "status": "Ship first",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "box": "BX-77099",
+            "cut": "Brisket, packer",
+            "grade": "Choice",
+            "weight": 66,
+            "packed": "Nov 30",
+            "cooler": "Cooler B",
+            "status": "Ship first",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "box": "BX-77133",
+            "cut": "Tenderloin, PSMO",
+            "grade": "Prime",
+            "weight": 34.7,
+            "packed": "Dec 10",
+            "cooler": "Cooler A",
+            "status": "Fresh",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "box": "BX-77071",
+            "cut": "Pork butt, bone-in",
+            "grade": "—",
+            "weight": 70.4,
+            "packed": "Nov 24",
+            "cooler": "Cooler C",
+            "status": "Hold · check date",
+            "tone": "danger"
+          },
+          {
+            "id": "r7",
+            "box": "BX-77140",
+            "cut": "Ground chuck 80/20",
+            "grade": "—",
+            "weight": 60,
+            "packed": "Dec 12",
+            "cooler": "Cooler C",
+            "status": "Fresh",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print box labels",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Receive boxes",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Boxes, Weight, Ship first or hold"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Boxes: records { id, box, cut, grade, weight, packed, cooler, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Receive boxes"
+    }
+  ],
+  "summary": "A meat wholesaler's boxed cuts: each box's cut, grade, weight, pack date and cooler, oldest to ship first",
+  "category": "data",
+  "purposes": [
+    "track boxed beef and pork by pack date",
+    "ship the oldest boxed cuts first",
+    "total boxed meat weight in the coolers"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cea92aa9ab866b188249edbcb6308724f689e4a2a3b67bb0b3992d4eec4d30f8"
+  }
+}

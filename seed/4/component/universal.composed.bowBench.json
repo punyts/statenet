@@ -1,0 +1,179 @@
+{
+  "@part": {
+    "id": "11d51e47-b672-5bec-b7d2-9478d6f7d1a8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bench · Ashgrove Bows"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 bows in the shop"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "stave": {
+            "_title": "Stave"
+          },
+          "tiller": {
+            "_title": "Tillering"
+          },
+          "finish": {
+            "_title": "Finish"
+          },
+          "shoot": {
+            "_title": "Shooting in"
+          }
+        },
+        "records": [
+          {
+            "id": "b1",
+            "column": "stave",
+            "title": "LB-90 · osage longbow",
+            "detail": "Chasing a ring on the back",
+            "badge": "Commission",
+            "tone": "info"
+          },
+          {
+            "id": "b2",
+            "column": "stave",
+            "title": "RC-33 · recurve",
+            "detail": "Laminations glued, in the form",
+            "badge": "Commission",
+            "tone": "info"
+          },
+          {
+            "id": "b3",
+            "column": "tiller",
+            "title": "LB-89 · yew longbow",
+            "detail": "45 lb at 26 in · target 50 at 28",
+            "badge": "Due Jan",
+            "tone": "warning"
+          },
+          {
+            "id": "b4",
+            "column": "finish",
+            "title": "FB-12 · flatbow",
+            "detail": "Coat 3 of 5 · grip wrapped",
+            "badge": "Stock",
+            "tone": "neutral"
+          },
+          {
+            "id": "b5",
+            "column": "shoot",
+            "title": "LB-88 · longbow",
+            "detail": "50 lb at 28 in · 200 shots in",
+            "badge": "Ready Fri",
+            "tone": "success"
+          },
+          {
+            "id": "b6",
+            "column": "shoot",
+            "title": "RC-31 · recurve",
+            "detail": "45 lb at 28 in · client fitting 19 Dec",
+            "badge": "Fitting",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a bow",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Bows: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Start a bow"
+    }
+  ],
+  "summary": "A bowyer's bench board: custom bows by stage from stave to tillering, finish and shooting in, with the client",
+  "category": "data",
+  "purposes": [
+    "move custom bows through the bowyer's stages",
+    "see which bows are on the tillering tree",
+    "plan delivery of commissioned bows"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b69a5fefbe657679eafccee0e40f3f8c2ab110af442696306a5c497de95d0064"
+  }
+}

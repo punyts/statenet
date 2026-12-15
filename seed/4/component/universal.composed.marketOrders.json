@@ -1,0 +1,214 @@
+{
+  "@part": {
+    "id": "d4d16fc8-0e08-5ee8-9b21-e76875652097",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Market orders · January gift market"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Booth 1412 · 6 stores · minimum $400"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Orders",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Written",
+            "value": 5283,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Confirmed",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "store": {
+            "_title": "Store",
+            "field": "store",
+            "width": "2fr"
+          },
+          "lines": {
+            "_title": "Lines",
+            "field": "lines"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "ship": {
+            "_title": "Ships",
+            "field": "ship"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "MO-2201",
+            "store": "Willow & Wren, Asheville",
+            "lines": "Holiday décor, candles",
+            "total": 1240,
+            "ship": "Mar 1",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "order": "MO-2202",
+            "store": "The Painted Door, Bend",
+            "lines": "Stationery",
+            "total": 486,
+            "ship": "Feb 15",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "order": "MO-2203",
+            "store": "Harbor Gifts, Mystic",
+            "lines": "Kitchen linens, bath",
+            "total": 912,
+            "ship": "Mar 15",
+            "status": "Card pending",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "order": "MO-2204",
+            "store": "Sage & Stone, Taos",
+            "lines": "Candles",
+            "total": 350,
+            "ship": "Feb 1",
+            "status": "Below $400 minimum",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "order": "MO-2205",
+            "store": "Bluebird Market, Dayton",
+            "lines": "Garden, holiday décor",
+            "total": 1675,
+            "ship": "Apr 1",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "order": "MO-2206",
+            "store": "Little Lark, Missoula",
+            "lines": "Bath and body",
+            "total": 620,
+            "ship": "Mar 1",
+            "status": "Terms review",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Email the confirmations",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Write an order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Orders, Written, Confirmed"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Orders: records { id, order, store, lines, total, ship, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Write an order"
+    }
+  ],
+  "summary": "Gift market orders written at the show: each store, its lines, order total, ship date and what holds it",
+  "category": "data",
+  "purposes": [
+    "track wholesale orders written at a gift market",
+    "catch market orders under the opening minimum",
+    "confirm gift store orders after the show"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9a4f7b729154c3e8205e69f84c3b8053ee7826a579fe0f10c1b75439a6bd99cc"
+  }
+}

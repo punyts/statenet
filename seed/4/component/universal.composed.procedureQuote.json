@@ -1,0 +1,186 @@
+{
+  "@part": {
+    "id": "a19485ef-8875-5ec7-8b1b-e9647b4d26f1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Procedure quote · Q-2611"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Prepared for C. Moreno · Dr. A. Ferris · valid until 15 Mar 2027"
+          }
+        }
+      },
+      "fees": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "fee": {
+            "_title": "Fee",
+            "field": "fee",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Surgeon's fee · abdominoplasty",
+            "fee": 7800
+          },
+          {
+            "id": "r2",
+            "item": "Accredited surgical suite, 3 hours",
+            "fee": 2400
+          },
+          {
+            "id": "r3",
+            "item": "Anesthesia, 3 hours",
+            "fee": 1500
+          },
+          {
+            "id": "r4",
+            "item": "Compression garments",
+            "fee": 180
+          },
+          {
+            "id": "r5",
+            "item": "Follow-up visits for a year",
+            "fee": 0
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Total",
+            "value": 11880,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "deposit": {
+            "component": "stat",
+            "_label": "Deposit to book",
+            "value": 1000,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "balance": {
+            "component": "stat",
+            "_label": "Due 2 weeks before",
+            "value": 10880,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "terms": {
+        "component": "card",
+        "_title": "Included and not included",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "inc": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "Included: pre-operative visit, the surgery, garments and follow-up visits for twelve months."
+          },
+          "exc": {
+            "component": "text",
+            "textRole": "body",
+            "_text": "Not included: lab work before surgery, prescriptions, and an overnight stay if one is needed."
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the quote",
+            "icon": "printer"
+          },
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Accept and pay the deposit",
+            "icon": "signature"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.fees.items",
+      "description": "Fees: records { id, item, fee }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Total, deposit and balance"
+    },
+    {
+      "path": "children.terms.children",
+      "description": "What is and is not included"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Accept and pay the deposit"
+    }
+  ],
+  "summary": "A cosmetic surgery quote: surgeon and facility fees, anesthesia, garments, the deposit and what is included",
+  "category": "content",
+  "purposes": [
+    "quote a cosmetic procedure with every fee",
+    "take a deposit to hold a cosmetic surgery date",
+    "explain what a cosmetic surgery quote includes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e161c311684c932570d534c4ce731468d6991e2cf1efb35f1f0454d0a81fe66"
+  }
+}

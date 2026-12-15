@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "ce072c4d-2332-5472-b62e-300e6067ae41",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Wave starts · Lake Marrow sprint"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sunday 17 May · 4 minutes between waves"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Waves",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Athletes",
+            "value": 412
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Waves off",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Start",
+            "field": "time"
+          },
+          "wave": {
+            "_title": "Wave",
+            "field": "wave",
+            "width": "2fr"
+          },
+          "cap": {
+            "_title": "Cap",
+            "field": "cap"
+          },
+          "athletes": {
+            "_title": "Athletes",
+            "field": "athletes",
+            "format": "number",
+            "align": "end"
+          },
+          "corral": {
+            "_title": "Corral",
+            "field": "corral"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "07:00",
+            "wave": "Elite men and women",
+            "cap": "Silver",
+            "athletes": 38,
+            "corral": "A",
+            "status": "Off",
+            "tone": "neutral"
+          },
+          {
+            "id": "r2",
+            "time": "07:04",
+            "wave": "Men under 40",
+            "cap": "Orange",
+            "athletes": 96,
+            "corral": "B",
+            "status": "Off",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "time": "07:08",
+            "wave": "Men 40 and over",
+            "cap": "Green",
+            "athletes": 88,
+            "corral": "C",
+            "status": "In the water",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "time": "07:12",
+            "wave": "Women under 40",
+            "cap": "Pink",
+            "athletes": 82,
+            "corral": "D",
+            "status": "Lining up",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "time": "07:16",
+            "wave": "Women 40 and over",
+            "cap": "Yellow",
+            "athletes": 71,
+            "corral": "E",
+            "status": "Lining up",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "time": "07:20",
+            "wave": "Relays and first-timers",
+            "cap": "White",
+            "athletes": 37,
+            "corral": "F",
+            "status": "Waiting",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Hold a wave"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start the next wave",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Waves, Athletes, Waves off"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Waves: records { id, time, wave, cap, athletes, corral, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Start the next wave"
+    }
+  ],
+  "summary": "Triathlon swim waves by start time: each wave's group, cap color, athletes and the corral it lines up in",
+  "category": "data",
+  "purposes": [
+    "send triathlon swim waves off by start time",
+    "assign swim cap colors to triathlon waves",
+    "line up triathletes in their start corrals"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7492ad3faeaf5b0d1ef806e4d803cf172b9efa601f4677e29d3e7884790d9606"
+  }
+}

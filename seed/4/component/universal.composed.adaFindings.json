@@ -1,0 +1,285 @@
+{
+  "@part": {
+    "id": "657cde31-49da-5497-8339-415fbddea49e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Findings · Brookfield Library"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Site audit 11 Dec · 7 findings"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "area": {
+            "component": "selectField",
+            "_label": "Area",
+            "options": {
+              "all": {
+                "_label": "All areas"
+              },
+              "out": {
+                "_label": "Outside and parking"
+              },
+              "ent": {
+                "_label": "Entrances"
+              },
+              "rest": {
+                "_label": "Restrooms"
+              },
+              "int": {
+                "_label": "Inside"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "prio": {
+            "component": "selectField",
+            "_label": "Priority",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "high": {
+                "_label": "High"
+              },
+              "med": {
+                "_label": "Medium"
+              },
+              "low": {
+                "_label": "Low"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Findings",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "High priority",
+            "value": 3
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Fixed",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "where": {
+            "_title": "Location",
+            "field": "where"
+          },
+          "what": {
+            "_title": "Finding",
+            "field": "what",
+            "width": "2fr"
+          },
+          "found": {
+            "_title": "Measured",
+            "field": "found"
+          },
+          "target": {
+            "_title": "Standard",
+            "field": "target"
+          },
+          "fix": {
+            "_title": "Fix",
+            "field": "fix",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Priority",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "where": "Side entrance ramp",
+            "what": "Ramp too steep",
+            "found": "9.0 %",
+            "target": "8.33 % max",
+            "fix": "Lengthen the run to 336 in",
+            "status": "High",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "where": "Parking",
+            "what": "No van-accessible space",
+            "found": "0 spaces",
+            "target": "1 of 6",
+            "fix": "Restripe a 96 in aisle",
+            "status": "High",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "where": "Main entrance",
+            "what": "Door opening force",
+            "found": "9 lbf",
+            "target": "5 lbf max",
+            "fix": "Adjust the closer",
+            "status": "High",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "where": "Restroom, ground floor",
+            "what": "Grab bar too short",
+            "found": "30 in",
+            "target": "42 in",
+            "fix": "Replace the side grab bar",
+            "status": "Medium",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "where": "Service desk",
+            "what": "Counter too high",
+            "found": "42 in",
+            "target": "36 in max",
+            "fix": "Lower a 36 in section",
+            "status": "Medium",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "where": "Stacks",
+            "what": "Aisle too narrow",
+            "found": "32 in",
+            "target": "36 in",
+            "fix": "Move one shelving run",
+            "status": "Low",
+            "tone": "info"
+          },
+          {
+            "id": "r7",
+            "where": "Meeting room",
+            "what": "No assistive listening sign",
+            "found": "None",
+            "target": "Sign posted",
+            "fix": "Posted 12 Dec",
+            "status": "Fixed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export the report",
+            "icon": "download"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a finding",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Findings, High priority, Fixed"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Findings: records { id, where, what, found, target, fix, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a finding"
+    }
+  ],
+  "summary": "Accessibility audit findings: each barrier by location with the measurement, the standard, priority and fix",
+  "category": "data",
+  "purposes": [
+    "log accessibility barriers found on a site audit",
+    "rank accessibility findings by priority",
+    "track accessibility fixes until they are done"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f5fa11e2ac978ec56c1b1c01d31832bde48294129d23f1f0d058badf31d41be1"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "@part": {
+    "id": "ffa8cd75-7b68-5e99-b251-b02ea43170bb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "week": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Week of 4 Jan · 2 crews · 9 houses"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a takedown",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2027-01-05",
+        "key": "id",
+        "resourceField": "crew",
+        "categoryField": "kind",
+        "_resource": "Crew",
+        "resources": {
+          "north": {
+            "_label": "North crew · T. Pell"
+          },
+          "south": {
+            "_label": "South crew · R. Amari"
+          }
+        },
+        "records": [
+          {
+            "id": "t1",
+            "crew": "north",
+            "title": "14 Larch Court",
+            "kind": "house",
+            "start": "2027-01-05T08:00",
+            "end": "2027-01-05T10:00"
+          },
+          {
+            "id": "t2",
+            "crew": "north",
+            "title": "9 Spruce Lane",
+            "kind": "house",
+            "start": "2027-01-05T10:30",
+            "end": "2027-01-05T12:00"
+          },
+          {
+            "id": "t3",
+            "crew": "north",
+            "title": "Maple Grove HOA entry",
+            "kind": "commercial",
+            "start": "2027-01-05T13:00",
+            "end": "2027-01-05T16:00"
+          },
+          {
+            "id": "t4",
+            "crew": "south",
+            "title": "220 Linden Street",
+            "kind": "house",
+            "start": "2027-01-05T08:00",
+            "end": "2027-01-05T09:30"
+          },
+          {
+            "id": "t5",
+            "crew": "south",
+            "title": "Harbor Pointe clubhouse",
+            "kind": "commercial",
+            "start": "2027-01-05T10:00",
+            "end": "2027-01-05T13:00"
+          },
+          {
+            "id": "t6",
+            "crew": "south",
+            "title": "41 Birch Hollow",
+            "kind": "house",
+            "start": "2027-01-05T14:00",
+            "end": "2027-01-05T15:30"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Takedowns: records { id, crew, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The crews"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a takedown"
+    }
+  ],
+  "summary": "Holiday light takedowns by crew and day in January: each house, the crew and the hours booked",
+  "category": "data",
+  "purposes": [
+    "book holiday light takedowns by crew",
+    "see which houses are due a light takedown",
+    "balance takedown crews across January days"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ec71e395213f5553032fc8fc39bda0779a09c638af6a6bc9eb7d9588dcc88431"
+  }
+}

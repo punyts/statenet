@@ -1,0 +1,275 @@
+{
+  "@part": {
+    "id": "ea8a80b2-bb1a-528f-a834-a9befded4106",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Maker payouts · November"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Thistle & Twine gift shop · paid on the 15th"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Sales",
+            "value": 4480,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Shop share",
+            "value": 1524.45,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Payouts",
+            "value": 2955.55,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "maker": {
+            "_title": "Maker",
+            "field": "maker",
+            "width": "2fr"
+          },
+          "items": {
+            "_title": "Items",
+            "field": "items",
+            "format": "number",
+            "align": "end"
+          },
+          "sales": {
+            "_title": "Sales",
+            "field": "sales",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "share": {
+            "_title": "Shop share",
+            "field": "share",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "payout": {
+            "_title": "Payout",
+            "field": "payout",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "maker": "Fernhill Pottery",
+            "items": 22,
+            "sales": 1386,
+            "share": 485.1,
+            "payout": 900.9,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "maker": "Juniper Soapworks",
+            "items": 41,
+            "sales": 492,
+            "share": 147.6,
+            "payout": 344.4,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "maker": "Tidewater Prints",
+            "items": 9,
+            "sales": 405,
+            "share": 162,
+            "payout": 243,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "maker": "Copper Moth Jewelry",
+            "items": 15,
+            "sales": 1125,
+            "share": 393.75,
+            "payout": 731.25,
+            "status": "Tax form missing",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "maker": "Little Loom Textiles",
+            "items": 6,
+            "sales": 288,
+            "share": 100.8,
+            "payout": 187.2,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "maker": "Ember & Ash Candles",
+            "items": 28,
+            "sales": 784,
+            "share": 235.2,
+            "payout": 548.8,
+            "status": "Paid Dec 1",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "maker",
+        "_title": "Payout by maker",
+        "min": 0,
+        "series": {
+          "payout": {
+            "field": "payout",
+            "_label": "Payout, USD"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "maker": "Fernhill Pottery",
+            "payout": 900.9
+          },
+          {
+            "id": "m2",
+            "maker": "Juniper Soapworks",
+            "payout": 344.4
+          },
+          {
+            "id": "m3",
+            "maker": "Tidewater Prints",
+            "payout": 243
+          },
+          {
+            "id": "m4",
+            "maker": "Copper Moth Jewelry",
+            "payout": 731.25
+          },
+          {
+            "id": "m5",
+            "maker": "Little Loom Textiles",
+            "payout": 187.2
+          },
+          {
+            "id": "m6",
+            "maker": "Ember & Ash Candles",
+            "payout": 548.8
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Email the statements",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Pay the makers",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Sales, Shop share, Payouts"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Makers: records { id, maker, items, sales, share, payout, status, tone }"
+    },
+    {
+      "path": "children.chart",
+      "description": "Payout by maker"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Pay the makers"
+    }
+  ],
+  "summary": "Gift shop maker payouts: each consigning maker's items sold, sales, the shop's share and the payout due",
+  "category": "data",
+  "purposes": [
+    "work out consignment payouts to makers",
+    "see a maker's sales and the shop's cut",
+    "hold a maker payout until a tax form is in"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d40364c7cbde45c9ebe5bdb302eceb0f6e648028c248ca4b2c00e3140b5973a9"
+  }
+}

@@ -1,0 +1,569 @@
+{
+  "@part": {
+    "id": "f5807ff1-0485-55ad-b546-7fe1daf78ab1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Mooring field · Gull Harbor"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "18 moorings · season 2027 permits"
+          }
+        }
+      },
+      "key": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "assigned": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "13 assigned"
+          },
+          "vacant": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 vacant"
+          },
+          "overdue": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 permit overdue"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Mooring field",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 760,
+              "height": 400
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "water": {
+                "component": "rect",
+                "x": 20,
+                "y": 70,
+                "width": 720,
+                "height": 310,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "land": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 720,
+                "height": 50,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "landT": {
+                "component": "drawText",
+                "x": 40,
+                "y": 50,
+                "_text": "Town landing",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "dock": {
+                "component": "rect",
+                "x": 300,
+                "y": 70,
+                "width": 60,
+                "height": 36,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "dockT": {
+                "component": "drawText",
+                "x": 372,
+                "y": 94,
+                "_text": "Dinghy dock",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "fw1": {
+                "component": "line",
+                "points": [
+                  [
+                    600,
+                    120
+                  ],
+                  [
+                    600,
+                    370
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  8,
+                  6
+                ]
+              },
+              "fw2": {
+                "component": "line",
+                "points": [
+                  [
+                    700,
+                    120
+                  ],
+                  [
+                    700,
+                    370
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  8,
+                  6
+                ]
+              },
+              "fwT": {
+                "component": "drawText",
+                "x": 650,
+                "y": 240,
+                "_text": "Fairway",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "fwT2": {
+                "component": "drawText",
+                "x": 650,
+                "y": 256,
+                "_text": "keep clear",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "mbA1": {
+                "component": "circle",
+                "cx": 80,
+                "cy": 160,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlA1": {
+                "component": "drawText",
+                "x": 80,
+                "y": 184,
+                "_text": "A1",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbA2": {
+                "component": "circle",
+                "cx": 160,
+                "cy": 160,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlA2": {
+                "component": "drawText",
+                "x": 160,
+                "y": 184,
+                "_text": "A2",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbA3": {
+                "component": "circle",
+                "cx": 240,
+                "cy": 160,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlA3": {
+                "component": "drawText",
+                "x": 240,
+                "y": 184,
+                "_text": "A3",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbA4": {
+                "component": "circle",
+                "cx": 320,
+                "cy": 160,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlA4": {
+                "component": "drawText",
+                "x": 320,
+                "y": 184,
+                "_text": "A4",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbA5": {
+                "component": "circle",
+                "cx": 400,
+                "cy": 160,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlA5": {
+                "component": "drawText",
+                "x": 400,
+                "y": 184,
+                "_text": "A5",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbA6": {
+                "component": "circle",
+                "cx": 480,
+                "cy": 160,
+                "r": 8,
+                "fill": "{color.success.base}"
+              },
+              "mlA6": {
+                "component": "drawText",
+                "x": 480,
+                "y": 184,
+                "_text": "A6",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbB1": {
+                "component": "circle",
+                "cx": 80,
+                "cy": 240,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlB1": {
+                "component": "drawText",
+                "x": 80,
+                "y": 264,
+                "_text": "B1",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbB2": {
+                "component": "circle",
+                "cx": 160,
+                "cy": 240,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlB2": {
+                "component": "drawText",
+                "x": 160,
+                "y": 264,
+                "_text": "B2",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbB3": {
+                "component": "circle",
+                "cx": 240,
+                "cy": 240,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlB3": {
+                "component": "drawText",
+                "x": 240,
+                "y": 264,
+                "_text": "B3",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbB4": {
+                "component": "circle",
+                "cx": 320,
+                "cy": 240,
+                "r": 8,
+                "fill": "{color.danger.base}"
+              },
+              "mlB4": {
+                "component": "drawText",
+                "x": 320,
+                "y": 264,
+                "_text": "B4",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbB5": {
+                "component": "circle",
+                "cx": 400,
+                "cy": 240,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlB5": {
+                "component": "drawText",
+                "x": 400,
+                "y": 264,
+                "_text": "B5",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbB6": {
+                "component": "circle",
+                "cx": 480,
+                "cy": 240,
+                "r": 8,
+                "fill": "{color.success.base}"
+              },
+              "mlB6": {
+                "component": "drawText",
+                "x": 480,
+                "y": 264,
+                "_text": "B6",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbC1": {
+                "component": "circle",
+                "cx": 80,
+                "cy": 320,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlC1": {
+                "component": "drawText",
+                "x": 80,
+                "y": 344,
+                "_text": "C1",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbC2": {
+                "component": "circle",
+                "cx": 160,
+                "cy": 320,
+                "r": 8,
+                "fill": "{color.danger.base}"
+              },
+              "mlC2": {
+                "component": "drawText",
+                "x": 160,
+                "y": 344,
+                "_text": "C2",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbC3": {
+                "component": "circle",
+                "cx": 240,
+                "cy": 320,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlC3": {
+                "component": "drawText",
+                "x": 240,
+                "y": 344,
+                "_text": "C3",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbC4": {
+                "component": "circle",
+                "cx": 320,
+                "cy": 320,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlC4": {
+                "component": "drawText",
+                "x": 320,
+                "y": 344,
+                "_text": "C4",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbC5": {
+                "component": "circle",
+                "cx": 400,
+                "cy": 320,
+                "r": 8,
+                "fill": "{color.success.base}"
+              },
+              "mlC5": {
+                "component": "drawText",
+                "x": 400,
+                "y": 344,
+                "_text": "C5",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "mbC6": {
+                "component": "circle",
+                "cx": 480,
+                "cy": 320,
+                "r": 8,
+                "fill": "{color.accent.base}"
+              },
+              "mlC6": {
+                "component": "drawText",
+                "x": 480,
+                "y": 344,
+                "_text": "C6",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "overdue": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "mooring": {
+            "_title": "Mooring",
+            "field": "mooring"
+          },
+          "holder": {
+            "_title": "Permit holder",
+            "field": "holder"
+          },
+          "boat": {
+            "_title": "Boat",
+            "field": "boat",
+            "width": "2fr"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "mooring": "B4",
+            "holder": "R. Castellanos",
+            "boat": "Sea Wren · 26 ft sloop",
+            "due": "1 Dec"
+          },
+          {
+            "id": "r2",
+            "mooring": "C2",
+            "holder": "D. Whitaker",
+            "boat": "Halyard · 22 ft catboat",
+            "due": "1 Dec"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "notice": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send overdue notices",
+            "icon": "send"
+          },
+          "offer": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Offer a vacant mooring",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.key.children",
+      "description": "Moorings by state"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Moorings and harbor"
+    },
+    {
+      "path": "children.overdue.items",
+      "description": "Overdue permits: records { id, mooring, holder, boat, due }"
+    },
+    {
+      "path": "children.actions.children.offer.on.press",
+      "description": "Offer a vacant mooring"
+    }
+  ],
+  "summary": "A harbor mooring field: each mooring in its row, the ones assigned, vacant or with an overdue permit, and the fairway",
+  "category": "graphics",
+  "purposes": [
+    "see harbor moorings by permit holder and state",
+    "offer a vacant mooring to the waitlist",
+    "follow up mooring permits that are overdue"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dddadf3330ce929e5ea1dce58b22d2f797ef06d4caad4336ddb7414bd119f695"
+  }
+}

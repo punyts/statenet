@@ -1,0 +1,108 @@
+{
+  "@part": {
+    "id": "5075da92-c5db-5b7d-80cc-830ffdb9799f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "November · 5 slots · 9,180 birds"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a slot",
+            "icon": "calendar"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-11-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "s1",
+            "title": "Barn 1 hens · 2,200 birds",
+            "kind": "hens",
+            "start": "2026-11-04",
+            "end": "2026-11-04"
+          },
+          {
+            "id": "s2",
+            "title": "Barn 3 hens · 1,980 birds",
+            "kind": "hens",
+            "start": "2026-11-09",
+            "end": "2026-11-09"
+          },
+          {
+            "id": "s3",
+            "title": "Barn 2 toms · 2,400 birds",
+            "kind": "toms",
+            "start": "2026-11-13",
+            "end": "2026-11-13"
+          },
+          {
+            "id": "s4",
+            "title": "Fresh-market order · 600 birds",
+            "kind": "fresh",
+            "start": "2026-11-18",
+            "end": "2026-11-18"
+          },
+          {
+            "id": "s5",
+            "title": "Barn 2 hens · 2,000 birds",
+            "kind": "hens",
+            "start": "2026-11-20",
+            "end": "2026-11-20"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Catch crew arrives 02:00 the morning of each slot. Feed off 10 hours before catching."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Slots: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a slot"
+    }
+  ],
+  "summary": "Turkey processing slots through the month: barns booked into the plant by day, with the birds in each slot",
+  "category": "data",
+  "purposes": [
+    "book turkey flocks into processing slots",
+    "see processing plant dates for each turkey barn",
+    "plan catching crews around processing slots"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7d8fceee8fa56fb0757b9e25613f7cc25dc8b9e6d9c6bff27efbc82675515e13"
+  }
+}

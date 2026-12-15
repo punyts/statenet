@@ -1,0 +1,305 @@
+{
+  "@part": {
+    "id": "f22d6594-7a7d-572e-8eb0-3c109c11f0c0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Drop installs · Mill Road feeder"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Week of 14 Dec · 2 crews"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "crew": {
+            "component": "selectField",
+            "_label": "Crew",
+            "options": {
+              "all": {
+                "_label": "Both crews"
+              },
+              "c1": {
+                "_label": "Crew 1 · Okafor"
+              },
+              "c2": {
+                "_label": "Crew 2 · Lindqvist"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Drops this week",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Installed",
+            "value": 3
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Feet of drop",
+            "value": 1420,
+            "_unit": "ft"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 installed"
+          },
+          "sched": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 scheduled"
+          },
+          "locate": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 waiting on locate"
+          },
+          "fail": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 low light"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "addr": {
+            "_title": "Address",
+            "field": "addr",
+            "width": "2fr"
+          },
+          "tap": {
+            "_title": "Tap",
+            "field": "tap"
+          },
+          "crew": {
+            "_title": "Crew",
+            "field": "crew"
+          },
+          "len": {
+            "_title": "Drop, ft",
+            "field": "len",
+            "format": "number",
+            "align": "end"
+          },
+          "light": {
+            "_title": "Light",
+            "field": "light"
+          },
+          "day": {
+            "_title": "Day",
+            "field": "day"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "addr": "14 Mill Road",
+            "tap": "SP-01 T3",
+            "crew": "Crew 1",
+            "len": 160,
+            "light": "−18.2 dBm",
+            "day": "Mon",
+            "status": "Installed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "addr": "22 Mill Road",
+            "tap": "SP-01 T4",
+            "crew": "Crew 1",
+            "len": 210,
+            "light": "−19.0 dBm",
+            "day": "Mon",
+            "status": "Installed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "addr": "5 Quarry Lane",
+            "tap": "SP-02 T1",
+            "crew": "Crew 2",
+            "len": 340,
+            "light": "−27.5 dBm",
+            "day": "Tue",
+            "status": "Low light",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "addr": "9 Quarry Lane",
+            "tap": "SP-02 T2",
+            "crew": "Crew 2",
+            "len": 180,
+            "light": "−19.6 dBm",
+            "day": "Tue",
+            "status": "Installed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "addr": "31 Mill Road",
+            "tap": "SP-04 T1",
+            "crew": "Crew 1",
+            "len": 190,
+            "light": "—",
+            "day": "Wed",
+            "status": "Scheduled",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "addr": "40 Mill Road",
+            "tap": "SP-04 T2",
+            "crew": "Crew 1",
+            "len": 150,
+            "light": "—",
+            "day": "Thu",
+            "status": "Scheduled",
+            "tone": "info"
+          },
+          {
+            "id": "r7",
+            "addr": "2 Orchard Court",
+            "tap": "SP-05 T1",
+            "crew": "Crew 2",
+            "len": 190,
+            "light": "—",
+            "day": "Fri",
+            "status": "Locate",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Request a locate",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Schedule a drop",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Drops this week, Installed, Feet of drop"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Drops: records { id, addr, tap, crew, len, light, day, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Schedule a drop"
+    }
+  ],
+  "summary": "Fiber drop installs: each home's drop from the tap, the crew, the drop length, the light reading and state",
+  "category": "data",
+  "purposes": [
+    "schedule fiber drop installs to homes",
+    "record light levels at each fiber drop",
+    "see fiber drops waiting on a locate"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a692b17b7005dee222301a4603caac3601921cc254dcd544fab0cf6095e0c234"
+  }
+}

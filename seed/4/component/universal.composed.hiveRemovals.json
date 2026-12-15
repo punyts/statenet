@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "13b0542f-fd1c-502e-b7bf-eb153dedb649",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bee removals"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "This season · 6 colonies taken"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Colonies",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Cut-outs",
+            "value": 4
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Rehomed",
+            "value": 5
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "site": {
+            "_title": "Where",
+            "field": "site",
+            "width": "2fr"
+          },
+          "method": {
+            "_title": "Method",
+            "field": "method"
+          },
+          "rehome": {
+            "_title": "Rehomed to",
+            "field": "rehome"
+          },
+          "fee": {
+            "_title": "Fee",
+            "field": "fee",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "2 Apr",
+            "site": "Shed wall · 8 Fern Road",
+            "method": "Cut-out",
+            "rehome": "Hollow Oak Apiary",
+            "fee": 450,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "date": "19 Apr",
+            "site": "Oak tree swarm · Linden Park",
+            "method": "Swarm catch",
+            "rehome": "Hollow Oak Apiary",
+            "fee": 150,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "date": "7 May",
+            "site": "Soffit · 31 Mill Street",
+            "method": "Cut-out",
+            "rehome": "Ridgeback Farm",
+            "fee": 600,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "date": "22 May",
+            "site": "Water meter box · Cedar Ave",
+            "method": "Trap-out",
+            "rehome": "Ridgeback Farm",
+            "fee": 300,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "date": "11 Jun",
+            "site": "Chimney · 5 Birch Hollow",
+            "method": "Cut-out",
+            "rehome": "Not saved, queen lost",
+            "fee": 750,
+            "status": "Invoiced",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "date": "3 Jul",
+            "site": "Porch ceiling · 77 Elm Court",
+            "method": "Cut-out",
+            "rehome": "Hollow Oak Apiary",
+            "fee": 520,
+            "status": "Invoiced",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a quote",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a removal",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Colonies, Cut-outs, Rehomed"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Removals: records { id, date, site, method, rehome, fee, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a removal"
+    }
+  ],
+  "summary": "Live bee removals: where the colony was, how it was taken out, the comb and where the bees were rehomed",
+  "category": "data",
+  "purposes": [
+    "log live honey bee removals from structures",
+    "record where rescued bee colonies were rehomed",
+    "quote a cut-out bee removal job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e1de8ef5510bfd22e22b86d9db5ad004e74691faa04f82fff12547fa21523036"
+  }
+}

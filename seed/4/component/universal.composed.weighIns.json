@@ -1,0 +1,297 @@
+{
+  "@part": {
+    "id": "c1077c1f-6649-5ed9-a53d-7590831ea78b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Weigh-ins · Cedar Lake open"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Saturday 19 Dec · 5 boats weighed · 5-fish limit"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "lead": {
+            "component": "stat",
+            "_label": "Leading bag",
+            "value": 21.4,
+            "_unit": "lb",
+            "fractionDigits": 1
+          },
+          "big": {
+            "component": "stat",
+            "_label": "Big fish",
+            "value": 7.4,
+            "_unit": "lb",
+            "fractionDigits": 1
+          },
+          "fish": {
+            "component": "stat",
+            "_label": "Fish weighed",
+            "value": 22
+          }
+        }
+      },
+      "standings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "place": {
+            "_title": "Place",
+            "field": "place",
+            "format": "number",
+            "align": "end"
+          },
+          "boat": {
+            "_title": "Boat",
+            "field": "boat"
+          },
+          "team": {
+            "_title": "Team",
+            "field": "team",
+            "width": "2fr"
+          },
+          "fish": {
+            "_title": "Fish",
+            "field": "fish",
+            "format": "number",
+            "align": "end"
+          },
+          "bag": {
+            "_title": "Bag, lb",
+            "field": "bag",
+            "format": "number",
+            "align": "end"
+          },
+          "big": {
+            "_title": "Big fish, lb",
+            "field": "big",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "place": 1,
+            "boat": "Reel Deal",
+            "team": "Hale and Costa",
+            "fish": 5,
+            "bag": 21.4,
+            "big": 6.2
+          },
+          {
+            "id": "r2",
+            "place": 2,
+            "boat": "Second Wind",
+            "team": "Okafor and Vance",
+            "fish": 5,
+            "bag": 19.8,
+            "big": 5.1
+          },
+          {
+            "id": "r3",
+            "place": 3,
+            "boat": "Lucky Strike",
+            "team": "Brandt and Sato",
+            "fish": 5,
+            "bag": 18.6,
+            "big": 7.4
+          },
+          {
+            "id": "r4",
+            "place": 4,
+            "boat": "Bass Ackwards",
+            "team": "Moreno and Ibsen",
+            "fish": 4,
+            "bag": 14.2,
+            "big": 4.8
+          },
+          {
+            "id": "r5",
+            "place": 5,
+            "boat": "Early Riser",
+            "team": "Ferris and Duval",
+            "fish": 3,
+            "bag": 9.7,
+            "big": 3.9
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "boat",
+        "_title": "Bag weight by boat, lb",
+        "min": 0,
+        "series": {
+          "bag": {
+            "field": "bag",
+            "_label": "Bag"
+          },
+          "big": {
+            "field": "big",
+            "_label": "Big fish"
+          }
+        },
+        "records": [
+          {
+            "id": "b1",
+            "boat": "Reel Deal",
+            "bag": 21.4,
+            "big": 6.2
+          },
+          {
+            "id": "b2",
+            "boat": "Second Wind",
+            "bag": 19.8,
+            "big": 5.1
+          },
+          {
+            "id": "b3",
+            "boat": "Lucky Strike",
+            "bag": 18.6,
+            "big": 7.4
+          },
+          {
+            "id": "b4",
+            "boat": "Bass Ackwards",
+            "bag": 14.2,
+            "big": 4.8
+          },
+          {
+            "id": "b5",
+            "boat": "Early Riser",
+            "bag": 9.7,
+            "big": 3.9
+          }
+        ]
+      },
+      "form": {
+        "component": "card",
+        "_title": "Weigh a boat",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "boat": {
+                "component": "textField",
+                "_label": "Boat",
+                "value": "Tight Lines"
+              },
+              "fish": {
+                "component": "numberField",
+                "_label": "Fish",
+                "value": 5
+              },
+              "bag": {
+                "component": "numberField",
+                "_label": "Bag weight, lb",
+                "value": 17.3
+              }
+            }
+          },
+          "dead": {
+            "component": "checkField",
+            "_label": "Dead fish penalty",
+            "checked": false
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "post": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Post the standings",
+            "icon": "send"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record the weigh-in",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.standings.items",
+      "description": "Standings: records { id, place, boat, team, fish, bag, big }"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "The bags by boat"
+    },
+    {
+      "path": "children.form.children",
+      "description": "The boat being weighed"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Record the weigh-in"
+    }
+  ],
+  "summary": "Fishing tournament weigh-ins: each boat's fish, bag weight and big fish, the standings and a chart of the bags",
+  "category": "data",
+  "purposes": [
+    "weigh in tournament boats and their bags",
+    "rank fishing tournament teams by bag weight",
+    "record the big fish of a bass tournament"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:de12b978b3bd194efde23239ceff99b98b420d8dc690ce0ccd1a1a1404008a90"
+  }
+}

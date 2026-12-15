@@ -1,0 +1,294 @@
+{
+  "@part": {
+    "id": "a8a4fdbe-98c4-5083-b02a-ce1b9533903d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Licenses · Northpoint Type"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 licenses · 3 families"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "family": {
+            "component": "selectField",
+            "_label": "Family",
+            "options": {
+              "all": {
+                "_label": "All families"
+              },
+              "ver": {
+                "_label": "Verdant Sans"
+              },
+              "cal": {
+                "_label": "Callow Serif"
+              },
+              "hal": {
+                "_label": "Halyard Mono"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "kind": {
+            "component": "selectField",
+            "_label": "License",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "desk": {
+                "_label": "Desktop"
+              },
+              "web": {
+                "_label": "Web"
+              },
+              "app": {
+                "_label": "App"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Licenses",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Desktop seats",
+            "value": 85
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Annual value",
+            "value": 14260,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t4": {
+            "component": "stat",
+            "_label": "Renew in 30 days",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "who": {
+            "_title": "Licensee",
+            "field": "who",
+            "width": "2fr"
+          },
+          "family": {
+            "_title": "Family",
+            "field": "family"
+          },
+          "kind": {
+            "_title": "License",
+            "field": "kind"
+          },
+          "seats": {
+            "_title": "Seats or k views",
+            "field": "seats",
+            "format": "number",
+            "align": "end"
+          },
+          "fee": {
+            "_title": "Annual fee",
+            "field": "fee",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "renew": {
+            "_title": "Renews",
+            "field": "renew"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "who": "Bramble Studio",
+            "family": "Verdant Sans",
+            "kind": "Desktop",
+            "seats": 25,
+            "fee": 1500,
+            "renew": "1 Jan",
+            "status": "Renew soon",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "who": "Larkfield Press",
+            "family": "Callow Serif",
+            "kind": "Desktop",
+            "seats": 60,
+            "fee": 3600,
+            "renew": "4 Mar",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "who": "Orbit Desk",
+            "family": "Verdant Sans",
+            "kind": "Web",
+            "seats": 500,
+            "fee": 2400,
+            "renew": "28 Dec",
+            "status": "Renew soon",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "who": "Pinegate Films",
+            "family": "Halyard Mono",
+            "kind": "App",
+            "seats": 1,
+            "fee": 1960,
+            "renew": "12 Jun",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "who": "Juniper Credit Union",
+            "family": "Callow Serif",
+            "kind": "Web",
+            "seats": 250,
+            "fee": 1800,
+            "renew": "19 Aug",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "who": "Kestrel Logistics",
+            "family": "Verdant Sans",
+            "kind": "App",
+            "seats": 2,
+            "fee": 3000,
+            "renew": "2 Feb",
+            "status": "Active",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a renewal quote",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a license",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Licenses, Desktop seats, Annual value, Renew in 30 days"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Licenses: records { id, who, family, kind, seats, fee, renew, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a license"
+    }
+  ],
+  "summary": "A type foundry's font licenses: each licensee by family, license type, seats or pageviews and renewal",
+  "category": "data",
+  "purposes": [
+    "track typeface licenses by family and seats",
+    "see font licenses up for renewal",
+    "upgrade a licensee's font seats"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1fa3343ab1ba009f8ffa202e5c80d6484f779d65c92da25a3d11d61755b45b21"
+  }
+}

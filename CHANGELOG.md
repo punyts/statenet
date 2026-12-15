@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- **A hundred and twenty-nine composed parts for an eighth hundred businesses.** The library seed adds the
+  screens of the eighth hundred businesses in the catalog: forms and entries (`uPickTally`, `fleeceGrades`,
+  `peanutGrades`, `pipeVoicing`, `hoseAssembly`, `moveSurvey`, `refurbGrades`, `crateReturns`, `poolWaterTest`,
+  `stickLog`, `dailySheet`, `boardScores`), documents (`stopList`, `estateBinder`, `floodCertificate`,
+  `screeningReport`, `procedureQuote`), charts (`frostProtection`, `flockRecord`, `weightLoss`, `fermentLog`,
+  `drawWeightTest`, `cureProfile`, `strengthGain`, `planPayments`, `taskSuccess`, `voidingDiary`, `seizureLog`,
+  `prenatalFlow`, `weighIns`, `unitHeadcount`), lists, boards and calendars (`bowBench`, `lensJobs`, `vehicleRuns`,
+  `machineRepairTickets`, `taxCaseBoard`, `parentingCalendar`, `dentureCases`, `placementBoard`, `housekeepingBoard`,
+  `clockBench`) and drawings and maps (`curingBarn`, `greenhouseBays`, `paddockRotation`, `charcuterieRoom`,
+  `saltPans`, `shedElevation`, `boxBlank`, `ovenRacks`, `platingLine`, `frameTrace`, `waterTaxiStops`, `trolleyLoop`,
+  `fuelIslands`, `showroomLayout`, `toolCribBins`, `cheeseCase`, `cellarBins`, `ventingLayout`, `serverRack`,
+  `spliceMap`, `floodZoneMap`, `roomStaging`, `parcelLayers`, `rampSlope`, `sprinklerCoverage`, `treeSurvey`,
+  `keyBoard`, `lightPlan`, `rangeLayout`, `mazeMap`, `ziplineCourse`, `triCourse`, `boardMovement`, `agingCabinet`,
+  `catSuiteBoard`, `mooringField`, `bookmobileStops`).
+  Test: `test/library.test.ts`, `test/libraryTake.test.ts`.
 - **Building an app by hand in the editor works end to end.** Fixes found building a car parts store in the editor
   alone, with no agent:
   - The Data view names a dataset's facets by their fields' titles; a taken name answers 400; an empty dataset is

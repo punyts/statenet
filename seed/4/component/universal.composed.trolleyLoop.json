@@ -1,0 +1,363 @@
+{
+  "@part": {
+    "id": "e3c79f68-f353-56f9-a55a-600ec3c21b09",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Trolley loop · Harbor City tours"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "8 stops · 45 min loop · 3 trolleys"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "stops": {
+            "component": "stat",
+            "_label": "Stops",
+            "value": 8
+          },
+          "loop": {
+            "component": "stat",
+            "_label": "Loop",
+            "value": 45,
+            "_unit": "min"
+          },
+          "cars": {
+            "component": "stat",
+            "_label": "Trolleys",
+            "value": 3
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Trolley loop",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 360
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "st1": {
+                "component": "line",
+                "points": [
+                  [
+                    260,
+                    80
+                  ],
+                  [
+                    260,
+                    300
+                  ]
+                ],
+                "stroke": "{color.border.base}",
+                "strokeWidth": 6
+              },
+              "st2": {
+                "component": "line",
+                "points": [
+                  [
+                    440,
+                    80
+                  ],
+                  [
+                    440,
+                    300
+                  ]
+                ],
+                "stroke": "{color.border.base}",
+                "strokeWidth": 6
+              },
+              "main": {
+                "component": "line",
+                "points": [
+                  [
+                    80,
+                    190
+                  ],
+                  [
+                    620,
+                    190
+                  ]
+                ],
+                "stroke": "{color.border.base}",
+                "strokeWidth": 6
+              },
+              "mainN": {
+                "component": "drawText",
+                "x": 530,
+                "y": 182,
+                "_text": "Main St",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "avN": {
+                "component": "drawText",
+                "x": 268,
+                "y": 140,
+                "_text": "2nd Ave",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}"
+              },
+              "loop": {
+                "component": "polyline",
+                "points": [
+                  [
+                    80,
+                    80
+                  ],
+                  [
+                    620,
+                    80
+                  ],
+                  [
+                    620,
+                    300
+                  ],
+                  [
+                    80,
+                    300
+                  ],
+                  [
+                    80,
+                    80
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 4,
+                "fill": "transparent"
+              },
+              "sp0": {
+                "component": "circle",
+                "cx": 80,
+                "cy": 80,
+                "r": 9,
+                "fill": "{color.accent.base}"
+              },
+              "sl0": {
+                "component": "drawText",
+                "x": 80,
+                "y": 62,
+                "_text": "1 Depot",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sp1": {
+                "component": "circle",
+                "cx": 260,
+                "cy": 80,
+                "r": 9,
+                "fill": "{color.accent.base}"
+              },
+              "sl1": {
+                "component": "drawText",
+                "x": 260,
+                "y": 62,
+                "_text": "2 Old Mill",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sp2": {
+                "component": "circle",
+                "cx": 440,
+                "cy": 80,
+                "r": 9,
+                "fill": "{color.accent.base}"
+              },
+              "sl2": {
+                "component": "drawText",
+                "x": 440,
+                "y": 62,
+                "_text": "3 Capitol",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sp3": {
+                "component": "circle",
+                "cx": 620,
+                "cy": 80,
+                "r": 9,
+                "fill": "{color.accent.base}"
+              },
+              "sl3": {
+                "component": "drawText",
+                "x": 620,
+                "y": 62,
+                "_text": "4 Riverwalk",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sp4": {
+                "component": "circle",
+                "cx": 620,
+                "cy": 300,
+                "r": 9,
+                "fill": "{color.accent.base}"
+              },
+              "sl4": {
+                "component": "drawText",
+                "x": 620,
+                "y": 326,
+                "_text": "5 Art Museum",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sp5": {
+                "component": "circle",
+                "cx": 440,
+                "cy": 300,
+                "r": 9,
+                "fill": "{color.warning.base}"
+              },
+              "sl5": {
+                "component": "drawText",
+                "x": 440,
+                "y": 326,
+                "_text": "6 Market Hall · skipped",
+                "fontSize": 11,
+                "fill": "{color.warning.base}",
+                "anchor": "middle"
+              },
+              "sp6": {
+                "component": "circle",
+                "cx": 260,
+                "cy": 300,
+                "r": 9,
+                "fill": "{color.accent.base}"
+              },
+              "sl6": {
+                "component": "drawText",
+                "x": 260,
+                "y": 326,
+                "_text": "7 Ballpark",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "sp7": {
+                "component": "circle",
+                "cx": 80,
+                "cy": 190,
+                "r": 9,
+                "fill": "{color.accent.base}"
+              },
+              "sl7": {
+                "component": "drawText",
+                "x": 94,
+                "y": 178,
+                "_text": "8 Fort Bell",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Market Hall skipped",
+        "_text": "Saturday's parade closes Market Square 10:00–14:00. Trolleys skip stop 6 and pick up at the Ballpark."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the route card",
+            "icon": "printer"
+          },
+          "detour": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Set a detour"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Stops, loop time, trolleys"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Streets, loop and stops"
+    },
+    {
+      "path": "children.alert",
+      "description": "A detour"
+    },
+    {
+      "path": "children.actions.children.detour.on.press",
+      "description": "Set a detour"
+    }
+  ],
+  "summary": "A sightseeing trolley loop: the route around downtown with its eight stops and a stop skipped for a detour",
+  "category": "graphics",
+  "purposes": [
+    "map a sightseeing trolley route and its stops",
+    "mark a trolley stop skipped for a street detour",
+    "show visitors where to board the trolley"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d8626fbb26d94a4413d6bdad064c05cd8e841c01bc9132da1635cbce85db02b"
+  }
+}

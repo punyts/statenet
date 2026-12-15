@@ -1,0 +1,208 @@
+{
+  "@part": {
+    "id": "45590df0-a96f-5b74-88d3-675ef190ccfa",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Wipe certificates · lot 4417"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pinecrest School District · received 10 Dec · 6 units"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Units",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Passed",
+            "value": 4
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "To shred",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cert": {
+            "_title": "Certificate",
+            "field": "cert"
+          },
+          "serial": {
+            "_title": "Serial",
+            "field": "serial"
+          },
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "drive": {
+            "_title": "Drive",
+            "field": "drive"
+          },
+          "method": {
+            "_title": "Method",
+            "field": "method"
+          },
+          "state": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cert": "WC-30881",
+            "serial": "SN 7Q2K-118",
+            "unit": "Laptop 14 in",
+            "drive": "SSD 512 GB",
+            "method": "Crypto erase",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "cert": "WC-30882",
+            "serial": "SN 7Q2K-121",
+            "unit": "Laptop 14 in",
+            "drive": "SSD 512 GB",
+            "method": "Crypto erase",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "cert": "WC-30883",
+            "serial": "SN D9X-4470",
+            "unit": "Desktop tower",
+            "drive": "HDD 1 TB",
+            "method": "3-pass overwrite",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "cert": "WC-30884",
+            "serial": "SN D9X-4473",
+            "unit": "Desktop tower",
+            "drive": "HDD 1 TB",
+            "method": "3-pass overwrite",
+            "status": "Bad sectors · shred",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "cert": "WC-30885",
+            "serial": "SN M2-0093",
+            "unit": "Mini PC",
+            "drive": "NVMe 256 GB",
+            "method": "Crypto erase",
+            "status": "Running 64%",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "cert": "WC-30886",
+            "serial": "SN T5-8812",
+            "unit": "Tablet 10 in",
+            "drive": "eMMC 64 GB",
+            "method": "Factory reset + verify",
+            "status": "Passed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the certificates",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the client",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Units, Passed, To shred"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Certificates: records { id, cert, serial, unit, drive, method, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Send to the client"
+    }
+  ],
+  "summary": "Data wipe certificates for refurbished units: serial, drive, method and result, with drives sent to shred",
+  "category": "data",
+  "purposes": [
+    "issue a data wipe certificate per drive",
+    "find drives that failed a wipe and need shredding",
+    "send a client wipe certificates for a lot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:01c908c9ec3d9aca42377d38e4891ac48647e3f42d70620001522c8fed1e05fe"
+  }
+}

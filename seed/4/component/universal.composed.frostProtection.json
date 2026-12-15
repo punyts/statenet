@@ -1,0 +1,239 @@
+{
+  "@part": {
+    "id": "20542f1b-67db-5a4e-82e5-d35859650aa3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Frost watch · Night of 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Hollis Berry Farm · 2 fields · sensors at bloom height"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Low field reached 30 °F",
+        "_text": "Sprinklers ran 03:10 to 07:40 on the low field. Blooms iced over and held."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "low": {
+            "component": "stat",
+            "_label": "Low",
+            "value": 30,
+            "_unit": "°F"
+          },
+          "run": {
+            "component": "stat",
+            "_label": "Sprinkler run",
+            "value": 4.5,
+            "_unit": "h",
+            "fractionDigits": 1
+          },
+          "water": {
+            "component": "stat",
+            "_label": "Water",
+            "value": 0.6,
+            "_unit": "in",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "time",
+        "_title": "Field temperatures overnight, °F",
+        "series": {
+          "low": {
+            "field": "low",
+            "_label": "Low field"
+          },
+          "high": {
+            "field": "high",
+            "_label": "Hill field"
+          },
+          "trip": {
+            "field": "trip",
+            "_label": "Sprinkler start"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "time": "20:00",
+            "low": 41,
+            "high": 43,
+            "trip": 34
+          },
+          {
+            "id": "d2",
+            "time": "22:00",
+            "low": 37,
+            "high": 40,
+            "trip": 34
+          },
+          {
+            "id": "d3",
+            "time": "00:00",
+            "low": 35,
+            "high": 38,
+            "trip": 34
+          },
+          {
+            "id": "d4",
+            "time": "02:00",
+            "low": 33,
+            "high": 36,
+            "trip": 34
+          },
+          {
+            "id": "d5",
+            "time": "04:00",
+            "low": 31,
+            "high": 35,
+            "trip": 34
+          },
+          {
+            "id": "d6",
+            "time": "06:00",
+            "low": 30,
+            "high": 34,
+            "trip": 34
+          },
+          {
+            "id": "d7",
+            "time": "08:00",
+            "low": 36,
+            "high": 38,
+            "trip": 34
+          }
+        ],
+        "min": 28
+      },
+      "log": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "field": {
+            "_title": "Field",
+            "field": "field"
+          },
+          "on": {
+            "_title": "On",
+            "field": "on"
+          },
+          "off": {
+            "_title": "Off",
+            "field": "off"
+          },
+          "low": {
+            "_title": "Low",
+            "field": "low"
+          },
+          "state": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "field": "Low field",
+            "on": "03:10",
+            "off": "07:40",
+            "low": "30 °F",
+            "status": "Ice held",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "field": "Hill field",
+            "on": "—",
+            "off": "—",
+            "low": "34 °F",
+            "status": "Not needed",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "log": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a sprinkler run",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Temperatures by time: records { id, time, low, high, trip }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Low, run and water"
+    },
+    {
+      "path": "children.log.items",
+      "description": "Runs: records { id, field, on, off, low, status, tone }"
+    },
+    {
+      "path": "children.alert",
+      "description": "The night's low"
+    }
+  ],
+  "summary": "Strawberry frost watch: overnight field temperatures charted against the sprinkler start, and the run log",
+  "category": "data",
+  "purposes": [
+    "watch strawberry field temperatures through a frost night",
+    "log when frost sprinklers started and stopped",
+    "check bloom safety after a strawberry frost night"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:10b1d8a6cb4878f8a94008ebef5efcbecfcd02581fc230547b9f4a3cadca0bd5"
+  }
+}

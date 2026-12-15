@@ -1,0 +1,215 @@
+{
+  "@part": {
+    "id": "06853856-27ce-5591-91f7-ff847da1025c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Weight loss · drying room 2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pine Ridge Salumeria · target 35 % loss"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "day",
+        "_title": "Weight lost, %",
+        "series": {
+          "fin": {
+            "field": "fin",
+            "_label": "Finocchiona F-212"
+          },
+          "sop": {
+            "field": "sop",
+            "_label": "Soppressata S-208"
+          },
+          "cho": {
+            "field": "cho",
+            "_label": "Chorizo C-215"
+          },
+          "target": {
+            "field": "target",
+            "_label": "Target"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "day": "Day 3",
+            "fin": 7,
+            "sop": 8,
+            "cho": 6,
+            "target": 35
+          },
+          {
+            "id": "d2",
+            "day": "Day 6",
+            "fin": 12,
+            "sop": 13,
+            "cho": 11,
+            "target": 35
+          },
+          {
+            "id": "d3",
+            "day": "Day 9",
+            "fin": 17,
+            "sop": 18,
+            "cho": 18,
+            "target": 35
+          },
+          {
+            "id": "d4",
+            "day": "Day 15",
+            "fin": 24,
+            "sop": 26,
+            "cho": null,
+            "target": 35
+          },
+          {
+            "id": "d5",
+            "day": "Day 21",
+            "fin": 31,
+            "sop": 31,
+            "cho": null,
+            "target": 35
+          },
+          {
+            "id": "d6",
+            "day": "Day 30",
+            "fin": null,
+            "sop": 35,
+            "cho": null,
+            "target": 35
+          }
+        ],
+        "min": 0
+      },
+      "lots": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot",
+            "width": "2fr"
+          },
+          "green": {
+            "_title": "Green, kg",
+            "field": "green",
+            "format": "number",
+            "align": "end"
+          },
+          "now": {
+            "_title": "Now, kg",
+            "field": "now",
+            "format": "number",
+            "align": "end"
+          },
+          "loss": {
+            "_title": "Loss",
+            "field": "loss"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "Finocchiona F-212",
+            "green": 36,
+            "now": 24.8,
+            "loss": "31 %",
+            "status": "Day 21",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "lot": "Soppressata S-208",
+            "green": 27,
+            "now": 17.6,
+            "loss": "35 %",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "Chorizo C-215",
+            "green": 30,
+            "now": 24.6,
+            "loss": "18 %",
+            "status": "Day 9",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "weigh": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Weigh a lot",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Loss by day: records { id, day, fin, sop, cho, target }"
+    },
+    {
+      "path": "children.lots.items",
+      "description": "Lots: records { id, lot, green, now, loss, status, tone }"
+    },
+    {
+      "path": "children.actions.children.weigh.on.press",
+      "description": "Weigh a lot"
+    }
+  ],
+  "summary": "Charcuterie weight loss by lot: percent lost day by day charted toward the target, with each lot's weights",
+  "category": "data",
+  "purposes": [
+    "chart salami weight loss toward the drying target",
+    "weigh charcuterie lots through drying",
+    "call a cured salami lot ready by weight loss"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:855c6cd67b4f49c4c350c616b0a3aa89f10b7fb0562296d42410c61cab2e970d"
+  }
+}

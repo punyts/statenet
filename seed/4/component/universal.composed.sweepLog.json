@@ -1,0 +1,237 @@
+{
+  "@part": {
+    "id": "b2b7ca47-5e37-58df-9880-81af38a8f24b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sweep log"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "December · 2 teams"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "team": {
+            "component": "selectField",
+            "_label": "Team",
+            "options": {
+              "all": {
+                "_label": "Both teams"
+              },
+              "rk": {
+                "_label": "Rook and D. Hale"
+              },
+              "pp": {
+                "_label": "Pepper and S. Ibarra"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Sweeps",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Alerts",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Areas covered",
+            "value": 41
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "team": {
+            "_title": "Dog and handler",
+            "field": "team"
+          },
+          "areas": {
+            "_title": "Areas",
+            "field": "areas",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "1 Dec",
+            "site": "Northgate High · lockers",
+            "team": "Rook · D. Hale",
+            "areas": 9,
+            "status": "No alert",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "date": "3 Dec",
+            "site": "Cedar Logistics · dock",
+            "team": "Pepper · S. Ibarra",
+            "areas": 6,
+            "status": "Alert · trailer 14",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "date": "8 Dec",
+            "site": "Ridgeview Middle · lockers",
+            "team": "Rook · D. Hale",
+            "areas": 8,
+            "status": "No alert",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "date": "10 Dec",
+            "site": "Harbor Pointe condos · garage",
+            "team": "Pepper · S. Ibarra",
+            "areas": 5,
+            "status": "No alert",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "date": "14 Dec",
+            "site": "Westbrook Arena · concourse",
+            "team": "Rook · D. Hale",
+            "areas": 7,
+            "status": "Alert · locker room",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "date": "15 Dec",
+            "site": "Cedar Logistics · offices",
+            "team": "Pepper · S. Ibarra",
+            "areas": 6,
+            "status": "No alert",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to the client",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a sweep",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Sweeps, Alerts, Areas covered"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Sweeps: records { id, date, site, team, areas, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a sweep"
+    }
+  ],
+  "summary": "Detection dog sweeps by site: the dog and handler, areas covered, alerts and whether the client was told",
+  "category": "data",
+  "purposes": [
+    "log each detection dog sweep of a site",
+    "record where a detection dog alerted",
+    "report detection sweep results to the client"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:647b43182c8fbd0c372282c109cce76494688f882e7dc8a293c4a8ec29cce09c"
+  }
+}

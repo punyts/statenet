@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "e4ba9b0e-93b8-5165-ba20-fabdd4530135",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fleece grades · clip 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cloud Valley Alpacas · 5 blankets · 17.2 lb"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "name": {
+            "_title": "Alpaca",
+            "field": "name"
+          },
+          "breed": {
+            "_title": "Breed and color",
+            "field": "breed",
+            "width": "2fr"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "micron": {
+            "_title": "Micron",
+            "field": "micron",
+            "format": "number",
+            "align": "end"
+          },
+          "lbs": {
+            "_title": "Blanket, lb",
+            "field": "lbs",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "name": "Dolce",
+            "breed": "Huacaya · fawn",
+            "grade": "Grade 2",
+            "micron": 21.4,
+            "lbs": 3.2
+          },
+          {
+            "id": "r2",
+            "name": "Pepper",
+            "breed": "Huacaya · grey",
+            "grade": "Grade 3",
+            "micron": 24.8,
+            "lbs": 2.9
+          },
+          {
+            "id": "r3",
+            "name": "Juniper",
+            "breed": "Suri · white",
+            "grade": "Grade 1",
+            "micron": 18.6,
+            "lbs": 3.6
+          },
+          {
+            "id": "r4",
+            "name": "Bram",
+            "breed": "Huacaya · brown",
+            "grade": "Grade 4",
+            "micron": 27.9,
+            "lbs": 4.1
+          },
+          {
+            "id": "r5",
+            "name": "Willow",
+            "breed": "Huacaya · white",
+            "grade": "Grade 2",
+            "micron": 22.1,
+            "lbs": 3.4
+          }
+        ]
+      },
+      "form": {
+        "component": "card",
+        "_title": "Grade a fleece",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "name": {
+                "component": "selectField",
+                "_label": "Alpaca",
+                "options": {
+                  "bram": {
+                    "_label": "Bram"
+                  },
+                  "saffron": {
+                    "_label": "Saffron"
+                  }
+                },
+                "value": "bram"
+              },
+              "micron": {
+                "component": "numberField",
+                "_label": "Micron",
+                "value": 27.9
+              },
+              "lbs": {
+                "component": "numberField",
+                "_label": "Blanket, lb",
+                "value": 4.1
+              }
+            }
+          },
+          "use": {
+            "component": "selectField",
+            "_label": "Send to",
+            "options": {
+              "mill": {
+                "_label": "Mill for yarn"
+              },
+              "sale": {
+                "_label": "Raw fleece sale"
+              },
+              "felt": {
+                "_label": "Felting"
+              }
+            },
+            "value": "felt"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the grade",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "Fleeces: records { id, name, breed, grade, micron, lbs }"
+    },
+    {
+      "path": "children.form.children",
+      "description": "The fleece being graded"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the grade"
+    }
+  ],
+  "summary": "Alpaca fleece grades: each blanket's micron, grade and weight, with an entry for the next fleece off the table",
+  "category": "forms",
+  "purposes": [
+    "grade alpaca fleeces by micron after shearing",
+    "weigh alpaca blanket fleece for the mill",
+    "sort alpaca fleece for sale or spinning"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f755df3358365f6577a02b5084114a34d5bcbcb44dc3939c21f4ba03a0a425a2"
+  }
+}

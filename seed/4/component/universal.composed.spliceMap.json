@@ -1,0 +1,357 @@
+{
+  "@part": {
+    "id": "54573b7e-6a3e-527e-88f9-7cd4c640b888",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Splice map · Mill Road feeder"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Hub H-2 to SP-06 · 6 closures · 3.0 km"
+          }
+        }
+      },
+      "key": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 spliced"
+          },
+          "work": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 splicing"
+          },
+          "fail": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 OTDR failed"
+          },
+          "todo": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "1 not started"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Feeder route",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 700,
+              "height": 280
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "road": {
+                "component": "rect",
+                "x": 20,
+                "y": 138,
+                "width": 660,
+                "height": 24,
+                "fill": "{color.surface.sunken}",
+                "stroke": "transparent"
+              },
+              "hub": {
+                "component": "rect",
+                "x": 24,
+                "y": 126,
+                "width": 48,
+                "height": 48,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}",
+                "strokeWidth": 2
+              },
+              "hubT": {
+                "component": "drawText",
+                "x": 48,
+                "y": 154,
+                "_text": "Hub",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "route": {
+                "component": "line",
+                "points": [
+                  [
+                    72,
+                    150
+                  ],
+                  [
+                    630,
+                    150
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 3
+              },
+              "sp0": {
+                "component": "circle",
+                "cx": 130,
+                "cy": 150,
+                "r": 9,
+                "fill": "{color.success.base}"
+              },
+              "sn0": {
+                "component": "drawText",
+                "x": 130,
+                "y": 112,
+                "_text": "SP-01 · 288 f",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ss0": {
+                "component": "drawText",
+                "x": 130,
+                "y": 126,
+                "_text": "Spliced",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "sp1": {
+                "component": "circle",
+                "cx": 230,
+                "cy": 150,
+                "r": 9,
+                "fill": "{color.success.base}"
+              },
+              "sn1": {
+                "component": "drawText",
+                "x": 230,
+                "y": 186,
+                "_text": "SP-02 · 144 f",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ss1": {
+                "component": "drawText",
+                "x": 230,
+                "y": 200,
+                "_text": "Spliced",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "sp2": {
+                "component": "circle",
+                "cx": 330,
+                "cy": 150,
+                "r": 9,
+                "fill": "{color.danger.base}"
+              },
+              "sn2": {
+                "component": "drawText",
+                "x": 330,
+                "y": 112,
+                "_text": "SP-03 · 144 f",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ss2": {
+                "component": "drawText",
+                "x": 330,
+                "y": 126,
+                "_text": "OTDR failed",
+                "fontSize": 10,
+                "fill": "{color.danger.base}",
+                "anchor": "middle"
+              },
+              "sp3": {
+                "component": "circle",
+                "cx": 430,
+                "cy": 150,
+                "r": 9,
+                "fill": "{color.success.base}"
+              },
+              "sn3": {
+                "component": "drawText",
+                "x": 430,
+                "y": 186,
+                "_text": "SP-04 · 96 f",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ss3": {
+                "component": "drawText",
+                "x": 430,
+                "y": 200,
+                "_text": "Spliced",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "sp4": {
+                "component": "circle",
+                "cx": 530,
+                "cy": 150,
+                "r": 9,
+                "fill": "{color.warning.base}"
+              },
+              "sn4": {
+                "component": "drawText",
+                "x": 530,
+                "y": 112,
+                "_text": "SP-05 · 96 f",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ss4": {
+                "component": "drawText",
+                "x": 530,
+                "y": 126,
+                "_text": "Splicing",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "sp5": {
+                "component": "circle",
+                "cx": 630,
+                "cy": 150,
+                "r": 9,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "sn5": {
+                "component": "drawText",
+                "x": 630,
+                "y": 186,
+                "_text": "SP-06 · 48 f",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ss5": {
+                "component": "drawText",
+                "x": 630,
+                "y": 200,
+                "_text": "Not started",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "street": {
+                "component": "drawText",
+                "x": 350,
+                "y": 250,
+                "_text": "Mill Road feeder · hub to SP-06 · 3.0 km aerial and underground",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "SP-03 failed OTDR",
+        "_text": "Fibers 61 to 72 show 0.6 dB loss at the closure. Resplice before SP-04 goes live."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "test": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Log an OTDR test",
+            "icon": "plus"
+          },
+          "crew": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the crew",
+            "icon": "truck"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.key.children",
+      "description": "Closures by state"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "The route and closures"
+    },
+    {
+      "path": "children.alert",
+      "description": "A failed test"
+    },
+    {
+      "path": "children.actions.children.crew.on.press",
+      "description": "Send the crew"
+    }
+  ],
+  "summary": "A fiber splice map: splice closures along the feeder from the hub, the fiber count at each and its splicing state",
+  "category": "graphics",
+  "purposes": [
+    "map fiber splice closures along a feeder route",
+    "see which fiber splices failed the OTDR test",
+    "plan the splicing crew along a fiber build"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:99356bd2c3e0aa8bc912640cdc40205029c3776f71997ffd239e0d546e4e8186"
+  }
+}

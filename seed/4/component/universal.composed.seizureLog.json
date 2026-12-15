@@ -1,0 +1,207 @@
+{
+  "@part": {
+    "id": "b8754872-6907-5288-88ba-82bbc1559c77",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Seizure log · Patient J. Whitaker"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Kept by the patient and family · last six months"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Seizures",
+            "value": 25
+          },
+          "month": {
+            "component": "stat",
+            "_label": "This month",
+            "value": 2
+          },
+          "longest": {
+            "component": "stat",
+            "_label": "Longest",
+            "value": 2.5,
+            "_unit": "min",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "month",
+        "_title": "Seizures by month",
+        "min": 0,
+        "series": {
+          "count": {
+            "field": "count",
+            "_label": "Seizures"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "month": "Jul",
+            "count": 6
+          },
+          {
+            "id": "m2",
+            "month": "Aug",
+            "count": 5
+          },
+          {
+            "id": "m3",
+            "month": "Sep",
+            "count": 7
+          },
+          {
+            "id": "m4",
+            "month": "Oct",
+            "count": 3
+          },
+          {
+            "id": "m5",
+            "month": "Nov",
+            "count": 2
+          },
+          {
+            "id": "m6",
+            "month": "Dec",
+            "count": 2
+          }
+        ]
+      },
+      "recent": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "length": {
+            "_title": "Minutes",
+            "field": "length",
+            "format": "number",
+            "align": "end"
+          },
+          "trigger": {
+            "_title": "Possible trigger",
+            "field": "trigger",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "2 Dec",
+            "type": "Focal, aware",
+            "length": 1,
+            "trigger": "Missed sleep"
+          },
+          {
+            "id": "r2",
+            "date": "9 Dec",
+            "type": "Focal, impaired awareness",
+            "length": 2.5,
+            "trigger": "None noted"
+          },
+          {
+            "id": "r3",
+            "date": "21 Nov",
+            "type": "Focal, aware",
+            "length": 0.5,
+            "trigger": "Flashing lights"
+          },
+          {
+            "id": "r4",
+            "date": "6 Nov",
+            "type": "Focal, aware",
+            "length": 1,
+            "trigger": "Illness with fever"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a seizure",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Total, this month, longest"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "By month: records { id, month, count }"
+    },
+    {
+      "path": "children.recent.items",
+      "description": "Recent seizures: records { id, date, type, length, trigger }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Log a seizure"
+    }
+  ],
+  "summary": "A neurology patient's seizure log: each event with its type, length and possible trigger, and seizures by month",
+  "category": "data",
+  "purposes": [
+    "log a patient's seizures with type and length",
+    "chart seizure frequency by month for a visit",
+    "note possible seizure triggers before a neurology visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3b9bdb6a382ed820bc2d153c9776bedb15932f0272f8ed766c31441786a74012"
+  }
+}

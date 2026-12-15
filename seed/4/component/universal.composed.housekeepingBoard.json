@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "b7a26e1e-5086-576d-bdc9-49d50eb78b91",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Housekeeping · Tuesday 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Weekly service · 9 rooms due · 3 housekeepers"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "due": {
+            "_title": "Due"
+          },
+          "doing": {
+            "_title": "In progress"
+          },
+          "done": {
+            "_title": "Done"
+          },
+          "declined": {
+            "_title": "Declined"
+          }
+        },
+        "records": [
+          {
+            "id": "h1",
+            "column": "due",
+            "title": "Room 214 · studio",
+            "detail": "Weekly clean and linens · Ana",
+            "badge": "Week 3",
+            "tone": "info"
+          },
+          {
+            "id": "h2",
+            "column": "due",
+            "title": "Room 218 · one bedroom",
+            "detail": "Weekly clean · pet in room · Ana",
+            "badge": "Pet",
+            "tone": "warning"
+          },
+          {
+            "id": "h3",
+            "column": "due",
+            "title": "Room 305 · studio",
+            "detail": "Linens only · Bea",
+            "badge": "Week 1",
+            "tone": "info"
+          },
+          {
+            "id": "h4",
+            "column": "doing",
+            "title": "Room 207 · studio",
+            "detail": "Ana · started 10:20",
+            "badge": "Week 6",
+            "tone": "info"
+          },
+          {
+            "id": "h5",
+            "column": "doing",
+            "title": "Room 311 · one bedroom",
+            "detail": "Bea · oven clean added",
+            "badge": "Week 2",
+            "tone": "info"
+          },
+          {
+            "id": "h6",
+            "column": "done",
+            "title": "Room 102 · studio",
+            "detail": "Cho · 09:40",
+            "badge": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "h7",
+            "column": "done",
+            "title": "Room 110 · one bedroom",
+            "detail": "Cho · 10:15",
+            "badge": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "h8",
+            "column": "done",
+            "title": "Room 301 · studio",
+            "detail": "Bea · 09:55",
+            "badge": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "h9",
+            "column": "declined",
+            "title": "Room 222 · studio",
+            "detail": "Guest asked for towels only",
+            "badge": "Towels",
+            "tone": "neutral"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "towels": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Log a towel drop"
+          },
+          "assign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign a room",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.board.records",
+      "description": "Rooms: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.assign.on.press",
+      "description": "Assign a room"
+    }
+  ],
+  "summary": "An extended-stay hotel's weekly housekeeping board: rooms due service today by housekeeper and their state",
+  "category": "data",
+  "purposes": [
+    "assign weekly room service to housekeepers",
+    "track extended-stay rooms serviced today",
+    "skip service for a guest who declined it"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f8e6c29f9e08de63854722a9ef2a909e194359989e9f911df372d12027abc177"
+  }
+}

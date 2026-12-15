@@ -1,0 +1,220 @@
+{
+  "@part": {
+    "id": "f75a8e02-5673-547e-a38c-af0cb5a50751",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Corrugator · Tuesday day shift"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "87 in machine · 6 orders · 41,800 linear ft"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Orders",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Linear feet",
+            "value": 41800
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Changeovers",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "flute": {
+            "_title": "Flute",
+            "field": "flute"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "width": {
+            "_title": "Sheet",
+            "field": "width"
+          },
+          "lf": {
+            "_title": "Linear ft",
+            "field": "lf",
+            "format": "number",
+            "align": "end"
+          },
+          "start": {
+            "_title": "Start",
+            "field": "start"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "44817",
+            "flute": "C",
+            "grade": "32 ECT",
+            "width": "45.5 × 36 in",
+            "lf": 9200,
+            "start": "06:00",
+            "status": "Run",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "order": "44820",
+            "flute": "C",
+            "grade": "32 ECT",
+            "width": "52 × 38 in",
+            "lf": 7600,
+            "start": "07:10",
+            "status": "Running",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "order": "44826",
+            "flute": "C",
+            "grade": "44 ECT",
+            "width": "60 × 41 in",
+            "lf": 6800,
+            "start": "08:20",
+            "status": "Queued",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "order": "44811",
+            "flute": "B",
+            "grade": "32 ECT",
+            "width": "38 × 30 in",
+            "lf": 5400,
+            "start": "09:30",
+            "status": "Flute change",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "order": "44829",
+            "flute": "B",
+            "grade": "32 ECT",
+            "width": "40 × 28 in",
+            "lf": 6100,
+            "start": "10:40",
+            "status": "Queued",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "order": "44833",
+            "flute": "BC",
+            "grade": "48 ECT",
+            "width": "70 × 46 in",
+            "lf": 6700,
+            "start": "12:30",
+            "status": "Roll change",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the run sheet",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add an order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Orders, Linear feet, Changeovers"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Runs: records { id, order, flute, grade, width, lf, start, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add an order"
+    }
+  ],
+  "summary": "A corrugator run schedule: orders in run order with flute, board grade, sheet size, linear feet and the time",
+  "category": "data",
+  "purposes": [
+    "sequence corrugator orders by flute and width",
+    "see linear feet of board for each run",
+    "plan corrugator roll changes between orders"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b920591a68ee8ab3d934a674c49ed088be6b0835a368b30d4822d14ac2b77a28"
+  }
+}

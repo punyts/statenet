@@ -1,0 +1,277 @@
+{
+  "@part": {
+    "id": "10a88fcc-2f6d-5f3e-880c-1429689533e8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Task success · checkout study, round 2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "8 participants · 5 tasks · sessions 7 to 11 Dec"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "round": {
+            "component": "selectField",
+            "_label": "Round",
+            "options": {
+              "r1": {
+                "_label": "Round 1"
+              },
+              "r2": {
+                "_label": "Round 2"
+              }
+            },
+            "value": "r2"
+          },
+          "device": {
+            "component": "selectField",
+            "_label": "Device",
+            "options": {
+              "all": {
+                "_label": "All devices"
+              },
+              "phone": {
+                "_label": "Phone"
+              },
+              "desk": {
+                "_label": "Desktop"
+              }
+            },
+            "value": "all"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "people": {
+            "component": "stat",
+            "_label": "Participants",
+            "value": 8
+          },
+          "tasks": {
+            "component": "stat",
+            "_label": "Tasks",
+            "value": 5
+          },
+          "rate": {
+            "component": "stat",
+            "_label": "Success",
+            "value": 0.725,
+            "format": "percent",
+            "fractionDigits": 1
+          },
+          "errors": {
+            "component": "stat",
+            "_label": "Errors",
+            "value": 19
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "task",
+        "_title": "Participants by task, of 8",
+        "min": 0,
+        "series": {
+          "ok": {
+            "field": "ok",
+            "_label": "Succeeded"
+          },
+          "fail": {
+            "field": "fail",
+            "_label": "Failed"
+          }
+        },
+        "records": [
+          {
+            "id": "t1",
+            "task": "Find a product",
+            "ok": 8,
+            "fail": 0
+          },
+          {
+            "id": "t2",
+            "task": "Apply a coupon",
+            "ok": 5,
+            "fail": 3
+          },
+          {
+            "id": "t3",
+            "task": "Change the address",
+            "ok": 6,
+            "fail": 2
+          },
+          {
+            "id": "t4",
+            "task": "Track an order",
+            "ok": 7,
+            "fail": 1
+          },
+          {
+            "id": "t5",
+            "task": "Return an item",
+            "ok": 3,
+            "fail": 5
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "task": {
+            "_title": "Task",
+            "field": "task"
+          },
+          "ok": {
+            "_title": "Succeeded",
+            "field": "ok",
+            "format": "number",
+            "align": "end"
+          },
+          "time": {
+            "_title": "Mean time, s",
+            "field": "time",
+            "format": "number",
+            "align": "end"
+          },
+          "errs": {
+            "_title": "Errors",
+            "field": "errs",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "task": "Find a product",
+            "ok": 8,
+            "time": 42,
+            "errs": 0
+          },
+          {
+            "id": "r2",
+            "task": "Apply a coupon",
+            "ok": 5,
+            "time": 96,
+            "errs": 6
+          },
+          {
+            "id": "r3",
+            "task": "Change the address",
+            "ok": 6,
+            "time": 71,
+            "errs": 3
+          },
+          {
+            "id": "r4",
+            "task": "Track an order",
+            "ok": 7,
+            "time": 38,
+            "errs": 1
+          },
+          {
+            "id": "r5",
+            "task": "Return an item",
+            "ok": 3,
+            "time": 148,
+            "errs": 9
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export the results",
+            "icon": "download"
+          },
+          "share": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Share with the team",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "Round and device"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Participants, tasks, success and errors"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Tasks: records { id, task, ok, fail }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tasks: records { id, task, ok, time, errs }"
+    },
+    {
+      "path": "children.actions.children.share.on.press",
+      "description": "Share with the team"
+    }
+  ],
+  "summary": "Usability task success across sessions: how many participants finished each task, the mean time and the errors",
+  "category": "data",
+  "purposes": [
+    "compare usability task success across participants",
+    "find the usability tasks people fail most",
+    "report task times from a usability study"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5d769a58ceafab27bede539ac595df7fb794c0f73bd91df85c23dd1ff7c59faa"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "@part": {
+    "id": "0d4c62b6-127c-5ed8-9cea-5d0b7a53483c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Departures · Saturday 19 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harbor City tours · every 15 minutes from the depot"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Departures",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Seats sold",
+            "value": 141
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Full",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Departs",
+            "field": "time"
+          },
+          "trolley": {
+            "_title": "Trolley",
+            "field": "trolley",
+            "width": "2fr"
+          },
+          "from": {
+            "_title": "From",
+            "field": "from"
+          },
+          "sold": {
+            "_title": "Sold",
+            "field": "sold",
+            "format": "number",
+            "align": "end"
+          },
+          "seats": {
+            "_title": "Seats",
+            "field": "seats",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "10:00",
+            "trolley": "Trolley 1 · Maribel",
+            "from": "Depot",
+            "sold": 38,
+            "seats": 40,
+            "status": "Departed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "time": "10:15",
+            "trolley": "Trolley 2 · Bluebell",
+            "from": "Depot",
+            "sold": 32,
+            "seats": 40,
+            "status": "Departed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "time": "10:30",
+            "trolley": "Trolley 3 · Clementine",
+            "from": "Depot",
+            "sold": 40,
+            "seats": 40,
+            "status": "Full",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "time": "10:45",
+            "trolley": "Trolley 1 · Maribel",
+            "from": "Depot",
+            "sold": 22,
+            "seats": 40,
+            "status": "Boarding",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "time": "11:00",
+            "trolley": "Trolley 2 · Bluebell",
+            "from": "Depot",
+            "sold": 9,
+            "seats": 40,
+            "status": "On sale",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "time": "11:15",
+            "trolley": "Trolley 3 · Clementine",
+            "from": "Depot",
+            "sold": 0,
+            "seats": 40,
+            "status": "Detour · skips stop 6",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the board",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sell seats",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Departures, Seats sold, Full"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Departures: records { id, time, trolley, from, sold, seats, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Sell seats"
+    }
+  ],
+  "summary": "Sightseeing trolley departures from the depot: each trolley, seats sold of its capacity and its state",
+  "category": "data",
+  "purposes": [
+    "sell seats on the next sightseeing trolley",
+    "see which trolley departures are full",
+    "post the trolley departure board"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a869f99e0483261afe377ad2747658c96b2d020a119eb7d65ba74d68b4660b26"
+  }
+}

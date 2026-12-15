@@ -1,0 +1,126 @@
+{
+  "@part": {
+    "id": "793b55dd-db4f-5779-bfad-fabf97a6da1f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Wednesday 16 Dec · 3 booths · 2 engineers"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a session",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-16",
+        "key": "id",
+        "resourceField": "booth",
+        "categoryField": "kind",
+        "_resource": "Booth",
+        "resources": {
+          "a": {
+            "_label": "Booth A"
+          },
+          "b": {
+            "_label": "Booth B"
+          },
+          "c": {
+            "_label": "Booth C · ISDN"
+          }
+        },
+        "records": [
+          {
+            "id": "s1",
+            "booth": "a",
+            "title": "M. Delacroix · audiobook ch. 9–11 · eng. P. Shaw",
+            "kind": "audiobook",
+            "start": "2026-12-16T09:00",
+            "end": "2026-12-16T13:00"
+          },
+          {
+            "id": "s2",
+            "booth": "a",
+            "title": "Radio spot · Juniper Credit Union",
+            "kind": "commercial",
+            "start": "2026-12-16T14:00",
+            "end": "2026-12-16T15:00"
+          },
+          {
+            "id": "s3",
+            "booth": "b",
+            "title": "Game voices · Ember Hollow · 3 actors",
+            "kind": "character",
+            "start": "2026-12-16T10:00",
+            "end": "2026-12-16T16:00"
+          },
+          {
+            "id": "s4",
+            "booth": "c",
+            "title": "Remote direct · Kestrel e-learning",
+            "kind": "narration",
+            "start": "2026-12-16T09:30",
+            "end": "2026-12-16T11:30"
+          },
+          {
+            "id": "s5",
+            "booth": "c",
+            "title": "Pickups · documentary narration",
+            "kind": "narration",
+            "start": "2026-12-16T15:00",
+            "end": "2026-12-16T16:00"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Sessions: records { id, booth, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The booths"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a session"
+    }
+  ],
+  "summary": "Voiceover booth sessions by day: each booth's bookings with talent, client, engineer and the kind of session",
+  "category": "data",
+  "purposes": [
+    "book voiceover booths by talent and client",
+    "see which recording booth is free tomorrow",
+    "schedule audio engineers across booth sessions"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:02b924d5fce687795274020b4c0609f7b1e57f42045ce1ef1c5aaa64cb98eaa4"
+  }
+}

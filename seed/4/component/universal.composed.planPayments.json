@@ -1,0 +1,260 @@
+{
+  "@part": {
+    "id": "7f9d26f2-0bf9-520a-a47c-a3e8e670c8a3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Plan payments · case 26-10418"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "$1,250 a month for 60 months · 14 payments made"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "plan": {
+            "component": "stat",
+            "_label": "Plan total",
+            "value": 75000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "paid": {
+            "component": "stat",
+            "_label": "Paid in",
+            "value": 17500,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Payments left",
+            "value": 46
+          },
+          "done": {
+            "component": "stat",
+            "_label": "Complete",
+            "value": 0.23333333333333334,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "cls",
+        "_title": "By class, dollars",
+        "min": 0,
+        "series": {
+          "plan": {
+            "field": "plan",
+            "_label": "Over the plan"
+          },
+          "paid": {
+            "field": "paid",
+            "_label": "Paid so far"
+          }
+        },
+        "records": [
+          {
+            "id": "c1",
+            "cls": "Trustee fee",
+            "plan": 7500,
+            "paid": 1750
+          },
+          {
+            "id": "c2",
+            "cls": "Attorney fee",
+            "plan": 3500,
+            "paid": 3500
+          },
+          {
+            "id": "c3",
+            "cls": "Secured · car loan",
+            "plan": 18400,
+            "paid": 5600
+          },
+          {
+            "id": "c4",
+            "cls": "Mortgage arrears",
+            "plan": 12600,
+            "paid": 3150
+          },
+          {
+            "id": "c5",
+            "cls": "Priority · income tax",
+            "plan": 6000,
+            "paid": 1500
+          },
+          {
+            "id": "c6",
+            "cls": "General unsecured",
+            "plan": 27000,
+            "paid": 2000
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cls": {
+            "_title": "Class",
+            "field": "cls"
+          },
+          "who": {
+            "_title": "Paid to",
+            "field": "who"
+          },
+          "plan": {
+            "_title": "Over the plan",
+            "field": "plan",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "paid": {
+            "_title": "Paid so far",
+            "field": "paid",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cls": "Trustee fee",
+            "who": "Standing trustee",
+            "plan": 7500,
+            "paid": 1750
+          },
+          {
+            "id": "r2",
+            "cls": "Attorney fee",
+            "who": "Debtor's counsel",
+            "plan": 3500,
+            "paid": 3500
+          },
+          {
+            "id": "r3",
+            "cls": "Secured · car loan",
+            "who": "Harbor Auto Credit",
+            "plan": 18400,
+            "paid": 5600
+          },
+          {
+            "id": "r4",
+            "cls": "Mortgage arrears",
+            "who": "Cedar Home Loans",
+            "plan": 12600,
+            "paid": 3150
+          },
+          {
+            "id": "r5",
+            "cls": "Priority · income tax",
+            "who": "State revenue office",
+            "plan": 6000,
+            "paid": 1500
+          },
+          {
+            "id": "r6",
+            "cls": "General unsecured",
+            "who": "11 creditors, pro rata",
+            "plan": 27000,
+            "paid": 2000
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Payments go to the trustee, who pays each class in the order the confirmed plan sets."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the statement",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the client",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Plan, paid, left and complete"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Classes: records { id, cls, plan, paid }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Classes: records { id, cls, who, plan, paid }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the client"
+    }
+  ],
+  "summary": "A repayment plan's payments: what each class of creditor gets over the plan and what it has received so far",
+  "category": "data",
+  "purposes": [
+    "see repayment plan payouts by creditor class",
+    "track what a payment plan has paid each creditor",
+    "show a debtor how far along their plan is"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c4b79b68b8da8b26af1c6314a468a4c1c48f0ce49c17519a053a6aaf1dcef7fd"
+  }
+}

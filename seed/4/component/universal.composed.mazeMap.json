@@ -1,0 +1,433 @@
+{
+  "@part": {
+    "id": "1a9a12a2-1348-5137-98c1-c82a03ca84e6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Maze map · Hollow Creek farm"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 acres · season to 31 Oct · 612 visitors today"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "checks": {
+            "component": "stat",
+            "_label": "Checkpoints",
+            "value": 4
+          },
+          "dead": {
+            "component": "stat",
+            "_label": "Dead ends",
+            "value": 4
+          },
+          "visitors": {
+            "component": "stat",
+            "_label": "Visitors today",
+            "value": 612
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Corn maze",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 860,
+              "height": 420
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "corn": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 660,
+                "height": 380,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}",
+                "strokeWidth": 2
+              },
+              "dead0": {
+                "component": "polyline",
+                "points": [
+                  [
+                    300,
+                    300
+                  ],
+                  [
+                    300,
+                    360
+                  ],
+                  [
+                    460,
+                    360
+                  ]
+                ],
+                "stroke": "{color.surface.raised}",
+                "strokeWidth": 18,
+                "fill": "transparent"
+              },
+              "dead1": {
+                "component": "polyline",
+                "points": [
+                  [
+                    420,
+                    200
+                  ],
+                  [
+                    420,
+                    300
+                  ],
+                  [
+                    480,
+                    300
+                  ]
+                ],
+                "stroke": "{color.surface.raised}",
+                "strokeWidth": 18,
+                "fill": "transparent"
+              },
+              "dead2": {
+                "component": "polyline",
+                "points": [
+                  [
+                    160,
+                    200
+                  ],
+                  [
+                    60,
+                    200
+                  ],
+                  [
+                    60,
+                    120
+                  ]
+                ],
+                "stroke": "{color.surface.raised}",
+                "strokeWidth": 18,
+                "fill": "transparent"
+              },
+              "dead3": {
+                "component": "polyline",
+                "points": [
+                  [
+                    560,
+                    200
+                  ],
+                  [
+                    560,
+                    320
+                  ],
+                  [
+                    640,
+                    320
+                  ]
+                ],
+                "stroke": "{color.surface.raised}",
+                "strokeWidth": 18,
+                "fill": "transparent"
+              },
+              "route": {
+                "component": "polyline",
+                "points": [
+                  [
+                    100,
+                    400
+                  ],
+                  [
+                    100,
+                    300
+                  ],
+                  [
+                    300,
+                    300
+                  ],
+                  [
+                    300,
+                    200
+                  ],
+                  [
+                    160,
+                    200
+                  ],
+                  [
+                    160,
+                    80
+                  ],
+                  [
+                    420,
+                    80
+                  ],
+                  [
+                    420,
+                    200
+                  ],
+                  [
+                    560,
+                    200
+                  ],
+                  [
+                    560,
+                    80
+                  ],
+                  [
+                    620,
+                    80
+                  ],
+                  [
+                    620,
+                    20
+                  ]
+                ],
+                "stroke": "{color.surface.raised}",
+                "strokeWidth": 18,
+                "fill": "transparent"
+              },
+              "entry": {
+                "component": "drawText",
+                "x": 116,
+                "y": 392,
+                "_text": "Entrance",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "exit": {
+                "component": "drawText",
+                "x": 636,
+                "y": 40,
+                "_text": "Exit",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "cp0C": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 300,
+                "r": 11,
+                "fill": "{color.warning.base}"
+              },
+              "cp0N": {
+                "component": "drawText",
+                "x": 200,
+                "y": 304,
+                "_text": "1",
+                "fontSize": 11,
+                "fill": "{color.surface.raised}",
+                "anchor": "middle"
+              },
+              "cp1C": {
+                "component": "circle",
+                "cx": 160,
+                "cy": 140,
+                "r": 11,
+                "fill": "{color.warning.base}"
+              },
+              "cp1N": {
+                "component": "drawText",
+                "x": 160,
+                "y": 144,
+                "_text": "2",
+                "fontSize": 11,
+                "fill": "{color.surface.raised}",
+                "anchor": "middle"
+              },
+              "cp2C": {
+                "component": "circle",
+                "cx": 420,
+                "cy": 140,
+                "r": 11,
+                "fill": "{color.warning.base}"
+              },
+              "cp2N": {
+                "component": "drawText",
+                "x": 420,
+                "y": 144,
+                "_text": "3",
+                "fontSize": 11,
+                "fill": "{color.surface.raised}",
+                "anchor": "middle"
+              },
+              "cp3C": {
+                "component": "circle",
+                "cx": 560,
+                "cy": 140,
+                "r": 11,
+                "fill": "{color.warning.base}"
+              },
+              "cp3N": {
+                "component": "drawText",
+                "x": 560,
+                "y": 144,
+                "_text": "4",
+                "fontSize": 11,
+                "fill": "{color.surface.raised}",
+                "anchor": "middle"
+              },
+              "legT": {
+                "component": "drawText",
+                "x": 710,
+                "y": 50,
+                "_text": "Checkpoints",
+                "fontSize": 13,
+                "fill": "{color.text.base}"
+              },
+              "lg0": {
+                "component": "drawText",
+                "x": 710,
+                "y": 80,
+                "_text": "1 Scarecrow",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "lg1": {
+                "component": "drawText",
+                "x": 710,
+                "y": 106,
+                "_text": "2 Tractor",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "lg2": {
+                "component": "drawText",
+                "x": 710,
+                "y": 132,
+                "_text": "3 Silo",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "lg3": {
+                "component": "drawText",
+                "x": 710,
+                "y": 158,
+                "_text": "4 Pumpkin throne",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "legA": {
+                "component": "drawText",
+                "x": 710,
+                "y": 210,
+                "_text": "4 dead ends",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "legB": {
+                "component": "drawText",
+                "x": 710,
+                "y": 236,
+                "_text": "Paths 8 ft wide",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "legC": {
+                "component": "drawText",
+                "x": 710,
+                "y": 262,
+                "_text": "About 35 min",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Flag for help",
+        "_text": "A visitor who waves the red flag is met by a maze guide within ten minutes."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the visitor map",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send a maze guide",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Checkpoints, dead ends and visitors"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Paths and checkpoints"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send a maze guide"
+    }
+  ],
+  "summary": "A corn maze map: the paths cut through the field, the stamp checkpoints, dead ends, the entrance and the exit",
+  "category": "graphics",
+  "purposes": [
+    "show visitors the corn maze paths and checkpoints",
+    "place stamp checkpoints along the corn maze",
+    "send staff to a lost party in the corn maze"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fa673a4d71ea917e43c1cc02cc10acea3cb0c65777044f9ad693384c25320891"
+  }
+}

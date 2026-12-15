@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "0e629651-7ed8-5090-bc79-561979bbc74a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Shearing day · Saturday 9 May"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cloud Valley Alpacas · shearer booked 08:00 · 6 animals"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "4 shorn"
+          },
+          "wait": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "2 waiting"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "name": {
+            "_title": "Alpaca",
+            "field": "name",
+            "width": "2fr"
+          },
+          "weight": {
+            "_title": "Weight, lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "nails": {
+            "_title": "Toenails",
+            "field": "nails"
+          },
+          "teeth": {
+            "_title": "Teeth",
+            "field": "teeth"
+          },
+          "shot": {
+            "_title": "CDT",
+            "field": "shot"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "1",
+            "name": "Juniper",
+            "weight": 148,
+            "nails": "Trimmed",
+            "teeth": "Trimmed",
+            "shot": "Given",
+            "status": "Shorn",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "order": "2",
+            "name": "Dolce",
+            "weight": 162,
+            "nails": "Trimmed",
+            "teeth": "Fine",
+            "shot": "Given",
+            "status": "Shorn",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "order": "3",
+            "name": "Willow",
+            "weight": 139,
+            "nails": "Trimmed",
+            "teeth": "Fine",
+            "shot": "Given",
+            "status": "Shorn",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "order": "4",
+            "name": "Pepper",
+            "weight": 171,
+            "nails": "Trimmed",
+            "teeth": "Trimmed",
+            "shot": "Given",
+            "status": "Shorn",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "order": "5",
+            "name": "Bram",
+            "weight": null,
+            "nails": "—",
+            "teeth": "—",
+            "shot": "—",
+            "status": "Waiting",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "order": "6",
+            "name": "Saffron · cria",
+            "weight": null,
+            "nails": "—",
+            "teeth": "—",
+            "shot": "—",
+            "status": "Waiting",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark an animal shorn",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Animals: records { id, order, name, weight, nails, teeth, shot, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Mark an animal shorn"
+    }
+  ],
+  "summary": "An alpaca shearing day list: animals in shearing order with weight, toenails, teeth and vaccines done",
+  "category": "data",
+  "purposes": [
+    "run the shearing order for an alpaca herd",
+    "record toenails, teeth and shots on shearing day",
+    "weigh alpacas as they come off the shearing table"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d31acd20f5369bf6026d53fe576e706b47e26a2a88e43cd1f7060943df0ccc0a"
+  }
+}

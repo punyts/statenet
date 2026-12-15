@@ -1,0 +1,386 @@
+{
+  "@part": {
+    "id": "34971382-e0c9-5b25-a1d0-d19635d00c67",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Course map · Lake Marrow sprint"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sunday 17 May · 7:00 first wave"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "swim": {
+            "component": "stat",
+            "_label": "Swim",
+            "value": 750,
+            "_unit": "m"
+          },
+          "bike": {
+            "component": "stat",
+            "_label": "Bike",
+            "value": 20,
+            "_unit": "km"
+          },
+          "run": {
+            "component": "stat",
+            "_label": "Run",
+            "value": 5,
+            "_unit": "km"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Course",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 760,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "lake": {
+                "component": "polyline",
+                "points": [
+                  [
+                    40,
+                    70
+                  ],
+                  [
+                    200,
+                    50
+                  ],
+                  [
+                    260,
+                    120
+                  ],
+                  [
+                    260,
+                    330
+                  ],
+                  [
+                    150,
+                    360
+                  ],
+                  [
+                    50,
+                    320
+                  ],
+                  [
+                    30,
+                    200
+                  ],
+                  [
+                    40,
+                    70
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 2,
+                "fill": "{color.info.soft}"
+              },
+              "swim": {
+                "component": "polyline",
+                "points": [
+                  [
+                    240,
+                    310
+                  ],
+                  [
+                    80,
+                    120
+                  ],
+                  [
+                    200,
+                    90
+                  ],
+                  [
+                    245,
+                    290
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 3,
+                "fill": "transparent",
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "buoy1": {
+                "component": "circle",
+                "cx": 80,
+                "cy": 120,
+                "r": 7,
+                "fill": "{color.warning.base}"
+              },
+              "buoy2": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 90,
+                "r": 7,
+                "fill": "{color.warning.base}"
+              },
+              "swimT": {
+                "component": "drawText",
+                "x": 90,
+                "y": 250,
+                "_text": "Swim 750 m",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "beach": {
+                "component": "polyline",
+                "points": [
+                  [
+                    245,
+                    290
+                  ],
+                  [
+                    290,
+                    300
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2,
+                "fill": "transparent",
+                "dash": [
+                  4,
+                  4
+                ]
+              },
+              "trans": {
+                "component": "rect",
+                "x": 290,
+                "y": 280,
+                "width": 90,
+                "height": 50,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "transT": {
+                "component": "drawText",
+                "x": 335,
+                "y": 310,
+                "_text": "T1 · T2",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "bike": {
+                "component": "polyline",
+                "points": [
+                  [
+                    335,
+                    280
+                  ],
+                  [
+                    335,
+                    160
+                  ],
+                  [
+                    470,
+                    60
+                  ],
+                  [
+                    700,
+                    80
+                  ],
+                  [
+                    720,
+                    220
+                  ],
+                  [
+                    560,
+                    250
+                  ],
+                  [
+                    400,
+                    240
+                  ],
+                  [
+                    380,
+                    280
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 3,
+                "fill": "transparent"
+              },
+              "bikeT": {
+                "component": "drawText",
+                "x": 560,
+                "y": 150,
+                "_text": "Bike 20 km · 2 laps",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "run": {
+                "component": "polyline",
+                "points": [
+                  [
+                    380,
+                    305
+                  ],
+                  [
+                    700,
+                    330
+                  ]
+                ],
+                "stroke": "{color.success.base}",
+                "strokeWidth": 3,
+                "fill": "transparent",
+                "dash": [
+                  8,
+                  5
+                ]
+              },
+              "turn": {
+                "component": "circle",
+                "cx": 700,
+                "cy": 330,
+                "r": 7,
+                "fill": "{color.success.base}"
+              },
+              "runT": {
+                "component": "drawText",
+                "x": 540,
+                "y": 362,
+                "_text": "Run 5 km out and back",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "turnT": {
+                "component": "drawText",
+                "x": 700,
+                "y": 356,
+                "_text": "Turnaround",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "finish": {
+                "component": "rect",
+                "x": 290,
+                "y": 340,
+                "width": 90,
+                "height": 24,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "finishT": {
+                "component": "drawText",
+                "x": 335,
+                "y": 356,
+                "_text": "Finish",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Bike laps turn left at the water tower; the run turns at the boat launch cone."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the athlete map",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to volunteers",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Swim, bike and run"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Legs and transition"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to volunteers"
+    }
+  ],
+  "summary": "A sprint triathlon course map: the swim triangle with its buoys, the transition, the bike loop and the run",
+  "category": "graphics",
+  "purposes": [
+    "show athletes the swim, bike and run legs of a triathlon",
+    "place swim buoys and the transition for race day",
+    "brief triathlon volunteers on the course"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b1e17517e8e75c015b80290f6203e91f85a619c90a583a962e325e2cc57cb4b8"
+  }
+}

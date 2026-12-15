@@ -1,0 +1,317 @@
+{
+  "@part": {
+    "id": "7451866f-c996-537c-8353-7311ac610e17",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Haul tickets · Monday 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Grayson Hauling · 4 trucks · 4 jobs"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "job": {
+            "component": "selectField",
+            "_label": "Job",
+            "options": {
+              "all": {
+                "_label": "All jobs"
+              },
+              "cedar": {
+                "_label": "Cedar Ridge subdivision"
+              },
+              "route": {
+                "_label": "Route 30 widening"
+              },
+              "hollis": {
+                "_label": "Hollis demolition"
+              },
+              "pond": {
+                "_label": "Pond Lane pad"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Tickets",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Loads",
+            "value": 29
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Tons",
+            "value": 413.7,
+            "_unit": "t",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "truck": {
+            "_title": "Truck",
+            "field": "truck"
+          },
+          "job": {
+            "_title": "Job",
+            "field": "job",
+            "width": "2fr"
+          },
+          "material": {
+            "_title": "Material",
+            "field": "material"
+          },
+          "loads": {
+            "_title": "Loads",
+            "field": "loads",
+            "format": "number",
+            "align": "end"
+          },
+          "tons": {
+            "_title": "Tons",
+            "field": "tons",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "HT-5512",
+            "truck": "Truck 14",
+            "job": "Cedar Ridge subdivision",
+            "material": "Fill dirt",
+            "loads": 6,
+            "tons": 84.6,
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "ticket": "HT-5513",
+            "truck": "Truck 14",
+            "job": "Cedar Ridge subdivision",
+            "material": "Fill dirt",
+            "loads": 4,
+            "tons": 55.2,
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "ticket": "HT-5514",
+            "truck": "Truck 9",
+            "job": "Route 30 widening",
+            "material": "57 stone",
+            "loads": 5,
+            "tons": 71.5,
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "ticket": "HT-5515",
+            "truck": "Truck 9",
+            "job": "Route 30 widening",
+            "material": "Asphalt millings",
+            "loads": 3,
+            "tons": 41.4,
+            "status": "Needs a signature",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "ticket": "HT-5516",
+            "truck": "Truck 21",
+            "job": "Hollis demolition",
+            "material": "Concrete rubble",
+            "loads": 4,
+            "tons": 62.8,
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "ticket": "HT-5517",
+            "truck": "Truck 21",
+            "job": "Hollis demolition",
+            "material": "Concrete rubble",
+            "loads": 2,
+            "tons": 30.2,
+            "status": "Scale disputed",
+            "tone": "danger"
+          },
+          {
+            "id": "r7",
+            "ticket": "HT-5518",
+            "truck": "Truck 6",
+            "job": "Pond Lane pad",
+            "material": "Crusher run",
+            "loads": 5,
+            "tons": 68,
+            "status": "Signed",
+            "tone": "success"
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "truck",
+        "_title": "Tons by truck",
+        "min": 0,
+        "series": {
+          "tons": {
+            "field": "tons",
+            "_label": "Tons"
+          }
+        },
+        "records": [
+          {
+            "id": "k1",
+            "truck": "Truck 14",
+            "tons": 139.8
+          },
+          {
+            "id": "k2",
+            "truck": "Truck 9",
+            "tons": 112.9
+          },
+          {
+            "id": "k3",
+            "truck": "Truck 21",
+            "tons": 93
+          },
+          {
+            "id": "k4",
+            "truck": "Truck 6",
+            "tons": 68
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the day's tickets",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a ticket",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Tickets, Loads, Tons"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tickets: records { id, ticket, truck, job, material, loads, tons, status, tone }"
+    },
+    {
+      "path": "children.chart",
+      "description": "Tons by truck"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a ticket"
+    }
+  ],
+  "summary": "Dump truck haul tickets by truck and job: material, loads and tons, with tickets to sign or dispute",
+  "category": "data",
+  "purposes": [
+    "log dump truck haul tickets by job",
+    "total tons hauled per dump truck",
+    "settle a disputed scale ticket for a haul"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5e234c8004019d55cd9564605c8206d9c9afebe0284a103785927891fc54053d"
+  }
+}

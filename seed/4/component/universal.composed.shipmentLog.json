@@ -1,0 +1,283 @@
+{
+  "@part": {
+    "id": "9185ac90-1415-53b0-9b5b-63808d15aa26",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Shipments · Tuesday 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Main Street Pack & Post · 3 carriers"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Packages",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 54.8,
+            "_unit": "lb",
+            "fractionDigits": 1
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Charged",
+            "value": 219.25,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tracking": {
+            "_title": "Tracking",
+            "field": "tracking"
+          },
+          "sender": {
+            "_title": "Sender",
+            "field": "sender"
+          },
+          "carrier": {
+            "_title": "Carrier",
+            "field": "carrier"
+          },
+          "service": {
+            "_title": "Service",
+            "field": "service"
+          },
+          "dest": {
+            "_title": "To",
+            "field": "dest"
+          },
+          "weight": {
+            "_title": "Lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "charge": {
+            "_title": "Charge",
+            "field": "charge",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tracking": "1Z-44A1",
+            "sender": "E. Navarro",
+            "carrier": "Parcel Express",
+            "service": "Ground",
+            "dest": "Denver, CO",
+            "weight": 8.2,
+            "charge": 18.4,
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tracking": "1Z-44A2",
+            "sender": "Lakeside Dental",
+            "carrier": "Parcel Express",
+            "service": "Next day",
+            "dest": "Austin, TX",
+            "weight": 1.4,
+            "charge": 42.75,
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tracking": "PS-90217",
+            "sender": "G. Holm",
+            "carrier": "Postal service",
+            "service": "Priority",
+            "dest": "Bangor, ME",
+            "weight": 3,
+            "charge": 14.1,
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "tracking": "PS-90218",
+            "sender": "G. Holm",
+            "carrier": "Postal service",
+            "service": "International",
+            "dest": "Toronto, ON",
+            "weight": 2.6,
+            "charge": 38.95,
+            "status": "Customs form due",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "tracking": "FR-7731",
+            "sender": "Corbin Art Supply",
+            "carrier": "FleetRun",
+            "service": "2-day",
+            "dest": "Portland, OR",
+            "weight": 22,
+            "charge": 64.3,
+            "status": "Awaiting pickup",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "tracking": "FR-7732",
+            "sender": "K. Abiodun",
+            "carrier": "FleetRun",
+            "service": "Ground",
+            "dest": "Tulsa, OK",
+            "weight": 12.5,
+            "charge": 24.8,
+            "status": "Awaiting pickup",
+            "tone": "info"
+          },
+          {
+            "id": "r7",
+            "tracking": "1Z-44A3",
+            "sender": "Y. Sato",
+            "carrier": "Parcel Express",
+            "service": "Ground",
+            "dest": "Madison, WI",
+            "weight": 5.1,
+            "charge": 15.95,
+            "status": "Packing",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "carrier",
+        "_title": "Packages by carrier",
+        "min": 0,
+        "series": {
+          "pkgs": {
+            "field": "pkgs",
+            "_label": "Packages"
+          }
+        },
+        "records": [
+          {
+            "id": "c1",
+            "carrier": "Parcel Express",
+            "pkgs": 3
+          },
+          {
+            "id": "c2",
+            "carrier": "Postal service",
+            "pkgs": 2
+          },
+          {
+            "id": "c3",
+            "carrier": "FleetRun",
+            "pkgs": 2
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the pickup manifest",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a package",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Packages, Weight, Charged"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Packages: records { id, tracking, sender, carrier, service, dest, weight, charge, status, tone }"
+    },
+    {
+      "path": "children.chart",
+      "description": "Packages by carrier"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a package"
+    }
+  ],
+  "summary": "A pack and ship store's shipment log: packages by carrier and service, weight, charge and pickup state",
+  "category": "data",
+  "purposes": [
+    "log packages shipped by carrier and service",
+    "see packages waiting for a carrier pickup",
+    "flag a parcel that needs a customs form"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6a6c9eacee19a4fb1d3c0779c9537e476cadd8fb0129f637413a84d5747c46ae"
+  }
+}

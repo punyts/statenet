@@ -1,0 +1,285 @@
+{
+  "@part": {
+    "id": "716dd8c7-5ca0-5a0e-8f02-9ce3e8d2a045",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Valet tickets · Stand A"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "The Larkin Hotel · tonight"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Open tickets",
+            "value": 18
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Being brought up",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Free hooks",
+            "value": 6
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "car": {
+            "_title": "Car",
+            "field": "car",
+            "width": "2fr"
+          },
+          "hook": {
+            "_title": "Hook",
+            "field": "hook"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "V-1001",
+            "car": "Gray sedan",
+            "hook": "A1",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "ticket": "V-1002",
+            "car": "White SUV",
+            "hook": "A2",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "ticket": "V-1003",
+            "car": "Black coupe",
+            "hook": "A3",
+            "status": "Being brought up",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "ticket": "V-1004",
+            "car": "Blue hatchback",
+            "hook": "A4",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "ticket": "V-1005",
+            "car": "Silver pickup",
+            "hook": "A6",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "ticket": "V-1006",
+            "car": "Red sedan",
+            "hook": "B1",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "ticket": "V-1007",
+            "car": "Green wagon",
+            "hook": "B2",
+            "status": "Key with a runner",
+            "tone": "info"
+          },
+          {
+            "id": "r8",
+            "ticket": "V-1008",
+            "car": "White sedan",
+            "hook": "B3",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r9",
+            "ticket": "V-1009",
+            "car": "Black SUV",
+            "hook": "B5",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r10",
+            "ticket": "V-1010",
+            "car": "Gold minivan",
+            "hook": "B6",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r11",
+            "ticket": "V-1011",
+            "car": "Gray SUV",
+            "hook": "C1",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r12",
+            "ticket": "V-1012",
+            "car": "Blue sedan",
+            "hook": "C2",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r13",
+            "ticket": "V-1013",
+            "car": "White pickup",
+            "hook": "C4",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r14",
+            "ticket": "V-1014",
+            "car": "Black sedan",
+            "hook": "C5",
+            "status": "Being brought up",
+            "tone": "warning"
+          },
+          {
+            "id": "r15",
+            "ticket": "V-1015",
+            "car": "Silver coupe",
+            "hook": "C6",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r16",
+            "ticket": "V-1016",
+            "car": "Red SUV",
+            "hook": "D2",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r17",
+            "ticket": "V-1017",
+            "car": "Tan sedan",
+            "hook": "D3",
+            "status": "Parked",
+            "tone": "success"
+          },
+          {
+            "id": "r18",
+            "ticket": "V-1018",
+            "car": "Gray wagon",
+            "hook": "D6",
+            "status": "Parked",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print a ticket",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the ticket",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Open tickets, Being brought up, Free hooks"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tickets: records { id, ticket, car, hook, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Close the ticket"
+    }
+  ],
+  "summary": "Open valet tickets at the stand: ticket, car, hook and state, from parked to being brought up to the door",
+  "category": "data",
+  "purposes": [
+    "look up an open valet ticket by number",
+    "see valet cars being brought to the door",
+    "close a valet ticket when the guest drives off"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bd5bd2b61b5b41ec5e7776e9c68782297db2397f0ce071c18d39c12e2d8a1d9d"
+  }
+}

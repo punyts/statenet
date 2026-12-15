@@ -1,0 +1,189 @@
+{
+  "@part": {
+    "id": "21f92263-97dc-517e-a162-e66a7a91b803",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Truss harvest · week 51"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Larkfield Glasshouse · bays 1 and 2 picking"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Trusses",
+            "value": 1340
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Kilograms",
+            "value": 1206,
+            "_unit": "kg"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Class I",
+            "value": 0.92,
+            "format": "percent"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "bay": {
+            "_title": "Bay",
+            "field": "bay"
+          },
+          "rows": {
+            "_title": "Rows",
+            "field": "rows"
+          },
+          "picker": {
+            "_title": "Picker",
+            "field": "picker",
+            "width": "2fr"
+          },
+          "trusses": {
+            "_title": "Trusses",
+            "field": "trusses",
+            "format": "number",
+            "align": "end"
+          },
+          "kg": {
+            "_title": "Kg",
+            "field": "kg",
+            "format": "number",
+            "align": "end"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "bay": "Bay 1",
+            "rows": "1–4",
+            "picker": "T. Okonjo",
+            "trusses": 310,
+            "kg": 372,
+            "status": "Class I",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "bay": "Bay 1",
+            "rows": "5–8",
+            "picker": "L. Varga",
+            "trusses": 290,
+            "kg": 348,
+            "status": "Class I",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "bay": "Bay 2",
+            "rows": "1–4",
+            "picker": "M. Sato",
+            "trusses": 380,
+            "kg": 247,
+            "status": "Class I",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "bay": "Bay 2",
+            "rows": "5–8",
+            "picker": "R. Duarte",
+            "trusses": 360,
+            "kg": 239,
+            "status": "Some split",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a pick",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Trusses, Kilograms, Class I"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Picks: records { id, bay, rows, picker, trusses, kg, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a pick"
+    }
+  ],
+  "summary": "Tomato trusses picked by bay and row: trusses, kilograms, grade and the picker, with the week's total",
+  "category": "data",
+  "purposes": [
+    "record tomato trusses picked row by row",
+    "see greenhouse tomato yield by bay this week",
+    "grade tomato trusses at the pack bench"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:277e320d30590ff42e5d8ad1d7763a3099c44c414a5c82f538f5aadfac842b23"
+  }
+}

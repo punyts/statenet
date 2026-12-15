@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "275c71cc-c3c5-5979-9b9f-419b364bbe1e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Flood hazard determination · 418 Alder Lane"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Certificate FD-26-08812 · issued 14 Dec 2026"
+          }
+        }
+      },
+      "property": {
+        "component": "descriptionList",
+        "record": {
+          "lender": "Juniper Credit Union",
+          "loan": "Loan 20-55410",
+          "owner": "D. and S. Okafor",
+          "parcel": "Lot 14 · 1.2 ac · Alder Lane subdivision"
+        },
+        "items": {
+          "lender": {
+            "_term": "Lender",
+            "field": "lender"
+          },
+          "loan": {
+            "_term": "Loan",
+            "field": "loan"
+          },
+          "owner": {
+            "_term": "Borrower",
+            "field": "owner"
+          },
+          "parcel": {
+            "_term": "Parcel",
+            "field": "parcel"
+          }
+        }
+      },
+      "map": {
+        "component": "descriptionList",
+        "record": {
+          "community": "Town of Brookfield, no. 360214",
+          "panel": "0215 E",
+          "date": "16 Sep 2015",
+          "loma": "None"
+        },
+        "items": {
+          "community": {
+            "_term": "Community",
+            "field": "community"
+          },
+          "panel": {
+            "_term": "Map panel",
+            "field": "panel"
+          },
+          "date": {
+            "_term": "Panel date",
+            "field": "date"
+          },
+          "loma": {
+            "_term": "Letters of map change",
+            "field": "loma"
+          }
+        }
+      },
+      "result": {
+        "component": "card",
+        "_title": "Determination",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "zone": {
+            "component": "descriptionList",
+            "record": {
+              "zone": "X, shaded (0.2 % annual chance)",
+              "sfha": "No",
+              "req": "No; the lender may still ask for it",
+              "note": "The west 20 % of the lot lies in Zone AE; the building does not"
+            },
+            "items": {
+              "zone": {
+                "_term": "Flood zone of the building",
+                "field": "zone"
+              },
+              "sfha": {
+                "_term": "In a special flood hazard area",
+                "field": "sfha"
+              },
+              "req": {
+                "_term": "Flood insurance required",
+                "field": "req"
+              },
+              "note": {
+                "_term": "Note",
+                "field": "note"
+              }
+            }
+          }
+        }
+      },
+      "sign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "by": {
+            "component": "textField",
+            "_label": "Determined by",
+            "value": "K. Brandt, Brookfield Flood Services"
+          },
+          "date": {
+            "component": "textField",
+            "_label": "Date",
+            "value": "14 Dec 2026"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the certificate",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the lender",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.property.record",
+      "description": "The property and loan"
+    },
+    {
+      "path": "children.map.record",
+      "description": "The map"
+    },
+    {
+      "path": "children.result.children",
+      "description": "The determination"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the lender"
+    }
+  ],
+  "summary": "A flood hazard determination certificate: the property, map panel, flood zone, and whether insurance is required",
+  "category": "content",
+  "purposes": [
+    "issue a flood zone determination certificate",
+    "record the flood map panel and zone of a building",
+    "tell a lender whether flood insurance is required"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f96e4d19be9ceb52589f1b5a739f661a30c3587b2e5067cf56d6aa8cbe912d96"
+  }
+}

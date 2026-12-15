@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "dea0d75c-8642-53da-9027-1a1e2ba485d9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Kiln loads · 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Granger Block · 4 kilns · 8 in CMU and lightweight"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Blocks curing",
+            "value": 17280
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Kilns full",
+            "value": 3
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Kilns empty",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "kiln": {
+            "_title": "Kiln",
+            "field": "kiln"
+          },
+          "product": {
+            "_title": "Product",
+            "field": "product",
+            "width": "2fr"
+          },
+          "blocks": {
+            "_title": "Blocks",
+            "field": "blocks",
+            "format": "number",
+            "align": "end"
+          },
+          "cycle": {
+            "_title": "Steam cycle",
+            "field": "cycle"
+          },
+          "in": {
+            "_title": "In",
+            "field": "in"
+          },
+          "out": {
+            "_title": "Out",
+            "field": "out"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "kiln": "K1",
+            "product": "8 in standard CMU",
+            "blocks": 5760,
+            "cycle": "140 °F · 12 h",
+            "in": "02:00",
+            "out": "14:00",
+            "status": "Curing",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "kiln": "K2",
+            "product": "8 in lightweight",
+            "blocks": 5760,
+            "cycle": "140 °F · 12 h",
+            "in": "04:00",
+            "out": "16:00",
+            "status": "Curing",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "kiln": "K3",
+            "product": "6 in standard CMU",
+            "blocks": 5760,
+            "cycle": "150 °F · 10 h",
+            "in": "06:00",
+            "out": "16:00",
+            "status": "Curing",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "kiln": "K4",
+            "product": "—",
+            "blocks": 0,
+            "cycle": "—",
+            "in": "—",
+            "out": "—",
+            "status": "Empty · loading at 15:00",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Load a kiln",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Blocks curing, Kilns full, Kilns empty"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Kilns: records { id, kiln, product, blocks, cycle, in, out, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Load a kiln"
+    }
+  ],
+  "summary": "Concrete block curing kiln loads: racks of block by kiln with the mix, count, steam cycle and the time out",
+  "category": "data",
+  "purposes": [
+    "track concrete block racks in the curing kilns",
+    "see when block comes out of the steam kiln",
+    "record block counts loaded into each kiln"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:83b591f8874e44801f1ee6cbe847e93472cad8d5c66c550ed3313b8e08a9862c"
+  }
+}

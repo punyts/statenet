@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "089f0eea-d014-58b7-97e1-249933a55552",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Reserved parking · Tuesday night 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Exit 212 travel center · 6 of 40 reserved spots"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "P-19 not claimed",
+        "_text": "Sable Logistics #14 was due at 17:00. The spot is released at 21:00 unless the driver calls."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Reserved",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Arrived",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Fees",
+            "value": 150,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "spot": {
+            "_title": "Spot",
+            "field": "spot"
+          },
+          "carrier": {
+            "_title": "Carrier",
+            "field": "carrier",
+            "width": "2fr"
+          },
+          "trailer": {
+            "_title": "Trailer",
+            "field": "trailer"
+          },
+          "arrive": {
+            "_title": "Arrives",
+            "field": "arrive"
+          },
+          "leave": {
+            "_title": "Leaves",
+            "field": "leave"
+          },
+          "fee": {
+            "_title": "Fee",
+            "field": "fee",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "spot": "P-04",
+            "carrier": "Hargrove Freight #212",
+            "trailer": "Reefer 53 ft",
+            "arrive": "18:00",
+            "leave": "05:30",
+            "fee": 24,
+            "status": "Arrived",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "spot": "P-05",
+            "carrier": "Owner-op · L. Mendez",
+            "trailer": "Dry van 53 ft",
+            "arrive": "19:30",
+            "leave": "06:00",
+            "fee": 24,
+            "status": "Arrived",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "spot": "P-11",
+            "carrier": "Northline Carriers #87",
+            "trailer": "Flatbed 48 ft",
+            "arrive": "20:00",
+            "leave": "04:00",
+            "fee": 24,
+            "status": "Expected",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "spot": "P-12",
+            "carrier": "Bowen Transport #330",
+            "trailer": "Reefer 53 ft",
+            "arrive": "21:00",
+            "leave": "07:00",
+            "fee": 24,
+            "status": "Expected",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "spot": "P-18",
+            "carrier": "Owner-op · K. Ivers",
+            "trailer": "Tanker",
+            "arrive": "22:30",
+            "leave": "05:00",
+            "fee": 30,
+            "status": "Expected",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "spot": "P-19",
+            "carrier": "Sable Logistics #14",
+            "trailer": "Dry van 53 ft",
+            "arrive": "17:00",
+            "leave": "23:00",
+            "fee": 24,
+            "status": "Late · not here",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Release a spot"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Reserve a spot",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Reserved, Arrived, Fees"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Reservations: records { id, spot, carrier, trailer, arrive, leave, fee, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Reserve a spot"
+    }
+  ],
+  "summary": "Reserved truck parking for the night: each spot, carrier, trailer, arrival and departure, and who is late",
+  "category": "data",
+  "purposes": [
+    "reserve overnight truck parking spots",
+    "see which reserved trucks have arrived",
+    "release a truck parking spot not claimed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:745dc64ed6963e01cc028d03078b2bf78c1b6f87780977eb6661255ab54e8e38"
+  }
+}

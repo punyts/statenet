@@ -1,0 +1,242 @@
+{
+  "@part": {
+    "id": "f5ff69c5-3682-5cf9-a620-ada9994f64d3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rental assistance applications"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Winter fund · $48,000 left"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "worker": {
+            "component": "selectField",
+            "_label": "Caseworker",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "tw": {
+                "_label": "T. Wren"
+              },
+              "jp": {
+                "_label": "J. Petit"
+              },
+              "none": {
+                "_label": "Unassigned"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "court": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 court date"
+          },
+          "docs": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 missing documents"
+          },
+          "ready": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 ready"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "app": {
+            "_title": "Application",
+            "field": "app"
+          },
+          "household": {
+            "_title": "Household",
+            "field": "household",
+            "width": "2fr"
+          },
+          "owed": {
+            "_title": "Rent owed",
+            "field": "owed",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "worker": {
+            "_title": "Caseworker",
+            "field": "worker"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "app": "RA-3301",
+            "household": "Okoye, 4 people",
+            "owed": 2850,
+            "worker": "T. Wren",
+            "status": "Court date 22 Dec",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "app": "RA-3304",
+            "household": "Delgado, 2 people",
+            "owed": 1400,
+            "worker": "J. Petit",
+            "status": "Missing lease",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "app": "RA-3307",
+            "household": "Haskins, 1 person",
+            "owed": 960,
+            "worker": "T. Wren",
+            "status": "Ready to approve",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "app": "RA-3309",
+            "household": "Brooks, 3 people",
+            "owed": 2100,
+            "worker": "Unassigned",
+            "status": "Missing income proof",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "app": "RA-3310",
+            "household": "Ngata, 5 people",
+            "owed": 3200,
+            "worker": "J. Petit",
+            "status": "Ready to approve",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "app": "RA-3312",
+            "household": "Cole, 2 people",
+            "owed": 1150,
+            "worker": "Unassigned",
+            "status": "New",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Ask for documents",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve the payment",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Applications: records { id, app, household, owed, worker, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Approve the payment"
+    }
+  ],
+  "summary": "Emergency rental assistance applications to work: household, rent owed, documents missing and the caseworker",
+  "category": "data",
+  "purposes": [
+    "work rental assistance applications in order",
+    "see rental aid applications missing documents",
+    "approve rent payments to a household's landlord"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a8076789cb27e13bc05e152375edf105247028089d258a79cacc024893aabd57"
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "5a1469f2-0948-5574-8461-21f631b5c630",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Denture cases"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "8 open cases · lab in house"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "imp": {
+            "_title": "Impressions"
+          },
+          "bite": {
+            "_title": "Bite record"
+          },
+          "wax": {
+            "_title": "Wax try-in"
+          },
+          "lab": {
+            "_title": "Processing"
+          },
+          "ready": {
+            "_title": "Delivery"
+          }
+        },
+        "records": [
+          {
+            "id": "k1",
+            "column": "imp",
+            "title": "H. Brandt · full upper",
+            "detail": "Final impression 17 Dec",
+            "tag": "Booked",
+            "tone": "neutral"
+          },
+          {
+            "id": "k2",
+            "column": "imp",
+            "title": "T. Varga · partial lower",
+            "detail": "Needs an extraction first",
+            "tag": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "k3",
+            "column": "bite",
+            "title": "G. Hollis · full set",
+            "detail": "Bite rims ready",
+            "tag": "Booked",
+            "tone": "info"
+          },
+          {
+            "id": "k4",
+            "column": "wax",
+            "title": "M. Sato · full upper",
+            "detail": "Try-in 18 Dec",
+            "tag": "Booked",
+            "tone": "info"
+          },
+          {
+            "id": "k5",
+            "column": "wax",
+            "title": "P. Ngata · full set",
+            "detail": "Teeth reset after try-in",
+            "tag": "Redo",
+            "tone": "warning"
+          },
+          {
+            "id": "k6",
+            "column": "lab",
+            "title": "E. Cole · reline",
+            "detail": "Back tomorrow 14:00",
+            "tag": "Same day",
+            "tone": "info"
+          },
+          {
+            "id": "k7",
+            "column": "lab",
+            "title": "R. Amari · full lower",
+            "detail": "Curing",
+            "tag": "Lab",
+            "tone": "neutral"
+          },
+          {
+            "id": "k8",
+            "column": "ready",
+            "title": "D. Kessler · full set",
+            "detail": "Delivery 21 Dec",
+            "tag": "Ready",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.tag",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open a case",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Cases: records { id, column, title, detail, tag, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Open a case"
+    }
+  ],
+  "summary": "Denture cases on a board by stage: impressions, bite, wax try-in, processing and delivery, with each patient's next step",
+  "category": "data",
+  "purposes": [
+    "move denture cases through their lab stages",
+    "see which denture patients need a try-in visit",
+    "track dentures ready to deliver"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7e2b3bd5f662648939467110402c5734f67aedc4bb0eaf0856b941fe7c3b1be5"
+  }
+}

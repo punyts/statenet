@@ -1,0 +1,238 @@
+{
+  "@part": {
+    "id": "85b0526f-0020-5872-9740-e150a28e401d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Prenatal flow sheet · Patient L. Ruiz"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Due 24 Feb 2027 · first pregnancy · midwife T. Okoye"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "week": {
+            "component": "stat",
+            "_label": "Weeks",
+            "value": 30
+          },
+          "gain": {
+            "component": "stat",
+            "_label": "Weight gained",
+            "value": 17,
+            "_unit": "lb"
+          },
+          "visits": {
+            "component": "stat",
+            "_label": "Visits",
+            "value": 6
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "week",
+        "_title": "Weight by week (lb)",
+        "series": {
+          "weight": {
+            "field": "weight",
+            "_label": "Weight"
+          }
+        },
+        "records": [
+          {
+            "id": "v1",
+            "week": "Wk 12",
+            "weight": 142
+          },
+          {
+            "id": "v2",
+            "week": "Wk 16",
+            "weight": 145
+          },
+          {
+            "id": "v3",
+            "week": "Wk 20",
+            "weight": 149
+          },
+          {
+            "id": "v4",
+            "week": "Wk 24",
+            "weight": 153
+          },
+          {
+            "id": "v5",
+            "week": "Wk 28",
+            "weight": 157
+          },
+          {
+            "id": "v6",
+            "week": "Wk 30",
+            "weight": 159
+          }
+        ]
+      },
+      "visits": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "week": {
+            "_title": "Week",
+            "field": "week",
+            "format": "number",
+            "align": "end"
+          },
+          "weight": {
+            "_title": "Weight lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "bp": {
+            "_title": "Blood pressure",
+            "field": "bp"
+          },
+          "fundal": {
+            "_title": "Fundal cm",
+            "field": "fundal"
+          },
+          "fhr": {
+            "_title": "Heart rate",
+            "field": "fhr",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "week": 12,
+            "weight": 142,
+            "bp": "112/70",
+            "fundal": "—",
+            "fhr": 158
+          },
+          {
+            "id": "r2",
+            "week": 16,
+            "weight": 145,
+            "bp": "110/72",
+            "fundal": "—",
+            "fhr": 152
+          },
+          {
+            "id": "r3",
+            "week": 20,
+            "weight": 149,
+            "bp": "114/70",
+            "fundal": 20,
+            "fhr": 148
+          },
+          {
+            "id": "r4",
+            "week": 24,
+            "weight": 153,
+            "bp": "116/74",
+            "fundal": 24,
+            "fhr": 146
+          },
+          {
+            "id": "r5",
+            "week": 28,
+            "weight": 157,
+            "bp": "118/76",
+            "fundal": 28,
+            "fhr": 144
+          },
+          {
+            "id": "r6",
+            "week": 30,
+            "weight": 159,
+            "bp": "120/76",
+            "fundal": 30,
+            "fhr": 142
+          }
+        ]
+      },
+      "next": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Next visit at 32 weeks",
+        "_text": "Booked for 30 Dec. Bring the kick count sheet."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a visit",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Weeks, weight gained, visits"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Weight: records { id, week, weight }"
+    },
+    {
+      "path": "children.visits.items",
+      "description": "Visits: records { id, week, weight, bp, fundal, fhr }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a visit"
+    }
+  ],
+  "summary": "A prenatal flow sheet: each visit's week, weight, blood pressure, fundal height and fetal heart rate, weight charted",
+  "category": "data",
+  "purposes": [
+    "record each prenatal visit on a flow sheet",
+    "chart weight gain through a pregnancy",
+    "compare fundal height with weeks of pregnancy"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:332823146304255809499544c31e81b1d8315dfb0c23ec874c186c2bab8a1e3e"
+  }
+}

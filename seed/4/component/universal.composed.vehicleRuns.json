@@ -1,0 +1,173 @@
+{
+  "@part": {
+    "id": "301ab7c6-e0a1-5391-8a14-88af68ec1fba",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Tuesday 15 Dec · 3 vans · 11 runs"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a run",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-15",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "resources": {
+          "van1": {
+            "_label": "Van 1 · 8 seats"
+          },
+          "van2": {
+            "_label": "Van 2 · 6 seats"
+          },
+          "van3": {
+            "_label": "Van 3 · 2 chairs"
+          }
+        },
+        "records": [
+          {
+            "id": "r1",
+            "res": "van1",
+            "title": "Maple Court loop · 3 riders",
+            "kind": "run",
+            "start": "2026-12-15T07:30",
+            "end": "2026-12-15T09:00"
+          },
+          {
+            "id": "r2",
+            "res": "van1",
+            "title": "Job center · 2 riders",
+            "kind": "run",
+            "start": "2026-12-15T09:45",
+            "end": "2026-12-15T11:00"
+          },
+          {
+            "id": "r3",
+            "res": "van1",
+            "title": "Break",
+            "kind": "break",
+            "start": "2026-12-15T11:00",
+            "end": "2026-12-15T11:30"
+          },
+          {
+            "id": "r4",
+            "res": "van1",
+            "title": "Senior center return · 4 riders",
+            "kind": "run",
+            "start": "2026-12-15T11:30",
+            "end": "2026-12-15T13:00"
+          },
+          {
+            "id": "r5",
+            "res": "van2",
+            "title": "Hillcrest · Westgate · 2 riders",
+            "kind": "run",
+            "start": "2026-12-15T08:45",
+            "end": "2026-12-15T10:15"
+          },
+          {
+            "id": "r6",
+            "res": "van2",
+            "title": "Mercy Hospital · 1 rider",
+            "kind": "run",
+            "start": "2026-12-15T10:15",
+            "end": "2026-12-15T11:30"
+          },
+          {
+            "id": "r7",
+            "res": "van2",
+            "title": "Shop · oil change",
+            "kind": "service",
+            "start": "2026-12-15T13:00",
+            "end": "2026-12-15T14:30"
+          },
+          {
+            "id": "r8",
+            "res": "van3",
+            "title": "Dialysis morning · 2 riders",
+            "kind": "run",
+            "start": "2026-12-15T07:15",
+            "end": "2026-12-15T08:30"
+          },
+          {
+            "id": "r9",
+            "res": "van3",
+            "title": "Valley Clinic · 1 rider",
+            "kind": "run",
+            "start": "2026-12-15T08:45",
+            "end": "2026-12-15T10:00"
+          },
+          {
+            "id": "r10",
+            "res": "van3",
+            "title": "Dialysis pickup · 1 rider",
+            "kind": "run",
+            "start": "2026-12-15T11:00",
+            "end": "2026-12-15T12:00"
+          },
+          {
+            "id": "r11",
+            "res": "van3",
+            "title": "Break",
+            "kind": "break",
+            "start": "2026-12-15T12:00",
+            "end": "2026-12-15T12:30"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Runs, breaks and service: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a run"
+    }
+  ],
+  "summary": "Paratransit vehicle runs for a day: each van's run of pickups and drop-offs by hour, breaks and the shop",
+  "category": "data",
+  "purposes": [
+    "schedule paratransit vans run by run",
+    "fit a paratransit trip into a van's run",
+    "plan a paratransit van's break and service"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a7be7395b484f832d3b14d6510e54c383a5b03f602fd0d5789d9584bf541c0e3"
+  }
+}

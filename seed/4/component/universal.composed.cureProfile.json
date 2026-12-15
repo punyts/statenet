@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "5868bb11-0aa3-5b6c-b7f8-61b571e68f06",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cure profile · run 1215-2"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Oven 1 · bike frames · probe on the thickest tube"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "time",
+        "_title": "Temperature, °F",
+        "series": {
+          "air": {
+            "field": "air",
+            "_label": "Oven air"
+          },
+          "metal": {
+            "field": "metal",
+            "_label": "Part metal"
+          },
+          "cure": {
+            "field": "cure",
+            "_label": "Cure point"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "time": "0 min",
+            "air": 400,
+            "metal": 75,
+            "cure": 400
+          },
+          {
+            "id": "d2",
+            "time": "4 min",
+            "air": 398,
+            "metal": 210,
+            "cure": 400
+          },
+          {
+            "id": "d3",
+            "time": "8 min",
+            "air": 401,
+            "metal": 330,
+            "cure": 400
+          },
+          {
+            "id": "d4",
+            "time": "12 min",
+            "air": 400,
+            "metal": 392,
+            "cure": 400
+          },
+          {
+            "id": "d5",
+            "time": "14 min",
+            "air": 400,
+            "metal": 400,
+            "cure": 400
+          },
+          {
+            "id": "d6",
+            "time": "18 min",
+            "air": 400,
+            "metal": 400,
+            "cure": 400
+          },
+          {
+            "id": "d7",
+            "time": "24 min",
+            "air": 400,
+            "metal": 401,
+            "cure": 400
+          }
+        ],
+        "min": 50
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "reach": {
+            "component": "stat",
+            "_label": "Metal at 400 °F",
+            "value": 14,
+            "_unit": "min"
+          },
+          "hold": {
+            "component": "stat",
+            "_label": "Held at cure",
+            "value": 10,
+            "_unit": "min"
+          },
+          "need": {
+            "component": "stat",
+            "_label": "Powder needs",
+            "value": 10,
+            "_unit": "min"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Cured",
+        "_text": "Metal held 400 °F for 10 minutes against the 10 the powder needs."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Attach to the job",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Temperatures by time: records { id, time, air, metal, cure }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Reach, hold and need"
+    },
+    {
+      "path": "children.alert",
+      "description": "Whether the load cured"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Attach to the job"
+    }
+  ],
+  "summary": "A powder coat cure profile: oven air and part metal temperature through a run charted, and the time at cure",
+  "category": "data",
+  "purposes": [
+    "chart part metal temperature through a powder cure",
+    "prove a powder coat load reached cure temperature",
+    "compare oven air to part temperature in a cure"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1258b1b5cfe17653bd68dbea64e60ec7b54b8824908c3f8c0b9bc9a06011d332"
+  }
+}

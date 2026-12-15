@@ -1,0 +1,191 @@
+{
+  "@part": {
+    "id": "7ca65896-842a-5f4f-b485-c76c83c33623",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Titrations · Line 2 · 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Brightway Plating · day shift"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Nickel low",
+        "_text": "Nickel metal read 62 g/L against 65–75. Add 4.5 kg nickel sulfate and retitrate."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tank": {
+            "_title": "Tank",
+            "field": "tank"
+          },
+          "bath": {
+            "_title": "Bath",
+            "field": "bath",
+            "width": "2fr"
+          },
+          "what": {
+            "_title": "Measured",
+            "field": "what"
+          },
+          "reading": {
+            "_title": "Reading",
+            "field": "reading"
+          },
+          "range": {
+            "_title": "Range",
+            "field": "range"
+          },
+          "added": {
+            "_title": "Added",
+            "field": "added"
+          },
+          "by": {
+            "_title": "By",
+            "field": "by"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tank": "T1",
+            "bath": "Alkaline clean",
+            "what": "Free alkali",
+            "reading": "48 g/L",
+            "range": "40–60",
+            "added": "—",
+            "by": "R. Ochoa",
+            "status": "In range",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tank": "T3",
+            "bath": "Acid dip",
+            "what": "Sulfuric",
+            "reading": "8.2 %",
+            "range": "8–12",
+            "added": "—",
+            "by": "R. Ochoa",
+            "status": "In range",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tank": "T5",
+            "bath": "Bright nickel",
+            "what": "Nickel metal",
+            "reading": "62 g/L",
+            "range": "65–75",
+            "added": "4.5 kg NiSO₄",
+            "by": "R. Ochoa",
+            "status": "Low · added",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "tank": "T5",
+            "bath": "Bright nickel",
+            "what": "Boric acid",
+            "reading": "44 g/L",
+            "range": "40–50",
+            "added": "—",
+            "by": "R. Ochoa",
+            "status": "In range",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "tank": "T7",
+            "bath": "Decorative chrome",
+            "what": "Chromic acid",
+            "reading": "245 g/L",
+            "range": "225–275",
+            "added": "—",
+            "by": "P. Lund",
+            "status": "In range",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a titration",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Titrations: records { id, tank, bath, what, reading, range, added, by, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a titration"
+    }
+  ],
+  "summary": "Plating bath titrations: each tank's reading against its range, the addition made and who ran it",
+  "category": "data",
+  "purposes": [
+    "log plating bath titrations against their range",
+    "record chemical additions to a plating tank",
+    "see plating tanks out of range this shift"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b176d9e9f5284051b8968e2976631040117e45798a4798220ef630f575801291"
+  }
+}

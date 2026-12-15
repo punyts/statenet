@@ -1,0 +1,237 @@
+{
+  "@part": {
+    "id": "babfb5d3-1b6b-56ae-ab47-ee534610d692",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Soil tests · December"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "County extension soil lab · results in 10 working days"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "recv": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 received"
+          },
+          "lab": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 at the lab"
+          },
+          "sent": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 sent"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "sample": {
+            "_title": "Sample",
+            "field": "sample"
+          },
+          "grower": {
+            "_title": "Grower",
+            "field": "grower"
+          },
+          "crop": {
+            "_title": "Crop",
+            "field": "crop",
+            "width": "2fr"
+          },
+          "ph": {
+            "_title": "pH",
+            "field": "ph",
+            "format": "number",
+            "align": "end"
+          },
+          "p": {
+            "_title": "Phosphorus, ppm",
+            "field": "p",
+            "format": "number",
+            "align": "end"
+          },
+          "k": {
+            "_title": "Potassium, ppm",
+            "field": "k",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "sample": "S-1201",
+            "grower": "Okafor farm",
+            "crop": "Hay field",
+            "ph": 5.6,
+            "p": 18,
+            "k": 120,
+            "status": "Sent · lime 1.5 t/ac",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "sample": "S-1202",
+            "grower": "M. Lindqvist",
+            "crop": "Vegetable garden",
+            "ph": 6.8,
+            "p": 62,
+            "k": 210,
+            "status": "Sent",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "sample": "S-1203",
+            "grower": "Brandt orchard",
+            "crop": "Apples",
+            "ph": 6.1,
+            "p": 30,
+            "k": 145,
+            "status": "Sent",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "sample": "S-1204",
+            "grower": "Riverside school",
+            "crop": "Ball field",
+            "ph": null,
+            "p": null,
+            "k": null,
+            "status": "At the lab",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "sample": "S-1205",
+            "grower": "Moreno",
+            "crop": "Blueberries",
+            "ph": null,
+            "p": null,
+            "k": null,
+            "status": "At the lab",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "sample": "S-1206",
+            "grower": "Sato",
+            "crop": "Lawn",
+            "ph": null,
+            "p": null,
+            "k": null,
+            "status": "Received",
+            "tone": "info"
+          },
+          {
+            "id": "r7",
+            "sample": "S-1207",
+            "grower": "Vance farm",
+            "crop": "Corn",
+            "ph": null,
+            "p": null,
+            "k": null,
+            "status": "Received",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Email the results",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a sample",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Samples: records { id, sample, grower, crop, ph, p, k, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a sample"
+    }
+  ],
+  "summary": "An extension office's soil tests: samples received with the grower, crop, pH, nutrients and the result sent",
+  "category": "data",
+  "purposes": [
+    "log soil samples received at the extension lab",
+    "send soil test results with lime advice",
+    "see soil samples still waiting on results"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3c3e9c92a7010c22093220546464922a34f9e6b12a0cc81c1ec035222453a097"
+  }
+}

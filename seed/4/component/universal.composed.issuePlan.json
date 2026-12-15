@@ -1,0 +1,146 @@
+{
+  "@part": {
+    "id": "d5d3ac06-7d5d-5ac2-af0f-ec73853e935e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "January 2027 · \"The Harbor Ledger\" · Tuesday and Friday sends"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Plan an issue",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2027-01-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "i1",
+            "title": "No. 212 · Ferry fares rise · sponsor: Tidewater Books",
+            "kind": "sent",
+            "start": "2027-01-05",
+            "end": "2027-01-05"
+          },
+          {
+            "id": "i2",
+            "title": "No. 213 · Council budget vote · sponsor open",
+            "kind": "ready",
+            "start": "2027-01-08",
+            "end": "2027-01-08"
+          },
+          {
+            "id": "i3",
+            "title": "No. 214 · Harbor dredging · 2 pieces to file",
+            "kind": "drafting",
+            "start": "2027-01-12",
+            "end": "2027-01-12"
+          },
+          {
+            "id": "i4",
+            "title": "No. 215 · School board races · 3 pieces to file",
+            "kind": "drafting",
+            "start": "2027-01-15",
+            "end": "2027-01-15"
+          },
+          {
+            "id": "i5",
+            "title": "No. 216 · Winter market guide",
+            "kind": "planned",
+            "start": "2027-01-19",
+            "end": "2027-01-19"
+          },
+          {
+            "id": "i6",
+            "title": "No. 217 · Reader mailbag",
+            "kind": "planned",
+            "start": "2027-01-22",
+            "end": "2027-01-22"
+          }
+        ]
+      },
+      "key": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "sent": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "1 sent"
+          },
+          "ready": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "1 ready"
+          },
+          "draft": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 drafting"
+          },
+          "plan": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "2 planned"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Issues: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.key.children",
+      "description": "Issues by state"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Plan an issue"
+    }
+  ],
+  "summary": "A newsletter issue plan by send date: each issue with its lead story, sponsor slot and the pieces still to file",
+  "category": "data",
+  "purposes": [
+    "plan newsletter issues by send date",
+    "see which newsletter pieces are still to file",
+    "book sponsor slots into newsletter issues"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5416aa35ef7dae9df5040902f16f95b1b9adeabfe5face8cf57f467903692078"
+  }
+}

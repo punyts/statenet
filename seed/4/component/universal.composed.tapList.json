@@ -1,0 +1,233 @@
+{
+  "@part": {
+    "id": "9d46085a-bca4-53a3-a3cd-28d988497ec1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tap list · Linden beer garden"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "8 lines · walk-in cooler 37 °F"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "full": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "5 good"
+          },
+          "low": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 low"
+          },
+          "out": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 to change"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "line": {
+            "_title": "Line",
+            "field": "line"
+          },
+          "beer": {
+            "_title": "Beer",
+            "field": "beer",
+            "width": "2fr"
+          },
+          "style": {
+            "_title": "Style",
+            "field": "style"
+          },
+          "abv": {
+            "_title": "ABV %",
+            "field": "abv",
+            "format": "number",
+            "align": "end"
+          },
+          "keg": {
+            "_title": "Keg left %",
+            "field": "keg",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "line": "Line 1",
+            "beer": "Linden Helles",
+            "style": "Helles",
+            "abv": 4.9,
+            "keg": 80,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "line": "Line 2",
+            "beer": "Garden Hefe",
+            "style": "Hefeweizen",
+            "abv": 5.2,
+            "keg": 15,
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "line": "Line 3",
+            "beer": "Copper Märzen",
+            "style": "Märzen",
+            "abv": 5.8,
+            "keg": 60,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "line": "Line 4",
+            "beer": "Night Owl Dunkel",
+            "style": "Dunkel",
+            "abv": 5.1,
+            "keg": 0,
+            "status": "Change keg",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "line": "Line 5",
+            "beer": "Riverbend Pils",
+            "style": "Pilsner",
+            "abv": 4.8,
+            "keg": 45,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "line": "Line 6",
+            "beer": "Hop Lantern IPA",
+            "style": "IPA",
+            "abv": 6.6,
+            "keg": 10,
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "line": "Line 7",
+            "beer": "Orchard Cider",
+            "style": "Cider",
+            "abv": 5.5,
+            "keg": 70,
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r8",
+            "line": "Line 8",
+            "beer": "Root Bier",
+            "style": "Non-alcoholic",
+            "abv": 0,
+            "keg": 90,
+            "status": "Good",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Order kegs"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Change a keg",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tap lines: records { id, line, beer, style, abv, keg, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Change a keg"
+    }
+  ],
+  "summary": "A beer garden's taps by line: the beer on each, its style and strength, the keg level and kegs to change",
+  "category": "data",
+  "purposes": [
+    "see the beer on each tap line",
+    "check keg levels before the beer garden opens",
+    "swap an empty keg onto a tap line"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b3297aa1040a102407de1846ed7b3c59fd8d7f5857f1442c592600576a1b7ac3"
+  }
+}

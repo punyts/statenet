@@ -1,0 +1,214 @@
+{
+  "@part": {
+    "id": "f5393ffb-86a3-5511-8b38-26b7ff93b54a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Build queue · December"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pine Hollow Sheds · 2 crews · 6 orders"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "ready": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 site ready"
+          },
+          "permit": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 waiting on permit"
+          },
+          "prep": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 site prep"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer",
+            "width": "2fr"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "style": {
+            "_title": "Style",
+            "field": "style"
+          },
+          "build": {
+            "_title": "Build",
+            "field": "build"
+          },
+          "crew": {
+            "_title": "Crew",
+            "field": "crew"
+          },
+          "state": {
+            "_title": "Site",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "S-1188",
+            "customer": "Wexler",
+            "size": "10 × 12",
+            "style": "Gable",
+            "build": "17 Dec",
+            "crew": "Crew A",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "order": "S-1191",
+            "customer": "Abernathy",
+            "size": "12 × 16",
+            "style": "Barn",
+            "build": "18 Dec",
+            "crew": "Crew B",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "order": "S-1193",
+            "customer": "Kowalczyk",
+            "size": "8 × 10",
+            "style": "Lean-to",
+            "build": "21 Dec",
+            "crew": "Crew A",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "order": "S-1195",
+            "customer": "Ferreira",
+            "size": "12 × 20",
+            "style": "Gable",
+            "build": "22 Dec",
+            "crew": "Crew B",
+            "status": "Gravel pad due",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "order": "S-1196",
+            "customer": "Lindqvist",
+            "size": "10 × 14",
+            "style": "Saltbox",
+            "build": "28 Dec",
+            "crew": "Crew A",
+            "status": "Grading",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "order": "S-1198",
+            "customer": "Mbeki",
+            "size": "14 × 24",
+            "style": "Barn",
+            "build": "Jan",
+            "crew": "—",
+            "status": "Permit pending",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Schedule a build",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Orders: records { id, order, customer, size, style, build, crew, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Schedule a build"
+    }
+  ],
+  "summary": "A shed builder's build queue: orders by size and style with the site prep, build date and crew",
+  "category": "data",
+  "purposes": [
+    "schedule shed builds by crew and date",
+    "check a shed site is level before the crew goes",
+    "see shed orders waiting on permits"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0461a99cb5f036b4ff7b871e0dac64ed891f8d424ca19768e8d7840b4724cacc"
+  }
+}
