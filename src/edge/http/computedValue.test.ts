@@ -62,6 +62,17 @@ describe('Shows a computed value', () => {
         expect(none).toEqual([]);
     });
 
+    it("should let a stat's value, a text or a number, show a computed value, and no property of another type", () => {
+        // Arrange
+        const value = (shapes['stat'] as { properties: Record<string, { type?: unknown }> }).properties['value']!;
+
+        // Act
+        const taken = [computedTakes('value', value), computedTakes('value', { type: 'number' }), computedTakes('label', { type: ['string', 'object'] })];
+
+        // Assert
+        expect(taken).toEqual([true, false, false]);
+    });
+
     it('should write the rule of the design: the dataset as its trigger and the value wrapped in string()', () => {
         // Act
         const count = computedRule('count', '_text', { kind: 'count', into: '$.data.books' });

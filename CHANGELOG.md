@@ -1,6 +1,34 @@
 # Changelog
 
 ## Unreleased
+- **Building an app by hand in the editor works end to end.** Fixes found building a car parts store in the editor
+  alone, with no agent:
+  - The Data view names a dataset's facets by their fields' titles; a taken name answers 400; an empty dataset is
+    made by setting and removing a temporary record; parts made from a dataset stay drawn on the board. Tests:
+    `statenet-server/src/server/viewRoutes.test.ts`.
+  - A model field has a Required switch in the side panel.
+  - Link offers a text or number field for a field of either type, and a computed value (an expression over the app's
+    data, such as `sum(map, price, qty)`); pending property saves are flushed before Link opens. Test:
+    `src/edge/http/computedValue.test.ts`.
+  - `nameFrom` lowercases an all-capitals word: "SKU" is `sku`, "Order ID" `orderId`. Test:
+    `src/edge/inspector/editInfo.test.ts`.
+  - Fix: Save a record writes its press and result rules with `runs: 'browser'`. On the server, the fields they read
+    could be empty: a table's `current` record never syncs. The server still checks the record saved. Tests:
+    `editInfo.test.ts`, `statenet-server/src/server/inspectRoutes.test.ts`.
+  - Removing a save's press rule removes its result rule too (`ScopeUnit.results`). Before, the removal was refused,
+    because the result rule would name a missing `as`. Test: `editInfo.test.ts`.
+  - The inspector names a part with no name (Name it), so logic and links can reach it.
+  - Fix: the Logic view's form lines take ids from their keys. Positional ids put a line in another line's row, so a
+    choice showed the options of the line that was there before. Test: `src/edge/http/logicForms.test.ts`.
+  - Fix: the run page opens the screen its address names. The stored route of the person's instance no longer wins
+    over it (`stateuiHost` holds the asked screen until the instance is laid).
+  - Fix: on a load, the host takes each top-level data value the synced state holds from the state whole
+    (`syncedData` in `src/stateui/browser/host.ts`). The runtime lays the state's data over the document's key by
+    key, so a record removed since the app was assembled stayed shown: an emptied cart still listed its lines after
+    a reload. Checked in the browser.
+  - Fix: Name it rewrites the links and `on` targets that named the part by its key. The Required switch and a type
+    change keep the rest of a field's declaration (all of it, or its label, description and sensitive after a type
+    change).
 - **A hundred and thirty-four composed parts for a seventh hundred businesses.** The library seed adds the
   screens of the seventh hundred businesses in the catalog: forms and entries (`gradeOut`, `stillRuns`, `plateTuning`,
   `unitTally`, `colorOrder`, `tradeInGrading`, `dishAim`, `rescueReport`, `repoCondition`, `endScores`), documents

@@ -558,6 +558,8 @@ const LEAVES = ['screen', 'binding', 'personal', 'state', 'record', 'field', 'un
 const UNUSED_SHOWN = 6;
 /** The branches whose every part shows, this visit */
 const graphOpened = new Set();
+/** The parts made from a + of the tree this visit, drawn whether or not the app uses them */
+const graphMade = new Set();
 
 /**
  * The nodes drawn: every branch, each part the app uses, and the first UNUSED_SHOWN others of a branch (all of them
@@ -573,7 +575,7 @@ function shownNodes() {
         const parent = node.parent === null ? null : nodes.get(node.parent);
         if (parent && !shown.has(parent.id)) continue;
         const isPart = parent && parent.kind === 'branch' && parent.parent === '$';
-        if (isPart && !node.used && !graphOpened.has(parent.id)) {
+        if (isPart && !node.used && !graphOpened.has(parent.id) && !graphMade.has(node.id)) {
             const count = (unused.get(parent.id) || 0) + 1;
             unused.set(parent.id, count);
             if (count > UNUSED_SHOWN) { hidden.set(parent.id, (hidden.get(parent.id) || 0) + 1); continue; }
@@ -785,7 +787,8 @@ function above(node, levels) {
     return at;
 }
 /** A + made something: the tree again, and the app's views, as its document may have changed */
-async function added() { closeSide(); shell.editorChanged(); await loadGraph(); }
+/** A part made from a + of the tree: it stays drawn this visit, though the app does not use it yet, so the person sees what they made */
+async function added(answer) { if (answer && typeof answer.path === 'string') graphMade.add(answer.path); closeSide(); shell.editorChanged(); await loadGraph(); }
 /**
  * A screen added from the tree's +, through the Screens panel's route: a write of the app, after the page's writes
  * before it and at the revision the page holds then (magneticShell.write). The answer, or undefined after saying why not
@@ -863,7 +866,7 @@ async function addUnder(node) {
                 const free = namesOf('dataset').filter((name) => !bound.has(name));
                 if (free.length === 0) return sideShow(node.id, { title: T['views.new.binding'], ...notes(T['views.noFreeDataset']) });
                 return addForm(node, T['views.new.binding'], { choice: { label: T['views.dataset'], values: free }, second: T['views.bindingName'], detail: T['views.bindingAuto'] }, async (form) => {
-                    if (await change('add', { what: 'binding', dataset: form.choice, binding: (form.second || '').trim() })) await added();
+                    const answer = await change('add', { what: 'binding', dataset: form.choice, binding: (form.second || '').trim() }); if (answer) await added(answer);
                 });
             }
             case 'theme': {
@@ -877,14 +880,14 @@ async function addUnder(node) {
                 if (models.length === 0) return sideShow(node.id, { title: T['views.new.dataset'], ...notes(T['views.needModel']) });
                 // The first record's fields follow the model chosen
                 return addForm(node, T['views.new.dataset'], { name: T['views.name'], choice: { label: T['views.model'], values: models }, record: recordOf(models[0]), note: T['views.firstRecord'] }, async (form) => {
-                    if (await change('add', { what: 'dataset', name: (form.name || '').trim(), model: form.choice, record: recordValue(form.record) })) await added();
+                    const answer = await change('add', { what: 'dataset', name: (form.name || '').trim(), model: form.choice, record: recordValue(form.record) }); if (answer) await added(answer);
                 }, { acts: { choose: (model) => { if (typeof model === 'string') sideWrite({ 'form.record': recordOf(model) }); } } });
             }
             case 'record': return datasetEditor(await getJson('/part?kind=data&name=' + encodeURIComponent(nameOf(node))), node.id);
             case 'model':
                 return addForm(node, T['views.new.model'], { name: T['views.name'], second: T['views.fieldName'], choice: { label: T['views.fieldType'], values: FIELD_TYPES } }, async (form) => {
                     if (!(form.second || '').trim()) { says(T['views.fieldNameNeeded'], true); return; }
-                    if (await change('add', { what: 'model', name: (form.name || '').trim(), field: form.second.trim(), type: form.choice })) await added();
+                    const answer = await change('add', { what: 'model', name: (form.name || '').trim(), field: form.second.trim(), type: form.choice }); if (answer) await added(answer);
                 });
             case 'field': return modelEditor(await getJson('/part?kind=models&name=' + encodeURIComponent(nameOf(node))), node.id);
             case 'module': {
@@ -892,7 +895,7 @@ async function addUnder(node) {
                 const bindings = graph.nodes.filter((each) => each.kind === 'binding').map((each) => each.label);
                 if (bindings.length === 0) return sideShow(node.id, { title: T['views.new.module'], ...notes(T['views.needBinding']) });
                 return addForm(node, T['views.new.module'], { name: T['views.name'], choice: { label: T['views.worksOn'], values: bindings } }, async (form) => {
-                    if (await change('add', { what: 'module', name: (form.name || '').trim(), need: form.choice })) await added();
+                    const answer = await change('add', { what: 'module', name: (form.name || '').trim(), need: form.choice }); if (answer) await added(answer);
                 });
             }
             case 'unit': {
@@ -1119,9 +1122,23 @@ function datasetEditor(part, id, use) {
 function modelEditor(part, id) {
     let revision = part.revision;
     const reopen = async () => modelEditor(await getJson('/part?kind=models&name=' + encodeURIComponent(part.name)), id);
-    const fields = Object.entries(part.fields || {}).map(([field, declaration]) => ({ id: 'f-' + field, name: field, type: (declaration && declaration.type) || 'any', removeText: T['views.removeField'] + ' ' + field }));
-    /** The type each field has, as read or as last asked for */
+    const fields = Object.entries(part.fields || {}).map(([field, declaration]) => ({ id: 'f-' + field, name: field, type: (declaration && declaration.type) || 'any', required: Boolean(declaration && declaration.required), removeText: T['views.removeField'] + ' ' + field }));
+    /**
+     * The type each field has, and whether it is required, as read or as last asked for. A set writes the whole
+     * declaration, so it carries the rest as read: all of it while the type is the one read, only what holds for any
+     * type (label, description, sensitive) once the type changed, since a default or validators of the old type no
+     * longer fit
+     */
     const types = Object.fromEntries(fields.map((field) => [field.name, field.type]));
+    const required = Object.fromEntries(fields.map((field) => [field.name, field.required]));
+    const read = Object.fromEntries(Object.entries(part.fields || {}).map(([field, declaration]) => [field, declaration && typeof declaration === 'object' ? declaration : {}]));
+    const ANY_TYPE = ['label', 'description', 'sensitive'];
+    const declared = (name) => {
+        const was = read[name] || {};
+        const kept = was.type === types[name] ? { ...was } : Object.fromEntries(ANY_TYPE.filter((key) => Object.hasOwn(was, key)).map((key) => [key, was[key]]));
+        delete kept.required;
+        return { op: 'set', field: name, ...kept, type: types[name], ...(required[name] && { required: true }) };
+    };
     let last = Promise.resolve();
     /** Writes operations once the write before is answered; the answer, or undefined when it was refused */
     const write = (operations) => {
@@ -1145,7 +1162,13 @@ function modelEditor(part, id) {
             if (!Object.hasOwn(types, row.name) || types[row.name] === row.type) return;
             const before = types[row.name];
             types[row.name] = row.type;
-            if (!(await write([{ op: 'set', field: row.name, type: row.type }])) && types[row.name] === row.type) types[row.name] = before;
+            if (!(await write([declared(row.name)])) && types[row.name] === row.type) types[row.name] = before;
+        },
+        fieldRequired: async (row) => {
+            if (!row || typeof row.name !== 'string' || typeof row.required !== 'boolean') return;
+            if (!Object.hasOwn(required, row.name) || required[row.name] === row.required) return;
+            required[row.name] = row.required;
+            if (!(await write([declared(row.name)])) && required[row.name] === row.required) { required[row.name] = !row.required; await reopen(); }
         },
         removeField: async (field) => {
             if (typeof field !== 'string' || !confirm(fill(T['views.removeFieldAsk'], { field, model: part.name }))) return;
@@ -1295,6 +1318,8 @@ let themeRows = new Map();
 /** The shared themes this person chose to edit for every app that uses them, this visit */
 const editShared = new Set();
 
+/** A facet's option key in its select: its name with __ for each dot, as a key is one segment of a state path */
+function facetKey(name) { return String(name).split('.').join('__'); }
 function valueIn(mode, path) { const token = theme.tokens.find((each) => each.path === path); return token ? token.values[mode] : undefined; }
 
 /** The reads of the Theme, Logic and Locale views in flight: only the last one started draws, so a read that began before a write cannot undo what the write showed */
@@ -1325,12 +1350,13 @@ async function loadTheme(name) {
         noOthers: others.length === 0
     };
     for (const kind of Object.keys(theme.facetChoices || {})) {
-        // A facet the theme names that no choice lists (a part since removed) still shows, so the field is not blank
+        // A facet the theme names that no choice lists (a part since removed) still shows, so the field is not blank.
+        // The options are keyed with __ for each dot of a facet's name: a key is a segment of the path the select reads its label at
         const named = theme.facets && theme.facets[kind] || '';
-        const choices = theme.facetChoices[kind].map((each) => [each.name, { _label: each.title }]);
-        if (named && !choices.some(([each]) => each === named)) choices.unshift([named, { _label: named }]);
+        const choices = theme.facetChoices[kind].map((each) => [facetKey(each.name), { _label: each.title }]);
+        if (named && !choices.some(([each]) => each === facetKey(named))) choices.unshift([facetKey(named), { _label: named }]);
         fields[kind + 'Facets'] = Object.fromEntries([['-', { _label: T['views.facetNone'] }], ...choices]);
-        fields[kind + 'Facet'] = named || '-';
+        fields[kind + 'Facet'] = named ? facetKey(named) : '-';
     }
     if (!theme.theme) { themeRows = new Map(); pageWrite({ ...fields, tokens: [], notShared: true }); return; }
     const locked = theme.usedBy.length > 0 && !editShared.has(theme.theme);
@@ -1377,7 +1403,7 @@ async function themeHeard(name, payload) {
         case 'paletteFacet': case 'typographyFacet': case 'spacingFacet': case 'shapeFacet': case 'elevationFacet': case 'motionFacet': {
             // A facet chosen for its kind; the empty choice takes the kind's facet away
             const kind = name.slice(0, -'Facet'.length);
-            const chosen = value === '-' ? '' : value;
+            const chosen = value === '-' ? '' : String(value).split('__').join('.');
             if (!theme || !theme.theme || chosen === ((theme.facets || {})[kind] || '')) return;
             const answer = await change('theme', { action: 'facet', theme: theme.theme, facet: kind, name: chosen, revision: theme.revision });
             await loadTheme(theme.theme);

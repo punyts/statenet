@@ -165,6 +165,8 @@ describe('What the inspector writes and what a node may name', () => {
         // Act and Assert
         expect(nameFrom('Add book')).toBe('addBook');
         expect(nameFrom('Title')).toBe('title');
+        expect(nameFrom('SKU')).toBe('sku');
+        expect(nameFrom('Order ID')).toBe('orderId');
         expect(nameFrom('2 more — books!')).toBe('moreBooks');
         expect(nameFrom('The number of pages this book has in all')).toBe('theNumberOfPagesThisBook');
         expect(nameFrom('…')).toBe('');
@@ -348,14 +350,14 @@ describe('What the inspector writes and what a node may name', () => {
         // and guards a child, a guard over a part the save does not read, and two others
         const document = structuredClone(DOCUMENT) as Record<string, unknown>;
         const rules = {
-            addBookPressed: { when: { path: '#addBook.pressed', if: '!empty(#title.value)' }, do: [{ command: 'save-data', into: '$.data.books', value: { title: '#title.value', pages: '#pages.value' }, as: 'addBookSaved', await: 'applied' }] },
+            addBookPressed: { when: { path: '#addBook.pressed', if: '!empty(#title.value)' }, runs: 'browser', do: [{ command: 'save-data', into: '$.data.books', value: { title: '#title.value', pages: '#pages.value' }, as: 'addBookSaved', await: 'applied' }] },
             addBookRequired: { when: { path: '#addBook.pressed' }, runs: 'browser', do: [{ command: 'set', target: '#title.error', value: "{{ empty(#title.value) ? 'required' : '' }}" }] },
-            addBookSaved: { when: { result: 'addBookSaved', is: 'accepted' }, do: [{ command: 'set', target: '#title.value', value: '' }, { command: 'set', target: '#pages.value', value: '' }, { command: 'navigate', target: 'about' }] },
-            shownPressed: { when: { path: '#shown.pressed', if: '!empty(#entry.children.title.value)' }, do: [{ command: 'save-data', into: '$.data.books', value: { form: '#entry' }, as: 'shownSaved' }] },
-            shownSaved: { when: { result: 'shownSaved', is: 'accepted' }, do: [{ command: 'reset', target: '#entry' }] },
+            addBookSaved: { when: { result: 'addBookSaved', is: 'accepted' }, runs: 'browser', do: [{ command: 'set', target: '#title.value', value: '' }, { command: 'set', target: '#pages.value', value: '' }, { command: 'navigate', target: 'about' }] },
+            shownPressed: { when: { path: '#shown.pressed', if: '!empty(#entry.children.title.value)' }, runs: 'browser', do: [{ command: 'save-data', into: '$.data.books', value: { form: '#entry' }, as: 'shownSaved' }] },
+            shownSaved: { when: { result: 'shownSaved', is: 'accepted' }, runs: 'browser', do: [{ command: 'reset', target: '#entry' }] },
             shownRequired: { when: { path: '#shown.pressed' }, runs: 'browser', do: [{ command: 'set', target: '#entry.children.title.error', value: "{{ empty(#entry.children.title.value) ? 'required' : '' }}" }] },
-            plainPressed: { when: { path: '#plain.pressed', if: '!empty(#other.value)' }, do: [{ command: 'save-data', into: '$.data.books', value: { title: '#title.value' }, as: 'plainSaved' }] },
-            plainSaved: { when: { result: 'plainSaved', is: 'accepted' }, do: [{ command: 'set', target: '#title.value', value: '' }] },
+            plainPressed: { when: { path: '#plain.pressed', if: '!empty(#other.value)' }, runs: 'browser', do: [{ command: 'save-data', into: '$.data.books', value: { title: '#title.value' }, as: 'plainSaved' }] },
+            plainSaved: { when: { result: 'plainSaved', is: 'accepted' }, runs: 'browser', do: [{ command: 'set', target: '#title.value', value: '' }] },
             plainRequired: { when: { path: '#plain.pressed' }, runs: 'browser', do: [{ command: 'set', target: '#other.error', value: "{{ empty(#other.value) ? 'required' : '' }}" }] },
             plainTouched: { when: { path: '#plain.hidden' }, do: [{ command: 'set', target: '$.data.draft.pages', value: 1 }] }
         };
@@ -364,15 +366,15 @@ describe('What the inspector writes and what a node may name', () => {
 
         // Act and Assert: the generated shapes are saves, each with its rule that marks the guarded part; a guard over a part the save does not read, its marking rule and a rule on another property are units only
         expect(unitsOf(`${HOME}.entry.actions`)).toEqual([
-            { unit: 'rules.addBookPressed', trigger: '#addBook.pressed', save: { into: '$.data.books', fields: { title: 'title', pages: 'pages' }, form: null, clear: true, then: 'about', result: 'rules.addBookSaved', required: 'rules.addBookRequired' } }
+            { unit: 'rules.addBookPressed', trigger: '#addBook.pressed', save: { into: '$.data.books', fields: { title: 'title', pages: 'pages' }, form: null, clear: true, then: 'about', result: 'rules.addBookSaved', required: 'rules.addBookRequired' }, results: ['rules.addBookSaved'] }
         ]);
         expect(unitsOf(`${HOME}.heading`)).toEqual([
-            { unit: 'rules.shownPressed', trigger: '#shown.pressed', save: { into: '$.data.books', fields: {}, form: 'entry', clear: true, then: null, result: 'rules.shownSaved', required: 'rules.shownRequired' } }
+            { unit: 'rules.shownPressed', trigger: '#shown.pressed', save: { into: '$.data.books', fields: {}, form: 'entry', clear: true, then: null, result: 'rules.shownSaved', required: 'rules.shownRequired' }, results: ['rules.shownSaved'] }
         ]);
         expect(unitsOf(`${HOME}.plain`)).toEqual([
-            { unit: 'rules.plainPressed', trigger: '#plain.pressed', save: null },
-            { unit: 'rules.plainRequired', trigger: '#plain.pressed', save: null },
-            { unit: 'rules.plainTouched', trigger: '#plain.hidden', save: null }
+            { unit: 'rules.plainPressed', trigger: '#plain.pressed', save: null, results: ['rules.plainSaved'] },
+            { unit: 'rules.plainRequired', trigger: '#plain.pressed', save: null, results: [] },
+            { unit: 'rules.plainTouched', trigger: '#plain.hidden', save: null, results: [] }
         ]);
         expect(unitsOf(`${HOME}.again`)).toEqual([]);
     });
@@ -382,8 +384,8 @@ describe('What the inspector writes and what a node may name', () => {
         const document = structuredClone(DOCUMENT) as Record<string, unknown>;
         document['logic'] = {
             rules: {
-                addBookPressed: { when: { path: '#addBook.pressed' }, do: [{ command: 'save-data', into: '$.data.books', value: { title: '#title.value' } }] },
-                shownPressed: { when: { path: '#shown.pressed' }, do: [{ command: 'save-data', into: '$.data.books', value: { title: '{{ #title.value }}' } }] }
+                addBookPressed: { when: { path: '#addBook.pressed' }, runs: 'browser', do: [{ command: 'save-data', into: '$.data.books', value: { title: '#title.value' } }] },
+                shownPressed: { when: { path: '#shown.pressed' }, runs: 'browser', do: [{ command: 'save-data', into: '$.data.books', value: { title: '{{ #title.value }}' } }] }
             }
         };
 
@@ -392,8 +394,8 @@ describe('What the inspector writes and what a node may name', () => {
         const heading = scopeOf(document, `${HOME}.heading`, SHAPES, PARTS)?.units;
 
         // Assert
-        expect(button).toEqual([{ unit: 'rules.addBookPressed', trigger: '#addBook.pressed', save: { into: '$.data.books', fields: { title: 'title' }, form: null, clear: false, then: null, result: null, required: null } }]);
-        expect(heading).toEqual([{ unit: 'rules.shownPressed', trigger: '#shown.pressed', save: null }]);
+        expect(button).toEqual([{ unit: 'rules.addBookPressed', trigger: '#addBook.pressed', save: { into: '$.data.books', fields: { title: 'title' }, form: null, clear: false, then: null, result: null, required: null }, results: [] }]);
+        expect(heading).toEqual([{ unit: 'rules.shownPressed', trigger: '#shown.pressed', save: null, results: [] }]);
     });
 
     it('should list every logic unit of the app by group and name, so a new save picks names no unit holds', () => {

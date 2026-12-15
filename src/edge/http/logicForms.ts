@@ -168,9 +168,15 @@ interface FormBuilder {
     problem: FitsNot | null;
 }
 
-/** Adds a line with the next id */
+/**
+ * Adds a line, its id made from its key: a line keeps its id while the lines before it come and go, and another line
+ * never takes it, so the side panel never shows one line in the row of another
+ */
 function formLine(b: FormBuilder, line: Omit<FormLine, 'id'>): FormLine {
-    const made = { id: 'l' + (b.lines.length + 1), ...line } as FormLine;
+    const stem = 'l_' + line.key.replace(/[^A-Za-z0-9_-]/g, '_');
+    let id = stem;
+    for (let n = 2; b.lines.some((each) => each.id === id); n++) id = stem + '_' + n;
+    const made = { id, ...line } as FormLine;
     b.lines.push(made);
     return made;
 }

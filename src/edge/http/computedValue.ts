@@ -44,10 +44,12 @@ export interface ComputedReadBack {
 
 /**
  * Whether a property may show a computed value: a part's Text (`_text`), the text a person reads, also when it may take
- * plural forms (a map beside the string)
+ * plural forms (a map beside the string); and a property that takes a text or a number, such as a stat's value, which
+ * reads the computed text as the number it is
  */
 export function computedTakes(name: string, property: { readonly type?: unknown }): boolean {
     const type = property.type;
+    if (Array.isArray(type) && type.includes('string') && type.some((each) => each === 'number' || each === 'integer') && type.every((each) => each === 'string' || each === 'number' || each === 'integer')) return true;
     return name === '_text' && (type === 'string' || (Array.isArray(type) && type.includes('string') && type.every((each) => each === 'string' || each === 'map')));
 }
 

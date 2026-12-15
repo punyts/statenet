@@ -219,6 +219,24 @@ describe('logicPlaces', () => {
 });
 
 describe('a form filled in', () => {
+    it('should keep a line\'s id when lines come before it, and never give it to another line', () => {
+        // Arrange
+        const { form } = unitLines('rules', undefined, SCOPE);
+        const pressed = unitChosen(form, form.lines.find((line) => line.role === 'trigger')!.id, 'press', SCOPE);
+        const doId = pressed.lines.find((line) => line.label === 'views.logic.do')!.id;
+
+        // Act
+        const added = unitAdded(pressed, doId, SCOPE);
+        const changed = unitChosen(added, added.lines.find((line) => line.role === 'trigger')!.id, 'change', SCOPE);
+
+        // Assert
+        expect(added.lines.find((line) => line.label === 'views.logic.do')!.id).toBe(doId);
+        const ids = changed.lines.map((line) => line.id);
+        expect(new Set(ids).size).toBe(ids.length);
+        const byId = new Map(added.lines.map((line) => [line.id, line.key]));
+        for (const line of changed.lines) if (byId.has(line.id)) expect(line.key).toBe(byId.get(line.id));
+    });
+
     it('should make a rule that sets a part to an expression when a value changes, which readLogic takes', () => {
         // Arrange
         let form = unitLines('rules', undefined, SCOPE).form;

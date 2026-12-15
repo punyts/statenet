@@ -308,9 +308,11 @@ export function viewRoutes(context: ViewRouteContext) {
                 named('dataset');
                 const model = typeof body['model'] === 'string' ? body['model'] : '';
                 const record = isRecord(body['record']) ? body['record'] : {};
-                if ((await place.services.parts.findByName('data', name)) !== undefined) throw new Refused(409, 'A dataset with that name exists.');
+                if ((await place.services.parts.findByName('data', name)) !== undefined) throw new Refused(400, 'A dataset with that name exists.');
                 const revision = await madeAt(place, body);
-                await call(place.services, 'ui_data_write', { dataset: name, model, operations: [{ op: 'add', value: record }] });
+                // A first record left empty makes the dataset without records (a cart, an inbox): the model would refuse an empty one
+                const operations = Object.keys(record).length === 0 ? [{ op: 'set', path: 'first', value: {} }, { op: 'remove', path: 'first' }] : [{ op: 'add', value: record }];
+                await call(place.services, 'ui_data_write', { dataset: name, model, operations });
                 const appRevision = await useInApp(place, revision, (uses) => {
                     const data = isRecord(uses['data']) ? uses['data'] : {};
                     return { ...uses, data: { ...data, [bindingFor(name, data)]: { dataset: name } } };
@@ -322,13 +324,13 @@ export function viewRoutes(context: ViewRouteContext) {
                 const field = typeof body['field'] === 'string' ? body['field'].trim() : '';
                 const type = typeof body['type'] === 'string' ? body['type'] : 'string';
                 if (field === '') throw new Refused(400, 'A model starts with a field: give it a name.');
-                if ((await place.services.parts.findByName('models', name)) !== undefined) throw new Refused(409, 'A model with that name exists.');
+                if ((await place.services.parts.findByName('models', name)) !== undefined) throw new Refused(400, 'A model with that name exists.');
                 await call(place.services, 'ui_model_write', { model: name, operations: [{ op: 'set', field, type }] });
                 return { path: `$.models.${name}` };
             }
             case 'module': {
                 named('module');
-                if ((await place.services.parts.findByName('logic', name)) !== undefined) throw new Refused(409, 'A logic module with that name exists.');
+                if ((await place.services.parts.findByName('logic', name)) !== undefined) throw new Refused(400, 'A logic module with that name exists.');
                 const revision = await madeAt(place, body);
                 // A module works on the data it needs: one of the app's dataset bindings, by the same name, with its model
                 const need = typeof body['need'] === 'string' ? body['need'] : '';
@@ -349,7 +351,7 @@ export function viewRoutes(context: ViewRouteContext) {
                 const appRevision = await useInApp(place, await madeAt(place, body), (uses) => {
                     const data = isRecord(uses['data']) ? uses['data'] : {};
                     binding = typeof body['binding'] === 'string' && body['binding'] !== '' ? body['binding'] : bindingFor(dataset, data);
-                    if (Object.hasOwn(data, binding)) throw new Refused(409, `The app already has a binding named ${binding}.`);
+                    if (Object.hasOwn(data, binding)) throw new Refused(400, `The app already has a binding named ${binding}.`);
                     return { ...uses, data: { ...data, [binding]: { dataset } } };
                 });
                 return { path: `$.data.${binding}`, appRevision };
@@ -423,7 +425,8 @@ export function viewRoutes(context: ViewRouteContext) {
         const workspaceFacets = [...bodies].filter(([, each]) => each.facet !== undefined).map(([each]) => each);
         const name = wanted !== null && themes.includes(wanted) ? wanted : themes[0];
         const facetChoices = Object.fromEntries(PAGE_FACET_KINDS.map((kind) => {
-            const own = [...bodies].filter(([, each]) => each.facet === kind).map(([each]) => ({ name: each, title: each }));
+            // A facet linked from the theme org keeps the org's title; one of the workspace's own is called by its name
+            const own = [...bodies].filter(([, each]) => each.facet === kind).map(([each]) => ({ name: each, title: themeFacetChoices().find((org) => org.name === each)?.title ?? each }));
             const org = themeFacetChoices().filter((each) => each.kind === kind && !bodies.has(each.name)).map((each) => ({ name: each.name, title: each.title }));
             return [kind, [...own, ...org]];
         }));

@@ -458,9 +458,12 @@ function labelOf(node: JsonRecord): string {
 /** The longest name the editor makes from a label */
 const MAX_NAME_LENGTH = 24;
 
-/** A label in camel case, of letters and digits, starting with a letter: "Add book" is `addBook`; empty when it has no letter */
+/**
+ * A label in camel case, of letters and digits, starting with a letter: "Add book" is `addBook`, and a word in capitals
+ * is one word ("SKU" is `sku`, "Order ID" `orderId`); empty when it has no letter
+ */
 export function nameFrom(label: string): string {
-    const words = label.split(/[^A-Za-z0-9]+/).filter((word) => word !== '');
+    const words = label.split(/[^A-Za-z0-9]+/).filter((word) => word !== '').map((word) => (word.length > 1 && word === word.toUpperCase() ? word.toLowerCase() : word));
     const joined = words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('').replace(/^[0-9]+/, '');
     return (joined.charAt(0).toLowerCase() + joined.slice(1)).slice(0, MAX_NAME_LENGTH);
 }
@@ -979,6 +982,8 @@ export interface ScopeUnit {
     readonly unit: string;
     readonly trigger: string;
     readonly save: ScopeSave | null;
+    /** The rules on the results the unit names with `as` (`{ "when": { "result": … } }`), as `rules.<name>`: removed with it, since they cannot stand without it */
+    readonly results: readonly string[];
 }
 
 /** A source of a saved record: `#title.value` names the part `title` */
@@ -1017,9 +1022,14 @@ function saveOf(rule: JsonRecord, rules: JsonRecord, screens: readonly string[])
     return found.length === 1 ? { ...read, required: `rules.${(found[0] as [string, unknown])[0]}` } : null;
 }
 
+/** A rule of only `when`, `runs: "browser"` and `do`: Save a record runs its rules in the browser */
+function inBrowser(rule: JsonRecord): boolean {
+    return keysAre(rule, 'when', 'runs', 'do') && rule['runs'] === 'browser';
+}
+
 function saveRead(rule: JsonRecord, rules: JsonRecord, screens: readonly string[]): Omit<ScopeSave, 'required'> | null {
     const steps = rule['do'];
-    if (!keysAre(rule, 'when', 'do') || !Array.isArray(steps) || steps.length !== 1 || !isRecord(steps[0])) return null;
+    if (!inBrowser(rule) || !Array.isArray(steps) || steps.length !== 1 || !isRecord(steps[0])) return null;
     const save = steps[0];
     const named = typeof save['as'] === 'string';
     // The form writes "await": "applied" with as; a save that waits for durability is read back the same
@@ -1046,7 +1056,7 @@ function saveRead(rule: JsonRecord, rules: JsonRecord, screens: readonly string[
     if (found.length !== 1) return null;
     const [resultName, result] = found[0] as [string, JsonRecord];
     const after = result['do'];
-    if (!keysAre(result, 'when', 'do') || !Array.isArray(after) || !after.every(isRecord)) return null;
+    if (!inBrowser(result) || !Array.isArray(after) || !after.every(isRecord)) return null;
     const commands = after as JsonRecord[];
     const last = commands[commands.length - 1];
     const goes = last !== undefined && last['command'] === 'navigate' && keysAre(last, 'command', 'target') && typeof last['target'] === 'string' && screens.includes(last['target']);
@@ -1078,6 +1088,15 @@ function unitNamesOf(document: JsonRecord): string[] {
     });
 }
 
+/** The rules whose trigger is a result a rule's commands name with `as` */
+function resultRules(rule: JsonRecord, rules: JsonRecord): string[] {
+    const steps = Array.isArray(rule['do']) ? rule['do'] : [];
+    const named = steps.map((step) => (isRecord(step) ? step['as'] : undefined)).filter((as): as is string => typeof as === 'string');
+    return Object.entries(rules)
+        .filter(([, other]) => isRecord(other) && isRecord(other['when']) && named.includes(other['when']['result'] as string))
+        .map(([name]) => `rules.${name}`);
+}
+
 /** The app's logic units whose trigger is the node's own state by its name (`#addBook.pressed`): rules, and machines with such a transition */
 function unitsOfNode(document: JsonRecord, name: string): ScopeUnit[] {
     const logic = isRecord(document['logic']) ? document['logic'] : {};
@@ -1090,7 +1109,7 @@ function unitsOfNode(document: JsonRecord, name: string): ScopeUnit[] {
         const when = isRecord(rule) ? rule['when'] : undefined;
         if (!isRecord(when) || !mine(when['path'])) continue;
         const pressed = (keysAre(when, 'path') || keysAre(when, 'path', 'if')) && when['path'] === `#${name}.pressed`;
-        found.push({ unit: `rules.${unit}`, trigger: when['path'], save: pressed ? saveOf(rule as JsonRecord, rules, screens) : null });
+        found.push({ unit: `rules.${unit}`, trigger: when['path'], save: pressed ? saveOf(rule as JsonRecord, rules, screens) : null, results: resultRules(rule as JsonRecord, rules) });
     }
     // A save's rule that marks empty required fields is part of the save, not a line of its own
     const marking = found.map((each) => each.save?.required).filter((each): each is string => typeof each === 'string');
@@ -1098,7 +1117,7 @@ function unitsOfNode(document: JsonRecord, name: string): ScopeUnit[] {
     for (const [unit, machine] of Object.entries(machines)) {
         const transitions = isRecord(machine) && Array.isArray(machine['transitions']) ? machine['transitions'] : [];
         const trigger = transitions.map((transition) => (isRecord(transition) && isRecord(transition['when']) ? transition['when']['path'] : undefined)).find(mine);
-        if (trigger !== undefined) found.push({ unit: `machines.${unit}`, trigger, save: null });
+        if (trigger !== undefined) found.push({ unit: `machines.${unit}`, trigger, save: null, results: [] });
     }
     return found;
 }

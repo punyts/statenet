@@ -280,6 +280,8 @@ const flashing = new Map();
 const feed = [];
 let feedCount = 0;
 const saveTimers = new Map();
+/** The property saves waiting out the typing delay, by the path they write: flushPropertySaves sends them at once */
+const propertySaves = new Map();
 /** The languages the Translations fields are drawn in, by the index their ids carry (tr<i>_<n>) */
 let translationLanguages = [];
 /** The translations typed and not yet written, by <node path>.<property>|<language>: drawn as typed until written */
@@ -1047,6 +1049,17 @@ function linkButton(index, label) {
     return { component: 'button', variant: 'soft', icon: 'link', iconPosition: 'only', _title: fill(T['inspect.link'], { label }), '@id': 'link' + index };
 }
 
+/** Whether a property takes a text or a number and nothing else, such as a stat's value */
+function textOrNumber(shape) {
+    return Array.isArray(shape.type) && shape.type.includes('string') && shape.type.some((each) => each === 'number' || each === 'integer') && shape.type.every((each) => each === 'string' || each === 'number' || each === 'integer');
+}
+
+/** What a field of a text or a number saves: a number when the text typed is one, else the text */
+function textOrNumberValue(raw) {
+    const text = raw === null || raw === undefined ? '' : String(raw);
+    return text.trim() !== '' && Number.isFinite(Number(text)) ? Number(text) : text;
+}
+
 /** A property's field with its Link button beside it, in one row */
 function withLink(field, index, label) {
     return { component: 'panel', padding: 'none', layout: { type: 'row', gap: 'sm', align: 'end' }, children: { field: { ...field, placement: { grow: 1 } }, link: linkButton(index, label) } };
@@ -1152,6 +1165,8 @@ function focusProperty(name) {
 /** Opens the Link chooser of a property of the selected part in place of its field, with the focus on From */
 function openLink(name) {
     if (!selected || name === undefined) return;
+    // A text typed just before (a field's Label) is saved first: the chooser draws the fields again
+    flushPropertySaves();
     linking = { path: selected.path, name, group: null };
     // Change on a computed value opens on its group, an expression with what it computes
     const computed = computedAt(selected.scope, name);
@@ -1377,12 +1392,20 @@ function partLabel(scope, path) {
 }
 
 /**
- * The name line of a part that has a name: the name, the places that use it, and Rename. Rename opens a field with
- * Save and Cancel; a part a logic unit names is not renamed here, and says why
+ * The name line of a part: the name, the places that use it, and Rename; a part with no name has Name it, so logic and
+ * links can name it. Both open a field with Save and Cancel; a part a logic unit names is not renamed here, and says why
  */
 function nameSection(info, scope) {
     placePaths = [];
-    if (typeof info.id !== 'string' || !scope) return {};
+    if (!scope) return {};
+    if (typeof info.id !== 'string') {
+        if (naming && naming.path === info.path) return {
+            nameField: { component: 'textField', size: 'sm', _label: T['inspect.nameIt'], value: naming.typed, '@id': 'nameField' },
+            nameApply: { component: 'button', size: 'sm', _title: T['inspect.nameSave'], '@id': 'nameApply' },
+            nameCancel: { component: 'button', variant: 'soft', size: 'sm', _title: T['screens.cancel'], '@id': 'nameCancel' }
+        };
+        return { nameEdit: { component: 'button', variant: 'soft', size: 'sm', _title: T['inspect.nameIt'], '@id': 'nameEdit' } };
+    }
     const namedBy = Array.isArray(scope.namedBy) ? scope.namedBy : [];
     const fixed = namedBy.some((entry) => entry.kind === 'logic');
     const children = {
@@ -1435,7 +1458,7 @@ async function applyName() {
     const old = node.info.id;
     const next = String(naming.typed === undefined || naming.typed === null ? '' : naming.typed).trim();
     const namedBy = (node.scope && node.scope.namedBy) || [];
-    if (next === old) { naming = null; writeFields(fieldsOf(node.info)); return; }
+    if (next === old || (old === undefined && next === '')) { naming = null; writeFields(fieldsOf(node.info)); return; }
     const at = node.path + '.@id';
     let operations;
     let back;
@@ -1449,8 +1472,10 @@ async function applyName() {
         if (namedBy.some((entry) => entry.kind === 'logic')) { says(T['inspect.nameFixed'], true); return; }
         // One write renames the part and everything that names it; more than the tool takes is said, not sent
         if (1 + namedBy.length > MAX_NODE_OPERATIONS) { says(fill(T['inspect.nameTooMany'], { count: namedBy.length }), true); return; }
-        operations = [{ op: 'set', path: at, value: next }, ...namedBy.map((entry) => ({ op: 'set', path: entry.path, value: renamedIn(entry, old, next) }))];
-        back = [{ op: 'set', path: at, value: old }, ...namedBy.map((entry) => ({ op: 'set', path: entry.path, value: entry.value }))];
+        // A part with no @id goes by its key: what names it names the key
+        const goesBy = old === undefined ? node.scope.name : old;
+        operations = [{ op: 'set', path: at, value: next }, ...namedBy.map((entry) => ({ op: 'set', path: entry.path, value: renamedIn(entry, goesBy, next) }))];
+        back = [old === undefined ? { op: 'remove', path: at } : { op: 'set', path: at, value: old }, ...namedBy.map((entry) => ({ op: 'set', path: entry.path, value: entry.value }))];
     }
     if (await writeNodes(operations, { what: T['inspect.rename'], operations: back })) {
         naming = null;
@@ -1857,8 +1882,9 @@ async function applySave() {
         if (made.then) after.push({ command: 'navigate', target: made.then });
         const save = { command: 'save-data', into: dataset.path, value, ...(after.length > 0 && { as: lastKey(result), await: 'applied' }) };
         const when = { path: '#' + button + '.pressed', ...(guarded.length > 0 && { if: saveGuard(guarded) }) };
-        const units = [{ unit: press, value: { when, do: [save] } }];
-        if (after.length > 0) units.push({ unit: result, value: { when: { result: lastKey(result), is: 'accepted' }, do: after } });
+        // In the browser: the fields it reads may show values only the page holds (a table's current record), and the server checks the record it saves
+        const units = [{ unit: press, value: { when, runs: 'browser', do: [save] } }];
+        if (after.length > 0) units.push({ unit: result, value: { when: { result: lastKey(result), is: 'accepted' }, runs: 'browser', do: after } });
         else if (made.units && made.units.result) units.push({ unit: made.units.result, remove: true });
         if (guarded.length > 0) units.push({ unit: required, value: { when: { path: '#' + button + '.pressed' }, runs: 'browser', do: requiredMarks(guarded) } });
         else if (made.units && made.units.required) units.push({ unit: made.units.required, remove: true });
@@ -1869,11 +1895,11 @@ async function applySave() {
     }
 }
 
-/** Removes a unit line's units (a save's two rules) once the person confirms the rules named; the names stay */
+/** Removes a unit line's units (a save's rules, and the rules on the results it names) once the person confirms the rules named; the names stay */
 function removeUnits(n) {
     const unit = unitLines[n];
     if (!unit || !selected || savingActions) return;
-    const units = [unit.unit, ...(unit.save && unit.save.result ? [unit.save.result] : []), ...(unit.save && unit.save.required ? [unit.save.required] : [])];
+    const units = [...new Set([unit.unit, ...unit.results, ...(unit.save && unit.save.result ? [unit.save.result] : []), ...(unit.save && unit.save.required ? [unit.save.required] : [])])];
     if (!window.confirm(fill(T['inspect.rulesRemove'], { units: units.map(lastKey).join(', ') }))) return;
     void writeUnits(units.map((each) => ({ unit: each, remove: true })));
 }
@@ -2459,6 +2485,7 @@ function fieldsOf(info) {
         else if (shape.type === 'boolean') children[key] = withLink({ component: 'switchField', size: 'sm', _label: label, checked: value === true, ...on }, index, label);
         else if (Array.isArray(shape.values) && shape.values.every((option) => typeof option === 'string' && option !== '')) children[key] = withLink({ component: 'selectField', size: 'sm', _label: label, options: Object.fromEntries(shape.values.map((option) => [option, { _label: option }])), value: typeof value === 'string' ? value : '', ...on }, index, label);
         else if (shape.type === 'number' || shape.type === 'integer') children[key] = withLink({ component: 'numberField', size: 'sm', _label: label, value: typeof value === 'number' ? value : '', ...on }, index, label);
+        else if (textOrNumber(shape)) children[key] = withLink({ component: 'textField', size: 'sm', _label: label, value: typeof value === 'number' || typeof value === 'string' ? String(value) : '', ...on }, index, label);
         // A text of plural forms has no editor here: its forms show read only, edited in the Locale view
         else if (pluralFormsShown(value) !== undefined) children[key] = { component: 'panel', padding: 'none', layout: { type: 'column', gap: 'xs' }, children: { field: { component: 'textField', size: 'sm', _label: label, value: pluralFormsShown(value), disabled: true }, note: { component: 'text', muted: true, _text: T['inspect.pluralForms'] } } };
         else if (translatable(info, name) && translating.languages.length > 0) {
@@ -2963,10 +2990,12 @@ function saveProperty(name, value, wait) {
     if (!selected) return;
     const path = selected.path + '.' + name;
     clearTimeout(saveTimers.get(path));
+    propertySaves.delete(path);
     if (value === undefined || JSON.stringify(value) === JSON.stringify(currentValue(name)) || ((value === '' || value === null) && currentValue(name) === undefined)) return;
     const node = selected;
-    saveTimers.set(path, setTimeout(async () => {
+    const run = async () => {
         saveTimers.delete(path);
+        propertySaves.delete(path);
         if (await writeNodes([{ op: 'set', path, value }])) {
             node.info.settings[name] = value;
             settle();
@@ -2974,7 +3003,17 @@ function saveProperty(name, value, wait) {
             // Refused: the choice shows again the screen the part holds, not the one chosen
             writeFields(fieldsOf(node.info));
         }
-    }, wait));
+    };
+    propertySaves.set(path, run);
+    saveTimers.set(path, setTimeout(run, wait));
+}
+
+/** Sends at once the property saves still waiting out the typing delay, so a change made next does not lose them */
+function flushPropertySaves() {
+    for (const [path, run] of [...propertySaves]) {
+        clearTimeout(saveTimers.get(path));
+        void run();
+    }
 }
 
 /**
@@ -3262,8 +3301,8 @@ function onPressed(name) {
     if (name === 'undoLast') { stepHistory(false); return; }
     if (name === 'redoLast') { stepHistory(true); return; }
     if (name === 'nameEdit') {
-        if (!selected || typeof selected.info.id !== 'string') return;
-        naming = { path: selected.path, typed: selected.info.id };
+        if (!selected) return;
+        naming = { path: selected.path, typed: typeof selected.info.id === 'string' ? selected.info.id : '' };
         writeFields(fieldsOf(selected.info));
         return;
     }
@@ -3343,8 +3382,9 @@ function onRaised(report) {
         if (field === undefined) return;
         const shape = selected && selected.info.component && selected.info.component.properties[field];
         const chosen = screenChoices.includes(field);
-        const typed = !chosen && shape && (shape.type === 'string' || shape.type === 'icon') && !Array.isArray(shape.values);
-        const value = valueOf(payload);
+        const either = Boolean(shape && textOrNumber(shape));
+        const typed = !chosen && shape && (shape.type === 'string' || shape.type === 'icon' || either) && !Array.isArray(shape.values);
+        const value = either ? textOrNumberValue(valueOf(payload)) : valueOf(payload);
         void saveProperty(field, chosen && value === UNSET ? '' : value, typed ? TEXT_SAVE_MS : 0);
         return;
     }

@@ -41,11 +41,15 @@ export interface ThemeFacetChoice {
     readonly title: string;
 }
 
-/** The theme org's facets, by kind and then name */
+/** The theme org's facets, by kind and then name. A facet taken from a preset (`universal.shape.nightOwl`) is titled as its preset is */
 export function themeFacetChoices(): readonly ThemeFacetChoice[] {
+    const presets = new Map(themePresetChoices().map((preset) => [preset.name, preset.title]));
     return themeOrgPresets()
         .facets()
-        .map(({ name, address, kind, summary }) => ({ name, address, kind, title: summary.includes(':') ? summary.slice(0, summary.indexOf(':')) : name.slice(name.lastIndexOf('.') + 1) }));
+        .map(({ name, address, kind, summary }) => {
+            const last = name.slice(name.lastIndexOf('.') + 1);
+            return { name, address, kind, title: summary.includes(':') ? summary.slice(0, summary.indexOf(':')) : presets.get(last) ?? last };
+        });
 }
 
 /**

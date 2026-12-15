@@ -122,6 +122,7 @@ export const SIDE_HEARING: Hearing = {
     'cell.change': { name: 'cell', from: 'row', merge: 'value' },
     'removeRecord.press': { name: 'removeRecord', from: 'row.key' },
     'fieldType.change': { name: 'fieldType', from: 'row', merge: 'type' },
+    'fieldRequired.change': { name: 'fieldRequired', from: 'row', merge: 'required' },
     'removeField.press': { name: 'removeField', from: 'row.name' },
     'baseUrl.change': { keep: s('baseUrl') },
     'saveUrl.press': { name: 'baseUrl', from: s('baseUrl') },
