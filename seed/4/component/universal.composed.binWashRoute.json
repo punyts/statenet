@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "796c2e56-b4dc-5662-a27e-0a0b4bc6061b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Wash route · Wednesday"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Follows the city pickup · trailer 1"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Stops",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Bins",
+            "value": 15
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Bins washed",
+            "value": 9
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "street": {
+            "_title": "Street",
+            "field": "street"
+          },
+          "addr": {
+            "_title": "Address",
+            "field": "addr"
+          },
+          "bins": {
+            "_title": "Bins",
+            "field": "bins",
+            "format": "number",
+            "align": "end"
+          },
+          "plan": {
+            "_title": "Plan",
+            "field": "plan"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "street": "Ash Street",
+            "addr": "12 Ash Street",
+            "bins": 2,
+            "plan": "Monthly",
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "street": "Ash Street",
+            "addr": "40 Ash Street",
+            "bins": 3,
+            "plan": "Monthly",
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "street": "Ash Street",
+            "addr": "71 Ash Street",
+            "bins": 2,
+            "plan": "Every pickup",
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "street": "Birch Street",
+            "addr": "9 Birch Street",
+            "bins": 2,
+            "plan": "Quarterly",
+            "status": "Washed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "street": "Birch Street",
+            "addr": "15 Birch Street",
+            "bins": 2,
+            "plan": "Monthly",
+            "status": "Bins not out",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "street": "Birch Street",
+            "addr": "33 Birch Street",
+            "bins": 2,
+            "plan": "Monthly",
+            "status": "Next",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "street": "Cedar Avenue",
+            "addr": "6 Cedar Avenue",
+            "bins": 2,
+            "plan": "One time",
+            "status": "Next",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Text the customer",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark washed",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Stops, Bins, Bins washed"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Stops: records { id, street, addr, bins, plan, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Mark washed"
+    }
+  ],
+  "summary": "Trash bins to wash on pickup day by street: the address, bins and plan, washed or skipped",
+  "category": "data",
+  "purposes": [
+    "wash trash bins on the street after pickup",
+    "see each street's bin washing stops",
+    "mark trash bins washed or skipped"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:04fa0d1dc02aa6a9fb724c11b92760b7d5d19bce5a7daec1dda16e4c7fc41cf3"
+  }
+}

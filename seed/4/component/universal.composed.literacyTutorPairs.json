@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "7fd26ae2-dea1-5424-a027-216db1929605",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Tutor pairs"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Learners listed by initials"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Pairs",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Hours",
+            "value": 191
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Waiting",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tutor": {
+            "_title": "Tutor",
+            "field": "tutor"
+          },
+          "learner": {
+            "_title": "Learner",
+            "field": "learner"
+          },
+          "since": {
+            "_title": "Since",
+            "field": "since"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "level": {
+            "_title": "Level now",
+            "field": "level"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tutor": "K. Whitfield",
+            "learner": "D. R.",
+            "since": "Mar 2026",
+            "hours": 46,
+            "level": "Grade 4.0",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tutor": "P. Ngata",
+            "learner": "M. A.",
+            "since": "Jun 2026",
+            "hours": 32,
+            "level": "Grade 3.8",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tutor": "E. Cole",
+            "learner": "L. T.",
+            "since": "Feb 2026",
+            "hours": 51,
+            "level": "Grade 2.9",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "tutor": "R. Amari",
+            "learner": "S. B.",
+            "since": "Apr 2026",
+            "hours": 40,
+            "level": "Grade 5.5",
+            "status": "GED class next",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "tutor": "H. Brandt",
+            "learner": "J. K.",
+            "since": "Sep 2026",
+            "hours": 22,
+            "level": "Grade 5.6",
+            "status": "Paused · work shift",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "tutor": "Not matched",
+            "learner": "T. N.",
+            "since": "Dec 2026",
+            "hours": 0,
+            "level": "Intake test due",
+            "status": "Waiting",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Log hours",
+            "icon": "plus"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Match a tutor",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Pairs, Hours, Waiting"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Pairs: records { id, tutor, learner, since, hours, level, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Match a tutor"
+    }
+  ],
+  "summary": "Literacy tutor and learner pairs: since when, hours tutored, the learner's level now and the pair's status",
+  "category": "data",
+  "purposes": [
+    "match volunteer tutors with adult learners",
+    "track hours each literacy pair has met",
+    "find adult learners waiting for a tutor"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2c5429ae82ebe56f37324695c50de81750ab31e5738e74972f4b100dd9cdfc44"
+  }
+}

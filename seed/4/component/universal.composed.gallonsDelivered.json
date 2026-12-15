@@ -1,0 +1,263 @@
+{
+  "@part": {
+    "id": "5cdcf982-40ce-5d4e-bb13-f33cca69df37",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Gallons delivered · night of 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2 trucks · $4.00 a gallon delivered"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Yards",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Units fueled",
+            "value": 75
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Gallons",
+            "value": 2645,
+            "_unit": "gal"
+          },
+          "t4": {
+            "component": "stat",
+            "_label": "Charges",
+            "value": 10580,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "yard": {
+            "_title": "Fleet yard",
+            "field": "yard",
+            "width": "2fr"
+          },
+          "truck": {
+            "_title": "Truck",
+            "field": "truck"
+          },
+          "units": {
+            "_title": "Units",
+            "field": "units",
+            "format": "number",
+            "align": "end"
+          },
+          "gal": {
+            "_title": "Gallons",
+            "field": "gal",
+            "format": "number",
+            "align": "end"
+          },
+          "charge": {
+            "_title": "Charge",
+            "field": "charge",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "yard": "Brant Freight",
+            "truck": "Truck 3",
+            "units": 14,
+            "gal": 420,
+            "charge": 1680,
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "yard": "Ostrow Paving",
+            "truck": "Truck 3",
+            "units": 6,
+            "gal": 260,
+            "charge": 1040,
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "yard": "Halsey Movers",
+            "truck": "Truck 3",
+            "units": 9,
+            "gal": 380,
+            "charge": 1520,
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "yard": "Corbin Bus Lines",
+            "truck": "Truck 3",
+            "units": 18,
+            "gal": 610,
+            "charge": 2440,
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "yard": "Dale County Fleet",
+            "truck": "Truck 3",
+            "units": 11,
+            "gal": 340,
+            "charge": 1360,
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "yard": "Ridge Waste",
+            "truck": "Truck 5",
+            "units": 12,
+            "gal": 455,
+            "charge": 1820,
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "yard": "Pemberton Ag",
+            "truck": "Truck 5",
+            "units": 5,
+            "gal": 180,
+            "charge": 720,
+            "status": "Short · gate locked",
+            "tone": "warning"
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "truck",
+        "_title": "Gallons by truck",
+        "min": 0,
+        "series": {
+          "gal": {
+            "field": "gal",
+            "_label": "Gallons"
+          }
+        },
+        "records": [
+          {
+            "id": "t1",
+            "truck": "Truck 3",
+            "gal": 2010
+          },
+          {
+            "id": "t2",
+            "truck": "Truck 5",
+            "gal": 635
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the delivery tickets",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the invoices",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Yards, Units fueled, Gallons, Charges"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Drops: records { id, yard, truck, units, gal, charge, status, tone }"
+    },
+    {
+      "path": "children.chart",
+      "description": "Gallons by truck"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Send the invoices"
+    }
+  ],
+  "summary": "Diesel gallons delivered on a night's fueling routes: each fleet yard, truck, units fueled, gallons and charge",
+  "category": "data",
+  "purposes": [
+    "log diesel gallons delivered to each fleet yard",
+    "see fleet yards fueled short on a route",
+    "bill fleet customers for mobile fueling"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4cd494e2d24f3767ff41725353ea671ebc927aa63450e9d921be8aece87c7b23"
+  }
+}

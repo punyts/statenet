@@ -1,0 +1,247 @@
+{
+  "@part": {
+    "id": "3f6e545b-87d9-56b4-8ceb-6505815a5532",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Horse hours · week of 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Hollins Carriage Co. · city limit 30 h a week, Molly 20 h"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Horses",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Hours worked",
+            "value": 112,
+            "_unit": "h"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "At the limit",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "horse": {
+            "_title": "Horse",
+            "field": "horse"
+          },
+          "breed": {
+            "_title": "Breed",
+            "field": "breed"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "limit": {
+            "_title": "Limit",
+            "field": "limit",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "horse": "Duke",
+            "breed": "Percheron",
+            "hours": 24,
+            "limit": 30,
+            "status": "Can work",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "horse": "Belle",
+            "breed": "Belgian",
+            "hours": 28,
+            "limit": 30,
+            "status": "Near limit",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "horse": "Rosie",
+            "breed": "Percheron cross",
+            "hours": 18,
+            "limit": 30,
+            "status": "Can work",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "horse": "Captain",
+            "breed": "Clydesdale",
+            "hours": 30,
+            "limit": 30,
+            "status": "Rest",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "horse": "Molly",
+            "breed": "Belgian",
+            "hours": 12,
+            "limit": 20,
+            "status": "Can work",
+            "tone": "success"
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "horse",
+        "_title": "Hours against limit",
+        "min": 0,
+        "series": {
+          "hours": {
+            "field": "hours",
+            "_label": "Hours"
+          },
+          "limit": {
+            "field": "limit",
+            "_label": "Limit"
+          }
+        },
+        "records": [
+          {
+            "id": "h1",
+            "horse": "Duke",
+            "hours": 24,
+            "limit": 30
+          },
+          {
+            "id": "h2",
+            "horse": "Belle",
+            "hours": 28,
+            "limit": 30
+          },
+          {
+            "id": "h3",
+            "horse": "Rosie",
+            "hours": 18,
+            "limit": 30
+          },
+          {
+            "id": "h4",
+            "horse": "Captain",
+            "hours": 30,
+            "limit": 30
+          },
+          {
+            "id": "h5",
+            "horse": "Molly",
+            "hours": 12,
+            "limit": 20
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the shift sheet",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log hours",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Horses, Hours worked, At the limit"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Horses: records { id, horse, breed, hours, limit, status, tone }"
+    },
+    {
+      "path": "children.chart",
+      "description": "Hours against limit by horse"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log hours"
+    }
+  ],
+  "summary": "Carriage horses' working hours this week against each horse's limit, with horses at their limit rested",
+  "category": "data",
+  "purposes": [
+    "track carriage horse working hours against limits",
+    "see which carriage horses must rest",
+    "plan carriage horse shifts for the week"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0566b6840f0419acbfff4fa7993597478f474c7d9035e061f2f2384886a9fb58"
+  }
+}

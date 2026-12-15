@@ -1,0 +1,259 @@
+{
+  "@part": {
+    "id": "19b1467f-b48c-5084-bbf4-55d818b3afae",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Funding plan · Harbor Pointe condominiums"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2027 to 2057 · recommended contribution $96,000 a year, rising 3 %"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "now": {
+            "component": "stat",
+            "_label": "Balance 2027",
+            "value": 184000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "funded": {
+            "component": "stat",
+            "_label": "Percent funded 2027",
+            "value": 0.44660194174757284,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "contrib": {
+            "component": "stat",
+            "_label": "Contribution 2027",
+            "value": 96000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "end": {
+            "component": "stat",
+            "_label": "Balance 2057",
+            "value": 352000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "year",
+        "_title": "Reserve balance, dollars",
+        "min": 0,
+        "series": {
+          "bal": {
+            "field": "bal",
+            "_label": "Projected balance"
+          },
+          "full": {
+            "field": "full",
+            "_label": "Fully funded"
+          }
+        },
+        "records": [
+          {
+            "id": "y1",
+            "year": "2027",
+            "bal": 184000,
+            "full": 412000
+          },
+          {
+            "id": "y2",
+            "year": "2032",
+            "bal": 236000,
+            "full": 488000
+          },
+          {
+            "id": "y3",
+            "year": "2037",
+            "bal": 198000,
+            "full": 455000
+          },
+          {
+            "id": "y4",
+            "year": "2042",
+            "bal": 262000,
+            "full": 520000
+          },
+          {
+            "id": "y5",
+            "year": "2047",
+            "bal": 241000,
+            "full": 498000
+          },
+          {
+            "id": "y6",
+            "year": "2052",
+            "bal": 305000,
+            "full": 560000
+          },
+          {
+            "id": "y7",
+            "year": "2057",
+            "bal": 352000,
+            "full": 610000
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "year": {
+            "_title": "Year",
+            "field": "year"
+          },
+          "bal": {
+            "_title": "Projected balance",
+            "field": "bal",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "full": {
+            "_title": "Fully funded",
+            "field": "full",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "year": "2027",
+            "bal": 184000,
+            "full": 412000
+          },
+          {
+            "id": "r2",
+            "year": "2032",
+            "bal": 236000,
+            "full": 488000
+          },
+          {
+            "id": "r3",
+            "year": "2037",
+            "bal": 198000,
+            "full": 455000
+          },
+          {
+            "id": "r4",
+            "year": "2042",
+            "bal": 262000,
+            "full": 520000
+          },
+          {
+            "id": "r5",
+            "year": "2047",
+            "bal": 241000,
+            "full": 498000
+          },
+          {
+            "id": "r6",
+            "year": "2052",
+            "bal": 305000,
+            "full": 560000
+          },
+          {
+            "id": "r7",
+            "year": "2057",
+            "bal": 352000,
+            "full": 610000
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "The dip by 2037 follows the roof replacement in 2034. The balance stays above zero in every year."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print for the board",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Balance, funded, contribution and end"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Years: records { id, year, bal, full }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Years: records { id, year, bal, full }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print for the board"
+    }
+  ],
+  "summary": "A reserve study funding plan: the projected reserve balance against fully funded over thirty years, every five years",
+  "category": "data",
+  "purposes": [
+    "project an association's reserve fund over 30 years",
+    "compare a reserve balance with fully funded",
+    "set the yearly reserve contribution for a board"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1363a273317f774b614a0a76424ce54ed6e0b3db49802f2c3c4b8670e70c3c7b"
+  }
+}

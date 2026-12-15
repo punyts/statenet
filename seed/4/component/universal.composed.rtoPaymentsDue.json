@@ -1,0 +1,217 @@
+{
+  "@part": {
+    "id": "314ebe39-ea73-55a8-acb7-ea019e979021",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Payments due · week of 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 agreements · Westbrook store"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Due this week",
+            "value": 226,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Agreements",
+            "value": 6
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Behind",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "day": {
+            "_title": "Due",
+            "field": "day"
+          },
+          "who": {
+            "_title": "Customer",
+            "field": "who"
+          },
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "amt": {
+            "_title": "Weekly",
+            "field": "amt",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "weeks": {
+            "_title": "Weeks due",
+            "field": "weeks",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Follow-up",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "day": "Tues",
+            "who": "D. Marsh",
+            "item": "65\" TV and stand",
+            "amt": 34,
+            "weeks": 2,
+            "status": "Text sent",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "day": "Tues",
+            "who": "K. Abara",
+            "item": "Washer and dryer pair",
+            "amt": 48,
+            "weeks": 1,
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "day": "Wed",
+            "who": "L. Costa",
+            "item": "Sectional sofa",
+            "amt": 52,
+            "weeks": 3,
+            "status": "3 weeks behind",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "day": "Wed",
+            "who": "P. Vance",
+            "item": "Laptop",
+            "amt": 22,
+            "weeks": 1,
+            "status": "Due tomorrow",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "day": "Thu",
+            "who": "T. Ibsen",
+            "item": "Bedroom set",
+            "amt": 41,
+            "weeks": 1,
+            "status": "Autopay",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "day": "Fri",
+            "who": "M. Duval",
+            "item": "Refrigerator",
+            "amt": 29,
+            "weeks": 2,
+            "status": "Pickup if unpaid Friday",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Text a reminder",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take a payment",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Due this week, Agreements, Behind"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Agreements: records { id, day, who, item, amt, weeks, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Take a payment"
+    }
+  ],
+  "summary": "A rent-to-own payments worklist: agreements with a payment due this week, the item, weekly amount and follow-up",
+  "category": "data",
+  "purposes": [
+    "work through rent-to-own payments due this week",
+    "see rent-to-own accounts weeks behind",
+    "plan item pickups on unpaid rent-to-own agreements"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d42e32e658ed68a3d308cb880778295a1bcaff6d4c005a56b423910f059cc12b"
+  }
+}

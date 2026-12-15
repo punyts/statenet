@@ -1,0 +1,282 @@
+{
+  "@part": {
+    "id": "f053a7b5-5b1a-59c7-8b85-f3fe11a5a2f2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Session tickets · Frost Hollow tubing"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Weekend 9–10 Jan · 120 tubes a session"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "sold": {
+            "component": "stat",
+            "_label": "Tickets sold",
+            "value": 858
+          },
+          "seats": {
+            "component": "stat",
+            "_label": "Capacity",
+            "value": 960
+          },
+          "fill": {
+            "component": "stat",
+            "_label": "Fill",
+            "value": 0.89375,
+            "format": "percent"
+          },
+          "out": {
+            "component": "stat",
+            "_label": "Sold out",
+            "value": 2
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "session",
+        "_title": "Tickets sold by session",
+        "min": 0,
+        "series": {
+          "sold": {
+            "field": "sold",
+            "_label": "Sold"
+          },
+          "cap": {
+            "field": "cap",
+            "_label": "Capacity"
+          }
+        },
+        "records": [
+          {
+            "id": "s1",
+            "session": "Sat 10:00",
+            "cap": 120,
+            "sold": 112
+          },
+          {
+            "id": "s2",
+            "session": "Sat 12:00",
+            "cap": 120,
+            "sold": 120
+          },
+          {
+            "id": "s3",
+            "session": "Sat 14:00",
+            "cap": 120,
+            "sold": 118
+          },
+          {
+            "id": "s4",
+            "session": "Sat 16:00",
+            "cap": 120,
+            "sold": 97
+          },
+          {
+            "id": "s5",
+            "session": "Sat 18:00 · lights",
+            "cap": 120,
+            "sold": 84
+          },
+          {
+            "id": "s6",
+            "session": "Sun 10:00",
+            "cap": 120,
+            "sold": 101
+          },
+          {
+            "id": "s7",
+            "session": "Sun 12:00",
+            "cap": 120,
+            "sold": 120
+          },
+          {
+            "id": "s8",
+            "session": "Sun 14:00",
+            "cap": 120,
+            "sold": 106
+          }
+        ]
+      },
+      "sessions": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "session": {
+            "_title": "Session",
+            "field": "session",
+            "width": "2fr"
+          },
+          "cap": {
+            "_title": "Capacity",
+            "field": "cap",
+            "format": "number",
+            "align": "end"
+          },
+          "sold": {
+            "_title": "Sold",
+            "field": "sold",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "session": "Sat 10:00",
+            "cap": 120,
+            "sold": 112,
+            "status": "Open",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "session": "Sat 12:00",
+            "cap": 120,
+            "sold": 120,
+            "status": "Sold out",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "session": "Sat 14:00",
+            "cap": 120,
+            "sold": 118,
+            "status": "Open",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "session": "Sat 16:00",
+            "cap": 120,
+            "sold": 97,
+            "status": "Open",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "session": "Sat 18:00 · lights",
+            "cap": 120,
+            "sold": 84,
+            "status": "Open",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "session": "Sun 10:00",
+            "cap": 120,
+            "sold": 101,
+            "status": "Open",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "session": "Sun 12:00",
+            "cap": 120,
+            "sold": 120,
+            "status": "Sold out",
+            "tone": "danger"
+          },
+          {
+            "id": "r8",
+            "session": "Sun 14:00",
+            "cap": 120,
+            "sold": 106,
+            "status": "Open",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a session",
+            "icon": "plus"
+          },
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the report",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Sold, capacity, fill and sellouts"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "By session: records { id, session, cap, sold }"
+    },
+    {
+      "path": "children.sessions.items",
+      "description": "Sessions: records { id, session, cap, sold, status, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a session"
+    }
+  ],
+  "summary": "Snow tubing session tickets sold against capacity for a weekend, charted by session, with sellouts marked",
+  "category": "data",
+  "purposes": [
+    "chart tubing tickets sold by session",
+    "spot tubing sessions that sold out",
+    "decide whether to add a night tubing session"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:39938dd920e9bf20ce521f371c8bab5a22572d49644e3615f5d7427062d77e6e"
+  }
+}

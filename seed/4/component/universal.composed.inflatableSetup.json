@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "5e1233f4-8e8b-5056-bd08-43019497c911",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Setup checklist · castle bouncer, 14 Mill Road"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Crew A · Saturday 19 Dec"
+          }
+        }
+      },
+      "groups": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "site": {
+            "component": "card",
+            "_title": "Site",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "checkField",
+                "_label": "Ground level, no slope over 5 %",
+                "checked": false
+              },
+              "b": {
+                "component": "checkField",
+                "_label": "Clear of overhead wires and branches",
+                "checked": false
+              },
+              "c": {
+                "component": "checkField",
+                "_label": "5 ft clear on every side",
+                "checked": false
+              },
+              "d": {
+                "component": "checkField",
+                "_label": "Tarp down under the unit",
+                "checked": false
+              }
+            }
+          },
+          "anchor": {
+            "component": "card",
+            "_title": "Anchoring",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "checkField",
+                "_label": "All 6 stakes in at 45°",
+                "checked": false
+              },
+              "b": {
+                "component": "checkField",
+                "_label": "Sandbags on hard ground",
+                "checked": false
+              },
+              "c": {
+                "component": "checkField",
+                "_label": "Wind under 15 mph",
+                "checked": false
+              }
+            }
+          },
+          "blower": {
+            "component": "card",
+            "_title": "Blower",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "checkField",
+                "_label": "Blower on its own outlet",
+                "checked": false
+              },
+              "b": {
+                "component": "checkField",
+                "_label": "Cord taped down, GFCI tested",
+                "checked": false
+              },
+              "c": {
+                "component": "checkField",
+                "_label": "Intake clear of debris",
+                "checked": false
+              }
+            }
+          },
+          "talk": {
+            "component": "card",
+            "_title": "Safety talk",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "checkField",
+                "_label": "Adult watching at all times",
+                "checked": false
+              },
+              "b": {
+                "component": "checkField",
+                "_label": "Rider limit and sizes explained",
+                "checked": false
+              },
+              "c": {
+                "component": "checkField",
+                "_label": "Take down if wind picks up",
+                "checked": false
+              }
+            }
+          }
+        }
+      },
+      "sign": {
+        "component": "textField",
+        "_label": "Renter name",
+        "value": ""
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": ""
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Setup complete",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.groups.children",
+      "description": "Setup checks by group"
+    },
+    {
+      "path": "children.sign.value",
+      "description": "Renter name"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Notes"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Setup complete"
+    }
+  ],
+  "summary": "An inflatable setup checklist: site, anchoring, blower and the safety talk, ticked by the crew at each drop-off",
+  "category": "forms",
+  "purposes": [
+    "tick off an inflatable's setup at the party site",
+    "check an inflatable is staked and the blower safe",
+    "record the safety talk given to the renter"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d5d79b59370070164ce63d0d85a0d5e0cd869d0dd484b6c689dd3599e65b1c5b"
+  }
+}

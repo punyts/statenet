@@ -1,0 +1,223 @@
+{
+  "@part": {
+    "id": "94a5c014-3f8e-59ed-a7fb-f8020e2f8511",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Loan book · Tidewell Private Lending"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5 loans · 12-month terms"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Loans",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Outstanding",
+            "value": 1057000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Late",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "num": {
+            "_title": "Loan",
+            "field": "num"
+          },
+          "prop": {
+            "_title": "Property",
+            "field": "prop",
+            "width": "2fr"
+          },
+          "who": {
+            "_title": "Borrower",
+            "field": "who"
+          },
+          "amt": {
+            "_title": "Amount",
+            "field": "amt",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "ltv": {
+            "_title": "Loan to value",
+            "field": "ltv"
+          },
+          "rate": {
+            "_title": "Rate",
+            "field": "rate"
+          },
+          "due": {
+            "_title": "Matures",
+            "field": "due"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "num": "FF-118",
+            "prop": "27 Larkspur Way",
+            "who": "Cobalt Homes LLC",
+            "amt": 212000,
+            "ltv": "70 %",
+            "rate": "11.0 %",
+            "due": "1 Mar",
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "num": "FF-121",
+            "prop": "14 Mill Road",
+            "who": "R. Okafor",
+            "amt": 168000,
+            "ltv": "65 %",
+            "rate": "12.0 %",
+            "due": "15 Feb",
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "num": "FF-124",
+            "prop": "808 Elm St",
+            "who": "Tidewell Properties",
+            "amt": 295000,
+            "ltv": "72 %",
+            "rate": "10.5 %",
+            "due": "30 Apr",
+            "status": "Draw pending",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "num": "FF-127",
+            "prop": "5 Quarry Lane",
+            "who": "J. Lindqvist",
+            "amt": 134000,
+            "ltv": "68 %",
+            "rate": "12.0 %",
+            "due": "20 Jan",
+            "status": "Late",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "num": "FF-130",
+            "prop": "61 Harbor Ave",
+            "who": "Cobalt Homes LLC",
+            "amt": 248000,
+            "ltv": "70 %",
+            "rate": "11.0 %",
+            "due": "10 Jun",
+            "status": "Current",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a payoff letter",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open a loan",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Loans, Outstanding, Late"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Loans: records { id, num, prop, who, amt, ltv, rate, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Open a loan"
+    }
+  ],
+  "summary": "A hard money loan book: each fix-and-flip loan by property and borrower with amount, loan to value, rate and maturity",
+  "category": "data",
+  "purposes": [
+    "track fix-and-flip loans by property",
+    "see short-term real estate loans maturing soon",
+    "watch loan to value across a private loan book"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a9de23cb2af66df592af03fab985c16a7c8be65a336e3d8812f77ba10a29063d"
+  }
+}

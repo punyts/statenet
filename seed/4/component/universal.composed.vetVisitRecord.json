@@ -1,0 +1,199 @@
+{
+  "@part": {
+    "id": "f84e73f5-0019-5320-8378-b38cab2a6b05",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Visit record · Birch Hollow, stop 3"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tuesday 15 Dec 10:15 · Dr. N. Achebe"
+          }
+        }
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "client": {
+            "component": "textField",
+            "_label": "Client",
+            "value": "Birch Hollow Farm"
+          },
+          "patient": {
+            "component": "textField",
+            "_label": "Patients",
+            "value": "12 goats, herd check"
+          },
+          "kind": {
+            "component": "selectField",
+            "_label": "Visit",
+            "options": {
+              "farm": {
+                "_label": "Farm call"
+              },
+              "house": {
+                "_label": "House call"
+              }
+            },
+            "value": "farm"
+          }
+        }
+      },
+      "exam": {
+        "component": "textareaField",
+        "_label": "Findings",
+        "rows": 3,
+        "value": "Herd in good body condition. Two does thin; fecal samples taken."
+      },
+      "done": {
+        "component": "card",
+        "_title": "Done this visit",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Herd exam",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Fecal samples taken",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Hoof trims, 4 goats",
+            "checked": true
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Vaccines given",
+            "checked": false
+          }
+        }
+      },
+      "charges": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "call": {
+            "component": "numberField",
+            "_label": "Farm call fee",
+            "value": 65
+          },
+          "exam": {
+            "component": "numberField",
+            "_label": "Exam fees",
+            "value": 120
+          },
+          "lab": {
+            "component": "numberField",
+            "_label": "Lab fees",
+            "value": 48
+          }
+        }
+      },
+      "next": {
+        "component": "textField",
+        "_label": "Follow-up",
+        "value": "Results call by Friday"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "sign": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Get the client's signature",
+            "icon": "signature"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the visit",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.who.children",
+      "description": "Client, patients and visit"
+    },
+    {
+      "path": "children.exam.value",
+      "description": "Findings"
+    },
+    {
+      "path": "children.done.children",
+      "description": "Done this visit"
+    },
+    {
+      "path": "children.charges.children",
+      "description": "Charges"
+    },
+    {
+      "path": "children.next.value",
+      "description": "Follow-up"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the visit"
+    }
+  ],
+  "summary": "A mobile vet visit record: the client and patient, what was found and done on the farm or at home, and the charges",
+  "category": "forms",
+  "purposes": [
+    "record a farm or house call visit",
+    "note what a mobile vet did at each visit",
+    "charge for a house call and its services"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5772450b6ca0a7ce1f1d51977df30b5deae323ab28180f6c4be764b37eeb8957"
+  }
+}

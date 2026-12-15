@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "b87871fc-d1dd-520a-b4cc-41a75add9cac",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Logged flights"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Last 7 days · 3 trainers"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Flights",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Minutes",
+            "value": 143
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Students",
+            "value": 4
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "craft": {
+            "_title": "Aircraft",
+            "field": "craft"
+          },
+          "mins": {
+            "_title": "Minutes",
+            "field": "mins",
+            "format": "number",
+            "align": "end"
+          },
+          "moves": {
+            "_title": "Maneuvers",
+            "field": "moves",
+            "width": "2fr"
+          },
+          "signer": {
+            "_title": "Signed by",
+            "field": "signer"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "14 Dec",
+            "student": "J. Moreno",
+            "craft": "Quad trainer 2",
+            "mins": 32,
+            "moves": "Figure eight, box",
+            "signer": "P. Sato"
+          },
+          {
+            "id": "r2",
+            "date": "14 Dec",
+            "student": "L. Fenn",
+            "craft": "Quad trainer 1",
+            "mins": 25,
+            "moves": "Hover, orbit",
+            "signer": "P. Sato"
+          },
+          {
+            "id": "r3",
+            "date": "13 Dec",
+            "student": "R. Castellano",
+            "craft": "Quad trainer 2",
+            "mins": 40,
+            "moves": "Box, landing",
+            "signer": "A. Lindqvist"
+          },
+          {
+            "id": "r4",
+            "date": "12 Dec",
+            "student": "J. Moreno",
+            "craft": "Quad trainer 1",
+            "mins": 28,
+            "moves": "Hover, figure eight",
+            "signer": "A. Lindqvist"
+          },
+          {
+            "id": "r5",
+            "date": "12 Dec",
+            "student": "M. Ito",
+            "craft": "Quad trainer 3",
+            "mins": 18,
+            "moves": "Hover",
+            "signer": "A. Lindqvist"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a flight",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Flights, Minutes, Students"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Flights: records { id, date, student, craft, mins, moves, signer }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a flight"
+    }
+  ],
+  "summary": "Drone students' logged flights: date, aircraft, minutes, maneuvers flown and the instructor who signed",
+  "category": "data",
+  "purposes": [
+    "log drone student flight time",
+    "see drone maneuvers each student has flown",
+    "total a drone student's minutes before the checkride"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74e3e89b2de03fcdfc87226465dfcfbe40309217b7dc5cc725a904ee0c044fe8"
+  }
+}

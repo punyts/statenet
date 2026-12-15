@@ -1,0 +1,237 @@
+{
+  "@part": {
+    "id": "6107aa5d-7815-5686-ba1a-45415c7d7089",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Renewals · Maple Falls Chamber of Commerce"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Renewing in January and February"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "month": {
+            "component": "selectField",
+            "_label": "Month",
+            "options": {
+              "jan": {
+                "_label": "January"
+              },
+              "feb": {
+                "_label": "February"
+              }
+            },
+            "value": "jan",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Renewing",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Paid",
+            "value": 3
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Dues owed",
+            "value": 1250,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "member": {
+            "_title": "Member",
+            "field": "member",
+            "width": "2fr"
+          },
+          "level": {
+            "_title": "Level",
+            "field": "level"
+          },
+          "dues": {
+            "_title": "Dues",
+            "field": "dues",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "month": {
+            "_title": "Renews",
+            "field": "month"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "member": "Harbor Light Bakery",
+            "level": "Small business",
+            "dues": 350,
+            "month": "Jan",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "member": "Ridgeview Auto Care",
+            "level": "Small business",
+            "dues": 350,
+            "month": "Jan",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "member": "Calder and Wren CPAs",
+            "level": "Professional",
+            "dues": 500,
+            "month": "Jan",
+            "status": "Reminder sent",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "member": "Maple Falls Credit Union",
+            "level": "Leadership",
+            "dues": 1500,
+            "month": "Jan",
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "member": "Northwind Outfitters",
+            "level": "Small business",
+            "dues": 350,
+            "month": "Feb",
+            "status": "Not yet billed",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "member": "Bluebird Florist",
+            "level": "Small business",
+            "dues": 400,
+            "month": "Feb",
+            "status": "Not yet billed",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send reminders",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a payment",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Renewing, Paid, Dues owed"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Members: records { id, member, level, dues, month, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Record a payment"
+    }
+  ],
+  "summary": "A chamber of commerce's member renewals: each business with its dues level, renewal month and payment state",
+  "category": "data",
+  "purposes": [
+    "track chamber of commerce member renewals by month",
+    "send dues reminders to chamber members",
+    "see chamber dues collected and still owed"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b3bd88a2fbb3488c69db0da5d98f253fb58826929e5a9055ce97c7dfa3c3c384"
+  }
+}

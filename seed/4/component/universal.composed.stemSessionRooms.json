@@ -1,0 +1,138 @@
+{
+  "@part": {
+    "id": "cd8d757c-7385-59b6-bcb0-9d990dd40951",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Saturday 19 Dec · 3 rooms · 7 sessions"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a session",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-19",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "_resource": "Room",
+        "resources": {
+          "lab": {
+            "_label": "Robot lab"
+          },
+          "code": {
+            "_label": "Code room"
+          },
+          "sci": {
+            "_label": "Science bench"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "res": "lab",
+            "title": "Robot league practice · ages 10–14",
+            "kind": "robotics",
+            "start": "2026-12-19T09:00",
+            "end": "2026-12-19T11:00"
+          },
+          {
+            "id": "m2",
+            "res": "lab",
+            "title": "Lego robots · ages 6–9",
+            "kind": "robotics",
+            "start": "2026-12-19T11:30",
+            "end": "2026-12-19T12:30"
+          },
+          {
+            "id": "m3",
+            "res": "lab",
+            "title": "Robot league scrimmage",
+            "kind": "robotics",
+            "start": "2026-12-19T14:00",
+            "end": "2026-12-19T17:00"
+          },
+          {
+            "id": "m4",
+            "res": "code",
+            "title": "Block coding · ages 7–9",
+            "kind": "coding",
+            "start": "2026-12-19T09:00",
+            "end": "2026-12-19T10:00"
+          },
+          {
+            "id": "m5",
+            "res": "code",
+            "title": "Game design · ages 11–14",
+            "kind": "coding",
+            "start": "2026-12-19T10:30",
+            "end": "2026-12-19T12:30"
+          },
+          {
+            "id": "m6",
+            "res": "sci",
+            "title": "Slime and polymers · ages 6–8",
+            "kind": "science",
+            "start": "2026-12-19T10:00",
+            "end": "2026-12-19T11:00"
+          },
+          {
+            "id": "m7",
+            "res": "sci",
+            "title": "Birthday party · rockets",
+            "kind": "party",
+            "start": "2026-12-19T13:00",
+            "end": "2026-12-19T15:00"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Sessions: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rooms"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a session"
+    }
+  ],
+  "summary": "A STEM center's week by room: robotics, coding and science sessions with the age group and the instructor",
+  "category": "data",
+  "purposes": [
+    "schedule STEM sessions by room",
+    "see which STEM rooms are free for a camp",
+    "balance STEM instructors across rooms"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:614f99069e856057bef434c47b0c3bc7c903812393f77c3a35ed2da45b7c4401"
+  }
+}

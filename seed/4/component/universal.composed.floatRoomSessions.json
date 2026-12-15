@@ -1,0 +1,149 @@
+{
+  "@part": {
+    "id": "31ba0f7d-3194-5fe8-8fc2-eff2cabaa6a2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Saturday 16 Jan · 3 float rooms"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a float",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2027-01-16",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "resources": {
+          "pod": {
+            "_label": "Float pod"
+          },
+          "room1": {
+            "_label": "Open room 1"
+          },
+          "room2": {
+            "_label": "Open room 2 · accessible"
+          }
+        },
+        "records": [
+          {
+            "id": "f1",
+            "res": "pod",
+            "title": "Nakamura · 60 min",
+            "kind": "float",
+            "start": "2027-01-16T09:00",
+            "end": "2027-01-16T10:00"
+          },
+          {
+            "id": "f2",
+            "res": "pod",
+            "title": "Clean and filter",
+            "kind": "clean",
+            "start": "2027-01-16T10:00",
+            "end": "2027-01-16T10:30"
+          },
+          {
+            "id": "f3",
+            "res": "pod",
+            "title": "Ferreira · 90 min",
+            "kind": "float",
+            "start": "2027-01-16T10:30",
+            "end": "2027-01-16T12:00"
+          },
+          {
+            "id": "f4",
+            "res": "room1",
+            "title": "Abiodun · 60 min",
+            "kind": "float",
+            "start": "2027-01-16T09:30",
+            "end": "2027-01-16T10:30"
+          },
+          {
+            "id": "f5",
+            "res": "room1",
+            "title": "Clean and filter",
+            "kind": "clean",
+            "start": "2027-01-16T10:30",
+            "end": "2027-01-16T11:00"
+          },
+          {
+            "id": "f6",
+            "res": "room1",
+            "title": "Couples · Price · 60 min",
+            "kind": "float",
+            "start": "2027-01-16T11:00",
+            "end": "2027-01-16T12:00"
+          },
+          {
+            "id": "f7",
+            "res": "room2",
+            "title": "Klein · 90 min",
+            "kind": "float",
+            "start": "2027-01-16T10:00",
+            "end": "2027-01-16T11:30"
+          },
+          {
+            "id": "f8",
+            "res": "room2",
+            "title": "Clean and filter",
+            "kind": "clean",
+            "start": "2027-01-16T11:30",
+            "end": "2027-01-16T12:00"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Floats and cleans: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a float"
+    }
+  ],
+  "summary": "A float spa's rooms by session for one day: each float booked, the clean and filter cycle between, and open times",
+  "category": "data",
+  "purposes": [
+    "book float tank sessions by room",
+    "leave the filter cycle between float sessions",
+    "see open float times for walk-ins"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7b0defb9197b85b4a820709e8eec319918444ff52c4b96014ec5dc0e3f8cdf9c"
+  }
+}

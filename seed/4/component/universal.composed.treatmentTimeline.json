@@ -1,0 +1,115 @@
+{
+  "@part": {
+    "id": "749f049e-f84a-51b0-bfe8-9d508abe39d1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "R. Hollis · accident of 4 Mar 2026 · March to September"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a visit",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-03-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "v1",
+            "title": "Ambulance and emergency department",
+            "kind": "emergency",
+            "start": "2026-03-04",
+            "end": "2026-03-04"
+          },
+          {
+            "id": "v2",
+            "title": "MRI · Lakeshore Imaging",
+            "kind": "test",
+            "start": "2026-03-19",
+            "end": "2026-03-19"
+          },
+          {
+            "id": "v3",
+            "title": "Specialist visit · Dr. P. Shaw",
+            "kind": "visit",
+            "start": "2026-03-26",
+            "end": "2026-03-26"
+          },
+          {
+            "id": "v4",
+            "title": "Physical therapy, 2 a week",
+            "kind": "therapy",
+            "start": "2026-04-06",
+            "end": "2026-07-24"
+          },
+          {
+            "id": "v5",
+            "title": "Specialist visit · Dr. P. Shaw",
+            "kind": "visit",
+            "start": "2026-06-11",
+            "end": "2026-06-11"
+          },
+          {
+            "id": "v6",
+            "title": "Specialist visit · released",
+            "kind": "visit",
+            "start": "2026-09-03",
+            "end": "2026-09-03"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Dates come from the records received. Gaps over 30 days are flagged for the attorney to review."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Treatment: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a visit"
+    }
+  ],
+  "summary": "A personal injury client's treatment timeline: each visit, test and therapy session by date and provider",
+  "category": "data",
+  "purposes": [
+    "lay out an injured client's treatment by date",
+    "see gaps in a client's medical treatment",
+    "match medical bills to treatment dates"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:52c7bef2416b3299950738698c5f4de6ce9805c5da0f4da13ba7bfccb64e006f"
+  }
+}

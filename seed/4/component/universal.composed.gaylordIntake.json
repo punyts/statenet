@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "6d557dad-0a5f-5a17-ad8f-004399c1ab77",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Gaylord intake"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "This week · scale 1"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Gaylords",
+            "value": 32
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Pounds in",
+            "value": 11400,
+            "_unit": "lb"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Loads",
+            "value": 6
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "client": {
+            "_title": "Client",
+            "field": "client",
+            "width": "2fr"
+          },
+          "gaylords": {
+            "_title": "Gaylords",
+            "field": "gaylords",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Pounds",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "14 Dec",
+            "client": "Harlow Mfg",
+            "gaylords": 6,
+            "lb": 2140,
+            "status": "Weighed, data wipe due",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "date": "14 Dec",
+            "client": "Northgate Schools",
+            "gaylords": 9,
+            "lb": 3310,
+            "status": "Sorted",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "date": "13 Dec",
+            "client": "Cedar Clinic",
+            "gaylords": 2,
+            "lb": 690,
+            "status": "Drives shredded, certificate sent",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "date": "12 Dec",
+            "client": "City of Linden",
+            "gaylords": 11,
+            "lb": 4020,
+            "status": "Sorted",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "date": "12 Dec",
+            "client": "Pine Ridge Bank",
+            "gaylords": 3,
+            "lb": 980,
+            "status": "Drives held for witnessed shred",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "date": "11 Dec",
+            "client": "Walk-in drop-off",
+            "gaylords": 1,
+            "lb": 260,
+            "status": "Sorted",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the receipt",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Receive a load",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Gaylords, Pounds in, Loads"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Loads: records { id, date, client, gaylords, lb, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Receive a load"
+    }
+  ],
+  "summary": "Gaylords of electronics received by client: count, weight, data wipe or shred, and where each load stands",
+  "category": "data",
+  "purposes": [
+    "log e-waste gaylords received from each client",
+    "weigh incoming electronics loads at the scale",
+    "track e-waste loads waiting on drive shredding"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8f466ee84ededd8d239b6cdbd5e16985adc3444291d75019c71af63c49e8e994"
+  }
+}

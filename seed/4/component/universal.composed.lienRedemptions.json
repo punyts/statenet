@@ -1,0 +1,218 @@
+{
+  "@part": {
+    "id": "dd6d8dfc-1b41-5337-8df9-176ee46cfb71",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Redemptions · July to December 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harrow and Lyle counties · 46 liens held at 1 Jul"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "red": {
+            "component": "stat",
+            "_label": "Redeemed",
+            "value": 23
+          },
+          "int": {
+            "component": "stat",
+            "_label": "Interest received",
+            "value": 17000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "held": {
+            "component": "stat",
+            "_label": "Still held",
+            "value": 23
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "month",
+        "_title": "Interest received, dollars",
+        "min": 0,
+        "series": {
+          "int": {
+            "field": "int",
+            "_label": "Interest"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "month": "Jul",
+            "int": 2140
+          },
+          {
+            "id": "m2",
+            "month": "Aug",
+            "int": 3920
+          },
+          {
+            "id": "m3",
+            "month": "Sep",
+            "int": 1310
+          },
+          {
+            "id": "m4",
+            "month": "Oct",
+            "int": 4880
+          },
+          {
+            "id": "m5",
+            "month": "Nov",
+            "int": 2760
+          },
+          {
+            "id": "m6",
+            "month": "Dec",
+            "int": 1990
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "month": {
+            "_title": "Month",
+            "field": "month"
+          },
+          "n": {
+            "_title": "Liens redeemed",
+            "field": "n",
+            "format": "number",
+            "align": "end"
+          },
+          "int": {
+            "_title": "Interest",
+            "field": "int",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "month": "Jul",
+            "n": 3,
+            "int": 2140
+          },
+          {
+            "id": "r2",
+            "month": "Aug",
+            "n": 5,
+            "int": 3920
+          },
+          {
+            "id": "r3",
+            "month": "Sep",
+            "n": 2,
+            "int": 1310
+          },
+          {
+            "id": "r4",
+            "month": "Oct",
+            "n": 6,
+            "int": 4880
+          },
+          {
+            "id": "r5",
+            "month": "Nov",
+            "n": 4,
+            "int": 2760
+          },
+          {
+            "id": "r6",
+            "month": "Dec",
+            "n": 3,
+            "int": 1990
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export for the accountant",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Redeemed, interest and still held"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Months: records { id, month, int }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Months: records { id, month, n, int }"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Export for the accountant"
+    }
+  ],
+  "summary": "Tax lien redemptions by month: liens redeemed and the interest received, with the totals for the half year",
+  "category": "data",
+  "purposes": [
+    "track tax lien redemptions by month",
+    "report interest received on redeemed tax liens",
+    "see how many tax liens owners paid off"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74a2e3bccecd3c045c32a23b2831915976889c325609ceeb5f1d92b855df6639"
+  }
+}

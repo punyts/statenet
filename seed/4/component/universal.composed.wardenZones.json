@@ -1,0 +1,438 @@
+{
+  "@part": {
+    "id": "b9d3de7d-a955-59ee-a764-813cd48654e5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Patrol zones · District 6"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Saturday opener · 3 officers · 20 checks"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "zones": {
+            "component": "stat",
+            "_label": "Zones",
+            "value": 3
+          },
+          "checks": {
+            "component": "stat",
+            "_label": "License checks",
+            "value": 20
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "District 6",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 800,
+              "height": 400
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "land": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 760,
+                "height": 360,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "lake1": {
+                "component": "polyline",
+                "points": [
+                  [
+                    80,
+                    130
+                  ],
+                  [
+                    220,
+                    120
+                  ],
+                  [
+                    250,
+                    220
+                  ],
+                  [
+                    180,
+                    290
+                  ],
+                  [
+                    70,
+                    260
+                  ],
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    80,
+                    130
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 2,
+                "fill": "{color.info.soft}"
+              },
+              "lake1T": {
+                "component": "drawText",
+                "x": 155,
+                "y": 205,
+                "_text": "Cedar Lake",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "lake2": {
+                "component": "polyline",
+                "points": [
+                  [
+                    590,
+                    110
+                  ],
+                  [
+                    740,
+                    100
+                  ],
+                  [
+                    760,
+                    200
+                  ],
+                  [
+                    680,
+                    260
+                  ],
+                  [
+                    580,
+                    220
+                  ],
+                  [
+                    590,
+                    110
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 2,
+                "fill": "{color.info.soft}"
+              },
+              "lake2T": {
+                "component": "drawText",
+                "x": 670,
+                "y": 180,
+                "_text": "Heron Lake",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "forest": {
+                "component": "polyline",
+                "points": [
+                  [
+                    300,
+                    100
+                  ],
+                  [
+                    520,
+                    90
+                  ],
+                  [
+                    525,
+                    220
+                  ],
+                  [
+                    420,
+                    238
+                  ],
+                  [
+                    300,
+                    200
+                  ],
+                  [
+                    300,
+                    100
+                  ]
+                ],
+                "stroke": "{color.success.base}",
+                "strokeWidth": 2,
+                "fill": "{color.success.soft}"
+              },
+              "forestT": {
+                "component": "drawText",
+                "x": 412,
+                "y": 165,
+                "_text": "State forest",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "river": {
+                "component": "polyline",
+                "points": [
+                  [
+                    290,
+                    372
+                  ],
+                  [
+                    400,
+                    300
+                  ],
+                  [
+                    530,
+                    318
+                  ],
+                  [
+                    560,
+                    372
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 4,
+                "fill": "transparent"
+              },
+              "riverT": {
+                "component": "drawText",
+                "x": 420,
+                "y": 345,
+                "_text": "Mill River",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "b1": {
+                "component": "line",
+                "points": [
+                  [
+                    280,
+                    20
+                  ],
+                  [
+                    280,
+                    380
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  8,
+                  6
+                ]
+              },
+              "b2": {
+                "component": "line",
+                "points": [
+                  [
+                    540,
+                    20
+                  ],
+                  [
+                    540,
+                    380
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 2,
+                "dash": [
+                  8,
+                  6
+                ]
+              },
+              "zn0": {
+                "component": "drawText",
+                "x": 150,
+                "y": 44,
+                "_text": "Zone 1 · North",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "zo0": {
+                "component": "drawText",
+                "x": 150,
+                "y": 62,
+                "_text": "Officer Ruiz · 7 checks",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "of0": {
+                "component": "circle",
+                "cx": 200,
+                "cy": 320,
+                "r": 7,
+                "fill": "{color.accent.base}"
+              },
+              "oft0": {
+                "component": "drawText",
+                "x": 212,
+                "y": 324,
+                "_text": "Ruiz",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "zn1": {
+                "component": "drawText",
+                "x": 410,
+                "y": 44,
+                "_text": "Zone 2 · Central",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "zo1": {
+                "component": "drawText",
+                "x": 410,
+                "y": 62,
+                "_text": "Officer Patel · 4 checks",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "of1": {
+                "component": "circle",
+                "cx": 450,
+                "cy": 272,
+                "r": 7,
+                "fill": "{color.accent.base}"
+              },
+              "oft1": {
+                "component": "drawText",
+                "x": 462,
+                "y": 276,
+                "_text": "Patel",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "zn2": {
+                "component": "drawText",
+                "x": 660,
+                "y": 44,
+                "_text": "Zone 3 · South",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "zo2": {
+                "component": "drawText",
+                "x": 660,
+                "y": 62,
+                "_text": "Officer Okoro · 9 checks",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "of2": {
+                "component": "circle",
+                "cx": 640,
+                "cy": 300,
+                "r": 7,
+                "fill": "{color.accent.base}"
+              },
+              "oft2": {
+                "component": "drawText",
+                "x": 652,
+                "y": 304,
+                "_text": "Okoro",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "radio": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Message the officers",
+            "icon": "send"
+          },
+          "assign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Reassign a zone",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Zones and checks"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Zones, lakes and officers"
+    },
+    {
+      "path": "children.actions.children.assign.on.press",
+      "description": "Reassign a zone"
+    }
+  ],
+  "summary": "A fish and wildlife office's patrol zones over the lakes, forest and river, with the officer and checks in each",
+  "category": "graphics",
+  "purposes": [
+    "see game warden patrol zones and who covers each",
+    "split a wildlife district into patrol zones",
+    "count license checks by patrol zone today"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:487b14465ae8e9177227d61fcec1d210ed0c1ef4bf3f12e5feb14560f9ea9a89"
+  }
+}

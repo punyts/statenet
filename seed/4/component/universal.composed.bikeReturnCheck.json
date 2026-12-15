@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "5c2741c7-dfbe-5b12-b67d-78ad641f86e7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Return check · E-bike 07"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Rented 10:00 to 13:45 · K. Abara"
+          }
+        }
+      },
+      "bike": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "bike": {
+            "component": "selectField",
+            "_label": "Bike",
+            "options": {
+              "e07": {
+                "_label": "E-bike 07"
+              },
+              "e08": {
+                "_label": "E-bike 08"
+              },
+              "c03": {
+                "_label": "Cruiser 03"
+              }
+            },
+            "value": "e07"
+          },
+          "miles": {
+            "component": "numberField",
+            "_label": "Odometer, miles",
+            "value": 1842
+          }
+        }
+      },
+      "checks": {
+        "component": "card",
+        "_title": "Condition",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "a": {
+            "component": "checkField",
+            "_label": "Frame and fork, no damage",
+            "checked": true
+          },
+          "b": {
+            "component": "checkField",
+            "_label": "Brakes stop the bike",
+            "checked": true
+          },
+          "c": {
+            "component": "checkField",
+            "_label": "Tires hold air",
+            "checked": true
+          },
+          "d": {
+            "component": "checkField",
+            "_label": "Battery back on the charger",
+            "checked": false
+          },
+          "e": {
+            "component": "checkField",
+            "_label": "Lock and key returned",
+            "checked": true
+          },
+          "f": {
+            "component": "checkField",
+            "_label": "Basket and lights in place",
+            "checked": false
+          }
+        }
+      },
+      "damage": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Damage",
+            "options": {
+              "none": {
+                "_label": "None"
+              },
+              "scratch": {
+                "_label": "Scratch"
+              },
+              "light": {
+                "_label": "Light broken"
+              },
+              "bent": {
+                "_label": "Bent part"
+              }
+            },
+            "value": "light"
+          },
+          "charge": {
+            "component": "numberField",
+            "_label": "Charge, dollars",
+            "value": 25
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Rear light cracked. Customer says it fell over at the pier."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "repair": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to repair"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check in the bike",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.bike.children",
+      "description": "Bike and odometer"
+    },
+    {
+      "path": "children.checks.children",
+      "description": "Condition checks"
+    },
+    {
+      "path": "children.damage.children",
+      "description": "Damage and charge"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Notes"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Check in the bike"
+    }
+  ],
+  "summary": "A rental bike return check: the bike, its condition point by point, damage noted and any charge",
+  "category": "forms",
+  "purposes": [
+    "check a rental bike in for damage",
+    "charge for damage on a returned rental bike",
+    "send a returned rental bike to repair"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a825ae362652247db868beee20ae79465d750c6f86276d1b993addd3da051687"
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "@part": {
+    "id": "64ed0ee9-cbea-565c-b87d-ced7be8608b3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fueling route · Night of 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Truck 3 · 4,000 gal tank · D. Ferris"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "yards": {
+            "component": "stat",
+            "_label": "Yards",
+            "value": 5
+          },
+          "gal": {
+            "component": "stat",
+            "_label": "Gallons",
+            "value": 2010,
+            "_unit": "gal"
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Left in the tank",
+            "value": 1990,
+            "_unit": "gal"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Route",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 360
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "route": {
+                "component": "polyline",
+                "points": [
+                  [
+                    80,
+                    300
+                  ],
+                  [
+                    200,
+                    120
+                  ],
+                  [
+                    380,
+                    80
+                  ],
+                  [
+                    560,
+                    140
+                  ],
+                  [
+                    620,
+                    300
+                  ],
+                  [
+                    380,
+                    300
+                  ],
+                  [
+                    80,
+                    300
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 2,
+                "fill": "transparent"
+              },
+              "depot": {
+                "component": "rect",
+                "x": 68,
+                "y": 288,
+                "width": 24,
+                "height": 24,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "depotT": {
+                "component": "drawText",
+                "x": 80,
+                "y": 330,
+                "_text": "Depot",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "yd0": {
+                "component": "rect",
+                "x": 192,
+                "y": 112,
+                "width": 16,
+                "height": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yn0": {
+                "component": "drawText",
+                "x": 186,
+                "y": 116,
+                "_text": "1 Brant Freight",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "yg0": {
+                "component": "drawText",
+                "x": 186,
+                "y": 132,
+                "_text": "420 gal",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "yd1": {
+                "component": "rect",
+                "x": 372,
+                "y": 72,
+                "width": 16,
+                "height": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yn1": {
+                "component": "drawText",
+                "x": 380,
+                "y": 50,
+                "_text": "2 Ostrow Paving",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "yg1": {
+                "component": "drawText",
+                "x": 380,
+                "y": 66,
+                "_text": "260 gal",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "yd2": {
+                "component": "rect",
+                "x": 552,
+                "y": 132,
+                "width": 16,
+                "height": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yn2": {
+                "component": "drawText",
+                "x": 572,
+                "y": 126,
+                "_text": "3 Halsey Movers",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "start"
+              },
+              "yg2": {
+                "component": "drawText",
+                "x": 572,
+                "y": 142,
+                "_text": "380 gal",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "start"
+              },
+              "yd3": {
+                "component": "rect",
+                "x": 612,
+                "y": 292,
+                "width": 16,
+                "height": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yn3": {
+                "component": "drawText",
+                "x": 620,
+                "y": 322,
+                "_text": "4 Corbin Bus Lines",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "yg3": {
+                "component": "drawText",
+                "x": 620,
+                "y": 338,
+                "_text": "610 gal",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "yd4": {
+                "component": "rect",
+                "x": 372,
+                "y": 292,
+                "width": 16,
+                "height": 16,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yn4": {
+                "component": "drawText",
+                "x": 380,
+                "y": 322,
+                "_text": "5 Dale County Fleet",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "yg4": {
+                "component": "drawText",
+                "x": 380,
+                "y": 338,
+                "_text": "340 gal",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the route",
+            "icon": "printer"
+          },
+          "start": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start the route",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Yards and gallons"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Depot, yards and route"
+    },
+    {
+      "path": "children.actions.children.start.on.press",
+      "description": "Start the route"
+    }
+  ],
+  "summary": "A mobile fueling route for the night: the depot and fleet yards in order with the diesel gallons for each",
+  "category": "graphics",
+  "purposes": [
+    "plan the night's mobile fueling route by yard",
+    "see diesel gallons due at each fleet yard",
+    "load the fuel truck for a fleet fueling run"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fb727f456b1c56117830c7e0faf6120d66c34c4be59e66c49991f73bda4f540a"
+  }
+}

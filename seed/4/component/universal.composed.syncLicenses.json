@@ -1,0 +1,225 @@
+{
+  "@part": {
+    "id": "e7a474c6-1d29-5034-9577-10eee2d226da",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sync licenses · 2026"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 licenses this quarter"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Licenses",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Fees",
+            "value": 9750,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Unsigned",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "num": {
+            "_title": "License",
+            "field": "num"
+          },
+          "cue": {
+            "_title": "Cue",
+            "field": "cue"
+          },
+          "who": {
+            "_title": "Licensee",
+            "field": "who",
+            "width": "2fr"
+          },
+          "use": {
+            "_title": "Use",
+            "field": "use"
+          },
+          "fee": {
+            "_title": "Fee",
+            "field": "fee",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "term": {
+            "_title": "Term",
+            "field": "term"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "num": "SL-2291",
+            "cue": "Steel Morning",
+            "who": "Fenwick Motors",
+            "use": "TV spot · regional",
+            "fee": 4500,
+            "term": "1 year",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "num": "SL-2292",
+            "cue": "Quiet Field",
+            "who": "Larkfield Press",
+            "use": "Online video",
+            "fee": 650,
+            "term": "Perpetual",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "num": "SL-2293",
+            "cue": "Harbor Lights",
+            "who": "Pinegate Films",
+            "use": "Documentary · festival",
+            "fee": 1200,
+            "term": "2 years",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "num": "SL-2294",
+            "cue": "Long Shadow",
+            "who": "Ember Hollow Games",
+            "use": "Game trailer",
+            "fee": 2200,
+            "term": "1 year",
+            "status": "Unsigned",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "num": "SL-2295",
+            "cue": "Market Day",
+            "who": "Juniper Credit Union",
+            "use": "Radio spot",
+            "fee": 900,
+            "term": "1 year",
+            "status": "Expires 31 Dec",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "num": "SL-2296",
+            "cue": "Paper Lanterns",
+            "who": "Orbit Desk",
+            "use": "Podcast intro",
+            "fee": 300,
+            "term": "Perpetual",
+            "status": "Active",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send for signature",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue a license",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Licenses, Fees, Unsigned"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Licenses: records { id, num, cue, who, use, fee, term, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Issue a license"
+    }
+  ],
+  "summary": "Sync licenses issued for library cues: each license by cue, licensee, use, fee, term and state",
+  "category": "data",
+  "purposes": [
+    "track sync licenses issued for music cues",
+    "see music licenses still unsigned or expiring",
+    "total sync fees by licensee and use"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:21897b024364eed637bc88405544957e024fe59b4af586afc9ed8af403976580"
+  }
+}

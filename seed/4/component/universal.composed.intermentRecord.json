@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "5ca1c484-3f35-5e90-9c13-e6edf4bad1f9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Interment record · Quiet Hill natural burial ground"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Fictional record"
+          }
+        }
+      },
+      "person": {
+        "component": "card",
+        "_title": "Person",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "value": "Eleanor Vance Whitlock"
+              },
+              "born": {
+                "component": "textField",
+                "_label": "Born",
+                "value": "3 Mar 1941"
+              },
+              "died": {
+                "component": "textField",
+                "_label": "Died",
+                "value": "6 Jan 2027"
+              }
+            }
+          }
+        }
+      },
+      "plot": {
+        "component": "card",
+        "_title": "Plot",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "plot": {
+                "component": "selectField",
+                "_label": "Plot",
+                "options": {
+                  "b7": {
+                    "_label": "B7"
+                  },
+                  "b8": {
+                    "_label": "B8"
+                  },
+                  "c4": {
+                    "_label": "C4"
+                  }
+                },
+                "value": "b7"
+              },
+              "date": {
+                "component": "textField",
+                "_label": "Interment date",
+                "value": "12 Jan 2027"
+              },
+              "container": {
+                "component": "selectField",
+                "_label": "Container",
+                "options": {
+                  "shroud": {
+                    "_label": "Cotton shroud"
+                  },
+                  "wicker": {
+                    "_label": "Willow casket"
+                  },
+                  "pine": {
+                    "_label": "Plain pine box"
+                  }
+                },
+                "value": "wicker"
+              },
+              "marker": {
+                "component": "selectField",
+                "_label": "Marker",
+                "options": {
+                  "stone": {
+                    "_label": "Fieldstone, engraved"
+                  },
+                  "none": {
+                    "_label": "No marker"
+                  },
+                  "plant": {
+                    "_label": "Native shrub"
+                  }
+                },
+                "value": "stone"
+              },
+              "lat": {
+                "component": "textField",
+                "_label": "Latitude",
+                "value": "44.2131"
+              },
+              "lng": {
+                "component": "textField",
+                "_label": "Longitude",
+                "value": "-72.5604"
+              }
+            }
+          }
+        }
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 3,
+        "value": "Family hand-lowered; native wildflower seed sown over the grave."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the certificate",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the record",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.person.children",
+      "description": "The person"
+    },
+    {
+      "path": "children.plot.children",
+      "description": "The plot, container and marker"
+    },
+    {
+      "path": "children.notes.value",
+      "description": "Notes"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the record"
+    }
+  ],
+  "summary": "A natural burial interment record: the person, the plot, the shroud or casket, the marker and the GPS point",
+  "category": "forms",
+  "purposes": [
+    "record an interment in a natural burial ground",
+    "log the GPS point and marker of a green burial",
+    "note the shroud or casket used in a burial"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9a12b8cb8a324230be508f0c35a7c9c1926a23bf052d1d33bc3dbbc919ff2d20"
+  }
+}

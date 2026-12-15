@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "df9f1bea-522d-5c71-974f-83fc4042dc6a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Manifest · balloon Sunburst, Wednesday 16 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Launch 06:45 · pilot G. Marchetti · basket for 10 · 1,600 lb max"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Passengers",
+            "value": 10
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 1535,
+            "_unit": "lb"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Checked in",
+            "value": 7
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "party": {
+            "_title": "Booking",
+            "field": "party",
+            "width": "2fr"
+          },
+          "people": {
+            "_title": "People",
+            "field": "people",
+            "format": "number",
+            "align": "end"
+          },
+          "note": {
+            "_title": "Notes",
+            "field": "note"
+          },
+          "weight": {
+            "_title": "Weight, lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "party": "B. and K. Larsen",
+            "people": 2,
+            "note": "Anniversary",
+            "weight": 312,
+            "status": "Checked in",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "party": "Okafor family",
+            "people": 4,
+            "note": "1 child, 9",
+            "weight": 540,
+            "status": "Checked in",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "party": "M. Haddad",
+            "people": 1,
+            "note": "Gift voucher",
+            "weight": 160,
+            "status": "Checked in",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "party": "T. Ruiz",
+            "people": 1,
+            "note": "Weight over 250 lb",
+            "weight": 205,
+            "status": "Weight to confirm",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "party": "S. and J. Ito",
+            "people": 2,
+            "note": "",
+            "weight": 318,
+            "status": "Not here",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Call the no-show"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check in a booking",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Passengers, Weight, Checked in"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Bookings: records { id, party, people, note, weight, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Check in a booking"
+    }
+  ],
+  "summary": "A hot air balloon passenger manifest: each booking, people, notes, weight and check-in, with a weight to confirm",
+  "category": "data",
+  "purposes": [
+    "check in hot air balloon passengers at launch",
+    "total passenger weight for a balloon basket",
+    "flag a balloon booking that has not shown up"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5a3b34d7f7a0bf338bc6c1120e271f23f529c56fee37783d522a12a45daec70f"
+  }
+}

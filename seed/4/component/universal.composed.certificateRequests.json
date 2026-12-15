@@ -1,0 +1,218 @@
+{
+  "@part": {
+    "id": "0e997b21-5eb5-5a1e-bee8-f695afbd4281",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Requests · Cedar County vital records"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Fictional office · 6 open requests"
+          }
+        }
+      },
+      "key": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "wait": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 waiting on ID"
+          },
+          "ready": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 ready to issue"
+          },
+          "search": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "1 record search"
+          }
+        }
+      },
+      "queue": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "req": {
+            "_title": "Request",
+            "field": "req"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "record": {
+            "_title": "Record of",
+            "field": "record",
+            "width": "2fr"
+          },
+          "by": {
+            "_title": "Requested by",
+            "field": "by"
+          },
+          "copies": {
+            "_title": "Copies",
+            "field": "copies",
+            "format": "number",
+            "align": "end"
+          },
+          "how": {
+            "_title": "How",
+            "field": "how"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "req": "VR-9012",
+            "kind": "Birth",
+            "record": "A. Ramos, 1988",
+            "by": "Self",
+            "copies": 2,
+            "how": "Counter",
+            "status": "Ready to issue",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "req": "VR-9013",
+            "kind": "Death",
+            "record": "H. Lindqvist, 2026",
+            "by": "Spouse",
+            "copies": 5,
+            "how": "Mail",
+            "status": "Ready to issue",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "req": "VR-9014",
+            "kind": "Birth",
+            "record": "J. Okonkwo, 2019",
+            "by": "Parent",
+            "copies": 1,
+            "how": "Online",
+            "status": "Waiting on ID",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "req": "VR-9015",
+            "kind": "Marriage",
+            "record": "Pratt and Duval, 1972",
+            "by": "Daughter",
+            "copies": 1,
+            "how": "Mail",
+            "status": "Record search",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "req": "VR-9016",
+            "kind": "Death",
+            "record": "M. Feld, 2027",
+            "by": "Funeral home",
+            "copies": 8,
+            "how": "Online",
+            "status": "Ready to issue",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "req": "VR-9017",
+            "kind": "Birth",
+            "record": "T. Ahn, 1995",
+            "by": "Self",
+            "copies": 1,
+            "how": "Counter",
+            "status": "Waiting on ID",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "id": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Request ID",
+            "icon": "send"
+          },
+          "issue": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue the copies",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.key.children",
+      "description": "Requests by state"
+    },
+    {
+      "path": "children.queue.items",
+      "description": "Requests: records { id, req, kind, record, by, copies, how, status, tone }"
+    },
+    {
+      "path": "children.actions.children.issue.on.press",
+      "description": "Issue the copies"
+    }
+  ],
+  "summary": "A vital records office's certificate request queue: each request by kind, the identity check and issue",
+  "category": "data",
+  "purposes": [
+    "work the queue of birth and death certificate requests",
+    "check the requester's identity and eligibility",
+    "issue a certified copy of a vital record"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:636a97ebafa3ae1faf9ce97b5520c012eed4df715ae5bce93bb69e74aefcc5f1"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "@part": {
+    "id": "6256aa0f-c5f5-5423-b184-c9beb8665f9f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "July · Saturday to Saturday weeks"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a week",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "day",
+        "date": "2027-07-03",
+        "key": "id",
+        "resourceField": "cottage",
+        "categoryField": "kind",
+        "_resource": "Cottage",
+        "resources": {
+          "c1": {
+            "_label": "C1 · 2 bedrooms"
+          },
+          "c2": {
+            "_label": "C2 · 3 bedrooms"
+          },
+          "c3": {
+            "_label": "C3 · 2 bedrooms"
+          },
+          "c4": {
+            "_label": "C4 · 4 bedrooms"
+          }
+        },
+        "records": [
+          {
+            "id": "w1",
+            "cottage": "c1",
+            "title": "Fairbanks family",
+            "kind": "stay",
+            "start": "2027-07-03",
+            "end": "2027-07-09"
+          },
+          {
+            "id": "w2",
+            "cottage": "c1",
+            "title": "Moreau family",
+            "kind": "stay",
+            "start": "2027-07-10",
+            "end": "2027-07-16"
+          },
+          {
+            "id": "w3",
+            "cottage": "c2",
+            "title": "Ostrowski family",
+            "kind": "stay",
+            "start": "2027-07-03",
+            "end": "2027-07-16"
+          },
+          {
+            "id": "w4",
+            "cottage": "c3",
+            "title": "Owner week",
+            "kind": "owner",
+            "start": "2027-07-03",
+            "end": "2027-07-09"
+          },
+          {
+            "id": "w5",
+            "cottage": "c4",
+            "title": "Achebe reunion",
+            "kind": "stay",
+            "start": "2027-07-10",
+            "end": "2027-07-16"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Check-in 15:00 and check-out 10:00 on Saturdays; cleaners turn each cottage in between."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Stays: records { id, cottage, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The cottages"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a week"
+    }
+  ],
+  "summary": "A cottage colony's summer weeks by cottage: each family's Saturday-to-Saturday stay and the turnover cleans",
+  "category": "data",
+  "purposes": [
+    "book lake cottages by the summer week",
+    "see families arriving each Saturday",
+    "plan Saturday turnover cleans for the cottages"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4e7bc07cad3d780a86cd048351c8425d246898e72593fe4eb4991a1ff2705e14"
+  }
+}

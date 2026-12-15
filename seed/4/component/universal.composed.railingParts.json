@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "8f0f03e4-82d5-53f3-8420-952e0e3c70d4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Railing parts · Moreau stair"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Oak · 3 balusters a tread plus balcony"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Parts",
+            "value": 40
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Cost",
+            "value": 932,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "part": {
+            "_title": "Part",
+            "field": "part"
+          },
+          "spec": {
+            "_title": "Spec",
+            "field": "spec",
+            "width": "2fr"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "each": {
+            "_title": "Each",
+            "field": "each",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "part": "Newel post",
+            "spec": "Box newel 5 in",
+            "qty": 2,
+            "each": 186
+          },
+          {
+            "id": "r2",
+            "part": "Handrail",
+            "spec": "Oak 6010 · 16 ft",
+            "qty": 1,
+            "each": 214
+          },
+          {
+            "id": "r3",
+            "part": "Balusters",
+            "spec": "Square 1.25 × 36 in",
+            "qty": 26,
+            "each": 7.5
+          },
+          {
+            "id": "r4",
+            "part": "Balusters",
+            "spec": "Square 1.25 × 41 in",
+            "qty": 4,
+            "each": 8.25
+          },
+          {
+            "id": "r5",
+            "part": "Rosettes",
+            "spec": "Oak round",
+            "qty": 2,
+            "each": 12
+          },
+          {
+            "id": "r6",
+            "part": "Rail bolts",
+            "spec": "Zipbolt",
+            "qty": 3,
+            "each": 6
+          },
+          {
+            "id": "r7",
+            "part": "Shoe rail",
+            "spec": "Plowed 1.25 in",
+            "qty": 2,
+            "each": 38
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the pick list",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Order parts",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Parts, Cost"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Parts: records { id, part, spec, qty, each }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Order parts"
+    }
+  ],
+  "summary": "Stair railing parts for one job: newels, handrail, balusters and fittings with quantities and cost",
+  "category": "data",
+  "purposes": [
+    "list stair railing parts for one job",
+    "count balusters for a stair and balcony rail",
+    "price newels, handrail and fittings"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e241dd7a068947b09c44a3964f060f843a6506d66eaf86b38a7330ff3162fbf1"
+  }
+}

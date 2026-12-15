@@ -1,0 +1,181 @@
+{
+  "@part": {
+    "id": "24c530b3-0038-5e49-971b-7cd5ea1404c7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Treatment record · 33 Birch Street"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Thursday 15 Dec · tech L. Fenn · license on file"
+          }
+        }
+      },
+      "weather": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "time": {
+            "component": "textField",
+            "_label": "Time",
+            "value": "09:40"
+          },
+          "wind": {
+            "component": "numberField",
+            "_label": "Wind (mph)",
+            "value": 4
+          },
+          "temp": {
+            "component": "numberField",
+            "_label": "Temperature (°F)",
+            "value": 68
+          }
+        }
+      },
+      "areas": {
+        "component": "card",
+        "_title": "Areas treated",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "shrubs": {
+            "component": "checkField",
+            "_label": "Shrubs and hedges",
+            "checked": true
+          },
+          "deck": {
+            "component": "checkField",
+            "_label": "Under the deck",
+            "checked": true
+          },
+          "fence": {
+            "component": "checkField",
+            "_label": "Fence line",
+            "checked": true
+          },
+          "pond": {
+            "component": "checkField",
+            "_label": "Water features (larvicide only)",
+            "checked": false
+          }
+        }
+      },
+      "prod": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "product": {
+            "component": "selectField",
+            "_label": "Product",
+            "options": {
+              "bm": {
+                "_label": "Barrier mix B"
+              },
+              "nat": {
+                "_label": "Plant oil blend"
+              }
+            },
+            "value": "bm"
+          },
+          "mix": {
+            "component": "numberField",
+            "_label": "Gallons of mix",
+            "value": 3
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes for the homeowner",
+        "rows": 2,
+        "value": "Stay off treated plants until dry, about 30 minutes. Flowering beds were skipped."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to the homeowner",
+            "icon": "send"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the record",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.weather.children",
+      "description": "Time, wind, temperature"
+    },
+    {
+      "path": "children.areas.children",
+      "description": "Areas treated"
+    },
+    {
+      "path": "children.prod.children",
+      "description": "Product and gallons"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Notes"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the record"
+    }
+  ],
+  "summary": "A mosquito yard treatment record: the yard, the weather, areas treated, the product used and the technician",
+  "category": "forms",
+  "purposes": [
+    "record a mosquito barrier treatment of a yard",
+    "note wind and temperature at a yard spray",
+    "list the yard areas a mosquito tech treated"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0b400a38b232ea77817b9d4731684325042a60dc3400f28a11c39be83d30fff1"
+  }
+}

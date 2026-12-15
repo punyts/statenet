@@ -1,0 +1,192 @@
+{
+  "@part": {
+    "id": "d8959789-9b4f-5d3f-b7a7-2cdf773eb657",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Locate tickets"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Deepline Boring · 5 tickets"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "clear": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 clear"
+          },
+          "wait": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 waiting"
+          },
+          "exp": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 expired"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "job": {
+            "_title": "Job",
+            "field": "job",
+            "width": "2fr"
+          },
+          "util": {
+            "_title": "Utilities",
+            "field": "util",
+            "width": "2fr"
+          },
+          "start": {
+            "_title": "Start",
+            "field": "start"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "T-26-118842",
+            "job": "Lindell fiber · Co Rd 9",
+            "util": "Water, gas, power, telecom",
+            "start": "17 Dec",
+            "status": "Clear",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "ticket": "T-26-118851",
+            "job": "Lindell fiber · Mill St",
+            "util": "Gas, telecom",
+            "start": "17 Dec",
+            "status": "Clear",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "ticket": "T-26-118903",
+            "job": "Oakley gas service",
+            "util": "Water, sewer, power",
+            "start": "18 Dec",
+            "status": "1 utility pending",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "ticket": "T-26-118977",
+            "job": "Harbor school conduit",
+            "util": "All",
+            "start": "19 Dec",
+            "status": "Waiting",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "ticket": "T-26-118660",
+            "job": "Pine Ave fiber",
+            "util": "Water, gas",
+            "start": "12 Dec",
+            "status": "Expired · renew",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Renew a ticket",
+            "icon": "pencil"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Call in a ticket",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tickets: records { id, ticket, job, util, start, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Call in a ticket"
+    }
+  ],
+  "summary": "Utility locate tickets for directional bores: ticket, job, utilities marked, start date and status",
+  "category": "data",
+  "purposes": [
+    "track one-call locate tickets for bore jobs",
+    "renew expired locate tickets before a bore",
+    "see which utilities are marked at a bore site"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7f924283e9180042c4efab5f5c0bccc3bcf7a0f792b4145f7dd349c0001c63c5"
+  }
+}

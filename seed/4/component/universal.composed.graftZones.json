@@ -1,0 +1,344 @@
+{
+  "@part": {
+    "id": "3c9ee0f1-35fc-5e50-b6f4-85853f859359",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Graft plan · client T. Varga"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Consult 10 Dec · surgery booked 12 Jan"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "g": {
+            "component": "stat",
+            "_label": "Grafts planned",
+            "value": 3400
+          },
+          "z": {
+            "component": "stat",
+            "_label": "Zones",
+            "value": 3
+          },
+          "a": {
+            "component": "stat",
+            "_label": "Area",
+            "value": 110,
+            "_unit": "cm²"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Scalp from above",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 360
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "headO": {
+                "component": "circle",
+                "cx": 250,
+                "cy": 180,
+                "r": 140,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "front": {
+                "component": "polyline",
+                "points": [
+                  [
+                    180,
+                    70
+                  ],
+                  [
+                    320,
+                    70
+                  ],
+                  [
+                    340,
+                    120
+                  ],
+                  [
+                    160,
+                    120
+                  ],
+                  [
+                    180,
+                    70
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1,
+                "fill": "{color.info.soft}"
+              },
+              "midz": {
+                "component": "polyline",
+                "points": [
+                  [
+                    160,
+                    128
+                  ],
+                  [
+                    340,
+                    128
+                  ],
+                  [
+                    350,
+                    200
+                  ],
+                  [
+                    150,
+                    200
+                  ],
+                  [
+                    160,
+                    128
+                  ]
+                ],
+                "stroke": "{color.success.base}",
+                "strokeWidth": 1,
+                "fill": "{color.success.soft}"
+              },
+              "crown": {
+                "component": "circle",
+                "cx": 250,
+                "cy": 244,
+                "r": 38,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 1
+              },
+              "donor": {
+                "component": "polyline",
+                "points": [
+                  [
+                    190,
+                    290
+                  ],
+                  [
+                    310,
+                    290
+                  ],
+                  [
+                    300,
+                    305
+                  ],
+                  [
+                    200,
+                    305
+                  ],
+                  [
+                    190,
+                    290
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1,
+                "fill": "{color.surface.sunken}",
+                "dash": [
+                  3,
+                  3
+                ]
+              },
+              "lFace": {
+                "component": "drawText",
+                "x": 250,
+                "y": 30,
+                "_text": "Face",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "lFront": {
+                "component": "drawText",
+                "x": 250,
+                "y": 100,
+                "_text": "Hairline · 1,200",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "lMid": {
+                "component": "drawText",
+                "x": 250,
+                "y": 168,
+                "_text": "Mid-scalp · 1,400",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "lCrown": {
+                "component": "drawText",
+                "x": 250,
+                "y": 248,
+                "_text": "Crown · 800",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "lDonor": {
+                "component": "drawText",
+                "x": 250,
+                "y": 344,
+                "_text": "Donor strip, back of the head",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "kT": {
+                "component": "drawText",
+                "x": 440,
+                "y": 80,
+                "_text": "Plan · 3,400 grafts in one session",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "kb0": {
+                "component": "rect",
+                "x": 440,
+                "y": 104,
+                "width": 16,
+                "height": 12,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "kt0": {
+                "component": "drawText",
+                "x": 464,
+                "y": 115,
+                "_text": "Front hairline · 1,200 grafts · 30 cm²",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "kb1": {
+                "component": "rect",
+                "x": 440,
+                "y": 134,
+                "width": 16,
+                "height": 12,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "kt1": {
+                "component": "drawText",
+                "x": 464,
+                "y": 145,
+                "_text": "Mid-scalp · 1,400 grafts · 45 cm²",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "kb2": {
+                "component": "rect",
+                "x": 440,
+                "y": 164,
+                "width": 16,
+                "height": 12,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "kt2": {
+                "component": "drawText",
+                "x": 464,
+                "y": 175,
+                "_text": "Crown · 800 grafts · 35 cm²",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the plan",
+            "icon": "printer"
+          },
+          "ok": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Confirm the plan",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Grafts, zones, area"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "The scalp zones"
+    },
+    {
+      "path": "children.actions.children.ok.on.press",
+      "description": "Confirm the plan"
+    }
+  ],
+  "summary": "A hair restoration graft plan: the scalp from above with the hairline, mid-scalp and crown zones and grafts in each",
+  "category": "graphics",
+  "purposes": [
+    "plan hair grafts by scalp zone",
+    "show a client the hairline, mid-scalp and crown plan",
+    "total the grafts planned for one session"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1a023214675396980342f0f19c5c95b085bbf4113e2ee44f24f13a7f167c07d9"
+  }
+}

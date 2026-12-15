@@ -1,6 +1,28 @@
 # Changelog
 
 ## Unreleased
+- **A hundred and eighty-five composed parts for a ninth hundred businesses.** The library seed adds the
+  screens of the ninth hundred businesses in the catalog: forms and entries (`leafGrades`, `slabMoistureTest`,
+  `poleBarnQuote`, `headFitting`, `climbChecklist`, `runnerFitSession`, `refillSales`, `skateSetupBuilder`,
+  `inflatableSetup`, `bikeReturnCheck`, `benefitsChecklist`, `wetlandPlotForm`, `vetVisitRecord`, `pumpOutManifest`,
+  `barrierTreatment`, `groomSkillSignoffs`, `qualificationScores`, `naturopathIntake`, `catchWeighOut`,
+  `tableStampCards`, `winterizingChecklist`, `intermentRecord`), documents (`lightingQuote`, `jewelryLineSheet`,
+  `oysterMenuBoard`), charts (`firingCurve`, `smokeTemperatures`, `moromiReadings`, `flowAndOutput`, `horseWorkHours`,
+  `speciesTally`, `eggGradeResults`, `sortStations`, `scanPageCounts`, `lienRedemptions`, `reserveFundingPlan`,
+  `recoveryClassSplit`, `analyteResults`, `mattressMaterials`, `commoditySales`, `barberStudentHours`,
+  `readingLevelGains`, `tubingSessions`, `aquariumReadings`), lists, boards and calendars (`kindlingDates`,
+  `logHomeStages`, `bootBench`, `gamePrintRun`, `scanBatches`, `treatmentTimeline`, `robotBuilds`, `advocateCaseload`,
+  `drinkQueue`, `dollRepairWard`, `summerWeeks`, `certificateRequests`) and drawings and maps (`hutchRows`,
+  `shadeBeds`, `tobaccoBarnTiers`, `spawnShelves`, `logCourses`, `postLayout`, `stairSection`, `boreProfile`,
+  `towerAntennaStack`, `kilnCarSetting`, `smokerRacks`, `toyCutList`, `guideSpacing`, `footTracing`,
+  `penstockProfile`, `hairColorWall`, `footPressureScan`, `beadWall`, `homeSalesLot`, `modelFloorPlan`,
+  `dispenserLevels`, `lakeHops`, `weightAndBalance`, `launchSites`, `carriageRoute`, `sightingChart`, `fuelingRoute`,
+  `eggPalletPack`, `baleYard`, `gameComponentSheet`, `rvSpaceMap`, `huntingTractMap`, `modelSiteBase`,
+  `failureSiteSketch`, `delineationMap`, `testPitGrid`, `houseCallRoute`, `teardownStations`, `yardSprayRoute`,
+  `clinicFloorChairs`, `hvacLabStations`, `droneCourseField`, `primaryToothChart`, `loungeChairs`, `graftZones`,
+  `furnitureFloor`, `tubingLanes`, `emergenceCase`, `payPondMap`, `dimSumCarts`, `cottageMap`, `meadowPlots`,
+  `unitStatusMap`, `wardenZones`, `infestationMap`).
+  Test: `test/library.test.ts`, `test/libraryTake.test.ts`.
 - **The agent and a remote stateui-mcp are told how to use knowledge_search.** `KNOWLEDGE_INSTRUCTIONS` is appended
   to the agent's system prompt (`agentSystemPrompt`'s `knowledge`) and to `/agent/tools`' instructions when the
   server's search tools include `knowledge_search`: search for the business or need before planning an app, and for

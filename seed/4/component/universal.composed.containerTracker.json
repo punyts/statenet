@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "5ca3e7a4-b39a-574b-b293-7fb03aac72b6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Containers · Olivera Imports"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5 containers · 40 ft dry and reefer"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "TCNU 990415 2 held",
+        "_text": "Customs asked for the cheese health certificate. The broker has it from the shipper."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Containers",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "On the water",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Held",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "box": {
+            "_title": "Container",
+            "field": "box"
+          },
+          "port": {
+            "_title": "From",
+            "field": "port"
+          },
+          "goods": {
+            "_title": "Goods",
+            "field": "goods",
+            "width": "2fr"
+          },
+          "sailed": {
+            "_title": "Sailed",
+            "field": "sailed"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "box": "TGHU 418822 4",
+            "port": "Genoa",
+            "goods": "Olive oil, tomatoes, pasta",
+            "sailed": "Mon 30 Nov",
+            "due": "Wed 23 Dec",
+            "status": "On the water",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "box": "MSKU 702114 9",
+            "port": "Valencia",
+            "goods": "Olives, paprika, saffron",
+            "sailed": "Thu 26 Nov",
+            "due": "Fri 18 Dec",
+            "status": "At the port",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "box": "CAIU 335690 1",
+            "port": "Piraeus",
+            "goods": "Feta, honey, oregano",
+            "sailed": "Fri 4 Dec",
+            "due": "Tue 29 Dec",
+            "status": "On the water",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "box": "TCNU 990415 2",
+            "port": "Le Havre",
+            "goods": "Mustard, cornichons, cheeses",
+            "sailed": "Mon 16 Nov",
+            "due": "Fri 11 Dec",
+            "status": "Customs hold",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "box": "OOLU 556201 7",
+            "port": "Genoa",
+            "goods": "Balsamic, panettone",
+            "sailed": "Tue 10 Nov",
+            "due": "Mon 7 Dec",
+            "status": "Received",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Email the broker",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a container",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Containers, On the water, Held"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Containers: records { id, box, port, goods, sailed, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a container"
+    }
+  ],
+  "summary": "A food importer's containers: each box, port of loading, goods, sailed and due dates and where it is now",
+  "category": "data",
+  "purposes": [
+    "track import containers from port to warehouse",
+    "see an import container held at customs",
+    "plan warehouse space for arriving containers"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d51295b6d503ce5e10f20953fb3bd6de0f562baafe1a53a2eb2930a2054dc663"
+  }
+}

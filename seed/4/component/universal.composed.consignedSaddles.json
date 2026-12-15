@@ -1,0 +1,263 @@
+{
+  "@part": {
+    "id": "20ca4600-8651-5259-a8a0-d517a60d65c4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Consigned saddles · Bit & Bridle tack"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 saddles · 25 % commission · 90-day terms"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Discipline",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "english": {
+                "_label": "English"
+              },
+              "western": {
+                "_label": "Western"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Saddles",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Asking",
+            "value": 8330,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "On trial",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "model": {
+            "_title": "Saddle",
+            "field": "model",
+            "width": "2fr"
+          },
+          "kind": {
+            "_title": "Discipline",
+            "field": "kind"
+          },
+          "seat": {
+            "_title": "Seat, in",
+            "field": "seat",
+            "format": "number",
+            "align": "end"
+          },
+          "tree": {
+            "_title": "Tree",
+            "field": "tree"
+          },
+          "owner": {
+            "_title": "Consignor",
+            "field": "owner",
+            "width": "2fr"
+          },
+          "price": {
+            "_title": "Asking",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "model": "Halvard close contact",
+            "kind": "English",
+            "seat": 17,
+            "tree": "Medium",
+            "owner": "Consigned by K. Marsh",
+            "price": 1450,
+            "status": "Listed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "model": "Ridgeback all purpose",
+            "kind": "English",
+            "seat": 17.5,
+            "tree": "Wide",
+            "owner": "Consigned by T. Owusu",
+            "price": 980,
+            "status": "Listed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "model": "Cimarron roper",
+            "kind": "Western",
+            "seat": 15.5,
+            "tree": "Full QH",
+            "owner": "Consigned by R. Vance",
+            "price": 1650,
+            "status": "On trial",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "model": "Pecos barrel saddle",
+            "kind": "Western",
+            "seat": 14,
+            "tree": "Semi QH",
+            "owner": "Consigned by L. Diaz",
+            "price": 1100,
+            "status": "Listed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "model": "Lindqvist dressage",
+            "kind": "English",
+            "seat": 17,
+            "tree": "Adjustable",
+            "owner": "Consigned by A. Brandt",
+            "price": 2300,
+            "status": "Sold",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "model": "Trailmaster endurance",
+            "kind": "Western",
+            "seat": 16,
+            "tree": "Arab",
+            "owner": "Consigned by J. Pike",
+            "price": 850,
+            "status": "Price drop due",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the tags",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take in a saddle",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Saddles, Asking, On trial"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Saddles: records { id, model, kind, seat, tree, owner, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Take in a saddle"
+    }
+  ],
+  "summary": "Consigned saddles in a tack shop: model, discipline, seat size, tree width, consignor, price and state",
+  "category": "data",
+  "purposes": [
+    "list consigned saddles by seat size and tree",
+    "see which consigned saddles are out on trial",
+    "mark a consigned saddle for a price drop"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:692fbe5fbe2719ec989f70089148e32d1aef3161aecd2a84928fccbd6e5ace5f"
+  }
+}

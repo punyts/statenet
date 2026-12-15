@@ -1,0 +1,174 @@
+{
+  "@part": {
+    "id": "d4a2526b-2677-59ee-8a41-71b2fe666e6e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Moromi · Tank 4"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Kurayama Sake · junmai ginjo · 12 °C"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "day": {
+            "component": "stat",
+            "_label": "Day",
+            "value": 24
+          },
+          "baume": {
+            "component": "stat",
+            "_label": "Baume",
+            "value": -0.6,
+            "fractionDigits": 1
+          },
+          "abv": {
+            "component": "stat",
+            "_label": "Alcohol",
+            "value": 18.3,
+            "_unit": "%",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "day",
+        "_title": "Mash readings",
+        "series": {
+          "baume": {
+            "field": "baume",
+            "_label": "Baume"
+          },
+          "alcohol": {
+            "field": "alcohol",
+            "_label": "Alcohol, %"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "day": "Day 1",
+            "baume": 8.2,
+            "alcohol": 2.1
+          },
+          {
+            "id": "d2",
+            "day": "Day 4",
+            "baume": 7,
+            "alcohol": 6.4
+          },
+          {
+            "id": "d3",
+            "day": "Day 8",
+            "baume": 5.1,
+            "alcohol": 10.8
+          },
+          {
+            "id": "d4",
+            "day": "Day 12",
+            "baume": 3.2,
+            "alcohol": 14.2
+          },
+          {
+            "id": "d5",
+            "day": "Day 16",
+            "baume": 1.6,
+            "alcohol": 16.4
+          },
+          {
+            "id": "d6",
+            "day": "Day 20",
+            "baume": 0.4,
+            "alcohol": 17.6
+          },
+          {
+            "id": "d7",
+            "day": "Day 24",
+            "baume": -0.6,
+            "alcohol": 18.3
+          }
+        ],
+        "min": -2
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Press in 2 to 3 days",
+        "_text": "Baume below 0 and alcohol near 18.5 %. Taste on day 25."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "log": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a reading",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Readings by day: records { id, day, baume, alcohol }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Day, Baume and alcohol"
+    },
+    {
+      "path": "children.alert",
+      "description": "Pressing advice"
+    },
+    {
+      "path": "children.actions.children.log.on.press",
+      "description": "Log a reading"
+    }
+  ],
+  "summary": "Sake mash readings for one tank: Baume falling and alcohol rising by day, toward pressing",
+  "category": "data",
+  "purposes": [
+    "chart sake mash Baume and alcohol by day",
+    "decide when to press a moromi tank",
+    "compare a sake mash with its plan"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:48773df36ee54a92fe455ec2306d05776d7b01f5cc2e2fa341ae833703cd9e70"
+  }
+}

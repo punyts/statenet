@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "dd1b3bff-294e-59bd-bc33-1777e6e53ed4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sharpening · Copper Pot kitchenware"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tuesday 15 Dec · $8 a knife, serrated $10"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Tickets",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Knives",
+            "value": 15
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Charges",
+            "value": 127,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer"
+          },
+          "knives": {
+            "_title": "Knives",
+            "field": "knives",
+            "width": "2fr"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "charge": {
+            "_title": "Charge",
+            "field": "charge",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "SH-411",
+            "customer": "M. Rinaldi",
+            "knives": "8 in chef's knife, paring knife",
+            "count": 2,
+            "charge": 16,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "ticket": "SH-412",
+            "customer": "J. Tran",
+            "knives": "Santoku, bread knife",
+            "count": 2,
+            "charge": 20,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "ticket": "SH-413",
+            "customer": "Corner Bistro",
+            "knives": "Kitchen set",
+            "count": 9,
+            "charge": 63,
+            "status": "On the wheel",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "ticket": "SH-414",
+            "customer": "E. Lund",
+            "knives": "Cleaver",
+            "count": 1,
+            "charge": 10,
+            "status": "Waiting",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "ticket": "SH-415",
+            "customer": "A. Price",
+            "knives": "Gyuto, chipped tip",
+            "count": 1,
+            "charge": 18,
+            "status": "Needs a repair quote",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Text the ready ones",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take in knives",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Tickets, Knives, Charges"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tickets: records { id, ticket, customer, knives, count, charge, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Take in knives"
+    }
+  ],
+  "summary": "Knife sharpening tickets at a kitchen store: customer, knives, count, charge and state, with a repair to quote",
+  "category": "data",
+  "purposes": [
+    "take in knives for sharpening at the counter",
+    "see sharpened knives ready for pickup",
+    "quote a repair on a chipped knife"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b3c7201b0f81c749f0a324bfb904df00ddf0e65bba38d4db46e88ba78f2ba3e2"
+  }
+}

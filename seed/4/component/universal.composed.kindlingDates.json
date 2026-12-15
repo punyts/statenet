@@ -1,0 +1,129 @@
+{
+  "@part": {
+    "id": "6f43c591-7231-54c9-95b9-7acdca14fd94",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "December · 2 does due"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a breeding",
+            "icon": "calendar"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2026-12-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "k1",
+            "title": "Hazel · A2 · nest box",
+            "kind": "nest",
+            "start": "2026-12-15",
+            "end": "2026-12-15"
+          },
+          {
+            "id": "k2",
+            "title": "Hazel · A2 · kindle",
+            "kind": "kindle",
+            "start": "2026-12-18",
+            "end": "2026-12-18"
+          },
+          {
+            "id": "k3",
+            "title": "Ivy · B2 · nest box",
+            "kind": "nest",
+            "start": "2026-12-18",
+            "end": "2026-12-18"
+          },
+          {
+            "id": "k4",
+            "title": "Ivy · B2 · kindle",
+            "kind": "kindle",
+            "start": "2026-12-21",
+            "end": "2026-12-21"
+          },
+          {
+            "id": "k5",
+            "title": "Juno · A4 · palpate",
+            "kind": "check",
+            "start": "2026-12-14",
+            "end": "2026-12-14"
+          },
+          {
+            "id": "k6",
+            "title": "Olive · B3 · palpate",
+            "kind": "check",
+            "start": "2026-12-17",
+            "end": "2026-12-17"
+          },
+          {
+            "id": "k7",
+            "title": "Juno · A4 · nest box",
+            "kind": "nest",
+            "start": "2026-12-30",
+            "end": "2026-12-30"
+          },
+          {
+            "id": "k8",
+            "title": "Clover · A1 · wean 8 kits",
+            "kind": "wean",
+            "start": "2026-12-22",
+            "end": "2026-12-22"
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Nest box goes in on day 28. Palpate 12 days after breeding."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Events: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The month shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a breeding"
+    }
+  ],
+  "summary": "A rabbitry's month of kindling: nest box days, palpation checks, kindling and weaning by doe and hutch",
+  "category": "data",
+  "purposes": [
+    "plan nest box days before each rabbit doe kindles",
+    "see palpation and weaning dates in the rabbitry",
+    "track kindling dates by doe for the month"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5eb6d1210d64534aaf68b28dbcc73241378cad1069cee00f898508ed46facb1f"
+  }
+}

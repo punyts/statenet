@@ -1,0 +1,213 @@
+{
+  "@part": {
+    "id": "02adf562-0206-5962-9c4c-86b2c6c55955",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pump-out manifest · M-20941"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Golden Wok, 18 Mill Street · 15 Dec"
+          }
+        }
+      },
+      "site": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "trap": {
+            "component": "textField",
+            "_label": "Trap",
+            "value": "Outdoor interceptor, 1,000 gal"
+          },
+          "gal": {
+            "component": "numberField",
+            "_label": "Gallons pumped",
+            "value": 980
+          },
+          "solids": {
+            "component": "selectField",
+            "_label": "Solids",
+            "options": {
+              "low": {
+                "_label": "Under 25%"
+              },
+              "mid": {
+                "_label": "25 to 50%"
+              },
+              "high": {
+                "_label": "Over 50%"
+              }
+            },
+            "value": "mid"
+          }
+        }
+      },
+      "cond": {
+        "component": "card",
+        "_title": "Condition",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "baffle": {
+            "component": "checkField",
+            "_label": "Baffles in place",
+            "checked": true
+          },
+          "lid": {
+            "component": "checkField",
+            "_label": "Lid and gasket good",
+            "checked": true
+          },
+          "odor": {
+            "component": "checkField",
+            "_label": "Outlet line clear",
+            "checked": false
+          }
+        }
+      },
+      "disposal": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "site": {
+            "component": "selectField",
+            "_label": "Disposal site",
+            "options": {
+              "pl": {
+                "_label": "Linden wastewater plant"
+              },
+              "rf": {
+                "_label": "Ridge rendering"
+              }
+            },
+            "value": "pl"
+          },
+          "driver": {
+            "component": "textField",
+            "_label": "Driver",
+            "value": "R. Vance"
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Outlet line slow. Told the manager to book a line jetting."
+      },
+      "sign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "mgr": {
+            "component": "textField",
+            "_label": "Restaurant signs",
+            "value": "C. Liang"
+          },
+          "drv": {
+            "component": "textField",
+            "_label": "Driver signs",
+            "value": "R. Vance"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the manifest",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the manifest",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.site.children",
+      "description": "Trap, gallons, solids"
+    },
+    {
+      "path": "children.cond.children",
+      "description": "The trap's condition"
+    },
+    {
+      "path": "children.disposal.children",
+      "description": "Disposal site and driver"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Notes"
+    },
+    {
+      "path": "children.sign.children",
+      "description": "Signatures"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Close the manifest"
+    }
+  ],
+  "summary": "A grease trap pump-out manifest: the restaurant, trap, gallons pumped, condition, disposal site and both signatures",
+  "category": "forms",
+  "purposes": [
+    "fill in a grease trap pump-out manifest",
+    "record gallons pumped and the trap's condition",
+    "show where a grease load was disposed of"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c0dfebb9f92b8cbc6ab1318593b5ceed9f291d59e41b98a6d2430517a631266f"
+  }
+}

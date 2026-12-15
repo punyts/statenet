@@ -1,0 +1,120 @@
+{
+  "@part": {
+    "id": "439ffa1b-ea14-5ffa-9168-7a68d0240e9e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "month": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "January 2027 · 8 follow-ups"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a follow-up",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "month",
+        "date": "2027-01-01",
+        "key": "id",
+        "categoryField": "kind",
+        "records": [
+          {
+            "id": "h1",
+            "title": "G. Hollis · 3 month photos",
+            "kind": "photos",
+            "start": "2027-01-05",
+            "end": "2027-01-05"
+          },
+          {
+            "id": "h2",
+            "title": "T. Varga · surgery",
+            "kind": "surgery",
+            "start": "2027-01-12",
+            "end": "2027-01-12"
+          },
+          {
+            "id": "h3",
+            "title": "T. Varga · next-day check",
+            "kind": "check",
+            "start": "2027-01-13",
+            "end": "2027-01-13"
+          },
+          {
+            "id": "h4",
+            "title": "P. Ngata · 6 month photos",
+            "kind": "photos",
+            "start": "2027-01-14",
+            "end": "2027-01-14"
+          },
+          {
+            "id": "h5",
+            "title": "T. Varga · 10 day check",
+            "kind": "check",
+            "start": "2027-01-22",
+            "end": "2027-01-22"
+          },
+          {
+            "id": "h6",
+            "title": "D. Kessler · 12 month review",
+            "kind": "photos",
+            "start": "2027-01-26",
+            "end": "2027-01-26"
+          },
+          {
+            "id": "h7",
+            "title": "E. Cole · 3 month photos",
+            "kind": "photos",
+            "start": "2027-01-27",
+            "end": "2027-01-27"
+          },
+          {
+            "id": "h8",
+            "title": "R. Amari · consult",
+            "kind": "consult",
+            "start": "2027-01-29",
+            "end": "2027-01-29"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Visits: records { id, title, kind, start, end }"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a follow-up"
+    }
+  ],
+  "summary": "Hair restoration follow-up visits for a month: next-day checks, suture removal and growth photos by patient",
+  "category": "data",
+  "purposes": [
+    "book hair transplant follow-up visits",
+    "see growth photo visits due this month",
+    "keep track of next-day checks after surgery"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:913fadaa6fc85af37e101bc8d358e63e57aea1fe6097310b67cd5c580a3dde95"
+  }
+}

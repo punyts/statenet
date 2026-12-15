@@ -1,0 +1,130 @@
+{
+  "@part": {
+    "id": "3ccc59b9-3aa6-55aa-b1e0-45d50e6b2c74",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Saturday 19 Dec · 2 demo kitchens · 5 classes"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a class",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-19",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "resources": {
+          "front": {
+            "_label": "Front kitchen · 12 seats"
+          },
+          "back": {
+            "_label": "Back kitchen · 8 seats"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "res": "front",
+            "title": "Knife skills 101 · C. Romero",
+            "kind": "class",
+            "start": "2026-12-19T10:00",
+            "end": "2026-12-19T11:30"
+          },
+          {
+            "id": "d2",
+            "res": "front",
+            "title": "Holiday cookies · free demo",
+            "kind": "demo",
+            "start": "2026-12-19T12:30",
+            "end": "2026-12-19T13:30"
+          },
+          {
+            "id": "d3",
+            "res": "front",
+            "title": "Cast iron care · C. Romero",
+            "kind": "class",
+            "start": "2026-12-19T15:00",
+            "end": "2026-12-19T16:00"
+          },
+          {
+            "id": "d4",
+            "res": "back",
+            "title": "Fresh pasta · L. Bianchi",
+            "kind": "class",
+            "start": "2026-12-19T11:00",
+            "end": "2026-12-19T13:00"
+          },
+          {
+            "id": "d5",
+            "res": "back",
+            "title": "Clean-up and setup",
+            "kind": "setup",
+            "start": "2026-12-19T13:00",
+            "end": "2026-12-19T13:30"
+          },
+          {
+            "id": "d6",
+            "res": "back",
+            "title": "Sourdough starter · L. Bianchi",
+            "kind": "class",
+            "start": "2026-12-19T14:00",
+            "end": "2026-12-19T16:00"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Classes, demos and setup: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a class"
+    }
+  ],
+  "summary": "A kitchenware store's cooking demo classes for a day: each class by kitchen and hour with the instructor",
+  "category": "data",
+  "purposes": [
+    "schedule cooking demo classes in a kitchen store",
+    "see which demo kitchen is free for a class",
+    "book a cooking class at a kitchenware store"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e1588cf9189f0bfb8d3e57aca4509eef996ba4974df8099df2305e6d3997faa7"
+  }
+}

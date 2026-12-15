@@ -1,0 +1,197 @@
+{
+  "@part": {
+    "id": "72ee01f0-8781-53ce-97c9-ea56bdf270bf",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Drink queue · Tapioca Moon"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Saturday 14:10 · 7 drinks open"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "taken": {
+            "_title": "Taken"
+          },
+          "making": {
+            "_title": "Making"
+          },
+          "sealed": {
+            "_title": "Sealed"
+          },
+          "picked": {
+            "_title": "Picked up"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "column": "taken",
+            "title": "#418 Taro milk tea",
+            "detail": "Less ice · 50% sugar",
+            "badge": "Counter",
+            "tone": "info"
+          },
+          {
+            "id": "d2",
+            "column": "taken",
+            "title": "#419 Brown sugar latte",
+            "detail": "Regular · pearls",
+            "badge": "App",
+            "tone": "warning"
+          },
+          {
+            "id": "d3",
+            "column": "making",
+            "title": "#415 Passion fruit green tea",
+            "detail": "Popping pearls · no sugar",
+            "badge": "Counter",
+            "tone": "info"
+          },
+          {
+            "id": "d4",
+            "column": "making",
+            "title": "#416 Matcha latte",
+            "detail": "Oat milk · pearls",
+            "badge": "App",
+            "tone": "warning"
+          },
+          {
+            "id": "d5",
+            "column": "sealed",
+            "title": "#413 Thai tea",
+            "detail": "Large · pearls",
+            "badge": "Counter",
+            "tone": "success"
+          },
+          {
+            "id": "d6",
+            "column": "sealed",
+            "title": "#414 Lychee slush",
+            "detail": "Jelly",
+            "badge": "App",
+            "tone": "success"
+          },
+          {
+            "id": "d7",
+            "column": "picked",
+            "title": "#412 Classic milk tea",
+            "detail": "Picked 14:06",
+            "badge": "Done",
+            "tone": "neutral"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "call": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Call out a drink",
+            "icon": "send"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take an order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.board.records",
+      "description": "Drinks: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Take an order"
+    }
+  ],
+  "summary": "A bubble tea shop's drink queue on a board: each order from taken through shaking and sealing to picked up",
+  "category": "data",
+  "purposes": [
+    "move bubble tea orders through making and sealing",
+    "see delivery app drink orders waiting",
+    "call out drinks ready for pickup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:19a033aed00abc3a2285f57110f624b11e6db0fc5e66128519ba8dc53f9cd909"
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "@part": {
+    "id": "af70c3b9-d75e-59cb-b56d-14f3cf361782",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sightings · 10:00 trip, Sea Lark"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tuesday 15 Dec · 42 passengers · 2 h 40 min"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "sightings": {
+            "component": "stat",
+            "_label": "Sightings",
+            "value": 5
+          },
+          "species": {
+            "component": "stat",
+            "_label": "Species",
+            "value": 4
+          },
+          "whales": {
+            "component": "stat",
+            "_label": "Whales",
+            "value": 4
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Track and sightings",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 400
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "land": {
+                "component": "polyline",
+                "points": [
+                  [
+                    20,
+                    20
+                  ],
+                  [
+                    140,
+                    20
+                  ],
+                  [
+                    120,
+                    90
+                  ],
+                  [
+                    150,
+                    160
+                  ],
+                  [
+                    110,
+                    240
+                  ],
+                  [
+                    140,
+                    320
+                  ],
+                  [
+                    120,
+                    380
+                  ],
+                  [
+                    20,
+                    380
+                  ],
+                  [
+                    20,
+                    20
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2,
+                "fill": "{color.surface.sunken}"
+              },
+              "landT": {
+                "component": "drawText",
+                "x": 30,
+                "y": 200,
+                "_text": "Kestrel Point",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "pier": {
+                "component": "rect",
+                "x": 150,
+                "y": 150,
+                "width": 20,
+                "height": 16,
+                "fill": "{color.accent.soft}",
+                "stroke": "{color.accent.base}"
+              },
+              "pierT": {
+                "component": "drawText",
+                "x": 150,
+                "y": 142,
+                "_text": "Harbor pier",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "track": {
+                "component": "polyline",
+                "points": [
+                  [
+                    170,
+                    158
+                  ],
+                  [
+                    300,
+                    120
+                  ],
+                  [
+                    460,
+                    90
+                  ],
+                  [
+                    620,
+                    140
+                  ],
+                  [
+                    650,
+                    240
+                  ],
+                  [
+                    520,
+                    300
+                  ],
+                  [
+                    340,
+                    270
+                  ],
+                  [
+                    170,
+                    170
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 2,
+                "fill": "transparent",
+                "dash": [
+                  7,
+                  5
+                ]
+              },
+              "sg0": {
+                "component": "circle",
+                "cx": 330,
+                "cy": 100,
+                "r": 8,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "sl0": {
+                "component": "drawText",
+                "x": 318,
+                "y": 104,
+                "_text": "1 · Humpback · 10:20",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "sg1": {
+                "component": "circle",
+                "cx": 500,
+                "cy": 64,
+                "r": 8,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "sl1": {
+                "component": "drawText",
+                "x": 512,
+                "y": 60,
+                "_text": "2 · Humpbacks, a pair · 10:45",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "start"
+              },
+              "sg2": {
+                "component": "circle",
+                "cx": 600,
+                "cy": 200,
+                "r": 8,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "sl2": {
+                "component": "drawText",
+                "x": 588,
+                "y": 204,
+                "_text": "3 · Minke · 11:10",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "sg3": {
+                "component": "circle",
+                "cx": 560,
+                "cy": 330,
+                "r": 8,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "sl3": {
+                "component": "drawText",
+                "x": 548,
+                "y": 334,
+                "_text": "4 · Dolphin pod · 11:40",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "sg4": {
+                "component": "circle",
+                "cx": 220,
+                "cy": 290,
+                "r": 8,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "sl4": {
+                "component": "drawText",
+                "x": 232,
+                "y": 294,
+                "_text": "5 · Gray seals · 12:15",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "start"
+              }
+            }
+          }
+        }
+      },
+      "species": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "species": {
+            "_title": "Species",
+            "field": "species",
+            "width": "2fr"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "species": "Humpback whale",
+            "count": 3
+          },
+          {
+            "id": "r2",
+            "species": "Minke whale",
+            "count": 1
+          },
+          {
+            "id": "r3",
+            "species": "Common dolphin",
+            "count": 30
+          },
+          {
+            "id": "r4",
+            "species": "Gray seal",
+            "count": 4
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the trip card",
+            "icon": "printer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to passengers",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Sightings, species and whales"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Point, track and sightings"
+    },
+    {
+      "path": "children.species.items",
+      "description": "Species: records { id, species, count }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to passengers"
+    }
+  ],
+  "summary": "A whale watching sighting chart: the boat's track off the point and each sighting with its species and time",
+  "category": "graphics",
+  "purposes": [
+    "plot whale sightings on the trip's track",
+    "log species and times of a whale watch",
+    "share a whale watch chart with passengers"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:12254a8939f38c4359a83da3fba85aab64ad087b49e9d37fe9f25a494dd2de65"
+  }
+}

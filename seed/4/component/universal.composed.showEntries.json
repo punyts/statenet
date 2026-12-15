@@ -1,0 +1,250 @@
+{
+  "@part": {
+    "id": "4aa39d3a-1776-5297-8c7f-2fb01f70096d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Entries · Riverbend Kennel Club show"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Saturday 6 Mar · closes 17 Feb"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "breed": {
+            "component": "selectField",
+            "_label": "Breed",
+            "options": {
+              "all": {
+                "_label": "All breeds"
+              },
+              "lab": {
+                "_label": "Labrador retriever"
+              },
+              "gsd": {
+                "_label": "German shepherd"
+              },
+              "beagle": {
+                "_label": "Beagle"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Entries",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Confirmed",
+            "value": 4
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Fees due",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "armband": {
+            "_title": "Armband",
+            "field": "armband",
+            "format": "number",
+            "align": "end"
+          },
+          "dog": {
+            "_title": "Dog",
+            "field": "dog",
+            "width": "2fr"
+          },
+          "breed": {
+            "_title": "Breed",
+            "field": "breed"
+          },
+          "cls": {
+            "_title": "Class",
+            "field": "cls"
+          },
+          "exhibitor": {
+            "_title": "Exhibitor",
+            "field": "exhibitor"
+          },
+          "state": {
+            "_title": "Entry",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "armband": 101,
+            "dog": "Ch. Marshwind Copper Penny",
+            "breed": "Labrador retriever",
+            "cls": "Best of breed",
+            "exhibitor": "H. Lindgren",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "armband": 102,
+            "dog": "Tallpine Rook",
+            "breed": "Labrador retriever",
+            "cls": "Open dog",
+            "exhibitor": "A. Duarte",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "armband": 131,
+            "dog": "Vonhallen Asta",
+            "breed": "German shepherd",
+            "cls": "Bred by exhibitor",
+            "exhibitor": "K. Brandt",
+            "status": "Fee due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "armband": 132,
+            "dog": "Stormridge Kodiak",
+            "breed": "German shepherd",
+            "cls": "Puppy 6–9 months",
+            "exhibitor": "M. Oyelaran",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "armband": 161,
+            "dog": "Hollowbrook Biscuit",
+            "breed": "Beagle",
+            "cls": "Open bitch",
+            "exhibitor": "R. Castile",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "armband": 162,
+            "dog": "Merriweather Scout",
+            "breed": "Beagle",
+            "cls": "Novice",
+            "exhibitor": "J. Paquette",
+            "status": "Fee due",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the armbands",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Confirm an entry",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Entries, Confirmed, Fees due"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Entries: records { id, armband, dog, breed, cls, exhibitor, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Confirm an entry"
+    }
+  ],
+  "summary": "A dog show's entries: each dog with its breed, class, exhibitor and armband, and whether the entry is confirmed",
+  "category": "data",
+  "purposes": [
+    "list dog show entries by breed and class",
+    "assign armband numbers to dog show entries",
+    "chase dog show entries missing their fee"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:21eb8f17bef14774e71dde9bbefbbb0471cf31ef3a29977633fc04b2b7f02ec6"
+  }
+}

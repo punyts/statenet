@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "780d5965-6fe3-5e67-8787-90f6d5876c11",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ride matching"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Next 3 days · 14 active drivers"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "n": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 need a driver"
+          },
+          "m": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 matched, to confirm"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 confirmed"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "rider": {
+            "_title": "Rider",
+            "field": "rider"
+          },
+          "when": {
+            "_title": "When",
+            "field": "when"
+          },
+          "from": {
+            "_title": "Pickup",
+            "field": "from"
+          },
+          "to": {
+            "_title": "Going to",
+            "field": "to",
+            "width": "2fr"
+          },
+          "driver": {
+            "_title": "Driver",
+            "field": "driver"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "rider": "H. Brandt",
+            "when": "Wed 09:30",
+            "from": "8 Fern Road",
+            "to": "Valley Clinic · eye exam",
+            "driver": "—",
+            "status": "Needs a driver",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "rider": "G. Hollis",
+            "when": "Wed 13:00",
+            "from": "41 Birch Hollow",
+            "to": "Linden pharmacy and grocery",
+            "driver": "—",
+            "status": "Needs a driver",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "rider": "E. Cole",
+            "when": "Thu 10:00",
+            "from": "6 Lake View",
+            "to": "Senior center lunch",
+            "driver": "K. Whitfield",
+            "status": "To confirm",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "rider": "D. Kessler",
+            "when": "Thu 14:15",
+            "from": "77 Elm Court",
+            "to": "Heart clinic",
+            "driver": "R. Amari",
+            "status": "To confirm",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "rider": "P. Ngata",
+            "when": "Fri 11:00",
+            "from": "12 Ridge Lane",
+            "to": "Hair salon",
+            "driver": "C. Liang",
+            "status": "Confirmed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "rider": "T. Varga",
+            "when": "Fri 15:30",
+            "from": "220 Linden Street",
+            "to": "Bank and library",
+            "driver": "K. Whitfield",
+            "status": "Confirmed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Call the rider",
+            "icon": "phone"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Match a driver",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Rides: records { id, rider, when, from, to, driver, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Match a driver"
+    }
+  ],
+  "summary": "Seniors' ride requests waiting for a volunteer driver: pickup, destination, time and the driver matched",
+  "category": "data",
+  "purposes": [
+    "match seniors' ride requests to volunteer drivers",
+    "see senior rides with no driver yet",
+    "confirm a volunteer driver with the rider"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:35b8b5b7cf3b811fdeb8732a7375e1e0340ef155f6572f6e591e91bea94a1145"
+  }
+}

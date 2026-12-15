@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "e46b7186-59ad-5b94-b046-ca8b80251c5e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Treatments · 2027 season"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sage County weed district"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Treatments",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Acres",
+            "value": 31
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Billed to owners",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "patch": {
+            "_title": "Patch",
+            "field": "patch"
+          },
+          "species": {
+            "_title": "Species",
+            "field": "species"
+          },
+          "method": {
+            "_title": "Method",
+            "field": "method",
+            "width": "2fr"
+          },
+          "acres": {
+            "_title": "Acres",
+            "field": "acres",
+            "format": "number",
+            "align": "end"
+          },
+          "crew": {
+            "_title": "Crew",
+            "field": "crew"
+          },
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "state": {
+            "_title": "Billing",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "patch": "P1",
+            "species": "Leafy spurge",
+            "method": "Spot spray · licensed applicator",
+            "acres": 12,
+            "crew": "Crew 1",
+            "date": "12 May",
+            "status": "District cost",
+            "tone": "neutral"
+          },
+          {
+            "id": "r2",
+            "patch": "P3",
+            "species": "Spotted knapweed",
+            "method": "Spot spray",
+            "acres": 6,
+            "crew": "Crew 1",
+            "date": "20 May",
+            "status": "Owner billed",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "patch": "P5",
+            "species": "Canada thistle",
+            "method": "Mowed before bloom",
+            "acres": 4,
+            "crew": "Crew 2",
+            "date": "3 Jun",
+            "status": "District cost",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "patch": "P8",
+            "species": "Houndstongue",
+            "method": "Hand pulled",
+            "acres": 2,
+            "crew": "Youth crew",
+            "date": "14 Jun",
+            "status": "District cost",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "patch": "P1",
+            "species": "Leafy spurge",
+            "method": "Biocontrol beetles released",
+            "acres": 7,
+            "crew": "Crew 2",
+            "date": "1 Jul",
+            "status": "Owner billed",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Bill the owners",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a treatment",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Treatments, Acres, Billed to owners"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Treatments: records { id, patch, species, method, acres, crew, date, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a treatment"
+    }
+  ],
+  "summary": "A weed control district's treatments: each patch sprayed or pulled, with the method, acres, crew and date",
+  "category": "data",
+  "purposes": [
+    "log noxious weed treatments by patch",
+    "see weed patches treated and acres covered",
+    "bill a landowner for a weed treatment"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:08c18d9966f4e278feabd96ac74b02437787bd43873919cc6aa7dce86e870781"
+  }
+}

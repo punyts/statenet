@@ -1,0 +1,291 @@
+{
+  "@part": {
+    "id": "b3020c36-be1e-56ff-ab65-b5311195b6a3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Penstock profile · Miller Falls Hydro"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Run of river · one Francis unit"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "head": {
+            "component": "stat",
+            "_label": "Gross head",
+            "value": 188,
+            "_unit": "ft"
+          },
+          "flow": {
+            "component": "stat",
+            "_label": "Flow today",
+            "value": 40,
+            "_unit": "cfs"
+          },
+          "kw": {
+            "component": "stat",
+            "_label": "Output",
+            "value": 542,
+            "_unit": "kW"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Penstock profile",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 700,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "ground": {
+                "component": "polyline",
+                "points": [
+                  [
+                    30,
+                    100
+                  ],
+                  [
+                    140,
+                    108
+                  ],
+                  [
+                    300,
+                    170
+                  ],
+                  [
+                    460,
+                    250
+                  ],
+                  [
+                    560,
+                    330
+                  ],
+                  [
+                    670,
+                    340
+                  ]
+                ],
+                "stroke": "{color.success.base}",
+                "strokeWidth": 3,
+                "fill": "transparent"
+              },
+              "pond": {
+                "component": "rect",
+                "x": 30,
+                "y": 90,
+                "width": 50,
+                "height": 12,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "intake": {
+                "component": "rect",
+                "x": 80,
+                "y": 78,
+                "width": 22,
+                "height": 26,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 1.5
+              },
+              "intakeT": {
+                "component": "drawText",
+                "x": 60,
+                "y": 62,
+                "_text": "Intake · el. 1,240 ft",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "pipe": {
+                "component": "line",
+                "points": [
+                  [
+                    100,
+                    100
+                  ],
+                  [
+                    560,
+                    318
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 5
+              },
+              "pipeT": {
+                "component": "drawText",
+                "x": 330,
+                "y": 120,
+                "_text": "Penstock · 30 in steel · 1,420 ft",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}"
+              },
+              "house": {
+                "component": "rect",
+                "x": 556,
+                "y": 290,
+                "width": 70,
+                "height": 40,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "houseT": {
+                "component": "drawText",
+                "x": 591,
+                "y": 314,
+                "_text": "Powerhouse",
+                "fontSize": 9.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "turbT": {
+                "component": "drawText",
+                "x": 591,
+                "y": 362,
+                "_text": "Turbine · el. 1,052 ft",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "headL": {
+                "component": "line",
+                "points": [
+                  [
+                    650,
+                    90
+                  ],
+                  [
+                    650,
+                    318
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1.5,
+                "dash": [
+                  5,
+                  4
+                ]
+              },
+              "headT": {
+                "component": "drawText",
+                "x": 642,
+                "y": 200,
+                "_text": "Gross head 188 ft",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "level": {
+                "component": "line",
+                "points": [
+                  [
+                    30,
+                    90
+                  ],
+                  [
+                    650,
+                    90
+                  ]
+                ],
+                "stroke": "{color.info.base}",
+                "strokeWidth": 1,
+                "dash": [
+                  2,
+                  4
+                ]
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the profile",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Head, flow and output"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "The profile"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the profile"
+    }
+  ],
+  "summary": "A small hydro profile: intake, penstock down the slope, powerhouse and turbine elevations and the gross head",
+  "category": "graphics",
+  "purposes": [
+    "show a hydro plant from intake to powerhouse",
+    "work out gross head from intake and turbine",
+    "estimate hydro output from flow and head"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:765614a17d1e434f1ca715664063b45dd413667226f46f9604429b342e61dd8d"
+  }
+}

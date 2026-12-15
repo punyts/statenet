@@ -1,0 +1,193 @@
+{
+  "@part": {
+    "id": "5c82a84d-1e43-549d-bab1-02c25ee1da19",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Run 1214 · Smokehouse 1"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cold Harbor Smokery · probe in trout TR-18"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "max": {
+            "component": "stat",
+            "_label": "Fish max",
+            "value": 148,
+            "_unit": "°F"
+          },
+          "hold": {
+            "component": "stat",
+            "_label": "Held at 145",
+            "value": 60,
+            "_unit": "min"
+          },
+          "run": {
+            "component": "stat",
+            "_label": "Run",
+            "value": 5.5,
+            "_unit": "h",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "time",
+        "_title": "Temperature, °F",
+        "series": {
+          "chamber": {
+            "field": "chamber",
+            "_label": "Chamber"
+          },
+          "fish": {
+            "field": "fish",
+            "_label": "Fish internal"
+          },
+          "hold": {
+            "field": "hold",
+            "_label": "Hold at 145"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "time": "0:00",
+            "chamber": 90,
+            "fish": 40,
+            "hold": 145
+          },
+          {
+            "id": "d2",
+            "time": "1:00",
+            "chamber": 120,
+            "fish": 68,
+            "hold": 145
+          },
+          {
+            "id": "d3",
+            "time": "2:00",
+            "chamber": 150,
+            "fish": 102,
+            "hold": 145
+          },
+          {
+            "id": "d4",
+            "time": "3:00",
+            "chamber": 165,
+            "fish": 128,
+            "hold": 145
+          },
+          {
+            "id": "d5",
+            "time": "4:00",
+            "chamber": 170,
+            "fish": 141,
+            "hold": 145
+          },
+          {
+            "id": "d6",
+            "time": "4:30",
+            "chamber": 170,
+            "fish": 145,
+            "hold": 145
+          },
+          {
+            "id": "d7",
+            "time": "5:00",
+            "chamber": 170,
+            "fish": 147,
+            "hold": 145
+          },
+          {
+            "id": "d8",
+            "time": "5:30",
+            "chamber": 160,
+            "fish": 148,
+            "hold": 145
+          }
+        ],
+        "min": 30
+      },
+      "ok": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Critical limit met",
+        "_text": "Fish internal held at or above 145 °F from 4:30 to 5:30."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign the log",
+            "icon": "signature"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Readings by time: records { id, time, chamber, fish, hold }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Max, hold and run"
+    },
+    {
+      "path": "children.ok",
+      "description": "Critical limit result"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign the log"
+    }
+  ],
+  "summary": "A fish smokehouse temperature log: chamber and fish internal temperature charted against the 145 °F hold",
+  "category": "data",
+  "purposes": [
+    "log smokehouse and fish internal temperatures",
+    "prove smoked fish held 145 °F for 30 minutes",
+    "keep the HACCP record for a hot smoke run"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a9d6b3e20af26ecc869ff176f63756508fa7d00b3647e7658008a7fb3a1f3f72"
+  }
+}

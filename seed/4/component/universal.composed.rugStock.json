@@ -1,0 +1,294 @@
+{
+  "@part": {
+    "id": "c59f72eb-82c9-5385-959c-d5c7ed811ccd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rug stock · Caravan rug gallery"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "7 rugs shown of 214"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "size": {
+            "component": "selectField",
+            "_label": "Size",
+            "options": {
+              "all": {
+                "_label": "All sizes"
+              },
+              "small": {
+                "_label": "Up to 6 × 9"
+              },
+              "room": {
+                "_label": "8 × 10 and larger"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "origin": {
+            "component": "selectField",
+            "_label": "Origin",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "iran": {
+                "_label": "Iran"
+              },
+              "turkey": {
+                "_label": "Turkey"
+              },
+              "other": {
+                "_label": "Other"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Rugs",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "On trial",
+            "value": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Value",
+            "value": 35400,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "style": {
+            "_title": "Style",
+            "field": "style",
+            "width": "2fr"
+          },
+          "origin": {
+            "_title": "Origin",
+            "field": "origin"
+          },
+          "size": {
+            "_title": "Size, ft",
+            "field": "size"
+          },
+          "fiber": {
+            "_title": "Fiber",
+            "field": "fiber"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "RG-2041",
+            "style": "Heriz",
+            "origin": "Iran",
+            "size": "8 × 10",
+            "fiber": "Wool",
+            "price": 4800,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tag": "RG-2077",
+            "style": "Kazak",
+            "origin": "Caucasus",
+            "size": "5 × 7",
+            "fiber": "Wool",
+            "price": 2200,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tag": "RG-2110",
+            "style": "Oushak",
+            "origin": "Turkey",
+            "size": "9 × 12",
+            "fiber": "Wool",
+            "price": 6900,
+            "status": "On home trial",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "tag": "RG-2132",
+            "style": "Kilim",
+            "origin": "Turkey",
+            "size": "4 × 6",
+            "fiber": "Wool",
+            "price": 950,
+            "status": "In stock",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "tag": "RG-2158",
+            "style": "Tabriz",
+            "origin": "Iran",
+            "size": "10 × 14",
+            "fiber": "Wool and silk",
+            "price": 12500,
+            "status": "On home trial",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "tag": "RG-2203",
+            "style": "Gabbeh",
+            "origin": "Iran",
+            "size": "6 × 9",
+            "fiber": "Wool",
+            "price": 2650,
+            "status": "Sold",
+            "tone": "neutral"
+          },
+          {
+            "id": "r7",
+            "tag": "RG-2219",
+            "style": "Hand-knotted modern",
+            "origin": "Nepal",
+            "size": "8 × 10",
+            "fiber": "Wool and silk",
+            "price": 5400,
+            "status": "In stock",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the hang tags",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a rug",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Rugs, On trial, Value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Rugs: records { id, tag, style, origin, size, fiber, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a rug"
+    }
+  ],
+  "summary": "A rug gallery's stock: each rug by style, origin, size and fiber with its price and whether it is out on trial",
+  "category": "data",
+  "purposes": [
+    "find rugs by origin and size in the gallery",
+    "see which rugs are out on home trial",
+    "price hand-knotted rugs in stock"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:98c7dd9b949347d0677aafa886a3d34ada43738a8482ea025173c68f0375a1b4"
+  }
+}

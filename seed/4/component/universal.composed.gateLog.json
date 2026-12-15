@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "a75fd7f6-db7e-5300-b87c-401f39b10719",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Gate log · Cedar Bend Storage"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tuesday 15 Dec · 6 events"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "out": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 out"
+          },
+          "in": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 in"
+          },
+          "denied": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 denied"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "space": {
+            "_title": "Space",
+            "field": "space"
+          },
+          "who": {
+            "_title": "Tenant",
+            "field": "who"
+          },
+          "what": {
+            "_title": "Vehicle",
+            "field": "what",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Gate",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "07:12",
+            "space": "A8",
+            "who": "B. Hollis",
+            "what": "45 ft motorhome",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "time": "08:40",
+            "space": "B3",
+            "who": "J. Ferris",
+            "what": "Pontoon boat",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "time": "10:05",
+            "space": "A2",
+            "who": "Unknown code",
+            "what": "—",
+            "status": "Denied",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "time": "11:30",
+            "space": "B9",
+            "who": "S. Grant",
+            "what": "38 ft fifth wheel",
+            "status": "In",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "time": "14:18",
+            "space": "B3",
+            "who": "J. Ferris",
+            "what": "Pontoon boat",
+            "status": "In",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "time": "16:52",
+            "space": "A5",
+            "who": "R. Duval",
+            "what": "Gate code of past-due space",
+            "status": "Denied",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export the log",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Gate events: records { id, time, space, who, what, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Export the log"
+    }
+  ],
+  "summary": "A storage lot gate log: each gate opening by time, space, tenant and vehicle, and the codes denied",
+  "category": "data",
+  "purposes": [
+    "review the storage lot gate log",
+    "see gate codes denied at a storage lot",
+    "check when an RV left or came back to storage"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:498004b7696b916590a1207aa1bd1d7d0873dcce69d28c23a034e40cdd097dc4"
+  }
+}

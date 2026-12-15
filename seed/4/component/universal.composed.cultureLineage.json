@@ -1,0 +1,214 @@
+{
+  "@part": {
+    "id": "f83dcaa5-c9f3-57f2-8643-f224bfde4a88",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Culture lineage"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Morel Hollow Spawn · 3 strains in use"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "master": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 masters"
+          },
+          "use": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 in use"
+          },
+          "slow": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 slow"
+          },
+          "retire": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 to retire"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "culture": {
+            "_title": "Culture",
+            "field": "culture"
+          },
+          "strain": {
+            "_title": "Strain",
+            "field": "strain"
+          },
+          "parent": {
+            "_title": "Parent",
+            "field": "parent"
+          },
+          "gen": {
+            "_title": "Generation",
+            "field": "gen"
+          },
+          "kept": {
+            "_title": "Kept on",
+            "field": "kept"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "culture": "BO-1",
+            "strain": "Blue oyster",
+            "parent": "—",
+            "gen": "G0 · spore print",
+            "kept": "Slant · 4 °C",
+            "status": "Master",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "culture": "BO-1.3",
+            "strain": "Blue oyster",
+            "parent": "BO-1",
+            "gen": "G2",
+            "kept": "Plate",
+            "status": "In use",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "culture": "BO-1.3.2",
+            "strain": "Blue oyster",
+            "parent": "BO-1.3",
+            "gen": "G3",
+            "kept": "Grain",
+            "status": "In use",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "culture": "LM-4",
+            "strain": "Lion's mane",
+            "parent": "—",
+            "gen": "G0 · tissue",
+            "kept": "Slant · 4 °C",
+            "status": "Master",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "culture": "LM-4.1",
+            "strain": "Lion's mane",
+            "parent": "LM-4",
+            "gen": "G1",
+            "kept": "Plate",
+            "status": "Slow",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "culture": "SH-2.5.1",
+            "strain": "Shiitake",
+            "parent": "SH-2.5",
+            "gen": "G4",
+            "kept": "Grain",
+            "status": "Retire",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Transfer to a plate",
+            "icon": "plus"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a culture",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Cultures: records { id, culture, strain, parent, gen, kept, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Start a culture"
+    }
+  ],
+  "summary": "Mushroom culture lineage: each culture's parent, generation and storage, so spawn traces back to its master",
+  "category": "data",
+  "purposes": [
+    "trace mushroom spawn back to its master culture",
+    "retire mushroom cultures past their generation",
+    "keep slants and plates of each strain"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1f3dcba738c0566ecc3e6e1d2b883694dabfd2434dcaecc833c5036ec4d6676b"
+  }
+}

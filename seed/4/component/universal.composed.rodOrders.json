@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "15cd77f5-bd71-5c33-9988-0e8ab75b6230",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rod orders"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tamarack Rod Works · 4 open"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Orders",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Order value",
+            "value": 1510,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "client": {
+            "_title": "Client",
+            "field": "client"
+          },
+          "rod": {
+            "_title": "Rod",
+            "field": "rod",
+            "width": "2fr"
+          },
+          "trim": {
+            "_title": "Grip and trim",
+            "field": "trim",
+            "width": "2fr"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "R-212",
+            "client": "K. Lindqvist",
+            "rod": "7 ft spin · ML",
+            "trim": "Cork · olive wraps",
+            "price": 365,
+            "status": "Guides on",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "order": "R-215",
+            "client": "P. Arden",
+            "rod": "9 ft 5 wt fly",
+            "trim": "Half-wells · burl seat",
+            "price": 540,
+            "status": "Blank cut",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "order": "R-209",
+            "client": "Harbor Outfitters",
+            "rod": "7 ft 6 casting · MH",
+            "trim": "EVA split grip",
+            "price": 310,
+            "status": "Finish curing",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "order": "R-206",
+            "client": "M. Okoro",
+            "rod": "6 ft 6 spin · UL",
+            "trim": "Cork · gold trim",
+            "price": 295,
+            "status": "Ready",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take an order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Orders, Order value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Orders: records { id, order, client, rod, trim, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Take an order"
+    }
+  ],
+  "summary": "Custom fishing rod orders: client, rod, grip and trim, price and where each rod is in the build",
+  "category": "data",
+  "purposes": [
+    "track custom fishing rod orders by build stage",
+    "see grip and wrap choices for each rod order",
+    "take deposits on custom rod builds"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f23f7d3c79a7133bfac08879d090f44c16e72f8da6f7efae06e144f938ef887"
+  }
+}

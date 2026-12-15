@@ -1,0 +1,216 @@
+{
+  "@part": {
+    "id": "b016bf43-121f-574b-8ba2-5968c9e1f3cc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Service board · Tidewater Outboard"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "9 motors in the shop"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "in": {
+            "_title": "Checked in"
+          },
+          "diag": {
+            "_title": "Diagnosis"
+          },
+          "repair": {
+            "_title": "Repair"
+          },
+          "tank": {
+            "_title": "Test tank"
+          },
+          "ready": {
+            "_title": "Ready"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "column": "in",
+            "title": "90 hp four-stroke",
+            "detail": "Won't idle · Pell",
+            "badge": "New",
+            "tone": "info"
+          },
+          {
+            "id": "m2",
+            "column": "in",
+            "title": "9.9 hp tiller",
+            "detail": "Annual service · Ruiz",
+            "badge": "Service",
+            "tone": "info"
+          },
+          {
+            "id": "m3",
+            "column": "diag",
+            "title": "150 hp two-stroke",
+            "detail": "Low compression on 3",
+            "badge": "Diag",
+            "tone": "warning"
+          },
+          {
+            "id": "m4",
+            "column": "repair",
+            "title": "25 hp four-stroke",
+            "detail": "Water pump impeller",
+            "badge": "Repair",
+            "tone": "info"
+          },
+          {
+            "id": "m5",
+            "column": "repair",
+            "title": "115 hp four-stroke",
+            "detail": "Waiting on lower unit seals",
+            "badge": "Part",
+            "tone": "warning"
+          },
+          {
+            "id": "m6",
+            "column": "repair",
+            "title": "6 hp kicker",
+            "detail": "Carburetor rebuild",
+            "badge": "Repair",
+            "tone": "info"
+          },
+          {
+            "id": "m7",
+            "column": "tank",
+            "title": "60 hp four-stroke",
+            "detail": "Run 20 min at idle and WOT",
+            "badge": "Test",
+            "tone": "info"
+          },
+          {
+            "id": "m8",
+            "column": "ready",
+            "title": "40 hp four-stroke",
+            "detail": "Called 14 Apr",
+            "badge": "Pickup",
+            "tone": "success"
+          },
+          {
+            "id": "m9",
+            "column": "ready",
+            "title": "200 hp four-stroke",
+            "detail": "Deliver to slip B12",
+            "badge": "Deliver",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "parts": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Order a part",
+            "icon": "plus"
+          },
+          "check": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check in a motor",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.board.records",
+      "description": "Motors: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.check.on.press",
+      "description": "Check in a motor"
+    }
+  ],
+  "summary": "An outboard motor shop's service board: each motor from checked in through diagnosis and repair to the test tank",
+  "category": "data",
+  "purposes": [
+    "move outboard motors through service stages",
+    "see outboards waiting on parts or a test run",
+    "tell boaters when their outboard is ready"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c1e3579fe21be9ec941788568f8341762a7e191ca8777a93e7d704c78f4489a9"
+  }
+}

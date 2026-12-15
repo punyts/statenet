@@ -1,0 +1,164 @@
+{
+  "@part": {
+    "id": "28b02cdf-c1b1-5e7d-b334-09561877c131",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Firing curve · Car 17"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Redbank Brick · tunnel kiln · red face"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "peak": {
+            "component": "stat",
+            "_label": "Peak",
+            "value": 1955,
+            "_unit": "°F"
+          },
+          "soak": {
+            "component": "stat",
+            "_label": "Soak",
+            "value": 6,
+            "_unit": "h"
+          },
+          "cycle": {
+            "component": "stat",
+            "_label": "Cycle",
+            "value": 48,
+            "_unit": "h"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "hour",
+        "_title": "Temperature, °F",
+        "series": {
+          "target": {
+            "field": "target",
+            "_label": "Target"
+          },
+          "zone": {
+            "field": "zone",
+            "_label": "Car temperature"
+          }
+        },
+        "records": [
+          {
+            "id": "d1",
+            "hour": "0 h",
+            "target": 150,
+            "zone": 150
+          },
+          {
+            "id": "d2",
+            "hour": "6 h",
+            "target": 400,
+            "zone": 390
+          },
+          {
+            "id": "d3",
+            "hour": "12 h",
+            "target": 900,
+            "zone": 880
+          },
+          {
+            "id": "d4",
+            "hour": "18 h",
+            "target": 1400,
+            "zone": 1385
+          },
+          {
+            "id": "d5",
+            "hour": "24 h",
+            "target": 1800,
+            "zone": 1790
+          },
+          {
+            "id": "d6",
+            "hour": "30 h",
+            "target": 1950,
+            "zone": 1955
+          },
+          {
+            "id": "d7",
+            "hour": "36 h",
+            "target": 1950,
+            "zone": 1948
+          },
+          {
+            "id": "d8",
+            "hour": "42 h",
+            "target": 1200,
+            "zone": 1230
+          },
+          {
+            "id": "d9",
+            "hour": "48 h",
+            "target": 500,
+            "zone": 540
+          }
+        ],
+        "min": 0
+      },
+      "note": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Cool-down ran 30 °F warm after 42 h. Check the exhaust damper."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Temperatures by hour: records { id, hour, target, zone }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Peak, soak and cycle"
+    }
+  ],
+  "summary": "A brick kiln firing curve: car temperature by hour against the target through heat-up, soak and cool-down",
+  "category": "data",
+  "purposes": [
+    "chart a brick kiln firing against its target curve",
+    "check soak temperature in a tunnel kiln",
+    "spot a brick firing running hot or cold"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e4725292abca68c3149087573ca62009e2915f112d00db0526cc9263db89abf5"
+  }
+}

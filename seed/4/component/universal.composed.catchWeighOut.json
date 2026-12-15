@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "f83763cc-32db-55c0-b89b-f3099d3229d9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Weigh-out · Willow Run pay lake"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Scale 1 · Saturday 12 Dec"
+          }
+        }
+      },
+      "angler": {
+        "component": "card",
+        "_title": "Angler",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "name": {
+                "component": "textField",
+                "_label": "Name",
+                "value": "D. Halvorsen"
+              },
+              "pond": {
+                "component": "selectField",
+                "_label": "Pond",
+                "options": {
+                  "a": {
+                    "_label": "Pond A · catfish"
+                  },
+                  "b": {
+                    "_label": "Pond B · trout"
+                  },
+                  "kids": {
+                    "_label": "Kids pond"
+                  }
+                },
+                "value": "b"
+              },
+              "ticket": {
+                "component": "textField",
+                "_label": "Day ticket",
+                "value": "T-0412"
+              }
+            }
+          }
+        }
+      },
+      "catch": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "fish": {
+            "_title": "Fish",
+            "field": "fish"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Weight, lb",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Per lb",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "fish": "Trout",
+            "count": 3,
+            "lb": 4.6,
+            "rate": 4.5,
+            "due": 20.7
+          },
+          {
+            "id": "r2",
+            "fish": "Catfish",
+            "count": 1,
+            "lb": 3.2,
+            "rate": 3.75,
+            "due": 12
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "fish": {
+            "component": "stat",
+            "_label": "Fish",
+            "value": 4
+          },
+          "lb": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 7.8,
+            "_unit": "lb",
+            "fractionDigits": 1
+          },
+          "due": {
+            "component": "stat",
+            "_label": "Total",
+            "value": 32.7,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "clean": {
+        "component": "checkField",
+        "_label": "Clean the fish, $1 each",
+        "checked": false
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a fish",
+            "icon": "plus"
+          },
+          "pay": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take payment",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.angler.children",
+      "description": "The angler"
+    },
+    {
+      "path": "children.catch.items",
+      "description": "Fish: records { id, fish, count, lb, rate, due }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Fish, weight and total"
+    },
+    {
+      "path": "children.actions.children.pay.on.press",
+      "description": "Take payment"
+    }
+  ],
+  "summary": "A pay lake's catch weigh-out: an angler's fish by kind weighed at the scale and the price per pound to pay",
+  "category": "forms",
+  "purposes": [
+    "weigh an angler's catch out at the pay lake",
+    "price a pay lake catch by the pound",
+    "record kept fish by species at the scale"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f1b8b1b512e26687dfa047d037b1a753c850d64723729c4b2f7f000330bcbb27"
+  }
+}

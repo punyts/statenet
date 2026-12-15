@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "857bf173-1774-5e16-b7e1-c7c2f3604d0e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Exam results"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Fall cohort · pass mark 70"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Exams taken",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Passed",
+            "value": 5
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Pass rate",
+            "value": 0.7142857142857143,
+            "format": "percent"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "exam": {
+            "_title": "Exam",
+            "field": "exam",
+            "width": "2fr"
+          },
+          "score": {
+            "_title": "Score",
+            "field": "score",
+            "format": "number",
+            "align": "end"
+          },
+          "taken": {
+            "_title": "Taken",
+            "field": "taken"
+          },
+          "state": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "student": "J. Moreno",
+            "exam": "Refrigerant handling · core",
+            "score": 88,
+            "taken": "2 Dec",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "student": "J. Moreno",
+            "exam": "Refrigerant handling · type II",
+            "score": 76,
+            "taken": "2 Dec",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "student": "K. Sato",
+            "exam": "Refrigerant handling · core",
+            "score": 64,
+            "taken": "2 Dec",
+            "status": "Retake",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "student": "L. Brandt",
+            "exam": "Refrigerant handling · core",
+            "score": 92,
+            "taken": "9 Dec",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "student": "L. Brandt",
+            "exam": "Gas furnace service",
+            "score": 81,
+            "taken": "9 Dec",
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "student": "M. Okafor",
+            "exam": "Heat pump service",
+            "score": 68,
+            "taken": "9 Dec",
+            "status": "Retake",
+            "tone": "danger"
+          },
+          {
+            "id": "r7",
+            "student": "R. Vance",
+            "exam": "Refrigerant handling · core",
+            "score": 74,
+            "taken": "11 Dec",
+            "status": "Passed",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Book a retake",
+            "icon": "calendar"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a score",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Exams taken, Passed, Pass rate"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Results: records { id, student, exam, score, taken, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Record a score"
+    }
+  ],
+  "summary": "HVAC students' certification exam results: the exam, score against the pass mark and the date taken",
+  "category": "data",
+  "purposes": [
+    "record HVAC students' certification exam scores",
+    "see which HVAC students must retake an exam",
+    "report HVAC certification pass rates"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:dd17acd6dbf7403dd1df44a8ea78fe42ca293e9a081b20171ddaa20de00271aa"
+  }
+}

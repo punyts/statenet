@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "21340eae-3348-50e3-9028-e577f6e18fc6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Repair ward · Button Eye Doll Hospital"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "8 dolls admitted"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "admitted": {
+            "_title": "Admitted"
+          },
+          "repair": {
+            "_title": "In repair"
+          },
+          "finish": {
+            "_title": "Cleaning and dress"
+          },
+          "home": {
+            "_title": "Ready to go home"
+          }
+        },
+        "records": [
+          {
+            "id": "p1",
+            "column": "admitted",
+            "title": "1950s composition doll",
+            "detail": "Crazed face · estimate sent",
+            "badge": "Quote",
+            "tone": "info"
+          },
+          {
+            "id": "p2",
+            "column": "admitted",
+            "title": "Teddy bear, mohair",
+            "detail": "Paw pads worn through",
+            "badge": "Quote",
+            "tone": "info"
+          },
+          {
+            "id": "p3",
+            "column": "repair",
+            "title": "Bisque head doll",
+            "detail": "Restring · new elastic",
+            "badge": "Restring",
+            "tone": "info"
+          },
+          {
+            "id": "p4",
+            "column": "repair",
+            "title": "Vinyl baby doll",
+            "detail": "Waiting on sleep eyes, 22 mm",
+            "badge": "Part",
+            "tone": "warning"
+          },
+          {
+            "id": "p5",
+            "column": "repair",
+            "title": "Cloth rag doll",
+            "detail": "Re-stuff and mend seams",
+            "badge": "Sewing",
+            "tone": "info"
+          },
+          {
+            "id": "p6",
+            "column": "finish",
+            "title": "Fashion doll",
+            "detail": "Hair reroot done · new dress",
+            "badge": "Dress",
+            "tone": "info"
+          },
+          {
+            "id": "p7",
+            "column": "home",
+            "title": "Walker doll",
+            "detail": "Called the owner 10 Jan",
+            "badge": "Pickup",
+            "tone": "success"
+          },
+          {
+            "id": "p8",
+            "column": "home",
+            "title": "Wooden peg doll",
+            "detail": "Shipping Monday",
+            "badge": "Ship",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "call": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Call the owner",
+            "icon": "send"
+          },
+          "admit": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Admit a doll",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.board.records",
+      "description": "Dolls: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.admit.on.press",
+      "description": "Admit a doll"
+    }
+  ],
+  "summary": "A doll hospital's repair ward on a board: each doll from admitted through restringing, repair and finish to going home",
+  "category": "data",
+  "purposes": [
+    "move dolls through the doll hospital repair stages",
+    "tell a doll's owner what repair it is in",
+    "see dolls waiting on a part or an eye"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:68eb297c2dcae904715de1ebdfd13e35c26f012974766cd8fb4834bf6ccea2db"
+  }
+}

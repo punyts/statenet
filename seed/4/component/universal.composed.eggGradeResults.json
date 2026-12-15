@@ -1,0 +1,253 @@
+{
+  "@part": {
+    "id": "7b42ba7e-cfb8-5721-ab6f-dfc7e75c7649",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Grading · Tuesday 15 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Hearthside Eggs grading line · dozens"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Farms",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Dozens graded",
+            "value": 18060
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Checks and rejects",
+            "value": 248
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "farm": {
+            "_title": "Farm",
+            "field": "farm",
+            "width": "2fr"
+          },
+          "xl": {
+            "_title": "Extra large",
+            "field": "xl",
+            "format": "number",
+            "align": "end"
+          },
+          "large": {
+            "_title": "Large",
+            "field": "large",
+            "format": "number",
+            "align": "end"
+          },
+          "medium": {
+            "_title": "Medium",
+            "field": "medium",
+            "format": "number",
+            "align": "end"
+          },
+          "small": {
+            "_title": "Small",
+            "field": "small",
+            "format": "number",
+            "align": "end"
+          },
+          "rejects": {
+            "_title": "Checks",
+            "field": "rejects",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "farm": "Hearthside",
+            "xl": 1240,
+            "large": 3860,
+            "medium": 2210,
+            "small": 410,
+            "rejects": 95
+          },
+          {
+            "id": "r2",
+            "farm": "Miller Creek",
+            "xl": 620,
+            "large": 2140,
+            "medium": 1580,
+            "small": 520,
+            "rejects": 60
+          },
+          {
+            "id": "r3",
+            "farm": "Fair Oaks",
+            "xl": 380,
+            "large": 1460,
+            "medium": 1020,
+            "small": 260,
+            "rejects": 41
+          },
+          {
+            "id": "r4",
+            "farm": "Stoney Brook",
+            "xl": 210,
+            "large": 980,
+            "medium": 840,
+            "small": 330,
+            "rejects": 52
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "farm",
+        "_title": "Dozens by size",
+        "min": 0,
+        "series": {
+          "xl": {
+            "field": "xl",
+            "_label": "Extra large"
+          },
+          "large": {
+            "field": "large",
+            "_label": "Large"
+          },
+          "medium": {
+            "field": "medium",
+            "_label": "Medium"
+          },
+          "small": {
+            "field": "small",
+            "_label": "Small"
+          }
+        },
+        "records": [
+          {
+            "id": "f1",
+            "farm": "Hearthside",
+            "xl": 1240,
+            "large": 3860,
+            "medium": 2210,
+            "small": 410
+          },
+          {
+            "id": "f2",
+            "farm": "Miller Creek",
+            "xl": 620,
+            "large": 2140,
+            "medium": 1580,
+            "small": 520
+          },
+          {
+            "id": "f3",
+            "farm": "Fair Oaks",
+            "xl": 380,
+            "large": 1460,
+            "medium": 1020,
+            "small": 260
+          },
+          {
+            "id": "f4",
+            "farm": "Stoney Brook",
+            "xl": 210,
+            "large": 980,
+            "medium": 840,
+            "small": 330
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the farm slips",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Close the grading day",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Farms, Dozens graded, Checks and rejects"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Farms: records { id, farm, xl, large, medium, small, rejects }"
+    },
+    {
+      "path": "children.chart",
+      "description": "Dozens by size and farm"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Close the grading day"
+    }
+  ],
+  "summary": "Egg grading results by farm: dozens graded by size, checks and rejects, charted by size for each farm",
+  "category": "data",
+  "purposes": [
+    "record egg grading results by farm and size",
+    "compare egg sizes graded from each farm",
+    "track checks and rejects per egg farm"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:195a05cc86b70736c7b1c1fec2bdcfcdb595859bbf92b3ecd021896014478eb8"
+  }
+}

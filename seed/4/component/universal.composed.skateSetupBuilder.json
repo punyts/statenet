@@ -1,0 +1,304 @@
+{
+  "@part": {
+    "id": "ba3ccacb-6e18-5386-9c5a-76319dabf901",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Setup · for Leo Marsh"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Kickflip skate shop · built 15 Dec"
+          }
+        }
+      },
+      "deck": {
+        "component": "card",
+        "_title": "Deck",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "brand": {
+                "component": "selectField",
+                "_label": "Deck",
+                "options": {
+                  "pine": {
+                    "_label": "Pinecone shop deck"
+                  },
+                  "ash": {
+                    "_label": "Ashgrove pro deck"
+                  },
+                  "blank": {
+                    "_label": "Blank deck"
+                  }
+                },
+                "value": "pine"
+              },
+              "width": {
+                "component": "selectField",
+                "_label": "Width",
+                "options": {
+                  "a": {
+                    "_label": "8.0 in"
+                  },
+                  "b": {
+                    "_label": "8.25 in"
+                  },
+                  "c": {
+                    "_label": "8.5 in"
+                  }
+                },
+                "value": "b"
+              },
+              "grip": {
+                "component": "selectField",
+                "_label": "Grip",
+                "options": {
+                  "black": {
+                    "_label": "Black"
+                  },
+                  "clear": {
+                    "_label": "Clear"
+                  },
+                  "art": {
+                    "_label": "Art grip"
+                  }
+                },
+                "value": "black"
+              }
+            }
+          }
+        }
+      },
+      "parts": {
+        "component": "card",
+        "_title": "Trucks and wheels",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "trucks": {
+                "component": "selectField",
+                "_label": "Trucks",
+                "options": {
+                  "low": {
+                    "_label": "Ridgeline 139 low"
+                  },
+                  "mid": {
+                    "_label": "Ridgeline 144 mid"
+                  },
+                  "high": {
+                    "_label": "Ridgeline 149 high"
+                  }
+                },
+                "value": "mid"
+              },
+              "wheels": {
+                "component": "selectField",
+                "_label": "Wheels",
+                "options": {
+                  "s": {
+                    "_label": "52 mm 99A"
+                  },
+                  "m": {
+                    "_label": "54 mm 101A"
+                  },
+                  "soft": {
+                    "_label": "56 mm 78A cruiser"
+                  }
+                },
+                "value": "m"
+              },
+              "bearings": {
+                "component": "selectField",
+                "_label": "Bearings",
+                "options": {
+                  "std": {
+                    "_label": "Standard"
+                  },
+                  "pro": {
+                    "_label": "Pro ceramic"
+                  }
+                },
+                "value": "std"
+              }
+            }
+          },
+          "risers": {
+            "component": "checkField",
+            "_label": "Add 1/8 in risers",
+            "checked": false
+          }
+        }
+      },
+      "price": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "part": {
+            "_title": "Part",
+            "field": "part",
+            "width": "2fr"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "part": "Pinecone shop deck 8.25 in",
+            "price": 55
+          },
+          {
+            "id": "r2",
+            "part": "Ridgeline 144 mid trucks",
+            "price": 62
+          },
+          {
+            "id": "r3",
+            "part": "54 mm 101A wheels",
+            "price": 38
+          },
+          {
+            "id": "r4",
+            "part": "Standard bearings",
+            "price": 20
+          },
+          {
+            "id": "r5",
+            "part": "Black grip and assembly",
+            "price": 10
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "total": {
+            "component": "stat",
+            "_label": "Complete",
+            "value": 185,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "match": {
+            "component": "stat",
+            "_label": "Axle to deck gap",
+            "value": 0.13,
+            "_unit": "in",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save the setup"
+          },
+          "build": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Build it",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.deck.children",
+      "description": "The deck"
+    },
+    {
+      "path": "children.parts.children",
+      "description": "Trucks, wheels and bearings"
+    },
+    {
+      "path": "children.price.items",
+      "description": "Prices: records { id, part, price }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Price and fit"
+    },
+    {
+      "path": "children.actions.children.build.on.press",
+      "description": "Build it"
+    }
+  ],
+  "summary": "A skate shop setup builder: deck, trucks, wheels, bearings and grip chosen for a complete with its price",
+  "category": "forms",
+  "purposes": [
+    "build a complete skateboard part by part",
+    "match truck width to a skateboard deck",
+    "price a custom skateboard setup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d03ba40935d159bbcff5682a8512669c5f1419aa2a36e6549dc8156582a0948a"
+  }
+}

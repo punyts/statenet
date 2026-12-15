@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "947fde05-7522-5e7d-a726-17f516320edc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Leaf grades · Barn 3"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tate Family Tobacco · 207 bundles · 9,496 lb"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "grade": {
+            "_title": "Grade",
+            "field": "grade",
+            "width": "2fr"
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code"
+          },
+          "bundles": {
+            "_title": "Bundles",
+            "field": "bundles",
+            "format": "number",
+            "align": "end"
+          },
+          "lbs": {
+            "_title": "Pounds",
+            "field": "lbs",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "grade": "Lugs · lemon",
+            "code": "X3L",
+            "bundles": 42,
+            "lbs": 1890
+          },
+          {
+            "id": "r2",
+            "grade": "Cutters · orange",
+            "code": "C2F",
+            "bundles": 58,
+            "lbs": 2668
+          },
+          {
+            "id": "r3",
+            "grade": "Leaf · orange",
+            "code": "B3F",
+            "bundles": 64,
+            "lbs": 3008
+          },
+          {
+            "id": "r4",
+            "grade": "Leaf · red",
+            "code": "B4R",
+            "bundles": 31,
+            "lbs": 1426
+          },
+          {
+            "id": "r5",
+            "grade": "Tips · green",
+            "code": "T5GK",
+            "bundles": 12,
+            "lbs": 504
+          }
+        ]
+      },
+      "form": {
+        "component": "card",
+        "_title": "Grade a bale",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "stalk": {
+                "component": "selectField",
+                "_label": "Stalk position",
+                "options": {
+                  "lugs": {
+                    "_label": "Lugs"
+                  },
+                  "cutters": {
+                    "_label": "Cutters"
+                  },
+                  "leaf": {
+                    "_label": "Leaf"
+                  },
+                  "tips": {
+                    "_label": "Tips"
+                  }
+                },
+                "value": "leaf"
+              },
+              "color": {
+                "component": "selectField",
+                "_label": "Color",
+                "options": {
+                  "lemon": {
+                    "_label": "Lemon"
+                  },
+                  "orange": {
+                    "_label": "Orange"
+                  },
+                  "red": {
+                    "_label": "Red"
+                  },
+                  "green": {
+                    "_label": "Green"
+                  }
+                },
+                "value": "orange"
+              },
+              "lbs": {
+                "component": "numberField",
+                "_label": "Pounds",
+                "value": 47
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the bale",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "Grades: records { id, grade, code, bundles, lbs }"
+    },
+    {
+      "path": "children.form.children",
+      "description": "The bale being graded"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the bale"
+    }
+  ],
+  "summary": "Tobacco leaf graded off the barn: bundles and pounds by stalk position and color, with an entry for the next bundle",
+  "category": "forms",
+  "purposes": [
+    "grade cured tobacco leaf by stalk and color",
+    "weigh tobacco bundles for the warehouse sale",
+    "enter a graded tobacco bale for barn 3"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:544c6536e741b43cd79402407957468fe16710ce812360e710dad6e6110fb66e"
+  }
+}

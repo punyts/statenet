@@ -1,0 +1,251 @@
+{
+  "@part": {
+    "id": "39285178-21e9-5fc8-a769-1b922fc6adee",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bikes out · Harbor Cycle Rentals"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Saturday 14:00 · 4 kinds · 52 bikes"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "out": {
+            "component": "stat",
+            "_label": "Out",
+            "value": 31
+          },
+          "ready": {
+            "component": "stat",
+            "_label": "Ready",
+            "value": 14
+          },
+          "clean": {
+            "component": "stat",
+            "_label": "Cleaning",
+            "value": 4
+          },
+          "repair": {
+            "component": "stat",
+            "_label": "In repair",
+            "value": 3
+          }
+        }
+      },
+      "cards": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "cruiser": {
+            "component": "card",
+            "_title": "Cruisers · 20",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "out": {
+                "component": "stat",
+                "_label": "Out",
+                "value": 14
+              },
+              "ready": {
+                "component": "stat",
+                "_label": "Ready",
+                "value": 5
+              },
+              "clean": {
+                "component": "stat",
+                "_label": "Cleaning",
+                "value": 1
+              },
+              "repair": {
+                "component": "stat",
+                "_label": "In repair",
+                "value": 0
+              }
+            }
+          },
+          "ebike": {
+            "component": "card",
+            "_title": "E-bikes · 14",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "out": {
+                "component": "stat",
+                "_label": "Out",
+                "value": 10
+              },
+              "ready": {
+                "component": "stat",
+                "_label": "Ready",
+                "value": 2
+              },
+              "clean": {
+                "component": "stat",
+                "_label": "Cleaning",
+                "value": 1
+              },
+              "repair": {
+                "component": "stat",
+                "_label": "In repair",
+                "value": 1
+              }
+            }
+          },
+          "kids": {
+            "component": "card",
+            "_title": "Kids' bikes · 10",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "out": {
+                "component": "stat",
+                "_label": "Out",
+                "value": 4
+              },
+              "ready": {
+                "component": "stat",
+                "_label": "Ready",
+                "value": 5
+              },
+              "clean": {
+                "component": "stat",
+                "_label": "Cleaning",
+                "value": 1
+              },
+              "repair": {
+                "component": "stat",
+                "_label": "In repair",
+                "value": 0
+              }
+            }
+          },
+          "tandem": {
+            "component": "card",
+            "_title": "Tandems · 8",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "out": {
+                "component": "stat",
+                "_label": "Out",
+                "value": 3
+              },
+              "ready": {
+                "component": "stat",
+                "_label": "Ready",
+                "value": 2
+              },
+              "clean": {
+                "component": "stat",
+                "_label": "Cleaning",
+                "value": 1
+              },
+              "repair": {
+                "component": "stat",
+                "_label": "In repair",
+                "value": 2
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "E-bikes short",
+        "_text": "Two e-bikes are ready and three are booked for 15:00. Six come back by 14:30."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "rent": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Rent a bike",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Bikes by state"
+    },
+    {
+      "path": "children.cards.children",
+      "description": "Bikes by kind"
+    },
+    {
+      "path": "children.alert",
+      "description": "A shortage"
+    },
+    {
+      "path": "children.actions.children.rent.on.press",
+      "description": "Rent a bike"
+    }
+  ],
+  "summary": "A bike rental shop's fleet overview: bikes out, ready, being cleaned and in repair, by kind of bike",
+  "category": "data",
+  "purposes": [
+    "see rental bikes out and ready by kind",
+    "find a ready rental bike of the right kind",
+    "count rental bikes waiting for repair"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bdab3734276bb8a02ebc1221396d380a1ff51c86f3d21ecbb7c2e566260e910c"
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "@part": {
+    "id": "d81f3e42-0f5d-5f23-975a-c50ec815ea10",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fit session · Dana Whitlock"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Stride Line running · 15 Dec · fitter J. Okoro"
+          }
+        }
+      },
+      "runner": {
+        "component": "card",
+        "_title": "The runner",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "miles": {
+                "component": "numberField",
+                "_label": "Miles a week",
+                "value": 25
+              },
+              "goal": {
+                "component": "selectField",
+                "_label": "Goal",
+                "options": {
+                  "fun": {
+                    "_label": "Fitness"
+                  },
+                  "half": {
+                    "_label": "Half marathon"
+                  },
+                  "full": {
+                    "_label": "Marathon"
+                  },
+                  "trail": {
+                    "_label": "Trail"
+                  }
+                },
+                "value": "half"
+              },
+              "size": {
+                "component": "textField",
+                "_label": "Usual size",
+                "value": "W 8.5"
+              }
+            }
+          }
+        }
+      },
+      "gait": {
+        "component": "card",
+        "_title": "Gait on the treadmill",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "strike": {
+                "component": "selectField",
+                "_label": "Foot strike",
+                "options": {
+                  "heel": {
+                    "_label": "Heel"
+                  },
+                  "mid": {
+                    "_label": "Midfoot"
+                  },
+                  "fore": {
+                    "_label": "Forefoot"
+                  }
+                },
+                "value": "heel"
+              },
+              "roll": {
+                "component": "selectField",
+                "_label": "Roll",
+                "options": {
+                  "neutral": {
+                    "_label": "Neutral"
+                  },
+                  "over": {
+                    "_label": "Rolls in"
+                  },
+                  "under": {
+                    "_label": "Rolls out"
+                  }
+                },
+                "value": "over"
+              },
+              "width": {
+                "component": "selectField",
+                "_label": "Width",
+                "options": {
+                  "narrow": {
+                    "_label": "Narrow"
+                  },
+                  "std": {
+                    "_label": "Standard"
+                  },
+                  "wide": {
+                    "_label": "Wide"
+                  }
+                },
+                "value": "wide"
+              }
+            }
+          },
+          "note": {
+            "component": "textareaField",
+            "_label": "Notes",
+            "rows": 2,
+            "value": "Right knee tracks in at landing. Pressure under the right big toe joint on the scan."
+          }
+        }
+      },
+      "tried": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "shoe": {
+            "_title": "Shoe",
+            "field": "shoe",
+            "width": "2fr"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "feel": {
+            "_title": "Feel",
+            "field": "feel"
+          },
+          "state": {
+            "_title": "Pick",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "shoe": "Tempo Glide 5, wide",
+            "size": "W 8.5",
+            "feel": "Roomy toe box, soft",
+            "status": "Chosen",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "shoe": "Arc Stable 12",
+            "size": "W 8.5",
+            "feel": "Firm, narrow at the ball",
+            "status": "No",
+            "tone": "neutral"
+          },
+          {
+            "id": "r3",
+            "shoe": "Cloudbank Max",
+            "size": "W 9",
+            "feel": "Too much heel drop",
+            "status": "No",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "draft": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Save for later"
+          },
+          "sell": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Ring up the pair",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.runner.children",
+      "description": "The runner"
+    },
+    {
+      "path": "children.gait.children",
+      "description": "Gait notes"
+    },
+    {
+      "path": "children.tried.items",
+      "description": "Shoes tried: records { id, shoe, size, feel, status, tone }"
+    },
+    {
+      "path": "children.actions.children.sell.on.press",
+      "description": "Ring up the pair"
+    }
+  ],
+  "summary": "A running shoe fit session: the runner's miles and goals, gait notes, the shoes tried and the pair chosen",
+  "category": "forms",
+  "purposes": [
+    "record a running shoe fitting for a customer",
+    "note a runner's gait from the treadmill",
+    "compare running shoes tried during a fitting"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0ffd453d7dfe02b83654c5af3519a2824bef2780ea54ab0eeba546fc38a9dbe3"
+  }
+}

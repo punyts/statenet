@@ -1,0 +1,651 @@
+{
+  "@part": {
+    "id": "91d59e30-7952-5d7f-b3c2-19ea8cb62c1f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Weight and balance · flight 4 · N417NW"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Beaver on floats · max 3,370 lb · envelope 35.0–47.3 in"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "weight": {
+            "component": "stat",
+            "_label": "Total weight",
+            "value": 3265,
+            "_unit": "lb"
+          },
+          "margin": {
+            "component": "stat",
+            "_label": "Under max",
+            "value": 105,
+            "_unit": "lb"
+          },
+          "cg": {
+            "component": "stat",
+            "_label": "CG",
+            "value": 43.02,
+            "_unit": "in",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Stations and CG",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 760,
+              "height": 380
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "body": {
+                "component": "polyline",
+                "points": [
+                  [
+                    60,
+                    150
+                  ],
+                  [
+                    100,
+                    120
+                  ],
+                  [
+                    220,
+                    100
+                  ],
+                  [
+                    420,
+                    105
+                  ],
+                  [
+                    700,
+                    120
+                  ],
+                  [
+                    700,
+                    140
+                  ],
+                  [
+                    420,
+                    170
+                  ],
+                  [
+                    100,
+                    175
+                  ],
+                  [
+                    60,
+                    150
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2,
+                "fill": "{color.surface.raised}"
+              },
+              "fin": {
+                "component": "polyline",
+                "points": [
+                  [
+                    640,
+                    120
+                  ],
+                  [
+                    680,
+                    66
+                  ],
+                  [
+                    705,
+                    66
+                  ],
+                  [
+                    700,
+                    120
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2,
+                "fill": "{color.surface.raised}"
+              },
+              "float": {
+                "component": "rect",
+                "x": 80,
+                "y": 230,
+                "width": 480,
+                "height": 22,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.text.base}"
+              },
+              "strutA": {
+                "component": "line",
+                "points": [
+                  [
+                    180,
+                    172
+                  ],
+                  [
+                    180,
+                    230
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2
+              },
+              "strutB": {
+                "component": "line",
+                "points": [
+                  [
+                    420,
+                    170
+                  ],
+                  [
+                    420,
+                    230
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2
+              },
+              "axis": {
+                "component": "line",
+                "points": [
+                  [
+                    100,
+                    290
+                  ],
+                  [
+                    650,
+                    290
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "axisT": {
+                "component": "drawText",
+                "x": 100,
+                "y": 278,
+                "_text": "Arm from the firewall, in",
+                "fontSize": 10,
+                "fill": "{color.text.muted}"
+              },
+              "env": {
+                "component": "rect",
+                "x": 275,
+                "y": 284,
+                "width": 61.5,
+                "height": 12,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "cg": {
+                "component": "circle",
+                "cx": 315.1,
+                "cy": 290,
+                "r": 6,
+                "fill": "{color.accent.base}"
+              },
+              "cgT": {
+                "component": "drawText",
+                "x": 315.1,
+                "y": 336,
+                "_text": "CG 43.0 in",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "envT": {
+                "component": "drawText",
+                "x": 315.1,
+                "y": 354,
+                "_text": "Envelope 35.0–47.3 in",
+                "fontSize": 10.5,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "tk0": {
+                "component": "line",
+                "points": [
+                  [
+                    100,
+                    290
+                  ],
+                  [
+                    100,
+                    296
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "tkT0": {
+                "component": "drawText",
+                "x": 100,
+                "y": 310,
+                "_text": "0",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "tk20": {
+                "component": "line",
+                "points": [
+                  [
+                    200,
+                    290
+                  ],
+                  [
+                    200,
+                    296
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "tkT20": {
+                "component": "drawText",
+                "x": 200,
+                "y": 310,
+                "_text": "20",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "tk40": {
+                "component": "line",
+                "points": [
+                  [
+                    300,
+                    290
+                  ],
+                  [
+                    300,
+                    296
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "tkT40": {
+                "component": "drawText",
+                "x": 300,
+                "y": 310,
+                "_text": "40",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "tk60": {
+                "component": "line",
+                "points": [
+                  [
+                    400,
+                    290
+                  ],
+                  [
+                    400,
+                    296
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "tkT60": {
+                "component": "drawText",
+                "x": 400,
+                "y": 310,
+                "_text": "60",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "tk80": {
+                "component": "line",
+                "points": [
+                  [
+                    500,
+                    290
+                  ],
+                  [
+                    500,
+                    296
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "tkT80": {
+                "component": "drawText",
+                "x": 500,
+                "y": 310,
+                "_text": "80",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "tk100": {
+                "component": "line",
+                "points": [
+                  [
+                    600,
+                    290
+                  ],
+                  [
+                    600,
+                    296
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "tkT100": {
+                "component": "drawText",
+                "x": 600,
+                "y": 310,
+                "_text": "100",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "frontL": {
+                "component": "line",
+                "points": [
+                  [
+                    285,
+                    56
+                  ],
+                  [
+                    285,
+                    140
+                  ]
+                ],
+                "stroke": "{color.border.base}",
+                "strokeWidth": 1
+              },
+              "frontD": {
+                "component": "circle",
+                "cx": 285,
+                "cy": 140,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "frontT": {
+                "component": "drawText",
+                "x": 279,
+                "y": 64,
+                "_text": "Front · 345 lb",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "fuelL": {
+                "component": "line",
+                "points": [
+                  [
+                    340,
+                    16
+                  ],
+                  [
+                    340,
+                    140
+                  ]
+                ],
+                "stroke": "{color.border.base}",
+                "strokeWidth": 1
+              },
+              "fuelD": {
+                "component": "circle",
+                "cx": 340,
+                "cy": 140,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "fuelT": {
+                "component": "drawText",
+                "x": 346,
+                "y": 24,
+                "_text": "Fuel · 360 lb",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "start"
+              },
+              "rearL": {
+                "component": "line",
+                "points": [
+                  [
+                    465,
+                    36
+                  ],
+                  [
+                    465,
+                    140
+                  ]
+                ],
+                "stroke": "{color.border.base}",
+                "strokeWidth": 1
+              },
+              "rearD": {
+                "component": "circle",
+                "cx": 465,
+                "cy": 140,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "rearT": {
+                "component": "drawText",
+                "x": 459,
+                "y": 44,
+                "_text": "Rear · 310 lb",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "bagsL": {
+                "component": "line",
+                "points": [
+                  [
+                    575,
+                    56
+                  ],
+                  [
+                    575,
+                    140
+                  ]
+                ],
+                "stroke": "{color.border.base}",
+                "strokeWidth": 1
+              },
+              "bagsD": {
+                "component": "circle",
+                "cx": 575,
+                "cy": 140,
+                "r": 5,
+                "fill": "{color.accent.base}"
+              },
+              "bagsT": {
+                "component": "drawText",
+                "x": 581,
+                "y": 64,
+                "_text": "Baggage · 40 lb",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "start"
+              }
+            }
+          }
+        }
+      },
+      "stations": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "station": {
+            "_title": "Station",
+            "field": "station",
+            "width": "2fr"
+          },
+          "weight": {
+            "_title": "Lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "arm": {
+            "_title": "Arm, in",
+            "field": "arm",
+            "format": "number",
+            "align": "end"
+          },
+          "moment": {
+            "_title": "Moment, lb-in",
+            "field": "moment",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "station": "Empty aircraft",
+            "weight": 2210,
+            "arm": 38,
+            "moment": 83980
+          },
+          {
+            "id": "r2",
+            "station": "Pilot",
+            "weight": 180,
+            "arm": 37,
+            "moment": 6660
+          },
+          {
+            "id": "r3",
+            "station": "Front passenger",
+            "weight": 165,
+            "arm": 37,
+            "moment": 6105
+          },
+          {
+            "id": "r4",
+            "station": "Rear passengers",
+            "weight": 310,
+            "arm": 73,
+            "moment": 22630
+          },
+          {
+            "id": "r5",
+            "station": "Baggage",
+            "weight": 40,
+            "arm": 95,
+            "moment": 3800
+          },
+          {
+            "id": "r6",
+            "station": "Fuel, 60 gal",
+            "weight": 360,
+            "arm": 48,
+            "moment": 17280
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the load sheet",
+            "icon": "printer"
+          },
+          "sign": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign off the load",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Weight, margin and CG"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Aircraft, stations and CG scale"
+    },
+    {
+      "path": "children.stations.items",
+      "description": "Stations: records { id, station, weight, arm, moment }"
+    },
+    {
+      "path": "children.actions.children.sign.on.press",
+      "description": "Sign off the load"
+    }
+  ],
+  "summary": "A floatplane weight and balance: weights at each station, the total and the CG on the arm scale inside its envelope",
+  "category": "graphics",
+  "purposes": [
+    "work out a floatplane's weight and balance",
+    "check the center of gravity is inside its envelope",
+    "load seaplane passengers and bags by station"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4baa4b27550f2b5a50d3faf4f12c2e688549cd99732ed0bce86644eae8b39b0a"
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "@part": {
+    "id": "f7127725-2022-52f3-b29e-6e1f47b03587",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Qualification · Saturday safety class"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Range officer T. Pell · passing score 175 of 250"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "n": {
+            "component": "stat",
+            "_label": "Students",
+            "value": 6
+          },
+          "pass": {
+            "component": "stat",
+            "_label": "Passed",
+            "value": 5
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Average score",
+            "value": 207
+          }
+        }
+      },
+      "scores": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "s1": {
+            "_title": "Stage 1",
+            "field": "s1",
+            "format": "number",
+            "align": "end"
+          },
+          "s2": {
+            "_title": "Stage 2",
+            "field": "s2",
+            "format": "number",
+            "align": "end"
+          },
+          "s3": {
+            "_title": "Stage 3",
+            "field": "s3",
+            "format": "number",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Result",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "student": "A. Ferris",
+            "s1": 80,
+            "s2": 75,
+            "s3": 70,
+            "total": 225,
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "student": "J. Moreno",
+            "s1": 78,
+            "s2": 72,
+            "s3": 66,
+            "total": 216,
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "student": "K. Sato",
+            "s1": 70,
+            "s2": 62,
+            "s3": 58,
+            "total": 190,
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "student": "L. Brandt",
+            "s1": 82,
+            "s2": 79,
+            "s3": 74,
+            "total": 235,
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "student": "M. Okafor",
+            "s1": 74,
+            "s2": 70,
+            "s3": 61,
+            "total": 205,
+            "status": "Passed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "student": "R. Vance",
+            "s1": 58,
+            "s2": 52,
+            "s3": 58,
+            "total": 168,
+            "status": "Retest",
+            "tone": "danger"
+          }
+        ]
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "student": {
+            "component": "selectField",
+            "_label": "Student",
+            "options": {
+              "rv": {
+                "_label": "R. Vance"
+              }
+            },
+            "value": "rv"
+          },
+          "stage": {
+            "component": "selectField",
+            "_label": "Stage",
+            "options": {
+              "a": {
+                "_label": "Stage 1"
+              },
+              "b": {
+                "_label": "Stage 2"
+              },
+              "c": {
+                "_label": "Stage 3"
+              }
+            },
+            "value": "a"
+          },
+          "score": {
+            "component": "numberField",
+            "_label": "Score",
+            "value": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print certificates",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the scores",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Students, passed, average"
+    },
+    {
+      "path": "children.scores.items",
+      "description": "Scores: records { id, student, s1, s2, s3, total, status, tone }"
+    },
+    {
+      "path": "children.entry.children",
+      "description": "Student, stage, score"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the scores"
+    }
+  ],
+  "summary": "A firearms safety class's qualification scores: each student's target score by stage against the pass mark",
+  "category": "forms",
+  "purposes": [
+    "enter firearms safety class target scores",
+    "check firearms students against the passing score",
+    "print certificates for a firearms safety class"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:2c76511ff18a32792ef179d13346a17c82e56e647db12855a57600172a311df4"
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "948d017c-60ca-5997-9a01-a6550167ad41",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sample receiving · Friday 18 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 samples · received by T. Baptiste"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "4 received"
+          },
+          "warm": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 too warm"
+          },
+          "hold": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 over hold time"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "num": {
+            "_title": "Sample",
+            "field": "num"
+          },
+          "client": {
+            "_title": "Client",
+            "field": "client",
+            "width": "2fr"
+          },
+          "src": {
+            "_title": "Source",
+            "field": "src"
+          },
+          "tests": {
+            "_title": "Tests",
+            "field": "tests"
+          },
+          "time": {
+            "_title": "Time in",
+            "field": "time"
+          },
+          "temp": {
+            "_title": "Temp, °C",
+            "field": "temp",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "num": "26-1218-01",
+            "client": "Juniper Water District",
+            "src": "Distribution · Main and 4th",
+            "tests": "Total coliform",
+            "time": "08:10",
+            "temp": 3.2,
+            "status": "Received",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "num": "26-1218-02",
+            "client": "Juniper Water District",
+            "src": "Distribution · Mill Rd",
+            "tests": "Total coliform",
+            "time": "08:10",
+            "temp": 3.4,
+            "status": "Received",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "num": "26-1218-03",
+            "client": "Harbor Pointe HOA",
+            "src": "Pool",
+            "tests": "Chlorine, pH",
+            "time": "09:25",
+            "temp": 6.1,
+            "status": "Received",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "num": "26-1218-04",
+            "client": "Private well · 22 Orchard Ct",
+            "src": "Kitchen tap",
+            "tests": "Full well panel",
+            "time": "10:40",
+            "temp": 4.8,
+            "status": "Received",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "num": "26-1218-05",
+            "client": "Granger Feed",
+            "src": "Process water",
+            "tests": "Nitrate",
+            "time": "11:55",
+            "temp": 11.2,
+            "status": "Too warm",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "num": "26-1218-06",
+            "client": "Private well · 3 Fenn Rd",
+            "src": "Outside tap",
+            "tests": "Bacteria",
+            "time": "13:20",
+            "temp": 5,
+            "status": "Over hold time",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print labels",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Receive a sample",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Samples: records { id, num, client, src, tests, time, temp, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Receive a sample"
+    }
+  ],
+  "summary": "A water lab's sample receiving log: each sample with client, source, tests, time in, temperature and state",
+  "category": "data",
+  "purposes": [
+    "log water samples in at the lab counter",
+    "reject water samples too warm or past hold time",
+    "record chain of custody for water samples"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0f0d9e40c8d14e9d85b677dc0291591c47e943caebde5ca89158aa87fc746042"
+  }
+}

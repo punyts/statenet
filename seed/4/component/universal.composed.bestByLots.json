@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "52187729-27e7-599e-8faa-0d1bc5672355",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Best-by lots · Olivera Imports"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Warehouse count 15 Dec · sorted by best-by"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Lots",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Cases",
+            "value": 2050
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Short or sell first",
+            "value": 3
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "product": {
+            "_title": "Product",
+            "field": "product",
+            "width": "2fr"
+          },
+          "origin": {
+            "_title": "From",
+            "field": "origin"
+          },
+          "cases": {
+            "_title": "Cases",
+            "field": "cases",
+            "format": "number",
+            "align": "end"
+          },
+          "bestBy": {
+            "_title": "Best by",
+            "field": "bestBy"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "L-24081",
+            "product": "Panettone, 1 kg",
+            "origin": "Genoa",
+            "cases": 340,
+            "bestBy": "31 Jan 2027",
+            "status": "Sell first",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "lot": "L-24055",
+            "product": "Extra virgin olive oil, 1 l",
+            "origin": "Genoa",
+            "cases": 600,
+            "bestBy": "30 Sep 2028",
+            "status": "Fine",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "L-24102",
+            "product": "Feta in brine, 400 g",
+            "origin": "Piraeus",
+            "cases": 220,
+            "bestBy": "28 Feb 2027",
+            "status": "Fine",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "lot": "L-23990",
+            "product": "Cornichons, 380 g",
+            "origin": "Le Havre",
+            "cases": 480,
+            "bestBy": "15 Jan 2027",
+            "status": "Sell first",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "lot": "L-23912",
+            "product": "Smoked paprika, 75 g",
+            "origin": "Valencia",
+            "cases": 150,
+            "bestBy": "20 Dec 2026",
+            "status": "Short-dated",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "lot": "L-24017",
+            "product": "Thyme honey, 450 g",
+            "origin": "Piraeus",
+            "cases": 260,
+            "bestBy": "30 Jun 2028",
+            "status": "Fine",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the pick order",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark down a lot"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Lots, Cases, Short or sell first"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lots: records { id, lot, product, origin, cases, bestBy, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Mark down a lot"
+    }
+  ],
+  "summary": "An importer's lots by best-by date: product, origin, cases on hand and whether to sell first or mark down",
+  "category": "data",
+  "purposes": [
+    "sell imported food lots before their best-by date",
+    "find short-dated lots to mark down",
+    "rotate warehouse stock by best-by date"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f48d5e945b726bf281c1fdf7e71dedc4b5dc822995cddeb4277bf7ce5882868e"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "@part": {
+    "id": "5ff92872-b7c6-5720-8157-9f37c2c76066",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Weekly swaps · Thursday"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Little Cotton Diaper Service · 7 families"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Families",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Clean out",
+            "value": 560
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Soiled back",
+            "value": 548
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "family": {
+            "_title": "Family",
+            "field": "family",
+            "width": "2fr"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "clean": {
+            "_title": "Clean dropped",
+            "field": "clean",
+            "format": "number",
+            "align": "end"
+          },
+          "soiled": {
+            "_title": "Soiled back",
+            "field": "soiled",
+            "format": "number",
+            "align": "end"
+          },
+          "time": {
+            "_title": "Window",
+            "field": "time"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "family": "Amari",
+            "size": "Newborn",
+            "clean": 100,
+            "soiled": 96,
+            "time": "08:00–10:00",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "family": "Bergstrom",
+            "size": "Small",
+            "clean": 80,
+            "soiled": 80,
+            "time": "08:00–10:00",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "family": "Calloway",
+            "size": "Medium",
+            "clean": 70,
+            "soiled": 66,
+            "time": "10:00–12:00",
+            "status": "Done",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "family": "Duong",
+            "size": "Newborn",
+            "clean": 100,
+            "soiled": 100,
+            "time": "10:00–12:00",
+            "status": "Next",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "family": "Esposito",
+            "size": "Medium",
+            "clean": 70,
+            "soiled": 70,
+            "time": "12:00–14:00",
+            "status": "Booked",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "family": "Farouk",
+            "size": "Large",
+            "clean": 60,
+            "soiled": 56,
+            "time": "12:00–14:00",
+            "status": "Booked",
+            "tone": "neutral"
+          },
+          {
+            "id": "r7",
+            "family": "Gallagher",
+            "size": "Small",
+            "clean": 80,
+            "soiled": 80,
+            "time": "14:00–16:00",
+            "status": "Size up",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the route",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a swap",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Families, Clean out, Soiled back"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Swaps: records { id, family, size, clean, soiled, time, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log a swap"
+    }
+  ],
+  "summary": "A cloth diaper service's weekly swaps: each family's clean diapers dropped, soiled bag picked up and count",
+  "category": "data",
+  "purposes": [
+    "plan the weekly cloth diaper swap route",
+    "count clean and soiled cloth diapers by family",
+    "change a family's cloth diaper count as baby grows"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7ae5c5c506acb021a05a910e3d9fd3d32c93e86e4b9485a0676b03eb31df7f1a"
+  }
+}

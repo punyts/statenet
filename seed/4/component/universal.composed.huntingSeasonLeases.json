@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "70340b2c-6ffd-52d5-a666-4b7d06e7899e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Season leases · 2027"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "5 tracts · 1243 ac"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Tracts",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Acres",
+            "value": 1243
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Lease income",
+            "value": 34685,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tract": {
+            "_title": "Tract",
+            "field": "tract"
+          },
+          "ac": {
+            "_title": "Acres",
+            "field": "ac",
+            "format": "number",
+            "align": "end"
+          },
+          "who": {
+            "_title": "Lessee",
+            "field": "who",
+            "width": "2fr"
+          },
+          "hunters": {
+            "_title": "Hunters",
+            "field": "hunters",
+            "format": "number",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "State",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tract": "Pine Hollow",
+            "ac": 312,
+            "who": "Ridge Runner Club",
+            "hunters": 6,
+            "price": 9360,
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tract": "Cedar Bottoms",
+            "ac": 180,
+            "who": "T. Abara",
+            "hunters": 3,
+            "price": 4500,
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tract": "Lyle Creek",
+            "ac": 245,
+            "who": "Open",
+            "hunters": 4,
+            "price": 6125,
+            "status": "Listed",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "tract": "Nash Ridge",
+            "ac": 96,
+            "who": "K. Ibsen",
+            "hunters": 2,
+            "price": 2400,
+            "status": "Deposit due",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "tract": "Fenn Woods",
+            "ac": 410,
+            "who": "Stonefly Outfitters",
+            "hunters": 8,
+            "price": 12300,
+            "status": "Renewal sent",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a renewal",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "List a tract",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Tracts, Acres, Lease income"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Leases: records { id, tract, ac, who, hunters, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "List a tract"
+    }
+  ],
+  "summary": "Hunting leases by season: each tract with its acres, lessee, hunters allowed, price and state",
+  "category": "data",
+  "purposes": [
+    "list hunting leases by tract and season",
+    "see hunting tracts still open to lease",
+    "total hunting lease income for a season"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:969ceb841ced14728c57713ebb2cd31ba398c01417b335f08d559d85ffb7706b"
+  }
+}

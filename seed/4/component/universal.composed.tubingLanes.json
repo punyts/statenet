@@ -1,0 +1,474 @@
+{
+  "@part": {
+    "id": "06cb4985-fbce-5850-b5cd-7a3b3cd6ff8c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lane status · Frost Hollow tubing"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Saturday 9 Jan · 13:40 · snow surface packed"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "lanes": {
+            "component": "stat",
+            "_label": "Lanes",
+            "value": 6
+          },
+          "open": {
+            "component": "stat",
+            "_label": "Open",
+            "value": 4
+          },
+          "riders": {
+            "component": "stat",
+            "_label": "Riders on the hill",
+            "value": 86
+          },
+          "wait": {
+            "component": "stat",
+            "_label": "Lift wait",
+            "value": 12,
+            "_unit": "min"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Tubing hill",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 800,
+              "height": 400
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "hill": {
+                "component": "rect",
+                "x": 20,
+                "y": 20,
+                "width": 620,
+                "height": 360,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "deck": {
+                "component": "rect",
+                "x": 100,
+                "y": 30,
+                "width": 436,
+                "height": 36,
+                "fill": "{color.accent.soft}",
+                "stroke": "{color.accent.base}"
+              },
+              "deckT": {
+                "component": "drawText",
+                "x": 318,
+                "y": 53,
+                "_text": "Start deck · top of the hill",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "runout": {
+                "component": "rect",
+                "x": 100,
+                "y": 316,
+                "width": 436,
+                "height": 52,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "runoutT": {
+                "component": "drawText",
+                "x": 318,
+                "y": 346,
+                "_text": "Runout · catch fence",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "lift": {
+                "component": "rect",
+                "x": 572,
+                "y": 76,
+                "width": 30,
+                "height": 290,
+                "fill": "{color.accent.soft}",
+                "stroke": "{color.accent.base}"
+              },
+              "liftT": {
+                "component": "drawText",
+                "x": 587,
+                "y": 72,
+                "_text": "Lift",
+                "fontSize": 10.5,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ln0": {
+                "component": "rect",
+                "x": 100,
+                "y": 76,
+                "width": 56,
+                "height": 230,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "lt0": {
+                "component": "drawText",
+                "x": 128,
+                "y": 186,
+                "_text": "Lane 1",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ls0": {
+                "component": "drawText",
+                "x": 128,
+                "y": 204,
+                "_text": "Open",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "ln1": {
+                "component": "rect",
+                "x": 176,
+                "y": 76,
+                "width": 56,
+                "height": 230,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "lt1": {
+                "component": "drawText",
+                "x": 204,
+                "y": 186,
+                "_text": "Lane 2",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ls1": {
+                "component": "drawText",
+                "x": 204,
+                "y": 204,
+                "_text": "Open",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "ln2": {
+                "component": "rect",
+                "x": 252,
+                "y": 76,
+                "width": 56,
+                "height": 230,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "lt2": {
+                "component": "drawText",
+                "x": 280,
+                "y": 186,
+                "_text": "Lane 3",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ls2": {
+                "component": "drawText",
+                "x": 280,
+                "y": 204,
+                "_text": "Grooming",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "ln3": {
+                "component": "rect",
+                "x": 328,
+                "y": 76,
+                "width": 56,
+                "height": 230,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "lt3": {
+                "component": "drawText",
+                "x": 356,
+                "y": 186,
+                "_text": "Lane 4",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ls3": {
+                "component": "drawText",
+                "x": 356,
+                "y": 204,
+                "_text": "Open",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "ln4": {
+                "component": "rect",
+                "x": 404,
+                "y": 76,
+                "width": 56,
+                "height": 230,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}",
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "lt4": {
+                "component": "drawText",
+                "x": 432,
+                "y": 186,
+                "_text": "Lane 5",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ls4": {
+                "component": "drawText",
+                "x": 432,
+                "y": 204,
+                "_text": "Closed",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "ln5": {
+                "component": "rect",
+                "x": 480,
+                "y": 76,
+                "width": 56,
+                "height": 230,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "lt5": {
+                "component": "drawText",
+                "x": 508,
+                "y": 186,
+                "_text": "Lane 6",
+                "fontSize": 11,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "ls5": {
+                "component": "drawText",
+                "x": 508,
+                "y": 204,
+                "_text": "Open",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "legH": {
+                "component": "drawText",
+                "x": 660,
+                "y": 50,
+                "_text": "Lanes",
+                "fontSize": 13,
+                "fill": "{color.text.base}"
+              },
+              "kOpenS": {
+                "component": "rect",
+                "x": 660,
+                "y": 70,
+                "width": 14,
+                "height": 12,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "kOpenT": {
+                "component": "drawText",
+                "x": 682,
+                "y": 80,
+                "_text": "Open 4",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kGroomS": {
+                "component": "rect",
+                "x": 660,
+                "y": 96,
+                "width": 14,
+                "height": 12,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "kGroomT": {
+                "component": "drawText",
+                "x": 682,
+                "y": 106,
+                "_text": "Grooming 1",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kClosedS": {
+                "component": "rect",
+                "x": 660,
+                "y": 122,
+                "width": 14,
+                "height": 12,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}",
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "kClosedT": {
+                "component": "drawText",
+                "x": 682,
+                "y": 132,
+                "_text": "Closed 1",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "kLiftS": {
+                "component": "rect",
+                "x": 660,
+                "y": 148,
+                "width": 14,
+                "height": 12,
+                "fill": "{color.accent.soft}",
+                "stroke": "{color.accent.base}"
+              },
+              "kLiftT": {
+                "component": "drawText",
+                "x": 682,
+                "y": 158,
+                "_text": "Carpet lift",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "legA": {
+                "component": "drawText",
+                "x": 660,
+                "y": 200,
+                "_text": "Lanes 400 ft",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "legB": {
+                "component": "drawText",
+                "x": 660,
+                "y": 222,
+                "_text": "One rider a tube",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Lane 5 closed",
+        "_text": "Ice in the runout; the groomer reopens it after the 14:00 session."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "groom": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send the groomer",
+            "icon": "send"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Update lane status",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Lanes, open, riders and wait"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "Lanes and lift"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Update lane status"
+    }
+  ],
+  "summary": "A snow tubing hill's lanes: the start deck, each lane open, grooming or closed, the runout and the carpet lift",
+  "category": "graphics",
+  "purposes": [
+    "see which snow tubing lanes are open right now",
+    "close a tubing lane for grooming or ice",
+    "brief tubing hill attendants on lane status"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cfa29d9d59d6f965a55c506d06fd46b1cb33483312ccb00720ca23056a7e7ebc"
+  }
+}

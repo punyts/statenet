@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "0a576e1d-3b1c-5c3b-8ab8-38a6975ae952",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Look-back · Margaret Thale"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "60 months to Jan 2027 · from bank and title records"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Transfers",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Gifts and donations",
+            "value": 22900,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "To explain",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "when": {
+            "_title": "When",
+            "field": "when"
+          },
+          "what": {
+            "_title": "Transfer",
+            "field": "what",
+            "width": "2fr"
+          },
+          "how": {
+            "_title": "How",
+            "field": "how"
+          },
+          "amt": {
+            "_title": "Amount",
+            "field": "amt",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Class",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "when": "Feb 2022",
+            "what": "Gift to grandson",
+            "how": "Check",
+            "amt": 12000,
+            "status": "Gift",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "when": "Jun 2022",
+            "what": "Car to daughter",
+            "how": "Title transfer",
+            "amt": 8500,
+            "status": "Gift",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "when": "Nov 2023",
+            "what": "Church pledge",
+            "how": "Check",
+            "amt": 2400,
+            "status": "Donation",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "when": "Mar 2024",
+            "what": "Roof repair on own home",
+            "how": "Card",
+            "amt": 14800,
+            "status": "Paid for value",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "when": "Aug 2025",
+            "what": "Prepaid funeral contract",
+            "how": "Check",
+            "amt": 9200,
+            "status": "Paid for value",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "when": "Jan 2026",
+            "what": "Cash withdrawals, monthly",
+            "how": "ATM",
+            "amt": 6000,
+            "status": "To explain",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Ask the client about a transfer",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a transfer",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Transfers, Gifts and donations, To explain"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Transfers: records { id, when, what, how, amt, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a transfer"
+    }
+  ],
+  "summary": "A long-term care look-back: each transfer of assets in the past five years with its amount and how it is classed",
+  "category": "data",
+  "purposes": [
+    "list asset transfers in a care look-back period",
+    "see transfers a client still has to explain",
+    "total gifts made within the look-back"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:a7e5f4f79b0ac825f8a6bbef77a76f2d6455718afed99128108c3017e5e46056"
+  }
+}

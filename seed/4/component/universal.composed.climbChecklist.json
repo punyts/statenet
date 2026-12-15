@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "a444423b-ea26-55a1-b099-1acb26341c17",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Climb checklist · Hilltop site 0417"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ridgeline Telecom install · climbers J. Pike and R. Soto"
+          }
+        }
+      },
+      "gear": {
+        "component": "card",
+        "_title": "Gear",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "g1": {
+            "component": "checkField",
+            "_label": "Harness inspected, in date",
+            "checked": true
+          },
+          "g2": {
+            "component": "checkField",
+            "_label": "Double lanyards and positioning lanyard",
+            "checked": true
+          },
+          "g3": {
+            "component": "checkField",
+            "_label": "Controlled descent kit at the base",
+            "checked": true
+          },
+          "g4": {
+            "component": "checkField",
+            "_label": "Radios checked",
+            "checked": true
+          }
+        }
+      },
+      "site": {
+        "component": "card",
+        "_title": "Site",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "s1": {
+            "component": "checkField",
+            "_label": "Rescue plan reviewed with the crew",
+            "checked": true
+          },
+          "s2": {
+            "component": "checkField",
+            "_label": "RF power-down confirmed by each carrier",
+            "checked": false
+          },
+          "s3": {
+            "component": "checkField",
+            "_label": "Weather and wind under 30 mph",
+            "checked": true
+          },
+          "s4": {
+            "component": "checkField",
+            "_label": "Drop zone taped off",
+            "checked": true
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Waiting on one power-down",
+        "_text": "Brightline Mobile has not confirmed its sectors are off at 160 ft."
+      },
+      "sign": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "lead": {
+            "component": "selectField",
+            "_label": "Lead climber",
+            "options": {
+              "jp": {
+                "_label": "J. Pike"
+              },
+              "rs": {
+                "_label": "R. Soto"
+              }
+            },
+            "value": "jp"
+          },
+          "time": {
+            "component": "textField",
+            "_label": "Climb at",
+            "value": "09:30"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "go": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Sign off the climb",
+            "icon": "signature"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.gear.children",
+      "description": "Gear checks"
+    },
+    {
+      "path": "children.site.children",
+      "description": "Site checks"
+    },
+    {
+      "path": "children.alert",
+      "description": "What still holds the climb"
+    },
+    {
+      "path": "children.sign.children",
+      "description": "Lead and time"
+    },
+    {
+      "path": "children.actions.children.go.on.press",
+      "description": "Sign off the climb"
+    }
+  ],
+  "summary": "A tower climb checklist: rescue plan, harness and lanyard checks, RF exposure and the crew sign-off before climbing",
+  "category": "forms",
+  "purposes": [
+    "check climbing gear before a tower climb",
+    "confirm RF power-down before climbing a tower",
+    "sign off a tower crew before the climb"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:91668fb1aecefa6364c25db70f8d13075f6b27b74467b70dd943f4517c81412c"
+  }
+}

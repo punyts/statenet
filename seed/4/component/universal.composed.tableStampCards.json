@@ -1,0 +1,244 @@
+{
+  "@part": {
+    "id": "0c992cbb-cb1d-5980-aa7c-1c9b3209f6e2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Table T4 · Golden Lotus"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "8 seated · card opened 11:05"
+          }
+        }
+      },
+      "stamps": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "count": {
+            "_title": "Dishes",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "total": {
+            "_title": "Total",
+            "field": "total",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "size": "Small",
+            "price": 4.5,
+            "count": 5,
+            "total": 22.5
+          },
+          {
+            "id": "r2",
+            "size": "Medium",
+            "price": 5.75,
+            "count": 6,
+            "total": 34.5
+          },
+          {
+            "id": "r3",
+            "size": "Large",
+            "price": 7.25,
+            "count": 3,
+            "total": 21.75
+          },
+          {
+            "id": "r4",
+            "size": "Special",
+            "price": 9.5,
+            "count": 2,
+            "total": 19
+          },
+          {
+            "id": "r5",
+            "size": "Kitchen order",
+            "price": 12,
+            "count": 1,
+            "total": 12
+          }
+        ]
+      },
+      "add": {
+        "component": "card",
+        "_title": "Stamp a dish",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "pick": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "grid",
+              "cols": 3,
+              "gap": "md",
+              "collapseBelow": "md"
+            },
+            "children": {
+              "size": {
+                "component": "selectField",
+                "_label": "Size",
+                "options": {
+                  "s": {
+                    "_label": "Small"
+                  },
+                  "m": {
+                    "_label": "Medium"
+                  },
+                  "l": {
+                    "_label": "Large"
+                  },
+                  "sp": {
+                    "_label": "Special"
+                  }
+                },
+                "value": "m"
+              },
+              "count": {
+                "component": "numberField",
+                "_label": "Dishes",
+                "value": 1
+              },
+              "cart": {
+                "component": "selectField",
+                "_label": "Cart",
+                "options": {
+                  "a": {
+                    "_label": "A · steamer"
+                  },
+                  "b": {
+                    "_label": "B · fried"
+                  },
+                  "c": {
+                    "_label": "C · dessert"
+                  }
+                },
+                "value": "a"
+              }
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "dishes": {
+            "component": "stat",
+            "_label": "Dishes",
+            "value": 17
+          },
+          "tea": {
+            "component": "stat",
+            "_label": "Tea, per guest",
+            "value": 2,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "bill": {
+            "component": "stat",
+            "_label": "Bill before tax",
+            "value": 125.75,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "stamp": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Stamp",
+            "icon": "check"
+          },
+          "bill": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the bill",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.stamps.items",
+      "description": "Stamps: records { id, size, price, count, total }"
+    },
+    {
+      "path": "children.add.children",
+      "description": "The dish being stamped"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Dishes, tea and bill"
+    },
+    {
+      "path": "children.actions.children.bill.on.press",
+      "description": "Print the bill"
+    }
+  ],
+  "summary": "A dim sum table's stamp card: dishes taken from the carts stamped by size, the count of each and the bill",
+  "category": "forms",
+  "purposes": [
+    "stamp dim sum dishes on a table's card by size",
+    "total a dim sum bill from the stamp card",
+    "move a dim sum stamp card to a merged table"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0fad4d2841e3a8ce5f4bfee5e935f842afe4aabf133cfa8d0386e9960d3f2db3"
+  }
+}

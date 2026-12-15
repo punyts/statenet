@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "52c10a17-5122-583e-aadd-3b3e7ffbc126",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Build stages · Erikson Log Homes"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 homes in progress"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "yard": {
+            "_title": "Log yard"
+          },
+          "walls": {
+            "_title": "Walls"
+          },
+          "roof": {
+            "_title": "Roof"
+          },
+          "chink": {
+            "_title": "Chinking"
+          },
+          "finish": {
+            "_title": "Finish"
+          }
+        },
+        "records": [
+          {
+            "id": "h1",
+            "column": "yard",
+            "title": "Petrie · 1,800 sq ft",
+            "detail": "Logs peeled, drying",
+            "badge": "Spring start",
+            "tone": "neutral"
+          },
+          {
+            "id": "h2",
+            "column": "walls",
+            "title": "Erikson cabin",
+            "detail": "Course 10 of 12",
+            "badge": "Crew A",
+            "tone": "warning"
+          },
+          {
+            "id": "h3",
+            "column": "walls",
+            "title": "Lakeview lodge",
+            "detail": "Course 4 of 14",
+            "badge": "Crew B",
+            "tone": "info"
+          },
+          {
+            "id": "h4",
+            "column": "roof",
+            "title": "Halvorsen",
+            "detail": "Ridge beam set",
+            "badge": "Crew C",
+            "tone": "info"
+          },
+          {
+            "id": "h5",
+            "column": "chink",
+            "title": "Dunmore",
+            "detail": "East and south walls",
+            "badge": "Due 20 Dec",
+            "tone": "warning"
+          },
+          {
+            "id": "h6",
+            "column": "finish",
+            "title": "Becker",
+            "detail": "Stain coat 2, settling jacks set",
+            "badge": "Walkthrough",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a home",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Homes: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a home"
+    }
+  ],
+  "summary": "A log home builder's board: homes by stage from log yard to wall raising, roof, chinking and finish",
+  "category": "data",
+  "purposes": [
+    "move log homes through build stages",
+    "see which log home crews are on which job",
+    "plan chinking and settling for log homes"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3793fc1422e666c9934596ec39db1da7ddf1ff78bd445988813af0167a30d59a"
+  }
+}

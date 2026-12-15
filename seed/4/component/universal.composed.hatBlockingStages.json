@@ -1,0 +1,182 @@
+{
+  "@part": {
+    "id": "bf05657f-6de1-5b27-bc7e-f1af4310dd02",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Workroom · Wren Street Millinery"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 hats in the workroom"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "block": {
+            "_title": "Blocking"
+          },
+          "dry": {
+            "_title": "Drying"
+          },
+          "brim": {
+            "_title": "Brim"
+          },
+          "trim": {
+            "_title": "Trim"
+          },
+          "fit": {
+            "_title": "Fitting"
+          }
+        },
+        "records": [
+          {
+            "id": "h1",
+            "column": "block",
+            "title": "H-58 · fedora",
+            "detail": "Fur felt, steamed onto 57 long oval",
+            "badge": "Commission",
+            "tone": "info"
+          },
+          {
+            "id": "h2",
+            "column": "dry",
+            "title": "H-55 · cloche",
+            "detail": "Wool felt · overnight",
+            "badge": "Stock",
+            "tone": "neutral"
+          },
+          {
+            "id": "h3",
+            "column": "dry",
+            "title": "H-56 · boater",
+            "detail": "Sinamay · stiffened",
+            "badge": "Wedding 20 Dec",
+            "tone": "warning"
+          },
+          {
+            "id": "h4",
+            "column": "brim",
+            "title": "H-54 · homburg",
+            "detail": "Brim curled, edge bound",
+            "badge": "Commission",
+            "tone": "info"
+          },
+          {
+            "id": "h5",
+            "column": "trim",
+            "title": "H-53 · pillbox",
+            "detail": "Veil and silk flowers",
+            "badge": "Wedding 20 Dec",
+            "tone": "warning"
+          },
+          {
+            "id": "h6",
+            "column": "fit",
+            "title": "H-51 · trilby",
+            "detail": "Fitting 17 Dec 14:00",
+            "badge": "Ready",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a hat",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Hats: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Start a hat"
+    }
+  ],
+  "summary": "A milliner's workroom board: hats by stage from blocking and drying to brim, trim and fitting",
+  "category": "data",
+  "purposes": [
+    "move hats from blocking to trimming",
+    "see which hats are drying on their blocks",
+    "plan hat fittings with clients"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e752cdbc7855cc63f27e4f9ead1192934be54e5e904829080cf68f313631b963"
+  }
+}

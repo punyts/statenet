@@ -1,0 +1,509 @@
+{
+  "@part": {
+    "id": "ce91a798-7110-5a3f-8a5a-2b8b10c85bce",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Spray route · Thursday"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Ash and Birch streets · truck 2 · L. Fenn"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "d": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "4 sprayed"
+          },
+          "u": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 due"
+          },
+          "k": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 skipped"
+          }
+        }
+      },
+      "map": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Route",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 720,
+              "height": 360
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "ash": {
+                "component": "line",
+                "points": [
+                  [
+                    20,
+                    110
+                  ],
+                  [
+                    700,
+                    110
+                  ]
+                ],
+                "stroke": "{color.surface.sunken}",
+                "strokeWidth": 16
+              },
+              "birch": {
+                "component": "line",
+                "points": [
+                  [
+                    20,
+                    250
+                  ],
+                  [
+                    700,
+                    250
+                  ]
+                ],
+                "stroke": "{color.surface.sunken}",
+                "strokeWidth": 16
+              },
+              "cedar": {
+                "component": "line",
+                "points": [
+                  [
+                    230,
+                    20
+                  ],
+                  [
+                    230,
+                    340
+                  ]
+                ],
+                "stroke": "{color.surface.sunken}",
+                "strokeWidth": 16
+              },
+              "dale": {
+                "component": "line",
+                "points": [
+                  [
+                    500,
+                    20
+                  ],
+                  [
+                    500,
+                    340
+                  ]
+                ],
+                "stroke": "{color.surface.sunken}",
+                "strokeWidth": 16
+              },
+              "route": {
+                "component": "polyline",
+                "points": [
+                  [
+                    20,
+                    110
+                  ],
+                  [
+                    230,
+                    110
+                  ],
+                  [
+                    230,
+                    250
+                  ],
+                  [
+                    500,
+                    250
+                  ],
+                  [
+                    500,
+                    110
+                  ],
+                  [
+                    700,
+                    110
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 3,
+                "fill": "transparent",
+                "dash": [
+                  8,
+                  5
+                ]
+              },
+              "y1": {
+                "component": "rect",
+                "x": 60,
+                "y": 40,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yl1": {
+                "component": "drawText",
+                "x": 95,
+                "y": 71,
+                "_text": "1",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "y2": {
+                "component": "rect",
+                "x": 300,
+                "y": 40,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yl2": {
+                "component": "drawText",
+                "x": 335,
+                "y": 71,
+                "_text": "2",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "y3": {
+                "component": "rect",
+                "x": 560,
+                "y": 40,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "yl3": {
+                "component": "drawText",
+                "x": 595,
+                "y": 71,
+                "_text": "3",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "y4": {
+                "component": "rect",
+                "x": 60,
+                "y": 150,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yl4": {
+                "component": "drawText",
+                "x": 95,
+                "y": 181,
+                "_text": "4",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "y5": {
+                "component": "rect",
+                "x": 140,
+                "y": 150,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.success.soft}",
+                "stroke": "{color.success.base}"
+              },
+              "yl5": {
+                "component": "drawText",
+                "x": 175,
+                "y": 181,
+                "_text": "5",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "y6": {
+                "component": "rect",
+                "x": 330,
+                "y": 150,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "yl6": {
+                "component": "drawText",
+                "x": 365,
+                "y": 181,
+                "_text": "6",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "y7": {
+                "component": "rect",
+                "x": 560,
+                "y": 150,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "yl7": {
+                "component": "drawText",
+                "x": 595,
+                "y": 181,
+                "_text": "7",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "y8": {
+                "component": "rect",
+                "x": 330,
+                "y": 280,
+                "width": 70,
+                "height": 50,
+                "fill": "{color.danger.soft}",
+                "stroke": "{color.danger.base}"
+              },
+              "yl8": {
+                "component": "drawText",
+                "x": 365,
+                "y": 311,
+                "_text": "8",
+                "fontSize": 14,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "shop": {
+                "component": "circle",
+                "cx": 22,
+                "cy": 110,
+                "r": 6,
+                "fill": "{color.accent.base}"
+              },
+              "lShop": {
+                "component": "drawText",
+                "x": 28,
+                "y": 136,
+                "_text": "Shop",
+                "fontSize": 10,
+                "fill": "{color.text.base}"
+              },
+              "lAsh": {
+                "component": "drawText",
+                "x": 640,
+                "y": 134,
+                "_text": "Ash Street",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "lBirch": {
+                "component": "drawText",
+                "x": 120,
+                "y": 276,
+                "_text": "Birch Street",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "lCedar": {
+                "component": "drawText",
+                "x": 240,
+                "y": 340,
+                "_text": "Cedar Avenue",
+                "fontSize": 10,
+                "fill": "{color.text.muted}"
+              },
+              "lDale": {
+                "component": "drawText",
+                "x": 510,
+                "y": 340,
+                "_text": "Dale Avenue",
+                "fontSize": 10,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "yards": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "stop": {
+            "_title": "Yard",
+            "field": "stop"
+          },
+          "addr": {
+            "_title": "Address",
+            "field": "addr",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "stop": "1",
+            "addr": "12 Ash Street",
+            "status": "Sprayed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "stop": "2",
+            "addr": "40 Ash Street",
+            "status": "Sprayed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "stop": "3",
+            "addr": "71 Ash Street",
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "stop": "4",
+            "addr": "9 Birch Street",
+            "status": "Sprayed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "stop": "5",
+            "addr": "15 Birch Street",
+            "status": "Sprayed",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "stop": "6",
+            "addr": "33 Birch Street",
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "stop": "7",
+            "addr": "58 Birch Street",
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r8",
+            "stop": "8",
+            "addr": "6 Cedar Avenue",
+            "status": "Skipped · dog in yard",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "skip": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Skip a yard"
+          },
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark sprayed",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Yards by state"
+    },
+    {
+      "path": "children.map.children.plan.children",
+      "description": "The streets and yards"
+    },
+    {
+      "path": "children.yards.items",
+      "description": "Yards: records { id, stop, addr, status, tone }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Mark sprayed"
+    }
+  ],
+  "summary": "A mosquito spray route: the yards on this week's streets, sprayed, due or skipped, and the order the truck drives them",
+  "category": "graphics",
+  "purposes": [
+    "drive the weekly mosquito spray route by yard",
+    "see which yards are still due a barrier spray",
+    "note yards skipped on a mosquito route and why"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:45ea6ad7c557daac9d4f7c427ec2b4179406277fd394edfbdc46baf0d3faf75b"
+  }
+}

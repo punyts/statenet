@@ -1,0 +1,190 @@
+{
+  "@part": {
+    "id": "7ef17720-ead0-5349-b246-1c1c664de3dc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Robot builds"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Winter league · meet on 16 Jan · 7 teams"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "design": {
+            "_title": "Design"
+          },
+          "build": {
+            "_title": "Build"
+          },
+          "wire": {
+            "_title": "Wiring"
+          },
+          "code": {
+            "_title": "Code"
+          },
+          "test": {
+            "_title": "Test"
+          }
+        },
+        "records": [
+          {
+            "id": "b1",
+            "column": "design",
+            "title": "Team Gearheads",
+            "detail": "Drive base sketch",
+            "tag": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "b2",
+            "column": "build",
+            "title": "Team Sparks",
+            "detail": "Arm needs a stronger gear",
+            "tag": "Help",
+            "tone": "warning"
+          },
+          {
+            "id": "b3",
+            "column": "build",
+            "title": "Team Bolt",
+            "detail": "Chassis cut",
+            "tag": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "b4",
+            "column": "wire",
+            "title": "Team Circuit Owls",
+            "detail": "Motor controller swapped",
+            "tag": "Waiting on part",
+            "tone": "warning"
+          },
+          {
+            "id": "b5",
+            "column": "code",
+            "title": "Team Pixel",
+            "detail": "Line follower tuning",
+            "tag": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "b6",
+            "column": "code",
+            "title": "Team Rover Kids",
+            "detail": "Autonomous routine",
+            "tag": "On track",
+            "tone": "success"
+          },
+          {
+            "id": "b7",
+            "column": "test",
+            "title": "Team Torque",
+            "detail": "Scored 140 in practice",
+            "tag": "Ready",
+            "tone": "info"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.tag",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a team",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Teams: records { id, column, title, detail, tag, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a team"
+    }
+  ],
+  "summary": "Robot league teams on a board by build stage: design, build, wiring, code and test, with each team's next step",
+  "category": "data",
+  "purposes": [
+    "move robot league teams through build stages",
+    "see which robot teams are stuck on wiring",
+    "get robot teams ready for a competition"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ca15c6357d619525b65672c42b66257420d1162defefb90c1d2068523914c6ca"
+  }
+}

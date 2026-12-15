@@ -1,0 +1,266 @@
+{
+  "@part": {
+    "id": "ef9a7da2-b2cf-5961-abc8-d7adbf0069ef",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Recital costumes · spring recitals"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Pirouette dancewear · 3 studios"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "studio": {
+            "component": "selectField",
+            "_label": "Studio",
+            "options": {
+              "all": {
+                "_label": "All studios"
+              },
+              "star": {
+                "_label": "Starlight Dance"
+              },
+              "motion": {
+                "_label": "Motion Arts"
+              },
+              "pointe": {
+                "_label": "Pointe Academy"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Classes",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Costumes",
+            "value": 62
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Value",
+            "value": 3270,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "studio": {
+            "_title": "Studio",
+            "field": "studio"
+          },
+          "cls": {
+            "_title": "Class",
+            "field": "cls"
+          },
+          "costume": {
+            "_title": "Costume",
+            "field": "costume",
+            "width": "2fr"
+          },
+          "sizes": {
+            "_title": "Sizes",
+            "field": "sizes",
+            "width": "2fr"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "each": {
+            "_title": "Each",
+            "field": "each",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "studio": "Starlight Dance",
+            "cls": "Tiny Tots ballet",
+            "costume": "Pink tutu dress",
+            "sizes": "Child S 6 · M 4 · L 2",
+            "count": 12,
+            "each": 34,
+            "status": "Ordered",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "studio": "Starlight Dance",
+            "cls": "Jazz 2",
+            "costume": "Sequin jazz set",
+            "sizes": "Child M 5 · L 6 · XL 3",
+            "count": 14,
+            "each": 52,
+            "status": "Received",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "studio": "Starlight Dance",
+            "cls": "Senior lyrical",
+            "costume": "Chiffon dress, teal",
+            "sizes": "Adult XS 3 · S 4 · M 2",
+            "count": 9,
+            "each": 68,
+            "status": "Sizes due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "studio": "Motion Arts",
+            "cls": "Hip hop teens",
+            "costume": "Cargo pants and crop top",
+            "sizes": "Adult S 6 · M 5",
+            "count": 11,
+            "each": 46,
+            "status": "Ordered",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "studio": "Motion Arts",
+            "cls": "Tap 1",
+            "costume": "Vest and bow tie set",
+            "sizes": "Child S 4 · M 4",
+            "count": 8,
+            "each": 38,
+            "status": "Received",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "studio": "Pointe Academy",
+            "cls": "Ballet 4",
+            "costume": "Romantic tutu, white",
+            "sizes": "Adult XS 5 · S 3",
+            "count": 8,
+            "each": 89,
+            "status": "Backordered",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Email the studios",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a class order",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Classes, Costumes, Value"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Class orders: records { id, studio, cls, costume, sizes, count, each, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a class order"
+    }
+  ],
+  "summary": "Recital costume orders by dance studio and class: costume, sizes, count, price and order state",
+  "category": "data",
+  "purposes": [
+    "order recital costumes for each dance class",
+    "collect costume sizes from dance studios",
+    "track recital costumes on backorder"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7b674dd8ded4b9ce5f87421c2d0ced683da86ef12692aafa2db06f84196a9f62"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "dbf4706d-636a-5fda-88bd-85f5325f6d9e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "New patient intake"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "First visit booked 18 Dec · 60 minutes"
+          }
+        }
+      },
+      "who": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Name",
+            "value": ""
+          },
+          "born": {
+            "component": "textField",
+            "_label": "Date of birth",
+            "value": ""
+          },
+          "phone": {
+            "component": "textField",
+            "_label": "Phone",
+            "value": ""
+          }
+        }
+      },
+      "reason": {
+        "component": "textareaField",
+        "_label": "What brings you in",
+        "rows": 3,
+        "value": ""
+      },
+      "meds": {
+        "component": "textareaField",
+        "_label": "Medicines and supplements you take now",
+        "rows": 3,
+        "value": ""
+      },
+      "allergies": {
+        "component": "textField",
+        "_label": "Allergies",
+        "value": ""
+      },
+      "life": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "sleep": {
+            "component": "selectField",
+            "_label": "Sleep",
+            "options": {
+              "good": {
+                "_label": "Sleep well"
+              },
+              "some": {
+                "_label": "Some trouble"
+              },
+              "poor": {
+                "_label": "Poor sleep"
+              }
+            }
+          },
+          "stress": {
+            "component": "selectField",
+            "_label": "Stress",
+            "options": {
+              "low": {
+                "_label": "Low"
+              },
+              "mid": {
+                "_label": "Moderate"
+              },
+              "high": {
+                "_label": "High"
+              }
+            }
+          },
+          "activity": {
+            "component": "selectField",
+            "_label": "Exercise",
+            "options": {
+              "none": {
+                "_label": "Rarely"
+              },
+              "some": {
+                "_label": "1–2 days a week"
+              },
+              "most": {
+                "_label": "3 or more days"
+              }
+            }
+          }
+        }
+      },
+      "consent": {
+        "component": "card",
+        "_title": "Consent",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "I agree to share my records with my primary care doctor",
+            "checked": false
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "I have read the clinic's privacy notice",
+            "checked": false
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Submit the intake",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.who.children",
+      "description": "Name, birth date, phone"
+    },
+    {
+      "path": "children.reason.value",
+      "description": "Reason for the visit"
+    },
+    {
+      "path": "children.meds.value",
+      "description": "Medicines and supplements"
+    },
+    {
+      "path": "children.allergies.value",
+      "description": "Allergies"
+    },
+    {
+      "path": "children.life.children",
+      "description": "Sleep, stress, exercise"
+    },
+    {
+      "path": "children.consent.children",
+      "description": "Consents"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Submit the intake"
+    }
+  ],
+  "summary": "A naturopathic clinic's new patient intake: contact, reason for the visit, current medicines, allergies and lifestyle",
+  "category": "forms",
+  "purposes": [
+    "take a new naturopathic patient's intake",
+    "list current medicines and supplements at intake",
+    "record sleep, diet and stress before a first visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6c93e99ddac179137ea1a761f6b88e3ef55c152bc5c3d39a9fa70c72622b0277"
+  }
+}
