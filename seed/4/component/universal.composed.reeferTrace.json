@@ -1,0 +1,234 @@
+{
+  "@part": {
+    "id": "5efd0c13-4c0f-5318-bf35-4413eb4787b7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Load R-22814 · fresh produce"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Salinas to Denver · setpoint 34 °F · unit 4412"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "set": {
+            "component": "stat",
+            "_label": "Setpoint",
+            "value": 34,
+            "_unit": "°F"
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Average",
+            "value": 34.8,
+            "_unit": "°F",
+            "fractionDigits": 1
+          },
+          "max": {
+            "component": "stat",
+            "_label": "Highest",
+            "value": 38.2,
+            "_unit": "°F",
+            "fractionDigits": 1
+          },
+          "over": {
+            "component": "stat",
+            "_label": "Hours over 36 °F",
+            "value": 1,
+            "_unit": "h"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "hour",
+        "_title": "Return air by hour",
+        "min": 30,
+        "series": {
+          "temp": {
+            "field": "temp",
+            "_label": "Return air °F"
+          },
+          "set": {
+            "field": "set",
+            "_label": "Setpoint"
+          }
+        },
+        "records": [
+          {
+            "id": "h0",
+            "hour": "06:00",
+            "temp": 35.1,
+            "set": 34
+          },
+          {
+            "id": "h2",
+            "hour": "08:00",
+            "temp": 34.4,
+            "set": 34
+          },
+          {
+            "id": "h4",
+            "hour": "10:00",
+            "temp": 34.2,
+            "set": 34
+          },
+          {
+            "id": "h6",
+            "hour": "12:00",
+            "temp": 34,
+            "set": 34
+          },
+          {
+            "id": "h8",
+            "hour": "14:00",
+            "temp": 38.2,
+            "set": 34
+          },
+          {
+            "id": "h10",
+            "hour": "16:00",
+            "temp": 34.9,
+            "set": 34
+          },
+          {
+            "id": "h12",
+            "hour": "18:00",
+            "temp": 34.1,
+            "set": 34
+          },
+          {
+            "id": "h14",
+            "hour": "20:00",
+            "temp": 33.9,
+            "set": 34
+          },
+          {
+            "id": "h16",
+            "hour": "22:00",
+            "temp": 34,
+            "set": 34
+          }
+        ]
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Door open at the fuel stop",
+        "_text": "Return air reached 38.2 °F at 14:00 with the doors open 12 minutes for a seal check, and was back to 34.9 °F by 16:00."
+      },
+      "events": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "event": {
+            "_title": "Event",
+            "field": "event",
+            "width": "2fr"
+          },
+          "temp": {
+            "_title": "Return air",
+            "field": "temp"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "06:00",
+            "event": "Loaded at Salinas, pulp 34 °F",
+            "temp": "35.1 °F"
+          },
+          {
+            "id": "r2",
+            "time": "14:00",
+            "event": "Doors opened for a seal check, Green River",
+            "temp": "38.2 °F"
+          },
+          {
+            "id": "r3",
+            "time": "22:00",
+            "event": "Arrived Denver, pulp 34 °F",
+            "temp": "34.0 °F"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the trace to the receiver",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Setpoint, average, highest, hours over"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Hours: records { id, hour, temp, set }"
+    },
+    {
+      "path": "children.events.items",
+      "description": "Events: records { id, time, event, temp }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the trace"
+    }
+  ],
+  "summary": "A refrigerated load's temperature trace: return air against the setpoint each hour from pickup to delivery, with doors",
+  "category": "data",
+  "purposes": [
+    "chart a reefer trailer's temperature over a load",
+    "show a receiver the cold chain held in transit",
+    "find hours a reefer load ran over its setpoint"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:15b6b9e43c54cbcd78e0e6632536ec9afbe20e98a4f74e67a49089c687306afb"
+  }
+}

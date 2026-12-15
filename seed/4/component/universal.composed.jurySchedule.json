@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "a39ebb4b-e433-5490-96e7-cf93a7b64d76",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Thursday 17 Dec · winter juries · 3 rooms"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a jury",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-17",
+        "key": "id",
+        "resourceField": "room",
+        "categoryField": "kind",
+        "_resource": "Room",
+        "resources": {
+          "hall": {
+            "_label": "Recital hall"
+          },
+          "rm204": {
+            "_label": "Room 204"
+          },
+          "rm210": {
+            "_label": "Room 210"
+          }
+        },
+        "records": [
+          {
+            "id": "j1",
+            "room": "hall",
+            "title": "L. Moreau · piano",
+            "kind": "piano",
+            "start": "2026-12-17T09:00",
+            "end": "2026-12-17T09:20"
+          },
+          {
+            "id": "j2",
+            "room": "hall",
+            "title": "E. Tanaka · piano",
+            "kind": "piano",
+            "start": "2026-12-17T09:20",
+            "end": "2026-12-17T09:40"
+          },
+          {
+            "id": "j3",
+            "room": "hall",
+            "title": "Panel break",
+            "kind": "break",
+            "start": "2026-12-17T09:40",
+            "end": "2026-12-17T10:00"
+          },
+          {
+            "id": "j4",
+            "room": "hall",
+            "title": "R. Castillo · piano",
+            "kind": "piano",
+            "start": "2026-12-17T10:00",
+            "end": "2026-12-17T10:20"
+          },
+          {
+            "id": "j5",
+            "room": "rm204",
+            "title": "H. Lind · violin",
+            "kind": "strings",
+            "start": "2026-12-17T09:00",
+            "end": "2026-12-17T09:15"
+          },
+          {
+            "id": "j6",
+            "room": "rm204",
+            "title": "A. Okafor · cello",
+            "kind": "strings",
+            "start": "2026-12-17T09:15",
+            "end": "2026-12-17T09:30"
+          },
+          {
+            "id": "j7",
+            "room": "rm204",
+            "title": "B. Ivers · viola",
+            "kind": "strings",
+            "start": "2026-12-17T09:45",
+            "end": "2026-12-17T10:00"
+          },
+          {
+            "id": "j8",
+            "room": "rm210",
+            "title": "M. Duarte · voice",
+            "kind": "voice",
+            "start": "2026-12-17T09:30",
+            "end": "2026-12-17T09:45"
+          },
+          {
+            "id": "j9",
+            "room": "rm210",
+            "title": "G. Sato · voice",
+            "kind": "voice",
+            "start": "2026-12-17T09:45",
+            "end": "2026-12-17T10:00"
+          }
+        ]
+      },
+      "panels": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "room": {
+            "_title": "Room",
+            "field": "room"
+          },
+          "panel": {
+            "_title": "Faculty panel",
+            "field": "panel",
+            "width": "2fr"
+          },
+          "pianist": {
+            "_title": "Accompanist",
+            "field": "pianist"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "room": "Recital hall",
+            "panel": "Dr. Ferrand, Prof. Ilyas, Prof. Brun",
+            "pianist": "None, solo"
+          },
+          {
+            "id": "r2",
+            "room": "Room 204",
+            "panel": "Prof. Kade, Dr. Whitcombe",
+            "pianist": "J. Arden"
+          },
+          {
+            "id": "r3",
+            "room": "Room 210",
+            "panel": "Dr. Solberg, Prof. Ma",
+            "pianist": "P. Novak"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Jury slots: records { id, room, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rooms"
+    },
+    {
+      "path": "children.panels.items",
+      "description": "Panels by room: records { id, room, panel, pianist }"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a jury"
+    }
+  ],
+  "summary": "End-of-term jury slots by room and time: each student's instrument, accompanist and the faculty panel",
+  "category": "data",
+  "purposes": [
+    "schedule end-of-term music juries by room",
+    "book an accompanist for each jury slot",
+    "see which faculty panel hears each jury"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:370cc4f98809ad4e37a41c6b639a23fb6ead74887c031de8566d85f42b5828e0"
+  }
+}

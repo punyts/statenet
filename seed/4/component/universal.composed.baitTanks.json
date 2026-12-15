@@ -1,0 +1,257 @@
+{
+  "@part": {
+    "id": "0f370b1e-990b-577f-8066-ae40c1cb69cc",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bait tanks"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Friday 06:10 · opened by L. Ferris"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "tanks": {
+            "component": "stat",
+            "_label": "Tanks",
+            "value": 4
+          },
+          "low": {
+            "component": "stat",
+            "_label": "Low",
+            "value": 1
+          },
+          "checked": {
+            "component": "stat",
+            "_label": "Water checked",
+            "value": 4
+          }
+        }
+      },
+      "cards": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "card",
+            "_title": "Tank 1 · fathead minnows",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "count": {
+                "component": "stat",
+                "_label": "On hand",
+                "value": 18,
+                "_unit": "dozen"
+              },
+              "temp": {
+                "component": "stat",
+                "_label": "Water",
+                "value": 54,
+                "_unit": "°F"
+              },
+              "oxy": {
+                "component": "stat",
+                "_label": "Oxygen",
+                "value": 8.2,
+                "_unit": "mg/L",
+                "fractionDigits": 1
+              },
+              "state": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "Good"
+              }
+            }
+          },
+          "t2": {
+            "component": "card",
+            "_title": "Tank 2 · golden shiners",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "count": {
+                "component": "stat",
+                "_label": "On hand",
+                "value": 4,
+                "_unit": "dozen"
+              },
+              "temp": {
+                "component": "stat",
+                "_label": "Water",
+                "value": 55,
+                "_unit": "°F"
+              },
+              "oxy": {
+                "component": "stat",
+                "_label": "Oxygen",
+                "value": 7.6,
+                "_unit": "mg/L",
+                "fractionDigits": 1
+              },
+              "state": {
+                "component": "badge",
+                "tone": "warning",
+                "_text": "Reorder"
+              }
+            }
+          },
+          "t3": {
+            "component": "card",
+            "_title": "Tank 3 · leeches",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "count": {
+                "component": "stat",
+                "_label": "On hand",
+                "value": 3,
+                "_unit": "lb"
+              },
+              "temp": {
+                "component": "stat",
+                "_label": "Water",
+                "value": 50,
+                "_unit": "°F"
+              },
+              "oxy": {
+                "component": "stat",
+                "_label": "Oxygen",
+                "value": 8.8,
+                "_unit": "mg/L",
+                "fractionDigits": 1
+              },
+              "state": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "Good"
+              }
+            }
+          },
+          "t4": {
+            "component": "card",
+            "_title": "Cooler · nightcrawlers",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "count": {
+                "component": "stat",
+                "_label": "On hand",
+                "value": 30,
+                "_unit": "flats"
+              },
+              "temp": {
+                "component": "stat",
+                "_label": "Cooler",
+                "value": 41,
+                "_unit": "°F"
+              },
+              "bed": {
+                "component": "text",
+                "textRole": "caption",
+                "_text": "Bedding damp"
+              },
+              "state": {
+                "component": "badge",
+                "tone": "success",
+                "_text": "Good"
+              }
+            }
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Shiners low for the weekend",
+        "_text": "4 dozen golden shiners left. The supplier delivers Saturday at 07:00 if ordered by noon."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "log": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Log a water check"
+          },
+          "order": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Order bait",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Tanks, low, checked"
+    },
+    {
+      "path": "children.cards.children",
+      "description": "The tanks"
+    },
+    {
+      "path": "children.actions.children.order.on.press",
+      "description": "Order bait"
+    }
+  ],
+  "summary": "A tackle shop's live bait by tank: what is in each, count on hand, water temperature and oxygen, and what to reorder",
+  "category": "data",
+  "purposes": [
+    "see live bait on hand in each tank",
+    "log water temperature and oxygen in bait tanks",
+    "reorder live bait before the weekend"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9854fe81ea236d77bc5b62d580ff4c691b60e1ae0cd1c55374c33b1eca10d9d7"
+  }
+}

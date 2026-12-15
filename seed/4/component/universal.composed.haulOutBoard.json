@@ -1,0 +1,151 @@
+{
+  "@part": {
+    "id": "adaed6be-5a2f-5904-968c-3fdeaea3d2b6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Friday 18 Dec · high water 10:42 (6.1 ft) · low 16:55 (0.4 ft)"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a haul-out",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-18",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "resources": {
+          "lift": {
+            "_label": "Travel lift"
+          },
+          "wash": {
+            "_label": "Wash pad"
+          },
+          "tide": {
+            "_label": "Tide"
+          }
+        },
+        "records": [
+          {
+            "id": "h1",
+            "res": "tide",
+            "title": "Rising · deep draft OK",
+            "kind": "tide",
+            "start": "2026-12-18T07:30",
+            "end": "2026-12-18T12:30"
+          },
+          {
+            "id": "h6",
+            "res": "tide",
+            "title": "Low · under 2 ft",
+            "kind": "lowwater",
+            "start": "2026-12-18T14:30",
+            "end": "2026-12-18T18:00"
+          },
+          {
+            "id": "h2",
+            "res": "lift",
+            "title": "Haul · Sea Lark · 5 ft draft",
+            "kind": "haul",
+            "start": "2026-12-18T08:30",
+            "end": "2026-12-18T09:30"
+          },
+          {
+            "id": "h3",
+            "res": "lift",
+            "title": "Launch · Wind Dancer",
+            "kind": "launch",
+            "start": "2026-12-18T10:00",
+            "end": "2026-12-18T11:00"
+          },
+          {
+            "id": "h4",
+            "res": "lift",
+            "title": "Haul · Driftwood · 3 ft draft",
+            "kind": "haul",
+            "start": "2026-12-18T11:30",
+            "end": "2026-12-18T12:30"
+          },
+          {
+            "id": "h5",
+            "res": "wash",
+            "title": "Pressure wash · Sea Lark",
+            "kind": "wash",
+            "start": "2026-12-18T09:30",
+            "end": "2026-12-18T10:30"
+          },
+          {
+            "id": "h7",
+            "res": "wash",
+            "title": "Pressure wash · Driftwood",
+            "kind": "wash",
+            "start": "2026-12-18T12:30",
+            "end": "2026-12-18T13:30"
+          }
+        ]
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Low water at 16:55",
+        "_text": "No hauls of boats drawing over 2 ft between 14:30 and 18:00."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Hauls, launches and tides: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.alert",
+      "description": "A tide warning"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a haul-out"
+    }
+  ],
+  "summary": "A boatyard haul-out board by tide: the travel lift's hauls and launches for the day around high and low water",
+  "category": "data",
+  "purposes": [
+    "schedule boat haul-outs around the tide",
+    "see the travel lift's launches today",
+    "move a haul-out when the tide is too low"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bd48eadc373050fc209572613a0d9d62f941e681f4bf07a32cfda1e9c0c92845"
+  }
+}

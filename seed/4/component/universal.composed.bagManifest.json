@@ -1,0 +1,259 @@
+{
+  "@part": {
+    "id": "85bea20d-ea85-58ec-b985-395672a3bc35",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bag manifest · route 12"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Truck AT-07 · Tuesday 15 Dec · seals checked at each stop"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "leg": {
+            "component": "selectField",
+            "_label": "Leg",
+            "options": {
+              "pick": {
+                "_label": "Pickups"
+              },
+              "drop": {
+                "_label": "Deliveries"
+              },
+              "all": {
+                "_label": "All bags"
+              }
+            },
+            "value": "pick",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Bags",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Declared",
+            "value": 186400,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Signed for",
+            "value": 5
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "seal": {
+            "_title": "Seal",
+            "field": "seal"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer",
+            "width": "2fr"
+          },
+          "kind": {
+            "_title": "Contents",
+            "field": "kind"
+          },
+          "declared": {
+            "_title": "Declared",
+            "field": "declared",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "signer": {
+            "_title": "Signed by",
+            "field": "signer"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "seal": "SL-448102",
+            "customer": "Harbor Savings",
+            "kind": "Deposit",
+            "declared": 62500,
+            "signer": "M. Delgado",
+            "status": "In vault",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "seal": "SL-448103",
+            "customer": "Harbor Savings",
+            "kind": "Coin",
+            "declared": 4800,
+            "signer": "M. Delgado",
+            "status": "In vault",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "seal": "SL-448117",
+            "customer": "Corner Market",
+            "kind": "Deposit",
+            "declared": 18250,
+            "signer": "K. Fenn",
+            "status": "On truck",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "seal": "SL-448118",
+            "customer": "Pell Pharmacy",
+            "kind": "Deposit",
+            "declared": 22900,
+            "signer": "K. Fenn",
+            "status": "On truck",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "seal": "SL-448119",
+            "customer": "Pell Pharmacy",
+            "kind": "Checks",
+            "declared": 9650,
+            "signer": "K. Fenn",
+            "status": "On truck",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "seal": "SL-448120",
+            "customer": "Fieldstone Mall",
+            "kind": "Deposit",
+            "declared": 41300,
+            "signer": "—",
+            "status": "Next stop",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "seal": "SL-448121",
+            "customer": "Union Credit",
+            "kind": "Change order",
+            "declared": 27000,
+            "signer": "—",
+            "status": "To deliver",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Report a broken seal"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Scan a bag",
+            "icon": "scan"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Bags, Declared, Signed for"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Bags: records { id, seal, customer, kind, declared, signer, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Scan a bag"
+    }
+  ],
+  "summary": "An armored truck's bag manifest: each sealed bag's number, customer, declared amount and who signed for it",
+  "category": "data",
+  "purposes": [
+    "list the sealed cash bags on an armored truck",
+    "match declared bag amounts to the vault receipt",
+    "record who signed for each cash bag"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f9a1286295817c64f75badd8e27430ef67b25d750ee8913f35a28dcfd8a18c1"
+  }
+}

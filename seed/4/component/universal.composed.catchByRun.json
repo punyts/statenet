@@ -1,0 +1,242 @@
+{
+  "@part": {
+    "id": "7df16645-8559-5c1b-9540-684ccd664998",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Catch by run · December"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bayou Teche ponds · 640 traps · line 6 skipped 15 Dec"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "pond": {
+            "component": "selectField",
+            "_label": "Pond",
+            "options": {
+              "all": {
+                "_label": "All ponds"
+              },
+              "north": {
+                "_label": "North pond"
+              },
+              "mid": {
+                "_label": "Middle pond"
+              },
+              "south": {
+                "_label": "South pond"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Sacks",
+            "value": 46
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Pounds",
+            "value": 1610,
+            "_unit": "lb"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Per trap run on 15 Dec",
+            "value": 2.5,
+            "fractionDigits": 1,
+            "_unit": "lb"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "pond": {
+            "_title": "Pond",
+            "field": "pond"
+          },
+          "lines": {
+            "_title": "Lines",
+            "field": "lines"
+          },
+          "sacks": {
+            "_title": "Sacks",
+            "field": "sacks",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Pounds",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "perTrap": {
+            "_title": "Per trap",
+            "field": "perTrap"
+          },
+          "bait": {
+            "_title": "Bait",
+            "field": "bait"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "15 Dec",
+            "pond": "North pond",
+            "lines": "1, 2",
+            "sacks": 16,
+            "lb": 560,
+            "perTrap": "2.3 lb",
+            "bait": "Pogy"
+          },
+          {
+            "id": "r2",
+            "date": "15 Dec",
+            "pond": "Middle pond",
+            "lines": "3, 4",
+            "sacks": 18,
+            "lb": 630,
+            "perTrap": "2.9 lb",
+            "bait": "Pellets"
+          },
+          {
+            "id": "r3",
+            "date": "15 Dec",
+            "pond": "South pond",
+            "lines": "5",
+            "sacks": 6,
+            "lb": 210,
+            "perTrap": "2.3 lb",
+            "bait": "Pogy"
+          },
+          {
+            "id": "r4",
+            "date": "14 Dec",
+            "pond": "North pond",
+            "lines": "1, 2",
+            "sacks": 3,
+            "lb": 105,
+            "perTrap": "0.4 lb",
+            "bait": "Pellets"
+          },
+          {
+            "id": "r5",
+            "date": "14 Dec",
+            "pond": "Middle pond",
+            "lines": "3, 4",
+            "sacks": 3,
+            "lb": 105,
+            "perTrap": "0.5 lb",
+            "bait": "Pellets"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Sell to the buyer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a run",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Sacks, Pounds, Per trap run on 15 Dec"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Runs: records { id, date, pond, lines, sacks, lb, perTrap, bait }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a run"
+    }
+  ],
+  "summary": "Crawfish catch by run: sacks and pounds from each pond and line, pounds per trap and the bait used",
+  "category": "data",
+  "purposes": [
+    "record the crawfish catch of each run",
+    "compare crawfish pounds per trap by pond",
+    "see which crawfish bait catches best"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:15064c85ae34f80bac9fa9ee229c4c0e957e74838e740ebbac081f3fa72838b7"
+  }
+}

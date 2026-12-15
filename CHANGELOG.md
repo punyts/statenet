@@ -1,6 +1,21 @@
 # Changelog
 
 ## Unreleased
+- **A hundred and thirty-four composed parts for a seventh hundred businesses.** The library seed adds the
+  screens of the seventh hundred businesses in the catalog: forms and entries (`gradeOut`, `stillRuns`, `plateTuning`,
+  `unitTally`, `colorOrder`, `tradeInGrading`, `dishAim`, `rescueReport`, `repoCondition`, `endScores`), documents
+  (`blendSheet`, `stitchOut`, `benefitEstimate`, `placementSlip`, `rateIndication`, `haccpPoints`, `mediationAgenda`,
+  `termsSheet`, `homeStudyChecklist`, `skillSheet`), charts (`storageTemps`, `chillHours`, `smokehouseLog`,
+  `springLoadTest`, `reeferTrace`, `sizeRun`, `fittingResults`, `drawSchedule`, `coverageReport`, `radonResult`,
+  `spirometry`, `tympanogram`, `licenseHours`, `sweatEquity`, `bloodSupply`, `fryPlan`, `scaleHouseTickets`), lists,
+  boards and calendars (`hullerReceipts`, `violinBench`, `riderBoard`, `bestByList`, `shotBoard`, `pitchTracker`,
+  `petClaims`, `virtualWaitingRoom`, `benefitClaims`, `procedureBoard`, `courtBookings`, `counterQueue`) and drawings
+  and maps (`shakeMap`, `flightPens`, `trapLines`, `panelNesting`, `trussProfile`, `crateDrawing`, `hoopPlacement`,
+  `flatPattern`, `armoredStops`, `truckLoadPlan`, `stowagePlan`, `tireRackMap`, `paperCutDown`, `bayPlanogram`,
+  `roomMeasure`, `tinWall`, `sheetIndex`, `programLayers`, `exchangeTimeline`, `boothPlan`, `facadeSurvey`, `beamCheck`,
+  `soundingsMap`, `registerPlan`, `jointCount`, `pocketChart`, `puttingCourse`, `preserveFields`, `houseTourRoute`,
+  `boatLineups`, `curlingDraw`, `glampMap`, `boatYardMap`, `lashMap`, `landfillCells`).
+  Test: `test/library.test.ts`, `test/libraryTake.test.ts`.
 - **A remote stateui-mcp gets the server's search tools.** `/agent/tools` lists `data_search`, `data_similar` and
   `knowledge_search` beside the workspace's tools, as the edge's own agent has them. Covered by statenet-server's
   `src/server/search.test.ts`.

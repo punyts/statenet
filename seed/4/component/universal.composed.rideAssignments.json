@@ -1,0 +1,219 @@
+{
+  "@part": {
+    "id": "ac9d56d2-4ddd-52ad-ac1e-e059f227a4b8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ride assignments · Morning ride 09:00"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Aspen loop · 2 hours · wrangler: Dusty Coleman"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Riders",
+            "value": 7
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Beginners",
+            "value": 3
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Horses resting",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "guest": {
+            "_title": "Guest",
+            "field": "guest",
+            "width": "2fr"
+          },
+          "level": {
+            "_title": "Level",
+            "field": "level"
+          },
+          "weight": {
+            "_title": "Weight",
+            "field": "weight"
+          },
+          "horse": {
+            "_title": "Horse",
+            "field": "horse"
+          },
+          "note": {
+            "_title": "Horse note",
+            "field": "note",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Fit",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "guest": "Ellen Marsh",
+            "level": "Beginner",
+            "weight": "140 lb",
+            "horse": "Biscuit",
+            "note": "Steady, follows the line",
+            "status": "Good match",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "guest": "Sam Marsh, 10",
+            "level": "Beginner",
+            "weight": "75 lb",
+            "horse": "Pepper",
+            "note": "Kids' pony, led on a rope",
+            "status": "Good match",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "guest": "Raj Patel",
+            "level": "Intermediate",
+            "weight": "180 lb",
+            "horse": "Dakota",
+            "note": "Forward, likes to trot",
+            "status": "Good match",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "guest": "Greta Holm",
+            "level": "Advanced",
+            "weight": "130 lb",
+            "horse": "Comet",
+            "note": "Green, needs a firm hand",
+            "status": "Good match",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "guest": "Luis Ortega",
+            "level": "Intermediate",
+            "weight": "210 lb",
+            "horse": "Moose",
+            "note": "Big draft cross",
+            "status": "Good match",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "guest": "Nina Ortega",
+            "level": "Beginner",
+            "weight": "125 lb",
+            "horse": "Sundance",
+            "note": "Spooks at water",
+            "status": "Swap horse",
+            "tone": "warning"
+          },
+          {
+            "id": "r7",
+            "guest": "Paul Hart",
+            "level": "Advanced",
+            "weight": "170 lb",
+            "horse": "Ranger",
+            "note": "Lead horse",
+            "status": "Good match",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Swap a horse"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Post the assignments",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Riders, Beginners, Horses resting"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Riders: records { id, guest, level, weight, horse, note, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Post the assignments"
+    }
+  ],
+  "summary": "Dude ranch ride assignments: each guest matched to a horse for the ride, by riding level, and the wrangler",
+  "category": "data",
+  "purposes": [
+    "match ranch guests to horses for a trail ride",
+    "pair beginner riders with calm ranch horses",
+    "see which wrangler leads each ranch ride"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fb9f6d26f6662ba776835e6a30fc1390fd81f844a47b7f7f758ebecc55cf2093"
+  }
+}

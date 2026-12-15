@@ -1,0 +1,251 @@
+{
+  "@part": {
+    "id": "d73b9b31-73e6-57cc-b3bd-a0869cad1425",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cut list · order W-3307"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 windows · vinyl casement and slider · saw 2"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "profile": {
+            "component": "selectField",
+            "_label": "Profile",
+            "options": {
+              "all": {
+                "_label": "All profiles"
+              },
+              "frame": {
+                "_label": "Frame 3250"
+              },
+              "sash": {
+                "_label": "Sash 3410"
+              },
+              "mull": {
+                "_label": "Mullion 3600"
+              },
+              "bead": {
+                "_label": "Glazing bead 3820"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Pieces",
+            "value": 40
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Profiles",
+            "value": 4
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Bar stock",
+            "value": 18,
+            "_unit": "bars"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "window": {
+            "_title": "Window",
+            "field": "window"
+          },
+          "profile": {
+            "_title": "Profile",
+            "field": "profile"
+          },
+          "piece": {
+            "_title": "Piece",
+            "field": "piece"
+          },
+          "length": {
+            "_title": "Length",
+            "field": "length"
+          },
+          "mitre": {
+            "_title": "Mitre",
+            "field": "mitre"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "window": "W1 · casement 36 × 48",
+            "profile": "Frame 3250",
+            "piece": "Head and sill",
+            "length": "36 1/8 in",
+            "mitre": "45° both ends",
+            "qty": 2
+          },
+          {
+            "id": "r2",
+            "window": "W1 · casement 36 × 48",
+            "profile": "Frame 3250",
+            "piece": "Jambs",
+            "length": "48 1/8 in",
+            "mitre": "45° both ends",
+            "qty": 2
+          },
+          {
+            "id": "r3",
+            "window": "W1 · casement 36 × 48",
+            "profile": "Sash 3410",
+            "piece": "Sash rails",
+            "length": "33 3/8 in",
+            "mitre": "45° both ends",
+            "qty": 2
+          },
+          {
+            "id": "r4",
+            "window": "W1 · casement 36 × 48",
+            "profile": "Sash 3410",
+            "piece": "Sash stiles",
+            "length": "45 3/8 in",
+            "mitre": "45° both ends",
+            "qty": 2
+          },
+          {
+            "id": "r5",
+            "window": "W2–W5 · slider 60 × 36",
+            "profile": "Frame 3250",
+            "piece": "Head, sill, jambs",
+            "length": "60 1/8 · 36 1/8 in",
+            "mitre": "45° both ends",
+            "qty": 16
+          },
+          {
+            "id": "r6",
+            "window": "W2–W5 · slider 60 × 36",
+            "profile": "Mullion 3600",
+            "piece": "Interlock",
+            "length": "33 1/2 in",
+            "mitre": "Square",
+            "qty": 4
+          },
+          {
+            "id": "r7",
+            "window": "W6 · picture 48 × 48",
+            "profile": "Glazing bead 3820",
+            "piece": "Beads",
+            "length": "45 3/4 in",
+            "mitre": "45° both ends",
+            "qty": 12
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send to the saw",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print labels",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Pieces, Profiles, Bar stock"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Pieces: records { id, window, profile, piece, length, mitre, qty }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Print labels"
+    }
+  ],
+  "summary": "A window cut list: frame and sash pieces by profile for each window, with lengths, mitre and quantity",
+  "category": "data",
+  "purposes": [
+    "cut window frame and sash profiles to length",
+    "group window pieces by profile for the saw",
+    "check a window cut list against the order"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e4b1cc6c0fd74c9114b7277c98c12aee3f6e6e9a565a46f15b421a40304c7e10"
+  }
+}

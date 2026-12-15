@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "97930599-d6cb-59dc-989b-517ed56450ea",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Spirometry · D. Whitford"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tested 14 Dec · 3 acceptable efforts · for review by the pulmonologist"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "fev1": {
+            "component": "stat",
+            "_label": "FEV1, % predicted",
+            "value": 0.68,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "fvc": {
+            "component": "stat",
+            "_label": "FVC, % predicted",
+            "value": 0.86,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "ratio": {
+            "component": "stat",
+            "_label": "FEV1/FVC",
+            "value": 0.62,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "change": {
+            "component": "stat",
+            "_label": "FEV1 change after",
+            "value": 0.14,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "measure",
+        "_title": "Litres, measured against predicted",
+        "min": 0,
+        "series": {
+          "pre": {
+            "field": "pre",
+            "_label": "Before"
+          },
+          "post": {
+            "field": "post",
+            "_label": "After bronchodilator"
+          },
+          "pred": {
+            "field": "pred",
+            "_label": "Predicted"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "measure": "FEV1",
+            "pre": 2.1,
+            "post": 2.4,
+            "pred": 3.1
+          },
+          {
+            "id": "m2",
+            "measure": "FVC",
+            "pre": 3.4,
+            "post": 3.6,
+            "pred": 3.95
+          }
+        ]
+      },
+      "values": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "measure": {
+            "_title": "Measure",
+            "field": "measure"
+          },
+          "pre": {
+            "_title": "Before, L",
+            "field": "pre",
+            "format": "number",
+            "align": "end"
+          },
+          "post": {
+            "_title": "After, L",
+            "field": "post",
+            "format": "number",
+            "align": "end"
+          },
+          "pred": {
+            "_title": "Predicted, L",
+            "field": "pred",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "measure": "FEV1",
+            "pre": 2.1,
+            "post": 2.4,
+            "pred": 3.1
+          },
+          {
+            "id": "r2",
+            "measure": "FVC",
+            "pre": 3.4,
+            "post": 3.6,
+            "pred": 3.95
+          },
+          {
+            "id": "r3",
+            "measure": "PEF",
+            "pre": 5.2,
+            "post": 5.9,
+            "pred": 7.4
+          }
+        ]
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Technician note",
+        "rows": 2,
+        "value": "Good effort and repeatable. Patient coughed on effort 2, discarded."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for interpretation",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "FEV1 and FVC % predicted, ratio, change"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Measures: records { id, measure, pre, post, pred }"
+    },
+    {
+      "path": "children.values.items",
+      "description": "Values: records { id, measure, pre, post, pred }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for interpretation"
+    }
+  ],
+  "summary": "A spirometry result against predicted values: FEV1, FVC and their ratio charted, before and after a bronchodilator",
+  "category": "data",
+  "purposes": [
+    "compare spirometry results with predicted values",
+    "chart FEV1 and FVC before and after bronchodilator",
+    "review a lung function test before the visit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:08be5e432a019aea7003928a2d4fd61865fafe3bf043d03f671817595e6feebe"
+  }
+}

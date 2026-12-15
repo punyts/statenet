@@ -1,0 +1,267 @@
+{
+  "@part": {
+    "id": "d86076ec-ffdb-5b7e-97b6-551b2b820a99",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pallet lots"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bought at auction and from returns · 6 lots this month"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "state": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "all": {
+                "_label": "All lots"
+              },
+              "open": {
+                "_label": "Being sorted"
+              },
+              "sell": {
+                "_label": "On the floor"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Lots",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Cost",
+            "value": 4310,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Sold so far",
+            "value": 3870,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "source": {
+            "_title": "Source",
+            "field": "source",
+            "width": "2fr"
+          },
+          "contents": {
+            "_title": "Contents",
+            "field": "contents",
+            "width": "2fr"
+          },
+          "cost": {
+            "_title": "Cost",
+            "field": "cost",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "items": {
+            "_title": "Items",
+            "field": "items",
+            "format": "number",
+            "align": "end"
+          },
+          "sold": {
+            "_title": "Sold",
+            "field": "sold",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "PL-221",
+            "source": "County auction",
+            "contents": "Office chairs",
+            "cost": 600,
+            "items": 24,
+            "sold": 1440,
+            "status": "Sold out",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "lot": "PL-224",
+            "source": "Store returns",
+            "contents": "Small kitchen appliances",
+            "cost": 850,
+            "items": 61,
+            "sold": 1220,
+            "status": "On the floor",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "lot": "PL-225",
+            "source": "Store returns",
+            "contents": "Bedding and towels",
+            "cost": 420,
+            "items": 88,
+            "sold": 640,
+            "status": "On the floor",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "lot": "PL-227",
+            "source": "School district",
+            "contents": "Steel shelving",
+            "cost": 300,
+            "items": 18,
+            "sold": 570,
+            "status": "On the floor",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "lot": "PL-229",
+            "source": "Store returns",
+            "contents": "Tools, mixed",
+            "cost": 1240,
+            "items": 0,
+            "sold": 0,
+            "status": "Being sorted",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "lot": "PL-230",
+            "source": "Freight claim",
+            "contents": "Patio furniture",
+            "cost": 900,
+            "items": 0,
+            "sold": 0,
+            "status": "Arriving",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Price a lot"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Receive a pallet",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Lots, Cost, Sold so far"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lots: records { id, lot, source, contents, cost, items, sold, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Receive a pallet"
+    }
+  ],
+  "summary": "A surplus store's pallet lots: where each came from, what is on it, the cost, items counted and its sale state",
+  "category": "data",
+  "purposes": [
+    "track surplus pallets bought by the lot",
+    "count and price the items on a surplus pallet",
+    "see what each surplus lot cost against its sales"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8bc01b2b785ee599957461f80af0ae8a780af47a0fe00e83486b2a3f99d2bbbc"
+  }
+}

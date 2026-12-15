@@ -1,0 +1,270 @@
+{
+  "@part": {
+    "id": "704c113d-9209-542a-aa63-bfad7ea6c656",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fry plan · Saturday 19 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Fryer on 03:30 · doors 06:00"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "dozens": {
+            "component": "stat",
+            "_label": "Dozens to fry",
+            "value": 66
+          },
+          "last": {
+            "component": "stat",
+            "_label": "Sold last Saturday",
+            "value": 61,
+            "_unit": "dozen"
+          },
+          "batches": {
+            "component": "stat",
+            "_label": "Batches",
+            "value": 3
+          }
+        }
+      },
+      "plan": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "variety": {
+            "_title": "Variety",
+            "field": "variety",
+            "width": "2fr"
+          },
+          "b1": {
+            "_title": "03:30",
+            "field": "b1",
+            "format": "number",
+            "align": "end"
+          },
+          "b2": {
+            "_title": "05:00",
+            "field": "b2",
+            "format": "number",
+            "align": "end"
+          },
+          "b3": {
+            "_title": "08:00",
+            "field": "b3",
+            "format": "number",
+            "align": "end"
+          },
+          "tot": {
+            "_title": "Dozens",
+            "field": "tot",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "variety": "Glazed raised",
+            "b1": 10,
+            "b2": 6,
+            "b3": 4,
+            "tot": 20
+          },
+          {
+            "id": "r2",
+            "variety": "Chocolate iced",
+            "b1": 5,
+            "b2": 3,
+            "b3": 2,
+            "tot": 10
+          },
+          {
+            "id": "r3",
+            "variety": "Old-fashioned",
+            "b1": 6,
+            "b2": 4,
+            "b3": 0,
+            "tot": 10
+          },
+          {
+            "id": "r4",
+            "variety": "Apple fritter",
+            "b1": 4,
+            "b2": 2,
+            "b3": 2,
+            "tot": 8
+          },
+          {
+            "id": "r5",
+            "variety": "Maple bar",
+            "b1": 4,
+            "b2": 2,
+            "b3": 0,
+            "tot": 6
+          },
+          {
+            "id": "r6",
+            "variety": "Jelly filled",
+            "b1": 4,
+            "b2": 2,
+            "b3": 0,
+            "tot": 6
+          },
+          {
+            "id": "r7",
+            "variety": "Cruller",
+            "b1": 4,
+            "b2": 2,
+            "b3": 0,
+            "tot": 6
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "variety",
+        "_title": "Dozens planned against last Saturday",
+        "min": 0,
+        "series": {
+          "plan": {
+            "field": "plan",
+            "_label": "Planned"
+          },
+          "sold": {
+            "field": "sold",
+            "_label": "Sold last Saturday"
+          }
+        },
+        "records": [
+          {
+            "id": "v1",
+            "variety": "Glazed",
+            "plan": 20,
+            "sold": 19
+          },
+          {
+            "id": "v2",
+            "variety": "Chocolate",
+            "plan": 10,
+            "sold": 9
+          },
+          {
+            "id": "v3",
+            "variety": "Old-fashioned",
+            "plan": 10,
+            "sold": 10
+          },
+          {
+            "id": "v4",
+            "variety": "Fritter",
+            "plan": 8,
+            "sold": 7
+          },
+          {
+            "id": "v5",
+            "variety": "Maple",
+            "plan": 6,
+            "sold": 6
+          },
+          {
+            "id": "v6",
+            "variety": "Jelly",
+            "plan": 6,
+            "sold": 5
+          },
+          {
+            "id": "v7",
+            "variety": "Cruller",
+            "plan": 6,
+            "sold": 5
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print for the fryer",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the plan",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Dozens, last week and batches"
+    },
+    {
+      "path": "children.plan.items",
+      "description": "Varieties: records { id, variety, b1, b2, b3, tot }"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Planned against sold"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the plan"
+    }
+  ],
+  "summary": "A donut shop's fry plan: dozens to fry of each variety by batch, against last week's sales, and the fryer order",
+  "category": "data",
+  "purposes": [
+    "plan donut dozens to fry by variety",
+    "compare a donut fry plan with last week's sales",
+    "order donut batches through the fryer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c67a401fdcfa20b2bb3f0176daad2668cd4ef82d5149e43b24c262acf18ff865"
+  }
+}

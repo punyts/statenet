@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "4ac1ed6a-cc03-5f67-baf8-4ffa90bd832c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Blend sheet · Harbor Fog"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Earl grey with lavender · batch of 10 lb"
+          }
+        }
+      },
+      "facts": {
+        "component": "descriptionList",
+        "record": {
+          "base": "Ceylon black, broken leaf",
+          "steep": "3 minutes at 205 °F",
+          "batch": "10 lb · 160 oz",
+          "cost": "$0.62"
+        },
+        "items": {
+          "base": {
+            "_term": "Base",
+            "field": "base"
+          },
+          "steep": {
+            "_term": "Steep",
+            "field": "steep"
+          },
+          "batch": {
+            "_term": "Batch",
+            "field": "batch"
+          },
+          "cost": {
+            "_term": "Cost per ounce",
+            "field": "cost"
+          }
+        }
+      },
+      "recipe": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ingredient": {
+            "_title": "Ingredient",
+            "field": "ingredient"
+          },
+          "share": {
+            "_title": "Share",
+            "field": "share"
+          },
+          "weight": {
+            "_title": "Weight",
+            "field": "weight"
+          },
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ingredient": "Ceylon black, BOP",
+            "share": "78 %",
+            "weight": "7 lb 13 oz",
+            "lot": "CB-0419"
+          },
+          {
+            "id": "r2",
+            "ingredient": "Bergamot-oiled black",
+            "share": "12 %",
+            "weight": "1 lb 3 oz",
+            "lot": "BG-0388"
+          },
+          {
+            "id": "r3",
+            "ingredient": "Lavender buds",
+            "share": "6 %",
+            "weight": "10 oz",
+            "lot": "LV-0211"
+          },
+          {
+            "id": "r4",
+            "ingredient": "Blue cornflower",
+            "share": "2 %",
+            "weight": "3 oz",
+            "lot": "CF-0102"
+          },
+          {
+            "id": "r5",
+            "ingredient": "Vanilla bean pieces",
+            "share": "2 %",
+            "weight": "3 oz",
+            "lot": "VN-0077"
+          }
+        ]
+      },
+      "notes": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "Mix the bergamot black with the base first, then fold in the flowers by hand so they stay whole."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the sheet",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.facts.record",
+      "description": "The blend facts"
+    },
+    {
+      "path": "children.recipe.items",
+      "description": "Ingredients: records { id, ingredient, share, weight, lot }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the sheet"
+    }
+  ],
+  "summary": "A tea blend sheet: the leaves and botanicals by weight and share for one batch, with brewing notes and cost",
+  "category": "content",
+  "purposes": [
+    "write the recipe of a tea blend by weight",
+    "scale a tea blend to a batch size",
+    "cost a tea blend per ounce"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ab8fb41e74fc9371c1c9bbdd7bec0cb06715c0dac60909da3d5dab76e3e70bc5"
+  }
+}

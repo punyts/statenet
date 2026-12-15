@@ -1,0 +1,214 @@
+{
+  "@part": {
+    "id": "46eea40f-1920-5fec-9c92-1e5f7ddcfa1f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bag pickups · Route 3 · Tuesday"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Driver: A. Kowalski · van 2"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Stops",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Bags",
+            "value": 10
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 98,
+            "_unit": "lb"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "stop": {
+            "_title": "Stop",
+            "field": "stop"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer",
+            "width": "2fr"
+          },
+          "bags": {
+            "_title": "Bags",
+            "field": "bags",
+            "format": "number",
+            "align": "end"
+          },
+          "weight": {
+            "_title": "lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "service": {
+            "_title": "Service",
+            "field": "service"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "stop": "1",
+            "customer": "Harmon, 14 Elm Ct",
+            "bags": 2,
+            "weight": 22,
+            "service": "Wash and fold",
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "stop": "2",
+            "customer": "Lopez, 220 Birch Ave",
+            "bags": 1,
+            "weight": 9,
+            "service": "Wash and fold",
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "stop": "3",
+            "customer": "Brightside Dental",
+            "bags": 3,
+            "weight": 31,
+            "service": "Linens",
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "stop": "4",
+            "customer": "Okeke, 8 Willow Ln",
+            "bags": 2,
+            "weight": 18,
+            "service": "Wash and fold · hypoallergenic",
+            "status": "Picked up",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "stop": "5",
+            "customer": "Chen, 31 Cedar St",
+            "bags": 0,
+            "weight": 0,
+            "service": "Dry clean",
+            "status": "Not out",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "stop": "6",
+            "customer": "Ferris, 77 Oak Rd",
+            "bags": 2,
+            "weight": 18,
+            "service": "Wash and fold",
+            "status": "Picked up",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Text the customer",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish the route",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Stops, Bags, Weight"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Stops: records { id, stop, customer, bags, weight, service, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Finish the route"
+    }
+  ],
+  "summary": "Laundry pickups on a route: each customer's bags, weight, service and the driver's stop status",
+  "category": "data",
+  "purposes": [
+    "run a laundry pickup route stop by stop",
+    "weigh laundry bags at pickup",
+    "see missed laundry pickups on a route"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f05f8f3d97c75589a61ac99ba12eff5327fb74ea1939ba9d5899a5de4be0cb2e"
+  }
+}

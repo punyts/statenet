@@ -1,0 +1,211 @@
+{
+  "@part": {
+    "id": "53e637b0-d575-59c9-919a-7892b34e1b20",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Counter queue · Eastgate office"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tuesday 15 Dec 10:40 · 5 windows open"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Waiting",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Longest wait",
+            "value": 38,
+            "_unit": "min"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Served today",
+            "value": 112
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "service": {
+            "_title": "Service",
+            "field": "service",
+            "width": "2fr"
+          },
+          "waited": {
+            "_title": "Minutes",
+            "field": "waited",
+            "format": "number",
+            "align": "end"
+          },
+          "window": {
+            "_title": "Window",
+            "field": "window"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "L-214",
+            "service": "License renewal",
+            "waited": 4,
+            "window": "Window 2",
+            "status": "Serving",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "ticket": "T-088",
+            "service": "Title transfer",
+            "waited": 12,
+            "window": "Window 4",
+            "status": "Serving",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "ticket": "R-301",
+            "service": "Registration",
+            "waited": 38,
+            "window": "—",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "ticket": "L-215",
+            "service": "License renewal",
+            "waited": 31,
+            "window": "—",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "ticket": "K-042",
+            "service": "Knowledge test",
+            "waited": 22,
+            "window": "—",
+            "status": "Waiting",
+            "tone": "neutral"
+          },
+          {
+            "id": "r6",
+            "ticket": "T-089",
+            "service": "Title transfer",
+            "waited": 9,
+            "window": "—",
+            "status": "Waiting",
+            "tone": "neutral"
+          },
+          {
+            "id": "r7",
+            "ticket": "R-297",
+            "service": "Registration",
+            "waited": 0,
+            "window": "Window 1",
+            "status": "No show",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Transfer a ticket",
+            "icon": "arrow-right"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Call the next ticket",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Waiting, Longest wait, Served today"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tickets: records { id, ticket, service, waited, window, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Call the next ticket"
+    }
+  ],
+  "summary": "A motor vehicle office's counter queue: tickets waiting by service, their wait, and the window serving each",
+  "category": "data",
+  "purposes": [
+    "call the next ticket to a motor vehicle window",
+    "see waits by service at the motor vehicle office",
+    "move a DMV ticket to another service"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d0c96784bc914776b9a112210f00650ee32f9db01d70ea7c14c0cbfdd2b2acf6"
+  }
+}

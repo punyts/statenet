@@ -1,0 +1,218 @@
+{
+  "@part": {
+    "id": "1a545f2a-7527-5b9a-9863-be4c7c372eaa",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fitting · J. Abara · driver"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Bay 2 · 14 Dec · swing speed 98 mph"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "carry": {
+            "component": "stat",
+            "_label": "Best carry",
+            "value": 241,
+            "_unit": "yd"
+          },
+          "gain": {
+            "component": "stat",
+            "_label": "Gain over current",
+            "value": 14,
+            "_unit": "yd"
+          },
+          "spin": {
+            "component": "stat",
+            "_label": "Spin",
+            "value": 2450,
+            "_unit": "rpm"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "club",
+        "_title": "Average carry by club",
+        "min": 0,
+        "series": {
+          "carry": {
+            "field": "carry",
+            "_label": "Carry, yd"
+          }
+        },
+        "records": [
+          {
+            "id": "c0",
+            "club": "Current",
+            "carry": 227
+          },
+          {
+            "id": "c1",
+            "club": "Ridgeline 10.5°",
+            "carry": 236
+          },
+          {
+            "id": "c2",
+            "club": "Ridgeline 9°",
+            "carry": 241
+          },
+          {
+            "id": "c3",
+            "club": "Kestrel 10.5°",
+            "carry": 233
+          }
+        ]
+      },
+      "shots": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "club": {
+            "_title": "Club",
+            "field": "club",
+            "width": "2fr"
+          },
+          "shaft": {
+            "_title": "Shaft",
+            "field": "shaft"
+          },
+          "speed": {
+            "_title": "Ball speed",
+            "field": "speed",
+            "format": "number",
+            "align": "end"
+          },
+          "launch": {
+            "_title": "Launch",
+            "field": "launch"
+          },
+          "spin": {
+            "_title": "Spin",
+            "field": "spin",
+            "format": "number",
+            "align": "end"
+          },
+          "carry": {
+            "_title": "Carry",
+            "field": "carry",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "club": "Current",
+            "shaft": "Regular",
+            "speed": 140,
+            "launch": "15.8°",
+            "spin": 3300,
+            "carry": 227
+          },
+          {
+            "id": "r2",
+            "club": "Ridgeline 10.5°",
+            "shaft": "Stiff 60 g",
+            "speed": 143,
+            "launch": "13.9°",
+            "spin": 2750,
+            "carry": 236
+          },
+          {
+            "id": "r3",
+            "club": "Ridgeline 9°",
+            "shaft": "Stiff 60 g",
+            "speed": 144,
+            "launch": "12.6°",
+            "spin": 2450,
+            "carry": 241
+          },
+          {
+            "id": "r4",
+            "club": "Kestrel 10.5°",
+            "shaft": "Stiff 65 g",
+            "speed": 142,
+            "launch": "13.5°",
+            "spin": 2820,
+            "carry": 233
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "build": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Order the Ridgeline 9° build",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Best carry, gain, spin"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Clubs: records { id, club, carry }"
+    },
+    {
+      "path": "children.shots.items",
+      "description": "Clubs tested: records { id, club, shaft, speed, launch, spin, carry }"
+    },
+    {
+      "path": "children.actions.children.build.on.press",
+      "description": "Order the build"
+    }
+  ],
+  "summary": "Golf club fitting results: carry, ball speed and spin for each club tested against the golfer's current club",
+  "category": "data",
+  "purposes": [
+    "compare golf clubs tested in a fitting",
+    "record launch monitor numbers by club",
+    "recommend a club build after a fitting"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3a5796c08052a865a613d928d61d81fe0053d32f10918407c0ca5a8668e532db"
+  }
+}

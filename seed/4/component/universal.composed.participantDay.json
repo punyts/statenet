@@ -1,0 +1,186 @@
+{
+  "@part": {
+    "id": "64dc8c62-1c50-5018-bd68-1daced2a1f4a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Tuesday 15 Dec · 4 participants · 3 staff"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add an activity",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-15",
+        "key": "id",
+        "resourceField": "person",
+        "categoryField": "kind",
+        "_resource": "Participant",
+        "resources": {
+          "dn": {
+            "_label": "D. Nolan"
+          },
+          "ka": {
+            "_label": "K. Amari"
+          },
+          "lb": {
+            "_label": "L. Brandt"
+          },
+          "ty": {
+            "_label": "T. Yoon"
+          }
+        },
+        "records": [
+          {
+            "id": "a1",
+            "person": "dn",
+            "title": "Cooking group",
+            "kind": "group",
+            "start": "2026-12-15T09:00",
+            "end": "2026-12-15T10:30"
+          },
+          {
+            "id": "a2",
+            "person": "dn",
+            "title": "Lunch",
+            "kind": "meal",
+            "start": "2026-12-15T12:00",
+            "end": "2026-12-15T12:45"
+          },
+          {
+            "id": "a3",
+            "person": "ka",
+            "title": "Library outing",
+            "kind": "outing",
+            "start": "2026-12-15T09:30",
+            "end": "2026-12-15T11:30"
+          },
+          {
+            "id": "a4",
+            "person": "ka",
+            "title": "Lunch",
+            "kind": "meal",
+            "start": "2026-12-15T12:00",
+            "end": "2026-12-15T12:45"
+          },
+          {
+            "id": "a5",
+            "person": "lb",
+            "title": "Speech therapy",
+            "kind": "therapy",
+            "start": "2026-12-15T09:00",
+            "end": "2026-12-15T09:45"
+          },
+          {
+            "id": "a6",
+            "person": "lb",
+            "title": "Art studio",
+            "kind": "group",
+            "start": "2026-12-15T10:00",
+            "end": "2026-12-15T11:30"
+          },
+          {
+            "id": "a7",
+            "person": "ty",
+            "title": "Job skills, sorting",
+            "kind": "work",
+            "start": "2026-12-15T09:00",
+            "end": "2026-12-15T11:00"
+          },
+          {
+            "id": "a8",
+            "person": "ty",
+            "title": "Lunch",
+            "kind": "meal",
+            "start": "2026-12-15T12:00",
+            "end": "2026-12-15T12:45"
+          }
+        ]
+      },
+      "staff": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "staffer": {
+            "_title": "Staff",
+            "field": "staffer"
+          },
+          "with": {
+            "_title": "With",
+            "field": "with",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "staffer": "M. Kerr",
+            "with": "D. Nolan, L. Brandt"
+          },
+          {
+            "id": "r2",
+            "staffer": "A. Pruitt",
+            "with": "K. Amari, library outing"
+          },
+          {
+            "id": "r3",
+            "staffer": "S. Ode",
+            "with": "T. Yoon"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Activities: records { id, person, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The participants"
+    },
+    {
+      "path": "children.staff.items",
+      "description": "Staff assignments: records { id, staffer, with }"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add an activity"
+    }
+  ],
+  "summary": "Each day habilitation participant's activities through the day by hour: groups, outings, meals and therapy",
+  "category": "data",
+  "purposes": [
+    "plan each day program participant's activities",
+    "see where every day habilitation participant is",
+    "schedule outings and therapy in the day program"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:aa42dbc4007c182b2a5d33cafc4e514a6949540259593cae86d16d0566e9f204"
+  }
+}

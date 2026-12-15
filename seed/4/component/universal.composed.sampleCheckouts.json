@@ -1,0 +1,196 @@
+{
+  "@part": {
+    "id": "57cc12e3-b6c2-5ec6-a26d-3aa8402205d0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sample checkouts"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Showroom · samples due back in 14 days"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "out": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "6 out"
+          },
+          "late": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 overdue"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "who": {
+            "_title": "Checked out to",
+            "field": "who",
+            "width": "2fr"
+          },
+          "samples": {
+            "_title": "Samples",
+            "field": "samples",
+            "width": "2fr"
+          },
+          "out": {
+            "_title": "Out",
+            "field": "out"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "who": "Vale Interiors · M. Vale",
+            "samples": "Calloway Ash, Sand · 2 boards",
+            "out": "20 Nov",
+            "due": "4 Dec",
+            "status": "11 days late",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "who": "Brennan Remodeling",
+            "samples": "Ridgeway Slate 6 × 36",
+            "out": "25 Nov",
+            "due": "9 Dec",
+            "status": "6 days late",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "who": "K. Ibsen, homeowner",
+            "samples": "Harbor mosaic, 3 sheets",
+            "out": "4 Dec",
+            "due": "18 Dec",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "who": "Oakline Design",
+            "samples": "Terrazzo chips, 5 colors",
+            "out": "7 Dec",
+            "due": "21 Dec",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "who": "Pham Tile and Stone",
+            "samples": "Calloway Ash 12 × 24",
+            "out": "10 Dec",
+            "due": "24 Dec",
+            "status": "Out",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "who": "Studio Linden",
+            "samples": "Zellige, 4 glazes",
+            "out": "12 Dec",
+            "due": "26 Dec",
+            "status": "Out",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send reminders",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Check out samples",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Checkouts: records { id, who, samples, out, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Check out samples"
+    }
+  ],
+  "summary": "Tile samples checked out to designers and contractors: what each took, when it is due back and what is late",
+  "category": "data",
+  "purposes": [
+    "check out tile samples to designers",
+    "see which tile samples are overdue",
+    "remind a contractor to return tile samples"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:97c645706e03166c4fac9694aaf97b8ae5ebc650f0f417d1d0740d07d45af965"
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "@part": {
+    "id": "33ef9acf-e979-5b7c-b4c1-b81a87c1889d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "School visit · Brookside Elementary"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Wednesday 16 Dec · dental van · 2 hygienists"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "grade": {
+            "component": "selectField",
+            "_label": "Grade",
+            "options": {
+              "all": {
+                "_label": "All grades"
+              },
+              "k": {
+                "_label": "Kindergarten"
+              },
+              "g2": {
+                "_label": "Grade 2"
+              },
+              "g3": {
+                "_label": "Grade 3"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "seen": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "4 seen"
+          },
+          "noConsent": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 no consent"
+          },
+          "refer": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 referred"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "student": {
+            "_title": "Student",
+            "field": "student"
+          },
+          "grade": {
+            "_title": "Grade",
+            "field": "grade"
+          },
+          "consent": {
+            "_title": "Consent",
+            "field": "consent"
+          },
+          "screen": {
+            "_title": "Screening",
+            "field": "screen"
+          },
+          "treatment": {
+            "_title": "Treatment",
+            "field": "treatment",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "student": "A. Lindell",
+            "grade": "Grade 2",
+            "consent": "Signed",
+            "screen": "No decay",
+            "treatment": "Cleaning, sealants",
+            "status": "Seen",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "student": "M. Osei",
+            "grade": "Grade 2",
+            "consent": "Signed",
+            "screen": "Decay, 2 teeth",
+            "treatment": "Cleaning, fluoride varnish",
+            "status": "Referred",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "student": "T. Brannigan",
+            "grade": "Grade 3",
+            "consent": "Signed",
+            "screen": "No decay",
+            "treatment": "Cleaning, sealants",
+            "status": "Seen",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "student": "J. Kowalczyk",
+            "grade": "Grade 3",
+            "consent": "Not returned",
+            "screen": "—",
+            "treatment": "—",
+            "status": "No consent",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "student": "R. Ahmadi",
+            "grade": "Kindergarten",
+            "consent": "Signed",
+            "screen": "No decay",
+            "treatment": "Cleaning, fluoride varnish",
+            "status": "Seen",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "student": "E. Duval",
+            "grade": "Kindergarten",
+            "consent": "Signed",
+            "screen": "No decay",
+            "treatment": "Cleaning",
+            "status": "Seen",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send letters home",
+            "icon": "mail"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a student",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Students: records { id, student, grade, consent, screen, treatment, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a student"
+    }
+  ],
+  "summary": "Students seen on a mobile dental school visit: grade, consent form, screening and the treatment given",
+  "category": "data",
+  "purposes": [
+    "list students on a mobile dental school visit",
+    "check dental consent forms before a school visit",
+    "record sealants and cleanings given at a school"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:20c958f749fe44e9ced28896dbc277607502b5d2d8c4b8f8c05391f09dcf7eb0"
+  }
+}

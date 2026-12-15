@@ -1,0 +1,242 @@
+{
+  "@part": {
+    "id": "01fb6df5-4704-5268-9f5a-99fc696e268a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Dish aim sheet · job 7741"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Kowalski residence · 18 Wren Hollow Rd"
+          }
+        }
+      },
+      "sat": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "sat": {
+            "component": "selectField",
+            "_label": "Satellite",
+            "options": {
+              "s1": {
+                "_label": "Arclight 3 · 101° W"
+              },
+              "s2": {
+                "_label": "Arclight 5 · 119° W"
+              }
+            },
+            "value": "s1"
+          },
+          "dish": {
+            "component": "selectField",
+            "_label": "Dish",
+            "options": {
+              "d60": {
+                "_label": "60 cm"
+              },
+              "d75": {
+                "_label": "75 cm"
+              },
+              "d90": {
+                "_label": "90 cm"
+              }
+            },
+            "value": "d75"
+          }
+        }
+      },
+      "angles": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "az": {
+            "component": "numberField",
+            "_label": "Azimuth, degrees true",
+            "value": 214.6
+          },
+          "el": {
+            "component": "numberField",
+            "_label": "Elevation, degrees",
+            "value": 38.2
+          },
+          "skew": {
+            "component": "numberField",
+            "_label": "Skew, degrees",
+            "value": -12
+          }
+        }
+      },
+      "mount": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "where": {
+            "component": "selectField",
+            "_label": "Mount",
+            "options": {
+              "roof": {
+                "_label": "Roof"
+              },
+              "wall": {
+                "_label": "Wall"
+              },
+              "pole": {
+                "_label": "Ground pole"
+              }
+            },
+            "value": "wall"
+          },
+          "plumb": {
+            "component": "checkField",
+            "_label": "Mast plumb within 0.5°",
+            "checked": true
+          },
+          "ground": {
+            "component": "checkField",
+            "_label": "Mast bonded to ground",
+            "checked": true
+          }
+        }
+      },
+      "signal": {
+        "component": "card",
+        "_title": "Signal",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "r": {
+            "component": "panel",
+            "padding": "none",
+            "layout": {
+              "type": "row",
+              "gap": "sm",
+              "align": "center"
+            },
+            "children": {
+              "q": {
+                "component": "numberField",
+                "_label": "Signal quality, %",
+                "value": 87
+              },
+              "snr": {
+                "component": "numberField",
+                "_label": "Signal to noise, dB",
+                "value": 11.4
+              },
+              "ber": {
+                "component": "textField",
+                "_label": "Bit errors",
+                "value": "None in 10 min"
+              }
+            }
+          }
+        }
+      },
+      "checks": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "c1": {
+            "component": "checkField",
+            "_label": "Clear line of sight to the arc, no trees in the path",
+            "checked": true
+          },
+          "c2": {
+            "component": "checkField",
+            "_label": "Cable drip loop and weather boots fitted",
+            "checked": true
+          },
+          "c3": {
+            "component": "checkField",
+            "_label": "Customer shown the receiver and remote",
+            "checked": false
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the aim sheet",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.angles.children",
+      "description": "Azimuth, elevation, skew"
+    },
+    {
+      "path": "children.signal.children.r.children",
+      "description": "Signal readings"
+    },
+    {
+      "path": "children.checks.children",
+      "description": "The checks"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the aim sheet"
+    }
+  ],
+  "summary": "A satellite dish aim sheet: the site, the look angles for the satellite, the mount and the signal readings",
+  "category": "forms",
+  "purposes": [
+    "record satellite dish azimuth, elevation and skew",
+    "log signal quality after aiming a dish",
+    "check a dish has a clear line of sight to the arc"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bc7f2cf14c7e11fd2770e07d824a6e7274d5fea155d15972ccb7e0f598011787"
+  }
+}

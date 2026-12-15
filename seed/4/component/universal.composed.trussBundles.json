@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "ff885a50-1d7c-538b-8a64-20943bfcebb5",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bundles · ship 18 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2 trucks · 48 ft flatbeds"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Bundles",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Trusses",
+            "value": 54
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 9840,
+            "_unit": "lb"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "bundle": {
+            "_title": "Bundle",
+            "field": "bundle"
+          },
+          "job": {
+            "_title": "Job",
+            "field": "job"
+          },
+          "trusses": {
+            "_title": "Trusses",
+            "field": "trusses"
+          },
+          "count": {
+            "_title": "Count",
+            "field": "count",
+            "format": "number",
+            "align": "end"
+          },
+          "weight": {
+            "_title": "Weight lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "truck": {
+            "_title": "Truck",
+            "field": "truck"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "bundle": "B-1",
+            "job": "26-1184 Larkin",
+            "trusses": "T1 common 28 ft",
+            "count": 16,
+            "weight": 2240,
+            "truck": "Truck 7",
+            "status": "Loaded",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "bundle": "B-2",
+            "job": "26-1184 Larkin",
+            "trusses": "T2 girder, T3 gable",
+            "count": 4,
+            "weight": 960,
+            "truck": "Truck 7",
+            "status": "Loaded",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "bundle": "B-3",
+            "job": "26-1190 Pell",
+            "trusses": "T1 scissor 32 ft",
+            "count": 14,
+            "weight": 2660,
+            "truck": "Truck 7",
+            "status": "Banded",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "bundle": "B-4",
+            "job": "26-1192 Orchard Rd",
+            "trusses": "T1 common 24 ft",
+            "count": 12,
+            "weight": 1440,
+            "truck": "Truck 9",
+            "status": "Banded",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "bundle": "B-5",
+            "job": "26-1192 Orchard Rd",
+            "trusses": "Hip set H1–H8",
+            "count": 8,
+            "weight": 2540,
+            "truck": "Truck 9",
+            "status": "Building",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print load sheets",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark loaded",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Bundles, Trusses, Weight"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Bundles: records { id, bundle, job, trusses, count, weight, truck, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Mark loaded"
+    }
+  ],
+  "summary": "Truss bundle loads for delivery: each bundle's trusses, count and weight, its truck and the job site",
+  "category": "data",
+  "purposes": [
+    "bundle finished roof trusses for delivery",
+    "load truss bundles onto trucks by weight",
+    "see which truss bundles ship to which job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3b6b12b6a5ed91c3896870440974435a6133ca17d8d457638b169286d725117e"
+  }
+}

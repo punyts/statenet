@@ -1,0 +1,157 @@
+{
+  "@part": {
+    "id": "559f5805-bc99-58b0-a9f4-477e2dd5660d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Thursday 17 Dec · 4 courts"
+          },
+          "open": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add open play"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a court",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-17",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "resources": {
+          "c1": {
+            "_label": "Court 1"
+          },
+          "c2": {
+            "_label": "Court 2"
+          },
+          "c3": {
+            "_label": "Court 3"
+          },
+          "c4": {
+            "_label": "Court 4"
+          }
+        },
+        "records": [
+          {
+            "id": "b1",
+            "res": "c1",
+            "title": "Open play · 3.0–3.5",
+            "kind": "open",
+            "start": "2026-12-17T08:00",
+            "end": "2026-12-17T10:00"
+          },
+          {
+            "id": "b2",
+            "res": "c2",
+            "title": "Open play · 3.0–3.5",
+            "kind": "open",
+            "start": "2026-12-17T08:00",
+            "end": "2026-12-17T10:00"
+          },
+          {
+            "id": "b3",
+            "res": "c3",
+            "title": "Lesson · Coach Ruiz · beginners",
+            "kind": "lesson",
+            "start": "2026-12-17T09:00",
+            "end": "2026-12-17T10:00"
+          },
+          {
+            "id": "b4",
+            "res": "c1",
+            "title": "Hartley · doubles",
+            "kind": "booking",
+            "start": "2026-12-17T10:00",
+            "end": "2026-12-17T11:30"
+          },
+          {
+            "id": "b5",
+            "res": "c4",
+            "title": "Lesson · Coach Ruiz · dinking",
+            "kind": "lesson",
+            "start": "2026-12-17T10:30",
+            "end": "2026-12-17T11:30"
+          },
+          {
+            "id": "b6",
+            "res": "c2",
+            "title": "Ng · singles",
+            "kind": "booking",
+            "start": "2026-12-17T12:00",
+            "end": "2026-12-17T13:00"
+          },
+          {
+            "id": "b7",
+            "res": "c3",
+            "title": "League · Thursday ladder",
+            "kind": "league",
+            "start": "2026-12-17T17:00",
+            "end": "2026-12-17T20:00"
+          },
+          {
+            "id": "b8",
+            "res": "c4",
+            "title": "League · Thursday ladder",
+            "kind": "league",
+            "start": "2026-12-17T17:00",
+            "end": "2026-12-17T20:00"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Bookings: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a court"
+    }
+  ],
+  "summary": "Pickleball courts by hour: court bookings, open play sessions, lessons and the courts left free",
+  "category": "data",
+  "purposes": [
+    "book pickleball courts by the hour",
+    "run open play on some pickleball courts",
+    "schedule pickleball lessons on a court"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ac0c240513d019a924fffeef17a2d62910e158261fcbdaf3835973657f9599d3"
+  }
+}

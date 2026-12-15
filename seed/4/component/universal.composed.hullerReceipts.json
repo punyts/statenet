@@ -1,0 +1,225 @@
+{
+  "@part": {
+    "id": "73eb7bfd-c93c-5de2-865e-dbe0d2ccacf8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Huller receipts · 2026 crop"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cottonwood Ranch · Valley Hulling Co-op"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Loads",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Meat pounds",
+            "value": 118640,
+            "_unit": "lb"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Turnout",
+            "value": 0.231,
+            "format": "percent",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "receipt": {
+            "_title": "Receipt",
+            "field": "receipt"
+          },
+          "block": {
+            "_title": "Block",
+            "field": "block"
+          },
+          "field": {
+            "_title": "Field weight lb",
+            "field": "field",
+            "format": "number",
+            "align": "end"
+          },
+          "meat": {
+            "_title": "Meat lb",
+            "field": "meat",
+            "format": "number",
+            "align": "end"
+          },
+          "turnout": {
+            "_title": "Turnout",
+            "field": "turnout"
+          },
+          "fm": {
+            "_title": "Foreign material",
+            "field": "fm"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "receipt": "H-30411",
+            "block": "Block 1",
+            "field": 88400,
+            "meat": 20770,
+            "turnout": "23.5 %",
+            "fm": "1.2 %",
+            "status": "Settled",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "receipt": "H-30412",
+            "block": "Block 1",
+            "field": 86900,
+            "meat": 20160,
+            "turnout": "23.2 %",
+            "fm": "0.9 %",
+            "status": "Settled",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "receipt": "H-30419",
+            "block": "Block 1",
+            "field": 84200,
+            "meat": 19370,
+            "turnout": "23.0 %",
+            "fm": "1.4 %",
+            "status": "Settled",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "receipt": "H-30426",
+            "block": "Block 2",
+            "field": 87100,
+            "meat": 19950,
+            "turnout": "22.9 %",
+            "fm": "1.1 %",
+            "status": "Graded",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "receipt": "H-30427",
+            "block": "Block 2",
+            "field": 85800,
+            "meat": 19650,
+            "turnout": "22.9 %",
+            "fm": "2.8 %",
+            "status": "Rocks flagged",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "receipt": "H-30431",
+            "block": "Block 2",
+            "field": 81200,
+            "meat": 18740,
+            "turnout": "23.1 %",
+            "fm": "1.0 %",
+            "status": "Graded",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export to the packer",
+            "icon": "download"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a receipt",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Loads, Meat pounds, Turnout"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Receipts: records { id, receipt, block, field, meat, turnout, fm, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a receipt"
+    }
+  ],
+  "summary": "Huller receipts for almond loads: field weight, meat pounds, turnout and foreign material by load and block",
+  "category": "data",
+  "purposes": [
+    "record huller receipts for each almond load",
+    "compare almond turnout by block",
+    "total almond meat pounds delivered"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4b26fcf450ed2a38f0eff0764bf163776b71aa5dd00511b6594c55b03982c971"
+  }
+}

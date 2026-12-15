@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "5e15900d-7061-5f11-b446-22cd8187f797",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Shot board · \"Pip and the Tide Clock\" · seq 040"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 shots · director review Thursdays"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "layout": {
+            "_title": "Layout"
+          },
+          "anim": {
+            "_title": "Animation"
+          },
+          "light": {
+            "_title": "Lighting"
+          },
+          "comp": {
+            "_title": "Comp"
+          },
+          "final": {
+            "_title": "Final"
+          }
+        },
+        "records": [
+          {
+            "id": "k1",
+            "column": "layout",
+            "title": "040_0090 · Tide clock wide",
+            "detail": "Camera move blocked · 112 frames",
+            "badge": "R. Ito",
+            "tone": "neutral"
+          },
+          {
+            "id": "k2",
+            "column": "anim",
+            "title": "040_0030 · Pip runs the pier",
+            "detail": "Blocking approved, spline next",
+            "badge": "D. Hale",
+            "tone": "info"
+          },
+          {
+            "id": "k3",
+            "column": "anim",
+            "title": "040_0050 · Gull lands",
+            "detail": "Director: wings too stiff",
+            "badge": "Notes",
+            "tone": "warning"
+          },
+          {
+            "id": "k4",
+            "column": "light",
+            "title": "040_0020 · Harbor dawn",
+            "detail": "Key light matched to 040_0010",
+            "badge": "S. Moreno",
+            "tone": "info"
+          },
+          {
+            "id": "k5",
+            "column": "comp",
+            "title": "040_0040 · Clock face close",
+            "detail": "Glow pass over budget, 40 min a frame",
+            "badge": "Render",
+            "tone": "danger"
+          },
+          {
+            "id": "k6",
+            "column": "final",
+            "title": "040_0010 · Opening pan",
+            "detail": "Approved 9 Dec",
+            "badge": "Final",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "notes": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add director notes"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a shot",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Shots: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a shot"
+    }
+  ],
+  "summary": "An animation shot board: each shot of a sequence moving from layout through animation, lighting and comp",
+  "category": "data",
+  "purposes": [
+    "move animation shots through layout, lighting and comp",
+    "see which animated shots are waiting on director notes",
+    "balance animator shot loads across a sequence"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:daab7d7681baadc5a31ca89a3442fd7fdba1b8e2866a5a8282c812796873bab4"
+  }
+}

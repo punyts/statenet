@@ -1,0 +1,234 @@
+{
+  "@part": {
+    "id": "cde3cae4-b7bb-5d25-a6ae-d804104a1571",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Gang orders · day shift"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Wednesday 16 Dec · start 07:00 · berths 5 and 6"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "shift": {
+            "component": "selectField",
+            "_label": "Shift",
+            "options": {
+              "day": {
+                "_label": "Day 07:00"
+              },
+              "night": {
+                "_label": "Night 19:00"
+              }
+            },
+            "value": "day",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Gangs",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Workers ordered",
+            "value": 74
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Filled",
+            "value": 68
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "gang": {
+            "_title": "Gang",
+            "field": "gang"
+          },
+          "vessel": {
+            "_title": "Vessel",
+            "field": "vessel",
+            "width": "2fr"
+          },
+          "hatch": {
+            "_title": "Hatch",
+            "field": "hatch"
+          },
+          "cargo": {
+            "_title": "Cargo",
+            "field": "cargo"
+          },
+          "crew": {
+            "_title": "Crew",
+            "field": "crew",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Filled",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "gang": "G-1",
+            "vessel": "MV Corvina Star",
+            "hatch": "Hold 2",
+            "cargo": "Lumber",
+            "crew": 16,
+            "status": "Full",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "gang": "G-2",
+            "vessel": "MV Corvina Star",
+            "hatch": "Hold 4",
+            "cargo": "Bagged cement",
+            "crew": 18,
+            "status": "Short 4",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "gang": "G-3",
+            "vessel": "MV Corvina Star",
+            "hatch": "Hold 4",
+            "cargo": "Bagged cement",
+            "crew": 18,
+            "status": "Short 2",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "gang": "G-4",
+            "vessel": "Lindgren Trader",
+            "hatch": "Hatch 1",
+            "cargo": "Project cargo",
+            "crew": 12,
+            "status": "Full",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "gang": "G-5",
+            "vessel": "Lindgren Trader",
+            "hatch": "Hatch 3",
+            "cargo": "Steel slabs",
+            "crew": 10,
+            "status": "Full",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Call the hiring hall",
+            "icon": "phone"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the orders",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Gangs, Workers ordered, Filled"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Gangs: records { id, gang, vessel, hatch, cargo, crew, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Send the orders"
+    }
+  ],
+  "summary": "Stevedore gang orders for a shift: each gang's vessel, hatch, cargo, crew size and the start time ordered",
+  "category": "data",
+  "purposes": [
+    "order stevedore gangs for a ship's shift",
+    "see which hatch each longshore gang works",
+    "check gang crews are filled before the shift"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:06ea84d8f9cc4e64e575c4248dc3c9e55dc01822723974e816472a5261694723"
+  }
+}

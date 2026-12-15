@@ -1,0 +1,223 @@
+{
+  "@part": {
+    "id": "f73a48bd-6ee8-54c0-a185-fca88ce15cfb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "License hours · N. Abernathy"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Salesperson prelicense · 135 hours required · exam eligible when complete"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "done": {
+            "component": "stat",
+            "_label": "Hours done",
+            "value": 93,
+            "_unit": "h"
+          },
+          "req": {
+            "component": "stat",
+            "_label": "Required",
+            "value": 135,
+            "_unit": "h"
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Left",
+            "value": 42,
+            "_unit": "h"
+          },
+          "share": {
+            "component": "stat",
+            "_label": "Complete",
+            "value": 0.69,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "course",
+        "_title": "Hours by course",
+        "min": 0,
+        "series": {
+          "done": {
+            "field": "done",
+            "_label": "Done"
+          },
+          "need": {
+            "field": "need",
+            "_label": "Required"
+          }
+        },
+        "records": [
+          {
+            "id": "c1",
+            "course": "Principles",
+            "done": 45,
+            "need": 45
+          },
+          {
+            "id": "c2",
+            "course": "Practice",
+            "done": 30,
+            "need": 45
+          },
+          {
+            "id": "c3",
+            "course": "Law",
+            "done": 18,
+            "need": 30
+          },
+          {
+            "id": "c4",
+            "course": "Finance",
+            "done": 0,
+            "need": 15
+          }
+        ]
+      },
+      "courses": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "course": {
+            "_title": "Course",
+            "field": "course"
+          },
+          "done": {
+            "_title": "Done",
+            "field": "done",
+            "format": "number",
+            "align": "end"
+          },
+          "need": {
+            "_title": "Required",
+            "field": "need",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "course": "Real estate principles",
+            "done": 45,
+            "need": 45,
+            "status": "Complete",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "course": "Real estate practice",
+            "done": 30,
+            "need": 45,
+            "status": "In progress",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "course": "Real estate law",
+            "done": 18,
+            "need": 30,
+            "status": "In progress",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "course": "Real estate finance",
+            "done": 0,
+            "need": 15,
+            "status": "Not started",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "cert": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the hours record",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Done, required, left, complete"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Hours by course: records { id, course, done, need }"
+    },
+    {
+      "path": "children.courses.items",
+      "description": "Courses: records { id, course, done, need, status, tone }"
+    },
+    {
+      "path": "children.actions.children.cert.on.press",
+      "description": "Print the hours record"
+    }
+  ],
+  "summary": "A real estate student's prelicense hours by course: hours done against those required, charted, and what is left",
+  "category": "data",
+  "purposes": [
+    "track prelicense hours toward a real estate license",
+    "see which real estate courses a student still needs",
+    "chart a student's hours done against those required"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ccbc65cada38591714fc88d44c99f792f787a37536c6f6f8035b88c38503a32e"
+  }
+}

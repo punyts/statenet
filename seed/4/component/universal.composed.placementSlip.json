@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "6bf468e9-f7b5-540d-8d75-8fe5ff6d392b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Placement slip · Layer 3, Harbor Mutual property cat"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "$30M excess of $40M · 1 Jan 2027 to 31 Dec 2027"
+          }
+        }
+      },
+      "terms": {
+        "component": "descriptionList",
+        "record": {
+          "cover": "Property catastrophe, losses occurring",
+          "limit": "$30,000,000 each and every loss",
+          "reinst": "One at 100%",
+          "rol": "11.0%",
+          "excl": "Terrorism, cyber, communicable disease"
+        },
+        "items": {
+          "cover": {
+            "_term": "Cover",
+            "field": "cover"
+          },
+          "limit": {
+            "_term": "Limit",
+            "field": "limit"
+          },
+          "reinst": {
+            "_term": "Reinstatements",
+            "field": "reinst"
+          },
+          "rol": {
+            "_term": "Rate on line",
+            "field": "rol"
+          },
+          "excl": {
+            "_term": "Exclusions",
+            "field": "excl"
+          }
+        }
+      },
+      "lines": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "market": {
+            "_title": "Reinsurer",
+            "field": "market",
+            "width": "2fr"
+          },
+          "share": {
+            "_title": "Signed line",
+            "field": "share",
+            "format": "number",
+            "align": "end"
+          },
+          "rating": {
+            "_title": "Rating",
+            "field": "rating"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "market": "Brightwater Re",
+            "share": 0.25,
+            "rating": "A+",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "market": "Calder Mutual Re",
+            "share": 0.2,
+            "rating": "A",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "market": "Northgate Specialty",
+            "share": 0.15,
+            "rating": "A",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "market": "Ostra Re",
+            "share": 0.15,
+            "rating": "A-",
+            "status": "Signed",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "market": "Pellam Syndicate 412",
+            "share": 0.1,
+            "rating": "A",
+            "status": "Signed",
+            "tone": "success"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "placed": {
+            "component": "stat",
+            "_label": "Placed",
+            "value": 0.85,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "open": {
+            "component": "stat",
+            "_label": "Still open",
+            "value": 0.15,
+            "format": "percent",
+            "fractionDigits": 0
+          },
+          "premium": {
+            "component": "stat",
+            "_label": "Premium at 100%",
+            "value": 3300000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "market": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Approach a market",
+            "icon": "send"
+          },
+          "bind": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Bind the layer",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.terms",
+      "description": "The terms"
+    },
+    {
+      "path": "children.lines.items",
+      "description": "Signed lines: records { id, market, share, rating, status, tone }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Placed, open, premium"
+    },
+    {
+      "path": "children.actions.children.bind.on.press",
+      "description": "Bind the layer"
+    }
+  ],
+  "summary": "A reinsurance placement slip for one layer: the terms, the reinsurers' signed lines and how much is still open",
+  "category": "content",
+  "purposes": [
+    "write a placement slip for a reinsurance layer",
+    "collect signed lines from reinsurers on a slip",
+    "see the unplaced share of a treaty layer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7ebb3c8e808a85f2a541ab371e14b2ff00665a9c8bfe7635b07fc080a3181cc4"
+  }
+}

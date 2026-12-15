@@ -1,0 +1,227 @@
+{
+  "@part": {
+    "id": "4298129d-b7d2-5979-a6e7-6bede2442c06",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Chill hours · Redbud Orchards"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Hours between 32 and 45 °F since 1 Nov"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "banked": {
+            "component": "stat",
+            "_label": "Banked to date",
+            "value": 412,
+            "_unit": "h"
+          },
+          "week": {
+            "component": "stat",
+            "_label": "This week",
+            "value": 64,
+            "_unit": "h"
+          },
+          "last": {
+            "component": "stat",
+            "_label": "Same date last year",
+            "value": 486,
+            "_unit": "h"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "week",
+        "_title": "Chill hours banked by week",
+        "min": 0,
+        "series": {
+          "now": {
+            "field": "now",
+            "_label": "This winter"
+          },
+          "prior": {
+            "field": "prior",
+            "_label": "Last winter"
+          }
+        },
+        "records": [
+          {
+            "id": "w1",
+            "week": "3 Nov",
+            "now": 22,
+            "prior": 40
+          },
+          {
+            "id": "w2",
+            "week": "10 Nov",
+            "now": 58,
+            "prior": 98
+          },
+          {
+            "id": "w3",
+            "week": "17 Nov",
+            "now": 110,
+            "prior": 160
+          },
+          {
+            "id": "w4",
+            "week": "24 Nov",
+            "now": 182,
+            "prior": 241
+          },
+          {
+            "id": "w5",
+            "week": "1 Dec",
+            "now": 260,
+            "prior": 330
+          },
+          {
+            "id": "w6",
+            "week": "8 Dec",
+            "now": 348,
+            "prior": 412
+          },
+          {
+            "id": "w7",
+            "week": "15 Dec",
+            "now": 412,
+            "prior": 486
+          }
+        ]
+      },
+      "need": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "variety": {
+            "_title": "Variety",
+            "field": "variety"
+          },
+          "need": {
+            "_title": "Hours needed",
+            "field": "need",
+            "format": "number",
+            "align": "end"
+          },
+          "banked": {
+            "_title": "Banked",
+            "field": "banked",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Still to go",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "variety": "Flordaking",
+            "need": 450,
+            "banked": 412,
+            "left": 38,
+            "status": "Close",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "variety": "Elberta",
+            "need": 850,
+            "banked": 412,
+            "left": 438,
+            "status": "Short",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "variety": "Redhaven",
+            "need": 950,
+            "banked": 412,
+            "left": 538,
+            "status": "Short",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "variety": "Loring",
+            "need": 750,
+            "banked": 412,
+            "left": 338,
+            "status": "Short",
+            "tone": "info"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Banked, this week, last year"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Chill by week: records { id, week, now, prior }"
+    },
+    {
+      "path": "children.need.items",
+      "description": "Varieties: records { id, variety, need, banked, left, status, tone }"
+    }
+  ],
+  "summary": "Chill hours toward bloom in a peach orchard: hours banked charted against each variety's need and the forecast",
+  "category": "data",
+  "purposes": [
+    "track chill hours banked in a peach orchard",
+    "compare chill hours to each peach variety's need",
+    "judge bloom risk from a mild peach winter"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0fad196c4691e6903be2c2b79a212d487a2cd5d19ec3c346ee61c3781beae616"
+  }
+}

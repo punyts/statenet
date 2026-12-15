@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "096f9e7a-e205-59ba-a516-8afe1a7f45e3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Session agenda · Pell v. Harrow Builders"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Mediator J. Abernathy · 18 Dec · 09:00 to 16:00 · room 2"
+          }
+        }
+      },
+      "parties": {
+        "component": "descriptionList",
+        "record": {
+          "claim": "Dana Pell, homeowner",
+          "resp": "Harrow Builders LLC",
+          "counsel": "K. Marsh for Pell · T. Baird for Harrow",
+          "authority": "Harrow owner attends in person"
+        },
+        "items": {
+          "claim": {
+            "_term": "Claimant",
+            "field": "claim"
+          },
+          "resp": {
+            "_term": "Respondent",
+            "field": "resp"
+          },
+          "counsel": {
+            "_term": "Counsel",
+            "field": "counsel"
+          },
+          "authority": {
+            "_term": "Settlement authority",
+            "field": "authority"
+          }
+        }
+      },
+      "order": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "session": {
+            "_title": "Session",
+            "field": "session"
+          },
+          "what": {
+            "_title": "What happens",
+            "field": "what",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "09:00",
+            "session": "Joint",
+            "what": "Ground rules, confidentiality, opening statements"
+          },
+          {
+            "id": "r2",
+            "time": "10:00",
+            "session": "Caucus · Pell",
+            "what": "Roof leak damage and repair estimate"
+          },
+          {
+            "id": "r3",
+            "time": "11:00",
+            "session": "Caucus · Harrow",
+            "what": "Warranty position, offer to repair"
+          },
+          {
+            "id": "r4",
+            "time": "12:00",
+            "session": "Lunch",
+            "what": "—"
+          },
+          {
+            "id": "r5",
+            "time": "13:00",
+            "session": "Caucus rounds",
+            "what": "Offers back and forth"
+          },
+          {
+            "id": "r6",
+            "time": "15:00",
+            "session": "Joint",
+            "what": "Terms sheet, signatures if agreed"
+          }
+        ]
+      },
+      "issues": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "issue": {
+            "_title": "Issue",
+            "field": "issue",
+            "width": "2fr"
+          },
+          "ask": {
+            "_title": "Pell asks",
+            "field": "ask",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "issue": "Roof replacement",
+            "ask": 28000
+          },
+          {
+            "id": "r2",
+            "issue": "Interior water damage",
+            "ask": 9400
+          },
+          {
+            "id": "r3",
+            "issue": "Hotel stay during repair",
+            "ask": 2600
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "terms": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Terms sheet",
+            "icon": "arrow-right"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the parties",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.parties",
+      "description": "Parties and counsel"
+    },
+    {
+      "path": "children.order.items",
+      "description": "Sessions: records { id, time, session, what }"
+    },
+    {
+      "path": "children.issues.items",
+      "description": "Issues: records { id, issue, ask }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the parties"
+    }
+  ],
+  "summary": "A mediation session agenda: the parties, the order of joint and private sessions and the issues to settle",
+  "category": "content",
+  "purposes": [
+    "set the agenda for a mediation session",
+    "plan joint and caucus sessions in a mediation",
+    "list the issues parties will mediate"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4e7b6800942e981d6a76b1a871291976306635776e86b8e89acebba1fe9da749"
+  }
+}

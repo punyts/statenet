@@ -1,0 +1,272 @@
+{
+  "@part": {
+    "id": "daa1b80e-bf77-52ad-9918-3335f1ccdca4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Unit tally · U-30412"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Douglas fir · 2 × 10 · #2 and better · kiln dried"
+          }
+        }
+      },
+      "unit": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "species": {
+            "component": "selectField",
+            "_label": "Species",
+            "options": {
+              "df": {
+                "_label": "Douglas fir"
+              },
+              "sp": {
+                "_label": "Southern pine"
+              },
+              "hf": {
+                "_label": "Hem-fir"
+              }
+            },
+            "value": "df"
+          },
+          "size": {
+            "component": "selectField",
+            "_label": "Size",
+            "options": {
+              "s8": {
+                "_label": "2 × 8"
+              },
+              "s10": {
+                "_label": "2 × 10"
+              },
+              "s12": {
+                "_label": "2 × 12"
+              }
+            },
+            "value": "s10"
+          },
+          "grade": {
+            "component": "selectField",
+            "_label": "Grade",
+            "options": {
+              "g2": {
+                "_label": "#2 and better"
+              },
+              "g1": {
+                "_label": "Select structural"
+              }
+            },
+            "value": "g2"
+          }
+        }
+      },
+      "tally": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "length": {
+            "_title": "Length",
+            "field": "length"
+          },
+          "pieces": {
+            "_title": "Pieces",
+            "field": "pieces",
+            "format": "number",
+            "align": "end"
+          },
+          "bf": {
+            "_title": "Board feet",
+            "field": "bf",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "length": "10 ft",
+            "pieces": 24,
+            "bf": 400
+          },
+          {
+            "id": "r2",
+            "length": "12 ft",
+            "pieces": 48,
+            "bf": 960
+          },
+          {
+            "id": "r3",
+            "length": "14 ft",
+            "pieces": 36,
+            "bf": 840
+          },
+          {
+            "id": "r4",
+            "length": "16 ft",
+            "pieces": 42,
+            "bf": 1120
+          },
+          {
+            "id": "r5",
+            "length": "20 ft",
+            "pieces": 18,
+            "bf": 600
+          }
+        ]
+      },
+      "add": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end"
+        },
+        "children": {
+          "len": {
+            "component": "selectField",
+            "_label": "Length",
+            "options": {
+              "l10": {
+                "_label": "10 ft"
+              },
+              "l12": {
+                "_label": "12 ft"
+              },
+              "l14": {
+                "_label": "14 ft"
+              },
+              "l16": {
+                "_label": "16 ft"
+              },
+              "l18": {
+                "_label": "18 ft"
+              },
+              "l20": {
+                "_label": "20 ft"
+              }
+            },
+            "value": "l18"
+          },
+          "pcs": {
+            "component": "numberField",
+            "_label": "Pieces",
+            "value": 0
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "pieces": {
+            "component": "stat",
+            "_label": "Pieces",
+            "value": 168
+          },
+          "bf": {
+            "component": "stat",
+            "_label": "Board feet",
+            "value": 3920
+          },
+          "price": {
+            "component": "stat",
+            "_label": "Per thousand",
+            "value": 685,
+            "format": "currency",
+            "currency": "USD"
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Unit price",
+            "value": 2685.2,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add the length",
+            "icon": "plus"
+          },
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the tally ticket",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.unit.children",
+      "description": "Species, size, grade"
+    },
+    {
+      "path": "children.tally.items",
+      "description": "Lengths: records { id, length, pieces, bf }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Pieces, board feet, price"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the tally ticket"
+    }
+  ],
+  "summary": "A lumber unit tally: pieces by length in one unit, with board feet worked out and the price on the tally ticket",
+  "category": "forms",
+  "purposes": [
+    "tally a lumber unit by length and piece count",
+    "work out board feet for a unit of lumber",
+    "print a tally ticket for a lumber unit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4bf3b17edee4c5d7b9897886e3ef556b54002728eb22448369bd7b2e6f7f79b4"
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "@part": {
+    "id": "b8882de3-1734-50cb-8039-07c0da39e4d1",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Title transfers · Eastgate office"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Open this week · 6 files"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "done": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 issued"
+          },
+          "lien": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 waiting on lien"
+          },
+          "miss": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 missing odometer"
+          },
+          "open": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 in review"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "file": {
+            "_title": "File",
+            "field": "file"
+          },
+          "vehicle": {
+            "_title": "Vehicle",
+            "field": "vehicle",
+            "width": "2fr"
+          },
+          "parties": {
+            "_title": "Seller to buyer",
+            "field": "parties",
+            "width": "2fr"
+          },
+          "fees": {
+            "_title": "Fees",
+            "field": "fees",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "file": "TT-5501",
+            "vehicle": "2019 Larkspur sedan · VIN ends 4471",
+            "parties": "Harmon to Ruiz",
+            "fees": 92.5,
+            "status": "Issued",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "file": "TT-5502",
+            "vehicle": "2016 Ridgeback pickup · VIN ends 0938",
+            "parties": "Okafor to Brandt",
+            "fees": 118,
+            "status": "Lien release due",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "file": "TT-5503",
+            "vehicle": "2021 Pinecrest SUV · VIN ends 7712",
+            "parties": "Valley Auto to Sato",
+            "fees": 141.25,
+            "status": "In review",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "file": "TT-5504",
+            "vehicle": "2008 Comet coupe · VIN ends 2205",
+            "parties": "Estate of Lowe to Lowe",
+            "fees": 77.5,
+            "status": "Odometer missing",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "file": "TT-5505",
+            "vehicle": "2018 Larkspur wagon · VIN ends 6650",
+            "parties": "Pierce to Nakamura",
+            "fees": 104,
+            "status": "In review",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "file": "TT-5506",
+            "vehicle": "2013 Ridgeback van · VIN ends 3318",
+            "parties": "Ng to Ferris",
+            "fees": 88,
+            "status": "Issued",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the title",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Issue the title",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Title files: records { id, file, vehicle, parties, fees, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Issue the title"
+    }
+  ],
+  "summary": "Vehicle title transfers in process: the vehicle, seller and buyer, lien release, odometer and fees",
+  "category": "data",
+  "purposes": [
+    "process a vehicle title transfer at the counter",
+    "hold a title until the lien release arrives",
+    "collect vehicle title and transfer fees"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9429a3b40351c5cdb6dee84d9fb4651a348f77bac6806dcf3647e1c283b5f343"
+  }
+}

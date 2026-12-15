@@ -1,0 +1,203 @@
+{
+  "@part": {
+    "id": "c8df8d58-3eff-54e8-815a-3e71df13444e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Skill sheet · R. Delacroix"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Coach: M. Varga · testing for the next level in January"
+          }
+        }
+      },
+      "pick": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "event": {
+            "component": "selectField",
+            "_label": "Event",
+            "options": {
+              "vault": {
+                "_label": "Vault"
+              },
+              "bars": {
+                "_label": "Uneven bars"
+              },
+              "beam": {
+                "_label": "Balance beam"
+              },
+              "floor": {
+                "_label": "Floor"
+              }
+            },
+            "value": "beam"
+          },
+          "level": {
+            "component": "selectField",
+            "_label": "Level",
+            "options": {
+              "l3": {
+                "_label": "Level 3"
+              },
+              "l4": {
+                "_label": "Level 4"
+              },
+              "l5": {
+                "_label": "Level 5"
+              }
+            },
+            "value": "l4"
+          }
+        }
+      },
+      "done": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "shown": {
+            "component": "stat",
+            "_label": "Skills shown",
+            "value": 5,
+            "_unit": "of 7"
+          },
+          "share": {
+            "component": "stat",
+            "_label": "Ready",
+            "value": 0.71,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "skills": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "s1": {
+            "component": "checkField",
+            "_label": "Mount: front support, leg over",
+            "checked": true
+          },
+          "s2": {
+            "component": "checkField",
+            "_label": "Full turn on one foot",
+            "checked": true
+          },
+          "s3": {
+            "component": "checkField",
+            "_label": "Split leap",
+            "checked": true
+          },
+          "s4": {
+            "component": "checkField",
+            "_label": "Handstand, hold one second",
+            "checked": true
+          },
+          "s5": {
+            "component": "checkField",
+            "_label": "Cartwheel",
+            "checked": false
+          },
+          "s6": {
+            "component": "checkField",
+            "_label": "Back walkover",
+            "checked": false
+          },
+          "s7": {
+            "component": "checkField",
+            "_label": "Dismount: round-off",
+            "checked": true
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Coach note",
+        "rows": 2,
+        "value": "Cartwheel lands off line. Back walkover needs a spot still."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the sheet",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.pick.children",
+      "description": "Event and level"
+    },
+    {
+      "path": "children.done.children",
+      "description": "Skills shown and ready share"
+    },
+    {
+      "path": "children.skills.children",
+      "description": "The skills"
+    },
+    {
+      "path": "children.note.value",
+      "description": "Coach note"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the sheet"
+    }
+  ],
+  "summary": "A gymnast's skill sheet for one event and level: each skill checked off when shown clean, with the coach's note",
+  "category": "forms",
+  "purposes": [
+    "check off gymnastics skills by event and level",
+    "see which skills a gymnast needs before moving up",
+    "note a coach's comment on a gymnastics skill"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:f79fd1810ec7e35dea3125e9cc99eda7595c8db2651be647554e2ba0f9b05813"
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "@part": {
+    "id": "8aa62297-2a9a-5e5f-9933-ecfa87050f0a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Recovery assignments"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Open orders · 2 agents on the road tonight"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "lender": {
+            "component": "selectField",
+            "_label": "Lender",
+            "options": {
+              "all": {
+                "_label": "All lenders"
+              },
+              "cs": {
+                "_label": "Cobalt State Credit"
+              },
+              "ma": {
+                "_label": "Meridian Auto Finance"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "agent": {
+            "component": "selectField",
+            "_label": "Agent",
+            "options": {
+              "all": {
+                "_label": "All agents"
+              },
+              "dk": {
+                "_label": "D. Kessler"
+              },
+              "lr": {
+                "_label": "L. Ruiz"
+              },
+              "none": {
+                "_label": "Unassigned"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "open": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "5 open"
+          },
+          "hot": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 located"
+          },
+          "expiring": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 expires this week"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "order": {
+            "_title": "Order",
+            "field": "order"
+          },
+          "vehicle": {
+            "_title": "Vehicle",
+            "field": "vehicle",
+            "width": "2fr"
+          },
+          "area": {
+            "_title": "Last known area",
+            "field": "area"
+          },
+          "agent": {
+            "_title": "Agent",
+            "field": "agent"
+          },
+          "attempts": {
+            "_title": "Attempts",
+            "field": "attempts",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "order": "RO-4471",
+            "vehicle": "2021 sedan, silver",
+            "area": "Westbrook, apartments",
+            "agent": "D. Kessler",
+            "attempts": 2,
+            "status": "Located",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "order": "RO-4475",
+            "vehicle": "2019 pickup, red",
+            "area": "Mill Road, workplace",
+            "agent": "L. Ruiz",
+            "attempts": 1,
+            "status": "Working",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "order": "RO-4478",
+            "vehicle": "2022 SUV, black",
+            "area": "Eastgate, residence",
+            "agent": "Unassigned",
+            "attempts": 0,
+            "status": "New",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "order": "RO-4460",
+            "vehicle": "2018 minivan, blue",
+            "area": "Cedar Hollow, residence",
+            "agent": "D. Kessler",
+            "attempts": 4,
+            "status": "Expires 18 Dec",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "order": "RO-4469",
+            "vehicle": "2020 hatchback, white",
+            "area": "Lakeview, residence",
+            "agent": "L. Ruiz",
+            "attempts": 3,
+            "status": "Working",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Assign",
+            "icon": "user"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log an attempt",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Orders: records { id, order, vehicle, area, agent, attempts, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Log an attempt"
+    }
+  ],
+  "summary": "Vehicle recovery orders from lenders: vehicle, last known address, agent assigned, attempts and status",
+  "category": "data",
+  "purposes": [
+    "assign vehicle recovery orders to field agents",
+    "track attempts on each repossession order",
+    "see recovery orders about to expire for the lender"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4ffb171199957b495a78c04c45718eaa8dcc141feb4f99d1788900b1a111d191"
+  }
+}

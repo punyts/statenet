@@ -1,0 +1,237 @@
+{
+  "@part": {
+    "id": "4973eadf-686a-5138-a5ad-fbf9c0f201a6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Shade lots · Calloway porcelain 12 × 24"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Color Ash · 15.5 sq ft a box"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "item": {
+            "component": "selectField",
+            "_label": "Item",
+            "options": {
+              "ash": {
+                "_label": "Calloway Ash 12 × 24"
+              },
+              "sand": {
+                "_label": "Calloway Sand 12 × 24"
+              },
+              "slate": {
+                "_label": "Ridgeway Slate 6 × 36"
+              }
+            },
+            "value": "ash",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Boxes on hand",
+            "value": 412
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Held for jobs",
+            "value": 168
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Lots",
+            "value": 4
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Shade lot",
+            "field": "lot"
+          },
+          "caliber": {
+            "_title": "Caliber",
+            "field": "caliber"
+          },
+          "made": {
+            "_title": "Made",
+            "field": "made"
+          },
+          "hand": {
+            "_title": "On hand",
+            "field": "hand",
+            "format": "number",
+            "align": "end"
+          },
+          "held": {
+            "_title": "Held",
+            "field": "held",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "A23-118",
+            "caliber": "C2",
+            "made": "Aug 2026",
+            "hand": 46,
+            "held": 0,
+            "status": "Short lot",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "lot": "A23-131",
+            "caliber": "C2",
+            "made": "Sep 2026",
+            "hand": 128,
+            "held": 96,
+            "status": "Held · Brennan job",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "lot": "A24-007",
+            "caliber": "C3",
+            "made": "Oct 2026",
+            "hand": 174,
+            "held": 72,
+            "status": "Held · Vale Lofts",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "lot": "A24-022",
+            "caliber": "C2",
+            "made": "Nov 2026",
+            "hand": 64,
+            "held": 0,
+            "status": "Open",
+            "tone": "success"
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Don't mix lots on one floor",
+        "_text": "Shade and caliber differ from lot to lot. Ship a job from one lot or blend the boxes on site."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Release a hold"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Hold boxes for a job",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Boxes on hand, Held for jobs, Lots"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lots: records { id, lot, caliber, made, hand, held, status, tone }"
+    },
+    {
+      "path": "children.note",
+      "description": "The rule on mixing lots"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Hold boxes for a job"
+    }
+  ],
+  "summary": "Tile stock by shade lot: each lot's caliber, boxes on hand and held, so one job ships from a single lot",
+  "category": "data",
+  "purposes": [
+    "track tile stock by shade lot and caliber",
+    "hold one tile shade lot for a whole job",
+    "find a tile lot with enough boxes for a job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c02f754ccc52e1ee5b94a55c19154644590bfb17dcf56f43e6412db27bf07711"
+  }
+}

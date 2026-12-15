@@ -1,0 +1,229 @@
+{
+  "@part": {
+    "id": "ec7a4fe5-0fde-53c0-914b-04677bb20afb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Still runs · July harvest"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "200 L copper still · Larkspur Hill Farm"
+          }
+        }
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "variety": {
+            "component": "selectField",
+            "_label": "Variety",
+            "options": {
+              "gros": {
+                "_label": "Grosso"
+              },
+              "prov": {
+                "_label": "Provence"
+              },
+              "ang": {
+                "_label": "Angustifolia"
+              }
+            },
+            "value": "gros"
+          },
+          "plant": {
+            "component": "numberField",
+            "_label": "Fresh plant, lb",
+            "value": 92
+          },
+          "steam": {
+            "component": "numberField",
+            "_label": "Steam time, minutes",
+            "value": 55
+          },
+          "oil": {
+            "component": "numberField",
+            "_label": "Oil out, ml",
+            "value": 610
+          }
+        }
+      },
+      "add": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "log": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log the run",
+            "icon": "plus"
+          }
+        }
+      },
+      "runs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "run": {
+            "_title": "Run",
+            "field": "run"
+          },
+          "variety": {
+            "_title": "Variety",
+            "field": "variety"
+          },
+          "plant": {
+            "_title": "Plant lb",
+            "field": "plant",
+            "format": "number",
+            "align": "end"
+          },
+          "steam": {
+            "_title": "Minutes",
+            "field": "steam",
+            "format": "number",
+            "align": "end"
+          },
+          "oil": {
+            "_title": "Oil ml",
+            "field": "oil",
+            "format": "number",
+            "align": "end"
+          },
+          "yield": {
+            "_title": "Yield ml/lb",
+            "field": "yield"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "run": "R-14",
+            "variety": "Grosso",
+            "plant": 95,
+            "steam": 55,
+            "oil": 640,
+            "yield": "6.7"
+          },
+          {
+            "id": "r2",
+            "run": "R-15",
+            "variety": "Grosso",
+            "plant": 90,
+            "steam": 55,
+            "oil": 600,
+            "yield": "6.7"
+          },
+          {
+            "id": "r3",
+            "run": "R-16",
+            "variety": "Provence",
+            "plant": 88,
+            "steam": 50,
+            "oil": 470,
+            "yield": "5.3"
+          },
+          {
+            "id": "r4",
+            "run": "R-17",
+            "variety": "Angustifolia",
+            "plant": 80,
+            "steam": 45,
+            "oil": 260,
+            "yield": "3.3"
+          },
+          {
+            "id": "r5",
+            "run": "R-18",
+            "variety": "Grosso",
+            "plant": 92,
+            "steam": 55,
+            "oil": 610,
+            "yield": "6.6"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "runs": {
+            "component": "stat",
+            "_label": "Runs",
+            "value": 5
+          },
+          "oil": {
+            "component": "stat",
+            "_label": "Oil",
+            "value": 2580,
+            "_unit": "ml"
+          },
+          "plant": {
+            "component": "stat",
+            "_label": "Plant distilled",
+            "value": 445,
+            "_unit": "lb"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.entry.children",
+      "description": "The run being logged"
+    },
+    {
+      "path": "children.runs.items",
+      "description": "Runs: records { id, run, variety, plant, steam, oil, yield }"
+    },
+    {
+      "path": "children.add.children.log.on.press",
+      "description": "Log the run"
+    }
+  ],
+  "summary": "Lavender still runs: bundles in, steam time and essential oil out for each run, with the yield by variety",
+  "category": "forms",
+  "purposes": [
+    "log a lavender still run and its oil yield",
+    "compare lavender oil yield by variety",
+    "track steam time on the farm still"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:23eb5bb897b59ddcdf5b51cf783a4526e64e29f1290c05b609afc3ab105db93d"
+  }
+}

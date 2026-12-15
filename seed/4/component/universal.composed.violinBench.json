@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "41f8e7f4-aa53-5ad5-b1e9-95b66c50ba0e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bench · Aldermoor Violins"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "7 instruments in the shop"
+          }
+        }
+      },
+      "board": {
+        "component": "board",
+        "columnField": "column",
+        "labelField": "title",
+        "cardHeight": "md",
+        "columns": {
+          "plates": {
+            "_title": "Plates"
+          },
+          "body": {
+            "_title": "Body"
+          },
+          "varnish": {
+            "_title": "Varnish"
+          },
+          "setup": {
+            "_title": "Set-up"
+          }
+        },
+        "records": [
+          {
+            "id": "v1",
+            "column": "plates",
+            "title": "V-41 · violin, Guarneri model",
+            "detail": "Top graduated · back next",
+            "badge": "Commission",
+            "tone": "info"
+          },
+          {
+            "id": "v2",
+            "column": "plates",
+            "title": "A-12 · viola 16 in",
+            "detail": "Wood chosen",
+            "badge": "Stock",
+            "tone": "neutral"
+          },
+          {
+            "id": "v3",
+            "column": "body",
+            "title": "V-40 · violin",
+            "detail": "Ribs on the mold, linings in",
+            "badge": "Commission",
+            "tone": "info"
+          },
+          {
+            "id": "v4",
+            "column": "varnish",
+            "title": "V-39 · violin",
+            "detail": "Coat 6 of 9 · in the light box",
+            "badge": "Due Feb",
+            "tone": "warning"
+          },
+          {
+            "id": "v5",
+            "column": "varnish",
+            "title": "C-03 · cello",
+            "detail": "Ground coat drying",
+            "badge": "Commission",
+            "tone": "info"
+          },
+          {
+            "id": "v6",
+            "column": "setup",
+            "title": "V-38 · violin",
+            "detail": "Bridge and post fitted",
+            "badge": "Ready Fri",
+            "tone": "success"
+          },
+          {
+            "id": "v7",
+            "column": "setup",
+            "title": "V-37 · violin",
+            "detail": "Client trial 18 Dec",
+            "badge": "Trial",
+            "tone": "success"
+          }
+        ],
+        "card": {
+          "component": "panel",
+          "padding": "sm",
+          "layout": {
+            "type": "column",
+            "gap": "none"
+          },
+          "children": {
+            "head": {
+              "component": "panel",
+              "padding": "none",
+              "layout": {
+                "type": "row",
+                "gap": "sm",
+                "align": "center"
+              },
+              "children": {
+                "title": {
+                  "component": "text",
+                  "textRole": "label",
+                  "<-_text": "$row.title",
+                  "placement": {
+                    "grow": 1
+                  }
+                },
+                "tag": {
+                  "component": "badge",
+                  "<-_text": "$row.badge",
+                  "<-tone": "$row.tone"
+                }
+              }
+            },
+            "detail": {
+              "component": "text",
+              "textRole": "caption",
+              "<-_text": "$row.detail"
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start an instrument",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.records",
+      "description": "Instruments: records { id, column, title, detail, badge, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Start an instrument"
+    }
+  ],
+  "summary": "A violin workshop's bench board: instruments by build stage from plates to varnish and set-up, with the client",
+  "category": "data",
+  "purposes": [
+    "move violin builds through the workshop stages",
+    "see which instruments are in varnish or set-up",
+    "plan delivery of commissioned violins"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0c19500cdd7795d316a3d7c82caae6b0f4084c32e49eee404d4d8ea96292808d"
+  }
+}

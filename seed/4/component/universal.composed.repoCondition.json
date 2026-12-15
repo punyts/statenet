@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "e6694d35-d215-513f-be14-72400149a642",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Condition report · RO-4471"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "2021 sedan, silver · recovered 15 Dec, 02:10 · agent D. Kessler"
+          }
+        }
+      },
+      "facts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "odo": {
+            "component": "numberField",
+            "_label": "Odometer, miles",
+            "value": 48215
+          },
+          "keys": {
+            "component": "selectField",
+            "_label": "Keys",
+            "options": {
+              "none": {
+                "_label": "No keys"
+              },
+              "one": {
+                "_label": "One key"
+              },
+              "two": {
+                "_label": "Two keys"
+              }
+            },
+            "value": "none"
+          },
+          "drive": {
+            "component": "selectField",
+            "_label": "Drivable",
+            "options": {
+              "yes": {
+                "_label": "Yes"
+              },
+              "no": {
+                "_label": "No, towed"
+              }
+            },
+            "value": "no"
+          }
+        }
+      },
+      "panels": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "panel": {
+            "_title": "Panel",
+            "field": "panel"
+          },
+          "damage": {
+            "_title": "Damage",
+            "field": "damage",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "panel": "Front bumper",
+            "damage": "Scuffed, lower left"
+          },
+          {
+            "id": "r2",
+            "panel": "Driver door",
+            "damage": "Dent, 3 in"
+          },
+          {
+            "id": "r3",
+            "panel": "Rear bumper",
+            "damage": "None"
+          },
+          {
+            "id": "r4",
+            "panel": "Windshield",
+            "damage": "Chip, passenger side"
+          },
+          {
+            "id": "r5",
+            "panel": "Tires",
+            "damage": "Rear right worn"
+          }
+        ]
+      },
+      "property": {
+        "component": "textareaField",
+        "_label": "Personal property found",
+        "rows": 3,
+        "value": "Child car seat, gym bag, sunglasses, papers in the glove box. Bagged and tagged P-4471."
+      },
+      "notice": {
+        "component": "checkField",
+        "_label": "Property notice mailed to the borrower",
+        "checked": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "photo": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add photos",
+            "icon": "upload"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the report",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.facts.children",
+      "description": "Odometer, keys, drivable"
+    },
+    {
+      "path": "children.panels.items",
+      "description": "Damage by panel: records { id, panel, damage }"
+    },
+    {
+      "path": "children.property.value",
+      "description": "Personal property found"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the report"
+    }
+  ],
+  "summary": "The condition report of a recovered vehicle: odometer, damage by panel, keys and the personal property found inside",
+  "category": "forms",
+  "purposes": [
+    "record a recovered vehicle's condition at pickup",
+    "list personal property found in a repossessed car",
+    "photograph existing damage on a recovered vehicle"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:068c09b2fccaeef709438b17e3e515de41ab39784bcd3d41731135417b3e1dd5"
+  }
+}

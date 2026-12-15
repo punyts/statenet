@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "2c3c125d-b8d5-591a-811c-5e6580f86826",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Best-by worklist"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Check before 30 days · mark down 30 %, pull on the date"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "pull": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 to pull"
+          },
+          "mark": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 to mark down"
+          },
+          "watch": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 to watch"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Product",
+            "field": "item",
+            "width": "2fr"
+          },
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "where": {
+            "_title": "Shelf",
+            "field": "where"
+          },
+          "date": {
+            "_title": "Best by",
+            "field": "date"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Do",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Whey isolate · vanilla 2 lb",
+            "lot": "W2611",
+            "where": "Aisle 2",
+            "date": "12 Dec",
+            "qty": 3,
+            "status": "Pull",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "item": "Probiotic 50B · 30 caps",
+            "lot": "P0918",
+            "where": "Cooler",
+            "date": "14 Dec",
+            "qty": 5,
+            "status": "Pull",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "item": "Fish oil 1000 mg · 120",
+            "lot": "F4402",
+            "where": "Aisle 3",
+            "date": "28 Dec",
+            "qty": 8,
+            "status": "Mark down",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "item": "Greens powder · 30 servings",
+            "lot": "G1177",
+            "where": "Aisle 2",
+            "date": "2 Jan",
+            "qty": 4,
+            "status": "Mark down",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "item": "Protein bars · peanut, box",
+            "lot": "B7720",
+            "where": "Front end",
+            "date": "6 Jan",
+            "qty": 11,
+            "status": "Mark down",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "item": "Vitamin D3 5000 IU",
+            "lot": "D3301",
+            "where": "Aisle 1",
+            "date": "20 Jan",
+            "qty": 14,
+            "status": "Watch",
+            "tone": "info"
+          },
+          {
+            "id": "r7",
+            "item": "Electrolyte mix · lemon",
+            "lot": "E0560",
+            "where": "Aisle 4",
+            "date": "24 Jan",
+            "qty": 9,
+            "status": "Watch",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print markdown labels",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark the list done",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Products: records { id, item, lot, where, date, qty, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Mark the list done"
+    }
+  ],
+  "summary": "A nutrition store's best-by worklist: products near their date, what to mark down and what to pull from the shelf",
+  "category": "data",
+  "purposes": [
+    "find supplements near their best-by date",
+    "mark down nutrition products before they expire",
+    "pull expired supplements from the shelf"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:586ab2145fb4271f1adc743e044836203dd4ae82324121d4c9c01cd823607d93"
+  }
+}

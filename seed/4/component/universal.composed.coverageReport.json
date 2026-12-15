@@ -1,0 +1,202 @@
+{
+  "@part": {
+    "id": "d51add81-2266-5592-a882-23a89d9b0237",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Coverage report · Lumen Kitchen launch"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "1 Dec to 28 Dec · four weeks"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "hits": {
+            "component": "stat",
+            "_label": "Placements",
+            "value": 24
+          },
+          "tier": {
+            "component": "stat",
+            "_label": "Tier 1",
+            "value": 7
+          },
+          "reach": {
+            "component": "stat",
+            "_label": "Estimated reach",
+            "value": 4800000,
+            "format": "number"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "week",
+        "_title": "Placements by week",
+        "min": 0,
+        "series": {
+          "all": {
+            "field": "all",
+            "_label": "All placements"
+          },
+          "tier": {
+            "field": "tier",
+            "_label": "Tier 1"
+          }
+        },
+        "records": [
+          {
+            "id": "w1",
+            "week": "Week 1",
+            "all": 6,
+            "tier": 2
+          },
+          {
+            "id": "w2",
+            "week": "Week 2",
+            "all": 9,
+            "tier": 3
+          },
+          {
+            "id": "w3",
+            "week": "Week 3",
+            "all": 5,
+            "tier": 1
+          },
+          {
+            "id": "w4",
+            "week": "Week 4",
+            "all": 4,
+            "tier": 1
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "outlet": {
+            "_title": "Outlet",
+            "field": "outlet"
+          },
+          "headline": {
+            "_title": "Headline",
+            "field": "headline",
+            "width": "2fr"
+          },
+          "tier": {
+            "_title": "Tier",
+            "field": "tier"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "10 Dec",
+            "outlet": "Kitchen Table Review",
+            "headline": "The countertop oven that replaced my range",
+            "tier": "Tier 1"
+          },
+          {
+            "id": "r2",
+            "date": "12 Dec",
+            "outlet": "Brightside Living",
+            "headline": "Gifts for the cook with a tiny kitchen",
+            "tier": "Tier 1"
+          },
+          {
+            "id": "r3",
+            "date": "17 Dec",
+            "outlet": "Gadget Hour",
+            "headline": "Founder interview: building a better oven",
+            "tier": "Tier 2"
+          },
+          {
+            "id": "r4",
+            "date": "21 Dec",
+            "outlet": "Northfield Courier",
+            "headline": "Local maker ships 10,000 ovens",
+            "tier": "Tier 2"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "export": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Export the report",
+            "icon": "download"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Placements, tier 1, reach"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Weeks: records { id, week, all, tier }"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Articles: records { id, date, outlet, headline, tier }"
+    },
+    {
+      "path": "children.actions.children.export.on.press",
+      "description": "Export the report"
+    }
+  ],
+  "summary": "A PR coverage report: placements by week, top-tier stories, reach and the list of articles that ran",
+  "category": "data",
+  "purposes": [
+    "report press coverage won for a client",
+    "chart PR placements and top-tier hits by week",
+    "list the articles a PR campaign earned"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e7453c11b845ad394b683ad7e20122865188b11f2c415671deb2f7ff6d5fdfb4"
+  }
+}

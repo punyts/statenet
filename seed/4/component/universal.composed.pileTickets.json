@@ -1,0 +1,215 @@
+{
+  "@part": {
+    "id": "2037673e-5eeb-55cb-bd3e-91dae87d404a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Pile tickets · Hillsdale receiving station"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Grower 2217 · Ostlund Farms · 14 Oct"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Loads",
+            "value": 6
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Net tons",
+            "value": 145.4,
+            "fractionDigits": 1,
+            "_unit": "t"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Average sugar",
+            "value": 0.182,
+            "format": "percent",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "ticket": {
+            "_title": "Ticket",
+            "field": "ticket"
+          },
+          "field": {
+            "_title": "Field",
+            "field": "field"
+          },
+          "gross": {
+            "_title": "Gross t",
+            "field": "gross",
+            "format": "number",
+            "align": "end"
+          },
+          "tare": {
+            "_title": "Tare",
+            "field": "tare"
+          },
+          "dirt": {
+            "_title": "Dirt",
+            "field": "dirt"
+          },
+          "net": {
+            "_title": "Net t",
+            "field": "net",
+            "format": "number",
+            "align": "end"
+          },
+          "sugar": {
+            "_title": "Sugar",
+            "field": "sugar"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "ticket": "P-88104",
+            "field": "Field 3",
+            "gross": 38.4,
+            "tare": "13.1 t",
+            "dirt": "4.2 %",
+            "net": 24.2,
+            "sugar": "18.4 %"
+          },
+          {
+            "id": "r2",
+            "ticket": "P-88117",
+            "field": "Field 3",
+            "gross": 38.9,
+            "tare": "13.1 t",
+            "dirt": "3.8 %",
+            "net": 24.8,
+            "sugar": "18.1 %"
+          },
+          {
+            "id": "r3",
+            "ticket": "P-88125",
+            "field": "Field 3",
+            "gross": 37.8,
+            "tare": "13.0 t",
+            "dirt": "5.1 %",
+            "net": 23.5,
+            "sugar": "18.0 %"
+          },
+          {
+            "id": "r4",
+            "ticket": "P-88139",
+            "field": "Field 7",
+            "gross": 39.1,
+            "tare": "13.2 t",
+            "dirt": "3.5 %",
+            "net": 25,
+            "sugar": "18.6 %"
+          },
+          {
+            "id": "r5",
+            "ticket": "P-88146",
+            "field": "Field 7",
+            "gross": 38.6,
+            "tare": "13.1 t",
+            "dirt": "3.9 %",
+            "net": 24.5,
+            "sugar": "18.2 %"
+          },
+          {
+            "id": "r6",
+            "ticket": "P-88158",
+            "field": "Field 7",
+            "gross": 37.5,
+            "tare": "13.0 t",
+            "dirt": "4.4 %",
+            "net": 23.4,
+            "sugar": "18.0 %"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export for settlement",
+            "icon": "download"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a ticket",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Loads, Net tons, Average sugar"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tickets: records { id, ticket, field, gross, tare, dirt, net, sugar }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a ticket"
+    }
+  ],
+  "summary": "Sugar beet pile tickets: each truck's gross, tare, dirt and net tons at the receiving pile with its sugar",
+  "category": "data",
+  "purposes": [
+    "record sugar beet truck tickets at the pile",
+    "see net tons after tare and dirt per beet load",
+    "track sugar content of delivered beets"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d320da98372fb7e99e85a7f5d9a7cfcaa0e854308971fc4bf9ab82f3a580b6b3"
+  }
+}

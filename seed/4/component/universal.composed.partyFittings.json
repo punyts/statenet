@@ -1,0 +1,210 @@
+{
+  "@part": {
+    "id": "a4a59ae5-4254-51ed-83be-df3bf9a1d7e7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Party fittings · Ramirez–Cole wedding"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Wedding 9 Jan · charcoal notch lapel · pickup 7 Jan"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "fit": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "3 fitted"
+          },
+          "meas": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "1 measurements only"
+          },
+          "none": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 not in"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "who": {
+            "_title": "Member",
+            "field": "who",
+            "width": "2fr"
+          },
+          "role": {
+            "_title": "Role",
+            "field": "role"
+          },
+          "coat": {
+            "_title": "Coat",
+            "field": "coat"
+          },
+          "pants": {
+            "_title": "Waist × inseam",
+            "field": "pants"
+          },
+          "shoe": {
+            "_title": "Shoe",
+            "field": "shoe"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "who": "Marco Ramirez",
+            "role": "Groom",
+            "coat": "40R",
+            "pants": "34 × 32",
+            "shoe": "10.5",
+            "status": "Fitted",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "who": "Diego Ramirez",
+            "role": "Best man",
+            "coat": "42L",
+            "pants": "36 × 34",
+            "shoe": "11",
+            "status": "Fitted",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "who": "Sam Whitaker",
+            "role": "Groomsman",
+            "coat": "38S",
+            "pants": "32 × 30",
+            "shoe": "9",
+            "status": "Fitted",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "who": "Tom Ellery",
+            "role": "Groomsman",
+            "coat": "44R",
+            "pants": "38 × 32",
+            "shoe": "12",
+            "status": "Measurements in",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "who": "Kai Nakamura",
+            "role": "Groomsman",
+            "coat": "—",
+            "pants": "—",
+            "shoe": "—",
+            "status": "Not in",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "who": "Leo Cole",
+            "role": "Ring bearer",
+            "coat": "—",
+            "pants": "—",
+            "shoe": "—",
+            "status": "Not in",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Text a reminder",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a fitting",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Party members: records { id, who, role, coat, pants, shoe, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Book a fitting"
+    }
+  ],
+  "summary": "Wedding and prom parties being fitted for tuxedos: each member's fitting, measurements in, and pickup date",
+  "category": "data",
+  "purposes": [
+    "fit every member of a wedding party for tuxedos",
+    "chase groomsmen who have not sent measurements",
+    "schedule tuxedo pickups for a party"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bd40d23ecf600c24bf79a8aad16f25f0eca0ea7fb96bff0c02ac171362d201e8"
+  }
+}

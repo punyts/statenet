@@ -1,0 +1,175 @@
+{
+  "@part": {
+    "id": "a76d0bb0-4add-5a53-8c11-357e3b5e5d71",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Saturday 19 Dec · Harbor Pointe pool · 3 stands, 5 guards"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a guard",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-19",
+        "key": "id",
+        "resourceField": "stand",
+        "categoryField": "kind",
+        "_resource": "Stand",
+        "resources": {
+          "deep": {
+            "_label": "Deep end"
+          },
+          "lap": {
+            "_label": "Lap lanes"
+          },
+          "wade": {
+            "_label": "Wading pool"
+          },
+          "rest": {
+            "_label": "Break room"
+          }
+        },
+        "records": [
+          {
+            "id": "g1",
+            "stand": "deep",
+            "title": "T. Arlow",
+            "kind": "guard",
+            "start": "2026-12-19T09:00",
+            "end": "2026-12-19T10:00"
+          },
+          {
+            "id": "g2",
+            "stand": "lap",
+            "title": "M. Quint",
+            "kind": "guard",
+            "start": "2026-12-19T09:00",
+            "end": "2026-12-19T10:00"
+          },
+          {
+            "id": "g3",
+            "stand": "wade",
+            "title": "S. Odum",
+            "kind": "guard",
+            "start": "2026-12-19T09:00",
+            "end": "2026-12-19T10:00"
+          },
+          {
+            "id": "g4",
+            "stand": "rest",
+            "title": "J. Pell",
+            "kind": "break",
+            "start": "2026-12-19T09:00",
+            "end": "2026-12-19T10:00"
+          },
+          {
+            "id": "g5",
+            "stand": "deep",
+            "title": "J. Pell",
+            "kind": "guard",
+            "start": "2026-12-19T10:00",
+            "end": "2026-12-19T11:00"
+          },
+          {
+            "id": "g6",
+            "stand": "lap",
+            "title": "T. Arlow",
+            "kind": "guard",
+            "start": "2026-12-19T10:00",
+            "end": "2026-12-19T11:00"
+          },
+          {
+            "id": "g7",
+            "stand": "wade",
+            "title": "R. Vance",
+            "kind": "guard",
+            "start": "2026-12-19T10:00",
+            "end": "2026-12-19T11:00"
+          },
+          {
+            "id": "g8",
+            "stand": "rest",
+            "title": "M. Quint",
+            "kind": "break",
+            "start": "2026-12-19T10:00",
+            "end": "2026-12-19T11:00"
+          },
+          {
+            "id": "g9",
+            "stand": "deep",
+            "title": "S. Odum",
+            "kind": "guard",
+            "start": "2026-12-19T11:00",
+            "end": "2026-12-19T12:00"
+          },
+          {
+            "id": "g10",
+            "stand": "lap",
+            "title": "J. Pell",
+            "kind": "guard",
+            "start": "2026-12-19T11:00",
+            "end": "2026-12-19T12:00"
+          }
+        ]
+      },
+      "gap": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Wading pool open from 11:00",
+        "_text": "No guard is booked on the wading pool stand from 11:00. Close it or move a guard."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Rotations: records { id, stand, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The stands"
+    },
+    {
+      "path": "children.gap",
+      "description": "A gap in the rotation"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Add a guard"
+    }
+  ],
+  "summary": "Lifeguard stands by hour for one day: who sits each stand, rotations and breaks, so no stand is left empty",
+  "category": "data",
+  "purposes": [
+    "rotate lifeguards through the stands by the hour",
+    "see which lifeguard stand is short for a shift",
+    "schedule lifeguard breaks without an empty stand"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7f4e97979922d00c6c30ed305d1a851a4ad21ca3bcda99be5ee6f44d85c69de6"
+  }
+}

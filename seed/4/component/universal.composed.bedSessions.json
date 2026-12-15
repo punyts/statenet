@@ -1,0 +1,206 @@
+{
+  "@part": {
+    "id": "ebccdfc0-1f9d-5ead-bda2-14e07e8fd21c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "tools": {
+        "component": "toolbar",
+        "align": "between",
+        "overflow": "wrap",
+        "children": {
+          "day": {
+            "component": "text",
+            "textRole": "label",
+            "_text": "Monday 14 Dec · 3 beds and a spray booth"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a session",
+            "icon": "plus"
+          }
+        }
+      },
+      "calendar": {
+        "component": "calendar",
+        "view": "timeline",
+        "scale": "hour",
+        "date": "2026-12-14",
+        "key": "id",
+        "resourceField": "res",
+        "categoryField": "kind",
+        "resources": {
+          "b1": {
+            "_label": "Bed 1 · level 1"
+          },
+          "b2": {
+            "_label": "Bed 2 · level 3"
+          },
+          "b3": {
+            "_label": "Stand-up"
+          },
+          "spray": {
+            "_label": "Spray booth"
+          }
+        },
+        "records": [
+          {
+            "id": "t1",
+            "res": "b1",
+            "title": "Garner · 12 min",
+            "kind": "session",
+            "start": "2026-12-14T10:00",
+            "end": "2026-12-14T10:15"
+          },
+          {
+            "id": "t2",
+            "res": "b1",
+            "title": "Clean",
+            "kind": "clean",
+            "start": "2026-12-14T10:15",
+            "end": "2026-12-14T10:30"
+          },
+          {
+            "id": "t3",
+            "res": "b1",
+            "title": "Price · 15 min",
+            "kind": "session",
+            "start": "2026-12-14T11:00",
+            "end": "2026-12-14T11:20"
+          },
+          {
+            "id": "t4",
+            "res": "b2",
+            "title": "Valdez · 8 min",
+            "kind": "session",
+            "start": "2026-12-14T10:30",
+            "end": "2026-12-14T10:45"
+          },
+          {
+            "id": "t5",
+            "res": "b2",
+            "title": "Lamp change",
+            "kind": "service",
+            "start": "2026-12-14T13:00",
+            "end": "2026-12-14T14:00"
+          },
+          {
+            "id": "t6",
+            "res": "b3",
+            "title": "Ito · 10 min",
+            "kind": "session",
+            "start": "2026-12-14T12:00",
+            "end": "2026-12-14T12:15"
+          },
+          {
+            "id": "t7",
+            "res": "spray",
+            "title": "Shaw · spray tan",
+            "kind": "spray",
+            "start": "2026-12-14T11:00",
+            "end": "2026-12-14T11:30"
+          }
+        ]
+      },
+      "lamps": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "bed": {
+            "_title": "Bed",
+            "field": "bed"
+          },
+          "hours": {
+            "_title": "Lamp hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          },
+          "limit": {
+            "_title": "Change at",
+            "field": "limit",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "bed": "Bed 1",
+            "hours": 612,
+            "limit": 800,
+            "status": "OK",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "bed": "Bed 2",
+            "hours": 798,
+            "limit": 800,
+            "status": "Change today",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "bed": "Stand-up",
+            "hours": 340,
+            "limit": 1000,
+            "status": "OK",
+            "tone": "success"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.calendar.records",
+      "description": "Sessions and blocks: records { id, res, title, kind, start, end }"
+    },
+    {
+      "path": "children.calendar.resources",
+      "description": "The rows of the calendar"
+    },
+    {
+      "path": "children.calendar.date",
+      "description": "The day shown"
+    },
+    {
+      "path": "children.lamps.items",
+      "description": "Lamp hours: records { id, bed, hours, limit, status, tone }"
+    },
+    {
+      "path": "children.tools.children.add.on.press",
+      "description": "Book a session"
+    }
+  ],
+  "summary": "A tanning salon's beds by hour: each client's session and minutes, bed cleaning and lamp hours",
+  "category": "data",
+  "purposes": [
+    "book tanning bed sessions by the hour",
+    "clean a tanning bed between clients",
+    "track tanning lamp hours before a change"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cd639c0ffc2b32fe952d0c4edf74e2453cfdb8bf1e494ae6b6f5f49c079cebc2"
+  }
+}

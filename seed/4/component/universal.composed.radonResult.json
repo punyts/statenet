@@ -1,0 +1,284 @@
+{
+  "@part": {
+    "id": "3897d500-bb41-598e-818c-7726e1d5c39e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Radon result · 51 Tolland Rd, basement"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Continuous monitor CM-08 · 10 Dec 08:00 to 12 Dec 08:00 · closed house"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "avg": {
+            "component": "stat",
+            "_label": "Average",
+            "value": 4.7,
+            "fractionDigits": 1,
+            "_unit": "pCi/L"
+          },
+          "action": {
+            "component": "stat",
+            "_label": "Action level",
+            "value": 4,
+            "fractionDigits": 1,
+            "_unit": "pCi/L"
+          },
+          "over": {
+            "component": "stat",
+            "_label": "Readings at or over",
+            "value": 16,
+            "_unit": "of 24"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "hour",
+        "_title": "Radon by hour, pCi/L",
+        "min": 0,
+        "series": {
+          "level": {
+            "field": "level",
+            "_label": "Reading"
+          },
+          "action": {
+            "field": "action",
+            "_label": "Action level 4.0"
+          }
+        },
+        "records": [
+          {
+            "id": "h1",
+            "hour": "0 h",
+            "level": 3.1,
+            "action": 4
+          },
+          {
+            "id": "h2",
+            "hour": "2 h",
+            "level": 3.4,
+            "action": 4
+          },
+          {
+            "id": "h3",
+            "hour": "4 h",
+            "level": 3.9,
+            "action": 4
+          },
+          {
+            "id": "h4",
+            "hour": "6 h",
+            "level": 4.6,
+            "action": 4
+          },
+          {
+            "id": "h5",
+            "hour": "8 h",
+            "level": 5.2,
+            "action": 4
+          },
+          {
+            "id": "h6",
+            "hour": "10 h",
+            "level": 5.8,
+            "action": 4
+          },
+          {
+            "id": "h7",
+            "hour": "12 h",
+            "level": 6.1,
+            "action": 4
+          },
+          {
+            "id": "h8",
+            "hour": "14 h",
+            "level": 5.7,
+            "action": 4
+          },
+          {
+            "id": "h9",
+            "hour": "16 h",
+            "level": 5,
+            "action": 4
+          },
+          {
+            "id": "h10",
+            "hour": "18 h",
+            "level": 4.4,
+            "action": 4
+          },
+          {
+            "id": "h11",
+            "hour": "20 h",
+            "level": 3.8,
+            "action": 4
+          },
+          {
+            "id": "h12",
+            "hour": "22 h",
+            "level": 3.5,
+            "action": 4
+          },
+          {
+            "id": "h13",
+            "hour": "24 h",
+            "level": 3.6,
+            "action": 4
+          },
+          {
+            "id": "h14",
+            "hour": "26 h",
+            "level": 4,
+            "action": 4
+          },
+          {
+            "id": "h15",
+            "hour": "28 h",
+            "level": 4.7,
+            "action": 4
+          },
+          {
+            "id": "h16",
+            "hour": "30 h",
+            "level": 5.5,
+            "action": 4
+          },
+          {
+            "id": "h17",
+            "hour": "32 h",
+            "level": 6.3,
+            "action": 4
+          },
+          {
+            "id": "h18",
+            "hour": "34 h",
+            "level": 6.6,
+            "action": 4
+          },
+          {
+            "id": "h19",
+            "hour": "36 h",
+            "level": 6,
+            "action": 4
+          },
+          {
+            "id": "h20",
+            "hour": "38 h",
+            "level": 5.3,
+            "action": 4
+          },
+          {
+            "id": "h21",
+            "hour": "40 h",
+            "level": 4.6,
+            "action": 4
+          },
+          {
+            "id": "h22",
+            "hour": "42 h",
+            "level": 4.1,
+            "action": 4
+          },
+          {
+            "id": "h23",
+            "hour": "44 h",
+            "level": 3.7,
+            "action": 4
+          },
+          {
+            "id": "h24",
+            "hour": "46 h",
+            "level": 3.4,
+            "action": 4
+          }
+        ]
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "Above the action level",
+        "_text": "The 4.7 pCi/L average is over 4.0. Fix the home: a sub-slab depressurization system usually brings it under 2."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send the result",
+            "icon": "send"
+          },
+          "quote": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Quote mitigation",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Average, action level, readings over"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Readings: records { id, hour, level, action }"
+    },
+    {
+      "path": "children.alert",
+      "description": "The finding"
+    },
+    {
+      "path": "children.actions.children.quote.on.press",
+      "description": "Quote mitigation"
+    }
+  ],
+  "summary": "A radon test result: readings every two hours over 48 hours against the action level, the average and next step",
+  "category": "data",
+  "purposes": [
+    "chart radon readings against the action level",
+    "report a home's average radon level to a buyer",
+    "recommend radon mitigation after a test"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:1afc32d36d77ada35e690b21185b272c16216c96bbe7ae82540027b144f920b1"
+  }
+}

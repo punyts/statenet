@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "c7015c65-19cf-5df2-85e9-ce343f1e1fad",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Grade-out · truck 418"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Field 12 · Russet · 52,300 lb net"
+          }
+        }
+      },
+      "load": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "truck": {
+            "component": "textField",
+            "_label": "Truck",
+            "value": "418"
+          },
+          "field": {
+            "component": "selectField",
+            "_label": "Field",
+            "options": {
+              "f12": {
+                "_label": "Field 12"
+              },
+              "f14": {
+                "_label": "Field 14"
+              },
+              "f9": {
+                "_label": "Field 9"
+              }
+            },
+            "value": "f12"
+          },
+          "grader": {
+            "component": "textField",
+            "_label": "Grader",
+            "value": "M. Ostrander"
+          }
+        }
+      },
+      "sample": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ones": {
+            "component": "numberField",
+            "_label": "US No. 1, lb",
+            "value": 38.6
+          },
+          "twos": {
+            "component": "numberField",
+            "_label": "US No. 2, lb",
+            "value": 6.2
+          },
+          "small": {
+            "component": "numberField",
+            "_label": "Undersize, lb",
+            "value": 3.1
+          },
+          "culls": {
+            "component": "numberField",
+            "_label": "Culls, lb",
+            "value": 2.1
+          }
+        }
+      },
+      "defects": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "hollow": {
+            "component": "numberField",
+            "_label": "Hollow heart, count",
+            "value": 2
+          },
+          "bruise": {
+            "component": "numberField",
+            "_label": "Shatter bruise, count",
+            "value": 5
+          },
+          "green": {
+            "component": "numberField",
+            "_label": "Greening, count",
+            "value": 1
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "sample": {
+            "component": "stat",
+            "_label": "Sample",
+            "value": 50,
+            "_unit": "lb"
+          },
+          "ones": {
+            "component": "stat",
+            "_label": "US No. 1",
+            "value": 0.772,
+            "format": "percent",
+            "fractionDigits": 1
+          },
+          "culls": {
+            "component": "stat",
+            "_label": "Culls",
+            "value": 0.042,
+            "format": "percent",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "note": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Bruising on the bottom third of the load from the drop at the piler."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the grade-out",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.sample.children",
+      "description": "Sample weights by grade"
+    },
+    {
+      "path": "children.defects.children",
+      "description": "Defect counts"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Sample, US No. 1, culls"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the grade-out"
+    }
+  ],
+  "summary": "A potato grade-out of one truckload: sample weights by grade, defects and the percent of US No. 1",
+  "category": "forms",
+  "purposes": [
+    "grade a sample from a potato truckload",
+    "work out the US No. 1 share of a potato load",
+    "record potato defects found in a grading sample"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:b91f2a1819197c6433bda09e6cbd389a3882aea03ffcb49e75803183eedcfb51"
+  }
+}

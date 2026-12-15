@@ -1,0 +1,261 @@
+{
+  "@part": {
+    "id": "1a4a551e-1aae-5a1d-8614-d67c172fcc45",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Roster · U12 Hornets"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Spring 2027 · coach M. Ibarra · assistant K. Shaw"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "team": {
+            "component": "selectField",
+            "_label": "Team",
+            "options": {
+              "hornets": {
+                "_label": "U12 Hornets"
+              },
+              "comets": {
+                "_label": "U12 Comets"
+              },
+              "rockets": {
+                "_label": "U12 Rockets"
+              }
+            },
+            "value": "hornets",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "5 ready"
+          },
+          "form": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "1 form missing"
+          },
+          "fee": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 fee due"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "jersey": {
+            "_title": "Jersey",
+            "field": "jersey",
+            "format": "number",
+            "align": "end"
+          },
+          "player": {
+            "_title": "Player",
+            "field": "player",
+            "width": "2fr"
+          },
+          "dob": {
+            "_title": "Born",
+            "field": "dob"
+          },
+          "guardian": {
+            "_title": "Guardian",
+            "field": "guardian"
+          },
+          "fee": {
+            "_title": "Fee due",
+            "field": "fee",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "jersey": 4,
+            "player": "Lucas Ibarra",
+            "dob": "2015",
+            "guardian": "M. Ibarra",
+            "fee": 0,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "jersey": 7,
+            "player": "Ana Sorensen",
+            "dob": "2015",
+            "guardian": "T. Sorensen",
+            "fee": 0,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "jersey": 9,
+            "player": "Jamal Okoro",
+            "dob": "2014",
+            "guardian": "F. Okoro",
+            "fee": 0,
+            "status": "Medical form missing",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "jersey": 10,
+            "player": "Priya Rao",
+            "dob": "2015",
+            "guardian": "S. Rao",
+            "fee": 0,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "jersey": 11,
+            "player": "Ben Hartley",
+            "dob": "2014",
+            "guardian": "J. Hartley",
+            "fee": 145,
+            "status": "Fee due",
+            "tone": "danger"
+          },
+          {
+            "id": "r6",
+            "jersey": 14,
+            "player": "Mia Costa",
+            "dob": "2015",
+            "guardian": "L. Costa",
+            "fee": 0,
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "jersey": 18,
+            "player": "Owen Price",
+            "dob": "2014",
+            "guardian": "R. Price",
+            "fee": 0,
+            "status": "Ready",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send reminders",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a player",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Players: records { id, jersey, player, dob, guardian, fee, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a player"
+    }
+  ],
+  "summary": "A youth league team roster: players with jersey numbers, forms on file and fees, and the coaches",
+  "category": "data",
+  "purposes": [
+    "keep a youth team roster with jersey numbers",
+    "chase missing medical forms for youth players",
+    "see unpaid youth league registration fees"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e2e10b2f47ea58790c02d67e859f527a1473e8170df40b71ecfea5c562f0fdbf"
+  }
+}

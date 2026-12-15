@@ -1,0 +1,217 @@
+{
+  "@part": {
+    "id": "c427ece3-5c0f-5f21-aaea-403b4f1a94d7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Revisions due · Ridgeback County series"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sheets older than six years or out of print"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "due": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "4 revision due"
+          },
+          "out": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "2 out of print"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "sheet": {
+            "_title": "Sheet",
+            "field": "sheet"
+          },
+          "name": {
+            "_title": "Name",
+            "field": "name"
+          },
+          "edition": {
+            "_title": "Edition",
+            "field": "edition",
+            "format": "number",
+            "align": "end"
+          },
+          "change": {
+            "_title": "What changed",
+            "field": "change",
+            "width": "2fr"
+          },
+          "by": {
+            "_title": "Compiler",
+            "field": "by"
+          },
+          "target": {
+            "_title": "Target",
+            "field": "target"
+          },
+          "state": {
+            "_title": "Stage",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "sheet": "B1",
+            "name": "Pell Ridge",
+            "edition": 2019,
+            "change": "New subdivision roads, contours",
+            "by": "K. Sato",
+            "target": "Mar 2027",
+            "status": "Field check",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "sheet": "D1",
+            "name": "Ash Hollow",
+            "edition": 2016,
+            "change": "Full recompile from lidar",
+            "by": "Unassigned",
+            "target": "Late 2027",
+            "status": "Out of print",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "sheet": "B2",
+            "name": "Ridgeback",
+            "edition": 2018,
+            "change": "Reservoir shoreline, county seat streets",
+            "by": "L. Brandt",
+            "target": "Feb 2027",
+            "status": "Compiling",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "sheet": "D2",
+            "name": "Quarry Hill",
+            "edition": 2020,
+            "change": "Quarry expansion, new haul road",
+            "by": "K. Sato",
+            "target": "May 2027",
+            "status": "Not started",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "sheet": "B3",
+            "name": "Hatchet Bend",
+            "edition": 2017,
+            "change": "Bend cut-off after the 2025 flood",
+            "by": "M. Abara",
+            "target": "Jan 2027",
+            "status": "Proof",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "sheet": "D3",
+            "name": "Kettle Point",
+            "edition": 2015,
+            "change": "Full recompile from lidar",
+            "by": "Unassigned",
+            "target": "Late 2027",
+            "status": "Out of print",
+            "tone": "danger"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Assign a compiler",
+            "icon": "user"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start a revision",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Sheets due: records { id, sheet, name, edition, change, by, target, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Start a revision"
+    }
+  ],
+  "summary": "Map sheets due for a new edition: what changed on the ground, the compiler, the target date and the stage",
+  "category": "data",
+  "purposes": [
+    "plan the next edition of each outdated map sheet",
+    "assign map compilers to sheet revisions",
+    "track map sheet revisions from field check to proof"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:66a772ad6781f67621173ced4ff7cfcea49d9e9f939629e701725665dd64aa2b"
+  }
+}

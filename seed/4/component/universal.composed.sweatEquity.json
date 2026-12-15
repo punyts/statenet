@@ -1,0 +1,246 @@
+{
+  "@part": {
+    "id": "52d76517-425b-542b-84b4-089ea8159a92",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sweat equity · R. and T. Okoye"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "12 Elm Court · 300 hours required before closing"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "done": {
+            "component": "stat",
+            "_label": "Hours done",
+            "value": 262,
+            "_unit": "h"
+          },
+          "req": {
+            "component": "stat",
+            "_label": "Required",
+            "value": 300,
+            "_unit": "h"
+          },
+          "left": {
+            "component": "stat",
+            "_label": "Left",
+            "value": 38,
+            "_unit": "h"
+          },
+          "share": {
+            "component": "stat",
+            "_label": "Complete",
+            "value": 0.87,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "month",
+        "_title": "Hours to date",
+        "min": 0,
+        "series": {
+          "done": {
+            "field": "done",
+            "_label": "Done"
+          },
+          "need": {
+            "field": "need",
+            "_label": "Required"
+          }
+        },
+        "records": [
+          {
+            "id": "m1",
+            "month": "Jun",
+            "done": 40,
+            "need": 300
+          },
+          {
+            "id": "m2",
+            "month": "Jul",
+            "done": 85,
+            "need": 300
+          },
+          {
+            "id": "m3",
+            "month": "Aug",
+            "done": 130,
+            "need": 300
+          },
+          {
+            "id": "m4",
+            "month": "Sep",
+            "done": 172,
+            "need": 300
+          },
+          {
+            "id": "m5",
+            "month": "Oct",
+            "done": 214,
+            "need": 300
+          },
+          {
+            "id": "m6",
+            "month": "Nov",
+            "done": 246,
+            "need": 300
+          },
+          {
+            "id": "m7",
+            "month": "Dec",
+            "done": 262,
+            "need": 300
+          }
+        ]
+      },
+      "kinds": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "kind": {
+            "_title": "Kind of work",
+            "field": "kind"
+          },
+          "hours": {
+            "_title": "Hours",
+            "field": "hours",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "kind": "On their own house",
+            "hours": 180
+          },
+          {
+            "id": "r2",
+            "kind": "Homeowner classes",
+            "hours": 42
+          },
+          {
+            "id": "r3",
+            "kind": "Other builds and the store",
+            "hours": 40
+          }
+        ]
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "date": {
+            "component": "textField",
+            "_label": "Date",
+            "value": "19 Dec"
+          },
+          "kind": {
+            "component": "selectField",
+            "_label": "Kind",
+            "options": {
+              "house": {
+                "_label": "On their own house"
+              },
+              "class": {
+                "_label": "Homeowner class"
+              },
+              "other": {
+                "_label": "Other build or the store"
+              }
+            },
+            "value": "house"
+          },
+          "hours": {
+            "component": "numberField",
+            "_label": "Hours",
+            "value": 6
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "log": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log hours",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Done, required, left, complete"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Hours by month: records { id, month, done, need }"
+    },
+    {
+      "path": "children.kinds.items",
+      "description": "Hours by kind: records { id, kind, hours }"
+    },
+    {
+      "path": "children.actions.children.log.on.press",
+      "description": "Log hours"
+    }
+  ],
+  "summary": "A partner homeowner's sweat equity hours: built up month by month against the hours required, by kind of work",
+  "category": "data",
+  "purposes": [
+    "track a homeowner's sweat equity hours",
+    "chart sweat equity hours against the requirement",
+    "log build and class hours toward a home"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4a694795dc535c7fbab23173031fc0403f863d3adc64a1b835ef62b4a988e493"
+  }
+}

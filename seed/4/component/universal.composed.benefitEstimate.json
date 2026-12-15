@@ -1,0 +1,198 @@
+{
+  "@part": {
+    "id": "dd463acf-bc91-5603-a1d4-f0f82d088eba",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Benefit estimate · Theresa Lindqvist"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tri-County Teachers' Plan · retirement date 1 Jul 2027 · age 62"
+          }
+        }
+      },
+      "basis": {
+        "component": "descriptionList",
+        "record": {
+          "fas": "$84,600 (best 3 years)",
+          "mult": "1.75% a year",
+          "service": "27.5 years",
+          "formula": "Salary × multiplier × service"
+        },
+        "items": {
+          "fas": {
+            "_term": "Final average salary",
+            "field": "fas"
+          },
+          "mult": {
+            "_term": "Multiplier",
+            "field": "mult"
+          },
+          "service": {
+            "_term": "Credited service",
+            "field": "service"
+          },
+          "formula": {
+            "_term": "Formula",
+            "field": "formula"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "annual": {
+            "component": "stat",
+            "_label": "Annual benefit",
+            "value": 40714,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "monthly": {
+            "component": "stat",
+            "_label": "Monthly, single life",
+            "value": 3392.83,
+            "format": "currency",
+            "currency": "USD"
+          }
+        }
+      },
+      "forms": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "form": {
+            "_title": "Payment form",
+            "field": "form",
+            "width": "2fr"
+          },
+          "factor": {
+            "_title": "Factor",
+            "field": "factor",
+            "format": "number",
+            "align": "end"
+          },
+          "monthly": {
+            "_title": "Monthly",
+            "field": "monthly",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "survivor": {
+            "_title": "Survivor gets",
+            "field": "survivor",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "form": "Single life",
+            "factor": 1,
+            "monthly": 3392.83,
+            "survivor": 0
+          },
+          {
+            "id": "r2",
+            "form": "Joint and 50% survivor",
+            "factor": 0.93,
+            "monthly": 3155.33,
+            "survivor": 1577.67
+          },
+          {
+            "id": "r3",
+            "form": "Joint and 100% survivor",
+            "factor": 0.87,
+            "monthly": 2951.76,
+            "survivor": 2951.76
+          },
+          {
+            "id": "r4",
+            "form": "10 years certain and life",
+            "factor": 0.97,
+            "monthly": 3291.05,
+            "survivor": 3291.05
+          }
+        ]
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "An estimate, not a promise of payment. The benefit is set when the plan receives the final salary records."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the member",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.basis",
+      "description": "The salary, multiplier and service"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Annual and monthly benefit"
+    },
+    {
+      "path": "children.forms.items",
+      "description": "Payment forms: records { id, form, factor, monthly, survivor }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the member"
+    }
+  ],
+  "summary": "A pension benefit estimate: salary, service and multiplier, the monthly benefit and each payment form's amount",
+  "category": "content",
+  "purposes": [
+    "estimate a retiree's monthly pension benefit",
+    "compare pension payment forms for a survivor",
+    "send a pension benefit estimate to a member"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50057e850af914e176d3fd00df8539239e13b1d02b1b73630ebee069ff354af3"
+  }
+}

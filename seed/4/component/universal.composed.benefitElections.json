@@ -1,0 +1,231 @@
+{
+  "@part": {
+    "id": "c80d9e2c-a186-5e0b-b1b6-dd03e3de8af4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Elections to process"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Retirements from 1 Jan 2027 · first payment run 25 Jan"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "state": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "missing": {
+                "_label": "Missing papers"
+              },
+              "ready": {
+                "_label": "Ready"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "ready": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 ready"
+          },
+          "wait": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 waiting"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "member": {
+            "_title": "Member",
+            "field": "member",
+            "width": "2fr"
+          },
+          "retire": {
+            "_title": "Retires",
+            "field": "retire"
+          },
+          "form": {
+            "_title": "Form chosen",
+            "field": "form"
+          },
+          "consent": {
+            "_title": "Spouse consent",
+            "field": "consent"
+          },
+          "missing": {
+            "_title": "Missing",
+            "field": "missing"
+          },
+          "state": {
+            "_title": "Status",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "member": "R. Okonkwo",
+            "retire": "1 Jan 2027",
+            "form": "Joint and 50%",
+            "consent": "Not needed",
+            "missing": "—",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "member": "D. Whitfield",
+            "retire": "1 Jan 2027",
+            "form": "Single life",
+            "consent": "Missing",
+            "missing": "Notarized consent",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "member": "M. Castellano",
+            "retire": "1 Feb 2027",
+            "form": "Joint and 100%",
+            "consent": "Signed",
+            "missing": "Birth certificate",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "member": "A. Pruitt",
+            "retire": "1 Feb 2027",
+            "form": "10 years certain",
+            "consent": "Signed",
+            "missing": "—",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "member": "J. Halvorsen",
+            "retire": "1 Mar 2027",
+            "form": "Single life",
+            "consent": "Not married",
+            "missing": "Tax withholding form",
+            "status": "Waiting",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send a reminder",
+            "icon": "send"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve the election",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Elections: records { id, member, retire, form, consent, missing, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Approve the election"
+    }
+  ],
+  "summary": "Pension benefit elections to process: the member, payment form chosen, spouse consent and missing papers",
+  "category": "data",
+  "purposes": [
+    "process retirees' pension benefit elections",
+    "chase missing spousal consent for a pension election",
+    "release first pension payments once papers are in"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:426dfc7fc55afcf8f66ffce248e74880adff6570ee03b07a1439accc616eede9"
+  }
+}

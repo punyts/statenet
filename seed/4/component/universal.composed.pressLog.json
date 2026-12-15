@@ -1,0 +1,246 @@
+{
+  "@part": {
+    "id": "388cc2f2-7f03-562b-b852-b2442209a0e4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Press log · November"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Two-phase decanter · Sierra Oaks Mill"
+          }
+        }
+      },
+      "entry": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "grower": {
+            "component": "textField",
+            "_label": "Grower",
+            "value": "Delacruz Ranch"
+          },
+          "variety": {
+            "component": "selectField",
+            "_label": "Variety",
+            "options": {
+              "mis": {
+                "_label": "Mission"
+              },
+              "arb": {
+                "_label": "Arbequina"
+              },
+              "kor": {
+                "_label": "Koroneiki"
+              }
+            },
+            "value": "arb"
+          },
+          "fruit": {
+            "component": "numberField",
+            "_label": "Fruit, kg",
+            "value": 2400
+          },
+          "oil": {
+            "component": "numberField",
+            "_label": "Oil out, L",
+            "value": 336
+          }
+        }
+      },
+      "quality": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "ffa": {
+            "component": "numberField",
+            "_label": "Free acidity, percent",
+            "value": 0.21
+          },
+          "peroxide": {
+            "component": "numberField",
+            "_label": "Peroxide value",
+            "value": 6.2
+          },
+          "temp": {
+            "component": "numberField",
+            "_label": "Malaxing temperature, °C",
+            "value": 26
+          }
+        }
+      },
+      "add": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "log": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log the pressing",
+            "icon": "plus"
+          }
+        }
+      },
+      "pressings": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "grower": {
+            "_title": "Grower",
+            "field": "grower"
+          },
+          "variety": {
+            "_title": "Variety",
+            "field": "variety"
+          },
+          "fruit": {
+            "_title": "Fruit kg",
+            "field": "fruit",
+            "format": "number",
+            "align": "end"
+          },
+          "oil": {
+            "_title": "Oil L",
+            "field": "oil",
+            "format": "number",
+            "align": "end"
+          },
+          "yieldPct": {
+            "_title": "Yield",
+            "field": "yieldPct"
+          },
+          "ffa": {
+            "_title": "Acidity",
+            "field": "ffa"
+          },
+          "state": {
+            "_title": "Grade",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "L-1121",
+            "grower": "Delacruz Ranch",
+            "variety": "Arbequina",
+            "fruit": 2400,
+            "oil": 336,
+            "yieldPct": "14.0 %",
+            "ffa": "0.21 %",
+            "status": "Extra virgin",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "lot": "L-1122",
+            "grower": "Pruitt Grove",
+            "variety": "Mission",
+            "fruit": 1900,
+            "oil": 247,
+            "yieldPct": "13.0 %",
+            "ffa": "0.34 %",
+            "status": "Extra virgin",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "L-1123",
+            "grower": "Sierra Oaks",
+            "variety": "Koroneiki",
+            "fruit": 3100,
+            "oil": 527,
+            "yieldPct": "17.0 %",
+            "ffa": "0.18 %",
+            "status": "Extra virgin",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "lot": "L-1124",
+            "grower": "Halvorsen",
+            "variety": "Mission",
+            "fruit": 1500,
+            "oil": 165,
+            "yieldPct": "11.0 %",
+            "ffa": "0.92 %",
+            "status": "Virgin",
+            "tone": "warning"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.entry.children",
+      "description": "The pressing being logged"
+    },
+    {
+      "path": "children.quality.children",
+      "description": "Lab readings"
+    },
+    {
+      "path": "children.pressings.items",
+      "description": "Pressings: records { id, lot, grower, variety, fruit, oil, yieldPct, ffa, status, tone }"
+    },
+    {
+      "path": "children.add.children.log.on.press",
+      "description": "Log the pressing"
+    }
+  ],
+  "summary": "An olive press log: each pressing with the grower, fruit weight, oil out, yield and free acidity",
+  "category": "forms",
+  "purposes": [
+    "log each olive pressing at the mill",
+    "work out olive oil yield from fruit weight",
+    "record free acidity of each olive oil lot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d5b2771f2f164a7af372ef88344aefa9fe6f4112c316925d20d62d30e69e9fb5"
+  }
+}
