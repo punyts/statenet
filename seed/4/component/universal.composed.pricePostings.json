@@ -1,0 +1,161 @@
+{
+  "@part": {
+    "id": "585cc159-5259-52bf-8f00-195fe46c55d7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "month": {
+            "component": "selectField",
+            "_label": "Posting",
+            "options": {
+              "jan": {
+                "_label": "January"
+              },
+              "dec": {
+                "_label": "December"
+              }
+            },
+            "value": "jan",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "brand": {
+            "_title": "Brand",
+            "field": "brand",
+            "width": "2fr"
+          },
+          "pack": {
+            "_title": "Package",
+            "field": "pack"
+          },
+          "price": {
+            "_title": "Case or keg",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "prior": {
+            "_title": "Last posting",
+            "field": "prior",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "effective": {
+            "_title": "Takes effect",
+            "field": "effective"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "brand": "Cedar Hill Lager",
+            "pack": "24 × 12 oz cans",
+            "price": 26.4,
+            "prior": 25.9,
+            "effective": "1 Jan"
+          },
+          {
+            "id": "r2",
+            "brand": "Cedar Hill Lager",
+            "pack": "1/2 bbl keg",
+            "price": 158,
+            "prior": 154,
+            "effective": "1 Jan"
+          },
+          {
+            "id": "r3",
+            "brand": "Northfork IPA",
+            "pack": "24 × 12 oz cans",
+            "price": 34.8,
+            "prior": 34.8,
+            "effective": "1 Jan"
+          },
+          {
+            "id": "r4",
+            "brand": "Northfork IPA",
+            "pack": "1/6 bbl keg",
+            "price": 82,
+            "prior": 79,
+            "effective": "1 Jan"
+          }
+        ]
+      },
+      "rule": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Filed by the 15th",
+        "_text": "Postings filed by 15 Dec take effect 1 Jan and hold for the month."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "File the postings",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The postings: records { id, brand, pack, price, prior, effective }"
+    },
+    {
+      "path": "children.rule",
+      "description": "More of the record"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "File the postings"
+    }
+  ],
+  "summary": "Beer prices posted to the state by brand and package, the date they take effect and the change from last posting",
+  "category": "data",
+  "purposes": [
+    "post wholesale beer prices to the state",
+    "see when posted beer prices take effect",
+    "compare beer price postings with last month"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d6673b61ecb17f8b5c4f9a9a386a4119c44dacd4d003d9117b681847c9fd12cf"
+  }
+}

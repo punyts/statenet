@@ -1,0 +1,195 @@
+{
+  "@part": {
+    "id": "4317af51-b116-5d91-b8bc-50079aeff5e6",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "route": {
+            "component": "selectField",
+            "_label": "Route",
+            "options": {
+              "all": {
+                "_label": "All routes"
+              },
+              "n": {
+                "_label": "North"
+              },
+              "s": {
+                "_label": "South"
+              }
+            },
+            "value": "n",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Freezers on route",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Fill today",
+            "value": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "store": {
+            "_title": "Store",
+            "field": "store",
+            "width": "2fr"
+          },
+          "size": {
+            "_title": "Holds, bags",
+            "field": "size",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Left",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "filled": {
+            "_title": "Last filled",
+            "field": "filled"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "store": "Corner Mart, 4th & Elm",
+            "size": 120,
+            "left": 18,
+            "filled": "Thu",
+            "status": "Fill today",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "store": "Lakeside Bait & Tackle",
+            "size": 80,
+            "left": 22,
+            "filled": "Fri",
+            "status": "Fill today",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "store": "Hillcrest Grocery",
+            "size": 200,
+            "left": 64,
+            "filled": "Fri",
+            "status": "Low",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "store": "Fuel Stop 22",
+            "size": 160,
+            "left": 110,
+            "filled": "Sat",
+            "status": "Fine",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "store": "Marina Store",
+            "size": 100,
+            "left": 71,
+            "filled": "Sat",
+            "status": "Fine",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Build today's route",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Freezers on route, Fill today"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Freezers: records { id, store, size, left, filled, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Build today's route"
+    }
+  ],
+  "summary": "Ice freezers at stores: bags each holds, bags left at the last visit, when it was filled and if it needs a run",
+  "category": "data",
+  "purposes": [
+    "track ice freezers at store accounts",
+    "see which ice freezers need filling",
+    "plan ice deliveries from freezer levels"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:730b4fa151c760d5df1be4e1e66ccd089b97783aec8997bcaa936abb7c5ac3ed"
+  }
+}

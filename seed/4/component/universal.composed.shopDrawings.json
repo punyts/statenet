@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "39295220-c4b8-5143-88f2-8cc71389ba13",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "out": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 waiting"
+          },
+          "ok": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "2 approved"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "job": {
+            "_title": "Job",
+            "field": "job",
+            "width": "2fr"
+          },
+          "set": {
+            "_title": "Drawing set",
+            "field": "set"
+          },
+          "rev": {
+            "_title": "Rev",
+            "field": "rev"
+          },
+          "sent": {
+            "_title": "Sent",
+            "field": "sent"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "job": "Hale kitchen",
+            "set": "Elevations A–D, 6 sheets",
+            "rev": "C",
+            "sent": "2 Dec",
+            "status": "Approved, to the saw",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "job": "Ortega vanity",
+            "set": "Plan and elevation",
+            "rev": "A",
+            "sent": "8 Dec",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "job": "Library built-ins, Fenwick",
+            "set": "Elevations 1–3",
+            "rev": "B",
+            "sent": "9 Dec",
+            "status": "Changes asked",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "job": "Coastal Realty reception desk",
+            "set": "Plan, section, detail",
+            "rev": "A",
+            "sent": "11 Dec",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "job": "Moss pantry",
+            "set": "Elevation",
+            "rev": "B",
+            "sent": "1 Dec",
+            "status": "Approved",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send a revision",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Drawing sets: records { id, job, set, rev, sent, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send a revision"
+    }
+  ],
+  "summary": "Cabinet shop drawings out for the customer's approval: the job, revision, when sent and what came back",
+  "category": "data",
+  "purposes": [
+    "track cabinet shop drawings out for approval",
+    "see which cabinet jobs can go to the saw",
+    "log revisions to shop drawings"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:91e23e65a8e2f9cd41c370e7f5a5f04495d3a507e3394f88a4aa1c188b6b5e3f"
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "b7adbd20-3a69-5726-afc9-39b2a3f57fe7",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cases"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Open cases · county medical examiner"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "status": {
+            "component": "selectField",
+            "_label": "Status",
+            "options": {
+              "open": {
+                "_label": "Open"
+              },
+              "all": {
+                "_label": "All"
+              }
+            },
+            "value": "open",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "9 open"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 waiting on toxicology"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "no": {
+            "_title": "Case",
+            "field": "no"
+          },
+          "reported": {
+            "_title": "Reported",
+            "field": "reported"
+          },
+          "place": {
+            "_title": "Place",
+            "field": "place"
+          },
+          "taken": {
+            "_title": "Jurisdiction",
+            "field": "taken"
+          },
+          "next": {
+            "_title": "Next step",
+            "field": "next",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "no": "ME-26-0418",
+            "reported": "14 Dec",
+            "place": "Residence",
+            "taken": "Accepted",
+            "next": "External exam",
+            "status": "Exam today",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "no": "ME-26-0411",
+            "reported": "11 Dec",
+            "place": "Roadway",
+            "taken": "Accepted",
+            "next": "Toxicology",
+            "status": "Waiting on lab",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "no": "ME-26-0409",
+            "reported": "10 Dec",
+            "place": "Hospital",
+            "taken": "Released to physician",
+            "next": "Sign the release",
+            "status": "Release",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "no": "ME-26-0397",
+            "reported": "2 Dec",
+            "place": "Residence",
+            "taken": "Accepted",
+            "next": "Certificate",
+            "status": "Ready to certify",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open a case",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Cases: records { id, no, reported, place, taken, next, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Open a case"
+    }
+  ],
+  "summary": "Death investigation cases by status: case, date reported, place, whether jurisdiction was taken, and the next step",
+  "category": "data",
+  "purposes": [
+    "track death investigation cases by status",
+    "see cases waiting on autopsy or lab results",
+    "record whether a death case was accepted"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9839055cc377cf57ec99b73f0b21de730bd050e8f14c9c243cfb74ad16e95505"
+  }
+}

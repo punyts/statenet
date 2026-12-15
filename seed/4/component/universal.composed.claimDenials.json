@@ -1,0 +1,262 @@
+{
+  "@part": {
+    "id": "eaaf4049-a44a-5ad8-b12c-a26b4b5cfc9b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Denials"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Lakeview Family Medicine · open"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "payer": {
+            "component": "selectField",
+            "_label": "Payer",
+            "options": {
+              "all": {
+                "_label": "All payers"
+              },
+              "a": {
+                "_label": "Pinecrest Health Plan"
+              },
+              "b": {
+                "_label": "Medicare"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          },
+          "reason": {
+            "component": "selectField",
+            "_label": "Reason",
+            "options": {
+              "all": {
+                "_label": "All reasons"
+              },
+              "auth": {
+                "_label": "No authorization"
+              },
+              "code": {
+                "_label": "Coding"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Denied claims",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Amount",
+            "value": 4344.25,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Oldest",
+            "value": 41,
+            "_unit": "days"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "claim": {
+            "_title": "Claim",
+            "field": "claim"
+          },
+          "payer": {
+            "_title": "Payer",
+            "field": "payer"
+          },
+          "reason": {
+            "_title": "Reason",
+            "field": "reason",
+            "width": "2fr"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "appeal": {
+            "_title": "Appeal by",
+            "field": "appeal"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "claim": "C-88120",
+            "payer": "Pinecrest Health Plan",
+            "reason": "CO-197 No prior authorization",
+            "amount": 1280.5,
+            "appeal": "28 Dec",
+            "status": "Appeal drafted",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "claim": "C-88131",
+            "payer": "Medicare",
+            "reason": "CO-16 Missing information",
+            "amount": 412,
+            "appeal": "9 Jan",
+            "status": "Corrected, resend",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "claim": "C-88177",
+            "payer": "Pinecrest Health Plan",
+            "reason": "CO-50 Not medically necessary",
+            "amount": 2215,
+            "appeal": "20 Jan",
+            "status": "Records requested",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "claim": "C-88190",
+            "payer": "Valley Mutual",
+            "reason": "CO-97 Bundled service",
+            "amount": 96,
+            "appeal": "22 Jan",
+            "status": "Write off?",
+            "tone": "neutral"
+          },
+          {
+            "id": "r5",
+            "claim": "C-88202",
+            "payer": "Medicare",
+            "reason": "CO-4 Modifier missing",
+            "amount": 340.75,
+            "appeal": "30 Jan",
+            "status": "New",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Export",
+            "icon": "download"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start an appeal",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Denied claims, Amount, Oldest"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Denied claims: records { id, claim, payer, reason, amount, appeal, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Start an appeal"
+    }
+  ],
+  "summary": "Denied medical claims to work: payer, reason code, amount, the appeal deadline and where each appeal stands",
+  "category": "data",
+  "purposes": [
+    "work denied medical claims by reason code",
+    "track appeal deadlines on denied claims",
+    "see denied claim dollars by payer"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:99a92335cf5abae194ba6dcbc3d666f82699c60def99202a5651d8fb366634f4"
+  }
+}

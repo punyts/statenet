@@ -1,0 +1,297 @@
+{
+  "@part": {
+    "id": "0f6254f1-2233-5274-89c9-4037a2bc6ca0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order SB-418 · T. Akana"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Rider 165 lb · intermediate · beach break"
+          }
+        }
+      },
+      "board": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Board outline",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 740,
+              "height": 300
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "outline": {
+                "component": "path",
+                "d": "M40 130C60 80 200 40 380 40C560 40 680 82 700 116L700 144C680 178 560 220 380 220C200 220 60 180 40 130Z",
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 2
+              },
+              "stringer": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    130
+                  ],
+                  [
+                    700,
+                    130
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1,
+                "dash": [
+                  6,
+                  4
+                ]
+              },
+              "fin1": {
+                "component": "rect",
+                "x": 640,
+                "y": 92,
+                "width": 26,
+                "height": 6,
+                "fill": "{color.accent.base}",
+                "stroke": "transparent"
+              },
+              "fin2": {
+                "component": "rect",
+                "x": 640,
+                "y": 162,
+                "width": 26,
+                "height": 6,
+                "fill": "{color.accent.base}",
+                "stroke": "transparent"
+              },
+              "fin3": {
+                "component": "rect",
+                "x": 668,
+                "y": 127,
+                "width": 22,
+                "height": 6,
+                "fill": "{color.accent.base}",
+                "stroke": "transparent"
+              },
+              "wide": {
+                "component": "line",
+                "points": [
+                  [
+                    380,
+                    40
+                  ],
+                  [
+                    380,
+                    220
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 1,
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              "wideL": {
+                "component": "drawText",
+                "x": 388,
+                "y": 64,
+                "_text": "Wide point 20 ¼ in",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "nose": {
+                "component": "line",
+                "points": [
+                  [
+                    147,
+                    76
+                  ],
+                  [
+                    147,
+                    184
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 1,
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              "noseL": {
+                "component": "drawText",
+                "x": 155,
+                "y": 100,
+                "_text": "Nose 12 in up: 14 ½ in",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "tail": {
+                "component": "line",
+                "points": [
+                  [
+                    593,
+                    64
+                  ],
+                  [
+                    593,
+                    196
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 1,
+                "dash": [
+                  4,
+                  3
+                ]
+              },
+              "tailL": {
+                "component": "drawText",
+                "x": 586,
+                "y": 244,
+                "_text": "Tail 12 in up: 15 in",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              },
+              "len": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    262
+                  ],
+                  [
+                    700,
+                    262
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1
+              },
+              "lenL": {
+                "component": "drawText",
+                "x": 370,
+                "y": 282,
+                "_text": "Length 6 ft 2 in · squash tail · thruster",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "dims": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "thick": {
+            "component": "numberField",
+            "_label": "Thickness, in",
+            "value": 2.5
+          },
+          "vol": {
+            "component": "numberField",
+            "_label": "Volume, litres",
+            "value": 33.4
+          },
+          "rocker": {
+            "component": "selectField",
+            "_label": "Rocker",
+            "options": {
+              "low": {
+                "_label": "Low"
+              },
+              "medium": {
+                "_label": "Medium"
+              },
+              "high": {
+                "_label": "High"
+              }
+            },
+            "value": "medium"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send for approval",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.children.plan.children",
+      "description": "The outline and its dimensions"
+    },
+    {
+      "path": "children.dims.children",
+      "description": "Thickness, volume and rocker"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send for approval"
+    }
+  ],
+  "summary": "A custom surfboard drawn from above: the outline, wide point, nose and tail widths, length and fin set",
+  "category": "graphics",
+  "purposes": [
+    "show a custom surfboard outline with dimensions",
+    "confirm a surfboard shape with the rider",
+    "hand the shaping bay the board dimensions"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:25efbcc27afae5146dad11d0599786c95ce835c405d63662d6d237c45d0f293e"
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "@part": {
+    "id": "c1164eb6-0af1-5e84-a751-d4e774395a5d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "6 PM news · 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Run time 22:00 · over by 0:15"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "ready": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "9 ready"
+          },
+          "wait": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 waiting on video"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "page": {
+            "_title": "Page",
+            "field": "page"
+          },
+          "slug": {
+            "_title": "Slug",
+            "field": "slug",
+            "width": "2fr"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "talent": {
+            "_title": "Anchor",
+            "field": "talent"
+          },
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "back": {
+            "_title": "Back time",
+            "field": "back"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "page": "A1",
+            "slug": "Water main break",
+            "type": "Live shot",
+            "talent": "Dana",
+            "time": "2:30",
+            "back": "18:00:00",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "page": "A2",
+            "slug": "Council budget vote",
+            "type": "Package",
+            "talent": "Dana",
+            "time": "1:45",
+            "back": "18:02:30",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "page": "A3",
+            "slug": "School bus routes",
+            "type": "VO/SOT",
+            "talent": "Marcus",
+            "time": "0:45",
+            "back": "18:04:15",
+            "status": "Video due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "page": "B1",
+            "slug": "Weather",
+            "type": "Weather",
+            "talent": "Kim",
+            "time": "3:00",
+            "back": "18:08:40",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "page": "C1",
+            "slug": "Friday football",
+            "type": "Sports",
+            "talent": "Ray",
+            "time": "3:15",
+            "back": "18:13:30",
+            "status": "Ready",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the rundown",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a story",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The stories: records { id, page, slug, type, talent, time, back, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Add a story"
+    }
+  ],
+  "summary": "A newscast rundown: each story by block with its type, anchor, run time and the back time to the hit",
+  "category": "data",
+  "purposes": [
+    "build the rundown for a newscast",
+    "time each story in a news block",
+    "see back time to the end of a show"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:900719331e78bc57e6a129433a55b6b02a468b1e8e7ed50ab8e8aab6c44ab0ee"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "@part": {
+    "id": "327ba1e0-5765-54fd-b221-6076dba5cceb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Wire",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "thhn": {
+                "_label": "THHN"
+              },
+              "mc": {
+                "_label": "MC cable"
+              },
+              "alum": {
+                "_label": "Aluminum feeder"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "reel": {
+            "_title": "Reel",
+            "field": "reel"
+          },
+          "wire": {
+            "_title": "Wire",
+            "field": "wire",
+            "width": "2fr"
+          },
+          "start": {
+            "_title": "Start, ft",
+            "field": "start",
+            "format": "number",
+            "align": "end"
+          },
+          "cut": {
+            "_title": "Cut, ft",
+            "field": "cut",
+            "format": "number",
+            "align": "end"
+          },
+          "left": {
+            "_title": "Left, ft",
+            "field": "left",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "reel": "R-1182",
+            "wire": "THHN 12 AWG black",
+            "start": 2500,
+            "cut": 1820,
+            "left": 680,
+            "status": "In use",
+            "tone": "accent"
+          },
+          {
+            "id": "r2",
+            "reel": "R-1190",
+            "wire": "THHN 4/0 copper",
+            "start": 1000,
+            "cut": 940,
+            "left": 60,
+            "status": "Nearly out",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "reel": "R-1204",
+            "wire": "MC 12/2",
+            "start": 1000,
+            "cut": 250,
+            "left": 750,
+            "status": "In use",
+            "tone": "accent"
+          },
+          {
+            "id": "r4",
+            "reel": "R-1211",
+            "wire": "Aluminum 4/0-4/0-4/0-2/0",
+            "start": 1500,
+            "cut": 0,
+            "left": 1500,
+            "status": "Full",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Cut from a reel",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The reels: records { id, reel, wire, start, cut, left, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Cut from a reel"
+    }
+  ],
+  "summary": "Wire reels on the yard: the wire, the length on the reel at start, cut so far, what is left and the reel deposit",
+  "category": "data",
+  "purposes": [
+    "track wire left on each reel",
+    "cut wire to length from a reel",
+    "see reel deposits owed back"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34b20b269371958733ccb857c90d1c69f5f68c01d399381b46a89e7759c9943b"
+  }
+}

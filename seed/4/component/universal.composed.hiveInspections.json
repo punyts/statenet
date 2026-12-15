@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "58c8d851-9da0-5ca7-88f5-8fb059d08aa2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Inspection · hive 12, orchard yard"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sun 14 Jun · 78 °F, calm"
+          }
+        }
+      },
+      "seen": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "queen": {
+            "component": "checkField",
+            "_label": "Queen seen",
+            "checked": true
+          },
+          "eggs": {
+            "component": "checkField",
+            "_label": "Eggs seen",
+            "checked": true
+          },
+          "cells": {
+            "component": "checkField",
+            "_label": "Queen cells",
+            "checked": false
+          }
+        }
+      },
+      "frames": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "brood": {
+            "component": "numberField",
+            "_label": "Frames of brood",
+            "value": 7
+          },
+          "honey": {
+            "component": "numberField",
+            "_label": "Frames of honey",
+            "value": 4
+          },
+          "mites": {
+            "component": "numberField",
+            "_label": "Mites per 100 bees",
+            "value": 2
+          }
+        }
+      },
+      "temper": {
+        "component": "segmented",
+        "_label": "Temper",
+        "value": "calm",
+        "options": {
+          "calm": {
+            "_label": "Calm"
+          },
+          "nervous": {
+            "_label": "Nervous"
+          },
+          "hot": {
+            "_label": "Hot"
+          }
+        }
+      },
+      "next": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Add a super",
+        "_text": "Seven frames of brood and a strong flow: add a honey super this week."
+      },
+      "recent": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "brood": {
+            "_title": "Brood",
+            "field": "brood",
+            "format": "number",
+            "align": "end"
+          },
+          "mites": {
+            "_title": "Mites / 100",
+            "field": "mites",
+            "format": "number",
+            "align": "end"
+          },
+          "note": {
+            "_title": "Note",
+            "field": "note",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "31 May",
+            "brood": 6,
+            "mites": 1,
+            "note": "Drawing out frames"
+          },
+          {
+            "id": "r2",
+            "date": "17 May",
+            "brood": 5,
+            "mites": 1,
+            "note": "Queen seen"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the inspection"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.seen.children",
+      "description": "Queen, eggs and cells"
+    },
+    {
+      "path": "children.frames.children",
+      "description": "Brood, honey and mites"
+    },
+    {
+      "path": "children.temper.value",
+      "description": "The temper"
+    },
+    {
+      "path": "children.recent.items",
+      "description": "Earlier inspections: records { id, date, brood, mites, note }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the inspection"
+    }
+  ],
+  "summary": "A hive inspection: queen and eggs seen, frames of brood and honey, mites counted and the temper of the colony",
+  "category": "forms",
+  "purposes": [
+    "record a beehive inspection",
+    "count mites per hundred bees in a hive",
+    "note queen and brood seen in a hive"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:95d695108b5305d58bbe3e6eedae05a4099e57f80f2ca2021515c0871d34ef8c"
+  }
+}

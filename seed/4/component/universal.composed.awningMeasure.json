@@ -1,0 +1,316 @@
+{
+  "@part": {
+    "id": "25d4ef60-246b-597a-b64b-c1c71bece788",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Awning · Bella Cafe, 22 Front st"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Measured 10 Dec · storefront 18 ft"
+          }
+        }
+      },
+      "dims": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "width": {
+            "component": "numberField",
+            "_label": "Width, in",
+            "value": 216
+          },
+          "proj": {
+            "component": "numberField",
+            "_label": "Projection, in",
+            "value": 48
+          },
+          "drop": {
+            "component": "numberField",
+            "_label": "Drop, in",
+            "value": 24
+          },
+          "val": {
+            "component": "numberField",
+            "_label": "Valance, in",
+            "value": 9
+          }
+        }
+      },
+      "side": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Side view",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 560,
+              "height": 300
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "wall": {
+                "component": "rect",
+                "x": 60,
+                "y": 20,
+                "width": 20,
+                "height": 260,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "wallT": {
+                "component": "drawText",
+                "x": 70,
+                "y": 296,
+                "_text": "Wall",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "frame": {
+                "component": "polyline",
+                "points": [
+                  [
+                    80,
+                    60
+                  ],
+                  [
+                    320,
+                    140
+                  ],
+                  [
+                    320,
+                    170
+                  ]
+                ],
+                "stroke": "{color.text.base}",
+                "strokeWidth": 4,
+                "fill": "transparent"
+              },
+              "fabric": {
+                "component": "polyline",
+                "points": [
+                  [
+                    80,
+                    56
+                  ],
+                  [
+                    324,
+                    138
+                  ],
+                  [
+                    324,
+                    184
+                  ]
+                ],
+                "stroke": "{color.danger.base}",
+                "strokeWidth": 3,
+                "fill": "transparent"
+              },
+              "proj": {
+                "component": "line",
+                "points": [
+                  [
+                    80,
+                    230
+                  ],
+                  [
+                    324,
+                    230
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2,
+                "dash": [
+                  5,
+                  4
+                ]
+              },
+              "projT": {
+                "component": "drawText",
+                "x": 202,
+                "y": 250,
+                "_text": "Projection 48 in",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "drop": {
+                "component": "line",
+                "points": [
+                  [
+                    380,
+                    56
+                  ],
+                  [
+                    380,
+                    138
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2,
+                "dash": [
+                  5,
+                  4
+                ]
+              },
+              "dropT": {
+                "component": "drawText",
+                "x": 390,
+                "y": 100,
+                "_text": "Drop 24 in",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "val": {
+                "component": "line",
+                "points": [
+                  [
+                    380,
+                    140
+                  ],
+                  [
+                    380,
+                    184
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 2,
+                "dash": [
+                  5,
+                  4
+                ]
+              },
+              "valT": {
+                "component": "drawText",
+                "x": 390,
+                "y": 166,
+                "_text": "Valance 9 in",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "door": {
+                "component": "rect",
+                "x": 100,
+                "y": 190,
+                "width": 80,
+                "height": 90,
+                "fill": "transparent",
+                "stroke": "{color.border.base}"
+              },
+              "doorT": {
+                "component": "drawText",
+                "x": 140,
+                "y": 240,
+                "_text": "Door",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              },
+              "clear": {
+                "component": "drawText",
+                "x": 260,
+                "y": 214,
+                "_text": "Clearance 7 ft 6 in",
+                "fontSize": 12,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "fabric": {
+        "component": "selectField",
+        "_label": "Fabric",
+        "options": {
+          "stripe": {
+            "_label": "Red and cream stripe"
+          },
+          "solid": {
+            "_label": "Burgundy solid"
+          }
+        },
+        "value": "stripe"
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the sewing room",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.dims.children",
+      "description": "Width, projection, drop and valance"
+    },
+    {
+      "path": "children.side.children.plan.children",
+      "description": "The side view"
+    },
+    {
+      "path": "children.fabric.value",
+      "description": "The fabric"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the sewing room"
+    }
+  ],
+  "summary": "An awning measured on site: width across the opening, the projection out from the wall, the drop and the valance",
+  "category": "graphics",
+  "purposes": [
+    "measure an awning on site",
+    "draw an awning side profile",
+    "send awning dimensions to the sewing room"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:62f72d8bbf0b59c5065a6f2b223695e924a7f8be8187c2bcfb76135c186f12bd"
+  }
+}

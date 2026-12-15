@@ -1,0 +1,157 @@
+{
+  "@part": {
+    "id": "8f24a62a-933a-556b-ae76-39165ef301f9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Clock hours · K. Delgado"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Day program · started 2 Mar"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "done": {
+            "component": "stat",
+            "_label": "Hours done",
+            "value": 1212
+          },
+          "need": {
+            "component": "stat",
+            "_label": "Required",
+            "value": 1500
+          },
+          "share": {
+            "component": "stat",
+            "_label": "Complete",
+            "value": 0.808,
+            "format": "percent",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "area",
+        "_title": "Hours by area",
+        "min": 0,
+        "series": {
+          "done": {
+            "field": "done",
+            "_label": "Done"
+          },
+          "need": {
+            "field": "need",
+            "_label": "Required"
+          }
+        },
+        "records": [
+          {
+            "id": "a1",
+            "area": "Haircutting",
+            "done": 312,
+            "need": 350
+          },
+          {
+            "id": "a2",
+            "area": "Chemical",
+            "done": 244,
+            "need": 300
+          },
+          {
+            "id": "a3",
+            "area": "Color",
+            "done": 220,
+            "need": 250
+          },
+          {
+            "id": "a4",
+            "area": "Skin",
+            "done": 168,
+            "need": 200
+          },
+          {
+            "id": "a5",
+            "area": "Nails",
+            "done": 98,
+            "need": 150
+          },
+          {
+            "id": "a6",
+            "area": "Theory",
+            "done": 170,
+            "need": 250
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add hours",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Hours done, required and share"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Hours by area: records { id, area, done, need }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add hours"
+    }
+  ],
+  "summary": "A cosmetology student's clock hours by area against what the licence needs, with the total and a bar chart",
+  "category": "data",
+  "purposes": [
+    "track clock hours toward a cosmetology licence",
+    "see hours by area against the requirement",
+    "know how many hours a student still needs"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:39b59c036f6bdd6ee9dae62c652f4d4a3be67c996064a956426a281fc94d755f"
+  }
+}

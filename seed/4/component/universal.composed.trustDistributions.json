@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "34e04bf6-dab8-5a99-a099-484bf3b643a0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Distributions · fourth quarter"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Trust department"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "This quarter",
+            "value": 23500,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "For approval",
+            "value": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "date": {
+            "_title": "Date",
+            "field": "date"
+          },
+          "trust": {
+            "_title": "Trust",
+            "field": "trust",
+            "width": "2fr"
+          },
+          "beneficiary": {
+            "_title": "Beneficiary",
+            "field": "beneficiary"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "amount": {
+            "_title": "Amount",
+            "field": "amount",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "date": "1 Oct",
+            "trust": "Avery family trust",
+            "beneficiary": "J. Avery",
+            "kind": "Income, quarterly",
+            "amount": 4500,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "date": "1 Dec",
+            "trust": "Avery family trust",
+            "beneficiary": "L. Avery",
+            "kind": "Income, quarterly",
+            "amount": 4500,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "date": "15 Dec",
+            "trust": "Moreau education trust",
+            "beneficiary": "C. Moreau",
+            "kind": "Tuition, spring term",
+            "amount": 12000,
+            "status": "For approval",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "date": "31 Dec",
+            "trust": "Hollis charitable trust",
+            "beneficiary": "Riverbend Food Bank",
+            "kind": "Grant",
+            "amount": 2500,
+            "status": "Scheduled",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Approve",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "This quarter, For approval"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Distributions: records { id, date, trust, beneficiary, kind, amount, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Approve"
+    }
+  ],
+  "summary": "Trust distributions: date, trust, beneficiary, kind and amount, with approvals and what was paid this quarter",
+  "category": "data",
+  "purposes": [
+    "schedule distributions from a trust to beneficiaries",
+    "approve a discretionary trust distribution",
+    "see trust payouts for the quarter"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ef73d4c5b0c008c212f123253179a0f348129c7f8122d9f2a2a9c18636ef84a3"
+  }
+}

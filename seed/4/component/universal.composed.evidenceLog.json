@@ -1,0 +1,215 @@
+{
+  "@part": {
+    "id": "1a7cc961-fb62-52c0-a47d-bc2ee8528ff4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Evidence log"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Property room · 6 items shown"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "case": {
+            "component": "selectField",
+            "_label": "Case",
+            "options": {
+              "all": {
+                "_label": "All cases"
+              },
+              "c1": {
+                "_label": "26-04418"
+              },
+              "c2": {
+                "_label": "26-04502"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Item tag",
+            "field": "tag"
+          },
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "case": {
+            "_title": "Case",
+            "field": "case"
+          },
+          "shelf": {
+            "_title": "Location",
+            "field": "shelf"
+          },
+          "holder": {
+            "_title": "Held by",
+            "field": "holder"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "E-88120",
+            "item": "Bicycle, blue, frame cut",
+            "case": "26-04418",
+            "shelf": "Bay 3",
+            "holder": "Property room",
+            "status": "In",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "tag": "E-88121",
+            "item": "Phone in a sealed bag",
+            "case": "26-04418",
+            "shelf": "Locker 12",
+            "holder": "Lab, digital",
+            "status": "Out",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "tag": "E-88140",
+            "item": "Shoe print cast",
+            "case": "26-04502",
+            "shelf": "Shelf C-4",
+            "holder": "Property room",
+            "status": "In",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "tag": "E-88141",
+            "item": "Cash, counted twice",
+            "case": "26-04502",
+            "shelf": "Safe 2",
+            "holder": "Property room",
+            "status": "In",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "tag": "E-87910",
+            "item": "Toolbox",
+            "case": "26-03977",
+            "shelf": "Bay 1",
+            "holder": "Property room",
+            "status": "Release",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "tag": "E-87911",
+            "item": "Jacket",
+            "case": "26-03977",
+            "shelf": "Shelf A-2",
+            "holder": "Property room",
+            "status": "Release",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print a label",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Transfer custody",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Evidence items: records { id, tag, item, case, shelf, holder, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Transfer custody"
+    }
+  ],
+  "summary": "The property room's evidence log: each item by case, where it is shelved, who holds it and when it may go",
+  "category": "data",
+  "purposes": [
+    "find an evidence item by case number",
+    "see where each evidence item is shelved",
+    "list evidence cleared for release"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:567ac959d7ade9b0c2137afc07fe7481c44ca1c4aca2e6331c6f6e227a1a5412"
+  }
+}

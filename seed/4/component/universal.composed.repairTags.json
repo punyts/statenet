@@ -1,0 +1,254 @@
+{
+  "@part": {
+    "id": "9ec496ae-ce18-5d7e-8061-1bd767354edb",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Repair tags"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "14 pairs in · 5 ready"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "state": {
+            "component": "selectField",
+            "_label": "Show",
+            "options": {
+              "open": {
+                "_label": "In the shop"
+              },
+              "ready": {
+                "_label": "Ready"
+              },
+              "all": {
+                "_label": "All"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "shop": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "9 in the shop"
+          },
+          "ready": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "5 ready"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tag": {
+            "_title": "Tag",
+            "field": "tag"
+          },
+          "customer": {
+            "_title": "Customer",
+            "field": "customer"
+          },
+          "item": {
+            "_title": "Item",
+            "field": "item"
+          },
+          "work": {
+            "_title": "Work",
+            "field": "work",
+            "width": "2fr"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "promised": {
+            "_title": "Promised",
+            "field": "promised"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tag": "4410",
+            "customer": "M. Grant",
+            "item": "Oxfords, brown",
+            "work": "Full sole and heel",
+            "price": 68,
+            "promised": "Tue",
+            "status": "In the shop",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "tag": "4411",
+            "customer": "S. Holt",
+            "item": "Boots, black",
+            "work": "Heel tips, stitch the shaft",
+            "price": 34,
+            "promised": "Mon",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "tag": "4412",
+            "customer": "A. Pena",
+            "item": "Pumps",
+            "work": "Heel tips",
+            "price": 16,
+            "promised": "Mon",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "tag": "4413",
+            "customer": "D. Shaw",
+            "item": "Work boots",
+            "work": "Vibram half sole",
+            "price": 55,
+            "promised": "Thu",
+            "status": "In the shop",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "tag": "4414",
+            "customer": "K. Liu",
+            "item": "Handbag",
+            "work": "Replace the strap",
+            "price": 42,
+            "promised": "Fri",
+            "status": "In the shop",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "tag": "4415",
+            "customer": "R. Banks",
+            "item": "Loafers",
+            "work": "Stretch half a size",
+            "price": 20,
+            "promised": "Mon",
+            "status": "Ready",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print a tag",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New tag",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Repair tags: records { id, tag, customer, item, work, price, promised, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "New tag"
+    }
+  ],
+  "summary": "Shoe repair tags by pair: the work asked for, the price, when it is promised and whether it is ready",
+  "category": "data",
+  "purposes": [
+    "track shoe repairs by claim tag",
+    "see which shoe repairs are ready for pickup",
+    "price heels, soles and stitching"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8d48df4b988ff00b37fbb37e378b88f9d014f713a178bfd626412022536994f7"
+  }
+}

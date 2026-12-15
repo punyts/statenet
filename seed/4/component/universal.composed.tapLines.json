@@ -1,0 +1,292 @@
+{
+  "@part": {
+    "id": "9a9a822b-dfe6-5d72-9f1f-785df9ddb940",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Birch hill sugarbush · 1,000 taps"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Vacuum pump at the releaser · 2026 season"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Mainlines",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 660,
+              "height": 320
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "ma": {
+                "component": "polyline",
+                "points": [
+                  [
+                    60,
+                    50
+                  ],
+                  [
+                    140,
+                    110
+                  ],
+                  [
+                    230,
+                    180
+                  ],
+                  [
+                    330,
+                    250
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 3,
+                "fill": "transparent"
+              },
+              "mb": {
+                "component": "polyline",
+                "points": [
+                  [
+                    330,
+                    40
+                  ],
+                  [
+                    340,
+                    120
+                  ],
+                  [
+                    345,
+                    200
+                  ],
+                  [
+                    350,
+                    250
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 3,
+                "fill": "transparent"
+              },
+              "mc": {
+                "component": "polyline",
+                "points": [
+                  [
+                    600,
+                    60
+                  ],
+                  [
+                    520,
+                    130
+                  ],
+                  [
+                    430,
+                    200
+                  ],
+                  [
+                    370,
+                    250
+                  ]
+                ],
+                "stroke": "{color.accent.base}",
+                "strokeWidth": 3,
+                "fill": "transparent"
+              },
+              "la": {
+                "component": "drawText",
+                "x": 70,
+                "y": 40,
+                "_text": "M1 · 320 taps",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "start"
+              },
+              "lb": {
+                "component": "drawText",
+                "x": 340,
+                "y": 30,
+                "_text": "M2 · 410 taps",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "start"
+              },
+              "lc": {
+                "component": "drawText",
+                "x": 590,
+                "y": 50,
+                "_text": "M3 · 270 taps",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "end"
+              },
+              "house": {
+                "component": "rect",
+                "x": 300,
+                "y": 255,
+                "width": 110,
+                "height": 45,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}"
+              },
+              "houseT": {
+                "component": "drawText",
+                "x": 355,
+                "y": 283,
+                "_text": "Sugarhouse",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "slope": {
+                "component": "drawText",
+                "x": 640,
+                "y": 300,
+                "_text": "Downhill ↓",
+                "fontSize": 12,
+                "fill": "{color.text.muted}",
+                "anchor": "end"
+              }
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "line": {
+            "_title": "Mainline",
+            "field": "line",
+            "width": "2fr"
+          },
+          "taps": {
+            "_title": "Taps",
+            "field": "taps",
+            "format": "number",
+            "align": "end"
+          },
+          "vac": {
+            "_title": "Vacuum, in Hg",
+            "field": "vac",
+            "format": "number",
+            "align": "end"
+          },
+          "leaks": {
+            "_title": "Leaks found",
+            "field": "leaks"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "line": "M1",
+            "taps": 320,
+            "vac": 25,
+            "leaks": "0",
+            "status": "Good",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "line": "M2",
+            "taps": 410,
+            "vac": 22,
+            "leaks": "2 on lateral 7",
+            "status": "Walk the line",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "line": "M3",
+            "taps": 270,
+            "vac": 25,
+            "leaks": "0",
+            "status": "Good",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "walk": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a leak walk"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The mainlines"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Mainlines: records { id, line, taps, vac, leaks, status, tone }"
+    },
+    {
+      "path": "children.actions.children.walk.on.press",
+      "description": "Log a leak walk"
+    }
+  ],
+  "summary": "The sugarbush on a plan: tubing mainlines running down to the sugarhouse, the taps on each and their vacuum",
+  "category": "graphics",
+  "purposes": [
+    "map maple tubing mainlines",
+    "count maple taps by mainline",
+    "check vacuum on each tubing line"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9e1af3c615fcc42f6cd1dac36e6417d48335db488790134b4fa471d522ccfd74"
+  }
+}

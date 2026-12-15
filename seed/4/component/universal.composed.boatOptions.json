@@ -1,0 +1,212 @@
+{
+  "@part": {
+    "id": "cf9ef7ab-c068-57a7-9c9e-ee7299770988",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Hull 26-118 · for D. Okafor"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Dealer: Shoreline Marine"
+          }
+        }
+      },
+      "model": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "model": {
+            "component": "selectField",
+            "_label": "Model",
+            "options": {
+              "c19": {
+                "_label": "Coastal 19 center console"
+              },
+              "c21": {
+                "_label": "Coastal 21 center console"
+              },
+              "b18": {
+                "_label": "Bay 18 skiff"
+              }
+            },
+            "value": "c21"
+          },
+          "engine": {
+            "component": "selectField",
+            "_label": "Engine",
+            "options": {
+              "e150": {
+                "_label": "150 hp outboard"
+              },
+              "e200": {
+                "_label": "200 hp outboard"
+              }
+            },
+            "value": "e150"
+          },
+          "hull": {
+            "component": "selectField",
+            "_label": "Hull colour",
+            "options": {
+              "white": {
+                "_label": "White"
+              },
+              "sand": {
+                "_label": "Sand"
+              },
+              "sea": {
+                "_label": "Seafoam"
+              }
+            },
+            "value": "sand"
+          }
+        }
+      },
+      "extras": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "tower": {
+            "component": "checkField",
+            "_label": "T-top with rod holders, $3,200",
+            "checked": true
+          },
+          "trailer": {
+            "component": "checkField",
+            "_label": "Aluminum trailer, $2,900",
+            "checked": true
+          },
+          "sound": {
+            "component": "checkField",
+            "_label": "Stereo, 4 speakers, $850",
+            "checked": false
+          },
+          "fish": {
+            "component": "checkField",
+            "_label": "Livewell, 30 gal, $1,100",
+            "checked": true
+          },
+          "cushions": {
+            "component": "checkField",
+            "_label": "Bow cushions, $640",
+            "checked": false
+          },
+          "tabs": {
+            "component": "checkField",
+            "_label": "Trim tabs, $1,250",
+            "checked": false
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "base": {
+            "component": "stat",
+            "_label": "Base with engine",
+            "value": 48900,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "opts": {
+            "component": "stat",
+            "_label": "Options",
+            "value": 7200,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "total": {
+            "component": "stat",
+            "_label": "As built",
+            "value": 56100,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the shop",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.model.children",
+      "description": "Model, engine and colour"
+    },
+    {
+      "path": "children.extras.children",
+      "description": "Extras"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Base, options and total"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the shop"
+    }
+  ],
+  "summary": "The options picked for a boat being built: the model, engine, colours and extras, with the price as built",
+  "category": "forms",
+  "purposes": [
+    "pick options for a boat being built",
+    "price a boat with its options",
+    "send a boat build order to the shop"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fdf850d444640a0b480da5b993cd295fdcaba122d44ae7f89d6474cce9befb90"
+  }
+}

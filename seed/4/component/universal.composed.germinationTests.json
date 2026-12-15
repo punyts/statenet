@@ -1,0 +1,143 @@
+{
+  "@part": {
+    "id": "c77360bc-6b6d-54cf-ab18-cc70beb4316a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "2 lots past nine months",
+        "_text": "Retest before they ship: tags may not carry a test older than nine months."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "crop": {
+            "_title": "Crop and variety",
+            "field": "crop",
+            "width": "2fr"
+          },
+          "tested": {
+            "_title": "Tested",
+            "field": "tested"
+          },
+          "germ": {
+            "_title": "Germ %",
+            "field": "germ",
+            "format": "number",
+            "align": "end"
+          },
+          "hard": {
+            "_title": "Hard seed %",
+            "field": "hard",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "S-2611",
+            "crop": "Soybean · Ridgeline 3.2",
+            "tested": "2 Oct",
+            "germ": 94,
+            "hard": 0,
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "lot": "S-2604",
+            "crop": "Oats · Prairie",
+            "tested": "18 Sep",
+            "germ": 91,
+            "hard": 0,
+            "status": "Current",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "S-2522",
+            "crop": "Alfalfa · Sentry",
+            "tested": "4 Mar",
+            "germ": 86,
+            "hard": 8,
+            "status": "Retest",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "lot": "S-2519",
+            "crop": "Red clover · Medium",
+            "tested": "27 Feb",
+            "germ": 82,
+            "hard": 11,
+            "status": "Retest",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record a test",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The seed lots: records { id, lot, crop, tested, germ, hard, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record a test"
+    }
+  ],
+  "summary": "Germination tests by seed lot: the crop and variety, test date, germination and hard seed, and the date on the tag",
+  "category": "data",
+  "purposes": [
+    "record germination tests by seed lot",
+    "see which seed lots need a new test",
+    "print the germination rate on a seed tag"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0e106b123c2d97edf5e420e5a53cfda1965930608eb0e2fcd6d5ba72821f5f4c"
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "@part": {
+    "id": "4cd1c9d4-9b10-5866-92f3-178c9df50d39",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Crane 60 t · chart A"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Outriggers full out · 360° · counterweight 18,000 lb"
+          }
+        }
+      },
+      "chart": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "radius": {
+            "_title": "Radius, ft",
+            "field": "radius"
+          },
+          "b40": {
+            "_title": "Boom 40 ft, lb",
+            "field": "b40",
+            "format": "number",
+            "align": "end"
+          },
+          "b70": {
+            "_title": "Boom 70 ft, lb",
+            "field": "b70",
+            "format": "number",
+            "align": "end"
+          },
+          "b100": {
+            "_title": "Boom 100 ft, lb",
+            "field": "b100",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "radius": "10",
+            "b40": 120000,
+            "b70": 98000,
+            "b100": 0
+          },
+          {
+            "id": "r2",
+            "radius": "20",
+            "b40": 68000,
+            "b70": 61000,
+            "b100": 52000
+          },
+          {
+            "id": "r3",
+            "radius": "30",
+            "b40": 42000,
+            "b70": 39500,
+            "b100": 36000
+          },
+          {
+            "id": "r4",
+            "radius": "40",
+            "b40": 0,
+            "b70": 27800,
+            "b100": 25600
+          },
+          {
+            "id": "r5",
+            "radius": "60",
+            "b40": 0,
+            "b70": 15400,
+            "b100": 14200
+          },
+          {
+            "id": "r6",
+            "radius": "80",
+            "b40": 0,
+            "b70": 0,
+            "b100": 8600
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "A zero means the boom cannot reach that radius",
+        "_text": "Deduct the hook block and rigging, 1,850 lb, from every figure."
+      },
+      "check": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "load": {
+            "component": "numberField",
+            "_label": "Load with rigging, lb",
+            "value": 21400
+          },
+          "radius": {
+            "component": "numberField",
+            "_label": "Radius, ft",
+            "value": 40
+          },
+          "boom": {
+            "component": "selectField",
+            "_label": "Boom",
+            "options": {
+              "b70": {
+                "_label": "70 ft"
+              },
+              "b100": {
+                "_label": "100 ft"
+              }
+            },
+            "value": "b70"
+          }
+        }
+      },
+      "result": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Lift is 77% of chart",
+        "_text": "21,400 lb at 40 ft on a 70 ft boom against 27,800 lb."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Attach to the lift plan"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.items",
+      "description": "Capacity by radius: records { id, radius, b40, b70, b100 }"
+    },
+    {
+      "path": "children.check.children",
+      "description": "The lift to check"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Attach to the lift plan"
+    }
+  ],
+  "summary": "A crane's load chart: the most it may lift at each radius for each boom length, with the outriggers set",
+  "category": "data",
+  "purposes": [
+    "read a crane load chart by radius and boom",
+    "check a lift against the crane capacity",
+    "pick a boom length for the lift radius"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cfb3eda394ad0b9a5f4a337d4a1b93f48f2c3b8afec3244176f0d82bf0afcb4e"
+  }
+}

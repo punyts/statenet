@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "53567c63-0b31-5bca-81ce-ded7779c8a3d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Containers out"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "24 placed · 6 in the yard"
+          }
+        }
+      },
+      "map": {
+        "component": "map",
+        "_label": "Containers at sites",
+        "lat": 39.76,
+        "lng": -86.16,
+        "zoom": 11,
+        "markers": {
+          "c1": {
+            "lat": 39.79,
+            "lng": -86.21,
+            "_label": "PC-104 · 16 ft · Harlan home · day 41"
+          },
+          "c2": {
+            "lat": 39.74,
+            "lng": -86.12,
+            "_label": "PC-117 · 8 ft · Rivera remodel · day 12"
+          },
+          "c3": {
+            "lat": 39.81,
+            "lng": -86.14,
+            "_label": "PC-122 · 16 ft · church moving · day 3"
+          },
+          "c4": {
+            "lat": 39.72,
+            "lng": -86.19,
+            "_label": "PC-131 · 20 ft · retail overflow · day 88"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "days": {
+            "_title": "Days out",
+            "field": "days",
+            "format": "number",
+            "align": "end"
+          },
+          "next": {
+            "_title": "Next move",
+            "field": "next"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "unit": "PC-104",
+            "size": "16 ft",
+            "site": "Harlan home",
+            "days": 41,
+            "next": "Pickup 18 Dec",
+            "status": "Booked",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "unit": "PC-117",
+            "size": "8 ft",
+            "site": "Rivera remodel",
+            "days": 12,
+            "next": "None",
+            "status": "On rent",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "unit": "PC-122",
+            "size": "16 ft",
+            "site": "Church moving",
+            "days": 3,
+            "next": "Move to Avon 22 Dec",
+            "status": "Booked",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "unit": "PC-131",
+            "size": "20 ft",
+            "site": "Retail overflow",
+            "days": 88,
+            "next": "None",
+            "status": "Past term",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "book": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a move",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.map.markers",
+      "description": "Containers on the map"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Containers: records { id, unit, size, site, days, next, status, tone }"
+    },
+    {
+      "path": "children.actions.children.book.on.press",
+      "description": "Book a move"
+    }
+  ],
+  "summary": "Portable storage containers placed at customer sites on the map, with size, days out and the next move",
+  "category": "data",
+  "purposes": [
+    "see where portable storage containers are placed",
+    "plan the next container pickups and moves",
+    "find containers out past their term"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4f364b64899944708d4ed7c7ecbd3397fda3a05553b242dc65951f3f2d7e369e"
+  }
+}

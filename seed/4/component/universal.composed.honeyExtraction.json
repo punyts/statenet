@@ -1,0 +1,166 @@
+{
+  "@part": {
+    "id": "a0ec5ddd-cf92-5f82-81b4-63d0a62338db",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Extracted this season",
+            "value": 2840,
+            "_unit": "lb"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Supers pulled",
+            "value": 71
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Average moisture",
+            "value": 0.178,
+            "format": "percent",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "lot": {
+            "_title": "Lot",
+            "field": "lot"
+          },
+          "yard": {
+            "_title": "Yard",
+            "field": "yard",
+            "width": "2fr"
+          },
+          "supers": {
+            "_title": "Supers",
+            "field": "supers",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Pounds",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "moist": {
+            "_title": "Moisture",
+            "field": "moist"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "lot": "H26-01",
+            "yard": "Orchard yard",
+            "supers": 18,
+            "lb": 720,
+            "moist": "16.9%",
+            "status": "Bottled",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "lot": "H26-02",
+            "yard": "Clover field",
+            "supers": 24,
+            "lb": 980,
+            "moist": "17.1%",
+            "status": "Bottled",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "lot": "H26-03",
+            "yard": "Creek yard",
+            "supers": 16,
+            "lb": 610,
+            "moist": "18.4%",
+            "status": "Settling",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "lot": "H26-04",
+            "yard": "Orchard yard",
+            "supers": 13,
+            "lb": 530,
+            "moist": "18.9%",
+            "status": "Too wet: dry first",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record an extraction",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Extracted this season, Supers pulled, Average moisture"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Lots: records { id, lot, yard, supers, lb, moist, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Record an extraction"
+    }
+  ],
+  "summary": "Honey extracted by lot: the yard and supers it came from, pounds, moisture and the jars it filled",
+  "category": "data",
+  "purposes": [
+    "track honey extracted by lot",
+    "check honey moisture before bottling",
+    "see honey pounds by bee yard"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:34f2457d79b5a4b3fc3f1d7bc6e1e87c8fbe9082879c3707841a4345e361d08f"
+  }
+}

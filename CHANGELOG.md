@@ -1,6 +1,15 @@
 # Changelog
 
 ## Unreleased
+- **A hundred and twenty-six composed parts for a fourth hundred businesses.** The library seed adds the
+  screens of the fourth hundred businesses in the catalog: forms and entries (`hiveInspections`, `serveAttempts`,
+  `intakeDiagnostics`, `saddleFit`, `shoeingRecord`, `feedingLog`, `screeningOrder`), documents (`deviceHistoryRecord`,
+  `hazmatBol`, `eobDocument`, `affidavitOfService`, `banquetEventOrder`, `adverseAction`, `custodyForm`), lists and
+  boards (`switchList`, `newsRundown`, `shareRegister`, `evidenceLog`, `zoningCases`, `lifeguardRotation`,
+  `immunizationSchedule`) and drawings and maps (`udiLabel`, `lawTag`, `capacityPlate`, `irrigationZones`, `standMap`,
+  `tapLines`, `tileLayout`, `compartmentLoad`, `towMakeup`, `rampMap`, `familyTree`, `parcelMap`, `shellfishTags`,
+  `leaseGear`, `boardShape`, `dockLayout`, `frameDesign`, `stallBoard`).
+  Test: `test/library.test.ts`, `test/libraryTake.test.ts`.
 - **A hundred and forty composed parts for a third hundred businesses.** The library seed adds the screens
   of the third hundred businesses in the catalog: forms and entries (`feedCall`, `grainShrink`, `goldBuy`,
   `lensOrder`, `principalLimit`, `infusionRecord`, `driverBank`, `smokerLog`), documents (`batchTicket`,

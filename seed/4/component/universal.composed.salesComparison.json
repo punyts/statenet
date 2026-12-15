@@ -1,0 +1,205 @@
+{
+  "@part": {
+    "id": "6282ce82-a947-5cd9-8300-59c426580f3d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Sales comparison · 41 Orchard Rd"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Parcel 14-22-011 · appeal hearing 12 Jan"
+          }
+        }
+      },
+      "subject": {
+        "component": "descriptionList",
+        "record": {
+          "size": "1,840 sq ft",
+          "built": "1978",
+          "beds": "3 bed, 2 bath",
+          "lot": "0.31 acres",
+          "garage": "Two-car"
+        },
+        "items": {
+          "size": {
+            "_term": "Living area",
+            "field": "size"
+          },
+          "built": {
+            "_term": "Built",
+            "field": "built"
+          },
+          "beds": {
+            "_term": "Bedrooms and baths",
+            "field": "beds"
+          },
+          "lot": {
+            "_term": "Lot",
+            "field": "lot"
+          },
+          "garage": {
+            "_term": "Garage",
+            "field": "garage"
+          }
+        }
+      },
+      "comps": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "address": {
+            "_title": "Comparable",
+            "field": "address",
+            "width": "2fr"
+          },
+          "sold": {
+            "_title": "Sold",
+            "field": "sold"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "size": {
+            "_title": "Sq ft",
+            "field": "size",
+            "format": "number",
+            "align": "end"
+          },
+          "adjust": {
+            "_title": "Adjustments",
+            "field": "adjust",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "adjusted": {
+            "_title": "Adjusted",
+            "field": "adjusted",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "address": "12 Plum Ct",
+            "sold": "Aug",
+            "price": 312000,
+            "size": 1910,
+            "adjust": -6000,
+            "adjusted": 306000
+          },
+          {
+            "id": "r2",
+            "address": "7 Quince Ln",
+            "sold": "Jun",
+            "price": 298500,
+            "size": 1760,
+            "adjust": 8500,
+            "adjusted": 307000
+          },
+          {
+            "id": "r3",
+            "address": "90 Orchard Rd",
+            "sold": "Oct",
+            "price": 325000,
+            "size": 2020,
+            "adjust": -14000,
+            "adjusted": 311000
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "value": {
+            "component": "stat",
+            "_label": "Indicated value",
+            "value": 308000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "sqft": {
+            "component": "stat",
+            "_label": "Per sq ft",
+            "value": 167,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "assessed": {
+            "component": "stat",
+            "_label": "Assessed now",
+            "value": 307000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "note": {
+        "component": "text",
+        "textRole": "caption",
+        "_text": "Adjustments: garage size, living area at $70 a square foot, and a newer roof on 90 Orchard Rd."
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.subject",
+      "description": "The subject house"
+    },
+    {
+      "path": "children.comps.items",
+      "description": "Comparables: records { id, address, sold, price, size, adjust, adjusted }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "The indicated value"
+    }
+  ],
+  "summary": "A sales comparison for an assessed value: the subject house, three adjusted comparable sales, and the indicated value",
+  "category": "data",
+  "purposes": [
+    "value a house from comparable sales",
+    "adjust comparable sales for differences",
+    "explain an assessed value at an appeal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:afa7477a71141ecfbedf36a44ae73531d9e6b6573aed1440ab69af3faed7912f"
+  }
+}

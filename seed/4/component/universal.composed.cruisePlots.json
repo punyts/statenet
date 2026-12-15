@@ -1,0 +1,225 @@
+{
+  "@part": {
+    "id": "7b817143-9b8d-5120-bcc2-7967e578daff",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Plot 14 · stand S1 · 10 BAF prism"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Cruiser A. Whitfield · 9 Dec"
+          }
+        }
+      },
+      "gps": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "plot": {
+            "component": "textField",
+            "_label": "Plot",
+            "value": "14"
+          },
+          "stand": {
+            "component": "selectField",
+            "_label": "Stand",
+            "options": {
+              "s1": {
+                "_label": "S1 · pine"
+              },
+              "s2": {
+                "_label": "S2 · hardwood"
+              },
+              "s3": {
+                "_label": "S3 · bottomland"
+              }
+            },
+            "value": "s1"
+          },
+          "baf": {
+            "component": "numberField",
+            "_label": "Basal area factor",
+            "value": 10
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tree": {
+            "_title": "Tree",
+            "field": "tree"
+          },
+          "species": {
+            "_title": "Species",
+            "field": "species",
+            "width": "2fr"
+          },
+          "dbh": {
+            "_title": "DBH, in",
+            "field": "dbh",
+            "format": "number",
+            "align": "end"
+          },
+          "logs": {
+            "_title": "16 ft logs",
+            "field": "logs",
+            "format": "number",
+            "align": "end"
+          },
+          "bf": {
+            "_title": "Board feet",
+            "field": "bf",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tree": "1",
+            "species": "Loblolly pine",
+            "dbh": 14,
+            "logs": 3,
+            "bf": 142
+          },
+          {
+            "id": "r2",
+            "tree": "2",
+            "species": "Loblolly pine",
+            "dbh": 16,
+            "logs": 3,
+            "bf": 188
+          },
+          {
+            "id": "r3",
+            "tree": "3",
+            "species": "Loblolly pine",
+            "dbh": 12,
+            "logs": 2,
+            "bf": 70
+          },
+          {
+            "id": "r4",
+            "tree": "4",
+            "species": "Sweetgum",
+            "dbh": 13,
+            "logs": 2,
+            "bf": 82
+          },
+          {
+            "id": "r5",
+            "tree": "5",
+            "species": "Loblolly pine",
+            "dbh": 15,
+            "logs": 3,
+            "bf": 164
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "trees": {
+            "component": "stat",
+            "_label": "Trees in",
+            "value": 5
+          },
+          "ba": {
+            "component": "stat",
+            "_label": "Basal area",
+            "value": 50,
+            "_unit": "sq ft / acre"
+          },
+          "vol": {
+            "component": "stat",
+            "_label": "Volume",
+            "value": 6820,
+            "_unit": "bf / acre"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Add a tree",
+            "icon": "plus"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the plot"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.gps.children",
+      "description": "Plot, stand and factor"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Trees: records { id, tree, species, dbh, logs, bf }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Trees, basal area and volume"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the plot"
+    }
+  ],
+  "summary": "A timber cruise plot: trees tallied by species with diameter and logs, and the board feet an acre they stand for",
+  "category": "forms",
+  "purposes": [
+    "tally trees on a timber cruise plot",
+    "estimate board feet an acre from a cruise",
+    "record species and diameter at a plot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:141e3c9c0931a6c4b1cccf0aa0c970de5dc505ef8ddc80bafa711cfccaaa9135"
+  }
+}

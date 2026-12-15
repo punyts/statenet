@@ -1,0 +1,176 @@
+{
+  "@part": {
+    "id": "53bf506c-7f8e-5c0a-8533-195be9830c89",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Affidavit of service"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Lake County Circuit Court · Case 26-CV-0914 · Harlow v. Dalton"
+          }
+        }
+      },
+      "served": {
+        "component": "descriptionList",
+        "record": {
+          "docs": "Summons; complaint; exhibits A–C",
+          "person": "R. Dalton",
+          "when": "16 Dec, 12:05",
+          "where": "Dalton Auto Body, 14 Mill Rd",
+          "manner": "Personal service, handed to the person named"
+        },
+        "items": {
+          "docs": {
+            "_term": "Documents",
+            "field": "docs"
+          },
+          "person": {
+            "_term": "Served on",
+            "field": "person"
+          },
+          "when": {
+            "_term": "Date and time",
+            "field": "when"
+          },
+          "where": {
+            "_term": "Address",
+            "field": "where"
+          },
+          "manner": {
+            "_term": "Manner",
+            "field": "manner"
+          }
+        }
+      },
+      "look": {
+        "component": "descriptionList",
+        "record": {
+          "sex": "Male",
+          "age": "45–50",
+          "height": "5 ft 10 in",
+          "hair": "Grey"
+        },
+        "items": {
+          "sex": {
+            "_term": "Sex",
+            "field": "sex"
+          },
+          "age": {
+            "_term": "Age",
+            "field": "age"
+          },
+          "height": {
+            "_term": "Height",
+            "field": "height"
+          },
+          "hair": {
+            "_term": "Hair",
+            "field": "hair"
+          }
+        }
+      },
+      "oath": {
+        "component": "text",
+        "textRole": "body",
+        "_text": "I am over 18, not a party to this case, and served the documents above as stated. I declare under penalty of perjury that this is true."
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Process server signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "notary": {
+        "component": "card",
+        "_title": "Notary",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "by": {
+            "component": "textField",
+            "_label": "Notary",
+            "value": ""
+          },
+          "commission": {
+            "component": "textField",
+            "_label": "Commission expires",
+            "value": ""
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print to file",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.served",
+      "description": "What was served, on whom and how"
+    },
+    {
+      "path": "children.look",
+      "description": "The description of the person"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the affidavit"
+    }
+  ],
+  "summary": "An affidavit of service: what was served, on whom, when, where and how, a description, and the signature",
+  "category": "forms",
+  "purposes": [
+    "make an affidavit of service for court",
+    "describe the person served and how",
+    "sign a proof of service before a notary"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:204ee78b88c06d5692dbebdd4a2da73571f1b05db8eeb70b9d8c6974aafdbb33"
+  }
+}

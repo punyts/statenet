@@ -1,0 +1,157 @@
+{
+  "@part": {
+    "id": "b30e0931-c398-5e9a-b3b5-e10201d8293c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "pre": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 waiting"
+          },
+          "final": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 due today"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "cand": {
+            "_title": "Candidate",
+            "field": "cand",
+            "width": "2fr"
+          },
+          "client": {
+            "_title": "Client",
+            "field": "client"
+          },
+          "pre": {
+            "_title": "Pre-notice sent",
+            "field": "pre"
+          },
+          "wait": {
+            "_title": "Days left",
+            "field": "wait"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "cand": "R. Gomez",
+            "client": "Corbin Tools",
+            "pre": "8 Dec",
+            "wait": "0",
+            "status": "Final due",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "cand": "T. Lee",
+            "client": "Brightline Foods",
+            "pre": "11 Dec",
+            "wait": "3",
+            "status": "Waiting",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "cand": "K. Moss",
+            "client": "Hartwell Candles",
+            "pre": "12 Dec",
+            "wait": "4",
+            "status": "Disputed",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "cand": "P. Diaz",
+            "client": "Corbin Tools",
+            "pre": "1 Dec",
+            "wait": "—",
+            "status": "Final sent",
+            "tone": "success"
+          }
+        ]
+      },
+      "rule": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Five business days",
+        "_text": "The candidate gets the report and a summary of rights, and time to dispute it, before the final notice."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the final notice",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The notices: records { id, cand, client, pre, wait, status, tone }"
+    },
+    {
+      "path": "children.rule",
+      "description": "More of the record"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Send the final notice"
+    }
+  ],
+  "summary": "Adverse action notices: the pre-notice with the report, the waiting days, then the final notice for each candidate",
+  "category": "data",
+  "purposes": [
+    "send a pre-adverse action notice",
+    "wait out the days before a final adverse action",
+    "send the final adverse action notice"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:82fb7361cdf9a8667085278cd409f8a1498b2abe427ff47c38d6c06695c83333"
+  }
+}

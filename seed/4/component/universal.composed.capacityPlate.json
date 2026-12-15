@@ -1,0 +1,207 @@
+{
+  "@part": {
+    "id": "1eaa765a-f8ff-5f70-9919-c2fa8ae23818",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Capacity plate · Coastal 21"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Hull 26-118 · length 20 ft 8 in, beam 8 ft 2 in"
+          }
+        }
+      },
+      "plate": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Plate",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 520,
+              "height": 300
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "edge": {
+                "component": "rect",
+                "x": 10,
+                "y": 10,
+                "width": 500,
+                "height": 280,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.text.base}",
+                "strokeWidth": 3
+              },
+              "t": {
+                "component": "drawText",
+                "x": 260,
+                "y": 46,
+                "_text": "MAXIMUM CAPACITIES",
+                "fontSize": 20,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "r1": {
+                "component": "rect",
+                "x": 30,
+                "y": 66,
+                "width": 460,
+                "height": 56,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "a1": {
+                "component": "drawText",
+                "x": 50,
+                "y": 100,
+                "_text": "8 PERSONS OR 1,250 LBS",
+                "fontSize": 18,
+                "fill": "{color.text.base}"
+              },
+              "r2": {
+                "component": "rect",
+                "x": 30,
+                "y": 130,
+                "width": 460,
+                "height": 56,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "a2": {
+                "component": "drawText",
+                "x": 50,
+                "y": 164,
+                "_text": "1,900 LBS PERSONS, MOTOR, GEAR",
+                "fontSize": 18,
+                "fill": "{color.text.base}"
+              },
+              "r3": {
+                "component": "rect",
+                "x": 30,
+                "y": 194,
+                "width": 460,
+                "height": 56,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "a3": {
+                "component": "drawText",
+                "x": 50,
+                "y": 228,
+                "_text": "200 HP MOTOR",
+                "fontSize": 18,
+                "fill": "{color.text.base}"
+              },
+              "foot": {
+                "component": "drawText",
+                "x": 260,
+                "y": 276,
+                "_text": "Hull ID SHM21118L626 · this boat complies with the safety standards in effect",
+                "fontSize": 10,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "calc": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "persons": {
+            "component": "numberField",
+            "_label": "Persons",
+            "value": 8
+          },
+          "weight": {
+            "component": "numberField",
+            "_label": "Persons, motor, gear, lb",
+            "value": 1900
+          },
+          "hp": {
+            "component": "numberField",
+            "_label": "Most horsepower",
+            "value": 200
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the plate",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plate.children.plan.children",
+      "description": "The plate"
+    },
+    {
+      "path": "children.calc.children",
+      "description": "Persons, load and horsepower"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the plate"
+    }
+  ],
+  "summary": "The capacity plate of a small boat: persons, the weight of persons, motor and gear, and the most horsepower",
+  "category": "graphics",
+  "purposes": [
+    "print the capacity plate for a small boat",
+    "work out persons and load capacity of a boat",
+    "show the most horsepower a hull may carry"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:096e74732a3ce54e7722010f68de1b97b6b1c69f5e53030caccdf26f4972104f"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "@part": {
+    "id": "d728ae7a-2cfd-5c50-b290-7f52117b50a2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Requests · Tuesday"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "9 requests · 3 trucks"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "open": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "4 unassigned"
+          },
+          "set": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "5 assigned"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "box": {
+            "_title": "Box",
+            "field": "box"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "site": {
+            "_title": "Site",
+            "field": "site",
+            "width": "2fr"
+          },
+          "ask": {
+            "_title": "Request",
+            "field": "ask"
+          },
+          "driver": {
+            "_title": "Driver",
+            "field": "driver"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "box": "R-30-14",
+            "size": "30 yd",
+            "site": "Linden Ave roof job",
+            "ask": "Swap",
+            "driver": "M. Cole",
+            "status": "Assigned",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "box": "R-20-07",
+            "size": "20 yd",
+            "site": "415 Hart St clean-out",
+            "ask": "Dump and return",
+            "driver": "—",
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "box": "R-40-02",
+            "size": "40 yd",
+            "site": "Westgate demolition",
+            "ask": "Swap",
+            "driver": "J. Park",
+            "status": "Assigned",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "box": "R-10-11",
+            "size": "10 yd",
+            "site": "9 Elm Ct garage",
+            "ask": "Final pull",
+            "driver": "—",
+            "status": "Open",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "box": "R-30-09",
+            "size": "30 yd",
+            "site": "Mercy Clinic remodel",
+            "ask": "Swap",
+            "driver": "M. Cole",
+            "status": "Assigned",
+            "tone": "info"
+          },
+          {
+            "id": "r6",
+            "box": "R-20-03",
+            "size": "20 yd",
+            "site": "Lot 14 new build",
+            "ask": "Dump and return",
+            "driver": "—",
+            "status": "Open",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Assign a driver",
+            "icon": "arrow-right"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Swap requests: records { id, box, size, site, ask, driver, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Assign a driver"
+    }
+  ],
+  "summary": "Roll-off swaps and dump-and-returns requested by customers, with the box, the site and the driver assigned",
+  "category": "data",
+  "purposes": [
+    "schedule roll-off dumpster swaps",
+    "assign drivers to dump-and-return requests",
+    "see roll-off boxes waiting to be pulled"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:9d2587ec550a413c80a384ed041e39c36ae5a748eaeede37ab5cf8c12001bb0c"
+  }
+}

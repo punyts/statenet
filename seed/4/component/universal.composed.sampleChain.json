@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "7fdbfc58-bb7e-58b3-b97f-3d1e973b5f5e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Chain of custody · COC-3318"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Former dry cleaner, 210 Elm St · Phase II"
+          }
+        }
+      },
+      "who": {
+        "component": "descriptionList",
+        "record": {
+          "project": "P-2611 Elm St Phase II",
+          "sampler": "K. Odum",
+          "lab": "Northgate Analytical",
+          "turnaround": "Standard, 10 days"
+        },
+        "items": {
+          "project": {
+            "_term": "Project",
+            "field": "project"
+          },
+          "sampler": {
+            "_term": "Sampler",
+            "field": "sampler"
+          },
+          "lab": {
+            "_term": "Lab",
+            "field": "lab"
+          },
+          "turnaround": {
+            "_term": "Turnaround",
+            "field": "turnaround"
+          }
+        }
+      },
+      "samples": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "sample": {
+            "_title": "Sample",
+            "field": "sample"
+          },
+          "matrix": {
+            "_title": "Matrix",
+            "field": "matrix"
+          },
+          "time": {
+            "_title": "Collected",
+            "field": "time"
+          },
+          "containers": {
+            "_title": "Containers",
+            "field": "containers",
+            "format": "number",
+            "align": "end"
+          },
+          "analyses": {
+            "_title": "Analyses",
+            "field": "analyses",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "sample": "SB-1 (4–6 ft)",
+            "matrix": "Soil",
+            "time": "14 Dec 09:20",
+            "containers": 2,
+            "analyses": "VOCs 8260"
+          },
+          {
+            "id": "r2",
+            "sample": "SB-2 (4–6 ft)",
+            "matrix": "Soil",
+            "time": "14 Dec 10:05",
+            "containers": 2,
+            "analyses": "VOCs 8260"
+          },
+          {
+            "id": "r3",
+            "sample": "MW-1",
+            "matrix": "Groundwater",
+            "time": "14 Dec 13:40",
+            "containers": 3,
+            "analyses": "VOCs 8260, metals"
+          },
+          {
+            "id": "r4",
+            "sample": "Trip blank",
+            "matrix": "Water",
+            "time": "14 Dec 07:00",
+            "containers": 1,
+            "analyses": "VOCs 8260"
+          }
+        ]
+      },
+      "handoffs": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "from": {
+            "_title": "Relinquished by",
+            "field": "from"
+          },
+          "to": {
+            "_title": "Received by",
+            "field": "to"
+          },
+          "when": {
+            "_title": "When",
+            "field": "when"
+          },
+          "temp": {
+            "_title": "Cooler",
+            "field": "temp"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "from": "K. Odum",
+            "to": "Courier, R. Paz",
+            "when": "14 Dec 16:10",
+            "temp": "3.8 °C"
+          },
+          {
+            "id": "r2",
+            "from": "Courier, R. Paz",
+            "to": "Northgate, sample desk",
+            "when": "15 Dec 08:30",
+            "temp": "4.1 °C"
+          }
+        ]
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Sampler signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the chain",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.samples.items",
+      "description": "Samples: records { id, sample, matrix, time, containers, analyses }"
+    },
+    {
+      "path": "children.handoffs.items",
+      "description": "Hand-offs: records { id, from, to, when, temp }"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the chain"
+    }
+  ],
+  "summary": "An environmental chain of custody: each sample with matrix, time and analyses, and every hand-off signed",
+  "category": "forms",
+  "purposes": [
+    "fill a chain of custody for environmental samples",
+    "list samples with the analyses asked for",
+    "record each hand-off of samples to the lab"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8ebe86528e03cc064748ad86a8fedc078f4536716eb146b65514e73b63a72b57"
+  }
+}

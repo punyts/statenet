@@ -1,0 +1,250 @@
+{
+  "@part": {
+    "id": "3c458fdf-0382-5d50-baef-e1d87aed95c9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Open violations"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "11 open · 3 past their re-inspection date"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "district": {
+            "component": "selectField",
+            "_label": "District",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "north": {
+                "_label": "North"
+              },
+              "south": {
+                "_label": "South"
+              },
+              "central": {
+                "_label": "Central"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "over": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "3 overdue"
+          },
+          "due": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "5 due this week"
+          },
+          "later": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "3 later"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "address": {
+            "_title": "Address",
+            "field": "address",
+            "width": "2fr"
+          },
+          "occupancy": {
+            "_title": "Occupancy",
+            "field": "occupancy"
+          },
+          "violation": {
+            "_title": "Violation",
+            "field": "violation",
+            "width": "2fr"
+          },
+          "code": {
+            "_title": "Code",
+            "field": "code"
+          },
+          "due": {
+            "_title": "Re-inspect",
+            "field": "due"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "address": "118 Mill St",
+            "occupancy": "Restaurant",
+            "violation": "Hood suppression tag expired",
+            "code": "904.12",
+            "due": "8 Dec",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "address": "40 Harbor Rd",
+            "occupancy": "Warehouse",
+            "violation": "Exit blocked by pallets",
+            "code": "1031.2",
+            "due": "10 Dec",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "address": "7 Oak Ct",
+            "occupancy": "Daycare",
+            "violation": "Extinguisher missing in kitchen",
+            "code": "906.1",
+            "due": "15 Dec",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "address": "255 Main St",
+            "occupancy": "Retail",
+            "violation": "Exit sign not lit",
+            "code": "1013.1",
+            "due": "16 Dec",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "address": "92 Grove Ave",
+            "occupancy": "Apartments",
+            "violation": "Fire door propped open",
+            "code": "705.2",
+            "due": "18 Dec",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "address": "16 Pine Ln",
+            "occupancy": "Church",
+            "violation": "Annual alarm test missing",
+            "code": "907.8",
+            "due": "6 Jan",
+            "status": "Later",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the notice",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book a re-inspection",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Violations: records { id, address, occupancy, violation, code, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Book a re-inspection"
+    }
+  ],
+  "summary": "Fire code violations found at inspections, the code section and the date each must be re-inspected",
+  "category": "data",
+  "purposes": [
+    "track fire code violations to re-inspection",
+    "see which fire violations are overdue",
+    "schedule fire re-inspections by district"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:610cb504ff6de8d5282bda108b2c07cb6eff7df00a12c5347b99fa07579b491b"
+  }
+}

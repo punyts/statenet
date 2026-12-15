@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "e7c97e57-a83d-5a77-809c-4b412708ddb8",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Zoning cases"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "12 open · planning commission meets 7 Jan"
+          }
+        }
+      },
+      "board": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "filed": {
+            "component": "card",
+            "_title": "Filed · 3",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "ZV-26-31 · 14 Elm · fence over 6 ft"
+              },
+              "b": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "CU-26-12 · 801 Route 9 · daycare"
+              },
+              "c": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "RZ-26-04 · Farm Rd · R1 to R2"
+              }
+            }
+          },
+          "review": {
+            "component": "card",
+            "_title": "Staff review · 4",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "ZV-26-28 · 22 Bay · side setback"
+              },
+              "b": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "SP-26-09 · 410 Main · drive-through"
+              },
+              "c": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "ZV-26-29 · 5 Cove · pool in front yard"
+              },
+              "d": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "CU-26-11 · 66 Ash · short-term rental"
+              }
+            }
+          },
+          "hearing": {
+            "component": "card",
+            "_title": "Hearing 7 Jan · 3",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "RZ-26-03 · Mill site · mixed use"
+              },
+              "b": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "ZV-26-25 · 19 Lake · height"
+              },
+              "c": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "SP-26-08 · 2 Depot · storage yard"
+              }
+            }
+          },
+          "decided": {
+            "component": "card",
+            "_title": "Decided · 2",
+            "layout": {
+              "type": "column",
+              "gap": "sm"
+            },
+            "children": {
+              "a": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "ZV-26-22 · approved with conditions"
+              },
+              "b": {
+                "component": "text",
+                "textRole": "body",
+                "_text": "CU-26-09 · denied"
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "notice": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Send hearing notices",
+            "icon": "send"
+          },
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "New case",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.board.children",
+      "description": "Cases by stage"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "New case"
+    }
+  ],
+  "summary": "Zoning cases on a board by stage, from filed to the hearing and the decision, with each case's hearing date",
+  "category": "data",
+  "purposes": [
+    "track zoning cases by stage",
+    "see which zoning cases go to hearing",
+    "move a zoning case to its next stage"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5feb92deb9aa98b743a700aa5feaf6135a338895fada90fd30881ba865a26343"
+  }
+}

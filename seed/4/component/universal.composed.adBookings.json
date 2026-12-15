@@ -1,0 +1,225 @@
+{
+  "@part": {
+    "id": "40890ee1-3790-5687-8c48-61397a184fce",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "February issue · ads"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Closes 8 Jan · art due 12 Jan"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "issue": {
+            "component": "selectField",
+            "_label": "Issue",
+            "options": {
+              "feb": {
+                "_label": "February"
+              },
+              "mar": {
+                "_label": "March"
+              }
+            },
+            "value": "feb",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Ads",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Ad pages",
+            "value": 3.75,
+            "_unit": "pages",
+            "fractionDigits": 2
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Booked",
+            "value": 10500,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "advertiser": {
+            "_title": "Advertiser",
+            "field": "advertiser",
+            "width": "2fr"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "position": {
+            "_title": "Position",
+            "field": "position"
+          },
+          "rate": {
+            "_title": "Rate",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "advertiser": "Larkspur Dental",
+            "size": "Full page",
+            "position": "Back cover",
+            "rate": 3600,
+            "status": "Art in",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "advertiser": "Old Mill Brewing",
+            "size": "Full page",
+            "position": "Opposite contents",
+            "rate": 2400,
+            "status": "Art in",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "advertiser": "Brightwater Realty",
+            "size": "Full page",
+            "position": "Run of book",
+            "rate": 2400,
+            "status": "Art due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "advertiser": "Juniper Spa",
+            "size": "Half page",
+            "position": "Wellness section",
+            "rate": 1350,
+            "status": "Art in",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "advertiser": "Corner Hardware",
+            "size": "Quarter page",
+            "position": "Run of book",
+            "rate": 750,
+            "status": "Art due",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book an ad",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Ads, Ad pages, Booked"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Ads booked: records { id, advertiser, size, position, rate, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Book an ad"
+    }
+  ],
+  "summary": "A magazine's ads booked for an issue: advertiser, size, position, rate and whether the art is in",
+  "category": "data",
+  "purposes": [
+    "book ads into a magazine issue",
+    "see ad pages and revenue for an issue",
+    "chase advertisers for missing ad art"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e13e230cc639dc5c5170e3fa5ac1c968e93ed41d5b891fb19e8603d2245a73e1"
+  }
+}

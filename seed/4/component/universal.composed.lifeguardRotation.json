@@ -1,0 +1,178 @@
+{
+  "@part": {
+    "id": "80eea6a0-c841-5205-9bb8-38650cf82a31",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Rotation · Sun 12 Jul"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Wave pool and lazy river · 6 stands · 8 guards"
+          }
+        }
+      },
+      "grid": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "wave1": {
+            "_title": "Wave 1",
+            "field": "wave1"
+          },
+          "wave2": {
+            "_title": "Wave 2",
+            "field": "wave2"
+          },
+          "wave3": {
+            "_title": "Wave 3",
+            "field": "wave3"
+          },
+          "river1": {
+            "_title": "River 1",
+            "field": "river1"
+          },
+          "river2": {
+            "_title": "River 2",
+            "field": "river2"
+          },
+          "slide": {
+            "_title": "Slide top",
+            "field": "slide"
+          },
+          "breakGuard": {
+            "_title": "Break",
+            "field": "breakGuard",
+            "width": "2fr"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "time": "12:00",
+            "wave1": "Ana",
+            "wave2": "Ben",
+            "wave3": "Cy",
+            "river1": "Dee",
+            "river2": "Eli",
+            "slide": "Fay",
+            "breakGuard": "Gus, Hal"
+          },
+          {
+            "id": "r2",
+            "time": "12:15",
+            "wave1": "Hal",
+            "wave2": "Ana",
+            "wave3": "Ben",
+            "river1": "Cy",
+            "river2": "Dee",
+            "slide": "Eli",
+            "breakGuard": "Fay, Gus"
+          },
+          {
+            "id": "r3",
+            "time": "12:30",
+            "wave1": "Gus",
+            "wave2": "Hal",
+            "wave3": "Ana",
+            "river1": "Ben",
+            "river2": "Cy",
+            "slide": "Dee",
+            "breakGuard": "Eli, Fay"
+          },
+          {
+            "id": "r4",
+            "time": "12:45",
+            "wave1": "Fay",
+            "wave2": "Gus",
+            "wave3": "Hal",
+            "river1": "Ana",
+            "river2": "Ben",
+            "slide": "Cy",
+            "breakGuard": "Dee, Eli"
+          },
+          {
+            "id": "r5",
+            "time": "13:00",
+            "wave1": "Eli",
+            "wave2": "Fay",
+            "wave3": "Gus",
+            "river1": "Hal",
+            "river2": "Ana",
+            "slide": "Ben",
+            "breakGuard": "Cy, Dee"
+          }
+        ]
+      },
+      "rule": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Each guard rotates up one stand every 15 minutes",
+        "_text": "No guard sits more than 60 minutes in a row; two guards are always on break."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "swap": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Swap a guard"
+          },
+          "print": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Print the rotation",
+            "icon": "printer"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.grid.items",
+      "description": "The rotation by quarter hour: records { id, time, wave1, wave2, wave3, river1, river2, slide, breakGuard }"
+    },
+    {
+      "path": "children.actions.children.print.on.press",
+      "description": "Print the rotation"
+    }
+  ],
+  "summary": "Lifeguard rotation by quarter hour: who is on each stand, who is on break and when each guard moves on",
+  "category": "data",
+  "purposes": [
+    "see which lifeguard is on each stand",
+    "rotate lifeguards every fifteen minutes",
+    "plan lifeguard breaks across the day"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3386c8f0ebd780159373840f60dc96ba3366e39fb63628c355b47d7e9ce9fc75"
+  }
+}

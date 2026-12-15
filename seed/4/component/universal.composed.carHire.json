@@ -1,0 +1,171 @@
+{
+  "@part": {
+    "id": "ae18f655-0625-52fc-a4b1-c36134872d62",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Cars on line",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Car days",
+            "value": 32
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Car hire this month",
+            "value": 926.4,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "car": {
+            "_title": "Car",
+            "field": "car"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "at": {
+            "_title": "At",
+            "field": "at",
+            "width": "2fr"
+          },
+          "days": {
+            "_title": "Days",
+            "field": "days",
+            "format": "number",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Rate a day",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "owed": {
+            "_title": "Owed",
+            "field": "owed",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "car": "GNRX 41228",
+            "type": "Covered hopper",
+            "at": "Hollis elevator",
+            "days": 9,
+            "rate": 28.4,
+            "owed": 255.6
+          },
+          {
+            "id": "r2",
+            "car": "TILX 30551",
+            "type": "Tank car",
+            "at": "Brennan Chemical",
+            "days": 14,
+            "rate": 31.2,
+            "owed": 436.8
+          },
+          {
+            "id": "r3",
+            "car": "BNX 77310",
+            "type": "Boxcar",
+            "at": "Westfield Paper",
+            "days": 6,
+            "rate": 24.8,
+            "owed": 148.8
+          },
+          {
+            "id": "r4",
+            "car": "GNRX 41340",
+            "type": "Covered hopper",
+            "at": "Interchange",
+            "days": 3,
+            "rate": 28.4,
+            "owed": 85.2
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "TILX 30551 at 14 days",
+        "_text": "Brennan Chemical pays car hire past 5 days under its tariff."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Bill a shipper",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "Cars on line, Car days, Car hire this month"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The cars: records { id, car, type, at, days, rate, owed }"
+    },
+    {
+      "path": "children.note",
+      "description": "More of the record"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Bill a shipper"
+    }
+  ],
+  "summary": "Car hire owed on foreign cars on the line: each car, where it sits, days on line, the daily rate and the charge",
+  "category": "data",
+  "purposes": [
+    "see car hire owed on foreign rail cars",
+    "find cars sitting too long at an industry",
+    "charge car hire back to a shipper"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:77bb1e59e3167889d652ab45da260ee638f16d9544f4dbb3b39b8f0eb0618257"
+  }
+}

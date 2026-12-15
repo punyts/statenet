@@ -1,0 +1,172 @@
+{
+  "@part": {
+    "id": "5d6d2caa-fcd7-5ae6-8198-d6fc9b8b6eb2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Custody and control form"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Specimen ID 4410-77215 · Northside Collection Site"
+          }
+        }
+      },
+      "employer": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "emp": {
+            "component": "textField",
+            "_label": "Employer",
+            "value": "Granite State Freight"
+          },
+          "mro": {
+            "component": "textField",
+            "_label": "Medical review officer",
+            "value": "Dr. P. Lindgren"
+          }
+        }
+      },
+      "reason": {
+        "component": "selectField",
+        "_label": "Reason for test",
+        "options": {
+          "pre": {
+            "_label": "Pre-employment"
+          },
+          "rand": {
+            "_label": "Random"
+          },
+          "post": {
+            "_label": "Post-accident"
+          },
+          "cause": {
+            "_label": "Reasonable suspicion"
+          },
+          "ret": {
+            "_label": "Return to duty"
+          }
+        },
+        "value": "rand"
+      },
+      "collection": {
+        "component": "card",
+        "_title": "Collection",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "temp": {
+            "component": "checkField",
+            "_label": "Temperature read within 4 minutes, 90–100 °F",
+            "checked": true
+          },
+          "split": {
+            "component": "checkField",
+            "_label": "Split specimen collected (bottles A and B)",
+            "checked": true
+          },
+          "observed": {
+            "component": "checkField",
+            "_label": "Observed collection",
+            "checked": false
+          },
+          "seals": {
+            "component": "checkField",
+            "_label": "Seals on both bottles, donor initialed",
+            "checked": true
+          },
+          "remarks": {
+            "component": "textareaField",
+            "_label": "Remarks",
+            "rows": 2,
+            "value": ""
+          }
+        }
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Collector signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Release to the lab courier",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.reason",
+      "description": "The reason for the test"
+    },
+    {
+      "path": "children.collection.children",
+      "description": "The collection checks"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Release to the courier"
+    }
+  ],
+  "summary": "A drug test custody and control form: specimen ID, employer, reason, collection checks, seals and signatures",
+  "category": "forms",
+  "purposes": [
+    "fill a drug test custody and control form",
+    "record the temperature and seal checks",
+    "sign a specimen hand-off at a collection site"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:77f14dc9a02ae51a79a34b5a2a7f1d300bf6c5c27d3060265f247b3d539d8d4c"
+  }
+}

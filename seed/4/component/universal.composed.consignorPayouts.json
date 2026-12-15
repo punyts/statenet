@@ -1,0 +1,176 @@
+{
+  "@part": {
+    "id": "51fa5f19-edb3-5e7a-a7d0-3256909f9081",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Payout · consignor 0418"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "L. Whitfield · sold 1–14 Dec"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "price": {
+            "_title": "Sold for",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "split": {
+            "_title": "Split",
+            "field": "split"
+          },
+          "pay": {
+            "_title": "To you",
+            "field": "pay",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Wool coat",
+            "price": 120,
+            "split": "60 %",
+            "pay": 72
+          },
+          {
+            "id": "r2",
+            "item": "Leather bag",
+            "price": 85,
+            "split": "60 %",
+            "pay": 51
+          },
+          {
+            "id": "r3",
+            "item": "Silk scarf",
+            "price": 24,
+            "split": "50 %",
+            "pay": 12
+          },
+          {
+            "id": "r4",
+            "item": "Ankle boots",
+            "price": 64,
+            "split": "60 %",
+            "pay": 38.4
+          },
+          {
+            "id": "r5",
+            "item": "Denim jacket",
+            "price": 38,
+            "split": "50 %",
+            "pay": 19
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Items sold",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Payout",
+            "value": 192.4,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "left": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "6 items still on the floor",
+        "_text": "Unsold items go to 50 % off after 60 days and can be picked up any time."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "print": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print",
+            "icon": "printer"
+          },
+          "pay": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Pay the consignor"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "Items sold: records { id, item, price, split, pay }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Items and payout"
+    },
+    {
+      "path": "children.actions.children.pay.on.press",
+      "description": "Pay the consignor"
+    }
+  ],
+  "summary": "A consignor's payout statement: items sold this period, price, the consignor's split, and the amount paid",
+  "category": "content",
+  "purposes": [
+    "pay a consignor for items sold",
+    "show each item sold and the consignor split",
+    "print a consignment payout statement"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:50c850d29e5ebc02f8940aa77910f3760736c125119f0f20b3b093b5334ac4cf"
+  }
+}

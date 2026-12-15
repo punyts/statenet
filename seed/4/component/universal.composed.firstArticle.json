@@ -1,0 +1,179 @@
+{
+  "@part": {
+    "id": "3a3e2f5e-f9ef-5867-a5dd-7505427788c2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "FAI · bracket, P/N 7741-203 rev C"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "PO 88213 · serial 001 · CMM program 7741C"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "no": {
+            "_title": "Char",
+            "field": "no"
+          },
+          "what": {
+            "_title": "Characteristic",
+            "field": "what",
+            "width": "2fr"
+          },
+          "nom": {
+            "_title": "Nominal",
+            "field": "nom"
+          },
+          "tol": {
+            "_title": "Tolerance",
+            "field": "tol"
+          },
+          "meas": {
+            "_title": "Measured",
+            "field": "meas"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "no": "1",
+            "what": "Overall length, in",
+            "nom": "4.250",
+            "tol": "±0.005",
+            "meas": "4.2512",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "no": "2",
+            "what": "Bore diameter, in",
+            "nom": "0.375",
+            "tol": "+0.001/−0",
+            "meas": "0.3754",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "no": "3",
+            "what": "Hole position, in",
+            "nom": "True position",
+            "tol": "⌀0.004",
+            "meas": "0.0031",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "no": "4",
+            "what": "Flange thickness, in",
+            "nom": "0.125",
+            "tol": "±0.003",
+            "meas": "0.1218",
+            "status": "Out by 0.0002",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "no": "5",
+            "what": "Surface finish, Ra µin",
+            "nom": "63",
+            "tol": "max",
+            "meas": "48",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r6",
+            "no": "6",
+            "what": "Material cert",
+            "nom": "7075-T6",
+            "tol": "as drawn",
+            "meas": "Cert 44812",
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "danger",
+        "_title": "One characteristic out",
+        "_text": "Char 4 under by 0.0002 in: adjust the face cut and inspect serial 002 before running the lot."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "hold": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Hold the lot"
+          },
+          "approve": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Submit for approval"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.list.items",
+      "description": "Characteristics: records { id, no, what, nom, tol, meas, status, tone }"
+    },
+    {
+      "path": "children.actions.children.approve.on.press",
+      "description": "Submit for approval"
+    }
+  ],
+  "summary": "A first article inspection: each drawing characteristic with its nominal, tolerance, measurement and result",
+  "category": "forms",
+  "purposes": [
+    "record a first article inspection",
+    "check each drawing characteristic of a new part",
+    "approve the first part off a new setup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3d41061ae3fd70e70237ec57e34ef801607680cd90f59f367ea7613092b7b5c4"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "@part": {
+    "id": "70e27d21-99bd-5e17-a42f-e9938ff1fa51",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Loads · December"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "40 ft gooseneck · 1-ton dually"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Paid",
+            "value": 9840,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Miles driven",
+            "value": 4310,
+            "_unit": "mi"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Per mile driven",
+            "value": 2.28,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "load": {
+            "_title": "Load",
+            "field": "load"
+          },
+          "lane": {
+            "_title": "Lane",
+            "field": "lane",
+            "width": "2fr"
+          },
+          "loaded": {
+            "_title": "Loaded mi",
+            "field": "loaded",
+            "format": "number",
+            "align": "end"
+          },
+          "empty": {
+            "_title": "Empty mi",
+            "field": "empty",
+            "format": "number",
+            "align": "end"
+          },
+          "rate": {
+            "_title": "Rate",
+            "field": "rate",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "rpm": {
+            "_title": "Per mi driven",
+            "field": "rpm",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "load": "HS-221",
+            "lane": "Odessa → Tulsa · pipe",
+            "loaded": 610,
+            "empty": 90,
+            "rate": 1650,
+            "rpm": 2.36,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "load": "HS-222",
+            "lane": "Tulsa → Wichita · skid steer",
+            "loaded": 175,
+            "empty": 40,
+            "rate": 620,
+            "rpm": 2.88,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "load": "HS-223",
+            "lane": "Wichita → Denver · panels",
+            "loaded": 520,
+            "empty": 0,
+            "rate": 1180,
+            "rpm": 2.27,
+            "status": "Paid",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "load": "HS-224",
+            "lane": "Denver → Amarillo · trusses",
+            "loaded": 430,
+            "empty": 165,
+            "rate": 1240,
+            "rpm": 2.08,
+            "status": "Invoiced",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "load": "HS-225",
+            "lane": "Amarillo → Odessa · tanks",
+            "loaded": 240,
+            "empty": 60,
+            "rate": 650,
+            "rpm": 2.17,
+            "status": "Booked",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a load",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Paid, Miles driven, Per mile driven"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Loads: records { id, load, lane, loaded, empty, rate, rpm, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a load"
+    }
+  ],
+  "summary": "Hot shot loads with loaded and empty miles, the rate and what it pays per mile driven",
+  "category": "data",
+  "purposes": [
+    "compare hot shot loads by rate per mile",
+    "count empty miles against loaded miles",
+    "see what each hot shot load paid"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ca789f8965553587830dd43cc959fbad6994227eafdb3fd86a37b25b0a28a25c"
+  }
+}

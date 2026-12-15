@@ -1,0 +1,208 @@
+{
+  "@part": {
+    "id": "b1f02f80-5bff-50a8-bd64-60e5b133223b",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Property inventory · case ME-26-0418"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Received 14 Dec, 22:40 · investigator R. Chao"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "items": {
+            "component": "stat",
+            "_label": "Items",
+            "value": 6
+          },
+          "cash": {
+            "component": "stat",
+            "_label": "Cash counted",
+            "value": 42,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "items": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item",
+            "width": "2fr"
+          },
+          "detail": {
+            "_title": "Detail",
+            "field": "detail"
+          },
+          "qty": {
+            "_title": "Qty",
+            "field": "qty",
+            "format": "number",
+            "align": "end"
+          },
+          "held": {
+            "_title": "Held",
+            "field": "held"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "Wallet",
+            "detail": "Brown leather, ID and 2 cards",
+            "qty": 1,
+            "held": "Safe"
+          },
+          {
+            "id": "r2",
+            "item": "Cash",
+            "detail": "$20 ×1, $10 ×2, $1 ×2",
+            "qty": 5,
+            "held": "Safe"
+          },
+          {
+            "id": "r3",
+            "item": "Phone",
+            "detail": "Black, cracked screen",
+            "qty": 1,
+            "held": "Safe"
+          },
+          {
+            "id": "r4",
+            "item": "Keys",
+            "detail": "Ring of 4 with fob",
+            "qty": 1,
+            "held": "Safe"
+          },
+          {
+            "id": "r5",
+            "item": "Wristwatch",
+            "detail": "Silver colored",
+            "qty": 1,
+            "held": "Safe"
+          },
+          {
+            "id": "r6",
+            "item": "Clothing",
+            "detail": "Bagged, dried",
+            "qty": 1,
+            "held": "Property room"
+          }
+        ]
+      },
+      "release": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "to": {
+            "component": "textField",
+            "_label": "Released to",
+            "value": ""
+          },
+          "relation": {
+            "component": "textField",
+            "_label": "Relation",
+            "value": ""
+          }
+        }
+      },
+      "witness": {
+        "component": "paintField",
+        "_label": "Witness signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the inventory",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.items.items",
+      "description": "Items: records { id, item, detail, qty, held }"
+    },
+    {
+      "path": "children.release.children",
+      "description": "Who the property goes to"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the inventory"
+    }
+  ],
+  "summary": "An inventory of personal property found with a decedent: each item, where it is held, and the witnessed release",
+  "category": "forms",
+  "purposes": [
+    "list personal property in a death investigation",
+    "witness the count of cash and valuables",
+    "release personal property to next of kin"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:fa862b9ed15733e332d6829cc690cf1f2cebd77acae392a68f4fed6242dc23ca"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "@part": {
+    "id": "1527921b-3cc8-51e4-aece-530ac3d1beb3",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Make 26-212 · vat 1 · alpine wheel"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Mon 14 Dec · cheesemaker M. Ferreira"
+          }
+        }
+      },
+      "milk": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "milk": {
+            "component": "numberField",
+            "_label": "Milk, lb",
+            "value": 2400
+          },
+          "fat": {
+            "component": "numberField",
+            "_label": "Butterfat, %",
+            "value": 4.1
+          },
+          "culture": {
+            "component": "textField",
+            "_label": "Culture",
+            "value": "Thermo blend B · 6 u"
+          },
+          "rennet": {
+            "component": "numberField",
+            "_label": "Rennet, ml",
+            "value": 160
+          }
+        }
+      },
+      "steps": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "step": {
+            "_title": "Step",
+            "field": "step",
+            "width": "2fr"
+          },
+          "time": {
+            "_title": "Time",
+            "field": "time"
+          },
+          "temp": {
+            "_title": "Temp, °F",
+            "field": "temp",
+            "format": "number",
+            "align": "end"
+          },
+          "ph": {
+            "_title": "pH",
+            "field": "ph",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "step": "Milk warmed, culture in",
+            "time": "06:40",
+            "temp": 90,
+            "ph": 6.62
+          },
+          {
+            "id": "r2",
+            "step": "Rennet in",
+            "time": "07:25",
+            "temp": 92,
+            "ph": 6.58
+          },
+          {
+            "id": "r3",
+            "step": "Cut to rice",
+            "time": "08:05",
+            "temp": 92,
+            "ph": 6.55
+          },
+          {
+            "id": "r4",
+            "step": "Cooked",
+            "time": "08:50",
+            "temp": 118,
+            "ph": 6.45
+          },
+          {
+            "id": "r5",
+            "step": "Hooped and pressed",
+            "time": "09:40",
+            "temp": 112,
+            "ph": 6.3
+          },
+          {
+            "id": "r6",
+            "step": "Out of press",
+            "time": "15:30",
+            "temp": 72,
+            "ph": 5.3
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "wheels": {
+            "component": "stat",
+            "_label": "Wheels",
+            "value": 8
+          },
+          "wt": {
+            "component": "stat",
+            "_label": "Green weight",
+            "value": 236,
+            "_unit": "lb"
+          },
+          "yield": {
+            "component": "stat",
+            "_label": "Yield",
+            "value": 9.8,
+            "_unit": "lb / cwt",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "notes": {
+        "component": "textareaField",
+        "_label": "Notes",
+        "rows": 2,
+        "value": "Curd firm at cut; whey slightly cloudy."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Save the make"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.milk.children",
+      "description": "Milk, culture and rennet"
+    },
+    {
+      "path": "children.steps.items",
+      "description": "Steps: records { id, step, time, temp, ph }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Wheels, weight and yield"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Save the make"
+    }
+  ],
+  "summary": "The make sheet of a cheese vat: milk in, culture and rennet, each step's time, temperature and pH, and the yield",
+  "category": "forms",
+  "purposes": [
+    "fill in a cheese make sheet for a vat",
+    "log time temperature and pH at each make step",
+    "see cheese yield from the milk in a vat"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:067fdf59fdd76ff4c563e297b28b3d740dd7742036233a4676609d0b3e84e49b"
+  }
+}

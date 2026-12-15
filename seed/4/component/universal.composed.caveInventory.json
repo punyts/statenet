@@ -1,0 +1,222 @@
+{
+  "@part": {
+    "id": "f468a1ab-8ca8-50ee-ba58-ec46d1c72d3d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "style": {
+            "component": "selectField",
+            "_label": "Style",
+            "options": {
+              "all": {
+                "_label": "All styles"
+              },
+              "a": {
+                "_label": "Alpine"
+              },
+              "t": {
+                "_label": "Tomme"
+              },
+              "b": {
+                "_label": "Blue"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Wheels in the cave",
+            "value": 146
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Ready this month",
+            "value": 24
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Turn today",
+            "value": 68
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "make": {
+            "_title": "Make",
+            "field": "make"
+          },
+          "style": {
+            "_title": "Style",
+            "field": "style",
+            "width": "2fr"
+          },
+          "wheels": {
+            "_title": "Wheels",
+            "field": "wheels",
+            "format": "number",
+            "align": "end"
+          },
+          "age": {
+            "_title": "Age, days",
+            "field": "age",
+            "format": "number",
+            "align": "end"
+          },
+          "turned": {
+            "_title": "Last turned",
+            "field": "turned"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "make": "26-140",
+            "style": "Alpine",
+            "wheels": 8,
+            "age": 182,
+            "turned": "12 Dec",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "make": "26-152",
+            "style": "Alpine",
+            "wheels": 16,
+            "age": 150,
+            "turned": "11 Dec",
+            "status": "Ready",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "make": "26-188",
+            "style": "Tomme",
+            "wheels": 30,
+            "age": 76,
+            "turned": "10 Dec",
+            "status": "Turn today",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "make": "26-196",
+            "style": "Blue",
+            "wheels": 22,
+            "age": 62,
+            "turned": "13 Dec",
+            "status": "Piercing next week",
+            "tone": "info"
+          },
+          {
+            "id": "r5",
+            "make": "26-204",
+            "style": "Tomme",
+            "wheels": 38,
+            "age": 30,
+            "turned": "9 Dec",
+            "status": "Turn today",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "make": "26-212",
+            "style": "Alpine",
+            "wheels": 32,
+            "age": 0,
+            "turned": "14 Dec",
+            "status": "Brining",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a turning",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Wheels in the cave, Ready this month, Turn today"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Makes: records { id, make, style, wheels, age, turned, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a turning"
+    }
+  ],
+  "summary": "Wheels aging in the cave: by make and style, age, the last turning and when each is ready to sell",
+  "category": "data",
+  "purposes": [
+    "track cheese wheels aging in a cave",
+    "see which cheese wheels need turning",
+    "find cheese wheels ready to sell"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5666a0cbc2f839d11c9bf9b25b43d850be307a3d3ffe4de0a42b641ec38b67db"
+  }
+}

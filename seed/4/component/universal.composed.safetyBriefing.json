@@ -1,0 +1,159 @@
+{
+  "@part": {
+    "id": "526e470b-6c83-5383-923f-d53f68361253",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Lane 4 · Harper party"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sat 19 Dec 19:00 · coach D. Kerr · 8 throwers, 8 waivers"
+          }
+        }
+      },
+      "rules": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "r1": {
+            "component": "checkField",
+            "_label": "Closed-toe shoes on every thrower",
+            "checked": true
+          },
+          "r2": {
+            "component": "checkField",
+            "_label": "One thrower per side of the lane, behind the red line",
+            "checked": true
+          },
+          "r3": {
+            "component": "checkField",
+            "_label": "Retrieve only when both axes have landed and the coach calls it",
+            "checked": true
+          },
+          "r4": {
+            "component": "checkField",
+            "_label": "Pass the axe handle first, blade down",
+            "checked": true
+          },
+          "r5": {
+            "component": "checkField",
+            "_label": "No throwing after drinking more than the house limit",
+            "checked": false
+          },
+          "r6": {
+            "component": "checkField",
+            "_label": "Show the two-hand and one-hand grips; each thrower tries one",
+            "checked": false
+          }
+        }
+      },
+      "group": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "count": {
+            "component": "numberField",
+            "_label": "Throwers briefed",
+            "value": 8
+          },
+          "waivers": {
+            "component": "numberField",
+            "_label": "Waivers on file",
+            "value": 8
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Two rules still to read",
+        "_text": "Every rule must be checked before the lane light turns green."
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Coach signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "open": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Open the lane",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.rules.children",
+      "description": "The rules read out"
+    },
+    {
+      "path": "children.group.children",
+      "description": "Throwers briefed and waivers"
+    },
+    {
+      "path": "children.actions.children.open.on.press",
+      "description": "Open the lane"
+    }
+  ],
+  "summary": "The coach's safety briefing before a lane opens: each rule read out, the group's count and the coach's sign-off",
+  "category": "forms",
+  "purposes": [
+    "run the axe throwing safety briefing",
+    "confirm each thrower heard the lane rules",
+    "sign off a lane before throwing starts"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:afb73982e9bc700ea2801cea3f39078c8e3366b6922e1b2e21364bda349ca65d"
+  }
+}

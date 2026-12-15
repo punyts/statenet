@@ -1,0 +1,200 @@
+{
+  "@part": {
+    "id": "0236ed3d-4484-5b86-ae13-945977c2329f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Immunizations · M. Adeyemi"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "12 months · next visit 15 months"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "success",
+            "_text": "14 given"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "4 due today"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "0 overdue"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "vaccine": {
+            "_title": "Vaccine",
+            "field": "vaccine",
+            "width": "2fr"
+          },
+          "dose": {
+            "_title": "Dose",
+            "field": "dose"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "given": {
+            "_title": "Given",
+            "field": "given"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "vaccine": "Hepatitis B",
+            "dose": "3 of 3",
+            "due": "6–18 mo",
+            "given": "14 Jun",
+            "status": "Given",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "vaccine": "Pneumococcal",
+            "dose": "4 of 4",
+            "due": "12–15 mo",
+            "given": "",
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "vaccine": "MMR",
+            "dose": "1 of 2",
+            "due": "12–15 mo",
+            "given": "",
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "vaccine": "Varicella",
+            "dose": "1 of 2",
+            "due": "12–15 mo",
+            "given": "",
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "vaccine": "Hepatitis A",
+            "dose": "1 of 2",
+            "due": "12–23 mo",
+            "given": "",
+            "status": "Due today",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "vaccine": "DTaP",
+            "dose": "4 of 5",
+            "due": "15–18 mo",
+            "given": "",
+            "status": "Upcoming",
+            "tone": "neutral"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the record",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record doses given",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Vaccine doses: records { id, vaccine, dose, due, given, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Record doses given"
+    }
+  ],
+  "summary": "A child's immunizations: each vaccine and dose, when it is due, when it was given, and what is due or overdue",
+  "category": "data",
+  "purposes": [
+    "see which childhood vaccines are due",
+    "record a vaccine dose given at a visit",
+    "find overdue immunizations for a child"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5bb137f10ac8f7d5fe0a57999bbd7a21af724bbbdb29000867e241bee825bf53"
+  }
+}

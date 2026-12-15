@@ -1,0 +1,173 @@
+{
+  "@part": {
+    "id": "0e0187b0-af8d-5e21-b85d-dc1af21da0b2",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order 77-4412 · warehouse associate"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Client: Corbin Tools · candidate S. Patel"
+          }
+        }
+      },
+      "consent": {
+        "component": "alert",
+        "tone": "success",
+        "_title": "Disclosure and consent signed",
+        "_text": "Signed 13 Dec 09:12 on its own page, as the law asks."
+      },
+      "searches": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "search": {
+            "_title": "Search",
+            "field": "search",
+            "width": "2fr"
+          },
+          "where": {
+            "_title": "Where",
+            "field": "where"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "search": "County criminal",
+            "where": "Marion County, 7 years",
+            "status": "Clear",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "search": "Statewide criminal",
+            "where": "Indiana",
+            "status": "Clear",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "search": "Sex offender registry",
+            "where": "National",
+            "status": "Clear",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "search": "Employment",
+            "where": "Two employers",
+            "status": "Waiting on employer",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "search": "Drug test",
+            "where": "5-panel",
+            "status": "At the lab",
+            "tone": "info"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Searches",
+            "value": 5
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Done",
+            "value": 3
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Days open",
+            "value": 1
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "chase": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Chase the employer"
+          },
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the report",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.searches.items",
+      "description": "Searches: records { id, search, where, status, tone }"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Searches, done and days open"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the report"
+    }
+  ],
+  "summary": "A background screening order: the candidate, consent, each search ordered with its status and turnaround",
+  "category": "data",
+  "purposes": [
+    "order a background screening for a candidate",
+    "see each background search and its status",
+    "check candidate consent before screening"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e891ce04cca800508d545fb67f66c841f2e3b9eea6f7aae15fa6e1fb7a344cb2"
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "@part": {
+    "id": "4a99b0ee-e24c-5737-85ce-af18cc365c69",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Bonds in force"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Harbor Surety Agency · 4 bonds"
+          }
+        }
+      },
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Kind",
+            "options": {
+              "all": {
+                "_label": "All kinds"
+              },
+              "perf": {
+                "_label": "Performance and payment"
+              },
+              "lic": {
+                "_label": "Licence and permit"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Bonds",
+            "value": 4
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Penal sum",
+            "value": 1020000,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Premiums",
+            "value": 10400,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "bond": {
+            "_title": "Bond",
+            "field": "bond"
+          },
+          "principal": {
+            "_title": "Principal",
+            "field": "principal",
+            "width": "2fr"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "obligee": {
+            "_title": "Obligee",
+            "field": "obligee"
+          },
+          "penal": {
+            "_title": "Penal sum",
+            "field": "penal",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "premium": {
+            "_title": "Premium",
+            "field": "premium",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "renews": {
+            "_title": "Renews",
+            "field": "renews"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "bond": "SB-2201",
+            "principal": "Ridgeline Paving",
+            "kind": "Performance",
+            "obligee": "City of Elkton",
+            "penal": 480000,
+            "premium": 7200,
+            "renews": "1 Mar",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "bond": "SB-2207",
+            "principal": "Ridgeline Paving",
+            "kind": "Payment",
+            "obligee": "City of Elkton",
+            "penal": 480000,
+            "premium": 2400,
+            "renews": "1 Mar",
+            "status": "Active",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "bond": "SB-2215",
+            "principal": "D. Marsh, notary",
+            "kind": "Notary",
+            "obligee": "Secretary of State",
+            "penal": 10000,
+            "premium": 50,
+            "renews": "14 Jan",
+            "status": "Renewal due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "bond": "SB-2230",
+            "principal": "Coastline Auto Sales",
+            "kind": "Dealer licence",
+            "obligee": "State motor vehicles",
+            "penal": 50000,
+            "premium": 750,
+            "renews": "2 Feb",
+            "status": "Active",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start an application",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Bonds, Penal sum, Premiums"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Bonds: records { id, bond, principal, kind, obligee, penal, premium, renews, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Start an application"
+    }
+  ],
+  "summary": "A surety agency's bonds by principal: bond, kind, obligee, penal sum, premium and renewal date",
+  "category": "data",
+  "purposes": [
+    "list surety bonds by principal and obligee",
+    "see the penal sum and premium of each bond",
+    "catch surety bonds coming up for renewal"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:03ad0380efc2cd370472d0f567d10917ad833bb53a88e1e48d6e5ae357f926a4"
+  }
+}

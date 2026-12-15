@@ -1,0 +1,221 @@
+{
+  "@part": {
+    "id": "4adb7156-4374-5930-8888-8ee0b69c9dc9",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Cocktail list · pour cost"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Target 20% · costs from this week's invoices"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Average pour cost",
+            "value": 0.198,
+            "format": "percent",
+            "fractionDigits": 1
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Above target",
+            "value": 2,
+            "_unit": "drinks"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "drink": {
+            "_title": "Cocktail",
+            "field": "drink",
+            "width": "2fr"
+          },
+          "cost": {
+            "_title": "Cost",
+            "field": "cost",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "pct": {
+            "_title": "Pour cost %",
+            "field": "pct",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "drink": "House old fashioned",
+            "cost": 2.41,
+            "price": 14,
+            "pct": 17.2,
+            "status": "On target",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "drink": "Paloma",
+            "cost": 1.98,
+            "price": 12,
+            "pct": 16.5,
+            "status": "On target",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "drink": "Espresso martini",
+            "cost": 3.12,
+            "price": 14,
+            "pct": 22.3,
+            "status": "Above",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "drink": "Gin fizz",
+            "cost": 2.05,
+            "price": 12,
+            "pct": 17.1,
+            "status": "On target",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "drink": "Mezcal negroni",
+            "cost": 3.54,
+            "price": 15,
+            "pct": 23.6,
+            "status": "Above",
+            "tone": "warning"
+          },
+          {
+            "id": "r6",
+            "drink": "Daiquiri",
+            "cost": 1.72,
+            "price": 11,
+            "pct": 15.6,
+            "status": "On target",
+            "tone": "success"
+          },
+          {
+            "id": "r7",
+            "drink": "Spritz",
+            "cost": 2.06,
+            "price": 12,
+            "pct": 17.2,
+            "status": "On target",
+            "tone": "success"
+          },
+          {
+            "id": "r8",
+            "drink": "Rye manhattan",
+            "cost": 3.06,
+            "price": 15,
+            "pct": 20.4,
+            "status": "On target",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Open a spec"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Reprice"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Average pour cost, Above target"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Cocktails with cost and price: records { id, drink, cost, price, pct, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Reprice"
+    }
+  ],
+  "summary": "Pour cost by cocktail: the cost of each spec against its menu price, with drinks above target flagged",
+  "category": "data",
+  "purposes": [
+    "see pour cost for each cocktail",
+    "find cocktails priced below target cost",
+    "reprice a cocktail from its spec"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:3d2ae4caecfead179c5c23dcc5be3112425916b429753749d7509c7d4eb23952"
+  }
+}

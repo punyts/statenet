@@ -1,0 +1,254 @@
+{
+  "@part": {
+    "id": "f5689300-31f6-5c7c-8f03-d4eee14d18ec",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Order F-3307 · watercolour"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Customer R. Ines · ready 23 Dec"
+          }
+        }
+      },
+      "design": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Frame design",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 620,
+              "height": 460
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "frame": {
+                "component": "rect",
+                "x": 40,
+                "y": 30,
+                "width": 343,
+                "height": 399,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 2
+              },
+              "mat": {
+                "component": "rect",
+                "x": 57.5,
+                "y": 47.5,
+                "width": 308,
+                "height": 364,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "reveal": {
+                "component": "rect",
+                "x": 96,
+                "y": 86,
+                "width": 231,
+                "height": 287,
+                "fill": "{color.info.soft}",
+                "stroke": "{color.info.base}"
+              },
+              "art": {
+                "component": "rect",
+                "x": 99.5,
+                "y": 89.5,
+                "width": 224,
+                "height": 280,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "artL": {
+                "component": "drawText",
+                "x": 211.5,
+                "y": 234,
+                "_text": "Art 16 × 20 in",
+                "fontSize": 12,
+                "fill": "{color.text.base}",
+                "anchor": "middle"
+              },
+              "d1": {
+                "component": "drawText",
+                "x": 400,
+                "y": 60,
+                "_text": "Frame · walnut 1 ¼ in",
+                "fontSize": 11,
+                "fill": "{color.text.base}"
+              },
+              "d2": {
+                "component": "drawText",
+                "x": 400,
+                "y": 84,
+                "_text": "Top mat · warm white, 3 in",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "d3": {
+                "component": "drawText",
+                "x": 400,
+                "y": 108,
+                "_text": "Under mat · slate, ¼ in reveal",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "d4": {
+                "component": "drawText",
+                "x": 400,
+                "y": 132,
+                "_text": "Glass · museum, UV filtering",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              },
+              "d5": {
+                "component": "drawText",
+                "x": 400,
+                "y": 170,
+                "_text": "Outside 24 ½ × 28 ½ in",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "dim": {
+                "component": "line",
+                "points": [
+                  [
+                    40,
+                    446
+                  ],
+                  [
+                    383,
+                    446
+                  ]
+                ],
+                "stroke": "{color.text.muted}",
+                "strokeWidth": 1
+              },
+              "dimL": {
+                "component": "drawText",
+                "x": 211.5,
+                "y": 440,
+                "_text": "24 ½ in",
+                "fontSize": 11,
+                "fill": "{color.text.muted}",
+                "anchor": "middle"
+              }
+            }
+          }
+        }
+      },
+      "price": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 4,
+          "gap": "md"
+        },
+        "children": {
+          "frame": {
+            "component": "stat",
+            "_label": "Moulding",
+            "value": 148,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "mats": {
+            "component": "stat",
+            "_label": "Mats",
+            "value": 46,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "glass": {
+            "component": "stat",
+            "_label": "Glass",
+            "value": 92,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Total",
+            "value": 286,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "order": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Take the deposit",
+            "icon": "credit-card"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.design.children.plan.children",
+      "description": "The design"
+    },
+    {
+      "path": "children.price.children",
+      "description": "Moulding, mats, glass, total"
+    },
+    {
+      "path": "children.actions.children.order.on.press",
+      "description": "Take the deposit"
+    }
+  ],
+  "summary": "A picture frame design drawn to scale: the art, the mats and reveal, the moulding and glass, and the outside size",
+  "category": "graphics",
+  "purposes": [
+    "design a picture frame with mats to scale",
+    "show a framing customer the mats chosen",
+    "work out the outside size of a framed piece"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:ac79c41e55fec5fa0b718720587c368837631db35876b96aa806cd933ec43bed"
+  }
+}

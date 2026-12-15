@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "6e8f286b-93ef-5b43-bebc-c4faf7ce505c",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Repairs"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Eastside Tool Library"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "5 out for repair"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "2 waiting on parts"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "tool": {
+            "_title": "Tool",
+            "field": "tool",
+            "width": "2fr"
+          },
+          "fault": {
+            "_title": "Fault",
+            "field": "fault"
+          },
+          "reported": {
+            "_title": "Reported by",
+            "field": "reported"
+          },
+          "since": {
+            "_title": "Out since",
+            "field": "since"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "tool": "Cordless drill, T-0412",
+            "fault": "Chuck slips",
+            "reported": "Member 2281",
+            "since": "2 Dec",
+            "status": "Waiting on parts",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "tool": "Tile saw, T-0730",
+            "fault": "Blade guard cracked",
+            "reported": "Volunteer check",
+            "since": "5 Dec",
+            "status": "Waiting on parts",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "tool": "Pressure washer, T-0815",
+            "fault": "Pump loses pressure",
+            "reported": "Member 1904",
+            "since": "9 Dec",
+            "status": "In repair",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "tool": "Hedge trimmer, T-0233",
+            "fault": "Dull blades",
+            "reported": "Volunteer check",
+            "since": "11 Dec",
+            "status": "In repair",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "tool": "Shop vac, T-0118",
+            "fault": "Torn filter",
+            "reported": "Member 3020",
+            "since": "13 Dec",
+            "status": "Fixed, test",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a repair",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Tools in repair: records { id, tool, fault, reported, since, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a repair"
+    }
+  ],
+  "summary": "Tools out of the lending shelf for repair: the fault, who reported it, how long it has been out and the fix",
+  "category": "data",
+  "purposes": [
+    "track broken tools at a lending library",
+    "record what is wrong with a returned tool",
+    "see when repaired tools can lend again"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:cac5eee5ac809011a295f7e595aa3baef99bc05b2391c2dc0cd89f67282f1a8d"
+  }
+}

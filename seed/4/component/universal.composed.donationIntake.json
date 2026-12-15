@@ -1,0 +1,156 @@
+{
+  "@part": {
+    "id": "ba3008a9-8c5d-5c6b-be22-984b7ba21abd",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Donation door · 14 Dec"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "38 drop-offs today · 1,240 lb"
+          }
+        }
+      },
+      "donor": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "name": {
+            "component": "textField",
+            "_label": "Donor (optional)",
+            "value": "R. Castillo"
+          },
+          "email": {
+            "component": "textField",
+            "_label": "Email for the receipt",
+            "value": ""
+          }
+        }
+      },
+      "kinds": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "clothes": {
+            "component": "numberField",
+            "_label": "Clothing, bags",
+            "value": 4
+          },
+          "house": {
+            "component": "numberField",
+            "_label": "Housewares, boxes",
+            "value": 2
+          },
+          "books": {
+            "component": "numberField",
+            "_label": "Books, boxes",
+            "value": 1
+          }
+        }
+      },
+      "weight": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md",
+          "collapseBelow": "md"
+        },
+        "children": {
+          "lb": {
+            "component": "numberField",
+            "_label": "Weight, lb",
+            "value": 86
+          },
+          "refused": {
+            "component": "textField",
+            "_label": "Refused items",
+            "value": "Crib (recalled model)"
+          }
+        }
+      },
+      "note": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "No value on the receipt",
+        "_text": "The donor sets the value for their taxes."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "receipt": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print a receipt",
+            "icon": "printer"
+          },
+          "save": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log the donation"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.kinds.children",
+      "description": "Goods by kind"
+    },
+    {
+      "path": "children.weight.children",
+      "description": "Weight and refused items"
+    },
+    {
+      "path": "children.actions.children.save.on.press",
+      "description": "Log the donation"
+    }
+  ],
+  "summary": "Donations taken in at a thrift store's door: the donor, bags and boxes by kind, the weight and a receipt",
+  "category": "forms",
+  "purposes": [
+    "take in donations at a thrift store",
+    "weigh donated goods by kind",
+    "give a donor a donation receipt"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:6a218a9fbaab797d6c12346bf1a900b6a86c7ddd4e75d3b4e44a567b88bf30d1"
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "@part": {
+    "id": "4df5447d-c27b-5171-b3dc-6f9748253965",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Pull yellow tags Sunday night",
+        "_text": "Yellow went out 9 Nov; five weeks on the floor ends Sunday."
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "colour": {
+            "_title": "Tag colour",
+            "field": "colour"
+          },
+          "out": {
+            "_title": "Put out",
+            "field": "out"
+          },
+          "now": {
+            "_title": "This week",
+            "field": "now"
+          },
+          "pull": {
+            "_title": "Pulled",
+            "field": "pull"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "colour": "Yellow",
+            "out": "9 Nov",
+            "now": "50 % off",
+            "pull": "14 Dec",
+            "status": "Pull",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "colour": "Blue",
+            "out": "16 Nov",
+            "now": "50 % off",
+            "pull": "21 Dec",
+            "status": "Half price",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "colour": "Green",
+            "out": "23 Nov",
+            "now": "25 % off",
+            "pull": "28 Dec",
+            "status": "Discounted",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "colour": "Pink",
+            "out": "30 Nov",
+            "now": "Full price",
+            "pull": "4 Jan",
+            "status": "On the floor",
+            "tone": "success"
+          },
+          {
+            "id": "r5",
+            "colour": "Orange",
+            "out": "7 Dec",
+            "now": "Full price",
+            "pull": "11 Jan",
+            "status": "On the floor",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Start next week's colour",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The tag colours: records { id, colour, out, now, pull, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Start next week's colour"
+    }
+  ],
+  "summary": "A thrift store's colour tag rotation: the colour of each week, its discount as it ages, and when it is pulled",
+  "category": "data",
+  "purposes": [
+    "plan the weekly colour tag rotation",
+    "see the discount on each tag colour",
+    "know which tag colour to pull from the floor"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:0441787134f2025ea9f8029f379a4986c3bc97a28668c52cc256d57bb45bf6a4"
+  }
+}

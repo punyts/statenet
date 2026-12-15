@@ -1,0 +1,187 @@
+{
+  "@part": {
+    "id": "6a3cc795-c92d-5ed2-902a-cd8b100082c0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Survey · 410 Mill st, former bakery"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Inspected 3 Dec by a licensed inspector"
+          }
+        }
+      },
+      "sum": {
+        "component": "descriptionList",
+        "record": {
+          "area": "2 storeys, 9,200 sq ft",
+          "samples": "24",
+          "positive": "5",
+          "abate": "Required"
+        },
+        "items": {
+          "area": {
+            "_term": "Building",
+            "field": "area"
+          },
+          "samples": {
+            "_term": "Samples taken",
+            "field": "samples"
+          },
+          "positive": {
+            "_term": "Positive",
+            "field": "positive"
+          },
+          "abate": {
+            "_term": "Abatement before demolition",
+            "field": "abate"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "mat": {
+            "_title": "Material",
+            "field": "mat",
+            "width": "2fr"
+          },
+          "where": {
+            "_title": "Where",
+            "field": "where"
+          },
+          "qty": {
+            "_title": "Quantity",
+            "field": "qty"
+          },
+          "result": {
+            "_title": "Result",
+            "field": "result"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "mat": "9×9 floor tile and mastic",
+            "where": "Office, 1st floor",
+            "qty": "640 sq ft",
+            "result": "5% chrysotile",
+            "status": "Abate",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "mat": "Pipe insulation",
+            "where": "Boiler room",
+            "qty": "120 ft",
+            "result": "30% amosite",
+            "status": "Abate",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "mat": "Roof flashing",
+            "where": "Roof",
+            "qty": "300 ft",
+            "result": "3% chrysotile",
+            "status": "Abate",
+            "tone": "danger"
+          },
+          {
+            "id": "r4",
+            "mat": "Window glazing",
+            "where": "Front",
+            "qty": "18 windows",
+            "result": "Lead paint, 1.4 mg/cm²",
+            "status": "Handle as lead",
+            "tone": "warning"
+          },
+          {
+            "id": "r5",
+            "mat": "Drywall joint compound",
+            "where": "Throughout",
+            "qty": "—",
+            "result": "None found",
+            "status": "Clear",
+            "tone": "success"
+          }
+        ]
+      },
+      "note": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Notify ten working days before",
+        "_text": "Friable pipe insulation needs notice to the air agency before removal."
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to the abatement contractor",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.sum.record",
+      "description": "The building and counts"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Materials: records { id, mat, where, qty, result, status, tone }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to the abatement contractor"
+    }
+  ],
+  "summary": "The hazardous materials survey before demolition: each material sampled, where, how much and what it held",
+  "category": "content",
+  "purposes": [
+    "review a hazardous materials survey before demolition",
+    "list asbestos and lead found in a building",
+    "plan abatement before a demolition"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e63f830f270c4e1dc939a9a55e41578b7631fa10b370b501582f9a0bc1a1fdbc"
+  }
+}

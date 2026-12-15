@@ -1,0 +1,188 @@
+{
+  "@part": {
+    "id": "ce3119bc-94de-5c67-98d2-8c53f54be342",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "berth": {
+            "component": "selectField",
+            "_label": "Berth",
+            "options": {
+              "all": {
+                "_label": "All"
+              },
+              "b1": {
+                "_label": "Berth 1"
+              },
+              "b2": {
+                "_label": "Berth 2"
+              },
+              "b3": {
+                "_label": "Berth 3"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "vessel": {
+            "_title": "Vessel",
+            "field": "vessel",
+            "width": "2fr"
+          },
+          "berth": {
+            "_title": "Berth",
+            "field": "berth"
+          },
+          "arrive": {
+            "_title": "Arrives",
+            "field": "arrive"
+          },
+          "sail": {
+            "_title": "Sails",
+            "field": "sail"
+          },
+          "cargo": {
+            "_title": "Cargo",
+            "field": "cargo"
+          },
+          "tons": {
+            "_title": "Tons",
+            "field": "tons",
+            "format": "number",
+            "align": "end"
+          },
+          "gangs": {
+            "_title": "Gangs",
+            "field": "gangs",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "vessel": "MV Coral Bay",
+            "berth": "Berth 1",
+            "arrive": "Mon 06:00",
+            "sail": "Wed 18:00",
+            "cargo": "Steel coils",
+            "tons": 14200,
+            "gangs": 3,
+            "status": "Working",
+            "tone": "accent"
+          },
+          {
+            "id": "r2",
+            "vessel": "MV Nordic Star",
+            "berth": "Berth 2",
+            "arrive": "Tue 14:00",
+            "sail": "Thu 10:00",
+            "cargo": "Wind blades",
+            "tons": 2600,
+            "gangs": 2,
+            "status": "Due",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "vessel": "MV Lake Arrow",
+            "berth": "Berth 1",
+            "arrive": "Thu 08:00",
+            "sail": "Sat 12:00",
+            "cargo": "Bagged cement",
+            "tons": 9800,
+            "gangs": 2,
+            "status": "Due",
+            "tone": "info"
+          },
+          {
+            "id": "r4",
+            "vessel": "MV Sea Lark",
+            "berth": "Berth 3",
+            "arrive": "Fri 20:00",
+            "sail": "Sun 16:00",
+            "cargo": "Wood pellets",
+            "tons": 21500,
+            "gangs": 2,
+            "status": "Waiting at anchor",
+            "tone": "warning"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a call",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The vessel calls: records { id, vessel, berth, arrive, sail, cargo, tons, gangs, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Add a call"
+    }
+  ],
+  "summary": "Vessels by berth over the week: arrival and departure, cargo and tons, and the longshore gangs ordered",
+  "category": "data",
+  "purposes": [
+    "plan vessels by berth for the week",
+    "see when ships arrive and sail by berth",
+    "order longshore gangs for a vessel"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:74fc2dcb0d9a36f6bba874aa0e0b6460f4bebe402507159a18389ef93789d0d1"
+  }
+}

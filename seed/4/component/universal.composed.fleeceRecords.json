@@ -1,0 +1,195 @@
+{
+  "@part": {
+    "id": "50399b31-a0fb-5c19-81b2-39ad3e10dfde",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Fleece · 2026 shearing"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "6 animals · shorn 18 May"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "animal",
+        "_title": "Fiber diameter, micron",
+        "series": {
+          "mic": {
+            "field": "mic",
+            "_label": "Micron"
+          }
+        },
+        "records": [
+          {
+            "id": "a1",
+            "animal": "Pepper",
+            "mic": 19.8
+          },
+          {
+            "id": "a2",
+            "animal": "Sable",
+            "mic": 21.4
+          },
+          {
+            "id": "a3",
+            "animal": "Juniper",
+            "mic": 23.1
+          },
+          {
+            "id": "a4",
+            "animal": "Biscuit",
+            "mic": 25.6
+          },
+          {
+            "id": "a5",
+            "animal": "Mocha",
+            "mic": 27.2
+          },
+          {
+            "id": "a6",
+            "animal": "Atlas",
+            "mic": 30.5
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "animal": {
+            "_title": "Animal",
+            "field": "animal",
+            "width": "2fr"
+          },
+          "colour": {
+            "_title": "Colour",
+            "field": "colour"
+          },
+          "mic": {
+            "_title": "Micron",
+            "field": "mic",
+            "format": "number",
+            "align": "end"
+          },
+          "lb": {
+            "_title": "Blanket, lb",
+            "field": "lb",
+            "format": "number",
+            "align": "end"
+          },
+          "staple": {
+            "_title": "Staple, in",
+            "field": "staple",
+            "format": "number",
+            "align": "end"
+          },
+          "use": {
+            "_title": "Use",
+            "field": "use"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "animal": "Pepper",
+            "colour": "Fawn",
+            "mic": 19.8,
+            "lb": 3.4,
+            "staple": 3.5,
+            "use": "Fine yarn"
+          },
+          {
+            "id": "r2",
+            "animal": "Sable",
+            "colour": "Black",
+            "mic": 21.4,
+            "lb": 3.9,
+            "staple": 3.8,
+            "use": "Fine yarn"
+          },
+          {
+            "id": "r3",
+            "animal": "Juniper",
+            "colour": "White",
+            "mic": 23.1,
+            "lb": 4.2,
+            "staple": 4.1,
+            "use": "Yarn"
+          },
+          {
+            "id": "r4",
+            "animal": "Biscuit",
+            "colour": "Fawn",
+            "mic": 25.6,
+            "lb": 4.6,
+            "staple": 4.4,
+            "use": "Yarn"
+          },
+          {
+            "id": "r5",
+            "animal": "Mocha",
+            "colour": "Brown",
+            "mic": 27.2,
+            "lb": 4.8,
+            "staple": 4.9,
+            "use": "Felt"
+          },
+          {
+            "id": "r6",
+            "animal": "Atlas",
+            "colour": "Grey",
+            "mic": 30.5,
+            "lb": 5.1,
+            "staple": 5.2,
+            "use": "Rug"
+          }
+        ]
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "Micron by animal"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Fleeces: records { id, animal, colour, mic, lb, staple, use }"
+    }
+  ],
+  "summary": "Each animal's fleece by year: fiber diameter, weight and staple length, to pick the breeding and the yarn",
+  "category": "data",
+  "purposes": [
+    "track alpaca fleece by animal and year",
+    "compare fiber micron across the herd",
+    "pick fleeces for a yarn lot"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:445a76dc6d6ebae4500ea95db5193d66a8eafa134bc5ba900a9e474353cace6f"
+  }
+}

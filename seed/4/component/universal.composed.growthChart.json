@@ -1,0 +1,180 @@
+{
+  "@part": {
+    "id": "94de6f75-265d-5e4b-b292-a56e1ccb49c4",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Growth · M. Adeyemi"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Boy · born 12 Dec last year · weight for age"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "w": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 9.4,
+            "_unit": "kg",
+            "fractionDigits": 1
+          },
+          "l": {
+            "component": "stat",
+            "_label": "Length",
+            "value": 75.2,
+            "_unit": "cm",
+            "fractionDigits": 1
+          },
+          "p": {
+            "component": "stat",
+            "_label": "Weight percentile",
+            "value": 40,
+            "_unit": "th"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "age",
+        "_title": "Weight, kg, by age in months",
+        "min": 0,
+        "series": {
+          "p95": {
+            "field": "p95",
+            "_label": "95th"
+          },
+          "p50": {
+            "field": "p50",
+            "_label": "50th"
+          },
+          "p5": {
+            "field": "p5",
+            "_label": "5th"
+          },
+          "child": {
+            "field": "child",
+            "_label": "M. Adeyemi"
+          }
+        },
+        "records": [
+          {
+            "id": "m0",
+            "age": "0",
+            "p5": 2.6,
+            "p50": 3.3,
+            "p95": 4.2,
+            "child": 3.1
+          },
+          {
+            "id": "m2",
+            "age": "2",
+            "p5": 4.6,
+            "p50": 5.6,
+            "p95": 6.8,
+            "child": 5.2
+          },
+          {
+            "id": "m4",
+            "age": "4",
+            "p5": 5.9,
+            "p50": 7,
+            "p95": 8.4,
+            "child": 6.7
+          },
+          {
+            "id": "m6",
+            "age": "6",
+            "p5": 6.6,
+            "p50": 7.9,
+            "p95": 9.4,
+            "child": 7.6
+          },
+          {
+            "id": "m9",
+            "age": "9",
+            "p5": 7.4,
+            "p50": 8.9,
+            "p95": 10.6,
+            "child": 8.6
+          },
+          {
+            "id": "m12",
+            "age": "12",
+            "p5": 8,
+            "p50": 9.6,
+            "p95": 11.4,
+            "child": 9.4
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Add a measurement",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.totals.children",
+      "description": "The latest weight, length and percentile"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Weights by age: records { id, age, p5, p50, p95, child }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Add a measurement"
+    }
+  ],
+  "summary": "A child's growth chart: weight by age plotted against the 5th, 50th and 95th percentile lines, with the latest measures",
+  "category": "data",
+  "purposes": [
+    "plot a child's weight on percentile curves",
+    "see the latest weight and length percentile",
+    "spot a child crossing growth percentile lines"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:c41b60d7f3ade7f38145804467d237aa423cc512d16a708ee22c9c6646b86b9c"
+  }
+}

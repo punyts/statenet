@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "73eefede-8a9b-53b3-958c-c1cda5209262",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Stability · BL-07 batch 26-33"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Started 2 Nov · 12 weeks"
+          }
+        }
+      },
+      "chart": {
+        "component": "chart",
+        "type": "line",
+        "x": "week",
+        "_title": "pH by week",
+        "series": {
+          "room": {
+            "field": "room",
+            "_label": "Room, 25 °C"
+          },
+          "warm": {
+            "field": "warm",
+            "_label": "Warm, 45 °C"
+          },
+          "cold": {
+            "field": "cold",
+            "_label": "Cold, 4 °C"
+          }
+        },
+        "records": [
+          {
+            "id": "w0",
+            "week": "Wk 0",
+            "room": 5.6,
+            "warm": 5.6,
+            "cold": 5.6
+          },
+          {
+            "id": "w2",
+            "week": "Wk 2",
+            "room": 5.6,
+            "warm": 5.5,
+            "cold": 5.6
+          },
+          {
+            "id": "w4",
+            "week": "Wk 4",
+            "room": 5.5,
+            "warm": 5.3,
+            "cold": 5.6
+          },
+          {
+            "id": "w6",
+            "week": "Wk 6",
+            "room": 5.5,
+            "warm": 5.2,
+            "cold": 5.6
+          }
+        ]
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "week": {
+            "_title": "Week",
+            "field": "week"
+          },
+          "cond": {
+            "_title": "Condition",
+            "field": "cond"
+          },
+          "look": {
+            "_title": "Look",
+            "field": "look"
+          },
+          "smell": {
+            "_title": "Smell",
+            "field": "smell"
+          },
+          "visc": {
+            "_title": "Viscosity, cP",
+            "field": "visc",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "week": "6",
+            "cond": "Room",
+            "look": "No change",
+            "smell": "No change",
+            "visc": 24800,
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "week": "6",
+            "cond": "Warm",
+            "look": "Slight yellowing",
+            "smell": "No change",
+            "visc": 21900,
+            "status": "Watch",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "week": "6",
+            "cond": "Cold",
+            "look": "No change",
+            "smell": "No change",
+            "visc": 26100,
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "add": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Record week 8",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.chart.records",
+      "description": "pH by week and condition"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Readings: records { id, week, cond, look, smell, visc, status, tone }"
+    },
+    {
+      "path": "children.actions.children.add.on.press",
+      "description": "Record week 8"
+    }
+  ],
+  "summary": "Stability tests of a cosmetic batch: look, smell, pH and viscosity by week at room, warm and cold conditions",
+  "category": "data",
+  "purposes": [
+    "track cosmetic stability tests by week",
+    "compare cosmetic batches at warm and cold storage",
+    "see pH drift in a stability test"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:db591ae3a99741b0782892f0cfc1b62ad444c2f86bb31fbaa62bca45a47bc85e"
+  }
+}

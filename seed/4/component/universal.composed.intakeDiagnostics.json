@@ -1,0 +1,214 @@
+{
+  "@part": {
+    "id": "c48d53dc-dbf6-5c8b-80d4-d7abe1797b0f",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Ticket 6120 · laptop"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "In Mon 14 Dec · tech J. Alvarez"
+          }
+        }
+      },
+      "device": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center"
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Device",
+            "options": {
+              "laptop": {
+                "_label": "Laptop"
+              },
+              "desktop": {
+                "_label": "Desktop"
+              },
+              "tablet": {
+                "_label": "Tablet"
+              }
+            },
+            "value": "laptop"
+          },
+          "model": {
+            "component": "textField",
+            "_label": "Make and model",
+            "value": "Corvin 14 Pro"
+          },
+          "serial": {
+            "component": "textField",
+            "_label": "Serial",
+            "value": "CV14-88213"
+          }
+        }
+      },
+      "fault": {
+        "component": "textareaField",
+        "_label": "Fault as the customer tells it",
+        "rows": 3,
+        "value": "Shuts off when unplugged; fan loud since last week."
+      },
+      "access": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "No password is written on the ticket",
+        "_text": "The customer signs in at the bench when a test needs it, or leaves the drive out of testing."
+      },
+      "tests": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "none",
+        "columns": {
+          "test": {
+            "_title": "Test",
+            "field": "test",
+            "width": "2fr"
+          },
+          "result": {
+            "_title": "Result",
+            "field": "result",
+            "width": "2fr"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "test": "Battery health",
+            "result": "41% of design capacity, 912 cycles",
+            "status": "Fail",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "test": "Fan and heat",
+            "result": "Fan clogged, CPU 96 °C under load",
+            "status": "Fail",
+            "tone": "danger"
+          },
+          {
+            "id": "r3",
+            "test": "Storage",
+            "result": "SMART good, 0 bad sectors",
+            "status": "Pass",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "test": "Memory",
+            "result": "2 passes, no errors",
+            "status": "Pass",
+            "tone": "success"
+          }
+        ]
+      },
+      "quote": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "parts": {
+            "component": "stat",
+            "_label": "Battery",
+            "value": 89,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "labour": {
+            "component": "stat",
+            "_label": "Labour",
+            "value": 75,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          },
+          "total": {
+            "component": "stat",
+            "_label": "Quote",
+            "value": 164,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send the quote",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.device.children",
+      "description": "Device, model and serial"
+    },
+    {
+      "path": "children.tests.items",
+      "description": "Bench tests: records { id, test, result, status, tone }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send the quote"
+    }
+  ],
+  "summary": "Computer intake and diagnostics: the device, the fault the customer reports and the bench tests, with no password kept",
+  "category": "forms",
+  "purposes": [
+    "take in a computer for repair",
+    "record bench diagnostics for a laptop",
+    "quote a computer repair after testing"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:55791d68197befbdadc4abb1bf896b1d557b84e87bc94f8c437908603c47dd7b"
+  }
+}

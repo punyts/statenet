@@ -1,0 +1,354 @@
+{
+  "@part": {
+    "id": "8e91966d-dbae-511f-a55d-523a9e83b072",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Load 7702 · excavator to Joliet"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tractor 18 · 3-axle lowboy L-4"
+          }
+        }
+      },
+      "plan": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "overflow": "scroll"
+        },
+        "children": {
+          "plan": {
+            "component": "drawing",
+            "_title": "Load from the side",
+            "fit": "width",
+            "viewBox": {
+              "x": 0,
+              "y": 0,
+              "width": 700,
+              "height": 250
+            },
+            "placement": {
+              "grow": 1,
+              "minWidth": "32rem"
+            },
+            "children": {
+              "cab": {
+                "component": "rect",
+                "x": 20,
+                "y": 80,
+                "width": 100,
+                "height": 80,
+                "fill": "{color.surface.sunken}",
+                "stroke": "{color.border.strong}"
+              },
+              "neck": {
+                "component": "rect",
+                "x": 120,
+                "y": 120,
+                "width": 70,
+                "height": 20,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "deck": {
+                "component": "rect",
+                "x": 190,
+                "y": 140,
+                "width": 330,
+                "height": 16,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "rear": {
+                "component": "rect",
+                "x": 520,
+                "y": 120,
+                "width": 140,
+                "height": 20,
+                "fill": "{color.surface.raised}",
+                "stroke": "{color.border.strong}"
+              },
+              "load": {
+                "component": "rect",
+                "x": 220,
+                "y": 70,
+                "width": 270,
+                "height": 70,
+                "fill": "{color.warning.soft}",
+                "stroke": "{color.border.strong}"
+              },
+              "boom": {
+                "component": "line",
+                "points": [
+                  [
+                    480,
+                    80
+                  ],
+                  [
+                    590,
+                    40
+                  ]
+                ],
+                "stroke": "{color.warning.base}",
+                "strokeWidth": 6
+              },
+              "loadT": {
+                "component": "drawText",
+                "x": 232,
+                "y": 98,
+                "_text": "Excavator · 72,400 lb",
+                "fontSize": 12,
+                "fill": "{color.text.base}"
+              },
+              "loadT2": {
+                "component": "drawText",
+                "x": 232,
+                "y": 118,
+                "_text": "11 ft 2 in wide · 10 ft 6 in high on deck",
+                "fontSize": 10,
+                "fill": "{color.text.muted}"
+              },
+              "ground": {
+                "component": "line",
+                "points": [
+                  [
+                    10,
+                    190
+                  ],
+                  [
+                    690,
+                    190
+                  ]
+                ],
+                "stroke": "{color.border.strong}",
+                "strokeWidth": 1
+              },
+              "s0": {
+                "component": "circle",
+                "cx": 45,
+                "cy": 176,
+                "r": 13,
+                "fill": "{color.text.base}"
+              },
+              "st": {
+                "component": "drawText",
+                "x": 25,
+                "y": 216,
+                "_text": "Steer 12,200",
+                "fontSize": 11,
+                "fill": "{color.accent.base}"
+              },
+              "d0": {
+                "component": "circle",
+                "cx": 130,
+                "cy": 176,
+                "r": 13,
+                "fill": "{color.text.base}"
+              },
+              "d1": {
+                "component": "circle",
+                "cx": 160,
+                "cy": 176,
+                "r": 13,
+                "fill": "{color.text.base}"
+              },
+              "dt": {
+                "component": "drawText",
+                "x": 110,
+                "y": 216,
+                "_text": "Drives 39,800",
+                "fontSize": 11,
+                "fill": "{color.accent.base}"
+              },
+              "t0": {
+                "component": "circle",
+                "cx": 570,
+                "cy": 176,
+                "r": 13,
+                "fill": "{color.text.base}"
+              },
+              "t1": {
+                "component": "circle",
+                "cx": 600,
+                "cy": 176,
+                "r": 13,
+                "fill": "{color.text.base}"
+              },
+              "t2": {
+                "component": "circle",
+                "cx": 630,
+                "cy": 176,
+                "r": 13,
+                "fill": "{color.text.base}"
+              },
+              "tt": {
+                "component": "drawText",
+                "x": 550,
+                "y": 216,
+                "_text": "Trailer 58,500",
+                "fontSize": 11,
+                "fill": "{color.accent.base}"
+              },
+              "span": {
+                "component": "drawText",
+                "x": 20,
+                "y": 240,
+                "_text": "Overall 74 ft · gross 110,500 lb",
+                "fontSize": 11,
+                "fill": "{color.text.muted}"
+              }
+            }
+          }
+        }
+      },
+      "axles": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "group": {
+            "_title": "Axle group",
+            "field": "group",
+            "width": "2fr"
+          },
+          "weight": {
+            "_title": "Weight, lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          },
+          "allowed": {
+            "_title": "Permit allows, lb",
+            "field": "allowed",
+            "format": "number",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "group": "Steer",
+            "weight": 12200,
+            "allowed": 13000,
+            "status": "Under",
+            "tone": "success"
+          },
+          {
+            "id": "r2",
+            "group": "Drive tandem",
+            "weight": 39800,
+            "allowed": 42000,
+            "status": "Under",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "group": "Trailer tri-axle",
+            "weight": 58500,
+            "allowed": 60000,
+            "status": "Under",
+            "tone": "success"
+          }
+        ]
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 3,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Gross",
+            "value": 110500,
+            "_unit": "lb"
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Width",
+            "value": 134,
+            "_unit": "in"
+          },
+          "t3": {
+            "component": "stat",
+            "_label": "Height",
+            "value": 174,
+            "_unit": "in"
+          }
+        }
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "send": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Send to permits",
+            "icon": "send"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.plan.children.plan.children",
+      "description": "The load"
+    },
+    {
+      "path": "children.axles.items",
+      "description": "Axle groups: records { id, group, weight, allowed, status, tone }"
+    },
+    {
+      "path": "children.actions.children.send.on.press",
+      "description": "Send to permits"
+    }
+  ],
+  "summary": "A lowboy load drawn from the side: the machine on the deck, its size and the axle group weights against the permit",
+  "category": "graphics",
+  "purposes": [
+    "draw an oversize load on a lowboy",
+    "show axle weights of a heavy haul",
+    "check axle groups against the permit"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:8e59290729ff4e155fda088a3d714d31e102fe0cbbb620232fedb4279c6106f6"
+  }
+}

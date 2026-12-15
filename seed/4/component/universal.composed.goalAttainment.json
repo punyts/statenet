@@ -1,0 +1,183 @@
+{
+  "@part": {
+    "id": "53e325e4-4a5d-5dfb-9662-f6b1a881df6a",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Goals · H. Brennan"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Right wrist fracture · plan of care to 29 Jan"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "goals": {
+            "component": "stat",
+            "_label": "Goals",
+            "value": 3
+          },
+          "avg": {
+            "component": "stat",
+            "_label": "Average progress",
+            "value": 0.58,
+            "format": "percent",
+            "fractionDigits": 0
+          }
+        }
+      },
+      "goals": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "goal": {
+            "_title": "Goal",
+            "field": "goal",
+            "width": "2fr"
+          },
+          "baseline": {
+            "_title": "Baseline",
+            "field": "baseline"
+          },
+          "current": {
+            "_title": "Now",
+            "field": "current"
+          },
+          "target": {
+            "_title": "Target",
+            "field": "target"
+          },
+          "progress": {
+            "_title": "Progress %",
+            "field": "progress",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "goal": "Button a shirt alone",
+            "baseline": "240 s",
+            "current": "150 s",
+            "target": "90 s",
+            "progress": 60
+          },
+          {
+            "id": "r2",
+            "goal": "Grip strength, right",
+            "baseline": "12 kg",
+            "current": "16 kg",
+            "target": "22 kg",
+            "progress": 40
+          },
+          {
+            "id": "r3",
+            "goal": "Stand at the sink to cook",
+            "baseline": "2 min",
+            "current": "8 min",
+            "target": "10 min",
+            "progress": 75
+          }
+        ]
+      },
+      "chart": {
+        "component": "chart",
+        "type": "bar",
+        "x": "goal",
+        "_title": "Progress toward target, %",
+        "min": 0,
+        "max": 100,
+        "series": {
+          "progress": {
+            "field": "progress",
+            "_label": "Progress"
+          }
+        },
+        "records": [
+          {
+            "id": "g1",
+            "goal": "Buttons",
+            "progress": 60
+          },
+          {
+            "id": "g2",
+            "goal": "Grip",
+            "progress": 40
+          },
+          {
+            "id": "g3",
+            "goal": "Standing",
+            "progress": 75
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "note": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Write the progress note"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.goals.items",
+      "description": "Goals: records { id, goal, baseline, current, target, progress }"
+    },
+    {
+      "path": "children.chart.records",
+      "description": "Progress by goal"
+    },
+    {
+      "path": "children.actions.children.note.on.press",
+      "description": "Write the progress note"
+    }
+  ],
+  "summary": "A patient's therapy goals: baseline, current and target for each, the progress made, and the average across goals",
+  "category": "data",
+  "purposes": [
+    "track progress on occupational therapy goals",
+    "compare baseline, current and target for a goal",
+    "report goal attainment for a plan of care"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:bb31b2fe37c6316c4a709ce769d2c70514f5f7d9961a6cf620144184b4ec7be6"
+  }
+}

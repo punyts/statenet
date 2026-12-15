@@ -1,0 +1,157 @@
+{
+  "@part": {
+    "id": "de119107-8b85-555e-acf5-bdfbdba23816",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "City Council · regular meeting"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Tuesday 5 Jan, 7:00 pm · Council chambers, 100 Main St"
+          }
+        }
+      },
+      "posted": {
+        "component": "alert",
+        "tone": "info",
+        "_title": "Posted 31 Dec, 4:00 pm",
+        "_text": "Posted at City Hall and on the website, more than 72 hours before the meeting."
+      },
+      "items": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "item": {
+            "_title": "Item",
+            "field": "item"
+          },
+          "title": {
+            "_title": "Item",
+            "field": "title",
+            "width": "2fr"
+          },
+          "by": {
+            "_title": "Presenter",
+            "field": "by"
+          },
+          "action": {
+            "_title": "Action",
+            "field": "action"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "item": "1",
+            "title": "Call to order and roll call",
+            "by": "Mayor",
+            "action": ""
+          },
+          {
+            "id": "r2",
+            "item": "2",
+            "title": "Public comment, 3 minutes each",
+            "by": "",
+            "action": ""
+          },
+          {
+            "id": "r3",
+            "item": "3a",
+            "title": "Consent: minutes of 15 Dec",
+            "by": "Clerk",
+            "action": "Approve"
+          },
+          {
+            "id": "r4",
+            "item": "3b",
+            "title": "Consent: warrants list",
+            "by": "Finance director",
+            "action": "Approve"
+          },
+          {
+            "id": "r5",
+            "item": "4",
+            "title": "Public hearing: rezoning of 41 Orchard Rd",
+            "by": "Planning",
+            "action": "Ordinance, first reading"
+          },
+          {
+            "id": "r6",
+            "item": "5",
+            "title": "Snow removal contract, two years",
+            "by": "Public works",
+            "action": "Award"
+          },
+          {
+            "id": "r7",
+            "item": "6",
+            "title": "Adjourn",
+            "by": "",
+            "action": ""
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "packet": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Download the packet",
+            "icon": "download"
+          },
+          "publish": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Publish",
+            "icon": "globe"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.items.items",
+      "description": "Agenda items: records { id, item, title, by, action }"
+    },
+    {
+      "path": "children.actions.children.publish.on.press",
+      "description": "Publish the agenda"
+    }
+  ],
+  "summary": "A city council meeting agenda: meeting details, items by section with presenter and action, and when it was posted",
+  "category": "content",
+  "purposes": [
+    "publish a city council meeting agenda",
+    "list council agenda items by section",
+    "post a public meeting notice on time"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:d93b87feb5113b46983e7883ce1ddb07581d328cb187d679cc1f360c86b39572"
+  }
+}

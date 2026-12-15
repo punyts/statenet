@@ -1,0 +1,184 @@
+{
+  "@part": {
+    "id": "d51aaa0b-a371-5d15-ad43-b88874dbbfca",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Records requests"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Response due in 5 business days"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "a": {
+            "component": "badge",
+            "tone": "info",
+            "_text": "7 open"
+          },
+          "b": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "2 due this week"
+          },
+          "c": {
+            "component": "badge",
+            "tone": "neutral",
+            "_text": "1 extended"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "no": {
+            "_title": "Request",
+            "field": "no"
+          },
+          "who": {
+            "_title": "Requester",
+            "field": "who"
+          },
+          "what": {
+            "_title": "Records",
+            "field": "what",
+            "width": "2fr"
+          },
+          "received": {
+            "_title": "Received",
+            "field": "received"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "no": "PR-26-311",
+            "who": "Valley Courier",
+            "what": "Police overtime, last 12 months",
+            "received": "9 Dec",
+            "due": "16 Dec",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r2",
+            "no": "PR-26-314",
+            "who": "A resident",
+            "what": "Permits for 41 Orchard Rd",
+            "received": "10 Dec",
+            "due": "17 Dec",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r3",
+            "no": "PR-26-318",
+            "who": "Harlan Law",
+            "what": "Contracts with Ridgeline Paving",
+            "received": "11 Dec",
+            "due": "8 Jan",
+            "status": "Extended",
+            "tone": "neutral"
+          },
+          {
+            "id": "r4",
+            "no": "PR-26-320",
+            "who": "A resident",
+            "what": "Council emails on the dog park",
+            "received": "14 Dec",
+            "due": "21 Dec",
+            "status": "Searching",
+            "tone": "info"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Log a request",
+            "icon": "plus"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Requests: records { id, no, who, what, received, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Log a request"
+    }
+  ],
+  "summary": "Public records requests: who asked, what for, when received, the response deadline and where each stands",
+  "category": "data",
+  "purposes": [
+    "log public records requests to a city",
+    "meet the response deadline on records requests",
+    "see records requests needing an extension"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:787e42079acaec8e7512eac039bc4befb5e0eca6367c542bcd00f41e25867988"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "@part": {
+    "id": "a51b28c5-2444-59bb-9de5-38ae07b5209d",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Stop 6 · Brookside Dental"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Route M-3 · Tuesday · manifest MW-55120"
+          }
+        }
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "n": {
+            "component": "stat",
+            "_label": "Containers",
+            "value": 4
+          },
+          "w": {
+            "component": "stat",
+            "_label": "Weight",
+            "value": 81.1,
+            "_unit": "lb",
+            "fractionDigits": 1
+          }
+        }
+      },
+      "containers": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "container": {
+            "_title": "Container",
+            "field": "container"
+          },
+          "size": {
+            "_title": "Size",
+            "field": "size"
+          },
+          "kind": {
+            "_title": "Kind",
+            "field": "kind"
+          },
+          "full": {
+            "_title": "Full",
+            "field": "full"
+          },
+          "weight": {
+            "_title": "Weight, lb",
+            "field": "weight",
+            "format": "number",
+            "align": "end"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "container": "SC-20114",
+            "size": "8 gal",
+            "kind": "Sharps",
+            "full": "Yes",
+            "weight": 18.4
+          },
+          {
+            "id": "r2",
+            "container": "SC-20115",
+            "size": "8 gal",
+            "kind": "Sharps",
+            "full": "Yes",
+            "weight": 22.1
+          },
+          {
+            "id": "r3",
+            "container": "RB-4410",
+            "size": "10 gal",
+            "kind": "Red bag",
+            "full": "Half",
+            "weight": 9.6
+          },
+          {
+            "id": "r4",
+            "container": "PH-0882",
+            "size": "5 gal",
+            "kind": "Pharmaceutical",
+            "full": "Yes",
+            "weight": 31
+          }
+        ]
+      },
+      "checks": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "sm"
+        },
+        "children": {
+          "lids": {
+            "component": "checkField",
+            "_label": "Lids closed and locked",
+            "checked": true
+          },
+          "labels": {
+            "component": "checkField",
+            "_label": "Labels and generator name on each",
+            "checked": true
+          },
+          "swap": {
+            "component": "checkField",
+            "_label": "Empty containers left",
+            "checked": true
+          }
+        }
+      },
+      "sign": {
+        "component": "paintField",
+        "_label": "Clinic signature",
+        "width": 480,
+        "height": 140,
+        "tools": [
+          "brush",
+          "eraser"
+        ],
+        "colors": [
+          "{color.text.base}"
+        ],
+        "sizes": [
+          2,
+          4
+        ],
+        "required": true
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "done": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Finish the stop",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.containers.items",
+      "description": "Containers: records { id, container, size, kind, full, weight }"
+    },
+    {
+      "path": "children.actions.children.done.on.press",
+      "description": "Finish the stop"
+    }
+  ],
+  "summary": "A medical waste pickup at one stop: containers by size and kind, weights, the total and the clinic's signature",
+  "category": "forms",
+  "purposes": [
+    "pick up sharps containers at a clinic",
+    "weigh medical waste containers at a stop",
+    "get a signature for a medical waste pickup"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:4bab78b4ab8fc2d81bcec55ea09978aa35b58b91d289362df00ddc991c16cab1"
+  }
+}

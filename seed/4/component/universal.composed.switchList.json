@@ -1,0 +1,185 @@
+{
+  "@part": {
+    "id": "ac4887d1-88d2-5b30-bf2f-aac159d288aa",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Job Y-102 · Westfield industrial lead"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Crew on duty 07:00"
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "pull": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "6 to pull"
+          },
+          "set": {
+            "component": "badge",
+            "tone": "accent",
+            "_text": "5 to set"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "seq": {
+            "_title": "Move",
+            "field": "seq"
+          },
+          "car": {
+            "_title": "Car",
+            "field": "car"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "move": {
+            "_title": "Pull or set",
+            "field": "move"
+          },
+          "track": {
+            "_title": "Track and spot",
+            "field": "track",
+            "width": "2fr"
+          },
+          "load": {
+            "_title": "Load",
+            "field": "load"
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "seq": "1",
+            "car": "GNRX 41228",
+            "type": "Covered hopper",
+            "move": "Pull",
+            "track": "Hollis elevator, spot 3",
+            "load": "Loaded corn"
+          },
+          {
+            "id": "r2",
+            "seq": "2",
+            "car": "GNRX 41340",
+            "type": "Covered hopper",
+            "move": "Set",
+            "track": "Hollis elevator, spot 3",
+            "load": "Empty"
+          },
+          {
+            "id": "r3",
+            "seq": "3",
+            "car": "TILX 30551",
+            "type": "Tank car",
+            "move": "Pull",
+            "track": "Brennan Chemical, rack 2",
+            "load": "Empty, residue"
+          },
+          {
+            "id": "r4",
+            "seq": "4",
+            "car": "BNX 77310",
+            "type": "Boxcar",
+            "move": "Set",
+            "track": "Westfield Paper, door 4",
+            "load": "Rolls"
+          },
+          {
+            "id": "r5",
+            "seq": "5",
+            "car": "BNX 77322",
+            "type": "Boxcar",
+            "move": "Pull",
+            "track": "Westfield Paper, door 6",
+            "load": "Empty"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "outline",
+            "_title": "Print the list",
+            "icon": "printer"
+          },
+          "a2": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Mark the job done",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "The moves: records { id, seq, car, type, move, track, load }"
+    },
+    {
+      "path": "children.actions.children.a2.on.press",
+      "description": "Mark the job done"
+    }
+  ],
+  "summary": "A switch crew's list: each car to pull or set, its track and spot, the load and the order of the moves",
+  "category": "data",
+  "purposes": [
+    "print the switch list for a rail crew",
+    "see cars to pull and set by industry track",
+    "order the moves of a switching job"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:5910e14bc46c81ce6c441dfae3531fc862d4e9f930424c1c2092e333270f984c"
+  }
+}

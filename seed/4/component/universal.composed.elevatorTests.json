@@ -1,0 +1,201 @@
+{
+  "@part": {
+    "id": "e8d1bc40-64e8-594a-96e6-1bcc3691f3d0",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "filters": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "end",
+          "wrap": true
+        },
+        "children": {
+          "kind": {
+            "component": "selectField",
+            "_label": "Test",
+            "options": {
+              "all": {
+                "_label": "All tests"
+              },
+              "y": {
+                "_label": "Yearly"
+              },
+              "f": {
+                "_label": "Five-year load"
+              }
+            },
+            "value": "all",
+            "placement": {
+              "grow": 1,
+              "minWidth": "12rem"
+            }
+          }
+        }
+      },
+      "counts": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "row",
+          "gap": "sm",
+          "align": "center",
+          "wrap": true
+        },
+        "children": {
+          "due": {
+            "component": "badge",
+            "tone": "warning",
+            "_text": "3 due this month"
+          },
+          "over": {
+            "component": "badge",
+            "tone": "danger",
+            "_text": "1 overdue"
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "unit": {
+            "_title": "Unit",
+            "field": "unit"
+          },
+          "bldg": {
+            "_title": "Building",
+            "field": "bldg",
+            "width": "2fr"
+          },
+          "type": {
+            "_title": "Type",
+            "field": "type"
+          },
+          "test": {
+            "_title": "Test",
+            "field": "test"
+          },
+          "due": {
+            "_title": "Due",
+            "field": "due"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "unit": "E-1",
+            "bldg": "Harbor Tower",
+            "type": "Traction, passenger",
+            "test": "Yearly",
+            "due": "20 Dec",
+            "status": "Booked",
+            "tone": "info"
+          },
+          {
+            "id": "r2",
+            "unit": "E-2",
+            "bldg": "Harbor Tower",
+            "type": "Traction, passenger",
+            "test": "Five-year load",
+            "due": "20 Dec",
+            "status": "Booked",
+            "tone": "info"
+          },
+          {
+            "id": "r3",
+            "unit": "H-1",
+            "bldg": "Maple Medical",
+            "type": "Hydraulic",
+            "test": "Yearly",
+            "due": "28 Dec",
+            "status": "Due",
+            "tone": "warning"
+          },
+          {
+            "id": "r4",
+            "unit": "F-1",
+            "bldg": "Ridge Storage",
+            "type": "Freight",
+            "test": "Yearly",
+            "due": "30 Nov",
+            "status": "Overdue",
+            "tone": "danger"
+          },
+          {
+            "id": "r5",
+            "unit": "L-1",
+            "bldg": "Elm Library",
+            "type": "Platform lift",
+            "test": "Yearly",
+            "due": "4 Mar",
+            "status": "Passed 4 Mar",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Book an inspector",
+            "icon": "calendar"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.filters.children",
+      "description": "The filters"
+    },
+    {
+      "path": "children.counts.children",
+      "description": "Counts by state"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Units: records { id, unit, bldg, type, test, due, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Book an inspector"
+    }
+  ],
+  "summary": "Elevator units by building with their yearly and five-year load tests, the inspector's date and the result",
+  "category": "data",
+  "purposes": [
+    "track elevator safety tests by unit",
+    "see elevator five-year load tests coming due",
+    "record an elevator inspection result"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:e63b414f4a5ee3c739471f61415b8ce2d2069bd5400260e01b9e0a37b4c2fec0"
+  }
+}

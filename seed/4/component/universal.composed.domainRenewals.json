@@ -1,0 +1,194 @@
+{
+  "@part": {
+    "id": "983cdf4d-6fbb-51fc-bc16-6ed3a471333e",
+    "kind": "components",
+    "createdAt": "2026-11-06T00:00:00.000Z"
+  },
+  "tree": {
+    "component": "panel",
+    "layout": {
+      "type": "column",
+      "gap": "md"
+    },
+    "children": {
+      "head": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "column",
+          "gap": "none"
+        },
+        "children": {
+          "name": {
+            "component": "text",
+            "textRole": "title",
+            "_text": "Renewals"
+          },
+          "sub": {
+            "component": "text",
+            "textRole": "caption",
+            "_text": "Sorted by expiry"
+          }
+        }
+      },
+      "alert": {
+        "component": "alert",
+        "tone": "warning",
+        "_title": "Auto-renew off",
+        "_text": "harborlinebakery.com expires in 9 days and will not renew itself."
+      },
+      "totals": {
+        "component": "panel",
+        "padding": "none",
+        "layout": {
+          "type": "grid",
+          "cols": 2,
+          "gap": "md"
+        },
+        "children": {
+          "t1": {
+            "component": "stat",
+            "_label": "Expiring in 30 days",
+            "value": 3
+          },
+          "t2": {
+            "component": "stat",
+            "_label": "Renewal cost",
+            "value": 73.98,
+            "format": "currency",
+            "currency": "USD",
+            "fractionDigits": 2
+          }
+        }
+      },
+      "list": {
+        "component": "table",
+        "key": "id",
+        "stackBelow": "sm",
+        "columns": {
+          "domain": {
+            "_title": "Domain",
+            "field": "domain",
+            "width": "2fr"
+          },
+          "client": {
+            "_title": "Client",
+            "field": "client"
+          },
+          "expires": {
+            "_title": "Expires",
+            "field": "expires"
+          },
+          "auto": {
+            "_title": "Auto-renew",
+            "field": "auto"
+          },
+          "price": {
+            "_title": "Price",
+            "field": "price",
+            "format": "currency",
+            "currency": "USD",
+            "align": "end"
+          },
+          "state": {
+            "_title": "",
+            "field": "status",
+            "cell": {
+              "component": "badge",
+              "<-_text": "$row.status",
+              "<-tone": "$row.tone"
+            }
+          }
+        },
+        "items": [
+          {
+            "id": "r1",
+            "domain": "harborlinebakery.com",
+            "client": "Harborline Bakery",
+            "expires": "23 Dec",
+            "auto": "Off",
+            "price": 18.99,
+            "status": "Lapses soon",
+            "tone": "danger"
+          },
+          {
+            "id": "r2",
+            "domain": "ridgewoodvet.clinic",
+            "client": "Ridgewood Vet",
+            "expires": "2 Jan",
+            "auto": "On",
+            "price": 42,
+            "status": "Will renew",
+            "tone": "success"
+          },
+          {
+            "id": "r3",
+            "domain": "oakmontcoffee.net",
+            "client": "Oakmont Coffee",
+            "expires": "11 Jan",
+            "auto": "On",
+            "price": 12.99,
+            "status": "Will renew",
+            "tone": "success"
+          },
+          {
+            "id": "r4",
+            "domain": "pinecrestlaw.com",
+            "client": "Pinecrest Law",
+            "expires": "3 Mar",
+            "auto": "On",
+            "price": 18.99,
+            "status": "Will renew",
+            "tone": "success"
+          }
+        ]
+      },
+      "actions": {
+        "component": "toolbar",
+        "align": "end",
+        "overflow": "wrap",
+        "children": {
+          "a1": {
+            "component": "button",
+            "variant": "solid",
+            "_title": "Renew selected",
+            "icon": "check"
+          }
+        }
+      }
+    }
+  },
+  "exposes": [
+    {
+      "path": "children.head.children.name._text",
+      "description": "The title"
+    },
+    {
+      "path": "children.alert",
+      "description": "A notice shown when it applies"
+    },
+    {
+      "path": "children.totals.children",
+      "description": "Expiring in 30 days, Renewal cost"
+    },
+    {
+      "path": "children.list.items",
+      "description": "Domains: records { id, domain, client, expires, auto, price, status, tone }"
+    },
+    {
+      "path": "children.actions.children.a1.on.press",
+      "description": "Renew selected"
+    }
+  ],
+  "summary": "Client domains by expiry: registrant, expiry date, auto-renew and renewal price, with those lapsing soon first",
+  "category": "data",
+  "purposes": [
+    "renew client domains before they expire",
+    "see which domains have auto-renew off",
+    "bill clients for domain renewals"
+  ],
+  "@version": {
+    "version": "1.0.0",
+    "hash": "sha256:7f482c7e8c34368b0e6eae322a790bb9e6a95d57385ea4aa84b9f38374cb3bc0"
+  }
+}
